@@ -1,4 +1,4 @@
-from manim import ImageMobject, LineJointType, MoveToTarget
+from manim import CapStyleType, ImageMobject, LineJointType, ManimColor, MoveToTarget, interpolate_color
 from scipy.ndimage import convolve, gaussian_filter
 
 from explainer.lastten import ship as S
@@ -25,12 +25,14 @@ def cue(vo, en: str, zh: str):
 def alive(p, seed: int = 0):
     """Somebody who breathes, blinks and looks about a little."""
     p.t, p.k = 1.7 * seed, 1.0
-    head = next(m for m in p.submobjects if hasattr(m, "eyes"))[0]
+    face = next(i for i, m in enumerate(p.submobjects) if hasattr(m, "eyes"))
+    head = p.submobjects[face][0]
     place = (p.eyes.get_center() - head.get_center()) / head.width                    # eyes are set from the head each time, so nothing adds up
     rng = np.random.default_rng(seed)
     p.blinks, p.looks = 2.0 + np.cumsum(rng.uniform(2.2, 4.4, 40)), rng.uniform(-1, 1, 60)
 
     def upd(m, dt):
+        head = m.submobjects[face][0]                                                 # his own: manim moves people by way of copies
         m.t += dt
         k = 1 + 0.007 * np.sin(1.7 * m.t)
         m.stretch(k / m.k, 1, about_edge=DOWN)
@@ -490,14 +492,34 @@ def measures() -> VGroup:
     return VGroup(p, rows, dims)
 
 
-def hand(at, way: int, skin: str, cloth: str) -> VGroup:
-    """A forearm with a linen cuff, the thumb on the sheet; it comes from the side ``way``."""
-    x, y = at
-    arm = Polygon([x + way * 0.20, y + 0.17, 0], [x + way * 0.52, y + 0.14, 0], [x + way * 0.58, y - 0.27, 0], [x + way * 0.22, y - 0.16, 0], fill_color=cloth, fill_opacity=1, stroke_color="#0B0E14", stroke_width=1.5)
-    cuff = Polygon([x + way * 0.12, y + 0.17, 0], [x + way * 0.32, y + 0.19, 0], [x + way * 0.34, y - 0.19, 0], [x + way * 0.14, y - 0.17, 0], fill_color=A.LINEN, fill_opacity=1, stroke_width=0)
-    palm = D.solid(D.smooth_path([(x + way * 0.16, y + 0.13), (x - way * 0.06, y + 0.15), (x - way * 0.24, y + 0.10), (x - way * 0.23, y + 0.03), (x - way * 0.08, y + 0.03),
-                                  (x - way * 0.10, y - 0.10), (x + way * 0.16, y - 0.13)], closed=True), skin)
-    return VGroup(arm, cuff, palm)
+class Sleeve(VGroup):
+    """An arm bent at the elbow, from the shoulder to a hand that holds a sheet by its edge; ``way`` is the side the hand points to.
+    ``thumb`` is apart from the rest, because it goes in front of the sheet."""
+
+    def __init__(self, way: int, skin: str, cloth: str, seam: str):
+        super().__init__()
+        self.way = way
+        kw = dict(cap_style=CapStyleType.ROUND, joint_type=LineJointType.ROUND)
+        self.edge, self.arm = VMobject(stroke_color=seam, stroke_width=42.5, **kw), VMobject(stroke_color=cloth, stroke_width=39, **kw)
+        self.cuff = VMobject(stroke_color=A.LINEN, stroke_width=36)
+        self.palm = VMobject(stroke_color=skin, stroke_width=29, **kw)
+        self.thumb = VMobject(stroke_color=skin, stroke_width=12, **kw)
+        self.add(self.edge, self.arm, self.cuff, self.palm)
+
+    def reach(self, shoulder, at):
+        a, b = np.array([*shoulder, 0.0]), np.array([*at, 0.0])
+        d = b - a
+        far = np.linalg.norm(d)
+        n = np.array([d[1], -d[0], 0]) / far
+        n = n if n[1] < 0 else -n                                                    # the elbow hangs
+        elbow = (a + b) / 2 + n * 0.33 * far                                          # seen from the front, a near hand is a foreshortened arm
+        u = (b - elbow) / np.linalg.norm(b - elbow)
+        wrist = b - 0.22 * u
+        self.edge.set_points_as_corners([a, elbow, wrist])
+        self.arm.set_points_as_corners([a, elbow, wrist])
+        self.cuff.set_points_as_corners([wrist - 0.02 * u, wrist + 0.10 * u])
+        self.palm.set_points_as_corners([b - 0.06 * u, b + np.array([0.03 * self.way, 0, 0])])
+        self.thumb.set_points_as_corners([b + np.array([-0.02 * self.way, 0.09, 0]), b + np.array([0.17 * self.way, 0.12, 0])])
 
 
 class King(StoryScene):
@@ -544,7 +566,8 @@ class King(StoryScene):
             way = D.smooth_path([ch(*q) for q in ((18.35, 59.28), (19.4, 59.12), (20.6, 58.45), (21.7, 57.93), (22.7, 57.92), (23.4, 57.55), (23.85, 57.18))])
             trail = DashedVMobject(way.copy().set_stroke("#DCE9EF", 3, 0.75), num_dashes=34)
             self.play(FadeOut(VGroup(prize, ties, claim, n1, n2), run_time=0.45), FadeOut(halo, run_time=0.45), veil.animate.set_fill(opacity=0.0),
-                      gustav.animate.scale(0.52).move_to([-5.45, 1.55, 0]), sigis.animate.scale(0.52).move_to([5.35, -2.2, 0]),
+                      gustav.animate.scale(0.52).move_to([-2.35, 0.99, 0]), sigis.animate.scale(0.52).move_to([2.15, -1.98, 0]),       # each in his own kingdom
+                      self.camera.frame.animate.set(width=12.3).move_to([0.45, -0.02, 0]),
                       FadeIn(tents, shift=UP * 0.15), FadeIn(army), run_time=0.9)
             cue(vo, "far side", "远在")
             fleet = VGroup(*[follow(A.hullmark(0.34, "#A87243"), way, 0.5 + 1.15 * k, 5.4) for k in range(5)])
@@ -555,7 +578,7 @@ class King(StoryScene):
 
     # ------------------------------------------------------------------------------------------------------------------------- k2
     def contract(self):
-        self.creep(0.003)
+        self.creep(0.002)
         sheet = A.page(4.6, 6.4, seal=True).move_to([-4.2, 0, 0])
         seal = sheet.seal
         sheet.remove(seal)
@@ -564,6 +587,8 @@ class King(StoryScene):
         text = A.written(3.8, 8, 0.36, 40, 0.5).move_to([-4.2, 0.55, 0])
         sign = A.script(1.9, 77, 0.17).set_stroke(width=3.4).move_to([-5.15, -2.15, 0])
         pen = A.quill(1.9).set_z_index(5)
+        pen[0].set_fill("#8C7B66").set_stroke("#4A3D30", 2)                               # a grey goose feather: a white one is lost on the page
+        pen[1].set_stroke("#3A2A1C")
         nib = pen[1].get_start() - ORIGIN
 
         def write(m, long):
@@ -598,7 +623,7 @@ class King(StoryScene):
             cue(vo, "signed", "签下")
             self.mark("hit:quill")
             self.add(pen)
-            self.play(write(sign, 0.95), FadeOut(king, run_time=0.4), LaggedStart(*[FadeIn(b, shift=UP * 0.12) for b in bare], lag_ratio=0.25), run_time=0.95)
+            self.play(write(sign, 0.95), FadeOut(king, run_time=0.35), Succession(FadeIn(VGroup(), run_time=0.3), LaggedStart(*[FadeIn(b, shift=UP * 0.12) for b in bare], lag_ratio=0.25, run_time=0.65)))
             self.play(FadeOut(pen, shift=UR * 0.4), FadeIn(seal, scale=1.25), run_time=0.35)
             vo.wait_until("a")
             self.play(FadeIn(fleet[0]), FadeIn(fleet[1]), FadeOut(bare[0]), FadeOut(bare[1]), FadeIn(l1), run_time=0.5)
@@ -613,8 +638,7 @@ class King(StoryScene):
             partner = frame_of(alive(A.person("partner", 2, 2.75, -1), 6), 2.75 / 3).move_to([4.70, -0.62, 0])
             m1 = named(master, [("Henrik Hybertsson", "亨里克·许贝特松"), ("master shipwright", "造船师")], 0.16, 30)
             m2 = named(partner, [("Arendt de Groote", "阿伦特·德格罗特"), ("his partner", "合伙人")], 0.16, 30)
-            self.play(*[MoveToTarget(f) for f in fleet], FadeOut(l1), FadeOut(l2), run_time=0.7)
-            self.play(FadeIn(master, shift=UP * 0.2), run_time=0.6)
+            self.play(*[MoveToTarget(f) for f in fleet], FadeOut(l1, run_time=0.3), FadeOut(l2, run_time=0.3), Succession(FadeIn(VGroup(), run_time=0.3), FadeIn(master, shift=UP * 0.2, run_time=0.6)), run_time=0.9)
             cue(vo, "Henrik", "亨里克")
             self.play(FadeIn(m1), run_time=0.4)
             cue(vo, "his business", "他的生意")
@@ -633,10 +657,12 @@ class King(StoryScene):
         count = VGroup(*[T(str(k), None, 170, RED, bold=True).move_to([-3.9, -1.55, 0]) for k in range(1, 11)])
         for c in count:
             c.set_stroke("#0B0E14", 8, 0.6, background=True).set_opacity(0)
-        of = T("of 15 ships", "共15艘", 40, INK, bold=True).move_to([-3.9, -2.95, 0])
-        of.set_stroke("#0B0E14", 6, 0.8, background=True)
+        of = T("ships wrecked", "艘船被毁", 40, INK, bold=True).move_to([-3.9, -2.95, 0])
+        when = T("September 1625", "1625年9月", 38, "#D9CFBB", bold=True).move_to([-6.3, 3.15, 0], aligned_edge=LEFT)
+        for m in (of, when):
+            m.set_stroke("#0B0E14", 6, 0.8, background=True)
         self.mark("water:on")
-        self.play(FadeIn(gulf), FadeIn(fleet), FadeIn(cape), run_time=0.8)
+        self.play(FadeIn(gulf), FadeIn(fleet), FadeIn(cape), FadeIn(when), run_time=0.8)
         # k3 [B4 B6] storm: ten small ships struck out one by one; then a keel on the slip in snow
         with self.voiceover("That September, ten of the navy's ships were wrecked in a single storm. <bookmark mark='a'/>Before the winter was over, the keel of the first large "
                             "ship was laid. <bookmark mark='b'/>She would be the Vasa.") as vo:
@@ -650,7 +676,7 @@ class King(StoryScene):
                 m.set_x(-23.5 + 16.5 * (1 - (1 - k) ** 2) + 0.35 * m.t)
                 gulf.waves.rough = 1 + 1.5 * k
             cloud.add_updater(blow)
-            self.add(cloud, fleet, wet, cape)
+            self.add(cloud, fleet, wet, cape, when)
             fleet.begin(0.26 * end, 0.80 * end)
 
             def tell(m, dt=0):
@@ -670,7 +696,7 @@ class King(StoryScene):
             self.mark("hit:hammer")
             vo.wait_until("b")
             self.dim(0.62, 0.7)
-            name = T("Vasa", "瓦萨号", 150, bold=True).move_to([0, 1.9, 0])
+            name = T("Vasa", "瓦萨号", 128 if ZH else 150, bold=True).move_to([-0.6, 2.65, 0])
             name.set_stroke("#0B0E14", 10, 0.35, background=True)
             self.play(FadeIn(name, shift=UP * 0.15), run_time=0.8)
         self.wait(1.0)
@@ -684,7 +710,10 @@ class King(StoryScene):
         tale = Story()
         head = T("the story", "一种说法", 46, BLUE, bold=True).move_to([-6.35, 3.1, 0], aligned_edge=LEFT)
         small = T("(schematic)", "（示意图）", 22, SOFT).move_to([6.35, -3.35, 0], aligned_edge=RIGHT)
-        self.play(FadeIn(lamp), FadeIn(tale), FadeIn(small), run_time=0.7)
+        slip = VGroup(*[D.rrect(0.34, 0.24, 0.02, "#6E4A2C", "#2A1A10", 1.5).move_to([x, -1.90, 0]) for x in np.arange(-5.0, 5.1, 0.72)],
+                      Rectangle(width=12.4, height=0.16, fill_color="#4A3422", fill_opacity=1, stroke_width=0).move_to([0, -2.10, 0]))
+        floor = glow(15, 1.7, "#8A6A42", 0.34).move_to([0, -2.2, 0])
+        self.play(FadeIn(lamp), FadeIn(floor), FadeIn(slip), FadeIn(tale), FadeIn(small), run_time=0.7)
         gap = ValueTracker(0.0)
         wide = 1.5
 
@@ -695,8 +724,11 @@ class King(StoryScene):
         with self.voiceover("You may have heard that the king had her made longer halfway through, and added a second deck of guns. <bookmark mark='a'/>Archaeologists have since "
                             "measured the timbers of the ship, piece by piece. They found no sign of it.") as vo:
             self.play(FadeIn(head, shift=RIGHT * 0.15), run_time=0.6)
+            boss = monarch("sweden", 3.3, 1).scale(0.36).move_to([-0.1, 2.74, 0])
+            cue(vo, "the king had", "国王下令")
+            self.play(FadeIn(boss, shift=UP * 0.12), run_time=0.45)
             cue(vo, "made longer", "把它加长")
-            longer = T("longer?", "加长？", 44, BLUE, bold=True).move_to([-0.1, 1.55, 0])
+            longer = T("longer?", "加长？", 44, BLUE, bold=True).move_to([-0.1, 1.40, 0])
             self.add(tale.slab, tale.upper)
             self.play(gap.animate.set_value(wide), FadeIn(longer, shift=UP * 0.1), run_time=1.1)
             cue(vo, "second deck", "再添")
@@ -719,36 +751,48 @@ class King(StoryScene):
                 m.pose()
             cloud.add_updater(shine)
 
+            rail_x = np.linspace(-24, 24, 25)
+            rail_z = np.maximum(S.top(np.clip(rail_x, -23.9, 23.9)), S.top(np.clip(rail_x + 1.5, -23.9, 23.9)))
+
             def scan(m):
                 x = pass_.get_value()
-                m.set_x(U * x - 0.05 + (gap.get_value() / 2) * np.clip((x - CUT) / 1.0, -1, 1))
+                q = U * x - 0.05 + (gap.get_value() / 2) * np.clip((x - CUT) / 1.0, -1, 1)
+                top = U * float(np.interp(x, rail_x, rail_z)) + WATERLINE + 0.22                    # it stays under the words
+                for n in m:
+                    n.put_start_and_end_on([q, -1.95, 0], [q, top, 0])
             beam.add_updater(scan)
 
             def gone(m, dt):
                 m.passed = pass_.get_value()
             tale.add_updater(gone, 0)
-            fact = T("80,000 measured points", "约八万个测量点", 46, INK, bold=True).move_to(head, aligned_edge=LEFT)
+            fact = T("about 80,000 measured points", "约八万个测量点", 46, INK, bold=True).move_to(head, aligned_edge=LEFT)
             self.add(cloud, tale.slab, tale.upper, beam)
-            self.play(FadeOut(head, run_time=0.25), Succession(FadeIn(VGroup(), run_time=0.25), FadeIn(fact, run_time=0.35)))
+            self.play(FadeOut(head, run_time=0.25), FadeOut(boss, run_time=0.4), Succession(FadeIn(VGroup(), run_time=0.25), FadeIn(fact, run_time=0.35)))
             left = vo.duration - vo.elapsed()
             self.play(pass_.animate.set_value(26.5), run_time=max(2.4, left - (2.7 if ZH else 1.75)), rate_func=linear)
             cue(vo, "They found", "没有找到")
             self.remove(beam)
             tale.clear_updaters()
-            no = T("no sign of it", "没有这样的痕迹", 60, INK, bold=True).move_to([0, -2.95, 0])
-            rest = VGroup(tale.slab, tale.upper)
+            no = T("no sign of a change", "没有改动的痕迹", 60, INK, bold=True).move_to([0, -2.95, 0])
             self.remove(tale)
-            self.add(rest)
-            self.play(FadeOut(rest), FadeOut(longer), FadeOut(more), gap.animate(rate_func=smooth).set_value(0.0), FadeIn(no), run_time=0.9)
-            self.play(turn.animate(rate_func=rate_functions.ease_in_out_sine).set_value(1.0), run_time=3.0)
+            self.add(tale.slab, tale.upper)
+            tale.slab.add_updater(lambda m, dt: tale.pose(gap.get_value()))                  # the gap closes on the piece that was never there
+
+            def plain(m, a):
+                """The upper row was hers from the beginning: it loses the blue, not its place."""
+                c = interpolate_color(ManimColor(BLUE), ManimColor("#E9CD9E"), min(1.0, 1.6 * a))
+                m.set_fill(c, 0.85 * (1 - a)).set_stroke(c, 3, 1)
+            self.play(UpdateFromAlphaFunc(tale.upper, plain, suspend_mobject_updating=False), FadeOut(longer), FadeOut(more), FadeOut(slip), FadeOut(floor),
+                      gap.animate(rate_func=smooth).set_value(0.0), FadeIn(no), run_time=0.9)
+            self.play(turn.animate(rate_func=rate_functions.ease_in_out_sine).set_value(1.0), FadeOut(tale.upper, run_time=0.5), run_time=3.0)
         self.wait(0.3)
         self.sweep()
 
     # ------------------------------------------------------------------------------------------------------------------------- k6
     def builders(self):
         self.creep(0.002)
-        self.hush(0.30, shot=shots.yard_frames)
-        seat, table = (-3.35, -1.15), (3.35, -1.15)
+        self.hush(0.30, shot=shots.yard_winter)
+        seat, table = (-2.75, -1.15), (2.75, -1.15)
         back, front = chair(seat, 1.12)
         old = A.person("old", 0, 3.6, 1)
         old.shift([seat[0], seat[1] + 1.80 + 0.03, 0])
@@ -768,41 +812,61 @@ class King(StoryScene):
                 m.pixel_array = np.dstack([full[..., :3], (full[..., 3] * a).astype(np.uint8)])
             p.add_updater(shine)
             shine(p, 0)
-        note = measures().scale(0.70).rotate(0.05).move_to([seat[0] + 0.15, seat[1] + 0.60, 0])
-        holds = hand([seat[0] + 0.72, seat[1] + 0.52], 1, D.SKIN[0], "#4A464D")
-        takes = hand([table[0] - 0.94, table[1] + 0.60], -1, D.SKIN[1], "#7D603F")
+        note = measures().scale(0.70).rotate(0.05)
+        his, takes = Sleeve(1, D.SKIN[0], "#4A464D", "#27242A"), Sleeve(-1, D.SKIN[1], "#7D603F", "#4C3823")
+        # how the old man's shoulder sinks, and where his hand, the other's hand and the sheet are, one moment after another
+        held = [np.array(v, float) for v in ((0.00, seat[0] + 0.06, -0.62, table[0] - 1.42, -0.88, seat[0] + 0.55, -0.55),
+                                             (-0.11, seat[0] + 0.06, -0.72, table[0] - 1.42, -0.88, seat[0] + 0.55, -0.65),
+                                             (-0.11, -0.52, -0.22, 0.52, -0.22, 0.0, -0.18),
+                                             (-0.11, seat[0] + 0.55, -0.80, table[0] - 0.06, -0.52, table[0] - 0.55, -0.45))]
+        step = ValueTracker(0.0)
+
+        def pass_on(m, dt):
+            m.t += dt
+            k = step.get_value()
+            i = min(int(k), 2)
+            low, ax, ay, bx, by, nx, ny = held[i] + (held[i + 1] - held[i]) * smooth(k - i)
+            y = 0.018 * np.sin(1.6 * m.t)
+            his.reach((seat[0] + 0.86, -0.18 + low), (ax, ay + y))
+            takes.reach((table[0] - 0.86, -0.18), (bx, by + (y if k > 1.5 else 0)))
+            note.move_to([nx, ny + y, 0])
+        clock = VGroup()
+        clock.t = 0.0
+        clock.add_updater(pass_on)
+        pass_on(clock, 0)
         n1 = VGroup(T("Henrik Hybertsson", "亨里克·许贝特松", 32, bold=True)).move_to([seat[0], -3.02, 0], aligned_edge=UP)
         n2 = VGroup(T("Hein Jacobsson", "海因·雅各布松", 32, bold=True)).move_to([table[0], -3.02, 0], aligned_edge=UP)
         when = [T(*w, 38, "#D9CFBB", bold=True).move_to([0, 3.2, 0]) for w in (("late winter 1626", "1626年 冬末"), ("summer 1626", "1626年 夏"), ("spring 1627", "1627年 春"))]
         for m in (n1, n2, *when):
             m.set_stroke("#0B0E14", 6, 0.8, background=True)
         self.add(*pools)
-        self.play(up.animate.set_value(1.0), *[FadeIn(m) for m in (back, old, front, young, desk, note, holds)], run_time=0.8)
+        self.play(up.animate.set_value(1.0), *[FadeIn(m) for m in (back, old, front, young, desk, his, takes, note, his.thumb, takes.thumb, n1)], run_time=0.8)
+        self.add(clock)
         # k6 [B15] two men in the yard, the measurements handed over; an empty chair
         with self.voiceover("What did change was the man in charge. <bookmark mark='a'/>Hybertsson was already ill when the keel was laid, and by the summer he had handed the work "
                             "to his assistant, Hein Jacobsson. <bookmark mark='b'/>The next spring he died.") as vo:
-            self.play(note.animate(rate_func=there_and_back).shift(UP * 0.10), run_time=1.6)
             vo.wait_until("a")
-            self.play(FadeIn(n1), FadeIn(when[0]), run_time=0.5)
+            self.play(FadeIn(when[0], shift=UP * 0.1), run_time=0.5)
             cue(vo, "ill when", "病了")
             old.suspend_updating()
             skin = [m for m in old.family_members_with_points() if m.get_fill_opacity() and m.get_fill_color().to_hex().upper() in (D.SKIN[0].upper(), D.SKIN[1].upper())]
             pale = {D.SKIN[0].upper(): "#C9AE9A", D.SKIN[1].upper(): "#B49A88"}
-            self.play(old.animate.shift(DOWN * 0.10).rotate(0.035), VGroup(note, holds).animate.shift(DOWN * 0.07), force.animate.set_value(0.5), run_time=1.0)
-            for m in [*skin, holds[2]]:
+            self.play(old.animate.shift(DOWN * 0.10).rotate(0.035), step.animate.set_value(1.0), force.animate.set_value(0.5), run_time=1.0)
+            for m in skin:
                 m.set_fill(pale[m.get_fill_color().to_hex().upper()])
+            VGroup(his.palm, his.thumb).set_stroke(pale[D.SKIN[0].upper()])
             old.resume_updating()
             cue(vo, "by the summer", "到了夏天")
+            self.hush(0.30, shot=shots.yard_frames)
             self.play(FadeOut(when[0], shift=UP * 0.1), FadeIn(when[1], shift=UP * 0.1), run_time=0.5)
             cue(vo, "handed the work", "工作交给")
-            path = ArcBetweenPoints(note.get_center(), np.array([table[0] - 0.38, table[1] + 0.72, 0]), angle=-0.55)
-            self.play(MoveAlongPath(note, path), holds.animate(rate_func=smooth, run_time=0.5).shift(RIGHT * 0.12), where.animate.set_value(1.0), run_time=1.5, rate_func=smooth)
-            self.play(FadeIn(takes, shift=RIGHT * 0.3), FadeOut(holds, shift=DOWN * 0.1), run_time=0.4)
+            self.play(step.animate(rate_func=linear).set_value(2.0), run_time=1.0)
+            self.play(step.animate(rate_func=linear).set_value(3.0), where.animate.set_value(1.0), run_time=1.1)
             cue(vo, "Hein", "海因")
             self.play(FadeIn(n2), run_time=0.4)
             vo.wait_until("b")
             self.mark("music:none")
-            self.play(FadeOut(when[1], shift=UP * 0.1), FadeIn(when[2], shift=UP * 0.1), FadeOut(old), n1.animate.set_color(FAINT), force.animate.set_value(0.35), run_time=1.6)
+            self.play(FadeOut(when[1], shift=UP * 0.1), FadeIn(when[2], shift=UP * 0.1), FadeOut(old), FadeOut(his), FadeOut(his.thumb), n1.animate.set_color(FAINT), force.animate.set_value(0.35), run_time=1.6)
         self.wait(1.6)
         self.film(None, dissolve=0.9)
         self.sweep(run_time=0.9)

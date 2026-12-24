@@ -42,28 +42,36 @@ def _octaves(size, foot):
 
 
 @njit(cache=True)
+def _between(x, a, b, seed):
+    """Which of the uneven steps along ``x`` this is: (its number, how far past its start, how far to its end)."""
+    i = np.floor(x)
+    lo = i + 0.64 * (_hash(int(i) + a, b, seed) - 0.5)
+    if x < lo:
+        i -= 1
+        return i, x - i - 0.64 * (_hash(int(i) + a, b, seed) - 0.5), lo - x
+    hi = i + 1 + 0.64 * (_hash(int(i) + 1 + a, b, seed) - 0.5)
+    if x >= hi:
+        i += 1
+        return i, x - hi, i + 1 + 0.64 * (_hash(int(i) + 1 + a, b, seed) - 0.5) - x
+    return i, x - lo, hi - x
+
+
+@njit(cache=True)
 def _broken(p, q, size, seed, foot):
-    """Rock broken into blocks about ``size`` metres across: (light on this block's face, -1 to 1; how much of an open joint is here)."""
-    x, y = p / size, q / size
-    i0, j0 = int(np.floor(x)), int(np.floor(y))
-    d1 = d2 = 9.0
-    k1 = k2 = 0.0
-    vx = vy = 0.0
-    for i in range(i0 - 1, i0 + 2):
-        for j in range(j0 - 1, j0 + 2):
-            ax, ay = x - i - 0.10 - 0.8 * _hash(i, j, seed), y - j - 0.10 - 0.8 * _hash(i, j, seed + 1)
-            d = max(abs(ax + 0.25 * ay), abs(ay - 0.18 * ax)) * 0.75 + 0.25 * (abs(ax) + abs(ay))    # blocks, more square than round
-            if d < d1:
-                d2, k2 = d1, k1
-                d1, k1, vx, vy = d, _hash(i, j, seed + 2), ax, ay
-            elif d < d2:
-                d2, k2 = d, _hash(i, j, seed + 2)
-    tilt = _hash(int(k1 * 9973), 3, seed)
-    face = (k1 - 0.5) * 1.5 + (tilt - 0.5) * 1.6 * vx + 0.9 * (k1 - 0.4) * vy                        # each has a tilt of its own
-    e = (d2 - d1) * size * 0.5
-    open_ = smooth(0.42, 0.75, 0.5 * (k1 + k2) + 0.9 * (value_noise(p / (0.7 * size), q / (0.7 * size), seed + 5) - 0.5))
-    wide = (0.015 + 0.045 * open_) * min(1.0, 0.4 + 0.2 * size)
-    return max(-1.0, min(1.0, face)), open_ * _line(e, wide, foot + 0.02)
+    """Rock that has come away along its joints in blocks about ``size`` metres high: (light on this block's face, -1 to 1; how much of an open
+    joint is here; the shade under a block that stands out above)."""
+    j, y0, y1 = _between(q / size, 0, 0, seed)
+    x = p / (1.7 * size) + 0.37 * j + 0.5 * (_hash(int(j), 4, seed) - 0.5) * (y0 - y1)              # the upright joints lean, each course its own way
+    i, x0, x1 = _between(x, 0, int(j), seed + 1)
+    ii, jj = int(i), int(j)
+    k = _hash(ii, jj, seed + 2)
+    face = (k - 0.5) * 1.3 + (_hash(ii, jj, seed + 3) - 0.5) * 1.3 * (x0 - x1) + 0.8 * (_hash(ii, jj, seed + 4) - 0.35) * (y0 - y1)
+    w = foot + 0.015
+    ragged = 0.5 + 1.0 * value_noise(p / 0.35, q / 0.35, seed + 9) if foot < 0.4 else 1.0
+    gap = max(smooth(0.45, 0.85, _hash(ii, jj, seed + 5)) * _line(x0 * 1.7 * size, 0.035 * ragged, w), smooth(0.45, 0.85, _hash(ii + 1, jj, seed + 5)) * _line(x1 * 1.7 * size, 0.035 * ragged, w))
+    gap = max(gap, smooth(0.35, 0.8, _hash(ii // 2, jj, seed + 6)) * _line(y0 * size, 0.04 * ragged, w), smooth(0.35, 0.8, _hash(ii // 2, jj + 1, seed + 6)) * _line(y1 * size, 0.04 * ragged, w))
+    under = smooth(0.0, 0.5, _hash(ii // 2, jj + 1, seed + 7) - 0.4) * (1 - smooth(0.0, 0.42, y1))
+    return max(-1.0, min(1.0, face)), gap, under
 
 
 @njit(cache=True)
@@ -83,6 +91,7 @@ def _rock(x, y, z, foot, c):
     broken = max(0.0, -c[2])
     a, b = 0.88 * x + 0.47 * y, -0.47 * x + 0.88 * y
     # a rock is seen from the side and from above, so its noise runs in slanted planes of the space it stands in
+    b *= 1.0 if y > -685 else -1.0                                                           # up the slope on either shore, or it would smear
     u, v = a + 0.31 * z, z * 1.15 + 0.55 * b
     w = smooth(0.38, 0.62, grass + 0.95 * (fbm(x / 5.5, y / 5.5 + 0.2 * z, 19, _octaves(5.5, foot)) - 0.5)) if grass > -0.07 else 0.0
     we = smooth(0.40, 0.62, earth + 0.5 * (fbm(x / 4, y / 4, 23, _octaves(4.0, foot)) - 0.5)) if earth > 0.14 else 0.0
@@ -100,24 +109,25 @@ def _rock(x, y, z, foot, c):
         band = fbm(u / 19 + 0.4 * n, v / 0.9 + 1.5 * n, 13, _octaves(0.9, foot)) - 0.5          # its veins
         k *= 1 + 0.38 * band
         run = fbm(a / 1.3 + 0.8 * n, z / 13 + b / 30, 14, _octaves(1.3, foot))                 # where the rain runs down it, black with algae
-        d = 0.62 * smooth(0.52, 0.76, run) * (1 - 0.8 * grass) * (0.35 + 0.65 * broken)
+        d = 0.62 * smooth(0.52, 0.76, run) * (1 - 0.8 * grass) * (0.25 + 0.75 * broken) * smooth(1.5, 5.0, z)
         r, g, bl = r + (0.105 - r) * d, g + (0.102 - g) * d, bl + (0.096 - bl) * d
         if broken > 0.05 and foot < 6:                                                     # faces of blocks, large and small, and what gapes between them
-            wx, wz = 1.7 * (fbm(a / 6, z / 6, 15, 2.0) - 0.5), 1.7 * (fbm(a / 6 + 9, z / 6, 16, 2.0) - 0.5)
-            pa, pz = a + 0.30 * z + wx, 1.35 * z - 0.24 * a + 0.35 * b + wz
-            f1, j1 = _broken(pa, pz, 7.5, 116, foot)
-            f2, j2 = _broken(pa + 0.4 * pz, pz, 2.9, 126, foot) if foot < 2.0 else (0.0, 0.0)
-            f3, j3 = _broken(pa, pz - 0.3 * pa, 1.05, 136, foot) if foot < 0.7 else (0.0, 0.0)
-            fade2, fade3 = 1 - smooth(0.8, 2.0, foot), 1 - smooth(0.25, 0.7, foot)
-            k *= 1 + broken * (0.26 * f1 + 0.24 * f2 * fade2 + 0.17 * f3 * fade3)
-            t = broken * max(0.80 * j1, 0.62 * j2 * fade2, 0.42 * j3 * fade3)
+            wx, wz = 1.1 * (fbm(a / 7, z / 7, 15, 3.0) - 0.5), 1.1 * (fbm(a / 7 + 9, z / 7, 16, 3.0) - 0.5)
+            pa, pz = a + 0.22 * z + wx, z - 0.17 * a + 0.30 * b + wz
+            some = smooth(0.40, 0.62, fbm(a / 8 + 30, z / 8, 27, 2.0))                                # shattered here, whole there
+            f1, j1, u1 = _broken(pa, pz, 4.6, 116, foot)
+            f2, j2, u2 = _broken(pa + 0.25 * pz, pz + 0.1 * pa, 1.7, 126, foot) if foot < 1.4 else (0.0, 0.0, 0.0)
+            f3, j3, u3 = _broken(pa - 0.3 * pz, pz - 0.15 * pa, 0.62, 136, foot) if foot < 0.45 and some > 0.01 else (0.0, 0.0, 0.0)
+            fade2, fade3 = 1 - smooth(0.6, 1.4, foot), 1 - smooth(0.18, 0.45, foot)
+            k *= (1 + broken * (0.24 * f1 + (0.10 + 0.18 * some) * f2 * fade2 + 0.17 * some * f3 * fade3)) * (1 - broken * min(0.55, 0.34 * u1 + (0.12 + 0.20 * some) * u2 * fade2 + 0.16 * some * u3 * fade3))
+            t = broken * max(0.60 * j1, (0.18 + 0.36 * some) * j2 * fade2, 0.34 * some * j3 * fade3)
             r, g, bl = r * (1 - t), g * (1 - t), bl * (1 - 0.95 * t)
         if foot < 0.8 and broken < 0.9:
             t = (1 - broken) * 0.55 * max(_crack(a + 0.2 * z, b, 9.0, 216, foot), 0.8 * _crack(b - 0.35 * a, a, 13.0, 226, foot)) * (1 - smooth(0.3, 0.8, foot))
             r, g, bl = r * (1 - t), g * (1 - t), bl * (1 - t)
         if foot < 0.5:                                                                   # the grain of the stone, and its pits
             fine = fbm(u / 0.42, v / 0.42, 17, _octaves(0.42, foot))
-            k *= 1 + (1 - smooth(0.12, 0.5, foot)) * 0.50 * (fine - 0.5)
+            k *= 1 + (1 - smooth(0.12, 0.5, foot)) * 0.95 * (fine - 0.5) - 0.30 * (1 - smooth(0.05, 0.2, foot)) * smooth(0.60, 0.74, fbm(u / 0.17 + 40, v / 0.17, 45, _octaves(0.17, foot)))
         l = smooth(0.56, 0.70, fbm(u / 0.9 + 50, v / 0.9, 18, _octaves(0.9, foot))) * (0.42 if foot < 0.6 else 0.25)       # lichen, grey and here and there yellow
         yel = 0.35 * smooth(0.66, 0.78, big)
         r, g, bl = r + (0.39 - r) * l, g + (0.385 - g) * l, bl + (0.33 - 0.2 * yel - bl) * l
@@ -152,8 +162,8 @@ def _rock(x, y, z, foot, c):
         d = 0.45 * damp * w
         r, g, bl = r + (0.150 * s - r) * d, g + (0.140 * s - g) * d, bl + (0.090 * s - bl) * d
     if z < 2.2:                                                                    # the waterline: a dark band, weed at its foot
-        lip = 0.30 + 0.75 * n
-        w = 1 - smooth(lip, lip + 0.45 + 0.5 * foot, z)
+        lip = 0.10 + 0.95 * n + 0.5 * (fbm(a / 1.1, b / 1.1, 44, _octaves(1.1, foot)) - 0.5)
+        w = (1 - smooth(lip, lip + 0.30 + 0.5 * foot, z)) * (0.80 + 0.40 * (n - 0.5))
         r, g, bl = r + (0.075 - r) * 0.80 * w, g + (0.074 - g) * 0.80 * w, bl + (0.058 - bl) * 0.80 * w
     c[0], c[1], c[2] = r, g, bl
 
@@ -180,7 +190,7 @@ def _wall(what, x, code, z, foot, c):
             c[0], c[1], c[2] = c[0] * s, c[1] * s, c[2] * s
         bare = 0.0
         if _hash(seed, 1, 33) > 0.6 and seed < 90 and bays > 0:
-            bare = 0.6 * smooth(0.64, 0.80, fbm((x + 7 * seed) / 2.3, z / 1.9 + 3, 32, _octaves(2.3, foot)))
+            bare = 0.42 * smooth(0.66, 0.74, fbm((x + 7 * seed) / 2.3, z / 1.9 + 3, 32, _octaves(2.3, foot)))
         if bare > 0.01:                                                              # brick where the plaster has come off
             row = np.floor(z / 0.09)
             joint = max(_line(np.mod(z, 0.09) - 0.045, 0.036, foot), 0.0) * _line(np.mod(x + 0.13 * np.mod(row, 2), 0.27) - 0.135, 0.122, foot)
@@ -342,7 +352,7 @@ def paint_town(what, x, y, up, foot, c):
         near = 1 - smooth(0.05, 0.22, foot)
         s = 0.90 + near * 0.40 * (_hash(int(row), int(np.floor(x / 4.1 + 0.37 * row)), 62 + int(up)) - 0.5) + 0.30 * (fbm(x / 2.6, y / 0.12, 63, _octaves(0.12, foot)) - 0.5)
         s *= 0.75 + 0.5 * fbm(x / 6, y / 6, 64, _octaves(6.0, foot))
-        s *= 1 - 0.65 * _line(np.mod(y, 0.26) - 0.012, 0.018, foot)
+        s *= 1 - (0.08 + 0.57 * (1 - smooth(0.05, 0.16, foot))) * _line(np.mod(y, 0.26) - 0.012, 0.018, foot)          # gone before they beat against the pixels
         s *= 1 - 0.55 * near * _line(np.mod(x + 1.517 * row, 4.1) - 0.02, 0.014, foot)
         for k in range(3):
             c[k] *= s

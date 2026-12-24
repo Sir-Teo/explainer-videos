@@ -52,7 +52,7 @@ def sky(hour: float = 17.0) -> Sky:
     return Sky(sun=tuple(s), zenith=more(mix((0.24, 0.45, 0.80), (0.26, 0.45, 0.78)), (0.16, 0.25, 0.46)), horizon=more(mix((0.98, 1.08, 1.16), (1.16, 1.12, 1.04)), (1.05, 0.68, 0.44)),
                haze=more(mix((0.92, 1.01, 1.09), (1.12, 1.09, 1.03)), (0.66, 0.52, 0.46)), glow=more(mix((1.25, 1.18, 1.05), (1.35, 1.14, 0.82)), (1.25, 0.72, 0.36)),
                light=more(mix((1.30, 1.23, 1.10), (1.45, 1.20, 0.88)), (1.10, 0.62, 0.36)) if s[2] > 0 else (0, 0, 0),
-               shade=more(mix((0.84, 0.91, 1.02), (0.92, 0.96, 1.03)), (0.40, 0.43, 0.56)), see=11000, high=0.85, high_z=5200.0)
+               shade=more(mix((0.84, 0.91, 1.02), (0.92, 0.96, 1.03)), (0.40, 0.43, 0.56)), see=11000, high=0.62, high_z=5200.0)
 
 
 @lru_cache(maxsize=1)
@@ -406,7 +406,7 @@ def _tree(kind: str, variant: int, fine: int = 2) -> Mesh:
         at = np.stack([0.33 * r * lop * np.cos(ang), 0.33 * r * lop * np.sin(ang), 0.62 + 0.30 * up * rng.uniform(0.85, 1.05, n)], 1)
         size, flat = rng.uniform(0.105, 0.155, n) * (1.25 if fine == 0 else 1.0), 0.80
         if kind == "bush":
-            at, size = at * [1.5, 1.5, 1.0] - [0, 0, 0.24], size * 1.9
+            at, size = at * [1.5, 1.5, 1.0] - [0, 0, 0.36], size * 1.9
     elif kind == "birch":                                                              # a narrow, loose crown that hangs
         h = 0.26 + 0.68 * (q / n)
         r = 0.150 * np.sin(np.pi * np.clip((h - 0.12) / 0.92, 0, 1)) ** 0.8 * rng.uniform(0.45, 1.25, n)
@@ -425,8 +425,8 @@ def _tree(kind: str, variant: int, fine: int = 2) -> Mesh:
     mid = at.mean(0)
     wide = np.linalg.norm((at - mid) * [1, 1, 0.8], axis=1).max() + 1e-6
     ms = []
-    m = (9, 26, 78)[fine]                                                              # leaves to a cluster
-    leaf = {"oak": 0.034, "birch": 0.024, "pine": 0.026, "spruce": 0.025, "bush": 0.055}[kind] * (1.9, 1.15, 0.66)[fine]
+    m = (12, 34, 84)[fine]                                                              # leaves to a cluster
+    leaf = {"oak": 0.034, "birch": 0.024, "pine": 0.026, "spruce": 0.025, "bush": 0.055}[kind] * (1.7, 1.05, 0.68)[fine]
     d = rng.normal(size=(n, m, 3))
     d /= np.linalg.norm(d, axis=2, keepdims=True)
     far = rng.uniform(0.35, 1.0, (n, m, 1)) ** 0.5 * (1 + 0.28 * (rng.random((n, m, 1)) > 0.86))
@@ -449,7 +449,7 @@ def _tree(kind: str, variant: int, fine: int = 2) -> Mesh:
     th, ph = np.linspace(0, 2 * np.pi, 6), np.linspace(0.1, np.pi - 0.1, 4)
     ball = np.stack([np.sin(ph)[:, None] * np.cos(th), np.sin(ph)[:, None] * np.sin(th), np.repeat(np.cos(ph)[:, None], 6, 1)], 2)
     for (x, y, z), r in zip(at, size):                                                  # and one does not see through the middle of it
-        ms.append(surface(np.array([x, y, z]) * [0.86, 0.86, 1] + 0.60 * r * ball * [1, 1, flat] * rng.uniform(0.8, 1.2, (4, 1, 1)) - ([0, 0, 0.55 * math.hypot(x, y)] if kind == "spruce" else 0), c0 * 0.52, 0.0))
+        ms.append(surface(np.array([x, y, z]) * [0.86, 0.86, 1] + ((0.50 if kind in ("oak", "bush") else 0.34) if fine == 2 else 0.66) * r * ball * [1, 1, flat] * rng.uniform(0.8, 1.2, (4, 1, 1)) - ([0, 0, 0.55 * math.hypot(x, y)] if kind == "spruce" else 0), c0 * (0.36 if fine == 2 else 0.55), 0.0))
     crown = Mesh.join(*ms)
     crown.s[:], crown.m[:] = 0.0, _NUM["leaves"]
     crown.o = crown.v * 11.0 + variant * 7.3
@@ -562,6 +562,14 @@ class Land:
         shape = self.grid if carve is None else carve(self.grid, u, d)                 # what is seen; ``at`` keeps to the ground before it was carved
         m = surface(shape, (0, 0, 0), 0.02)
         m.n *= np.where((m.n * np.concatenate([-0.35 * np.repeat(u, d.shape[1], 0), np.ones((len(m.v), 1))], 1)).sum(1) < 0, -1, 1)[:, None]
+        if carve is not None:                                                          # a broken face has edges: light each of its triangles more by itself
+            v, c = m.v[m.f], np.cross(m.v[m.f[:, 1]] - m.v[m.f[:, 0]], m.v[m.f[:, 2]] - m.v[m.f[:, 0]])
+            c /= np.linalg.norm(c, axis=1, keepdims=True) + 1e-12
+            nn = m.n[m.f]
+            c *= np.where((c * nn.sum(1)).sum(1) < 0, -1, 1)[:, None]
+            nn = nn + 1.1 * (1 - ease(0.72, 0.95, nn[..., 2:])) * c[:, None]
+            m = Mesh(v.reshape(-1, 3), np.arange(3 * len(v)).reshape(-1, 3), (nn / np.linalg.norm(nn, axis=2, keepdims=True)).reshape(-1, 3), m.c[m.f].reshape(-1, 3), m.s[m.f].ravel(), m.o[m.f].reshape(-1, 3), m.m[m.f].ravel())
+            d = d.ravel()[surface(shape, (0, 0, 0)).f].ravel()
         x, y, zz = m.v.T
         flat = ease(0.62, 0.93, m.n[:, 2]) * ease(0.5, 1.8, zz)
         gr = flat if grass is None else np.clip(grass(x, y, zz, flat, d.ravel()), 0, 1)
@@ -592,7 +600,10 @@ def _sliced(m: Mesh, lines) -> Mesh:
         one = np.where(sd.sum(1) == 1, sd.argmax(1), (~sd).argmax(1))                    # the corner that is alone on its side
         i = np.arange(len(t))
         p, q, r = t[i, one], t[i, (one + 1) % 3], t[i, (one + 2) % 3]
-        g = lambda u, w: u + ((at - u[:, ax]) / (w[:, ax] - u[:, ax]))[:, None] * (w - u)
+        def g(u, w):
+            back = ((u[:, :3] - w[:, :3]) @ [1.0, 1.618, 0.707] > 0)[:, None]                # from the same end whichever triangle asks: no slits
+            u, w = np.where(back, w, u), np.where(back, u, w)
+            return u + ((at - u[:, ax]) / (w[:, ax] - u[:, ax]))[:, None] * (w - u)
         pq, pr = g(p, q), g(p, r)
         a = np.concatenate([a[~cut], np.stack([p, pq, pr], 1), np.stack([pq, q, r], 1), np.stack([pq, r, pr], 1)])
     b = a.reshape(-1, a.shape[2])
@@ -601,13 +612,16 @@ def _sliced(m: Mesh, lines) -> Mesh:
 
 def _parts(m: Mesh, key, lines=()) -> dict:
     """Cut a mesh into pieces by ``key(x, y)`` of each triangle's middle, sliced first along ``lines`` where the pieces meet."""
+    over = 0.4                                                                        # the pieces are drawn one by one: a strip in both hides the joint
     if lines:
-        m = _sliced(m, lines)
-    mid = m.v[m.f].mean(1)
-    k = np.array([key(a, b) for a, b in mid[:, :2]])
+        m = _sliced(m, [(ax, at + w) for ax, at in lines for w in (0, over)])
+    mid = m.v[m.f].mean(1)[:, :2]
+    of = lambda p: np.array([key(a, b) for a, b in p])
+    k, also = of(mid), [of(mid - over * np.eye(2)[ax]) for ax in sorted({ax for ax, _ in lines})]
+    same = lambda k, q: (k == np.asarray(q)).all(-1) if k.ndim > 1 else k == q
     out = {}
     for q in sorted(set(map(tuple, k.tolist())) if k.ndim > 1 else set(k.tolist())):
-        f = m.f[(k == np.asarray(q)).all(-1) if k.ndim > 1 else k == q]
+        f = m.f[np.any([same(w, q) for w in (k, *also)], 0)]
         use, inv = np.unique(f, return_inverse=True)
         out[q] = Mesh(m.v[use], inv.reshape(f.shape), m.n[use], m.c[use], m.s[use], m.o[use], m.m[use])
     return out
@@ -657,11 +671,11 @@ def crane(reach=7.0, turn=0.0) -> Mesh:
         k.add(beam((-0.6, y, 4.4), tip + [0, 0.35 * y, 0], 0.17, c, 0.12), beam((0.2, y, 8.4), tip + [0, 0.35 * y, 0], 0.09, c, 0.07))
         for f in (0.35, 0.6, 0.82):
             k.add(beam(np.array([0.2, y, 8.4]) * (1 - f) + tip * f, np.array([-0.6, y, 4.4]) * (1 - f) + tip * f, 0.06, c))
-        t = np.linspace(0, 2 * np.pi, 13)
+        t = np.linspace(0, 2 * np.pi, 19)
         for a, b in zip(t, t[1:]):
             q = lambda s: (-1.8 + 1.9 * np.cos(s), 1.9 * np.sign(y) + 0.2 * y, 4.2 + 1.9 * np.sin(s))
             k.add(beam(q(a), q(b), 0.09, c, k=4))
-        for s in t[:-1:3]:
+        for s in t[:-1:2]:
             k.add(beam((-1.8, 1.9 * np.sign(y) + 0.2 * y, 4.2), (-1.8 + 1.9 * np.cos(s), 1.9 * np.sign(y) + 0.2 * y, 4.2 + 1.9 * np.sin(s)), 0.06, c, k=4))
     k.add(beam(tip, tip - [0, 0, 6.6], 0.035, (0.42, 0.36, 0.26), k=4), beam(tip - [0, 0, 6.6], tip - [0, 0, 7.1], 0.13, (0.2, 0.18, 0.17), k=5))
     return k.mesh().moved(rotation(turn))
@@ -684,14 +698,19 @@ def stack(long=7.0, wide=2.6, high=1.6, seed=0, logs=False) -> Mesh:
             for q in range(int(wide / 0.4) - row):
                 if q >= 0:
                     y = -wide / 2 + 0.2 * row + 0.4 * q + r
-                    e = rng.uniform(-0.3, 0.3)
-                    ms.append(beam((-long / 2 + e, y, r + 0.33 * row), (long / 2 + e, y, r + 0.33 * row), r, np.array((0.50, 0.37, 0.25)) * rng.uniform(0.7, 1.15), r * 0.88, 10, seed=rng.uniform(0, 9)))
-                    ms.append(beam((long / 2 + e, y, r + 0.33 * row), (long / 2 + e + 0.01, y, r + 0.33 * row), r * 0.88, (0.60, 0.47, 0.31), k=10, paint="plain"))
+                    e, lit = rng.uniform(-0.3, 0.3), rng.uniform(0.75, 1.1)
+                    ms.append(beam((-long / 2 + e, y, r + 0.33 * row), (long / 2 + e, y, r + 0.33 * row), r, np.array((0.30, 0.225, 0.160)) * lit, r * 0.88, 14, seed=rng.uniform(0, 9)))
+                    for x, rr, out in ((long / 2 + e, r * 0.88, 1), (-long / 2 + e, r, -1)):              # sawn ends, with their rings and heart
+                        for f, col, w in ((1.0, (0.20, 0.15, 0.105), 0.004), (0.90, (0.47, 0.36, 0.235), 0.008), (0.62, (0.41, 0.30, 0.19), 0.012), (0.55, (0.46, 0.345, 0.22), 0.016), (0.24, (0.34, 0.235, 0.145), 0.020)):
+                            t = np.linspace(0, 2 * np.pi, 15)[:-1]
+                            v = np.r_[[[x + out * w, y, r + 0.33 * row]], np.stack([np.full(14, x + out * w), y + f * rr * np.cos(t), r + 0.33 * row + f * rr * np.sin(t)], 1)]
+                            ms.append(Mesh(v, np.array([(0, 1 + i, 1 + (i + 1) % 14) for i in range(14)]), np.tile([float(out), 0, 0], (15, 1)), np.tile(np.array(col) * lit, (15, 1)), np.zeros(15)))
         return Mesh.join(*ms)
     k, z = Kit(), 0.12
     while z < high:
         h = 0.30
-        k.add(block((long * rng.uniform(0.94, 1.0), wide * rng.uniform(0.94, 1), h), (rng.uniform(-0.1, 0.1), 0, z), np.array(PINE) * rng.uniform(0.75, 1.1), seed=int(rng.integers(90))))
+        for q in range(4):                                                            # four boards deep between the laths
+            k.add(block((long * rng.uniform(0.94, 1.0), wide * rng.uniform(0.95, 1), h / 4 - 0.008), (rng.uniform(-0.1, 0.1), 0, z + q * h / 4), np.array(PINE) * rng.uniform(0.62, 1.0), seed=int(rng.integers(90))))
         for x in (-0.38, 0, 0.38):
             k.add(block((0.10, wide * 0.96, 0.07), (x * long, 0, z + h), OAK, "plain"))
         z += h + 0.07
@@ -701,7 +720,7 @@ def stack(long=7.0, wide=2.6, high=1.6, seed=0, logs=False) -> Mesh:
 def cart(seed=0) -> Mesh:
     k = Kit()
     for y in (-0.75, 0.75):
-        t = np.linspace(0, 2 * np.pi, 13)
+        t = np.linspace(0, 2 * np.pi, 21)
         for a, b in zip(t, t[1:]):
             k.add(beam((0.62 * np.cos(a), y, 0.62 + 0.62 * np.sin(a)), (0.62 * np.cos(b), y, 0.62 + 0.62 * np.sin(b)), 0.055, OAK, k=4))
         for a in t[:-1:2]:
@@ -712,15 +731,28 @@ def cart(seed=0) -> Mesh:
         for x in (-0.7, 0.05, 0.75):
             k.add(barrel().moved(None, (x, 0, 0.84)))
     else:
-        k.add(turned([(0.75, 0), (0.85, 0.3), (0.5, 0.65), (0.05, 0.8)], (0.50, 0.42, 0.22), 9, "cloth").moved(None, (-0.1, 0, 0.84)))
+        r, t, w = np.random.default_rng(seed), np.linspace(0, 2 * np.pi, 19), np.array([0.0, 0.15, 0.32, 0.46, 0.60, 0.72, 0.80])      # hay
+        g = np.dstack([1.12 * np.outer(np.cos(1.9 * w), np.cos(t)), 0.66 * np.outer(np.cos(1.7 * w), np.sin(t)), np.repeat(w[:, None], 19, 1)])
+        g = g + 0.22 * (np.dstack([noise(4 * np.cos(t) + 9 * w[:, None], 4 * np.sin(t) + q, 78, 3.0) for q in (0, 20, 40)]) - 0.5)
+        k.add(surface(g + [-0.1, 0, 0.84], (0.33, 0.275, 0.155), 0.0))
+        for _ in range(110):
+            i, j = r.integers(1, 7), r.integers(0, 18)
+            p, d = g[i, j] + [-0.1, 0, 0.84], r.normal(0, 0.13, 3)
+            k.add(beam(p - 0.3 * d, p + d, 0.007, np.array((0.40, 0.335, 0.19)) * r.uniform(0.6, 1.2), k=3, paint="plain"))
     return k.mesh()
 
 
 def sacks(rng, n=5) -> Mesh:
     ms = []
     for q in range(n):
-        m = turned([(0.02, 0), (0.30, 0.05), (0.34, 0.25), (0.24, 0.52), (0.09, 0.62), (0.14, 0.72)], np.array((0.52, 0.45, 0.33)) * rng.uniform(0.8, 1.15), 8, "cloth", q)
-        ms.append(m.moved(rotation(rng.uniform(0, 360), rng.uniform(-15, 15), 0), (0.62 * (q % 3) + rng.uniform(-.1, .1), 0.6 * (q // 3), 0)))
+        t, w = np.linspace(0, 2 * np.pi, 13), np.array([-1, -0.96, -0.80, -0.45, 0, 0.45, 0.78, 0.90, 0.945, 1.0, 1.09])
+        fat = np.array([0.02, 0.45, 0.80, 0.97, 1.0, 0.95, 0.70, 0.36, 0.17, 0.24, 0.30])[:, None] * (1 + 0.10 * noise(3 * np.cos(t) + 9 * q, 3 * np.sin(t) + 4 * w[:, None], 77, 2.0))
+        g = np.dstack([np.broadcast_to(0.44 * w[:, None], fat.shape), 0.27 * fat * np.cos(t), np.maximum(-0.13, 0.185 * fat * np.sin(t))])
+        g[:, -1] = g[:, 0]
+        m = _cloth(surface(g, np.array((0.40, 0.345, 0.25)) * rng.uniform(0.75, 1.12), 0.0), int(rng.integers(90)), 0.42, 1.0)
+        low, on = q < (n + 1) // 2, q - (n + 1) // 2
+        at = (0.12 * rng.uniform(-1, 1), 0.52 * q, 0.13) if low else (0.10 * rng.uniform(-1, 1), 0.52 * on + 0.27, 0.42)
+        ms.append(m.moved(rotation(rng.normal(0, 13) + 180 * (rng.random() < 0.5), rng.normal(0, 4), 0), at))
     return Mesh.join(*ms)
 
 
@@ -740,15 +772,16 @@ def _city() -> dict:
     k = {}
     for q in range(len(ys) - 1):
         a, b, xa, xb = ys[q], ys[q + 1], ex[q], ex[q + 1]
-        kit = k.setdefault(_city_key(-20.0, (a + b) / 2), Kit())
-        kit.quad([(xa, a, -0.6), (xb, b, -0.6), (xb, b, QUAY_Z), (xa, a, QUAY_Z)], (0.33, 0.275, 0.21), [(a + 616, 0, -0.6), (b + 616, 0, -0.6), (b + 616, 0, QUAY_Z), (a + 616, 0, QUAY_Z)], "quay")
-        for w0, w1 in ((0, 3), (3, 6), (6, 9)):
-            kit.quad([(xa - w0, a, QUAY_Z), (xb - w0, b, QUAY_Z), (xb - w1, b, QUAY_Z), (xa - w1, a, QUAY_Z)], (0.43, 0.375, 0.30), [(-w0, a, 4), (-w0, b, 4), (-w1, b, 4), (-w1, a, 4)], "planks")
-        kit.quad([(xa + 0.12, a, QUAY_Z - 0.05), (xb + 0.12, b, QUAY_Z - 0.05), (xb + 0.12, b, QUAY_Z + 0.22), (xa + 0.12, a, QUAY_Z + 0.22)], (0.36, 0.29, 0.21), [(a, 0, 7), (b, 0, 7), (b, 0.2, 7), (a, 0.2, 7)], "planks")
-        kit.quad([(xa + 0.12, a, QUAY_Z + 0.22), (xb + 0.12, b, QUAY_Z + 0.22), (xb - 0.22, b, QUAY_Z + 0.22), (xa - 0.22, a, QUAY_Z + 0.22)], (0.42, 0.35, 0.26), [(a, 0, 7), (b, 0, 7), (b, 0.2, 7), (a, 0.2, 7)], "planks")
-        kit.add(beam((xa + 0.22, a, -0.6), (xa + 0.22, a, QUAY_Z + (0.55 if q % 4 == 0 else 0.05)), 0.17, (0.23, 0.185, 0.14), k=7, seed=q))
-        if q % 6 == 3:                                                               # bollards
-            kit.add(beam((xa - 0.8, a, QUAY_Z), (xa - 0.8, a, QUAY_Z + 0.75), 0.17, (0.27, 0.21, 0.15), 0.21, 8, seed=q))
+        for kit in [k.setdefault(w, Kit()) for w in {_city_key(-20.0, (a + b) / 2), _city_key(-20.0, (a + b) / 2 - 3.0)}]:      # a bay more than its own: see ``_parts``
+            kit.quad([(xa, a, -0.6), (xb, b, -0.6), (xb, b, QUAY_Z), (xa, a, QUAY_Z)], (0.33, 0.275, 0.21), [(a + 616, 0, -0.6), (b + 616, 0, -0.6), (b + 616, 0, QUAY_Z), (a + 616, 0, QUAY_Z)], "quay")
+            for w0, w1 in ((0, 3), (3, 6), (6, 9)):
+                kit.quad([(xa - w0, a, QUAY_Z), (xb - w0, b, QUAY_Z), (xb - w1, b, QUAY_Z), (xa - w1, a, QUAY_Z)], (0.43, 0.375, 0.30), [(-w0, a, 4), (-w0, b, 4), (-w1, b, 4), (-w1, a, 4)], "planks")
+            kit.quad([(xa + 0.12, a, QUAY_Z - 0.05), (xb + 0.12, b, QUAY_Z - 0.05), (xb + 0.12, b, QUAY_Z + 0.22), (xa + 0.12, a, QUAY_Z + 0.22)], (0.36, 0.29, 0.21), [(a, 0, 7), (b, 0, 7), (b, 0.2, 7), (a, 0.2, 7)], "planks")
+            kit.quad([(xa + 0.12, a, QUAY_Z + 0.22), (xb + 0.12, b, QUAY_Z + 0.22), (xb - 0.22, b, QUAY_Z + 0.22), (xa - 0.22, a, QUAY_Z + 0.22)], (0.42, 0.35, 0.26), [(a, 0, 7), (b, 0, 7), (b, 0.2, 7), (a, 0.2, 7)], "planks")
+            h, dx, dy = np.random.default_rng(q).uniform(-1, 1, 3)
+            kit.add(beam((xa + 0.26 + 0.04 * dx, a + 0.3 * dy, -0.6), (xa + 0.20, a + 0.4 * dy + 0.12 * dx, QUAY_Z + (0.62 if q % 4 == 0 else 0.0) + 0.22 * h), 0.155 + 0.03 * dy, np.array((0.21, 0.175, 0.135)) * (1 + 0.25 * h), 0.14 + 0.03 * dy, k=9, seed=q))
+            if q % 6 == 3:                                                               # bollards
+                kit.add(beam((xa - 0.8, a, QUAY_Z), (xa - 0.8, a, QUAY_Z + 0.75), 0.17, (0.27, 0.21, 0.15), 0.21, 8, seed=q))
     for key, kit in k.items():
         cells[key].append(kit.mesh())
     # things that stand on it, in heaps, with room to walk between
@@ -760,7 +793,7 @@ def _city() -> dict:
             what, at, tn = rng.random(), (x - row, y + rng.uniform(-3, 3)), rng.uniform(-12, 12) + 90
             z = QUAY_Z if row < 8.8 else None
             if what < 0.26:
-                put(stack(rng.uniform(5, 8), rng.uniform(1.8, 3), rng.uniform(0.8, 2.3), int(rng.integers(99))), *at, z, tn)
+                put(stack(rng.uniform(5, 8), rng.uniform(1.8, 3), rng.uniform(0.8, 2.3) if row > 11 or not -92 < y < -46 else 0.7, int(rng.integers(99))), *at, z, tn)      # low where the film's camera looks over them
             elif what < 0.36:
                 put(stack(rng.uniform(6, 9), 2.6, 1.3, int(rng.integers(99)), True), *at, z, tn)
             elif what < 0.62:
@@ -786,7 +819,10 @@ def _city() -> dict:
                 a, b = ln * (q / n - 0.5), ln * ((q + 1) / n - 0.5)
                 e = (sx if ax == 0 else sy) / 2
                 pts = [(a, 0.0, 1.3), (b, 0.0, 1.3), (b, top + 0.9, 0), (a, top + 0.9, 0)]
+                pts = [(t + (np.sign(t) * o if abs(t) > ln / 2 - 0.01 else 0), z, o) for t, z, o in pts]             # the corners meet
                 k.quad([((x + sg * (e + o), y + t, z) if ax == 0 else (x + t, y + sg * (e + o), z)) for t, z, o in pts], STONE, [(t, wall_code(90, 0, 60, 41 + q), z + 3) for t, z, o in pts], "wall")
+        for sg in (-1, 1):                                                             # a coping, which tells the garden's wall from the one behind it
+            k.add(block((0.8, sy + 0.8, 0.24), (x + sg * sx / 2, y, top + 0.86), np.array(STONE) * 1.25, "plain"), block((sx + 0.8, 0.8, 0.24), (x, y + sg * sy / 2, top + 0.86), np.array(STONE) * 1.25, "plain"))
         n = 12
         for i in range(n):
             for j in range(n):
@@ -794,7 +830,7 @@ def _city() -> dict:
                 k.quad(p, (0.70 if sx < 60 else 0.0, 0.5, 0.35 if sx < 60 else 1.0), p, "rock")
     cells[_city_key(cx, cy)].append(k.mesh())
     for _ in range(16):
-        put(tree(rng, (0, 0, 0), rng.uniform(4, 7), "oak"), rng.uniform(-84, -64), rng.uniform(16, 122), 4.6)
+        put(tree(rng, (0, 0, 0), rng.uniform(4, 7), "oak"), rng.uniform(CASTLE[0] + 102.5, -59.5), rng.uniform(16, 122), 4.6)
     # houses: gables to the water, in rows that follow the quay
     for row in range(17):
         y = 0.0 if row < 15 else 150.0
@@ -863,7 +899,7 @@ def _soder_high(d, x, y):
     e = d + 10 * (noise(x / 26, y / 26, 41, 3.0) - 0.5) * steep * ease(0, 5, d) + 4 * (noise(x / 9, y / 9 + 0.03 * d, 42, 2.0) - 0.5) * steep * ease(1, 6, d)
     e = e - 7 * steep * ease(0.56, 0.75, noise(x / 38, 0.7, 50, 2.0)) * ease(1, 7, d)       # clefts that run back into it
     foot = np.where(d < 0, 0.9 * d, 2.8 * ease(0, 6, d) * (0.6 + 0.8 * noise(x / 5, y / 5, 43, 2.0)))
-    face = 0.84 * ease(4.5, 17, e) + 0.16 * ease(14, 75, e)
+    face = 0.86 * ease(4.0, 14.5, e) + 0.14 * ease(13, 75, e)
     gentle = ease(0, 130, d)
     z = foot + (top - 2.8) * (face * steep + gentle * (1 - steep))
     # ledges: the face climbs in steps of uneven height, each with its own reach
@@ -875,23 +911,33 @@ def _soder_high(d, x, y):
     return z + (2.6 * (noise(x / 17, y / 17, 45, 3.0) - 0.5) + 9 * (noise(x / 130, y / 130, 46, 2.0) - 0.5)) * ease(12, 60, d)
 
 
-def _soder_carved(g, u, steep):
-    """Push the face out and in by blocks, so that it has edges and overhangs."""
+def _soder_carved(g, u, d):
+    """Set the rows evenly up the face, then push it out and in by blocks, so that it has edges and overhangs."""
+    g = g.copy()
+    a, b = int(np.searchsorted(d[0], 3.0)), int(np.searchsorted(d[0], 23.0))
+    for q in range(len(g)):
+        p = g[q, a:b + 1]
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+        w = np.linspace(0, s[-1], len(s))
+        g[q, a:b + 1] = np.stack([np.interp(w, s, p[:, c]) for c in range(3)], 1)
     x, y, z = g[..., 0], g[..., 1], g[..., 2]
-    a, h = x + 0.25 * z + 2.2 * noise(x / 9, z / 9, 55, 2.0), z - 0.16 * x + 2.2 * noise(x / 9, z / 9, 56, 2.0)
-    out = 3.0 * (_blocks(a, h, 5.2, 57) - 0.5) + 1.7 * (_blocks(a + 0.3 * h, h, 2.5, 61) - 0.5) + 1.6 * (noise(a / 4, h / 4, 58, 3.0) - 0.5)
-    return g + np.dstack([u[:, None, 0] * 0 - u[:, None, 0] * 1.0, -u[:, None, 1], 0 * u[:, None, 0]]) * (out * steep)[..., None]
+    r = np.arange(g.shape[1])[None]
+    steep = ease(9, 20, _cliff_top(x)) * ease(a, a + 3, r) * (1 - ease(b - 5, b, r))
+    h0 = z - 0.17 * x
+    a_, h = x + 0.22 * z + 1.5 * noise(x / 9, z / 9, 55, 2.0), h0 + 1.5 * noise(x / 9, z / 9, 56, 2.0)
+    out = 2.9 * (_blocks(a_, h, 5.4, 57) - 0.5) + 1.6 * (_blocks(a_ + 0.3 * h, h, 2.6, 61) - 0.5) + 1.2 * (noise(a_ / 3, h / 3, 58, 3.0) - 0.5) + 3.5 * (noise(x / 21, z / 40, 59, 2.0) - 0.5)
+    return g - np.dstack([u[:, :1] * np.ones_like(x), u[:, 1:] * np.ones_like(x), 0 * x]) * (out * steep)[..., None]
 
 
 @lru_cache(maxsize=1)
 def soder_land() -> Land:
     shore = np.array(SODER, float)
     back = shore + [0, -420]
-    rows = np.r_[-5, -1.5, 0, 0.8, 1.8, 3, 4.2, 5.2, np.arange(6, 18.6, 0.6), 19.4, 20.6, 22, 24, 27, 31, 38, 50, 70]
+    rows = np.r_[-5, -1.5, 0, 0.8, 1.8, 3, 4.2, 5.2, np.arange(6, 17.1, 0.4), 17.7, 18.6, 19.6, 21, 23, 25, 28, 32, 38, 50, 70]
     return Land(shore, back, _soder_high, 1.7, (-90, 1080, 7), rows, 5, False, 9.0, 31,
                 grass=lambda x, y, z, flat, d: flat * ease(2.0, 4.0, z) * (0.42 + 0.58 * ease(18, 45, d)) + 0.9 * ease(4, 9, z) * (noise(x / 9, z / 5, 47, 2.0) - 0.40) * (1 - ease(20, 40, d)),
                 bare=lambda x, y, z, d: -ease(9, 20, _cliff_top(x)) * ease(1.0, 3.5, z) * (1 - ease(17, 34, d)),
-                carve=lambda g, u, d: _soder_carved(g, u, ease(9, 20, _cliff_top(g[..., 0])) * ease(3.5, 7, d) * (1 - ease(16, 23, d)) * ease(2.0, 5.0, g[..., 2])))
+                carve=_soder_carved)
 
 
 SODER_CUTS = (-560, -250, -60, 120, 300, 480, 660, 850, 1080, 1320, 1700, 2300, 3000)
@@ -921,7 +967,7 @@ def _soder() -> dict:
                 continue
             px, py = off(x + rng.uniform(-5, 5), d if not low else 0.7 * d)
             red = rng.random() < 0.3
-            col = np.array((0.235, 0.092, 0.066) if red else LOGS) * rng.uniform(0.85, 1.35)
+            col = np.array((0.175, 0.078, 0.058) if red else LOGS) * rng.uniform(0.85, 1.35)
             put(house(rng.uniform(7, 12), rng.uniform(4.8, 6.4), rng.uniform(2.7, 4.4), int(rng.integers(999)), "logs", col, "shingles", chimneys=1, below=3.0), px, py, land.at(px, py) - 0.1, rng.uniform(-25, 25) + 90 * (rng.random() < 0.4))
     # the sheds at the shore where ships were loaded (Tranbodarna), with jetties
     for x in np.arange(-190, 60, 13.0):
@@ -946,7 +992,7 @@ def _soder() -> dict:
             if land.at(*off(x, d + 1.2)) - land.at(*off(x, d - 0.4)) < 1.8 or d > 27:         # level enough to root
                 break
         small = d < 19 or rng.random() < 0.6
-        put(tree(rng, (0, 0, -0.25), rng.uniform(0.9, 2.2) if small else rng.uniform(2.5, 5.5), "bush" if small else str(rng.choice(["birch", "pine"])), 1), px, py)
+        put(tree(rng, (0, 0, -0.25), rng.uniform(0.9, 2.2) if small else rng.uniform(2.5, 5.5), "bush" if small else str(rng.choice(["birch", "pine"])), 0 if small else 1), px, py)
     fallen = []
     for x in np.r_[rng.uniform(40, 880, 230), rng.uniform(1120, 1650, 50)]:               # blocks that have come down, lying at the foot
         px, py = off(x, rng.uniform(-0.8, 6.0))
@@ -1038,7 +1084,7 @@ def _isles() -> dict:
                 continue
             spots.append((x, y, 1))
             if q < houses:
-                m = house(rng.uniform(7, 13), rng.uniform(5, 6.5), rng.uniform(2.7, 4.2), int(rng.integers(999)), "logs", np.array(LOGS if rng.random() < 0.7 else (0.235, 0.092, 0.066)) * rng.uniform(0.8, 1.3), "shingles", chimneys=1, below=2.0)
+                m = house(rng.uniform(7, 13), rng.uniform(5, 6.5), rng.uniform(2.7, 4.2), int(rng.integers(999)), "logs", np.array(LOGS if rng.random() < 0.7 else (0.175, 0.078, 0.058)) * rng.uniform(0.8, 1.3), "shingles", chimneys=1, below=2.0)
                 cells.setdefault(at(x, y), []).append(m.moved(rotation(rng.uniform(0, 180)), (x, y, z)))
             else:
                 cells.setdefault(at(x, y), []).append(tree(rng, (x, y, z - 0.15), rng.uniform(*tall), str(rng.choice(kinds)), fine))
@@ -1049,15 +1095,15 @@ def _isles() -> dict:
             x, y = land.p[i] + land.u[i] * d0
             z = land.at(x, y)
             if q < n and z > 1.5:
-                cells.setdefault(at(x, y), []).append(tree(rng, (x, y, z - 0.15), rng.uniform(0.7, 2.4), "bush", 1))
+                cells.setdefault(at(x, y), []).append(tree(rng, (x, y, z - 0.15), rng.uniform(0.7, 2.4), "bush", 1 if name[0] != "l" else 0))
             elif q >= n and z > -0.3:
                 r = min(1.3, 0.18 + rng.exponential(0.25))
                 cells.setdefault(at(x, y), []).append(grounded(boulder(rng, r).moved(None, (x, y, z + 0.1 * r))))
         out[name] = {k: Kit().add(*v).mesh() for k, v in cells.items()}
-    grown("beckholmen", beckholmen(), 34, ["birch", "pine", "pine", "oak"], 3, 5, tall=(5, 11), lo=11, fine=2)
-    grown("kastellholmen", kastellholmen(), 26, ["birch", "pine", "oak"], 1, 6, tall=(5, 11), lo=12)
-    grown("lustholmen", lustholmen(), 90, ["oak", "oak", "birch", "pine"], 5, 7, 1, tall=(8, 15), key=lambda x, y: 0 if y > 60 else 1 if y > -120 else 2, lo=9, lines=[(1, 60), (1, -120)])
-    grown("blasieholmen", blasieholmen(), 40, ["birch", "oak"], 44, 8, 1, tall=(6, 11), lo=30, avoid=lambda x, y: x > 205 and 235 < y < 470 or x > 185 and 325 < y < 420, key=lambda x, y: 0 if y < 480 else 1, lines=[(1, 480)])
+    grown("beckholmen", beckholmen(), 34, ["birch", "pine", "pine", "oak"], 3, 5, 1, tall=(5, 11), lo=11)
+    grown("kastellholmen", kastellholmen(), 26, ["birch", "pine", "oak"], 1, 6, 1, tall=(5, 11), lo=12)
+    grown("lustholmen", lustholmen(), 90, ["oak", "oak", "birch", "pine"], 5, 7, 0, tall=(8, 15), key=lambda x, y: 0 if y > 60 else 1 if y > -120 else 2, lo=9, lines=[(1, 60), (1, -120)])
+    grown("blasieholmen", blasieholmen(), 40, ["birch", "oak"], 44, 8, 0, tall=(6, 11), lo=30, avoid=lambda x, y: x > 205 and 235 < y < 470 or x > 185 and 325 < y < 420, key=lambda x, y: 0 if y < 480 else 1, lines=[(1, 480)])
     grown("djurgarden", djurgarden(), 250, ["oak", "oak", "oak", "birch", "pine", "spruce"], 9, 9, 0, lambda x, y: int(np.searchsorted([1150, 1500, 1950, 2500], x)), (10, 19), 14, lines=[(0, q) for q in (1150, 1500, 1950, 2500)])
     return out
 
@@ -1700,7 +1746,7 @@ def boat(kind: str = "row", seed: int = 0, stroke: float = 0.15) -> Mesh:
     k.add(surface(np.stack([np.stack([b_[:, 0], -b_[:, 1], 0 * b_[:, 0] - 0.05], 1), np.stack([b_[:, 0], b_[:, 1], 0 * b_[:, 0] - 0.05], 1)], 1), c * 0.8, 0.02))
     wood = np.array((0.36, 0.28, 0.185))
 
-    def sits(x, y, who, turn, pose="sit", fine=True, base=-0.09):
+    def sits(x, y, who, turn, pose="sit", fine=False, base=-0.09):
         body, _ = person(rng, who, pose, fine=fine)
         k.add(body.moved(rotation(turn), (x, y, base)))
     if kind == "row":
@@ -1708,7 +1754,7 @@ def boat(kind: str = "row", seed: int = 0, stroke: float = 0.15) -> Mesh:
         swing, lift = math.cos(g), max(0.0, math.sin(g))                                      # the blade goes aft in the water and comes back over it
         for x in (-0.113 * L, 0.113 * L):
             body, _ = person(np.random.default_rng(int(rng.integers(1 << 30))), "worker", "armless", fine=True)
-            legs, _ = person(np.random.default_rng(int(rng.integers(1 << 30))), "worker", "sit", fine=True)
+            legs, _ = person(np.random.default_rng(int(rng.integers(1 << 30))), "worker", "sit", fine=False)
             keep = legs.v[legs.f].mean(1)[:, 2] < 0.62                                          # seated legs under a body that leans into the stroke
             legs = Mesh(legs.v, legs.f[keep], legs.n, legs.c, legs.s, legs.o, legs.m)
             keep = body.v[body.f].mean(1)[:, 2] > 0.86
@@ -2281,11 +2327,12 @@ def _yard_still(begun: bool = False) -> Mesh:
         for a in np.linspace(0, 6.28, 6)[:-1]:
             k.add(beam((x + 0.6 * np.cos(a), y + 0.6 * np.sin(a), 0.05), (x, y, 0.35), 0.07, (0.10, 0.08, 0.07), k=5))
     cs = [person(np.random.default_rng(900 + q), "worker" if q % 5 else "man", "stand" if q % 3 else "point")[0].moved(rotation(tn), (x, y, z)) for q, (x, y, z, tn) in enumerate(_YARD_FOLK) if not begun or z == 0]
-    chips = rng.uniform(-1, 1, (900, 2)) * [34, 17] + [4, 0]
-    a = rng.uniform(0, 6.28, 900)
-    r = rng.uniform(0.05, 0.16, 900)
-    v = np.stack([np.stack([chips[:, 0] + r * np.cos(a + q), chips[:, 1] + r * np.sin(a + q), np.full(900, 0.05) + 0.04 * q], 1) for q in (0, 2.4, 3.2)], 1).reshape(-1, 3)
-    k.add(Mesh(v, np.arange(2700).reshape(900, 3), np.tile([0, 0, 1.0], (2700, 1)), np.repeat(np.array((0.62, 0.50, 0.33)) * rng.uniform(0.7, 1.15, (900, 1)), 3, 0), np.zeros(2700)))
+    n = 2600                                                                          # chips, thickest where the axes are at work
+    spots = np.array([(-14.5, 12.4), (30.5, 11.2), (24.4, 12.0), (20.3, -10.5), (2.0, 9.5), (6.0, -9.5), (-8.0, -10.0)])
+    chips = np.where(rng.random((n, 1)) < 0.45, rng.uniform(-1, 1, (n, 2)) * [34, 17] + [4, 0], spots[rng.integers(len(spots), size=n)] + rng.normal(0, 1.5, (n, 2)))
+    a, r = rng.uniform(0, 6.28, n), rng.uniform(0.018, 0.050, n) * np.where(rng.random(n) < 0.12, 1.8, 1.0)
+    v = np.stack([np.stack([chips[:, 0] + r * np.cos(a + q), chips[:, 1] + r * np.sin(a + q), np.full(n, 0.03) + 0.35 * r * q], 1) for q in (0, 2.4, 3.2)], 1).reshape(-1, 3)
+    k.add(Mesh(v, np.arange(3 * n).reshape(n, 3), np.tile([0, 0, 1.0], (3 * n, 1)), np.repeat(np.array((0.50, 0.40, 0.265)) * rng.uniform(0.55, 1.1, (n, 1)), 3, 0), np.zeros(3 * n)))
     return k.add(*cs).mesh()
 
 

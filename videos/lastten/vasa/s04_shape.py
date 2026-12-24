@@ -192,9 +192,9 @@ class Water(Sheet):
             air = poly([[-7.6, self.y + 4.4, 0], [7.6, self.y + 4.4, 0], [7.6, self.y, 0], [-7.6, self.y, 0]], "#000000")      # light over the water
             air.fill_rgbas = np.array([[0.16, 0.30, 0.38, 0.0], [0.17, 0.31, 0.39, 0.10], [0.25, 0.42, 0.50, 0.42]])
             air.sheen_direction = DOWN
-            motes = VMobject(fill_color="#BFE6F0", fill_opacity=0.30, stroke_width=0)             # specks that drift in the water: it is never still
+            motes = VMobject(fill_color="#BFE6F0", fill_opacity=0.38, stroke_width=0)             # specks that drift in the water: it is never still
             q, wide = self.MOTES, 15.4
-            motes.points = specks(np.c_[(q[:, 0] * wide + (0.10 + 0.10 * q[:, 2]) * t) % wide - wide / 2, self.y - 0.4 - 3.2 * q[:, 1] + 0.10 * np.sin(0.5 * t + 9 * q[:, 2]), 0 * q[:, 0]], 0.021)
+            motes.points = specks(np.c_[(q[:, 0] * wide + (0.10 + 0.10 * q[:, 2]) * t) % wide - wide / 2, self.y - 0.4 - 3.2 * q[:, 1] + 0.10 * np.sin(0.5 * t + 9 * q[:, 2]), 0 * q[:, 0]], 0.026)
             drawn = [air, a, b, rays, motes]
         else:
             near = self.wave(x, t)
@@ -268,7 +268,7 @@ class Rig(VGroup):
                 if x >= 1:
                     del self.moves[k]
             if self.free:
-                self.speed += np.degrees(-self.stiff * lever(self.heel, self.kg)) * h - self.damp * self.speed * h
+                self.speed += np.degrees(-self.stiff * lever(self.heel, self.kg)) * h - (self.damp + 0.25 * max(0.0, self.heel - 75)) * self.speed * h     # on her side the sea holds her
                 self.heel += self.speed * h
             else:
                 self.heel = self.lean + self.rock * np.sin(1.25 * self.time)
@@ -365,13 +365,16 @@ class Rig(VGroup):
             rights = (px - wx) * np.sign(self.heel or 1) < 0
             y0, y1 = min(wy - self.long, py) + 0.05, max(py + self.long, wy) - 0.05
             out.append(poly([[wx, y0, 0], [px, y0, 0], [px, y1, 0], [wx, y1, 0]], PUSH if rights else RED, (0.30 if rights else 0.50) * self.gap))
+        dots = []
         for at, up, col, k in ((self.w, False, AMBER, self.weight), (self.p, True, PUSH, self.push)):
             if k > 0:
                 a = A.arrow(at, up, col, max(0.40, self.long * k), 0.18)
                 a[2].scale(1.25 * min(1, 2 * k))
                 a[2].set_stroke("#0B0E14", 3)
                 a[:2].set_opacity(min(1, max(0, 2.5 * k - 0.4)))
-                out.append(a)
+                dots.append(a[2])
+                out += [a[0], a[1]]
+        out += dots                                                 # when the two are in line, neither point hides behind the other's arrow
         if self.turn != 0:                                          # which way the pair turns her: a bent arrow over her deck
             back = self.turn > 0
             c, mid = self.hull.place((0, PIVOT)), 90 + self.heel
@@ -653,7 +656,7 @@ class Shape(StoryScene):
             rig.to(max(1.2, vo.until(say(vo, "the same two", "还是这两个力")) - 0.6), kg=8.5)
             self.wait(max(0.6, vo.until(say(vo, "the same two", "还是这两个力")) - 0.2))
             rig.to(0.45, turn=-1.0, wind=0.0)
-            self.wait(0.4)
+            self.wait(max(0.4, vo.until(say(vo, "turn her over", "却会把船压翻")) - 0.9))
             self.mark("hit:timber")
             rig.to(0.6, tw=0.0, tp=0.0)
             rig.let_go(0.30, 0.25)
@@ -670,7 +673,7 @@ class Shape(StoryScene):
         rig.hull = Hull((-2.3, WATER), guns=True, ports=True)
         rig.hold()
         rig.moves.clear()
-        rig.lean, rig.heel, rig.shown, rig.kg, rig.long, rig.rock = 0.0, 0.0, 0.0, 5.9, 0.58, 0.0
+        rig.lean, rig.heel, rig.shown, rig.kg, rig.long, rig.rock = 0.0, 0.0, 0.0, 5.9, 0.66, 0.0
         rig.labels, rig.x = None, -2.3
         rig.redraw()
         assert 0.02 < lever(8, 5.9) < 0.09                                 # a hair, and still on the side that rights her
@@ -678,7 +681,7 @@ class Shape(StoryScene):
         with self.voiceover("In the Vasa the weight sat too high, and very little was left to bring her back. <bookmark mark='a'/>All her guns together were only about a twentieth "
                             "of it. <bookmark mark='b'/>The trouble was the ship herself. Above the water, she was too tall and too heavily built. Below it, she was too small.") as vo:
             rig.to(0.5, shown=1.0)
-            who = T("Vasa", "瓦萨号", 40, "#E3B684", bold=True).move_to([-2.3, -3.40, 0])
+            who = T("Vasa", "瓦萨号", 40, "#E3B684", bold=True).move_to([-0.15, -2.75, 0], aligned_edge=LEFT)
             self.play(FadeIn(who), run_time=0.4)
             rig.to(0.6, weight=1.0, push=1.0)
             rig.to(2.0, lean=8.0)
@@ -705,8 +708,8 @@ class Shape(StoryScene):
             x = 1.55
             tall = VGroup(Line([x, WATER + 0.12, 0], [x, WATER + 6.4 * UNIT - 0.05, 0]), Line([x - 0.16, WATER + 0.12, 0], [x + 0.16, WATER + 0.12, 0]),
                           Line([x - 0.16, WATER + 6.4 * UNIT - 0.05, 0], [x + 0.16, WATER + 6.4 * UNIT - 0.05, 0])).set_stroke(RED, 6)
-            big = 80 if ZH else 60
-            t1, t2 = T("too tall", "太高", big, bold=True).move_to([2.15, 1.75, 0], aligned_edge=LEFT), T("too heavy", "太重", big, bold=True).move_to([2.15, 0.65, 0], aligned_edge=LEFT)
+            big, up = (74, 0.12) if ZH else (60, 0.0)
+            t1, t2 = T("too tall", "太高", big, bold=True).move_to([2.15, 1.75 + up, 0], aligned_edge=LEFT), T("too heavy", "太重", big, bold=True).move_to([2.15, 0.65 - up, 0], aligned_edge=LEFT)
             self.play(Create(tall), run_time=0.6)
             self.wait(max(0.05, vo.until(say(vo, "too tall", "太高")) - 0.1))
             self.play(FadeIn(t1, shift=RIGHT * 0.15), run_time=0.4)
@@ -888,7 +891,7 @@ class Shape(StoryScene):
             plus = T("+ 42 cm", "+42 厘米", 72, AMBER, bold=True).move_to([cx, 1.25, 0])
             self.play(FadeIn(plus, shift=UP * 0.1), FadeIn(more), run_time=0.45)
             self.play(FadeIn(rule[0]), run_time=0.3)
-            self.play(LaggedStart(*[FadeIn(t) for t in rule[1:]], lag_ratio=0.05), run_time=1.1)
+            self.play(LaggedStart(*[FadeIn(t) for t in rule[1:]], lag_ratio=0.05), run_time=0.8)
             vo.wait_until("b")
             rig.to(0.5, strip=0.0)
             vasa = T("Vasa", "瓦萨号", 44, "#D9A871", bold=True).move_to([cx, -1.55, 0])

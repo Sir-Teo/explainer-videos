@@ -1,7 +1,7 @@
-from manim import Group, ImageMobject
+from manim import Group, ImageMobject, ManimColor, interpolate_color
 
 from videos.lastten.vasa.common import *
-from videos.lastten.vasa.s02_thirty import Afloat, Tracks, alive, dusk, quay
+from videos.lastten.vasa.s02_thirty import Afloat, Tracks, after, alive, dusk, in_view, quay, when, whole_view
 
 SILL = 5.84                                             # metres above the keel: the lower edge of the lowest gunports
 
@@ -9,9 +9,10 @@ SILL = 5.84                                             # metres above the keel:
 class Loading(Afloat):
     """The ship taking in stone: ``stones`` (how many lie in her), ``kg`` and ``lower`` follow it."""
 
-    def __init__(self, at=(0.0, -0.35), stones=0.0, back=True, mast=5.0, kg=7.0):
+    def __init__(self, at=(0.0, -0.35), stones=0.0, back=True, mast=5.0, kg=6.2, lower=0.0):
         self.ready = False
         super().__init__(at, 0.5, stones=112, crew=False, back=back, mast=mast, swing=0.3, stones_in=stones, kg=kg)
+        self.at_first["lower"] = lower
         self.pull = A.arrow([0, 0, 0], False, AMBER, 1.45, 0.2)
         self.above.add(self.veil("pull", self.pull))
         self.first_place = VGroup(Circle(0.19, stroke_color=AMBER, stroke_width=3, stroke_opacity=0.85), Line(ORIGIN, UP, stroke_color=AMBER, stroke_width=3, stroke_opacity=0.6))
@@ -46,36 +47,47 @@ class Loading(Afloat):
         return self.ship.place((k * (self.ship.half(SILL + 0.27) + 0.04), SILL))
 
 
-class Bay(Tracks):
-    """A corner of the hold: two oak ribs, a beam overhead, and stone packed up to it, one at a time."""
+FLOOR, BEAM = -2.45, 2.75                                # the hold as a drawn page: the top of its lowest timber, and the under side of the beam above
 
-    def __init__(self, x0=1.45, x1=6.35, low=-2.75, top=1.75):
-        self.done = []
+
+def hold_timbers() -> VGroup:
+    """The beam overhead and the heavy timber below, from one edge of the frame to the other."""
+    g = VGroup(D.solid(Rectangle(width=16.4, height=0.62), A.OAK_LIGHT, 1, A.OAK_DARK, 2).move_to([0, BEAM + 0.31, 0]),
+               D.solid(Rectangle(width=16.4, height=2.6), "#3A2618", 1, "#1F130B", 2).move_to([0, FLOOR - 1.3, 0]),
+               D.solid(Rectangle(width=16.4, height=0.16), A.OAK, 1, A.OAK_DARK, 1.5).move_to([0, FLOOR - 0.08, 0]))
+    rng = np.random.default_rng(8)
+    for y in (BEAM + 0.14, BEAM + 0.30, BEAM + 0.47):
+        g.add(Line([-8.2, y, 0], [8.2, y + rng.uniform(-0.05, 0.05), 0], color=A.OAK_DARK, stroke_width=1.6, stroke_opacity=0.55))
+    for y in (FLOOR - 0.78, FLOOR - 1.38):
+        g.add(Line([-8.2, y, 0], [8.2, y, 0], color="#1F130B", stroke_width=3))
+    return g
+
+
+class Bay(Tracks):
+    """A corner of the hold, from a post out to the edge of the frame, and stone packed into it up to the beam, one at a time."""
+
+    def __init__(self, x0=1.55, x1=8.0):
         super().__init__(n=0.0)
-        w = x1 - x0
-        back = D.solid(Rectangle(width=w, height=top - low), "#15100D").move_to([(x0 + x1) / 2, (top + low) / 2, 0])
-        self.add(back)
+        low, top = FLOOR, BEAM
+        self.add(D.solid(Rectangle(width=x1 - x0, height=top - low), "#15100D").move_to([(x0 + x1) / 2, (top + low) / 2, 0]))
         for y in np.arange(low + 0.35, top, 0.55):                                      # the planks behind
             self.add(Line([x0, y, 0], [x1, y, 0], color="#2C1D13", stroke_width=4))
         rng = np.random.default_rng(12)
-        y, r, stones = low + 0.27, 0, []
-        while y < top - 0.18:
-            x = x0 + 0.30 + (0.26 if r % 2 else 0.0)
-            while x < x1 - 0.24:
-                s = A.stone(rng.uniform(0.29, 0.35), int(rng.integers(1000)))
-                stones.append((s.move_to([x + rng.uniform(-0.03, 0.03), y + rng.uniform(-0.03, 0.03), 0]), s.get_center().copy()))
-                x += 0.585
-            y, r = y + 0.485, r + 1
-        self.rest = [(s, [m.points.copy() for m in s]) for s, _ in stones]
-        self.add(*[s for s, _ in stones])
-        for x, a in ((x0, -1), (x1, 1)):
-            self.add(D.solid(Polygon([x - 0.2, low - 0.3, 0], [x + 0.2, low - 0.3, 0], [x + 0.2, top + 0.2, 0], [x - 0.2, top + 0.2, 0]), A.OAK, 1, A.OAK_DARK, 2))
-            self.add(D.solid(Polygon([x - 0.2 * a, top - 1.0, 0], [x - 1.05 * a, top, 0], [x - 0.2 * a, top, 0]), A.OAK, 1, A.OAK_DARK, 2))
-        self.add(D.solid(Rectangle(width=w + 0.9, height=0.46), A.OAK_LIGHT, 1, A.OAK_DARK, 2).move_to([(x0 + x1) / 2, top + 0.2, 0]),
-                 D.solid(Rectangle(width=w + 0.9, height=0.40), A.OAK, 1, A.OAK_DARK, 2).move_to([(x0 + x1) / 2, low - 0.2, 0]))
-        self.add(*[Line([x0 - 0.3, y, 0], [x1 + 0.3, y + 0.01, 0], color=A.OAK_DARK, stroke_width=1.5, stroke_opacity=0.6) for y in (top + 0.12, top + 0.27, low - 0.25)])
+        y, r, stones = low + 0.36, 0, []
+        while y < top - 0.16:
+            x = x0 + 0.36 + (0.31 if r % 2 else 0.0)
+            while x < x1 - 0.2:
+                s = A.stone(rng.uniform(0.34, 0.41), int(rng.integers(1000)))
+                stones.append(s.move_to([x + rng.uniform(-0.03, 0.03), y + rng.uniform(-0.03, 0.03), 0]))
+                x += 0.68
+            y, r = y + 0.565, r + 1
+        self.rest = [(s, [m.points.copy() for m in s]) for s in stones]
+        self.add(*stones)
+        self.add(D.solid(Polygon([x0 - 0.24, low, 0], [x0 + 0.24, low, 0], [x0 + 0.24, top, 0], [x0 - 0.24, top, 0]), A.OAK, 1, A.OAK_DARK, 2),
+                 *[D.solid(Polygon([x0 + 0.24 * a, top - 0.95, 0], [x0 + 1.1 * a, top, 0], [x0 + 0.24 * a, top, 0]), A.OAK, 1, A.OAK_DARK, 2) for a in (-1, 1)],
+                 *[Line([x0 + d, low, 0], [x0 + d + 0.02, top, 0], color=A.OAK_DARK, stroke_width=1.5, stroke_opacity=0.5) for d in (-0.1, 0.08)])
         self.total = len(self.rest)
-        self.seen, self.base = [None] * self.total, int(0.6 * self.total)
+        self.seen, self.base = [None] * self.total, int(0.55 * self.total)
         self.show()
 
     def show(self):
@@ -116,15 +128,20 @@ def lamp_of(h: float) -> Group:
     return g
 
 
-def sway(g, seed=0.0, deg=2.2):
-    """A lantern hanging by its ring: it swings a little, and its light is never quite the same."""
+def sway(g, seed=0.0, deg=2.2, pivot=None):
+    """A lantern hanging by its ring, or from ``pivot``: it swings a little, and its light is never quite the same."""
     g.life, g.was = seed, 0.0
 
     def tick(m, dt):
         m.life += dt
         t = m.life
         a = np.radians(deg) * np.sin(1.35 * t)
-        m.body.rotate(a - m.was, about_point=m.glow.get_center() + UP * 1.6)
+        about = m.glow.get_center() + UP * 1.6 if pivot is None else np.array(pivot, float)
+        m.body.rotate(a - m.was, about_point=about)
+        if pivot is not None:
+            d = m.glow.get_center() - about
+            c, z = np.cos(a - m.was), np.sin(a - m.was)
+            m.glow.move_to(about + np.array([c * d[0] - z * d[1], z * d[0] + c * d[1], 0]))
         m.was = a
         m.glow.set_opacity(0.90 + 0.06 * np.sin(5.1 * t) * np.sin(2.3 * t) + 0.04 * np.sin(8.7 * t))
     g.add_updater(tick)
@@ -194,7 +211,7 @@ class Stone(StoryScene):
         self.film(None, dissolve=0.8)
         self.level()
         self._pushing = False
-        ship = Loading(stones=8)
+        ship = Loading(stones=8, lower=-0.40)
         ship.at_first["pull"] = 1.0
         ship.show()
         self.play(FadeIn(ship), run_time=0.8)
@@ -204,42 +221,46 @@ class Stone(StoryScene):
         with self.voiceover("Stone in the bottom of a ship brings that point of weight lower. A hundred and twenty tons of it went into the Vasa. <bookmark mark='a'/>The crew did "
                             "not believe that so much would fit. So her master, Jöran Matsson, went down with a light and packed it in himself.") as vo:
             a, end = vo.mark_time("a"), vo.duration
-            ship.go("stones_in", 104, 0.86 * a, 0.1, linear).go("kg", 5.0, 0.62 * a, 0.16 * a).go("from", 1.0, 0.8, 0.25 * a)
+            ship.go("stones_in", 104, 0.86 * a, 0.1, linear).go("kg", 5.3, 0.62 * a, 0.16 * a).go("lower", 0.0, 0.75 * a, 0.12 * a).go("from", 1.0, 0.8, 0.25 * a)
             line = Line([0.3, 0.9, 0], [3.4, 1.2, 0], color=AMBER, stroke_width=2.5, stroke_opacity=0.7)
             line.add_updater(lambda m: m.put_start_and_end_on(ship.ship.weight() + RIGHT * 0.22 + UP * 0.03, what.get_left() + LEFT * 0.12))
             self.play(FadeIn(what), FadeIn(line), FadeIn(note), run_time=0.6)
-            self.wait(max(0.05, 0.55 * a - vo.elapsed()))
+            self.wait(max(0.05, when(vo, "A hundred and twenty", "装进了一百") - 0.15 - vo.elapsed()))
             self.play(FadeIn(tons, shift=UP * 0.15), run_time=0.5)
-            self.wait(max(0.05, vo.until("a") - 0.55))
+            self.wait(max(0.05, vo.until("a") - 0.75))
             line.clear_updaters()
             self.hush(0.80, shot=shots.hold, start=4.0)
-            self.sweep(run_time=0.55)
-            self._pushing = False
-            bay = Bay()
+            timbers, bay = hold_timbers(), Bay()
             bay.go("n", bay.base, 0.02)
             bay.t += 0.1
             bay.show()
-            crew = VGroup(A.person("sailor", 3, 2.8, 1), A.person("old", 1, 3.0, 1), A.person("sailor", 2, 2.8, 1))
-            for p, x in zip(crew, (-5.6, -3.35, -1.1)):
-                p.move_to([x, -2.75, 0], aligned_edge=DOWN)
+            self.sweep(run_time=0.7, extra=[FadeIn(timbers), FadeIn(bay)])
+            self._pushing = False
+            crew = VGroup(A.person("sailor", 3, 3.2, 1), A.person("old", 1, 3.5, 1), A.person("sailor", 2, 3.2, 1))
+            for p, x in zip(crew, (-5.75, -3.2, -0.65)):
+                p.move_to([x, FLOOR, 0], aligned_edge=DOWN)
             vo.wait_until("a")
-            self.play(FadeIn(bay), LaggedStart(*[FadeIn(p, shift=UP * 0.15) for p in crew], lag_ratio=0.25), run_time=0.9)
+            self.play(LaggedStart(*[FadeIn(p, shift=UP * 0.15) for p in crew], lag_ratio=0.25), run_time=0.8)
             for k, p in enumerate(crew):
-                alive(p, 1 + k)
-            self.wait(max(0.05, a + 0.35 * (end - a) - vo.elapsed()))
-            man = A.person("master", 0, 4.3, 1).move_to([-4.0, -2.35, 0], aligned_edge=DOWN)
-            name = T("Jöran Matsson", "约兰·马特松", 34, INK, bold=True).move_to([-4.0, -2.85, 0])
-            rank = T("the ship's master", "航海长", 26, SOFT).next_to(name, DOWN, buff=0.14)
-            lamp = lamp_of(1.35).move_to([-0.55, 0.25, 0])
+                alive(p, 1 + k, 0.012)
+            self.wait(max(0.05, when(vo, "So her master", "于是航海长") - 0.1 - vo.elapsed()))
+            man = A.person("master", 0, 4.6, 1).move_to([-4.3, FLOOR, 0], aligned_edge=DOWN)
+            name = T("Jöran Matsson", "约兰·马特松", 36, INK, bold=True).move_to([-4.3, FLOOR - 0.47, 0])
+            rank = T("the ship's master", "航海长", 28, "#D8CDBB").move_to([-4.3, FLOOR - 1.08, 0])
+            hook = [-0.75, BEAM, 0]
+            lamp = lamp_of(1.5).move_to([-0.75, 0.55, 0])
+            rope = Line(hook, lamp.body.get_top() + DOWN * 0.03, color="#C8B48E", stroke_width=4)
+            lamp.body.add(rope)
             for p in crew:
                 p.clear_updaters()
             self.play(FadeOut(crew), run_time=0.35)
-            self.play(FadeIn(man, shift=RIGHT * 0.3), FadeIn(name), FadeIn(rank), run_time=0.5)
-            alive(man, 2)
-            self.wait(max(0.05, a + 0.68 * (end - a) - vo.elapsed()))
-            self.play(FadeIn(lamp, shift=RIGHT * 0.25), run_time=0.5)
-            sway(lamp)
-            bay.go("n", bay.total + 2, 0.20 * (end - a) + 1.6, 0.05, linear)
+            self.play(FadeIn(man, shift=DOWN * 0.3), FadeIn(name), FadeIn(rank), run_time=0.5)
+            alive(man, 2, 0.012)
+            self.wait(max(0.05, when(vo, "with a light", "提着灯") - 0.25 - vo.elapsed()))
+            self.play(FadeIn(lamp), run_time=0.5)
+            sway(lamp, pivot=hook)
+            pack = when(vo, "and packed it", "亲手把石头")
+            bay.go("n", bay.total + 2, max(1.0, end - pack) + 1.0, max(0.02, pack - vo.elapsed()), linear)
         self.wait(1.3)
         self.film(None, dissolve=0.8)
         self.sweep(run_time=0.7)
@@ -248,12 +269,13 @@ class Stone(StoryScene):
         self.mark("rig:off")
         self.mark("music:reckoning")
         self.level()
-        ship = Loading((2.95, -0.35), stones=62, kg=6.3)
+        ship = Loading((2.95, -0.35), stones=62, kg=6.0, lower=-0.34)
+        ship.behind[1].shift(RIGHT * 6.5)                                               # the castle stands clear of the two men
         wall = quay(-8.2, -3.05, 0.75, -5.0)
         ship.beside.add(wall)
         man = A.person("master", 0, 2.5, 1).move_to([-5.88, 0.75, 0], aligned_edge=DOWN)
         adm = A.person("admiral", 0, 2.6, -1).move_to([-3.95, 0.75, 0], aligned_edge=DOWN)
-        much = D.bubble("Too much.", "太多了。", 2.45, -1, A.LINEN, size=36).move_to([-1.55, 2.85, 0])
+        much = D.bubble("Too much.", "太多了。", 2.85, -1, A.LINEN, size=44).move_to([-1.42, 2.8, 0])
         note = T("(schematic)", "（示意图）", 22, SOFT).move_to([6.0, -3.55, 0])
         self.play(FadeIn(ship), FadeIn(VGroup(adm, man)), FadeIn(note), run_time=0.8)
         alive(adm, 0.4)
@@ -264,57 +286,58 @@ class Stone(StoryScene):
             """From the water to the sill of the lowest port on the left: a bracket just outside the hull."""
             s = ship.sill()
             x, y = s[0] - 0.42, max(s[1], water + 0.02)
-            near = np.clip((s[1] - water) / (1.04 * 0.5), 0, 1)
-            c = AMBER if near > 0.92 else RED
+            c = interpolate_color(ManimColor(RED), ManimColor(AMBER), float(np.clip((s[1] - water - 0.50) / 0.12, 0, 1)))
             return VGroup(Line([x, water, 0], [x, y, 0], color=c, stroke_width=5), Line([x - 0.1, y, 0], [s[0] + 0.02, y, 0], color=c, stroke_width=4), Line([x - 0.1, water, 0], [s[0], water, 0], color=c, stroke_width=4))
         with self.voiceover("The admiral, Matsson said later, told him it was too much. The gunports would come too close to the water. <bookmark mark='a'/>The lowest were only "
                             "about a metre above it. Every stone brought her weight lower, and her gunports with it.") as vo:
             a, end = vo.mark_time("a"), vo.duration
             ship.go("stones_in", 84, 0.9 * a, 0.1, linear)
-            self.wait(max(0.05, 0.40 * a - vo.elapsed()))
+            self.wait(max(0.05, when(vo, "it was too much", "装得太多了") - 0.1 - vo.elapsed()))
             self.play(FadeIn(much, shift=UP * 0.1), run_time=0.4)
-            self.wait(max(0.05, 0.58 * a - vo.elapsed()))
+            self.wait(max(0.05, when(vo, "The gunports would", "炮门会离") - vo.elapsed()))
             ports = VGroup(*[Circle(0.42, stroke_color=INK, stroke_width=3.5) for _ in range(2)])
             ports.add_updater(lambda m: [c.move_to(ship.sill(k) + UP * 0.21) for k, c in zip((-1, 1), m)])
             self.play(Create(ports), run_time=0.6)
             self.wait(max(0.05, vo.until("a") - 0.75))
             view = self.camera.frame
-            self.play(view.animate.set(width=8.4).move_to([1.27, -0.25, 0]), FadeOut(ports), FadeOut(much), run_time=1.1)
+            self.play(view.animate.set(width=9.4).move_to([1.75, -0.2, 0]), FadeOut(ports), FadeOut(much), run_time=1.1)
             br = always_redraw(gap)
-            about = T("about 1 metre", "约1米", 23 if not ZH else 27, AMBER, bold=True).next_to(np.array([ship.sill()[0] - 0.52, water + 0.27, 0]), LEFT, buff=0.1)
+            about = VGroup(*[T(*w, 30, AMBER, bold=True) for w in ((("about", ""), ("1 metre", "")) if not ZH else (("", "约1米"),))]).arrange(DOWN, buff=0.12, aligned_edge=RIGHT)
+            about.next_to(np.array([ship.sill()[0] - 0.55, water + 0.16, 0]), LEFT, buff=0.12, aligned_edge=DOWN)
             self.play(FadeIn(br), FadeIn(about), run_time=0.45)
-            turn = a + 0.44 * (end - a)
+            turn = when(vo, "Every stone brought", "每加一块石头") - 0.1
+            first = ship.sill()[1]
             self.wait(max(0.05, turn - vo.elapsed()))
             left = end - turn
             ship.go("pull", 1.0, 0.5).go("from", 1.0, 0.6, 0.35 * left)
-            ship.go("stones_in", 113, left + 0.6, 0.0, linear).go("kg", 5.0, 0.75 * left, 0.1 * left).go("lower", 0.42, 0.85 * left, 0.25 * left)
-            self.play(FadeOut(about), run_time=0.5)
+            ship.go("stones_in", 113, left + 0.6, 0.0, linear).go("kg", 5.3, 0.75 * left, 0.1 * left).go("lower", 0.08, 0.80 * left, 0.25 * left)
+            was = DashedLine([ship.sill()[0] - 1.05, first, 0], [ship.sill()[0] - 0.02, first, 0], color=AMBER, stroke_width=3, dash_length=0.07, stroke_opacity=0.8)
+            self.play(FadeOut(about), FadeIn(was), run_time=0.5)
         self.wait(0.5)
-        ship.go("heel", 7.1, 2.0)                                                       # now a small lean is enough
+        ship.go("heel", 9.8, 2.2)                                                       # now a small lean is enough
         self.wait(1.5)
         self.mark("hit:timber")
-        self.wait(1.7)
+        self.wait(1.5)
         ship.go("heel", 0.0, 1.8)
-        self.wait(0.9)
+        self.wait(0.7)
         # g3 [Q23] words on screen
-        br.clear_updaters()
-        adm.clear_updaters()
-        self.play(self.camera.frame.animate.set(width=14.222).move_to(ORIGIN), run_time=1.0)
-        self.sweep(man, run_time=0.6)
-        self.creep(0.004)
+        self.play(view.animate.set(width=6.2).move_to([-4.35, 1.95, 0]), FadeOut(was, run_time=0.4), run_time=1.3)         # to the two men on the quay
         said = VGroup(*[T(*r, 60, INK) for r in ((("“God grant that it will", ""), ("still stand upright", ""), ("on the keel.”", "")) if not ZH else (("", "“愿上帝保佑，它还能"), ("", "端端正正地立在龙骨上。”")))]).arrange(DOWN, buff=0.32)
         by = T("Jöran Matsson, by his own account", "约兰·马特松，据他自己所说", 28, SOFT)
-        VGroup(said, by).arrange(DOWN, buff=0.7).move_to([0, 0.1, 0])
+        words = VGroup(said, by).arrange(DOWN, buff=0.7)
         self.mark("music:none")
         with self.voiceover("Matsson answered: <bookmark mark='a'/>“God grant that it will still stand upright on the keel.”") as vo:
-            man.suspend_updating()
-            self.play(man.animate.scale(1.45).move_to([0, 0.1, 0]), run_time=min(0.9, max(0.5, vo.until("a") - 0.35)))
-            self.wait(max(0.02, vo.until("a", 0.02) - 0.3))
-            man.clear_updaters()
-            self.play(FadeOut(man), run_time=0.3)
-            self.play(FadeIn(said, shift=UP * 0.1), run_time=0.7)
+            near = max(0.6, vo.until("a") - 0.3)
+            self.play(view.animate.set(width=5.2).move_to([-5.0, 2.05, 0]), run_time=near)
+            in_view(self, words)
+            gone = [m for m in self.mobjects if m not in (self._film, view, words)]
+            for m in gone:
+                m.clear_updaters()
+            self.play(*[FadeOut(m, run_time=0.5) for m in gone], FadeIn(said, run_time=1.0, rate_func=after), run_time=1.0)
+            self.creep(0.004)
             self.play(FadeIn(by), run_time=0.6)
         self.wait(1.5)
+        whole_view(self, words)
         self.sweep(run_time=0.7)
         self._creep = 0.0
         self.level()
@@ -326,7 +349,7 @@ class Stone(StoryScene):
         alive(adm, 0.9)
         with self.voiceover("The admiral told him not to worry. The shipwright had built good ships before.") as vo:
             for k in range(3):
-                calm.go(f"ship{k}", 1.0, 1.0, (0.08, 0.44, 0.62)[k] * vo.duration)
+                calm.go(f"ship{k}", 1.0, 1.0, (0.05, max(0.1, when(vo, "The shipwright", "这位造船师") - 0.3), 0.25 * vo.duration)[k])
         self.wait(1.2)
         self.sweep(run_time=0.7)
         # g5 [B29 Q20 S37] the king's letters arrive on the admiral's table; nothing goes back
@@ -369,7 +392,7 @@ class Stone(StoryScene):
             dark = Rectangle(width=16, height=10, fill_color="#05070B", fill_opacity=1, stroke_width=0).set_fill(opacity=0)
             self.add(dark, sheet, pen)                                                   # the light goes from everything but the page nobody writes on
             self.play(FadeOut(seen), dark.animate.set_fill(opacity=0.30), run_time=0.7)
-            self.play(self.camera.frame.animate.set(width=12.0).move_to([0.65, -0.62, 0]), dark.animate.set_fill(opacity=0.62), run_time=max(1.5, vo.remaining() + 1.2))
+            self.play(self.camera.frame.animate.set(width=12.5).move_to([0.25, -0.60, 0]), dark.animate.set_fill(opacity=0.62), run_time=max(1.5, vo.remaining() + 1.2))
         self.creep(0.006)
         self.wait(1.8)
         self._creep = 0.0
@@ -381,19 +404,19 @@ class Stone(StoryScene):
 class Fleet(Tracks):
     """Three sound ships on quiet water, each upright: what the admiral had in mind."""
 
-    def __init__(self, y=-1.35):
+    def __init__(self, y=-0.85):
         super().__init__(ship0=0.0, ship1=0.0, ship2=0.0)
         self.y = y
-        self.glow = dusk(15.6, y - 0.1, 5.3)
-        self.far, self.near = A.sea(y, 15.6, 3.4, 0, 1.0), A.sea(y - 0.5, 15.6, 2.8, 0, 0.55)
+        self.glow = dusk(15.6, y - 0.1, 5.0, 1.0)
+        self.far, self.near = A.sea(y, 15.6, 3.8, 0, 1.0), A.sea(y - 0.5, 15.6, 3.2, 0, 0.55)
         self.far[0].set_fill("#163B50")
         self.far[1].set_stroke("#8FC7DC", 2, 0.5)
         self.near[1].set_stroke(opacity=0.45)
-        self.ships, self.spots = [], ((-0.25, 0.95, 0.0), (2.70, 1.20, 1.3), (5.35, 0.80, 2.1))
+        self.ships, self.spots = [], ((-1.15, 0.78, 0.0, 0.0), (2.25, 1.55, 1.3, -0.50), (5.45, 0.70, 2.1, 0.0))
         self.add(self.glow, self.far)
-        for k, (x, s, _) in enumerate(self.spots):
+        for k, (x, s, _, dy) in enumerate(self.spots):
             m = A.hullmark(s, A.OAK)
-            m.move_to([x, y - 0.12 + 0.02 * k, 0], aligned_edge=DOWN)
+            m.move_to([x, y - 0.12 + dy, 0], aligned_edge=DOWN)
             g = VGroup(m)
             self.ships.append((g, [(q, q.points.copy()) for q in g.family_members_with_points()]))
             self.add(self.veil(f"ship{k}", g))
@@ -403,11 +426,11 @@ class Fleet(Tracks):
     def show(self):
         t = self.t
         for m, y, s in ((self.far, self.y, 0.7 * t), (self.near, self.y - 0.5, t + 2)):
-            new = A.sea(y, 15.6, 3.4 if m is self.far else 2.8, s)
+            new = A.sea(y, 15.6, 3.8 if m is self.far else 3.2, s)
             m[0].points, m[1].points = new[0].points, new[1].points
-        for (g, home), (x, s, late), k in zip(getattr(self, "ships", []), self.spots, range(3)):
+        for (g, home), (x, s, late, dy), k in zip(getattr(self, "ships", []), self.spots, range(3)):
             a = np.radians(0.8 * np.sin(0.8 * t + late))
-            c = np.array([x, self.y, 0])
+            c = np.array([x, self.y + dy, 0])
             m = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
             move = np.array([0.03 * t - 0.6 * (1 - self.now(f"ship{k}")), 0.025 * np.sin(1.1 * t + late), 0])
             for q, p in home:

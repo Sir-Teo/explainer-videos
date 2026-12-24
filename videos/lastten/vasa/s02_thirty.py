@@ -142,8 +142,8 @@ class Crew(VGroup):
             m.pose(at, gone[i] / self.pace[i] + self.seed[i], float(np.clip(abs(v[i]) / 1.8, 0, 1)), int(self.look[i]), 0.55 * a, np.sin(1.9 * t + self.seed[i]))
 
 
-def castle(y: float, tone="#172231", dark="#111A27") -> VGroup:
-    """The royal castle far behind, no more than a shape in the dusk: a round keep, long roofs, a few lights (an impression, not a plan)."""
+def castle(y: float, tone="#1F2F43", dark="#192739") -> VGroup:
+    """The royal castle far behind, no more than a shape in the haze: a round keep, long roofs (an impression, not a plan)."""
     g = VGroup()
 
     def block(x0, x1, h, roof=0.0, c=tone):
@@ -159,16 +159,15 @@ def castle(y: float, tone="#172231", dark="#111A27") -> VGroup:
     spire(-6.3, 0.34, 1.5, 0.9)
     spire(3.4, 0.36, 1.7, 1.0)
     spire(5.1, 0.28, 1.3, 0.8)
-    rng = np.random.default_rng(7)
-    g.add(*[Rectangle(width=0.05, height=0.09, fill_color="#C99A4A", fill_opacity=rng.uniform(0.25, 0.55), stroke_width=0).move_to([x, y + h, 0])
-            for x, h in ((-5.6, 0.5), (-5.1, 0.72), (-3.8, 1.6), (-3.45, 1.1), (-4.5, 0.4), (3.4, 1.2), (4.2, 0.55), (4.6, 0.7), (5.1, 0.9), (2.7, 0.62))])
     return g
 
 
-def dusk(w: float, y: float, h: float) -> Rectangle:
-    """The last light over the water: strongest at its line, and gone at the top of the frame."""
+def dusk(w: float, y: float, h: float, bright: float = 0.0) -> Rectangle:
+    """The light over the water: strongest at its line, and gone at the top of the frame.  ``bright`` (0 to 1) lifts it towards day."""
     r = Rectangle(width=w, height=h, stroke_width=0).move_to([0, y + h / 2, 0])
     r.set_sheen_direction(UP)
+    if bright:
+        return r.set_fill(color=["#6C90AB", "#4C708F", "#36577A"], opacity=[0.62 + 0.20 * bright, 0.30 + 0.25 * bright, 0.12 * bright])
     return r.set_fill(color=["#38546F", "#304A66", "#26405C"], opacity=[0.62, 0.30, 0.0])
 
 
@@ -186,7 +185,7 @@ class Afloat(Tracks):
         self.crew = Crew(self.ship) if crew else VGroup()
         self.behind, self.beside, self.above = VGroup(), VGroup(), VGroup()                 # what a scene puts behind the ship, in the water next to her, and before it
         if back:                                                                        # the last light along the shore, and the castle against it
-            self.behind.add(dusk(w, at[1] - 0.1, 4.6))
+            self.behind.add(dusk(w, at[1] - 0.1, 4.6, 1.0))
             self.behind.add(castle(at[1]))
         self.add(self.behind, self.far, gloom.copy(), self.ship, self.crew, self.beside, self.near, self.above)
         self.show()
@@ -245,7 +244,7 @@ class Trial(Afloat):
         lens = VGroup(*[Rectangle(width=0.34, height=0.86, stroke_color=INK, stroke_width=2.5).move_to([k * x, self.y, 0]) for k in (-1, 1)],
                       *[Line([k * (x + 0.17), self.y + s * 0.43, 0], [k * 4.12, self.y + (1.0 if s > 0 else -0.62), 0], stroke_color=INK, stroke_width=1.6, stroke_opacity=0.55) for k in (-1, 1) for s in (-1, 1)])
         self.above.add(self.veil("lens", lens))
-        gusts = VGroup(*[VMobject(stroke_color=A.LINEN, stroke_width=4, stroke_opacity=0) for _ in range(7)])
+        gusts = VGroup(*[VMobject(stroke_color=A.LINEN, stroke_width=6, stroke_opacity=0) for _ in range(7)])
         self.gusts = [(m, *q) for m, q in zip(gusts, ((3.25, 3.4, 0.0, 1), (2.75, 2.6, 1.1, -1), (3.0, 2.8, 2.3, 1), (2.1, 3.0, 0.5, 1), (1.55, 2.4, 1.8, -1), (2.45, 2.2, 3.0, -1), (1.2, 2.0, 2.7, 1)))]
         self.behind.add(gusts)
         self.at_first["wind"] = 0.0
@@ -262,7 +261,7 @@ class Trial(Afloat):
                 x = 8.5 - 18 * q
                 s = np.linspace(0, 1, 9)
                 m.set_points_smoothly([np.array([x + long * a, y + 0.07 * bow * np.sin(3.6 * a + self.t), 0]) for a in s])
-                m.set_stroke(opacity=0.45 * f)
+                m.set_stroke(opacity=0.62 * f)
 
     def run(self, where, dur, heel, at=0.0, swing=1.25, wait=0.30):
         """All of them to one side; she follows, a little later, towards the side they reach."""
@@ -288,6 +287,39 @@ def alive(g, seed: float = 0.0, breath: float = 0.018):
             e.stretch_to_fit_height(max(h * shut, 1e-3))
     g.add_updater(tick)
     return g
+
+
+def when(vo, en: str, zh: str) -> float:
+    """Seconds into the line at which a few of its words are said, in the language being filmed."""
+    if not ZH:
+        return vo.mark_time(en)
+    said, n = "", []
+    for w in vo.utt.words:
+        bare = "".join(c for c in w.text if c.isalnum())
+        said += bare
+        n += [w.start] * len(bare)
+    return n[said.index(zh)]
+
+
+def in_view(scene, g, y: float = 0.1):
+    """Set ``g`` in the frame as it stands now, wherever the camera has moved to, as it would stand in the whole frame."""
+    f = scene.camera.frame
+    k = f.width / config.frame_width
+    return g.move_to(f.get_center() + UP * y * k).scale(k)
+
+
+def after(t):
+    """For words that come up in the place of a picture: they wait until most of it has gone."""
+    return smooth(max(0.0, (t - 0.38) / 0.62))
+
+
+def whole_view(scene, *g):
+    """Put the camera back to the whole frame between two pictures, with what is on the screen set so that nobody sees it move."""
+    f = scene.camera.frame
+    k, c = config.frame_width / f.width, f.get_center().copy()
+    for m in g:
+        m.scale(k, about_point=c).shift(-c)
+    scene.level()
 
 
 def raised_hand(s: float = 1.0) -> VGroup:
@@ -335,17 +367,17 @@ class Thirty(StoryScene):
         # t1 [Q20 H23 H11] ship at the quay under the castle, men on deck
         self.film(shots.castle_quay, dissolve=1.0, people=True)
         self.mark("water:on")
-        self.slate("Stockholm, below the royal castle", "斯德哥尔摩，王宫脚下", "Earlier that year", "那年早些时候", hold=5.4)
+        self.slate("Stockholm, below the royal castle", "斯德哥尔摩，王宫脚下", "Earlier that year", "那年早些时候", hold=4.4)
         self.wait(0.7)
-        cap = alive(A.person("captain", 0, 4.3, 1), 1).move_to([-3.3, 0.25, 0])
-        who = T("Captain Söfring Hansson", "船长 瑟夫林·汉松", 30, INK).next_to(cap, DOWN, buff=0.25)
-        says = D.bubble("", "", 5.9 if not ZH else 4.6, -1, A.LINEN, rows=[("Not steady enough.", "还是不稳。")], size=48).move_to([2.0 if not ZH else 1.6, 1.6, 0])
+        cap = alive(A.person("captain", 0, 5.1, 1), 1).move_to([-3.45, 0.55, 0])
+        who = T("Captain Söfring Hansson", "船长 瑟夫林·汉松", 36, INK, bold=True).next_to(cap, DOWN, buff=0.28)
+        says = D.bubble("", "", 6.7 if not ZH else 5.0, -1, A.LINEN, rows=[("Not steady enough.", "还是不稳。")], size=56 if not ZH else 62).move_to([2.75 if not ZH else 2.0, 1.75, 0])
         with self.voiceover("Some time before that Sunday, the Vasa lies at the quay below the royal castle, with stone in her hold to steady her. <bookmark mark='a'/>Her captain "
                             "has reported that she is not steady enough.") as vo:
             vo.wait_until("a")
             self.hush(0.34)
             self.play(FadeIn(cap, shift=RIGHT * 0.25), FadeIn(who), run_time=0.6)
-            self.wait(max(0.1, vo.remaining() - 1.75))
+            self.wait(max(0.1, when(vo, "that she is not", "它还是不稳") - 0.1 - vo.elapsed()))
             self.play(FadeIn(says, shift=UP * 0.12), run_time=0.45)
         self.wait(0.35)
         self.film(None, dissolve=0.9)
@@ -373,14 +405,17 @@ class Thirty(StoryScene):
             self.mark("hit:feet")
             sea.run("port", 0.27 * span, 2.0, at=0.03 * span, swing=0.24 * span)
             sea.run("starboard", 0.22 * span, -2.4, at=0.35 * span, swing=0.22 * span)
-            self.wait(0.53 * span)
-            sea.go("wind", 1.0, 1.4, 0.3)
-            sea.go("heel", 1.2, 2.2, 1.0)
+            wind = when(vo, "what will the wind", "那风来了")
+            self.wait(max(0.05, wind - 0.9 - vo.elapsed()))
+            sea.go("wind", 1.0, 0.9, 0.1)
+            sea.go("heel", 2.6, 1.8, 0.7)
             self.play(FadeOut(thirty), run_time=0.6)
+            self.wait(max(0.02, wind - vo.elapsed()))
+            self.mark("hit:gust")
         # t3 [Q20] she leans TOWARDS the men; one, two, three planks go under the water line (schematic)
         note = VGroup(T("her sides, enlarged", "船舷，放大", 28, INK), T("(schematic)", "（示意图）", 22, SOFT)).arrange(RIGHT, buff=0.18).move_to([0, -3.4, 0])
         sea.go("wind", 0.0, 0.8).go("sides", 1.0, 1.2).go("lens", 1.0, 0.7, 0.7)
-        sea.go("heel", 0.0, 1.0)
+        sea.go("heel", 0.0, 1.2)
         self.play(FadeIn(note), run_time=0.7)
         self.wait(1.0)
         was = VGroup()
@@ -395,8 +430,8 @@ class Thirty(StoryScene):
                 long = word + 0.28 - go
                 sea.run("port" if k > 0 else "starboard", 0.86 * long, 3.0 * n * k, swing=0.72 * long, wait=0.24)
                 if n > 1:
-                    self.play(FadeOut(was), run_time=0.3)
                     vo.wait_until("ab"[n - 2])
+                    self.play(FadeOut(was), run_time=0.25)
                 self.wait(max(0.02, word - 0.05 - vo.elapsed()))
                 was = count(n, -k, "plank" if n == 1 else "planks", "块船板")
                 if n == 3:
@@ -413,7 +448,8 @@ class Thirty(StoryScene):
         name = T("Klas Fleming", "克拉斯·弗莱明", 28, INK, bold=True).move_to([5.46, 0.53, 0])
         rank = T("admiral", "海军上将", 26, "#C9CED8").move_to([5.46, 0.07, 0])
         sea.go("sides", 0.0, 0.9).go("lens", 0.0, 0.3).go("quay", 1.0, 0.9, 0.45)
-        self.play(FadeOut(was), FadeOut(note), run_time=0.45)
+        small = T("(schematic)", "（示意图）", 22, SOFT).move_to([0, -3.55, 0])
+        self.play(FadeOut(was), FadeOut(note), FadeIn(small), run_time=0.45)
         ghost = A.Section((0, sea.y), sea.ship.u, guns=False, mast=5.0)
         edge = VGroup(ghost.mast, ghost.hull[0]).set_fill(A.OAK_LIGHT, 0.0).set_stroke(INK, 3, 0.0)
         with self.voiceover("An admiral is watching, Klas Fleming, and he tells them to stop. <bookmark mark='a'/>If they had gone on, the ship's master said later, she would have "
@@ -436,27 +472,33 @@ class Thirty(StoryScene):
             edge.add_updater(lambda m: [ghost.pose(over.get_value()), m.set_fill(opacity=0.20 * seen.get_value()).set_stroke(opacity=0.9 * seen.get_value())])
             self.add(edge)
             self.play(seen.animate.set_value(1.0), run_time=0.5)
-            self.play(over.animate(rate_func=rate_functions.ease_in_out_sine).set_value(82), run_time=max(1.5, 0.80 * (vo.duration - a) - 0.5))
+            self.play(over.animate(rate_func=rate_functions.ease_in_out_sine).set_value(82), run_time=max(1.5, 0.90 * (vo.duration - a) - 0.5))
+            rest = sea.t
+            over.add_updater(lambda m: m.set_value(82 + 1.1 * np.sin(1.1 * (sea.t - rest))))
+            self.add(over)
             self.wait(max(0.05, vo.remaining() - 0.35))
         self.wait(0.5)
         # t5 [Q21] the words on screen
-        self._pushing = True
-        self.sweep(adm, run_time=0.8)
-        self.creep(0.004)
+        said = VGroup(*[T(*r, 62, INK) for r in (("“If only His Royal Majesty", "“要是国王陛下"), ("were home.”", "在国内就好了。”"))]).arrange(DOWN, buff=0.32)
+        by = T("Klas Fleming, as the ship's master told it", "克拉斯·弗莱明，据航海长回忆", 28, SOFT)
+        words = VGroup(said, by).arrange(DOWN, buff=0.7)
         with self.voiceover("And the master remembered what the admiral said then. <bookmark mark='a'/>“If only His Royal Majesty were home.”") as vo:
-            adm.suspend_updating()
-            self.play(adm.animate.scale(1.25).move_to([0, 0.15, 0]), run_time=1.1)
-            adm.resume_updating()
-            said = VGroup(*[T(*r, 62, INK) for r in (("“If only His Royal Majesty", "“要是国王陛下"), ("were home.”", "在国内就好了。”"))]).arrange(DOWN, buff=0.32)
-            by = T("Klas Fleming, as the ship's master told it", "克拉斯·弗莱明，据航海长回忆", 28, SOFT)
-            VGroup(said, by).arrange(DOWN, buff=0.7).move_to([0, 0.15, 0])
-            self.wait(max(0.05, vo.until("a") - 0.4))
-            adm.clear_updaters()
-            self.play(FadeOut(adm), run_time=0.4)
-            self.play(FadeIn(said, shift=UP * 0.1), run_time=0.8)
+            hand.clear_updaters()
+            edge.clear_updaters()
+            near = max(1.0, vo.until("a") - 0.55)                                       # in on the man who says it, where he stands
+            self.play(view.animate(rate_func=smooth, run_time=near).set(width=6.6).move_to([4.35, 1.62, 0]), FadeOut(edge, run_time=0.7),
+                      FadeOut(hand, shift=DOWN * 0.7, run_time=0.8), run_time=near)
+            in_view(self, words)
+            gone = [m for m in self.mobjects if m not in (self._film, view, words)]
+            for m in gone:
+                m.clear_updaters()
+            self.play(*[FadeOut(m, run_time=0.5) for m in gone], FadeIn(said, run_time=1.0, rate_func=after), run_time=1.0)
+            self._pushing = True
+            self.creep(0.004)
             self.play(FadeIn(by), run_time=0.6)
         self.wait(1.4)
         # t6 [Q21 S34 S37] empty deck
+        whole_view(self, words)
         self.film(shots.castle_quay, start=9.0, dissolve=1.0, bright=0.5, people=False)
         self.sweep(run_time=0.6)
         self.creep(0.004)
