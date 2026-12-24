@@ -34,14 +34,14 @@ def _font(name: str, size: int):
     return ImageFont.truetype(path, size, index=int(index) & 0xFFFF)
 
 
-def thumbnail(lang: str, base: Image.Image) -> Image.Image:
+def thumbnail(lang: str, base: Image.Image, top: int = 34) -> Image.Image:
     rows, name, size = WORDS[lang]
     font = _font(name, size)
     im = base.copy()
     ink, back = Image.new("RGBA", im.size), Image.new("L", im.size)
     for draw, fill in ((ImageDraw.Draw(back), 255), (ImageDraw.Draw(ink), None)):
         for k, row in enumerate(rows):
-            draw.text((52, 34 + k * size * 1.06), row, font=font, fill=fill or ("#FFFFFF" if k == 0 else "#FFC83D"), stroke_width=0 if fill is None else 10)
+            draw.text((52, top + k * size * 1.06), row, font=font, fill=fill or ("#FFFFFF" if k == 0 else "#FFC83D"), stroke_width=0 if fill is None else 10)
     im.paste(Image.new("RGB", im.size, "#0A0D14"), mask=back.filter(ImageFilter.GaussianBlur(13)).point(lambda v: min(215, int(1.7 * v))))
     im.paste(ink, mask=ink)
     return im

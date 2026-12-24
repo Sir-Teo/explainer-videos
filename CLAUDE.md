@@ -195,8 +195,8 @@ Manim videos with local neural narration. See README.md for layout and build com
   and the instruments. It calls Agora (`explainer/economics/agora/`) for theory already built there.
 - *The Last Ten Minutes* (`videos/lastten/`): not a course. Stand-alone 10–18 minute films, each one true disaster or near miss, in English and
   Chinese; no labs, problems or course table, and it is not on the course site. The season and the standard are `videos/lastten/README.md`
-  (every fact from the inquiry's report or listed with its source in the film's README; reconstructions labelled). Built: `gimli`. Shared code in
-  `explainer/lastten/` (tested in `tests/lastten/`): `render3d.py` and `airliner.py` (numpy and numba 3D frames; a film's `shots.py` holds functions
+  (every fact from the inquiry's report or listed with its source in the film's README; reconstructions labelled). Built: `gimli`; in production: `vasa`. Shared code in
+  `explainer/lastten/` (tested in `tests/lastten/`): `render3d.py`, `airliner.py`, `sea.py` (water with reflections) and `ship.py` (the Vasa; paints in `paint_ship.py`, `paint_town.py`, `brush.py`; what numba compiles is kept in `.cache/numba/` under a hash of these sources; a film's `shots.py` lists the modules it draws with in `DRAWN_WITH`) (numpy and numba 3D frames; a film's `shots.py` holds functions
   `shot(t, w, h)`, its `world.py` the places), `kit.py` (`StoryScene`: `self.film(shot)` plays a shot behind the drawing, `self.hush(shot=)`
   lets it go dark and out of focus behind a drawn page, `self.chapter(n, en, zh, shot=)` lays a chapter's name over its first shot,
   `self.creep()` moves the drawn camera slowly, `T(en, zh, size)` sets a line in the film's language, `slate`, `dim`, `sweep`), `draw.py` (gauges, breakers, a cockpit, tanks, maps) and `score.py` (music and

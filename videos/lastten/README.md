@@ -11,7 +11,7 @@ and exists in English and Chinese, with its own computed music and sound.
 | | Film | What happened | Status |
 |---|---|---|---|
 | 1 | [The Gimli Glider](gimli/) | A new airliner runs out of fuel at 41,000 feet, 1983 | built, English and Chinese |
-| 2 | *Vasa* | A new warship sinks on its first voyage, in sight of the harbour, 1628 | planned |
+| 2 | [The Vasa](vasa/) | A new warship sinks on its first voyage, in sight of the harbour, 1628 | in production |
 | 3 | Lake Peigneur | A drilling rig goes through the bed of a lake into a salt mine, 1980 | planned |
 | 4 | The Molasses Flood | A tank bursts over a street in Boston, 1919 | planned |
 | 5 | Citicorp Center | A finished tower turns out to be weaker than its engineer thought, 1978 | planned |
@@ -36,6 +36,9 @@ The one-line descriptions of the planned films are from memory. Each is checked 
 
 - `gimli/shots.py`: the moving pictures. Each is a function of time that returns a frame, ray by ray, from
   `explainer/lastten/render3d.py` (sky, cloud, ground and meshes in numpy and numba; no 3D package).
+- `explainer/lastten/sea.py`, `ship.py`: water that mirrors what stands on it, and the *Vasa* herself, whole, cut open and as the wreck. The paints of
+  solid things are `brush.py`, `paint_ship.py` and `paint_town.py`. A film's `shots.py` names the ones it uses in `DRAWN_WITH`, so that its
+  stored frames are drawn again when one of them changes; `python -m videos.lastten.vasa.shots` draws a sheet of all of them.
 - `explainer/lastten/kit.py`: `StoryScene`, which plays a shot behind the drawing (`self.film(shots.camp)`), lets it go
   dark and out of focus behind a drawn page (`self.hush()`) and lays chapter names over it (`self.chapter`), and `T(en, zh, size)`,
   the words on screen in the language being filmed.
