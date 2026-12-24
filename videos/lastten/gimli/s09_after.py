@@ -38,7 +38,9 @@ class After(StoryScene):
             links = VGroup(*[Line(tiles[i][0].get_bottom() + LEFT * 5.1, tiles[i + 1][0].get_top() + LEFT * 5.1, color=RED, stroke_width=9) for i in range(3)])
             self.play(Create(links), run_time=0.6)
         self.sweep()
-        q = lines(("“It is important not simply to blame", "“重要的是，不能只去责怪"), ("the few individuals who were", "那几个"), ("immediately involved without", "直接参与其中的人，"), ("looking beyond them.”", "而不往更深处看。”"), size=50, bold=True, buff=0.28)
+        said = (["“重要的是，不能只去责怪", "少数几个直接参与其中的人，", "而不往更深处看。”"] if ZH else
+                ["“It is important not simply to blame", "the few individuals who were", "immediately involved without", "looking beyond them.”"])
+        q = lines(*[(x, x) for x in said], size=50, bold=True, buff=0.28)
         by = T("Mr. Justice George Lockwood, Final Report, 1985", "乔治·洛克伍德法官，《最终报告》，1985年", 26, SOFT)
         qq = VGroup(q, by).arrange(DOWN, buff=0.55, aligned_edge=LEFT)
         with self.voiceover("The judge wrote that it was important not simply to blame the few individuals who were immediately involved, without looking beyond them, "
