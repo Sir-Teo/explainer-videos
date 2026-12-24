@@ -70,6 +70,7 @@ class Warning(StoryScene):
                 self.mark("hit:dark")
                 self.play(s.live.animate.set_opacity(0), run_time=0.12)
             rings = VGroup()
+            D.unwind(pit)
             for m, k in (("b", 3), ("c", 0), ("d", 1), ("e", 2)):
                 vo.wait_until(m)
                 i = pit.standby[k]

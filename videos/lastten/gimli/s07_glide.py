@@ -54,6 +54,7 @@ class Glide(StoryScene):
             s.live.set_opacity(0)
         self.film(shots.through_cloud, start=6.0, dissolve=0.7)
         self.play(FadeIn(pit), run_time=0.6)
+        D.unwind(pit)
         speed = T("220 knots", "220节", 40, AMBER, bold=True)
         speed = VGroup(D.rrect(speed.width + 0.6, 0.85, 0.12, D.GROUND_, AMBER, 2.5, 0.9), speed.copy().move_to(ORIGIN)).move_to([3.3, 1.7, 0])
         with self.voiceover("Pearson has to choose a speed. <bookmark mark='a'/>There is no figure for that either, so he takes his best guess: two hundred and twenty knots. "
@@ -63,7 +64,8 @@ class Glide(StoryScene):
             dl = pit.standby[1]
             self.play(FadeIn(speed, shift=UP * 0.2), Rotate(dl.needle, -0.7, about_point=dl.hub.get_center()), run_time=1.0)
             vo.wait_until("b")
-            self.play(Indicate(pit.standby[3], color=AMBER, scale_factor=1.25), run_time=1.2)
+            ring = D.rrect(1.3, 0.8, 0.16, D.GROUND_, AMBER, 5, 0).move_to(pit.standby[3][1])
+            self.play(Create(ring), run_time=0.5)
         self.film(None, dissolve=0.7)
         self.sweep()
 

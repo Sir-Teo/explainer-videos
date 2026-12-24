@@ -284,6 +284,20 @@ def cockpit() -> VGroup:
     return g
 
 
+def unwind(pit: VGroup) -> None:
+    """The standby instruments of a glider: the altimeter winds down, the horizon is never quite still."""
+    alt, ball = pit.standby[2], pit.standby[0].ball
+    alt.needle.add_updater(lambda m, dt: m.rotate(0.22 * dt, about_point=alt.hub.get_center()))
+    ball.t = ball.a = 0.0
+
+    def sway(m, dt):
+        m.t += dt
+        a = 0.10 * np.sin(0.8 * m.t) + 0.04 * np.sin(1.9 * m.t)
+        m.rotate(a - m.a, about_point=pit.standby[0][0].get_center())
+        m.a = a
+    ball.add_updater(sway)
+
+
 def attitude(w, h) -> VGroup:
     sky = Rectangle(width=w, height=h * 0.56, fill_color=SKY_C, fill_opacity=1, stroke_width=0).shift(UP * h * 0.22)
     earth = Rectangle(width=w, height=h * 0.44, fill_color=EARTH_C, fill_opacity=1, stroke_width=0).shift(DOWN * h * 0.28)

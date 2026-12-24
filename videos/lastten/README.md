@@ -3,7 +3,7 @@
 True stories about the last few minutes before something went wrong, or nearly did. Each film takes one event, shows it
 as it happened, goes back to find out how it could happen, and then plays the ending.
 
-It is not a course. There are no chapters to study, no exercises and no lab. Every film is 12 to 18 minutes, stands alone,
+It is not a course. There are no chapters to study, no exercises and no lab. Every film is 10 to 18 minutes, stands alone,
 and exists in English and Chinese, with its own computed music and sound.
 
 ## Season one

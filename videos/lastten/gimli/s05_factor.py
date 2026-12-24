@@ -32,9 +32,13 @@ class Factor(StoryScene):
         need = T("The flight needs 22,300 kilograms", "这趟航班需要 22,300 千克燃油", 42, INK, bold=True).move_to([0, 3.05, 0])
         with self.voiceover("But an aircraft is not planned in litres. It is planned in weight, and tonight's flight needs twenty-two thousand, three hundred kilograms. "
                             "<bookmark mark='a'/>So there is one more thing to know. What does a litre of fuel weigh?") as vo:
+            self.play(FadeIn(jug, scale=0.9), run_time=0.6)
+            craft = D.topview(3.7).rotate(-PI / 2).move_to([2.6, 0.4, 0])
+            self.play(FadeIn(craft, shift=LEFT * 0.4), run_time=0.7)
+            self.play(craft.animate(rate_func=there_and_back).shift(DOWN * 0.18), run_time=1.6)
             self.play(FadeIn(need, shift=UP * 0.1), run_time=0.6)
             vo.wait_until("a")
-            self.play(FadeIn(jug, scale=0.9), run_time=0.5)
+            self.play(FadeOut(craft, shift=RIGHT * 0.6), run_time=0.4)
             self.play(FadeIn(q), run_time=0.5)
         num = T("1.77", None, 120, AMBER, bold=True).move_to([2.6, 1.0, 0])
         eq = T("=", None, 80).move_to([-0.9, 0.95, 0])
@@ -50,9 +54,9 @@ class Factor(StoryScene):
             self.play(FadeIn(kg, shift=UP * 0.15), run_time=0.6)
         self.sweep()
 
-        sheet = D.paper(9.0, 7.0)
-        sheet.move_to([-2.2, 0, 0])
-        x0 = -5.6
+        sheet = D.paper(8.7, 7.0)
+        sheet.move_to([-2.0, 0, 0])
+        x0 = -5.4
         f = C.fuel()
         rows = [("7682 × 1.77", "= 13597"), ("22300 - 13597", "= 8703"), ("8703 ÷ 1.77", "= 4917")]
         note = [("in the tanks", "油箱里有"), ("still needed", "还缺"), ("to order", "要加")]
@@ -62,7 +66,7 @@ class Factor(StoryScene):
             y = 2.3 - 1.85 * k
             top = T(*n, 24, "#7A6A55").move_to([x0, y + 0.55, 0], aligned_edge=LEFT)
             left = D.figures(a, 37).move_to([x0, y, 0], aligned_edge=LEFT)
-            right = D.figures(b, 37).move_to([-1.3, y, 0], aligned_edge=LEFT)
+            right = D.figures(b, 37).move_to([-1.12, y, 0], aligned_edge=LEFT)
             made.append((top, left, right, T(*u, 31, D.PENCIL, bold=True).next_to(right, RIGHT, buff=0.22, aligned_edge=DOWN)))
         self.play(FadeIn(sheet, shift=UP * 0.4), run_time=0.7)
         order = VGroup(T("5,000", None, 66, AMBER, bold=True), T("litres ordered", "升，这是订的油", 26, SOFT)).arrange(DOWN, buff=0.14).move_to([4.7, 1.2, 0])

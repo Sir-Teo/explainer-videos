@@ -22,7 +22,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
-from manim import (BOLD, DL, DOWN, LEFT, NORMAL, ORIGIN, RIGHT, UP, FadeIn, FadeOut, Line, Mobject, MovingCameraScene, Text, VGroup, Write,
+from manim import (BOLD, DL, DOWN, LEFT, NORMAL, ORIGIN, RIGHT, UP, FadeIn, FadeOut, Line, Mobject, MovingCameraScene, RoundedRectangle, Text, VGroup, Write,
                    config, linear, smooth)
 
 from PIL import Image
@@ -77,19 +77,34 @@ def _frame(shot, t: float, w: int, h: int, kw: dict) -> np.ndarray:
         files = [f for f in files if f.name in ("render3d.py", "airliner.py", "world.py", "compute.py")]
         seen = _HASH[src] = hashlib.sha1(b"".join(f.read_bytes() for f in files) + src.read_bytes()).hexdigest()[:12]
     name = shot.__name__ + "".join(f"_{a}{b}" for a, b in sorted(kw.items()))
-    path = Path(".cache/lastten") / seen / f"{name}_{w}x{h}" / f"{k:05d}.jpg"
-    if path.exists():
+    path = Path(".cache/lastten") / f"{seen}_3" / f"{name}_{w}x{h}" / f"{k:05d}.jpg"
+    rest = path.with_suffix(".npy")
+    if rest.exists() and path.exists():
         with Image.open(path) as im:
-            return 4.0 * (np.asarray(im, np.float32) / 255.0) ** 3
+            code = np.asarray(im, np.float32)
+        return np.expm1((code + _resize(np.load(rest).astype(np.float32) / 60.0, w, h, Image.BILINEAR)) * (_TOP / 255.0)) / 9.0
     img = shot(k / 30, w, h, **kw).astype(np.float32)
     path.parent.mkdir(parents=True, exist_ok=True)
+    # Eight bits on a logarithmic scale would leave steps in a clear sky, so what the picture lost is kept beside it, small.
+    code = np.log1p(9.0 * np.clip(img, 0, 4.0)) * (255.0 / _TOP)
     tmp = path.with_suffix(f".{os.getpid()}.tmp")
-    Image.fromarray((np.cbrt(np.clip(img / 4.0, 0, 1)) * 255 + 0.5).astype(np.uint8)).save(tmp, "JPEG", quality=95, subsampling=0)
+    Image.fromarray((code + 0.5).astype(np.uint8)).save(tmp, "JPEG", quality=95, subsampling=0)
+    with Image.open(tmp) as im:
+        lost = code - np.asarray(im, np.float32)
+    small = np.clip(_resize(lost, w // 8, h // 8, Image.BOX) * 60.0, -127, 127).round().astype(np.int8)
+    half = rest.with_suffix(f".{os.getpid()}.npy")
+    np.save(half, small)
     tmp.replace(path)
+    half.replace(rest)
     return img
 
 
+def _resize(x: np.ndarray, w: int, h: int, how) -> np.ndarray:
+    return np.stack([np.asarray(Image.fromarray(x[..., c]).resize((w, h), how)) for c in range(3)], -1)
+
+
 _HASH: dict = {}
+_TOP = float(np.log1p(36.0))
 
 
 class Film(Mobject):
@@ -226,10 +241,12 @@ class StoryScene(VoiceoverScene, MovingCameraScene):
     def slate(self, en: str, zh: str, sub_en: str = "", sub_zh: str = "", hold: float = 4.0):
         """Where and when, in the lower left corner; it goes by itself after ``hold`` seconds."""
         a = T(en, zh, 40, bold=True)
-        b = T(sub_en, sub_zh, 26, SOFT) if sub_en else VGroup()
+        b = T(sub_en, sub_zh, 27, "#D5D9E0") if sub_en else VGroup()
         words = VGroup(a, b).arrange(DOWN, buff=0.16, aligned_edge=LEFT)
         bar = Line(UP * words.height / 2, DOWN * words.height / 2, color=RED, stroke_width=5).next_to(words, LEFT, buff=0.22)
-        g = VGroup(bar, words).to_corner(DL, buff=0.6)
+        plate = RoundedRectangle(corner_radius=0.12, width=words.width + 0.95, height=words.height + 0.5, fill_color="#080A0F", fill_opacity=0.0,
+                                 stroke_width=0).move_to(VGroup(bar, words))
+        g = VGroup(plate, bar, words).to_corner(DL, buff=0.5)
         g.life = 0.0
 
         def upd(m, dt):
@@ -237,6 +254,7 @@ class StoryScene(VoiceoverScene, MovingCameraScene):
             o = min(1.0, m.life / 0.6) * min(1.0, max(0.0, (hold + 0.6 - m.life) / 0.6))
             bar.set_stroke(opacity=o)
             words.set_opacity(o)
+            plate.set_fill(opacity=0.62 * o)
         words.set_opacity(0)
         bar.set_stroke(opacity=0)
         g.add_updater(upd)

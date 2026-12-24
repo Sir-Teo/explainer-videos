@@ -22,7 +22,7 @@ from scipy.signal import butter, fftconvolve, sosfilt
 from explainer.psychology.score import _lufs, _write
 
 SR = 48_000
-VERSION = "lastten_v1"
+VERSION = "lastten_v2"
 
 
 def _t(sec: float) -> np.ndarray:
@@ -224,8 +224,8 @@ def after(sec):
     return out
 
 
-PIECES = {"dusk": (dusk, -31), "cruise": (cruise, -33), "alarm": (alarm, -31), "night": (night, -33), "sums": (sums, -33), "glide": (glide, -31),
-          "approach": (approach, -29.5), "after": (after, -31)}
+PIECES = {"dusk": (dusk, -28), "cruise": (cruise, -30), "alarm": (alarm, -28), "night": (night, -30), "sums": (sums, -30), "glide": (glide, -28),
+          "approach": (approach, -26.5), "after": (after, -28)}
 
 
 # --------------------------------------------------------------------------------------------------------------- noises
