@@ -1,0 +1,271 @@
+{
+ "title": "最后十分钟：瓦萨号",
+ "chapters": {
+  "Hook": "星期天下午，斯德哥尔摩",
+  "Thirty": "三十个人在跑",
+  "King": "一、国王的订单",
+  "Shape": "二、凭眼力",
+  "Stone": "三、愿上帝保佑",
+  "Voyage": "四、晚祷之后",
+  "Gust": "五、泰格尔湾",
+  "Inquest": "六、上帝一定知道",
+  "Deep": "七、立在龙骨上"
+ },
+ "lines": {
+  "f19ebab40ccd": {
+   "scene": "Hook",
+   "en": "Stockholm, the tenth of August, sixteen twenty-eight. It is Sunday afternoon, and much of the city has come down to the water to see a ship.",
+   "zh": "一六二八年八月十日，斯德哥尔摩。星期天下午，城里许多人来到水边，来看一艘船。"
+  },
+  "76c345cffba8": {
+   "scene": "Hook",
+   "en": "The Vasa carries sixty-four guns, <bookmark mark='a'/>some seven hundred carvings, <bookmark mark='b'/>and a lion three metres long at the bow. The king wants her in his war, and today she sails for the first time.",
+   "zh": "瓦萨号，船上有六十四门炮，<bookmark mark='a'/>大约七百件木雕，<bookmark mark='b'/>船头还有一头三米长的木狮子。国王等着它去打仗。今天，它第一次出航。"
+  },
+  "9fb2e2227e3a": {
+   "scene": "Hook",
+   "en": "She sets four of her ten sails. There is hardly any wind. <bookmark mark='a'/>A small gust reaches her, and she leans over. She comes back. <bookmark mark='b'/>Then a little more wind. <bookmark mark='c'/>And this time she does not come back.",
+   "zh": "十面帆，它只升起了四面。几乎没有风。<bookmark mark='a'/>一小阵风吹来，船身歪了过去，又正了回来。<bookmark mark='b'/>接着，风稍稍大了一点。<bookmark mark='c'/>这一次，它再也没有正回来。"
+  },
+  "ea54e6088f19": {
+   "scene": "Hook",
+   "en": "She has been under sail for about twenty minutes.",
+   "zh": "从升起帆，到这一刻，大约二十分钟。"
+  },
+  "50cc0446c31b": {
+   "scene": "Hook",
+   "en": "How does a brand-new warship fall over in a light wind, within sight of the yard that built her? <bookmark mark='a'/>And how many people already knew that she might?",
+   "zh": "一艘崭新的战舰，怎么会在微风里翻掉，而且就在造它的船厂眼前？<bookmark mark='a'/>又有多少人，早就知道它可能会翻？"
+  },
+  "3ee45b03346b": {
+   "scene": "Thirty",
+   "en": "Some time before that Sunday, the Vasa lies at the quay below the royal castle, with stone in her hold to steady her. <bookmark mark='a'/>Her captain has reported that she is not steady enough.",
+   "zh": "那个星期天之前，有一天，瓦萨号停在王宫下面的码头边。底舱里已经装了石头，好让船站得稳。<bookmark mark='a'/>可是船长报告说，它还是不稳。"
+  },
+  "2d4de17a3853": {
+   "scene": "Thirty",
+   "en": "So thirty men are standing on her deck, and now they run. <bookmark mark='a'/>All together, from one side of the ship to the other, and back again. If thirty men can tip her, what will the wind do?",
+   "zh": "于是，甲板上站了三十个人，现在，他们跑了起来。<bookmark mark='a'/>所有人一起，从船的这一边跑到那一边，再跑回来。要是三十个人就能把船压歪，那风来了，又会怎样？"
+  },
+  "db1599064ea3": {
+   "scene": "Thirty",
+   "en": "The first time, she heels by one plank. <bookmark mark='a'/>The second time, two planks. <bookmark mark='b'/>The third time, three.",
+   "zh": "第一次，船身歪下去一块船板。<bookmark mark='a'/>第二次，两块。<bookmark mark='b'/>第三次，三块。"
+  },
+  "51c389e73b7b": {
+   "scene": "Thirty",
+   "en": "An admiral is watching, Klas Fleming, and he tells them to stop. <bookmark mark='a'/>If they had gone on, the ship's master said later, she would have capsized right there, at the quay.",
+   "zh": "在一旁看着的，是海军上将克拉斯·弗莱明。他叫大家停下。<bookmark mark='a'/>船上的航海长后来说，要是再跑下去，船当场就会翻在码头边上。"
+  },
+  "035010f5d682": {
+   "scene": "Thirty",
+   "en": "And the master remembered what the admiral said then. <bookmark mark='a'/>“If only His Royal Majesty were home.”",
+   "zh": "航海长还记得，将军当时说了一句话。<bookmark mark='a'/>“要是国王陛下在国内就好了。”"
+  },
+  "96541863b774": {
+   "scene": "Thirty",
+   "en": "But the king was away at his war. <bookmark mark='a'/>And the Vasa sailed.",
+   "zh": "可是国王远在海外，正打着仗。<bookmark mark='a'/>瓦萨号，还是出航了。"
+  },
+  "c197d5652dd7": {
+   "scene": "King",
+   "en": "Gustav Adolf of Sweden was at war with his own cousin, the king of Poland, who also claimed the Swedish crown. <bookmark mark='a'/>His army was on the far side of the Baltic, and he needed ships.",
+   "zh": "瑞典国王古斯塔夫·阿道夫正在打仗，对手是他的堂兄，波兰国王。这位堂兄，也要争瑞典的王冠。<bookmark mark='a'/>瑞典的军队远在波罗的海对岸，国王需要战舰。"
+  },
+  "6ca0111f8529": {
+   "scene": "King",
+   "en": "In January sixteen twenty-five he signed for four of them, <bookmark mark='a'/>two large and two small, with a Dutch master shipwright, Henrik Hybertsson, and his business partner.",
+   "zh": "一六二五年一月，他签下合同，订造四艘战舰，<bookmark mark='a'/>两大两小。承造的是荷兰造船师亨里克·许贝特松，和他的生意合伙人。"
+  },
+  "9da16156eb99": {
+   "scene": "King",
+   "en": "That September, ten of the navy's ships were wrecked in a single storm. <bookmark mark='a'/>Before the winter was over, the keel of the first large ship was laid. <bookmark mark='b'/>She would be the Vasa.",
+   "zh": "那年九月，一场风暴毁掉了海军十艘船。<bookmark mark='a'/>冬天还没过完，第一艘大船的龙骨就铺下了。<bookmark mark='b'/>它就是后来的瓦萨号。"
+  },
+  "d00428ab7db7": {
+   "scene": "King",
+   "en": "You may have heard that the king had her made longer halfway through, and added a second deck of guns. <bookmark mark='a'/>Archaeologists have since measured the timbers of the ship, piece by piece. They found no sign of it.",
+   "zh": "你也许听过一个说法：船造到一半，国王下令把它加长，还要再添一层炮甲板。<bookmark mark='a'/>后来，考古学家把船上的木料一块一块量过，没有找到这样的痕迹。"
+  },
+  "57457c6243af": {
+   "scene": "King",
+   "en": "What did change was the man in charge. <bookmark mark='a'/>Hybertsson was already ill when the keel was laid, and by the summer he had handed the work to his assistant, Hein Jacobsson. <bookmark mark='b'/>The next spring he died.",
+   "zh": "中途换了的，是主持造船的人。<bookmark mark='a'/>铺龙骨的时候，许贝特松已经病了。到了夏天，他把工作交给了助手海因·雅各布松。<bookmark mark='b'/>第二年春天，他去世了。"
+  },
+  "6138b6896b9f": {
+   "scene": "Shape",
+   "en": "There was no drawing of the Vasa, and no calculation. <bookmark mark='a'/>A master shipwright was given the main measurements. The rest came from proportions he had learned, and from his eye.",
+   "zh": "瓦萨号没有图纸，也没有人做过计算。<bookmark mark='a'/>造船师手里，只有几个主要的尺寸。其余的，靠学来的比例，靠自己的眼力。"
+  },
+  "66cead6a645c": {
+   "scene": "Shape",
+   "en": "Here is what he had no way to calculate. <bookmark mark='a'/>A ship's weight pulls down as if all of it sat at one point. <bookmark mark='b'/>The water pushes up through another, the middle of the part that is under the surface. <bookmark mark='c'/>When she is upright, the two are in line.",
+   "zh": "有一件事，他没有办法算出来。<bookmark mark='a'/>船的重量往下压，合在一个点上，叫重心。<bookmark mark='b'/>水的浮力往上托，合在另一个点上，就是船身入水那一部分的中心。<bookmark mark='c'/>船立得正的时候，这两个点在一条直线上。"
+  },
+  "422352754b6d": {
+   "scene": "Shape",
+   "en": "When she leans, the push moves out towards the low side. <bookmark mark='a'/>As long as it is further out than the weight, it turns her upright again. <bookmark mark='b'/>But the higher the weight sits, the further it swings out too. <bookmark mark='c'/>And once the weight is further out than the push, the same two forces turn her over.",
+   "zh": "船一歪，浮力就往低的那一边移。<bookmark mark='a'/>只要浮力比重心更靠外，就会把船托回来。<bookmark mark='b'/>可是重心越高，船歪的时候，它也往外偏得越多。<bookmark mark='c'/>一旦重心偏到了浮力的外面，还是这两个力，却会把船压翻。"
+  },
+  "ee6ea62dcd74": {
+   "scene": "Shape",
+   "en": "In the Vasa the weight sat too high, and very little was left to bring her back. <bookmark mark='a'/>All her guns together were only about a twentieth of it. <bookmark mark='b'/>The trouble was the ship herself. Above the water, she was too tall and too heavily built. Below it, she was too small.",
+   "zh": "瓦萨号的重心太高了，能把它托回来的力量，所剩无几。<bookmark mark='a'/>所有的炮加起来，只占全船重量的二十分之一左右。<bookmark mark='b'/>毛病出在船本身。水上的部分，太高，太重。水下的部分，太小。"
+  },
+  "f21ff0a79186": {
+   "scene": "Shape",
+   "en": "Why so heavy? Fred Hocker, the archaeologist who led the measuring, has an explanation. <bookmark mark='a'/>The builder had never made a ship with two full decks of guns. So he played safe, Hocker thinks, <bookmark mark='b'/>and made those decks heavier than they needed to be.",
+   "zh": "为什么会这么重？带队测量的考古学家弗雷德·霍克，有一个解释。<bookmark mark='a'/>这位造船师，从没造过带两层炮甲板的船。霍克认为，他是为了保险，<bookmark mark='b'/>把甲板造得比实际需要的更重。"
+  },
+  "9115474bebc7": {
+   "scene": "Shape",
+   "en": "A wider ship stands more firmly, and the museum that keeps the Vasa today thinks that Hein Jacobsson had his doubts. <bookmark mark='a'/>He built her forty-two centimetres wider than the measurements he was given. <bookmark mark='b'/>And he had begun to build the next large ship, the Äpplet, more than a metre wider still, before the Vasa had even sailed.",
+   "zh": "船越宽，站得越稳。今天收藏瓦萨号的博物馆认为，海因·雅各布松心里没有把握。<bookmark mark='a'/>他造出来的船，比交给他的尺寸宽了四十二厘米。<bookmark mark='b'/>下一艘大船叫苹果号，他造得比瓦萨号还要宽一米多。那时候，瓦萨号还没有出航。"
+  },
+  "0eb09448e1fc": {
+   "scene": "Shape",
+   "en": "For the Vasa it was too late for that. <bookmark mark='a'/>All that was left was stone.",
+   "zh": "可是瓦萨号，已经来不及了。<bookmark mark='a'/>剩下的办法，只有石头。"
+  },
+  "4b8cf15a3b93": {
+   "scene": "Stone",
+   "en": "Stone in the bottom of a ship brings that point of weight lower. A hundred and twenty tons of it went into the Vasa. <bookmark mark='a'/>The crew did not believe that so much would fit. So her master, Jöran Matsson, went down with a light and packed it in himself.",
+   "zh": "在船底压上石头，重心就会降低。瓦萨号装进了一百二十吨石头。<bookmark mark='a'/>船员们不相信能装下这么多。于是，航海长约兰·马特松自己提着灯，下到底舱，亲手把石头塞紧。"
+  },
+  "317d114e3a6d": {
+   "scene": "Stone",
+   "en": "The admiral, Matsson said later, told him it was too much. The gunports would come too close to the water. <bookmark mark='a'/>The lowest were only about a metre above it. Every stone brought her weight lower, and her gunports with it.",
+   "zh": "马特松后来说，将军告诉他，装得太多了，炮门会离水面太近。<bookmark mark='a'/>最低的一排炮门，离水面只有一米左右。每加一块石头，重心低一点，炮门也低一点。"
+  },
+  "9cb7a083302d": {
+   "scene": "Stone",
+   "en": "Matsson answered: <bookmark mark='a'/>“God grant that it will still stand upright on the keel.”",
+   "zh": "马特松回答：<bookmark mark='a'/>“愿上帝保佑，它还能端端正正地立在龙骨上。”"
+  },
+  "e5f744c3a600": {
+   "scene": "Stone",
+   "en": "The admiral told him not to worry. The shipwright had built good ships before.",
+   "zh": "将军叫他放心：这位造船师，以前造过好船。"
+  },
+  "724fce1db68c": {
+   "scene": "Stone",
+   "en": "She was already a year late, and the king had written to the admiral several times, urging him to get her away. <bookmark mark='a'/>The admiral had seen what thirty men could do to her. He did not, the museum says, tell the king.",
+   "zh": "船已经晚了一年。国王几次写信给将军，催他快让船出发。<bookmark mark='a'/>三十个人能让这艘船歪成什么样，将军是亲眼见过的。博物馆说，他没有把这件事告诉国王。"
+  },
+  "84247d25c315": {
+   "scene": "Voyage",
+   "en": "The tenth of August again, between three and four in the afternoon. The air is calm, with small gusts from the south-south-west. <bookmark mark='a'/>There are a hundred and fifty people on board, perhaps two hundred. Some are wives and children, who want to come along for the first part of the way.",
+   "zh": "回到八月十日，下午三点到四点之间。天气平静，风从南南西方向来，偶尔有一小阵。<bookmark mark='a'/>船上大约有一百五十人，也许两百人。有些是船员的妻子和孩子，想跟着船，走最初的这一程。"
+  },
+  "59607dd94909": {
+   "scene": "Voyage",
+   "en": "At first she is hauled along the shore on ropes. <bookmark mark='a'/>Before a single sail is set, she leans a little. An officer, Erik Jönsson, runs down to see if anything is wrong with the guns. Nothing is, and she comes upright. <bookmark mark='b'/>When some people went together to one side, a lieutenant remembered, the ship leaned after them.",
+   "zh": "起初，它是用缆绳沿着岸边拖着走的。<bookmark mark='a'/>帆还一面都没升，船身就歪了一下。军官埃里克·延松跑到下面，看看炮是不是出了问题。没有问题，船也回正了。<bookmark mark='b'/>一位上尉后来回忆，当时有几个人一起走到一边，船就跟着往那一边歪。"
+  },
+  "91909f31c749": {
+   "scene": "Voyage",
+   "en": "Then the sails. Four of them, two high up on the masts, where the wind has the longest lever. <bookmark mark='a'/>And she fires her salute.",
+   "zh": "然后，升帆。一共四面，其中两面高高地挂在桅杆上，风在那里，最容易把船扳歪。<bookmark mark='a'/>礼炮响了。"
+  },
+  "bbb93b1e966a": {
+   "scene": "Voyage",
+   "en": "She is slow to answer the rudder. A small gust comes, and she throws herself over, and comes back up. <bookmark mark='a'/>Her gunports are open.",
+   "zh": "它不大听舵。一小阵风吹来，它猛地歪过去，又正了回来。<bookmark mark='a'/>它的炮门，是开着的。"
+  },
+  "9a11c07a4775": {
+   "scene": "Voyage",
+   "en": "So far the cliffs of the south shore have been beside her, on the side the wind comes from. <bookmark mark='a'/>Ahead, there is a gap in them, at a bay called Tegelviken.",
+   "zh": "到这时为止，它一直贴着南岸的峭壁走，风，就是从那一边吹来的。<bookmark mark='a'/>再往前，峭壁断开了一个口子。那地方，叫泰格尔湾。"
+  },
+  "dd6d558a7059": {
+   "scene": "Gust",
+   "en": "A little more wind comes into the sails. <bookmark mark='a'/>She goes over hard to port, away from the wind. <bookmark mark='b'/>Once, perhaps twice, she comes part of the way back.",
+   "zh": "风又大了一点，灌进帆里。<bookmark mark='a'/>船猛地歪向左舷，那是背风的一边。<bookmark mark='b'/>有一次，也许两次，它又正回来一些。"
+  },
+  "5e8a87b6e153": {
+   "scene": "Gust",
+   "en": "The ropes that hold the corners of the sails are let go, to spill the wind. <bookmark mark='a'/>But the wind is too weak to pull them out. The men have to push them.",
+   "zh": "拉住帆角的绳索，都松开了，好把风放掉。<bookmark mark='a'/>可是风太弱，连绳子都带不出去。船员只好用手，把绳子往外推。"
+  },
+  "40400b9961dd": {
+   "scene": "Gust",
+   "en": "Others are ordered to haul in the guns. Each of the big ones weighs more than a ton, and the deck is now a slope. <bookmark mark='a'/>They do not get a single one in.",
+   "zh": "另一些人奉命把炮往里拉。一门大炮有一吨多重，而甲板已经成了斜坡。<bookmark mark='a'/>他们一门也没能拉进来。"
+  },
+  "e9a445beac90": {
+   "scene": "Gust",
+   "en": "Then, off an islet called Beckholmen, the lower gunports go under, and the water pours in. Now nothing can bring her back. <bookmark mark='a'/>Erik Jönsson is below again. It rises so fast that the ladder comes loose, and he has to drag himself up by a rail.",
+   "zh": "接着，在一座叫贝克霍尔姆的小岛附近，下层的炮门没进了水里，水灌了进来。现在，什么也不能把它托回来了。<bookmark mark='a'/>埃里克·延松又在下面。水涨得太快，连梯子都松脱了，他只能抓住栏杆，把自己拽上来。"
+  },
+  "530d1435472a": {
+   "scene": "Gust",
+   "en": "She went down slowly, the Council wrote to the king, <bookmark mark='a'/>with her sails up, and her flags, and all.",
+   "zh": "王国枢密院在给国王的信里说，它慢慢地沉到了水底，<bookmark mark='a'/>帆还张着，旗还挂着，连同船上的一切。"
+  },
+  "5dcbbf7ee8c7": {
+   "scene": "Gust",
+   "en": "The shore is a hundred and twenty metres away. Small boats that had followed her out pick up the people they can reach. <bookmark mark='a'/>About thirty people die, or perhaps as many as fifty. They are sailors, and wives and children who had wanted to come along.",
+   "zh": "离岸，只有一百二十米。一路跟着它的小船，把够得着的人救了上来。<bookmark mark='a'/>大约三十人遇难，也许多达五十人。有水手，也有想跟着走一程的妻子和孩子。"
+  },
+  "ade6da6053a6": {
+   "scene": "Inquest",
+   "en": "The next day the captain, Söfring Hansson, stood before the Council. <bookmark mark='a'/>If a single gun had been loose, he said, they could hack him into a thousand pieces. <bookmark mark='b'/>He swore that the whole crew had been sober. <bookmark mark='c'/>The fault was in the ship. She was too unsteady to carry her own masts.",
+   "zh": "第二天，船长瑟夫林·汉松被带到枢密院，接受讯问。<bookmark mark='a'/>他说，哪怕有一门炮是松的，他情愿被剁成一千块。<bookmark mark='b'/>他发誓，船上人人都是清醒的。<bookmark mark='c'/>他说，毛病出在船上。它太不稳，连自己的桅杆都撑不住。"
+  },
+  "4045a6d55529": {
+   "scene": "Inquest",
+   "en": "In September, seventeen commissioners sat in the castle. <bookmark mark='a'/>The lieutenant said he would never have thought a ship could capsize in such light weather. <bookmark mark='b'/>The master said she was narrow in the bottom, and had no belly. <bookmark mark='c'/>Then he told them about the thirty men. <bookmark mark='d'/>The admiral was abroad, and he was never questioned.",
+   "zh": "九月，十七位委员在王宫里开庭审问。<bookmark mark='a'/>那位上尉说，他从没想过，这么小的风，也能把船吹翻。<bookmark mark='b'/>航海长说，这艘船底下太窄，没有肚子。<bookmark mark='c'/>接着，他说出了那三十个人的事。<bookmark mark='d'/>将军当时在国外，始终没有人问过他。"
+  },
+  "d5d1cef72f45": {
+   "scene": "Inquest",
+   "en": "The shipwright, Hein Jacobsson, said he had followed the measurements he was given, and the king's command. <bookmark mark='a'/>The dead builder's partner, Arendt de Groote, said that no shipwright would find fault with her. <bookmark mark='b'/>Then why, asked the prosecutor, did she capsize?",
+   "zh": "造船师海因·雅各布松说，他是照着交给他的尺寸造的，也是照着国王的命令造的。<bookmark mark='a'/>已故造船师的合伙人，阿伦特·德赫罗特说，请任何造船师来看，都挑不出毛病。<bookmark mark='b'/>检察官问：那么，船为什么会翻？"
+  },
+  "17b5e2522a24": {
+   "scene": "Inquest",
+   "en": "They answered that they did not know. <bookmark mark='a'/>“God must know.” <bookmark mark='b'/>And de Groote said that he had told the king how long and how wide she was. The king had been satisfied, and wanted it so.",
+   "zh": "两个人回答说，不知道。<bookmark mark='a'/>“上帝一定知道。”<bookmark mark='b'/>德赫罗特又说，船有多长、多宽，他都向国王报告过。他说，国王是满意的，要的就是这样的船。"
+  },
+  "b99d3bc10e57": {
+   "scene": "Inquest",
+   "en": "The prosecutor said that even though the king wanted it so, the men who understood these things better should have told him what could happen. <bookmark mark='a'/>On the page, the end of that sentence has been struck out. <bookmark mark='b'/>In the margin, in another hand, it says that they should have told the king correctly.",
+   "zh": "检察官说：虽然国王想要这样，可是他们比国王懂行，本该告诉国王，可能会发生什么。<bookmark mark='a'/>在记录上，这句话的结尾，被划掉了。<bookmark mark='b'/>页边的空白处，是另一个人的笔迹，写的是：他们本该把情况正确地告诉国王。"
+  },
+  "0169ccc89e02": {
+   "scene": "Inquest",
+   "en": "Soon after that, the record breaks off. <bookmark mark='a'/>No verdict is known, and nobody was punished. <bookmark mark='b'/>The king had approved her size himself, and to convict the builders, the museum says, might have blackened his name too.",
+   "zh": "再往后不久，记录就断了。<bookmark mark='a'/>有没有判决，已经无从知道。没有人受罚。<bookmark mark='b'/>船的大小，是国王亲自点过头的。博物馆说，要是给造船的人定罪，国王的名声，恐怕也要受损。"
+  },
+  "d5355b644c84": {
+   "scene": "Deep",
+   "en": "In the sixteen sixties, divers working from a bell brought up almost all of her guns. <bookmark mark='a'/>The ship stayed where she was, thirty-two metres down. The worm that eats wooden ships cannot live in the brackish water of the Baltic.",
+   "zh": "十七世纪六十年代，潜水员靠着一口潜水钟，把船上的炮几乎全捞了上来。<bookmark mark='a'/>船还留在原处，在三十二米深的水底。波罗的海的水盐分很低，专蛀木船的船蛆，在这里活不了。"
+  },
+  "572cd4cc0f04": {
+   "scene": "Deep",
+   "en": "In August nineteen fifty-six an engineer, Anders Franzén, who had been searching the harbour for two years, pulled up a plug of black oak. <bookmark mark='a'/>Ten days later a diver, Per Edvin Fälting, went down. It was almost completely dark. With his hands he found a wooden wall, and in it a row of square openings. <bookmark mark='b'/>He climbed. There was a second row.",
+   "zh": "一九五六年八月，工程师安德斯·弗兰岑，已经在港湾里找了两年。这一次，他的取样器带上来一小块发黑的橡木。<bookmark mark='a'/>十天后，潜水员佩尔·埃德温·费尔廷下水了。水底几乎一片漆黑。他用手摸到一堵木墙，墙上有一排方方的洞口。<bookmark mark='b'/>他往上爬。上面，还有一排。"
+  },
+  "4d72117c7b83": {
+   "scene": "Deep",
+   "en": "On the twenty-fourth of April, nineteen sixty-one, she came up. <bookmark mark='a'/>Ten days later, pumped out, she was towed to a dock and let go, and she floated in. <bookmark mark='b'/>Upright, on her keel.",
+   "zh": "一九六一年四月二十四日，它重新露出了水面。<bookmark mark='a'/>十天后，舱里的水抽干了，它被拖到船坞前，松开缆绳，自己浮了进去。<bookmark mark='b'/>端端正正，立在龙骨上。"
+  },
+  "1821cdfcd861": {
+   "scene": "Deep",
+   "en": "In her, and in the mud where she had lain, were the remains of at least fifteen people. <bookmark mark='a'/>One of them, a woman the museum calls Gertrud, was found at the foot of a ladder.",
+   "zh": "在船里，在它躺过的淤泥里，找到了至少十五个人的遗骸。<bookmark mark='a'/>其中有一位女子，博物馆叫她格特鲁德。人们找到她的时候，她在一架梯子脚下。"
+  },
+  "6e79062b12e7": {
+   "scene": "Deep",
+   "en": "So how many people knew that she might fall? <bookmark mark='a'/>The builder had made her wider. <bookmark mark='b'/>The captain had reported that she was unsteady, and the master had asked God to keep her upright. <bookmark mark='c'/>The admiral had stopped the test, and wished that the king were home. <bookmark mark='d'/>And as far as the record shows, nobody told the king.",
+   "zh": "那么，到底有多少人，早就知道它可能会翻？<bookmark mark='a'/>造船师，把它加宽过。<bookmark mark='b'/>船长报告过它不稳，航海长求过上帝，让它立得住。<bookmark mark='c'/>将军叫停了试验，说要是国王在国内就好了。<bookmark mark='d'/>而从留下的记录看，没有人告诉国王。"
+  },
+  "c2ccc7821afa": {
+   "scene": "Deep",
+   "en": "And thirty men had felt her lean under their feet. <bookmark mark='a'/>One plank. <bookmark mark='b'/>Two planks. <bookmark mark='c'/>Three.",
+   "zh": "还有那三十个人。船在他们脚下歪过去，他们都感觉到了。<bookmark mark='a'/>一块船板。<bookmark mark='b'/>两块。<bookmark mark='c'/>三块。"
+  }
+ }
+}

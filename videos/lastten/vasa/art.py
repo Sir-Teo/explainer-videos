@@ -4,7 +4,9 @@ A contact sheet of all of it: ``python -m videos.lastten.vasa.art`` (writes rend
 
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 
 import numpy as np
 from manim import (DOWN, LEFT, ORIGIN, RIGHT, UP, Arc, ArcBetweenPoints, Circle, CubicBezier, Difference, Dot, Ellipse, Intersection, Line, Polygon, Rectangle, Text,
@@ -354,10 +356,11 @@ def crown(size: float = 0.5, color: str = "#E3B341") -> VGroup:
     return g.scale(size / 2, about_point=ORIGIN)
 
 
-def baltic(u: float = 0.0125, centre=(19.5, 57.4), at=(0, 0)) -> VGroup:
-    """The Baltic, to scale; places by ``g.chart``."""
+def baltic(u: float = 0.0155, centre=(19.5, 57.4), at=(0, 0)) -> VGroup:
+    """The Baltic, to scale, on whatever is behind it (longitude 2 to 37, latitude 50.5 to 64.5); places by ``D.place(g.chart, (lat, lon), ...)``."""
     chart = D.Chart(centre, u, at)
-    g = VGroup(D.land(chart, (2, 48, 40, 68)))
+    shores = json.loads((Path(__file__).parent / "baltic.json").read_text())["polygons"]
+    g = VGroup(*[Polygon(*[chart(x, y) for x, y in p], fill_color="#26343E", fill_opacity=1, stroke_color="#5B7284", stroke_width=1.6) for p in shores])
     g.chart = chart
     return g
 
