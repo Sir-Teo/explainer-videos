@@ -163,6 +163,7 @@ def _water(img, mir, eye, basis, scale, waves, t, sun, zen, hor, glow, light, ha
                     # near things are mirrored close under themselves: bend less than for the far sky
                     mi = i * q0 + 0.55 * (mi - i * q0)
                     mj = j * q0 + 0.55 * (mj - j * q0)
+                    mi = min(max(mi, 0.0), mw - 1.002)                              # past the edge of the picture: what stands at its edge
                     if 0 <= mi < mw - 1.001 and 0 <= mj < mh - 1.001:
                         a0, b0 = int(mi), int(mj)
                         fa, fb = mi - a0, mj - b0

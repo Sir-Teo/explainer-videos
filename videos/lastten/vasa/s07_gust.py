@@ -583,7 +583,7 @@ class Gust(StoryScene):
             said = lines(("“with her sails up,", "“帆还张着，旗还挂着，"), ("and her flags, and all”", "连同船上的一切”"), size=42, buff=0.16)
             by = T("The Council to the king, 12 August 1628", "王国枢密院致国王，1628年8月12日", 24, "#DDE3EC")
             q = VGroup(said, by).arrange(DOWN, buff=0.28, aligned_edge=LEFT).move_to([6.55, 3.55, 0], aligned_edge=UR)
-            veil = VGroup(*[D.rrect(q.width + 2.2 + 0.40 * k, q.height + 1.9 + 0.30 * k, 0.4, "#0A0E16", None, 0, 0.055).move_to([8.1, 5.0, 0], aligned_edge=UR) for k in range(10)])
+            veil = VGroup(*[D.rrect(q.width + 1.75 + 0.13 * k, q.height + 1.60 + 0.09 * k, 0.5, "#0A0E16", None, 0, 0.045).move_to([8.1, 5.0, 0], aligned_edge=UR) for k in range(14)])
             self.play(FadeIn(veil), FadeIn(q), run_time=0.9)
         self.wait(1.8)
         self.sweep(run_time=0.7)

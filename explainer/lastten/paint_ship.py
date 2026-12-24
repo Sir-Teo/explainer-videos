@@ -1,6 +1,6 @@
 """The paints of a wooden warship: planks, gilding, canvas (numbers 20 to 39 of ``render3d.PAINT``), worked out pixel by pixel.
 
-After editing this file, ``touch explainer/lastten/render3d.py``: numba keeps the compiled renderer by the date of that file only."""
+What numba compiles is kept under a hash of this file and its neighbours (``explainer/lastten/__init__.py``); the first picture after an edit takes a minute or two."""
 
 from __future__ import annotations
 

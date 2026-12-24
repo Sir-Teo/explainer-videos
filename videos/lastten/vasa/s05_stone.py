@@ -270,7 +270,7 @@ class Stone(StoryScene):
         self.mark("music:reckoning")
         self.level()
         ship = Loading((2.95, -0.35), stones=62, kg=6.0, lower=-0.34)
-        ship.behind[1].shift(RIGHT * 6.5)                                               # the castle stands clear of the two men
+        ship.behind[1].shift(RIGHT * 8.2)                                               # the castle stands clear of the two men
         wall = quay(-8.2, -3.05, 0.75, -5.0)
         ship.beside.add(wall)
         man = A.person("master", 0, 2.5, 1).move_to([-5.88, 0.75, 0], aligned_edge=DOWN)

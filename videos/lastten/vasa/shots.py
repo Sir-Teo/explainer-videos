@@ -142,7 +142,7 @@ def _gust(t, at, hits, strength=0.9, radius=46.0, speed=11.0):
 def quay_crowd(t, w, h):
     """The crowd on the quay from behind, the ship beyond them and the castle to the left."""
     s = W.sky(HOUR)
-    cam = Camera(_go((-18.6, -80, 6.2), (-17.4, -68, 5.4), t / 16), (-3.5, 12, 13.0), 58)
+    cam = Camera(_go((-18.0, -78, 7.6), (-16.6, -67, 6.6), t / 16), (-3.5, 12, 14.6), 56)
     return _view(cam, w, h, t, s, _ship(cam, s, t, W.route(0), mesh=_hull(()), crew=30, flags=0.35), rough=0.3)
 
 

@@ -70,6 +70,10 @@ crew, church bells that evening, a wind speed, an order to close the gunports, a
 - **The cross-section** is schematic, and says so. Its outline has the ship's breadth, draught and height, and the place where the water pushes is
   worked out for that outline, but the height of its weight is chosen to show each case. We found no published value for the real one.
 - **"One plank."** The record does not say how a plank was measured. The film counts planks of her side at the waterline.
+- **The survey of the hull.** The museum measured about 80,000 points. The points in the film are made from the lines of our own model, not from the
+  museum's data.
+- **The squadron at Domesnäs.** Fifteen ships are drawn. Only the ten losses have a source we trust; the fifteen rests on Swedish Wikipedia, so the
+  film does not say it.
 - **The people.** No likeness is used or claimed. Clothes are of the time.
 - **The page of the record** is drawn, not a facsimile.
 

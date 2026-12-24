@@ -637,7 +637,7 @@ class King(StoryScene):
             master = frame_of(alive(A.person("old", 0, 2.75, 1), 5), 2.75 / 3).move_to([0.60, -0.62, 0])
             partner = frame_of(alive(A.person("partner", 2, 2.75, -1), 6), 2.75 / 3).move_to([4.70, -0.62, 0])
             m1 = named(master, [("Henrik Hybertsson", "亨里克·许贝特松"), ("master shipwright", "造船师")], 0.16, 30)
-            m2 = named(partner, [("Arendt de Groote", "阿伦特·德格罗特"), ("his partner", "合伙人")], 0.16, 30)
+            m2 = named(partner, [("Arendt de Groote", "阿伦特·德赫罗特"), ("his partner", "合伙人")], 0.16, 30)
             self.play(*[MoveToTarget(f) for f in fleet], FadeOut(l1, run_time=0.3), FadeOut(l2, run_time=0.3), Succession(FadeIn(VGroup(), run_time=0.3), FadeIn(master, shift=UP * 0.2, run_time=0.6)), run_time=0.9)
             cue(vo, "Henrik", "亨里克")
             self.play(FadeIn(m1), run_time=0.4)

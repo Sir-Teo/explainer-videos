@@ -2201,7 +2201,7 @@ def _frame(x: float) -> np.ndarray:
 @lru_cache(maxsize=2)
 def _hull_in_frames(begun: bool = False) -> Mesh:
     """The ship on the stocks: keel, posts, frames, some planks up the sides, beams of the lower deck.  x along the keel, bow at +x.
-    ``begun``: only the keel, the posts and a few frames amidships."""
+    ``begun``: only the keel, the posts and the first three frames amidships."""
     k = Kit()
     rng = np.random.default_rng(1627)
     oak = np.array((0.46, 0.345, 0.225))
@@ -2214,7 +2214,7 @@ def _hull_in_frames(begun: bool = False) -> Mesh:
         k.add(beam((-22.6 - 0.12 * (z - 6), -b, z + 0.4), (-22.6 - 0.12 * (z - 6), b, z + 0.4), 0.24, oak, k=5))
     xs = np.arange(-21.6, 22.6, 0.66)
     for q, x in enumerate(xs):
-        if begun and not (20 < q < 40 and q % 3 == 0):
+        if begun and q not in (30, 33, 36):
             continue
         p = _frame(x)
         # frames are sawn from crooked oak in lengths that overlap; the last ones up are not all there yet
@@ -2270,7 +2270,7 @@ def _yard_still(begun: bool = False) -> Mesh:
     rng = np.random.default_rng(16270)
     pole = np.array((0.47, 0.38, 0.27))
     for sg in (-1, 1):
-        for x in np.arange(-6, 6, 4.0) if begun else np.arange(-19, 20, 3.3):                                              # shores that hold it upright
+        for x in (-1.8, 0.18, 2.16) if begun else np.arange(-19, 20, 3.3):                                              # shores that hold it upright
             p = _frame(x)
             y, z = p[4]
             k.add(beam((x + rng.uniform(-.3, .3), sg * (y + 3.0), -0.4), (x, sg * (y + 0.18), z + 1.0), 0.13, pole * rng.uniform(0.75, 1.1), 0.11, 7, seed=x))
