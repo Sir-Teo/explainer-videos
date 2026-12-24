@@ -464,7 +464,7 @@ def engine_page(w, h, kind) -> VGroup:
                 g.add(rim, red, needle, hub, fig)
                 g.needles[e].add(needle)
                 g.figures[e].add(fig)
-        g.add(Line([0.10, 0.62, 0], [0.10, -0.62, 0], color="#2C3A4C", stroke_width=1.5), *[Text(t, font=MONO, font_size=8, color="#74C0EA").move_to([0.68, y, 0]) for t, y in (("EPR", 0.24), ("N1", -0.40))])
+        g.add(Line([0.10, 0.62, 0], [0.10, -0.62, 0], color="#2C3A4C", stroke_width=1.5), *[Text(t, font=MONO, font_size=8, color="#74C0EA").move_to([0.68, y, 0]) for t, y in (("EPR", 0.61), ("N1", -0.03))])
         g.rows = [np.array([-0.56, 0.52 - 0.28 * k, 0]) for k in range(4)]
     else:
         g.bars, g.figures = [VGroup(), VGroup()], [VGroup(), VGroup()]
