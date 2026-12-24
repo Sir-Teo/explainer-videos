@@ -256,6 +256,20 @@ class Harbour(Tracks):
         super().show()
 
 
+def gild(g, late: float, over: float = 0.35):
+    """Turn a name and its line amber, ``late`` seconds from now."""
+    from manim import ManimColor, interpolate_color
+    life, own = [-late], [m for m in (g[0], g[1], g[2][1]) for m in m.family_members_with_points()]
+
+    def upd(_, dt):
+        life[0] += dt
+        if 0 < life[0] < over + 0.2:
+            c = interpolate_color(ManimColor(INK), ManimColor(AMBER), min(1.0, life[0] / over))
+            for m in own:
+                m.set_color(c)
+    g.add_updater(upd)
+
+
 def dark_edge(m, w: float = 7):
     """The same words with a dark edge behind them, for a busy ground."""
     return VGroup(m.copy().set_stroke("#0B1118", w, 0.85), m)
@@ -303,7 +317,7 @@ class Voyage(StoryScene):
         g.grown = 0.02
 
         def put(m, dt=0.0):
-            m.grown = min(1.0, m.grown + dt / 0.9)
+            m.grown = min(1.0, m.grown + dt / 0.75)
             k = m.grown * m.grown * (3 - 2 * m.grown)
             a, b = self.on_ship((p[0] - 0.03 * p[2], 0, 0.3), *self.sail_view()), self.on_ship(p, *self.sail_view())
             for q in (back, front):
@@ -354,29 +368,33 @@ class Voyage(StoryScene):
             family = VGroup(man, wife, girl, boy)
             words = T("wives and children", "妻子和孩子", 40, bold=True).move_to([3.85, -2.85, 0])
             self.till(vo, when(vo, "Some are wives", "有些是船员") - 0.1)
-            self.play(LaggedStart(*[FadeIn(m, shift=UP * 0.18) for m in family], lag_ratio=0.22), run_time=1.3)
+            self.play(LaggedStart(*[FadeIn(m, shift=UP * 0.18) for m in (*family, words)], lag_ratio=0.22), run_time=1.4)
             for k, m in enumerate(family):
                 alive(m, 0.9 * k + 0.3)
-            self.play(FadeIn(words), run_time=0.5)
+            self.till(vo, when(vo, "first part of", "走最初") - 0.25)               # back to the ship, which has left the quay
+            f = self._film
+            f.now[2], f.goal, f.soft_goal = 1.0, 1.0, 0.0
+            self.sweep(run_time=0.6)
             self.till(vo, vo.duration - 0.1)
 
     # v2 [S5 S9 S10] no sails, a rope ahead; she leans a little and comes back; people to one side, and the ship after them
     def along_the_shore(self):
-        lead, peak = 0.75, (7.35 if ZH else 5.75)
-        speed = min(1.0, 7.6 / (lead + peak))
-        self.film(shots.hauled, start=max(0.0, 7.6 - speed * (lead + peak)), speed=speed, dissolve=0.8)
+        peak = 7.35 if ZH else 5.75                                                # when she lies furthest over, by the words of the line
+        self.film(shots.towed, dissolve=0.8)
         self.mark("rig:on")
-        self.sweep(run_time=0.5)
-        self.wait(lead - 0.5)
+        self.wait(0.6)
         with self.voiceover("At first she is hauled along the shore on ropes. <bookmark mark='a'/>Before a single sail is set, she leans a little. An officer, Erik Jönsson, runs "
                             "down to see if anything is wrong with the guns. Nothing is, and she comes upright. <bookmark mark='b'/>When some people went together to one side, a "
                             "lieutenant remembered, the ship leaned after them.") as vo:
+            cut = vo.mark_time("a") - 0.15
+            self.till(vo, cut)
+            self.film(shots.hauled, start=7.6 - (peak - cut), dissolve=0.4)
             self.till(vo, peak - 1.3)
             self.mark("hit:timber")
             self.till(vo, when(vo, "An officer, Erik", "军官埃里克") - 0.15)
             self.film(shots.guns_below, dissolve=0.4)
             man = A.person("officer", 0, 3.7, -1).move_to([4.35, 0.45, 0])
-            name = shade(VGroup(T("Erik Jönsson", "埃里克·延松", 36, bold=True), T("vice admiral", "海军中将", 26, "#D5D9E0")).arrange(DOWN, buff=0.12).move_to([4.35, -2.25, 0]), 0.35, 0.5)
+            name = shade(T("Erik Jönsson", "埃里克·延松", 40, bold=True).move_to([4.35, -2.15, 0]), 0.35, 0.5)
             self.mark("hit:feet")
             self.play(FadeIn(man, shift=LEFT * 0.5), run_time=0.6)
             alive(man, 1.7, breath=0.045)
@@ -401,11 +419,11 @@ class Voyage(StoryScene):
 
     # v3 [S6 S8] four sails, each with its name; the long lever; the salute
     def sails(self):
-        self.film(shots.sails_set, start=0.0, speed=1.3 if not ZH else 0.90, dissolve=0.7)
+        self.film(shots.sails_set, start=0.0, speed=1.3 if not ZH else 1.0, dissolve=0.7)
         self.sweep(run_time=0.6)
         starts = shots.SAIL_STARTS
         tops = [((16.4, 0.0, 29.5), (-1.55, 0.55), "fore topsail", "前桅上帆", LEFT), ((-2.3, 0.0, 34.5), (1.45, 0.75), "main topsail", "主桅上帆", RIGHT),
-                ((-19.5, 0.0, 14.5), (0.75, 1.95), "mizzen", "后桅帆", RIGHT), ((16.4, 0.0, 14.0), (-1.55, 0.05), "fore course", "前桅下帆", LEFT)]
+                ((-19.5, 0.0, 14.5), (1.55, 2.6), "mizzen", "后桅帆", RIGHT), ((16.4, 0.0, 14.0), (-1.55, 0.05), "fore course", "前桅下帆", LEFT)]
         shown = VGroup()
 
         def due(k, extra=0.35):
@@ -417,20 +435,23 @@ class Voyage(StoryScene):
             shown.add(g)
             self.play(FadeIn(g), run_time=0.4)
         due(0)
-        self.wait(0.8)
+        self.wait(0.5)
         with self.voiceover("Then the sails. Four of them, two high up on the masts, where the wind has the longest lever. <bookmark mark='a'/>And she fires her salute.") as vo:
             due(1)
+            for g in shown:                                                       # "two high up": the two topsails' names turn the colour of the lever
+                gild(g, when(vo, "two high up", "两面高高") - vo.elapsed())
             due(2)
             due(3)
-            self.till(vo, when(vo, "where the wind", "风在那里") + 0.1)
+            self.till(vo, when(vo, "where the wind", "风在那里") + (0.45 if ZH else 0.3))
             arms = [self.lever(tops[k][0]) for k in (0, 1)]
-            for g in shown:
-                g.clear_updaters()
-            self.play(*[FadeOut(g) for g in shown], run_time=0.3)
             self.add(*arms)
-            far = shade(T("the longest lever", "最长的力臂", 44, AMBER, bold=True), 0.8, 0.45).move_to([3.7, 2.7, 0])
+            for g in shown[:3]:
+                g.clear_updaters()
+            self.play(*[FadeOut(g) for g in shown[:3]], run_time=0.3)
+            far = shade(T("the longest lever", "最长的力臂", 42, AMBER, bold=True), 0.8, 0.45).move_to([-4.15, 2.85, 0])
             self.till(vo, when(vo, "has the longest", "最容易") + 0.15)
-            self.play(FadeIn(far), run_time=0.45)
+            shown[3].clear_updaters()
+            self.play(FadeIn(far), FadeOut(shown[3]), run_time=0.45)
             vo.wait_until("a")
             t0 = 0.1
             self.film(shots.salute, start=t0, dissolve=0.3)
@@ -448,7 +469,7 @@ class Voyage(StoryScene):
 
     # v4 [S11 S13 S14] the small gust; the open ports
     def first_gust(self):
-        lead, peak = 0.35, (4.75 if ZH else 4.85)
+        lead, peak = 0.35, (4.75 if ZH else 4.6)
         self.film(shots.under_sail, start=7.0 - (lead + 0.4 + peak), dissolve=0.7)
         self.wait(lead + 0.4)
         with self.voiceover("She is slow to answer the rudder. A small gust comes, and she throws herself over, and comes back up. <bookmark mark='a'/>Her gunports are open.") as vo:
@@ -469,9 +490,11 @@ class Voyage(StoryScene):
         veil = Rectangle(width=40, height=20, fill_color="#0B0E14", fill_opacity=1, stroke_width=0).move_to(fr)
         self.film(None, dissolve=0)
         self._film.now = None
-        self.add(chart, veil)
+        small = T("(schematic)", "（示意图）", 20, "#D5D9E0")
+        small.add_updater(lambda m: m.move_to(fr.get_corner(DR) + np.array([-0.5, 0.42, 0]), aligned_edge=RIGHT))
+        self.add(chart, small, veil)
         self.play(FadeOut(veil), run_time=0.6)
-        south = dark_edge(T("the south shore", "南岸峭壁", 40, "#F3E9D0", bold=True)).move_to(P(330, -1060))
+        south = dark_edge(T("cliffs of the south shore", "南岸峭壁", 40, "#F3E9D0", bold=True)).move_to(P(370, -1045))
         her = dark_edge(T("the Vasa", "瓦萨号", 34, INK, bold=True))
         her.add_updater(lambda m: m.move_to(P(*W.route(chart.now("way"))[:2]) + UP * 0.52))
         with self.voiceover("So far the cliffs of the south shore have been beside her, on the side the wind comes from. <bookmark mark='a'/>Ahead, there is a gap in them, at a "
@@ -480,18 +503,18 @@ class Voyage(StoryScene):
             self.play(FadeIn(her), run_time=0.4)
             self.till(vo, when(vo, "the south shore", "南岸的"))
             self.play(FadeIn(south), run_time=0.5)
-            wind = dark_edge(T("wind", "风", 40, "#FFFFFF", bold=True)).move_to(P(-140, -1010))
-            self.till(vo, 3.7 if ZH else when(vo, "on the side", ""))
-            self.play(FadeIn(wind, shift=UP * 0.3 + RIGHT * 0.12), run_time=0.5)
+            wind = dark_edge(T("wind", "风", 40, "#FFFFFF", bold=True)).move_to(P(-160, -1045))
             lee = T("sheltered", "避风", 32, "#A9D4E4", bold=True).rotate(-0.115).move_to(P(345, -795))
-            self.till(vo, when(vo, "comes from", "吹来的"))
-            self.play(FadeIn(lee), run_time=0.5)
-            vo.wait_until("a")
-            bay = dark_edge(T("Tegelviken", "泰格尔湾", 52, AMBER, bold=True)).move_to(P(1320, -975))
+            due = {"wind": 3.7 if ZH else when(vo, "on the side", ""), "lee": when(vo, "beside her", "从那一边") - (0.0 if ZH else 0.1)}
+            for what in sorted(due, key=due.get):
+                self.till(vo, due[what])
+                self.play(FadeIn(wind, shift=UP * 0.3 + RIGHT * 0.12) if what == "wind" else FadeIn(lee), run_time=0.5)
+            self.till(vo, vo.mark_time("a") - 0.2)
+            bay = dark_edge(T("Tegelviken", "泰格尔湾", 52, AMBER, bold=True)).move_to(P(1378, -975))
             isle = dark_edge(T("Beckholmen", "贝克霍尔姆岛", 30, "#F3E9D0", bold=True)).move_to(P(1385, -590))
             self.add(isle)
             chart.go("gap", 1.0, 2.6, 0.7 if not ZH else 1.3)
-            self.play(fr.animate.move_to(P(X0, Y0)), FadeOut(VGroup(wind, south, lee)), run_time=2.2)
+            self.play(fr.animate(run_time=2.2).move_to(P(X0, Y0)), FadeOut(VGroup(wind, south, lee), run_time=0.45))
             self.till(vo, when(vo, "called Tegelviken", "泰格尔湾"))
             self.mark("hit:gust")
             self.play(FadeIn(bay), run_time=0.6)

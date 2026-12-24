@@ -1,4 +1,4 @@
-from manim import CapStyleType, Ellipse, ManimColor, interpolate_color
+from manim import CapStyleType, Ellipse, ImageMobject, ManimColor, interpolate_color
 
 from videos.lastten.vasa.common import *
 from videos.lastten.vasa.s02_thirty import Tracks, Trial, alive, count, joined
@@ -35,10 +35,11 @@ class Worms(Tracks):
         half = lambda x, c: Rectangle(width=7.2, height=8.2, fill_color=c, fill_opacity=0.60, stroke_width=0).move_to([x, 0, 0])  # noqa: E731
         ground = VGroup(half(-3.6, "#14394C"), half(3.6, "#27443A"), Line([0, -4.1, 0], [0, 4.1, 0], color="#0B0E14", stroke_width=9))
         words = VGroup(T("the ocean", "海洋", 40, INK, bold=True).move_to([-3.55, 2.25, 0]), T("the Baltic", "波罗的海", 40, INK, bold=True).move_to([3.55, 2.25, 0]))
-        sub = VGroup(T("shipworm", "船蛆", 30, "#F0C9B4").move_to([-3.55, -2.05, 0]), T("too little salt for it", "盐分太低，活不了", 30, "#CFE3D6").move_to([3.55, -2.05, 0]))
+        sub = VGroup(T("shipworm", "船蛆", 34, "#F0C9B4").move_to([-3.55, -2.05, 0]), T("too little salt for it", "盐分太低，活不了", 34, "#CFE3D6").move_to([3.55, -2.05, 0]))
         one = VGroup(self.a, *[q for h in self.holes for q in h], *self.worms, *self.heads, words[0], sub[0])
         two = VGroup(self.b, words[1], sub[1])
         self.add(ground, self.specks, one, two)
+        self.show()                                                                   # the worms must be drawn before they can be veiled
         self.veil("left", one, 0.0)
         self.veil("right", two, 0.0)
         self.show()
@@ -151,6 +152,17 @@ def plug() -> VGroup:
     return VGroup(far, side, shade_, grain, gleam, crack, rims, end, rings)
 
 
+def soft_light(rx, ry) -> ImageMobject:
+    """A soft light behind a thing, as one picture: circles laid over each other turn purple as they fade."""
+    y, x = np.mgrid[-1:1:180j, -1:1:260j]
+    a = np.clip(1 - np.hypot(x, y), 0, 1) ** 1.3
+    im = np.full((180, 260, 4), 255, np.uint8)
+    im[..., :3], im[..., 3] = (205, 222, 230), np.round(105 * a)
+    m = ImageMobject(im)
+    m.stretch_to_fit_width(2 * rx).stretch_to_fit_height(2 * ry)
+    return m
+
+
 def dark(p):
     """The same person before the light finds them."""
     q = p.copy()
@@ -166,7 +178,7 @@ class Threads(Tracks):
 
     def __init__(self, xs, crown_at):
         super().__init__(reach=0.0, fade=0.0)
-        self.ends = [(np.array([x, 1.74]), np.array(crown_at, float)) for x in xs]
+        self.ends = [(np.array([x, 1.88]), np.array(crown_at, float)) for x in xs]
         self.lines_ = [VGroup(*[VMobject(stroke_color=BLUE, stroke_width=5) for _ in range(12)]) for _ in xs]
         self.add(*self.lines_)
         self.show()
@@ -237,11 +249,11 @@ class Deep(StoryScene):
             look.hit = look.t
             self.mark("hit:timber")
             until(self, vo, pulled)
-            look.go("deep", 0.0, 1.6).go("hull", 1.0, 1.4, 1.2)
+            look.go("deep", 0.10, 1.6).go("hull", 1.0, 0.9, 0.15)
             black = when(vo, "a plug", "一小块")
             until(self, vo, black - 0.2)
             piece = plug().scale(1.05).move_to([3.5, -0.55, 0]).rotate(0.16)
-            halo = VGroup(*[Circle(1.4 + 0.20 * k, fill_color="#C8D6DE", fill_opacity=0.035, stroke_width=0) for k in range(9)]).stretch(1.45, 0).move_to(piece)
+            halo = soft_light(4.9, 3.4).move_to(piece)
             named = T("black oak", "发黑的橡木", 40, AMBER, bold=True).move_to([3.5, -2.35, 0])
             self.play(FadeIn(halo), FadeIn(piece, shift=UP * 0.5), run_time=0.7)
             piece.add_updater(lambda m, dt: m.rotate(-0.030 * dt).shift(UP * 0.015 * dt))
@@ -279,7 +291,7 @@ class Deep(StoryScene):
         with self.voiceover("On the twenty-fourth of April, nineteen sixty-one, she came up. <bookmark mark='a'/>Ten days later, pumped out, she was towed to a dock and let go, "
                             "and she floated in. <bookmark mark='b'/>Upright, on her keel.") as vo:
             vo.wait_until("a")
-            self.film(shots.docked, start=0.5, speed=0.85, dissolve=1.0, bright=1.3)
+            self.film(shots.docked, start=0.5, speed=1.0, dissolve=1.0, bright=1.3)
             self.wait(0.6)
             self.slate("4 May 1961", "1961年5月4日", hold=3.4)
             vo.wait_until("b")
@@ -291,7 +303,8 @@ class Deep(StoryScene):
         self.film(None, dissolve=1.0)
         self.sweep(run_time=0.4)
         self.wait(0.9)
-        self.film(shots.ladder, start=0.0, speed=0.85, dissolve=1.8, bright=0.9)
+        foot = 9.2 if not ZH else 12.8                                                 # the second of the line at which its foot is named
+        self.film(shots.ladder, start=0.0, speed=11.0 / (1.4 + foot), dissolve=1.8, bright=0.95)
         self.wait(1.4)
         with self.voiceover("In her, and in the mud where she had lain, were the remains of at least fifteen people. <bookmark mark='a'/>One of them, a woman the museum calls "
                             "Gertrud, was found at the foot of a ladder.") as vo:
@@ -310,25 +323,28 @@ class Deep(StoryScene):
 
         # d5 [B16 Q20 Q23 Q21 S37] four faces return, one by one, then the crown with nothing reaching it
         xs = (-4.95, -1.65, 1.65, 4.95)
-        base = -1.12
+        base = -1.0
         people = [A.person(k, s, 3.0, f).shift([x, base + 1.5, 0]) for k, s, f, x in (("builder", 1, 1, xs[0]), ("captain", 0, 1, xs[1]), ("master", 0, -1, xs[2]), ("admiral", 0, -1, xs[3]))]
         floor = Line([-7.4, base, 0], [7.4, base, 0], color="#8A6A45", stroke_width=6)
         names = (("Hein Jacobsson", "海因·雅各布松"), ("Söfring Hansson", "瑟夫林·汉松"), ("Jöran Matsson", "约兰·马特松"), ("Klas Fleming", "克拉斯·弗莱明"))
         said = ((("made her wider", "把它加宽过"),), (("“unsteady”", "“不稳”"),), (("asked God", "求过上帝"),), (("stopped the test", "叫停了试验"), ("wished the king", "盼国王在国内"), ("were home", "")))
         cards = []
         for x, n, rows in zip(xs, names, said):
-            name = T(*n, 25, "#B9C0CB").move_to([x, base - 0.45, 0])
+            name = T(*n, 27, "#C3C9D3").move_to([x, base - 0.45, 0])
             text = VGroup(*[T(*r, 30 if not ZH else 34, INK, bold=True) for r in rows if not ZH or r[1]]).arrange(DOWN, buff=0.13).move_to([x, base - 0.90, 0], aligned_edge=UP)
             if not ZH:
                 name.shift(UP * (base - 0.55 - name[0].get_bottom()[1]))                  # all four on one line, whatever hangs below it
+            text[1:].shift(DOWN * 0.10)                                               # the second thing he did stands by itself
             cards.append(VGroup(name, text))
         shades = VGroup(*[dark(p) for p in people])
         self.mark("music:inquest")
         self._pushing = True
-        self.play(FadeIn(shades), Create(floor), run_time=1.1)
+        self.play(Create(floor), run_time=1.0)
         with self.voiceover("So how many people knew that she might fall? <bookmark mark='a'/>The builder had made her wider. <bookmark mark='b'/>The captain had reported that she "
                             "was unsteady, and the master had asked God to keep her upright. <bookmark mark='c'/>The admiral had stopped the test, and wished that the king were "
                             "home. <bookmark mark='d'/>And as far as the record shows, nobody told the king.") as vo:
+            until(self, vo, 0.3)
+            self.play(LaggedStart(*[FadeIn(p) for p in shades], lag_ratio=0.6), run_time=vo.mark_time("a") - 0.6)      # how many people?
             vo.wait_until("a")
             deed = [when(vo, "made", "加宽"), when(vo, "unsteady,", "不稳"), when(vo, "asked", "求过"), when(vo, "stopped", "叫停")]
             seen = [vo.mark_time("a"), vo.mark_time("b"), when(vo, "and the master", "航海长"), vo.mark_time("c")]
@@ -394,7 +410,7 @@ class Deep(StoryScene):
         rule = Line(LEFT * 1.4, RIGHT * 1.4, color=RED, stroke_width=4)
         nxt = T("Next: Lake Peigneur, 1980", "下一集：佩尼尔湖，1980年", 34, AMBER)
         src = lines(("Sources: the record of the inquest, 1628, translated by Fred Hocker;", "资料来源：1628年审讯记录（弗雷德·霍克英译）；"),
-                    ("the Council’s letter to the king; the Vasa Museum; Vasa I (2006).", "王国枢密院致国王的信；瓦萨博物馆；《Vasa I》（2006年）。"),
+                    ("the Council’s letter to the king, 12 August 1628; the Vasa Museum, Stockholm.", "王国枢密院1628年8月12日致国王的信；斯德哥尔摩瓦萨博物馆。"),
                     ("Pictures are reconstructions. Every sound was computed.", "画面均为复原。所有声音均由程序合成。"), size=22, color=SOFT, buff=0.16, align=ORIGIN)
         g = VGroup(name, rule, nxt).arrange(DOWN, buff=0.5).move_to([0, 0.7, 0])
         src.move_to([0, -2.7, 0])

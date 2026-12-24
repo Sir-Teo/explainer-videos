@@ -508,8 +508,8 @@ class Gust(StoryScene):
         self.play(FadeIn(rope), run_time=0.8)
         with self.voiceover("The ropes that hold the corners of the sails are let go, to spill the wind. <bookmark mark='a'/>But the wind is too weak to pull them out. The men "
                             "have to push them.") as vo:
-            name = T("the sheet", "帆脚索", 34, INK, bold=True).move_to([-2.05, 2.55, 0], aligned_edge=LEFT)
-            lead = Line(name.get_left() + LEFT * 0.12, [-4.02, 1.32, 0], color=INK, stroke_width=2.5)
+            name = T("the sheet", "帆脚索", 34, INK, bold=True).move_to([-3.35, 1.95, 0], aligned_edge=LEFT)
+            lead = Line(name.get_left() + [-0.12, -0.10, 0], [-4.22, 0.45, 0], color=INK, stroke_width=2.5)
             until(self, vo, 0.7)
             self.play(FadeIn(name), Create(lead), run_time=0.5)
             go = when(vo, "let go,", "松开")
@@ -548,7 +548,7 @@ class Gust(StoryScene):
 
         # u4 [S13 S17] from a small boat's height on her PORT side: one port touches, then its neighbours; water slides in, no splash
         under = 3.5 if not ZH else 4.8
-        self.film(shots.ports_under, start=4.5 - 1.1 - under, dissolve=0.7, bright=1.25)
+        self.film(shots.ports_under, start=4.5 - 1.1 - under, dissolve=0.7, bright=1.15)
         self.sweep(run_time=0.6)
         self.wait(0.5)
         with self.voiceover("Then, off an islet called Beckholmen, the lower gunports go under, and the water pours in. Now nothing can bring her back. <bookmark mark='a'/>Erik "
@@ -583,11 +583,12 @@ class Gust(StoryScene):
             said = lines(("“with her sails up,", "“帆还张着，旗还挂着，"), ("and her flags, and all”", "连同船上的一切”"), size=42, buff=0.16)
             by = T("The Council to the king, 12 August 1628", "王国枢密院致国王，1628年8月12日", 24, "#DDE3EC")
             q = VGroup(said, by).arrange(DOWN, buff=0.28, aligned_edge=LEFT).move_to([6.55, 3.55, 0], aligned_edge=UR)
-            veil = VGroup(*[D.rrect(q.width + 1.75 + 0.13 * k, q.height + 1.60 + 0.09 * k, 0.5, "#0A0E16", None, 0, 0.045).move_to([8.1, 5.0, 0], aligned_edge=UR) for k in range(14)])
+            veil = Rectangle(width=15.6, height=4.6, stroke_width=0).move_to([0, 4.3, 0], aligned_edge=UP)      # the top of the sky, darker, with no edge to it
+            veil.set_sheen_direction(DOWN).set_fill(color=["#0A0E16"] * 4, opacity=[0.72, 0.66, 0.36, 0.0])
             self.play(FadeIn(veil), FadeIn(q), run_time=0.9)
         self.wait(1.8)
         self.sweep(run_time=0.7)
-        self.wait(1.2)
+        self.wait(2.8)                                                                 # only water
 
         # u6 [S23 S24 S28 S27] two slanting mast tops, small boats
         self.film(shots.masts_left, start=1.0, dissolve=1.6)
@@ -627,4 +628,4 @@ class Gust(StoryScene):
         self.film(None, dissolve=1.6)
         self.sweep(run_time=1.4)
         self.mark("hit:bell")
-        self.wait(5.5)
+        self.wait(4.6)

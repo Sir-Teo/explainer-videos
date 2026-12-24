@@ -142,7 +142,7 @@ def _gust(t, at, hits, strength=0.9, radius=46.0, speed=11.0):
 def quay_crowd(t, w, h):
     """The crowd on the quay from behind, the ship beyond them and the castle to the left."""
     s = W.sky(HOUR)
-    cam = Camera(_go((-18.0, -78, 7.6), (-16.6, -67, 6.6), t / 16), (-3.5, 12, 14.6), 56)
+    cam = Camera(_go((-18.0, -78, 7.6), (-16.6, -67, 6.6), t / 16), (-3.5, 12, 14.0 - 0.17 * t), 56)
     return _view(cam, w, h, t, s, _ship(cam, s, t, W.route(0), mesh=_hull(()), crew=30, flags=0.35), rough=0.3)
 
 
@@ -200,11 +200,11 @@ def _place(at, x, y, z) -> tuple:
 
 # ------------------------------------------------------------------------------------------------------ from the cliffs
 def cliff_first(t, w, h):
-    """From the south cliff: four sails; a dark patch of wind runs over the water to her, she leans eight degrees away at t=8.3 and is back at t=10.9."""
+    """From the south cliff: four sails; a dark patch of wind runs over the water to her, she leans eight degrees away at t=8.3 and is back at t=10.3."""
     s = W.sky(HOUR)
     at = W.route(0.632 + 0.0011 * t)
-    cam = Camera((458, -905, 46), (at[0] - 2, at[1] - 4, 14.5), 28.5 - 0.12 * t)
-    lean = keys(t, (5.9, 1.2), (8.3, 8.0), (10.9, 1.4))
+    cam = Camera((425, -893, 46), (at[0] - 2, at[1] - 4, 14.5 + 0.40 * t), 28.4 - 0.40 * t)
+    lean = keys(t, (5.9, 1.2), (8.3, 8.0), (10.3, 1.4))
     return _view(cam, w, h, t, s, _ship(cam, s, t, at, lean, mesh=_filled(0.45 + 0.55 * lean / 8), flags=0.30 + 0.55 * ease(5.5, 7.5, t) * (1 - ease(9, 12, t))),
                  gusts=[_gust(t, at, 6.8, 3.0, 40)], foam=_wake(at, 0.7))
 
@@ -225,7 +225,7 @@ def _boil(at, k) -> list:
 
 # --------------------------------------------------------------------------------------------------------- the last voyage
 def _tow(at, t, long=78.0) -> list:
-    """A boat ahead with the rope she is hauled by."""
+    """A boat ahead, carrying out the rope she is to be hauled by."""
     x, y, _ = _place(at, 31 + long, 2, 0)
     boat = V.launch(V.boat(6, "longboat", round((t / 2.6 % 1) * 40) / 40), heading=at[2], at=(x, y))
     k = np.linspace(0, 1, 15)
@@ -233,12 +233,30 @@ def _tow(at, t, long=78.0) -> list:
     return [boat, V.ropes(np.stack([rope[:-1], rope[1:]], 1), 0.07, (0.30, 0.25, 0.17))]
 
 
+def _warp(at, t) -> list:
+    """The rope she is hauled along the shore by, made fast ahead of her under the south cliffs, and a boat that rows ahead with the next one."""
+    ring, bow = np.array([318.0, -838.0, 5.0]), np.array(_place(at, 24, -1.2, 4.6))
+    u = np.linspace(0, 1, 41)[:, None]
+    rope = bow * (1 - u) + ring * u - np.array([0, 0, 1.0]) * 21.0 * u * (1 - u)                      # its middle hangs in the water
+    x, y, _ = _place(at, 88 + 0.4 * t, -7, 0)
+    boat = V.launch(V.boat(6, "longboat", round((t / 2.6 % 1) * 40) / 40), heading=at[2] - 6, at=(x, y))
+    return [V.ropes(np.stack([rope[:-1], rope[1:]], 1), 0.075, (0.30, 0.25, 0.17)), boat]
+
+
 def hauled(t, w, h):
     """No sails, a rope ahead, the cliffs to the right of her; she leans three degrees at t=7.6, stays over until t=12.5 and is back at t=15.5."""
     s = W.sky(15.9)
     at = W.route(0.372 + 0.0006 * t)
     cam = Camera(_place(at, -62 + 0.35 * t, 21, 8.0), _place(at, 14, -5, 12), 50)
-    return _view(cam, w, h, t, s, _ship(cam, s, t, at, keys(t, (4.4, 0.3), (7.6, 3.6), (12.5, 3.2), (15.5, 0.2)), mesh=_hull(()), crew=44, flags=0.4) + _tow(at, t), foam=_wake(at, 0.3))
+    return _view(cam, w, h, t, s, _ship(cam, s, t, at, keys(t, (4.4, 0.3), (7.6, 3.6), (12.5, 3.2), (15.5, 0.2)), mesh=_hull(()), crew=44, flags=0.4) + _warp(at, t), foam=_wake(at, 0.3))
+
+
+def towed(t, w, h):
+    """No sails: from ahead of her, the rope from her bow to the shore on the left, a boat rowing ahead, the ship, the city's quays behind her (t = 0 to 8)."""
+    s = W.sky(15.9)
+    at = W.route(0.366 + 0.0006 * t)
+    cam = Camera(_place(at, *_go((139, 11.7, 3.3), (128, 13.5, 3.8), t / 8)), _place(at, 60, -3.0, 13.0), 50)
+    return _view(cam, w, h, t, s, _ship(cam, s, t, at, 0.3, mesh=_hull(()), crew=44, flags=0.4) + _warp(at, t), foam=_wake(at, 0.3))
 
 
 def guns_below(t, w, h):
@@ -268,14 +286,14 @@ def sails_view(t):
 
 
 def sails_lean(t):
-    return 0.4 + 1.6 * ease(7.4, 9.8, t)
+    return 0.4 + 1.6 * ease(6.4, 8.8, t)
 
 
-SAIL_STARTS = (0.5, 2.3, 4.2, 5.9)              # when each of them begins to be set in ``sails_set``
+SAIL_STARTS = (0.5, 2.0, 3.6, 5.1)              # when each of them begins to be set in ``sails_set``
 
 
 def sails_set(t, w, h):
-    """The topsails go up, the mizzen is set, the fore course falls, and all of them fill (t = 0 to 10, then she sails on)."""
+    """The topsails go up, the mizzen is set, the fore course falls, and all of them fill (t = 0 to 9, then she sails on)."""
     s = W.sky(HOUR)
     at, cam = sails_view(t)
     order = ("fore topsail", "main topsail", "mizzen", "fore course")
@@ -283,19 +301,19 @@ def sails_set(t, w, h):
     n = sum(t > q for q in starts)
     if n == 0:
         m = _hull(())
-    elif t > 7.8:
-        m = _filled(ease(7.8, 10.0, t))
+    elif t > 6.7:
+        m = _filled(ease(6.7, 9.0, t))
     else:
         before, sail = order[:n - 1], order[n - 1]
         m = _hull(before + (sail,), belly=0.35)
         is_new, top, low = _new_cloth(sail, before)
-        u = max(0.04, ease(0, 1.8, t - starts[n - 1]))
+        u = max(0.04, ease(0, 1.5, t - starts[n - 1]))
         v = m.v.copy()
         flap = 0.25 * np.sin(9 * t + 1.3 * v[is_new, 2] + 0.6 * v[is_new, 1]) * (1 - u)
         v[is_new, 2] = top - (top - v[is_new, 2]) * u
         v[is_new, 0] += flap
         m = Mesh(v, m.f, m.n, m.c, m.s, m.o, m.m)
-    return _view(cam, w, h, t, s, _ship(cam, s, t, at, sails_lean(t), mesh=m, crew=44, flags=0.45), foam=_wake(at, 0.15 + 0.3 * ease(7.4, 9.8, t)))
+    return _view(cam, w, h, t, s, _ship(cam, s, t, at, sails_lean(t), mesh=m, crew=44, flags=0.45), foam=_wake(at, 0.15 + 0.3 * ease(6.4, 8.8, t)))
 
 
 def salute(t, w, h):
@@ -331,11 +349,11 @@ def _smoke(img, cam, at, t, shots, sky):
 
 
 def under_sail(t, w, h):
-    """From astern and to port: a small gust throws her eight degrees over at t=7; she is back at t=9.4."""
+    """From astern and to port: a small gust throws her eight degrees over at t=7; she is back at t=8.9."""
     s = W.sky(16.5)
     at = W.route(0.565 + 0.0011 * t)
-    cam = Camera(_place(at, -92, 26, 11.0), _place(at, 6, -4, 16), 42)
-    lean = keys(t, (4.9, 1.2), (7.0, 8.0), (9.4, 1.6))
+    cam = Camera(_place(at, -120, 24, 13.0), _place(at, 6, -7, 22.3), 43)
+    lean = keys(t, (5.2, 1.2), (7.0, 8.0), (8.9, 1.6))
     return _view(cam, w, h, t, s, _ship(cam, s, t, at, lean, mesh=_filled(0.6 + 0.4 * lean / 8), crew=44, flags=0.4 + 0.4 * ease(4.6, 6.2, t) * (1 - ease(8, 11, t))),
                  gusts=[_gust(t, at, 5.6, 1.2, 50)], foam=_wake(at, 0.8))
 
@@ -360,10 +378,10 @@ def tegelviken(t, w, h):
     Before t=1.5 there is hardly any wind."""
     s = W.sky(16.8)
     at = W.route(0.735 + 0.0011 * min(t, 24))
-    cam = Camera(_place(at, -85, 31, 11.0), _place(at, 14, -27, 17.6), 64)
+    cam = Camera(_place(at, -87, 31, 11.0), _place(at, 14, -27, 19.4), 64)
     lean = keys(t, (1.3, 1.6), (5.0, 11.0), (6.4, 10.5), (10.2, 6.0), (14.5, 12.0), (19.0, 9.5))
     return _view(cam, w, h, t, s, _ship(cam, s, t, at, lean, mesh=_filled(0.55 + 0.45 * lean / 12), crew=44, flags=0.30 + 0.45 * ease(0.5, 4, t)),
-                 gusts=[_gust(t, at, 2.6, 1.0, 62), _gust(t, at, 12.0, 1.0, 62)], foam=_wake(at, 0.7))
+                 gusts=[_gust(t, at, 2.6, 2.4, 56), _gust(t, at, 12.0, 2.4, 56)], foam=_wake(at, 0.7))
 
 
 def _sill(x, heel):
@@ -393,8 +411,27 @@ def ports_under(t, w, h):
         k = min(1.0, max(0.0, -_sill(x, lean) / 0.35))
         if k > 0:
             p = V.launch(_dot(V.hull(x, sill, 1, 0.3)), heel=lean, heading=at[2], at=at[:2]).v[0]
-            foam.append((p[0], p[1], 1.25, 1.0 * k))
-    return _view(cam, w, h, t, _lit(s, 1.45), _ship(cam, s, t, at, lean, mesh=_hull(FOUR), flags=0, rock=0), people=False, foam=foam, rough=0.35)
+            foam.append((p[0], p[1], 1.10, 0.75 * k))
+    img = _view(cam, w, h, t, _lit(s, 1.8), _ship(cam, s, t, at, lean, mesh=_hull(FOUR), flags=0, rock=0), people=False, foam=foam, rough=0.35)
+    return _pouring(img, cam, at, lean, t)
+
+
+def _pouring(img, cam, at, lean, t):
+    """The sea going in at the lower ports that are under: streaks of white water that run up to each opening and down over its sill."""
+    rng = np.random.default_rng(12)
+    for x, sill, half, high in V.LOWER:
+        deep = -_sill(x, lean)
+        n = [(rng.uniform(-1, 1), rng.uniform(0, 1), rng.uniform(0.7, 1.3)) for _ in range(150)]
+        k = min(1.0, max(0.0, deep / 0.30)) * (1 - ease(high * 0.95, high * 1.3, deep))                 # none when the whole port is under
+        if k <= 0:
+            continue
+        for a, late, size in n:
+            u = (0.85 * t * size + late) % 1.0
+            out = 0.95 - 1.45 * u ** 1.3                                                    # from outside her planks to inside them
+            p = V.launch(_dot(V.hull(x + a * half * (1.25 - 0.35 * u), sill, 1, out)), heel=lean, heading=at[2], at=at[:2]).v[0]
+            z = 0.10 * late * size - 0.55 * max(0.0, u - 0.62) / 0.38 * min(1.0, deep / 0.25 + 0.3)
+            puff(img, cam, (p[0], p[1], z), (0.030 + 0.030 * size) * (1 + 0.8 * u), (0.95, 1.02, 1.05) if u < 0.65 else (0.55, 0.63, 0.68), 0.62 * k * math.sin(math.pi * u) ** 0.6)
+    return img
 
 
 def _dot(p) -> Mesh:
@@ -411,7 +448,8 @@ def goes_down(t, w, h):
     s = W.sky(16.95)
     at = W.route(0.985)
     lean, trim, sink = _down(t)
-    cam = Camera((at[0] - 104 + 0.5 * t, at[1] + 46, 11.5), (at[0] - 2, at[1] + 12, 6.0), 44)
+    up = keys(t, (1.0, 1.0), (8.5, 0.0))                                              # it looks up at her masts, and down again with them
+    cam = Camera((at[0] - 104 + 0.5 * t - 9 * up, at[1] + 46, 11.5), (at[0] - 2, at[1] + 12, 6.0 + 9.5 * up), 44 + 3 * up)
     return _view(cam, w, h, t, s, _ship(cam, s, t, at, lean, trim, sink, mesh=_wet(_filled(1 - 0.7 * ease(4, 12, t)), ease(6, 14, t)), flags=0.45, rock=0.2),
                  foam=_boil(at, ease(1, 7, t) * (1 - 0.6 * ease(18, 30, t))), rough=0.35)
 
@@ -452,6 +490,19 @@ def masts_left(t, w, h):
     m = V.launch(_slack(), heel=13, trim=-4, heading=at[2], at=at[:2], sink=27.2, eye=cam.eye, sun=s.sun)
     fl = V.launch(V.flags(t, _blow(at[2]), 0.15), heel=13, trim=-4, heading=at[2], at=at[:2], sink=27.2)
     return _view(cam, w, h, t, s, [m, fl] + boats, rough=0.18)
+
+
+def still_water(t, w, h):
+    """The mast tops from the east, late in the afternoon, small boats beside them; the castle and the city behind come slowly into sight."""
+    s, at = _lit(W.sky(16.7), 1.5), W.route(1.0)
+    a = math.atan2(330 - at[1], 60 - at[0])                                              # towards the city and the yard
+    c, n, side = math.cos(a), math.sin(a), -8.4 - 0.9 * t
+    cam = Camera((at[0] - 235 * c - side * n, at[1] - 235 * n + side * c, 4.0 + 7.0 * ease(0, 12, t)), (at[0], at[1] + 4, 9.0), 21)
+    boats = [V.launch(V.boat(k, "longboat", round(((t / 3.4 + q) % 1) * 40) / 40), heading=b, at=(at[0] + x + v * t, at[1] + y))
+             for x, y, b, q, k, v in ((-24, 13, 28, 0.0, 6, 0.35), (16, 24, 200, 0.4, 6, -0.35))]
+    m = V.launch(_slack(), heel=13, trim=-4, heading=at[2], at=at[:2], sink=27.2, eye=cam.eye, sun=s.sun)
+    fl = V.launch(V.flags(t, _blow(at[2]), 0.15), heel=13, trim=-4, heading=at[2], at=at[:2], sink=27.2)
+    return _view(cam, w, h, t, s, [m, fl] + boats, ships=False, rough=0.18)
 
 
 @lru_cache(maxsize=1)
@@ -556,8 +607,9 @@ def _steps() -> Mesh:
 
 
 def ladder(t, w, h):
-    """A ladder in the dark below decks."""
-    cam = Camera(_go((4.3, -1.9, 1.35), (3.9, -1.7, 1.30), t / 14), (0.7, 0.15, 1.15), 48)
+    """A ladder in the dark below decks; from t=4 to t=11 the camera goes down it to its foot."""
+    k = ease(3.0, 11.5, t)
+    cam = Camera(_go((4.6, -1.9, 1.75), (4.35, -1.75, 1.25), k + 0.02 * t), (0.7, *_go((0.05, 1.75), (0.25, 0.55), k)), 48)
     return _lamplit(cam, w, h, _steps(), (3.3, 1.7, 2.6), 2.0, color=(0.62, 0.80, 0.74), power=7.0, dark=0.03)
 
 
@@ -583,13 +635,26 @@ def _bell() -> Mesh:
     return Mesh.join(*k)
 
 
+@lru_cache(maxsize=1)
+def _slung() -> Mesh:
+    """One of her guns in two loops of rope, on its way up."""
+    rope, k = (0.42, 0.34, 0.22), [V._cannon((-1.35, 0, 0), (0.985, 0, -0.17), 3.0, True, 16, 1.0)]
+    for x, r in ((-0.95, 0.26), (0.75, 0.22)):
+        z = -0.17 * (x + 1.35)
+        ring = [(x, r * math.cos(a), z + r * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 11)]
+        k += [W.beam(a, b, 0.032, rope) for a, b in zip(ring, ring[1:])] + [W.beam((x, 0, z + r), (0, 0, 1.9), 0.03, rope)]
+    k.append(W.beam((0, 0, 1.9), (0, 0, 30.0), 0.035, rope))
+    return Mesh.join(*k)
+
+
 def wreck(t, w, h, bell=False):
-    """The hull on the bottom in green darkness; with ``bell`` a diving bell comes down beside her."""
+    """The hull on the bottom in green darkness; with ``bell`` a diving bell comes down beside her, and from t=6 a gun goes up on a rope."""
     z = -W.DEPTH
     cam = Camera(_go((-37, -12, z + 2.6), (-32, -14, z + 3.2), t / 18), (-17, -1, z + 7.5), 62)
     ms = [_lying("new")]
     if bell:
         ms.append(_bell().moved(rotation(20 * math.sin(0.2 * t)), (-23.0 + 0.15 * math.sin(0.6 * t), -9.5, z + 5.0 + 7.5 * (1 - ease(0, 11, t)))))
+        ms.append(_slung().moved(rotation(35 + 14 * math.sin(0.33 * t)), (-26.4 + 0.10 * math.sin(0.5 * t), -9.3, z + 1.2 + 0.72 * max(0.0, t - 5.5) * ease(5.5, 8.0, t))))
     return W.bed(cam, w, h, t, ms, see=14.0, light=1.7)
 
 
@@ -627,23 +692,42 @@ def _pontoon() -> Mesh:
 
 def raised(t, w, h):
     """24 April 1961: still water between two pontoons; the first timber breaks the surface at t=2, more and more of them follow."""
-    s, sink = _april(), 6.3 + 5.7 * math.exp(-max(t - 1.0, 0.0) / 3.0)
+    s, sink = _april(), 3.6 + 8.4 * math.exp(-max(t - 1.0, 0.0) / 3.2)
     at = (1500.0, -420.0, 12.0)
-    cam = Camera(_place(at, -47 + 0.4 * t, -1.5, 5.2), _place(at, 2, 0.4, 1.5), 48)
-    hull = V.launch(_hull(state="raised"), heel=1.5, trim=-0.6, heading=at[2], at=at[:2], sink=sink, eye=cam.eye, sun=s.sun)
-    ps = [_pontoon().moved(rotation(at[2] + (0 if q < 0 else 180)), (*_place(at, 0, -q * 13.5, 0)[:2], 0)) for q in (1, -1)]
+    cam = Camera(_place(at, -52 + 0.4 * t, -7.0, 9.5), _place(at, 0, 3.6, 0.6), 50)
+    hull = V.launch(_hull(state="raised"), heel=1.5, trim=0.5, heading=at[2], at=at[:2], sink=sink, eye=cam.eye, sun=s.sun)
+    ps = [_pontoon().moved(rotation(at[2] + (0 if q < 0 else 180)), (*_place(at, 2, -q * 15.0, 0)[:2], 0)) for q in (1, -1)]
     k = 0.42 * ease(0.5, 3, t) * (1 - 0.6 * ease(7, 16, t))
     foam = [(*_place(at, x, y, 0)[:2], 1.5, k) for x, y in ((-25.5, -1), (-23, 3.5), (-22, -4), (-15, 4.5), (-14, -4.5), (-6, 5), (-4, -5), (6, 4.5))]
-    return _modern(cam, w, h, t, s, [hull] + ps, foam)
+    return _modern(cam, w, h, t, s, ps + [hull], foam)                                         # the pontoons stand behind her from here
+
+
+@lru_cache(maxsize=1)
+def _dock() -> Mesh:
+    """The way into the dry dock: a long wall of cut stone with bollards and iron ladders, on the far side of the ship."""
+    k, rng = [], np.random.default_rng(61)
+    for j in range(5):
+        for i in range(66):
+            g = 0.27 * rng.uniform(0.72, 1.18) * (0.55 if j < 2 else 1.0)                    # dark and wet near the water
+            k.append(box((2.92, 0.9, 0.80), (-76 + 3.0 * i + 1.5 * (j % 2), 13.0 + 0.04 * rng.random(), -0.25 + 0.82 * j), (g, g * 0.96, g * 0.90), 0.05))
+    k.append(box((200, 0.9, 3.4), (22, 13.12, 1.3), (0.07, 0.07, 0.07), 0.0))                  # the joints
+    k.append(box((200, 16, 0.30), (22, 20.3, 3.62), (0.40, 0.39, 0.36), 0.05))
+    for i in range(16):
+        k.append(W.turned([(0.0, 0.0), (0.30, 0.0), (0.22, 0.45), (0.38, 0.62), (0.38, 0.78), (0.0, 0.82)], (0.09, 0.09, 0.10), 12).moved(np.eye(3), (-58 + 11.0 * i, 13.6, 3.77)))
+    for x in (3.0, 47.0, 91.0):
+        k += [box((0.08, 0.10, 4.0), (x + q, 12.42, 1.8), (0.10, 0.09, 0.08)) for q in (-0.25, 0.25)] + [box((0.5, 0.07, 0.06), (x, 12.42, 0.1 + 0.36 * n), (0.10, 0.09, 0.08)) for n in range(10)]
+    return Mesh.join(*k)
 
 
 def docked(t, w, h):
-    """4 May 1961: the dark hull afloat on her own, water streaming off her."""
-    s, at = _april(), (1500.0, -420.0, 12.0)
-    cam = Camera(_place(at, -44 + 0.7 * t, -37, 6.0), _place(at, -1 + 0.3 * t, 0, 4.0), 50)
+    """4 May 1961: the dark hull afloat on her own, water streaming off her; she glides in along the wall of a dock."""
+    s, berth = _april(), (1500.0, -420.0, 12.0)
+    at = (*_place(berth, -4 + 0.75 * t, 0, 0)[:2], berth[2])
+    cam = Camera(_place(berth, -47 + 0.55 * t, -50, 7.0), _place(berth, -4 + 0.65 * t, 0, 4.6), 54)
     hull = V.launch(_hull(state="raised"), heel=0.8, heading=at[2], at=at[:2], sink=0.6, eye=cam.eye, sun=s.sun)
     foam = [(*_place(at, q[0], -6.4, 0)[:2], 0.9, 0.7) for q in V.LOWER[::3]]
-    img = _modern(cam, w, h, t, s, [hull], foam)
+    walls = _dock().moved(rotation(berth[2]), (berth[0], berth[1], 0))
+    img = _modern(cam, w, h, t, s, [walls, hull], foam)
     rng = np.random.default_rng(2)
     for q in V.LOWER[::3]:
         for i in range(16):
@@ -655,14 +739,16 @@ def docked(t, w, h):
 
 def _modern(cam, w, h, t, s, extra, foam):
     """The harbour without the town of 1628: water, and wooded shores far off."""
-    shores = [m for (n, _), m in ((q, W._groups()[q[0]][q[1]]) for q in W._names(None, True, False)) if n in ("djurgarden",)]
+    lo_hi = {q: b for q, b in W._boxes().items() if q[0] == "djurgarden"}                    # strips side by side from west to east: the far ones first
+    off = lambda q: max(lo_hi[q][0][0] - cam.eye[0], cam.eye[0] - lo_hi[q][1][0], 0.0)
+    shores = [W._groups()[n][k] for n, k in sorted(lo_hi, key=off, reverse=True)]
     ps = [(m, None) for m in shores]
     return scene(cam, w, h, s, Water(t, wind=30, rough=0.38, foam=foam), ps + [(m, Shade(m, s.sun, 1500)) for m in extra])
 
 
 # --------------------------------------------------------------------------------------------------------------- a look at it
-LOOK_AT = {quay_crowd: (4,), along_hull: (1, 3.5, 6), lion: (1, 3), royal_arms: (0, 6), cliff_first: (2, 5, 8.3), cliff_last: (1, 4, 9, 13), flags_under: (3,), masts_left: (4,), castle_quay: (3,), hold: (3,),
-           yard_winter: (3,), yard_frames: (3,), afloat: (4,), casting_off: (4,), hauled: (7.6,), guns_below: (1, 5), sails_set: (1.6, 3.6, 7.2, 10), salute: (0.65, 1.6, 5), under_sail: (4, 7), open_ports: (3,),
+LOOK_AT = {quay_crowd: (4,), along_hull: (1, 3.5, 6), lion: (1, 3), royal_arms: (0, 6), cliff_first: (2, 5, 8.3), cliff_last: (1, 4, 9, 13), flags_under: (3,), masts_left: (4,), still_water: (0, 6), castle_quay: (3,), hold: (3,),
+           yard_winter: (3,), yard_frames: (3,), afloat: (4,), casting_off: (4,), towed: (0, 4), hauled: (7.6,), guns_below: (1, 5), sails_set: (1.4, 3.3, 6.4, 9), salute: (0.65, 1.6, 5), under_sail: (4, 7), open_ports: (3,),
            tegelviken: (-3, 5, 10), gun_deck: (3,), ports_under: (-1, 1, 4, 8, 12), goes_down: (1, 7, 14, 28), castle_dusk: (4,), wreck: (0, 6, 11), diver: (2, 6, 7, 9, 12.5), raised: (0, 2, 5, 9), docked: (4,), ladder: (3,)}
 
 
