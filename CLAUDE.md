@@ -193,6 +193,15 @@ Manim videos with local neural narration. See README.md for layout and build com
   and the World Bank's tables, read with `read(name)`, refreshed with `python -m explainer.industry.data.fetch NAME`; series transcribed from yearbooks and filings in `data/tables.py`, read with `table(key)`), the Register (`register.py`, rows in `data/rows_pNN.py`, gated by
   `tools/check_register.py industryN`), the Works (`works/`: `chain`, `firm`, `stack`, `cycle`, `diffusion`, `oil`, `mine`, `farm`, `mill`, `cracker`, `power`, `route`, `utility`, `fab`, `device`, `auto`, `aircraft`, `machine`, `pharma`, `medtech`, `brand`, `fashion`, `contractor`, `builder`, `building`, `ship`, `airline`, `freight`, `telco`, `store`, `marketplace`, `distributor`, `franchise`, `hotel`, `saas`, `cloud`, `ads`, `studio`, `console`, `catalogue`, `lab`, `bank`, `dealer`, `insurer`, `fund`, `buyout`, `cards`, `standard`, `hospital`, `healthplan`, `rx`, `university`, `partnership`, `services`, `league`, `transition`, `world`, `group`, `lifecycle`, `decline`, `regimes`, `analyst`, `diligence`, `report`), Called it? (`calls.py`), the Inter-faced kit
   and the instruments. It calls Agora (`explainer/economics/agora/`) for theory already built there.
+- *The Last Ten Minutes* (`videos/lastten/`): not a course. Stand-alone 12–18 minute films, each one true disaster or near miss, in English and
+  Chinese; no labs, problems or course table, and it is not on the course site. The season and the standard are `videos/lastten/README.md`
+  (every fact from the inquiry's report or listed with its source in the film's README; reconstructions labelled). Built: `gimli`. Shared code in
+  `explainer/lastten/` (tested in `tests/lastten/`): `render3d.py` and `airliner.py` (numpy and numba 3D frames; a film's `shots.py` holds functions
+  `shot(t, w, h)`, its `world.py` the places), `kit.py` (`StoryScene`: `self.film(shot)` plays a shot behind the drawing, `T(en, zh, size)` sets
+  a line in the film's language, `slate`, `chapter`, `dim`, `sweep`), `draw.py` (gauges, breakers, a cockpit, tanks, maps) and `score.py` (music and
+  noises placed by `self.mark("music:glide")`, `"engine:off"`, `"hit:bong"`). Rendered shots are cached in `.cache/lastten/` by the source of the
+  shots, so the two languages share them. Chinese narration is written in the film's `zh_lines.py` and kept in `narration_zh.json`.
+  `python tools/lastten_walk.py gimli [--lang zh]` saves a still at every spoken cue in under a minute; look at it before a build.
 - *Psychology, Built* (`videos/psychology/`): sixty-two parts in thirteen acts (`psych1` … `psych62`: a degree,
   the graduate methods sequence, industry practice and a research tier); all sixty-two are built (Acts I to XIII and the capstone). The folders are `psychN` while
   the series key is `psychology` (`videos/coursekit.PREFIX`, and `prefix="psych"` in `tools/series_site.py`). The series

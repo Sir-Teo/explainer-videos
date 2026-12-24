@@ -47,6 +47,13 @@ def _voice() -> str:
 # Kokoro (misaki G2P) accepts inline IPA overrides: [word](/ipa/).
 # ---------------------------------------------------------------------------
 LEXICON: list[tuple[str, str]] = [
+    # The Last Ten Minutes
+    (r"\bMaurice Quintal\b", "[Maurice](/mɔɹˈis/) Quintal"),
+    (r"\bConrad Yaremko\b", "[Conrad](/kˈɑnɹæd/) Yaremko"),
+    (r"\bGimli\b", "[Gimli](/ɡˈɪmli/)"),
+    (r"\bQuintal\b", "[Quintal](/kæntˈɑl/)"),
+    (r"\bJean Ouellet\b", "[Jean](/ʒˈɑn/) [Ouellet](/wəlˈɛt/)"),
+    (r"\bYaremko\b", "[Yaremko](/jəɹˈɛmkO/)"),
     # Music, Built: people and instruments (misaki reads these as English spellings otherwise)
     (r"\bJean (?=[Dd]['’]Alembert)", "[Jean](/ʒˈɑn/) "),
     (r"\b[Dd]['’]Alembert['’]s", "[Dalembert's](/dˌæləmbˈɛɹz/)"),

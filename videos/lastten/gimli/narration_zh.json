@@ -1,0 +1,251 @@
+{
+ "title": "最后十分钟：吉姆利滑翔机",
+ "chapters": {
+  "Hook": "星期六傍晚，吉姆利",
+  "Warning": "半小时前",
+  "Tape": "一、一条黄色胶带",
+  "Captain": "二、机长看到了什么",
+  "Factor": "三、一点七七",
+  "Ottawa": "四、第二次检查",
+  "Glide": "五、六十五海里",
+  "Landing": "六、只有一次机会",
+  "After": "七、调查的结论"
+ },
+ "lines": {
+  "d2836c6f795c": {
+   "scene": "Hook",
+   "en": "Saturday evening, the twenty-third of July, 1983. At the end of an old air force runway in Gimli, Manitoba, families who have come for the car racing are sitting outside their tents and caravans. <bookmark mark='a'/>Something large is coming down towards them, and it makes almost no sound.",
+   "zh": "一九八三年七月二十三日，星期六傍晚。在马尼托巴省的吉姆利，一条旧空军跑道的尽头，来看赛车的人家正坐在帐篷和房车外面。<bookmark mark='a'/>有个很大的东西正朝他们落下来，而且几乎没有声音。"
+  },
+  "3d8358e34524": {
+   "scene": "Hook",
+   "en": "It is an airliner, less than four months old. There are sixty-nine people on board, and it has run out of fuel.",
+   "zh": "那是一架客机，交付还不到四个月。机上有六十九个人，而它的燃油已经用光了。"
+  },
+  "825ef2acf97e": {
+   "scene": "Hook",
+   "en": "How does a new airliner run out of fuel halfway across a continent? <bookmark mark='a'/>And what do you do next, if you are the one sitting at the front?",
+   "zh": "一架崭新的客机，怎么会飞到大陆中间就没油了？<bookmark mark='a'/>如果坐在最前面的那个人是你，接下来你该怎么办？"
+  },
+  "471ef4d74cb2": {
+   "scene": "Warning",
+   "en": "Half an hour earlier, the same aircraft is more than twelve kilometres up. It is Air Canada Flight one forty-three, from Montreal and Ottawa to Edmonton. At the controls are Captain Robert Pearson and First Officer Maurice Quintal. By every figure they have, there is plenty of fuel on board.",
+   "zh": "半小时前，同一架飞机正在一万两千多米的高空。这是加拿大航空一四三号航班，从蒙特利尔经渥太华飞往埃德蒙顿。驾驶它的是机长罗伯特·皮尔逊和副驾驶莫里斯·昆塔尔。按他们手里的每一个数字，机上的燃油都很充足。"
+  },
+  "6f70ec3769aa": {
+   "scene": "Warning",
+   "en": "Then a warning. Fuel pressure is low, on the left side. It might only be a pump, but Pearson does not wait to find out. <bookmark mark='w'/>He turns for Winnipeg, a hundred and twenty miles away, and starts down. <bookmark mark='r'/>Seconds later there is a second warning, on the right.",
+   "zh": "这时，警告响了。左侧燃油压力低。也许只是一台油泵坏了，但皮尔逊没有等着看结果。<bookmark mark='w'/>他立刻转向一百二十海里外的温尼伯，开始下降。<bookmark mark='r'/>几秒钟后，第二个警告来了，这次是右侧。"
+  },
+  "a4b5c6abde55": {
+   "scene": "Warning",
+   "en": "Within minutes, <bookmark mark='a'/>the left engine stops. They start to plan a landing on the other one. <bookmark mark='b'/>Then the cockpit makes a sound that neither of them can remember hearing before.",
+   "zh": "几分钟之内，<bookmark mark='a'/>左发动机停了。他们开始准备用剩下的一台发动机降落。<bookmark mark='b'/>接着，驾驶舱里响起一个声音，两个人都不记得以前听到过。"
+  },
+  "9f51db1d2d68": {
+   "scene": "Warning",
+   "en": "It means: all engines out.",
+   "zh": "它的意思是：所有发动机都停了。"
+  },
+  "ddc46242ba1e": {
+   "scene": "Warning",
+   "en": "Nearly everything a pilot looks at here is drawn on electronic screens, and the electricity for them comes from the engines. <bookmark mark='a'/>So the screens go too. <bookmark mark='b'/>What is left is a compass, <bookmark mark='c'/>an artificial horizon, <bookmark mark='d'/>an airspeed dial, <bookmark mark='e'/>and an altimeter.",
+   "zh": "在这架飞机上，飞行员要看的东西几乎都显示在电子屏幕上，而屏幕用的电来自发动机。<bookmark mark='a'/>所以屏幕也跟着黑了。<bookmark mark='b'/>剩下的只有一个罗盘，<bookmark mark='c'/>一个地平仪，<bookmark mark='d'/>一个空速表，<bookmark mark='e'/>还有一个高度表。"
+  },
+  "c0c47bed33bb": {
+   "scene": "Warning",
+   "en": "It is a glider now. It is at thirty-five thousand feet, Winnipeg is sixty-five miles away, and nothing in their training has covered this. <bookmark mark='a'/>To see how they got here, you have to go back one day, to a piece of yellow tape.",
+   "zh": "现在，它是一架滑翔机了。高度一万零七百米，离温尼伯还有六十五海里，而他们受过的训练里，从来没有这一课。<bookmark mark='a'/>要弄明白他们怎么会落到这一步，得回到前一天，从一条黄色胶带说起。"
+  },
+  "2821e5871a4b": {
+   "scene": "Tape",
+   "en": "Edmonton, the night before. During a routine check, a technician called Conrad Yaremko finds all three fuel gauges blank.",
+   "zh": "埃德蒙顿，前一天夜里。例行检查时，一位名叫康拉德·亚连科的技师发现，三个燃油表全都不亮。"
+  },
+  "8b3a508c9dd0": {
+   "scene": "Tape",
+   "en": "Behind the gauges is a small computer <bookmark mark='a'/>with two channels, so that if one fails, the other can do the work. <bookmark mark='b'/>But here the second channel is faulty, and while it is switched on, the gauges stay dark.",
+   "zh": "燃油表背后是一台小计算机，<bookmark mark='a'/>它有两个通道，一个坏了，另一个可以接着工作。<bookmark mark='b'/>但这一台的第二通道有毛病，只要它通着电，燃油表就一直是黑的。"
+  },
+  "6ca498243487": {
+   "scene": "Tape",
+   "en": "Yaremko has seen this before, and he knows a way round it. <bookmark mark='a'/>He pulls out the breaker that feeds channel two. <bookmark mark='b'/>Channel one takes over, and the gauges light up.",
+   "zh": "亚连科以前见过这种情况，也知道怎么绕过去。<bookmark mark='a'/>他把给第二通道供电的断路器拔了出来。<bookmark mark='b'/>第一通道接手工作，燃油表亮了。"
+  },
+  "9b38f7e41a50": {
+   "scene": "Tape",
+   "en": "Then he marks it, as he should. <bookmark mark='a'/>Yellow tape on the breaker. <bookmark mark='b'/>Yellow tape above the gauges. And a note in the log book.",
+   "zh": "然后他照规矩做好标记。<bookmark mark='a'/>断路器上贴一条黄胶带，<bookmark mark='b'/>燃油表上方再贴一条，并且在飞行日志里写下说明。"
+  },
+  "9066308bbf6d": {
+   "scene": "Tape",
+   "en": "Air Canada keeps one spare of that computer for all its new Boeings, and it is not available. <bookmark mark='a'/>So the next morning the aircraft flies as it is, to Ottawa and on to Montreal. <bookmark mark='b'/>The tape stays on, the breaker stays out, and the gauges work all the way.",
+   "zh": "加拿大航空为所有新买的波音七六七只备了一台这样的计算机，而这一台眼下用不上。<bookmark mark='a'/>于是第二天早上，飞机就这样起飞了，先到渥太华，再到蒙特利尔。<bookmark mark='b'/>胶带一直贴着，断路器一直拔着，燃油表一路正常。"
+  },
+  "fba1d597c7bd": {
+   "scene": "Captain",
+   "en": "Montreal, on Saturday afternoon. Two captains meet near the car park: the one who has just flown the aircraft in, and Pearson, who will take it out again.",
+   "zh": "星期六下午，蒙特利尔。两位机长在停车场附近碰面：一位刚把飞机开进来，另一位是皮尔逊，他要把飞机再开出去。"
+  },
+  "b6386c7d7c1c": {
+   "scene": "Captain",
+   "en": "They talk for a few minutes. <bookmark mark='a'/>One remembers saying, in general terms, that there was a problem with the fuel system. <bookmark mark='b'/>The other walks away sure that the gauges are dead, and have been dead all the way across the country.",
+   "zh": "他们聊了几分钟。<bookmark mark='a'/>一个人记得，自己只是大致说了燃油系统有点问题。<bookmark mark='b'/>另一个人走的时候却认定，燃油表是坏的，而且从大陆那头一路坏到了这里。"
+  },
+  "af4215c42a80": {
+   "scene": "Captain",
+   "en": "In the cockpit, meanwhile, a technician called Jean Ouellet is puzzled by the note in the log book. <bookmark mark='a'/>To test the system he pushes the breaker back in, <bookmark mark='b'/>and the gauges go blank. <bookmark mark='c'/>Then the fuel truck arrives. He turns to that, and he forgets to pull the breaker out again.",
+   "zh": "与此同时，在驾驶舱里，一位名叫让·韦莱的技师正对着日志里的说明发愁。<bookmark mark='a'/>为了测试系统，他把断路器推了回去，<bookmark mark='b'/>燃油表一下子黑了。<bookmark mark='c'/>这时加油车来了。他转身去忙加油，忘了把断路器再拔出来。"
+  },
+  "ae36544823de": {
+   "scene": "Captain",
+   "en": "So this is what the captain sees when he sits down. <bookmark mark='a'/>Blank gauges. <bookmark mark='b'/>Tape on a breaker. <bookmark mark='c'/>A note in the log. <bookmark mark='d'/>Every clue agrees with what he already believes: the gauges have been out all day, and the last crew flew with them like that. <bookmark mark='e'/>It isn't true.",
+   "zh": "所以，机长坐下来时看到的是这些。<bookmark mark='a'/>不亮的燃油表。<bookmark mark='b'/>断路器上的胶带。<bookmark mark='c'/>日志里的说明。<bookmark mark='d'/>每一条线索都跟他已经相信的事对得上：燃油表坏了一整天，上一班机组就是这么飞过来的。<bookmark mark='e'/>可事实并非如此。"
+  },
+  "9dec63a658ad": {
+   "scene": "Captain",
+   "en": "There is a rule for this. <bookmark mark='a'/>At least two of the three gauges must work, and Pearson knows it. <bookmark mark='b'/>He later testified that someone told him maintenance had cleared the aircraft to go. <bookmark mark='c'/>The inquiry found that no such clearance had been given.",
+   "zh": "这种情况是有规定的。<bookmark mark='a'/>三个燃油表，至少要有两个正常。皮尔逊知道这条规定。<bookmark mark='b'/>他后来作证说，有人告诉他，维修部门已经批准飞机放行。<bookmark mark='c'/>调查发现，根本没有人批准过。"
+  },
+  "886b1e9f0987": {
+   "scene": "Factor",
+   "en": "With no gauges, there is an older way to find out how much fuel you have. You walk under the wing.",
+   "zh": "没有燃油表，还有一个更老的办法，可以知道飞机上有多少油。走到机翼下面去。"
+  },
+  "67e2c5491f89": {
+   "scene": "Factor",
+   "en": "A measuring stick slides out from the bottom of the tank. <bookmark mark='a'/>You read the depth in centimetres, <bookmark mark='b'/>and a printed table turns it into litres. That part goes well: seven thousand, six hundred and eighty-two.",
+   "zh": "从油箱底部可以抽出一根量油尺。<bookmark mark='a'/>先读出油有多少厘米深，<bookmark mark='b'/>再查一张印好的表，换算成升。这一步很顺利：七千六百八十二升。"
+  },
+  "230cb9e55461": {
+   "scene": "Factor",
+   "en": "But an aircraft is not planned in litres. It is planned in weight, and tonight's flight needs twenty-two thousand, three hundred kilograms. <bookmark mark='a'/>So there is one more thing to know. What does a litre of fuel weigh?",
+   "zh": "可是飞行计划算的不是升，是重量。今晚这趟航班需要两万两千三百千克燃油。<bookmark mark='a'/>所以还得知道一件事：一升燃油有多重？"
+  },
+  "5aaf9992762e": {
+   "scene": "Factor",
+   "en": "The answer they are given is one point seven seven. <bookmark mark='a'/>For the airline's older aircraft, that is the right number. <bookmark mark='b'/>A litre weighs one point seven seven pounds. <bookmark mark='c'/>But this is the first type Air Canada has ever measured in kilograms, and in kilograms, a litre weighs about point eight.",
+   "zh": "他们得到的答案是，一点七七。<bookmark mark='a'/>对公司里那些老机型来说，这个数字是对的。<bookmark mark='b'/>一升燃油重一点七七磅。<bookmark mark='c'/>但这是加拿大航空第一种用千克计量的飞机，而换成千克，一升燃油大约只有零点八。"
+  },
+  "7aaabc0ff51f": {
+   "scene": "Factor",
+   "en": "Nobody says the word pounds. <bookmark mark='a'/>Seven thousand, six hundred and eighty-two, times one point seven seven, is thirteen thousand, five hundred and ninety-seven. They write it down as kilograms. <bookmark mark='b'/>That leaves eight thousand, seven hundred still to find. <bookmark mark='c'/>Divide by one point seven seven again, <bookmark mark='d'/>and order five thousand litres. <bookmark mark='e'/>They needed twenty thousand.",
+   "zh": "没有人提到“磅”这个字。<bookmark mark='a'/>七千六百八十二乘以一点七七，等于一万三千五百九十七。他们写下的单位是千克。<bookmark mark='b'/>那么还差八千七百。<bookmark mark='c'/>再除以一点七七，<bookmark mark='d'/>于是要了五千升。<bookmark mark='e'/>其实他们需要两万升。"
+  },
+  "8da15bee2cac": {
+   "scene": "Factor",
+   "en": "Four people work on that sum. <bookmark mark='a'/>One technician runs out of paper. <bookmark mark='b'/>Another gives up. <bookmark mark='c'/>Quintal does the multiplication, <bookmark mark='d'/>and Pearson checks it on his slide rule. <bookmark mark='e'/>He finds it mathematically correct, and so it is. <bookmark mark='f'/>The mistake is not in the sum. It is in the one word that nobody wrote down.",
+   "zh": "算这笔账的一共有四个人。<bookmark mark='a'/>一位技师写到纸都不够用了。<bookmark mark='b'/>另一位放弃了。<bookmark mark='c'/>昆塔尔做了乘法，<bookmark mark='d'/>皮尔逊用计算尺核对了一遍。<bookmark mark='e'/>他认为计算正确，也确实正确。<bookmark mark='f'/>错的不是算术，而是那个谁也没有写下来的单位。"
+  },
+  "b193a51b7cfc": {
+   "scene": "Factor",
+   "en": "So this is what they thought they had when they left Montreal: more than twenty-two thousand kilograms. <bookmark mark='a'/>And this is what was there. Ten.",
+   "zh": "所以，离开蒙特利尔的时候，他们以为自己有这么多油：两万两千多千克。<bookmark mark='a'/>而实际有的，是这么多。一万。"
+  },
+  "06dd41d7f986": {
+   "scene": "Ottawa",
+   "en": "Before Edmonton there is a stop in Ottawa, and Pearson has the fuel measured again. <bookmark mark='a'/>Eleven thousand, four hundred and thirty litres. <bookmark mark='b'/>Times one point seven eight, that is just over twenty thousand. <bookmark mark='c'/>It is what they expect to see, so no fuel is added.",
+   "zh": "去埃德蒙顿之前要在渥太华停一站，皮尔逊让人把燃油再量一遍。<bookmark mark='a'/>一万一千四百三十升。<bookmark mark='b'/>乘以一点七八，两万出头。<bookmark mark='c'/>跟他们预料的一样，所以没有再加油。"
+  },
+  "911fa6aa9252": {
+   "scene": "Ottawa",
+   "en": "<bookmark mark='a'/>Two checks, in two cities, and they agree. That feels like proof. <bookmark mark='b'/>But both of them take pounds for kilograms, so they would agree whether it was right or wrong.",
+   "zh": "<bookmark mark='a'/>两座城市，两次检查，结果互相吻合。这看上去像是铁证。<bookmark mark='b'/>可是两次检查都把磅当成了千克，所以不管算得对不对，它们都会吻合。"
+  },
+  "b747c4fdb98e": {
+   "scene": "Ottawa",
+   "en": "So Flight one forty-three takes off for Edmonton, and the tanks go down as they should. <bookmark mark='a'/>Over Red Lake, about halfway, the figures say that eleven tonnes are left. <bookmark mark='b'/>In the tanks there is nothing.",
+   "zh": "就这样，一四三号航班起飞前往埃德蒙顿，油量照常一点点下降。<bookmark mark='a'/>飞到红湖上空，路程大约过半，按账面上的数字，还剩十一吨。<bookmark mark='b'/>而油箱里，什么也没有了。"
+  },
+  "ce808d865fda": {
+   "scene": "Glide",
+   "en": "Back in the air, with no engines. How far can it go? There is no page in the handbook about both engines stopping.",
+   "zh": "回到空中，发动机都停了。它还能飞多远？飞行手册里没有一页讲过两台发动机全停该怎么办。"
+  },
+  "d067760d739e": {
+   "scene": "Glide",
+   "en": "We can work it out now. For every kilometre it comes down, it goes about twelve kilometres forward. <bookmark mark='a'/>From here, that is seventy miles, in any direction. <bookmark mark='b'/>Winnipeg is sixty-five. On paper it is just enough, with nothing left for the wind, a turn, or a mistake.",
+   "zh": "现在我们可以算一算。它每下降一公里，大约能向前滑十二公里。<bookmark mark='a'/>从这里出发，不管朝哪个方向，都是七十海里。<bookmark mark='b'/>温尼伯在六十五海里外。纸面上刚刚够，可是没有给风、转弯和失误留下一点余地。"
+  },
+  "465f0a1b1e88": {
+   "scene": "Glide",
+   "en": "Pearson has to choose a speed. <bookmark mark='a'/>There is no figure for that either, so he takes his best guess: two hundred and twenty knots. <bookmark mark='b'/>The little compass is hard to read, so he steers by the tops of the clouds. <bookmark mark='c'/>There is one piece of luck. In his spare time, Pearson flies gliders.",
+   "zh": "皮尔逊得选一个速度。<bookmark mark='a'/>这个数字手册里也没有，他只能凭经验猜：两百二十节。<bookmark mark='b'/>小罗盘很难看清，他就对着云顶来保持方向。<bookmark mark='c'/>不过，有一件事很走运。皮尔逊业余时间就开滑翔机。"
+  },
+  "1366a801c177": {
+   "scene": "Glide",
+   "en": "Nothing on the panel says how fast they are coming down. So Quintal makes his own instrument. <bookmark mark='a'/>He asks the controllers in Winnipeg how far away they are, and sets it against the height. <bookmark mark='b'/>Then he asks again, and again. <bookmark mark='c'/>The line comes down too soon. They are not going to reach Winnipeg.",
+   "zh": "仪表板上已经没有东西能告诉他们下降得有多快。于是昆塔尔自己做了一件仪表。<bookmark mark='a'/>他向温尼伯的管制员询问距离，再跟高度对在一起。<bookmark mark='b'/>然后再问一次，又一次。<bookmark mark='c'/>这条线落地落得太早了。他们到不了温尼伯。"
+  },
+  "4c70321b9125": {
+   "scene": "Glide",
+   "en": "Every minute, the circle they can reach gets smaller. <bookmark mark='a'/>But Quintal knows of another runway. He was once stationed there, in the air force: Gimli. <bookmark mark='b'/>At eight thirty-two, twelve miles from it, Pearson turns.",
+   "zh": "每过一分钟，他们能到达的圈子就小一点。<bookmark mark='a'/>但昆塔尔知道另一条跑道，他在空军服役时就驻扎在那里：吉姆利。<bookmark mark='b'/>八点三十二分，在离它十二海里的地方，皮尔逊转弯了。"
+  },
+  "74901183784d": {
+   "scene": "Glide",
+   "en": "What neither of them knows is that the air force has gone. The far end of that runway is a racing strip now, and it is a race weekend.",
+   "zh": "他们俩都不知道的是，空军早就撤走了。那条跑道的另一头现在是赛车道，而这个周末，正好有比赛。"
+  },
+  "1f499476dd07": {
+   "scene": "Landing",
+   "en": "Now the problem is the other way round. They are too high, and too fast, and without engines there are no flaps to slow them down. <bookmark mark='a'/>And nobody goes round again in a glider. There is one try.",
+   "zh": "现在，问题反过来了。他们太高，也太快，而没有发动机，就放不出襟翼来减速。<bookmark mark='a'/>滑翔机也没法复飞再来一次。机会只有一次。"
+  },
+  "0e767f6e4398": {
+   "scene": "Landing",
+   "en": "They let the wheels fall under their own weight. <bookmark mark='a'/>The two main legs lock. <bookmark mark='b'/>The nose leg doesn't.",
+   "zh": "他们让起落架靠自身的重量落下去。<bookmark mark='a'/>两侧的主轮锁住了。<bookmark mark='b'/>前轮没有。"
+  },
+  "f120d293e7a3": {
+   "scene": "Landing",
+   "en": "So Pearson does something that glider pilots do, and airline pilots do not. He crosses the controls. <bookmark mark='a'/>The nose goes one way, <bookmark mark='b'/>the wings lean the other, <bookmark mark='c'/>and the aircraft meets the air with its side. It drops steeply, without picking up speed.",
+   "zh": "于是皮尔逊做了一件滑翔机飞行员会做、而客机飞行员不会做的事。他把舵和副翼往相反的方向打。<bookmark mark='a'/>机头偏向一边，<bookmark mark='b'/>机翼向另一边倾斜，<bookmark mark='c'/>整架飞机侧着身子迎风。它下降得很陡，速度却没有增加。"
+  },
+  "97a0c2042b23": {
+   "scene": "Landing",
+   "en": "One wing points at the ground. The slower they go, the less the controls answer. He holds it there, down and down, and only at the very end does he straighten it out.",
+   "zh": "一侧的机翼指着地面。飞得越慢，操纵就越迟钝。他就这样压着，一路往下，直到最后一刻，才把飞机摆正。"
+  },
+  "47a59e2bef23": {
+   "scene": "Landing",
+   "en": "The nose drops onto the concrete, and that is a piece of luck too. It is the best brake they have.",
+   "zh": "机头砸在了水泥跑道上，而这也是一种运气。这是他们最好的刹车。"
+  },
+  "f0b70680d6e2": {
+   "scene": "Landing",
+   "en": "Because at the far end of the runway, there are the tents.",
+   "zh": "因为在跑道的那一头，就是那些帐篷。"
+  },
+  "a4a69d3a3445": {
+   "scene": "Landing",
+   "en": "It stops before it reaches them.",
+   "zh": "它在撞上他们之前，停住了。"
+  },
+  "9793531875ff": {
+   "scene": "After",
+   "en": "There is a little smoke at the nose, and people from the race track come running with fire extinguishers. The tail is so high in the air that the rear slides hang almost straight down, and a few people are hurt a little on the way out. <bookmark mark='a'/>All sixty-nine walk away. So does everyone on the ground.",
+   "zh": "机头冒着一点烟，赛车场的人拿着灭火器跑了过来。机尾翘得太高，后面的滑梯几乎是垂直挂着的，有几个人往下滑的时候受了点轻伤。<bookmark mark='a'/>六十九个人，全都走了出来。地面上的人也都平安无事。"
+  },
+  "7590543c7f3f": {
+   "scene": "After",
+   "en": "The inquiry sat for sixty-five days and heard a hundred and twenty-one witnesses. What it found was a chain. <bookmark mark='a'/>The spare computer that was not there. <bookmark mark='b'/>The breaker that was pushed back in. <bookmark mark='c'/>The talk that two people remember differently. <bookmark mark='d'/>The number that did not say what it was. <bookmark mark='e'/>Break it anywhere, and this is probably an ordinary Saturday flight.",
+   "zh": "调查委员会开了六十五天的听证会，听取了一百二十一名证人的证词。他们找到的是一根链条。<bookmark mark='a'/>不在手边的备用计算机。<bookmark mark='b'/>被推回去的断路器。<bookmark mark='c'/>两个人记忆不同的谈话。<bookmark mark='d'/>没有写明单位的数字。<bookmark mark='e'/>随便断开其中一环，这大概就是一趟普普通通的周六航班。"
+  },
+  "af4b865704cc": {
+   "scene": "After",
+   "en": "The judge wrote that it was important not simply to blame the few individuals who were immediately involved, without looking beyond them, to the airline, the regulator and the makers. <bookmark mark='a'/>And he gave the crew their due. Their skill, he said, had averted a major disaster.",
+   "zh": "法官写道，重要的是，不能只去责怪那几个直接参与其中的人，而不往更深处看，去看航空公司、监管部门和制造商。<bookmark mark='a'/>他也给了机组应得的评价：是他们的本领，避免了一场大灾难。"
+  },
+  "c59c723142b2": {
+   "scene": "After",
+   "en": "The aircraft was repaired, and it flew for almost twenty-five more years. On its last flight, to a desert in California, there were two passengers who knew it well: Robert Pearson and Maurice Quintal.",
+   "zh": "飞机修好了，又飞了将近二十五年。最后一次飞行，它去的是加利福尼亚的一片沙漠，机上有两位乘客跟它很熟：罗伯特·皮尔逊和莫里斯·昆塔尔。"
+  },
+  "579fda02f97f": {
+   "scene": "After",
+   "en": "And the number was never wrong. <bookmark mark='a'/>It was one point seven seven. <bookmark mark='b'/>It just didn't say of what.",
+   "zh": "而那个数字，从来没有错。<bookmark mark='a'/>就是一点七七。<bookmark mark='b'/>它只是没有说明，是一点七七什么。"
+  }
+ }
+}

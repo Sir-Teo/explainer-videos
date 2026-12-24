@@ -1,0 +1,264 @@
+"""What every scene of *The Last Ten Minutes* starts from.
+
+    class Hook(StoryScene):
+        def construct(self):
+            self.film(shots.camp)                               # a moving picture behind everything
+            self.slate("Gimli, Manitoba", "马尼托巴省，吉姆利", "Saturday 23 July 1983", "1983年7月23日，星期六")
+            self.mark("music:dusk")                             # the score follows the marks (score.py)
+            with self.voiceover("...") as vo:
+                ...
+
+* ``film(shot)`` plays a function ``shot(t, w, h) -> linear RGB`` behind the drawing, dissolving from whatever was there;
+  ``film(None)`` dissolves to the plain ground that drawn scenes stand on; ``dim(0.4)`` darkens it under text.
+* Words on screen are written in both languages where they are used: ``T("Winnipeg", "温尼伯", 40)`` sets the one being filmed.
+* A drawn scene's camera moves in very slowly (``push``), so nothing on screen is ever quite still.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import os
+from contextlib import contextmanager
+from pathlib import Path
+
+import numpy as np
+from manim import (BOLD, DL, DOWN, LEFT, NORMAL, ORIGIN, RIGHT, UP, FadeIn, FadeOut, Line, Mobject, MovingCameraScene, Text, VGroup, Write,
+                   config, linear, smooth)
+
+from PIL import Image
+
+from explainer import lang, zh_text
+from explainer.voiceover import VoiceoverScene
+
+from .render3d import develop
+
+config.disable_caching = True       # a film's frames are not part of manim's cache key
+
+GROUND = "#0B0E14"
+INK, SOFT, FAINT = "#F1EEE6", "#A9B0BC", "#5C6573"
+RED, AMBER, BLUE, GREEN = "#F0524B", "#F6B73C", "#74C0EA", "#7ED6A0"
+THOUGHT, TRUE = BLUE, RED           # what they believed, and what was so: the same two colours in every film
+PANEL, EDGE = "#161B25", "#2C3442"
+FONT, FONT_ZH, MONO = "Inter", "Noto Sans CJK SC", "DejaVu Sans Mono"
+ZH = lang.LANG == "zh"
+# A folder: with manim's -s (no frames), save the picture as it stands at every bookmark and at the end of every line, to look a
+# film over in a minute (tools/lastten_walk.py).
+WALK = os.environ.get("EXPLAINER_WALK_STILLS", "")
+
+
+def tr(en: str, zh: str) -> str:
+    return zh if ZH else en
+
+
+def T(en: str, zh: str | None = None, size: float = 32, color: str = INK, bold: bool = False, mono: bool = False, **kw) -> Text:
+    """A line of text in the film's language (``zh`` left out: the same in both)."""
+    s = tr(en, zh) if zh is not None else en
+    cjk = any("一" <= ch <= "鿿" for ch in s)
+    with zh_text.verbatim():            # the words are already in the film's language
+        return Text(s, font=FONT_ZH if cjk else MONO if mono else FONT, font_size=size, color=color, weight=BOLD if bold else NORMAL, **kw)
+
+
+def lines(*rows, size: float = 32, color: str = INK, bold: bool = False, buff: float = 0.18, align=LEFT) -> VGroup:
+    g = VGroup(*[T(*(r if isinstance(r, tuple) else (r,)), size=size, color=color, bold=bold) for r in rows]).arrange(DOWN, buff=buff, aligned_edge=align)
+    pitch = T("H", "国", size, bold=bold).height * 1.3 + buff           # even lines, whatever hangs below them
+    top = g.get_top()[1]
+    for k, row in enumerate(g):
+        row.shift(UP * (top - k * pitch - row.get_top()[1]))
+    return g
+
+
+def _frame(shot, t: float, w: int, h: int, kw: dict) -> np.ndarray:
+    """One frame of a shot, kept on disk: the Chinese film is made of the same frames as the English one."""
+    k = round(t * 30)
+    src = Path(shot.__code__.co_filename)
+    seen = _HASH.get(src)
+    if seen is None:
+        files = [*sorted(Path(__file__).parent.glob("render3d.py")), *sorted(Path(__file__).parent.glob("airliner.py")), *sorted(src.parent.glob("[!s_]*.py"))]
+        files = [f for f in files if f.name in ("render3d.py", "airliner.py", "world.py", "compute.py")]
+        seen = _HASH[src] = hashlib.sha1(b"".join(f.read_bytes() for f in files) + src.read_bytes()).hexdigest()[:12]
+    name = shot.__name__ + "".join(f"_{a}{b}" for a, b in sorted(kw.items()))
+    path = Path(".cache/lastten") / seen / f"{name}_{w}x{h}" / f"{k:05d}.jpg"
+    if path.exists():
+        with Image.open(path) as im:
+            return 4.0 * (np.asarray(im, np.float32) / 255.0) ** 3
+    img = shot(k / 30, w, h, **kw).astype(np.float32)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(f".{os.getpid()}.tmp")
+    Image.fromarray((np.cbrt(np.clip(img / 4.0, 0, 1)) * 255 + 0.5).astype(np.uint8)).save(tmp, "JPEG", quality=95, subsampling=0)
+    tmp.replace(path)
+    return img
+
+
+_HASH: dict = {}
+
+
+class Film(Mobject):
+    """The moving picture behind a scene.  It has no points: on each frame it paints the camera's background."""
+
+    FADE = 0.8
+
+    def __init__(self, scene):
+        super().__init__()
+        self.scene, self.now, self.was, self.mix, self.fade = scene, None, None, 1.0, self.FADE
+        self.bright, self.goal, self.pace = 1.0, 1.0, 1.0
+        self.frame_no, self.done = 0, False
+        self.plain = None
+        self.add_updater(lambda m, dt: m.advance(dt))
+
+    def __deepcopy__(self, memo):
+        return self
+
+    def play_shot(self, shot, start, speed, fade, kw):
+        self.was = self.now if self.mix >= 1 or self.now else self.was
+        self.now = [shot, start, speed, kw] if shot else None
+        self.mix, self.fade, self.done = (0.0 if fade > 0 else 1.0), fade, False
+
+    def _paint(self, what, w, h):
+        if what is None:
+            if self.plain is None or self.plain.shape[:2] != (h, w):
+                yy, xx = np.ogrid[-1:1:h * 1j, -1:1:w * 1j]
+                g = np.clip(1.0 - 0.45 * (xx * xx + (yy + 0.15) ** 2), 0.35, 1)[..., None]
+                self.plain = (g * np.array([0.088, 0.112, 0.165]) + 0.006).astype(np.float32)
+            return self.plain
+        shot, t, _, kw = what
+        return _frame(shot, t, w, h, kw) * self.bright
+
+    def advance(self, dt):
+        r = self.scene.renderer
+        for x in (self.now, self.was if self.mix < 1 else None):
+            if x:
+                x[1] += dt * x[2]
+        if self.mix < 1:
+            self.mix = min(1.0, self.mix + dt / max(self.fade, 1e-3))
+        step = dt / max(self.pace, 1e-3)
+        self.bright += np.clip(self.goal - self.bright, -step, step)
+        if not r.skip_animations:
+            self.draw()
+
+    def draw(self):
+        cam = self.scene.camera
+        if self.now is None and self.mix >= 1 and self.done:
+            return
+        h, w = cam.background.shape[:2]
+        img = self._paint(self.now, w, h)
+        if self.mix < 1:
+            k = self.mix * self.mix * (3 - 2 * self.mix)
+            img = self._paint(self.was, w, h) * (1 - k) + img * k
+        self.frame_no += 1
+        cam.background = develop(img, vignette=0.16, grain=0.007, seed=self.frame_no)
+        self.done = self.now is None and self.mix >= 1
+
+
+class StoryScene(VoiceoverScene, MovingCameraScene):
+    PUSH = 0.0016            # share of the frame closed in on per second in a drawn scene
+
+    def setup(self):
+        super().setup()
+        self._film = Film(self)
+        self.add(self._film)
+        self._pushing = True
+        fr = self.camera.frame
+
+        def drift(m, dt):
+            if self._pushing and self._film.now is None and m.width > config.frame_width * 0.94:
+                m.scale(1 - self.PUSH * dt)
+        fr.add_updater(drift)
+        self.add(fr)
+
+    @contextmanager
+    def voiceover(self, text, **kw):
+        with super().voiceover(text, **kw) as vo:
+            if WALK:
+                wait = vo.wait_until
+
+                def stop(mark):
+                    wait(mark)
+                    self.snap()
+                vo.wait_until = stop
+            yield vo
+            if WALK:
+                self.wait(max(0.1, vo.duration - vo.elapsed()))
+                self.snap()
+
+    def snap(self):
+        """Save the picture as it stands (only on a walk)."""
+        n = self._snaps = getattr(self, "_snaps", 0) + 1
+        self._film.draw()
+        self.renderer.static_image = None
+        self.renderer.update_frame(self)
+        out = Path(WALK)
+        out.mkdir(parents=True, exist_ok=True)
+        self.camera.get_image().convert("RGB").save(out / f"{type(self).__name__}_{n:02d}.png")
+
+    # ------------------------------------------------------------------------------------------------- the picture
+    def film(self, shot, start: float = 0.0, speed: float = 1.0, dissolve: float = 0.8, bright: float = 1.0, **kw):
+        """Dissolve to a shot (or, with None, to the plain ground).  Returns at once: the change happens under what follows."""
+        self._film.play_shot(shot, start, speed, dissolve, kw)
+        self._film.goal = bright
+        if dissolve == 0:
+            self._film.bright = bright
+        if shot is not None:
+            self.level()
+
+    def film_time(self) -> float:
+        return self._film.now[1]
+
+    def dim(self, bright: float = 0.4, over: float = 1.0):
+        self._film.goal, self._film.pace = bright, over
+
+    def level(self):
+        self.camera.frame.set(width=config.frame_width).move_to(ORIGIN)
+
+    def sweep(self, *keep, run_time: float = 0.7, extra=()):
+        """Take away everything drawn except ``keep``; the film goes on."""
+        own = {self._film, self.camera.frame, *keep}
+        for k in keep:
+            own.update(k.get_family())
+        gone = [m for m in self.mobjects if m not in own]
+        for m in gone:
+            m.clear_updaters()
+        if gone or extra:
+            self.play(*[FadeOut(m) for m in gone], *extra, run_time=run_time)
+        if self._film.now is None:
+            self.level()
+
+    # --------------------------------------------------------------------------------------------------- the words
+    def slate(self, en: str, zh: str, sub_en: str = "", sub_zh: str = "", hold: float = 4.0):
+        """Where and when, in the lower left corner; it goes by itself after ``hold`` seconds."""
+        a = T(en, zh, 40, bold=True)
+        b = T(sub_en, sub_zh, 26, SOFT) if sub_en else VGroup()
+        words = VGroup(a, b).arrange(DOWN, buff=0.16, aligned_edge=LEFT)
+        bar = Line(UP * words.height / 2, DOWN * words.height / 2, color=RED, stroke_width=5).next_to(words, LEFT, buff=0.22)
+        g = VGroup(bar, words).to_corner(DL, buff=0.6)
+        g.life = 0.0
+
+        def upd(m, dt):
+            m.life += dt
+            o = min(1.0, m.life / 0.6) * min(1.0, max(0.0, (hold + 0.6 - m.life) / 0.6))
+            bar.set_stroke(opacity=o)
+            words.set_opacity(o)
+        words.set_opacity(0)
+        bar.set_stroke(opacity=0)
+        g.add_updater(upd)
+        self.add(g)
+        return g
+
+    def chapter(self, n: str, en: str, zh: str):
+        """A quiet card between two parts of the story."""
+        num = T(n, None, 30, RED, bold=True)
+        ttl = T(en, zh, 66, bold=True)
+        g = VGroup(num, ttl).arrange(DOWN, buff=0.32)
+        rule = Line(LEFT * 0.9, RIGHT * 0.9, color=RED, stroke_width=3).next_to(g, DOWN, buff=0.42)
+        self.mark("card")
+        self.play(FadeIn(num, shift=UP * 0.15), FadeIn(ttl, shift=UP * 0.2), run_time=0.8)
+        self.play(Write(rule), run_time=0.5)
+        self.wait(1.1)
+        self.play(FadeOut(VGroup(g, rule), shift=UP * 0.25), run_time=0.6)
+
+    def source(self, en: str, zh: str):
+        t = T(en, zh, 17, FAINT).to_corner(DL, buff=0.3)
+        return t
+
+
+__all__ = ["StoryScene", "T", "tr", "lines", "Film", "ZH", "GROUND", "INK", "SOFT", "FAINT", "RED", "AMBER", "BLUE", "GREEN", "THOUGHT", "TRUE",
+           "PANEL", "EDGE", "FONT", "FONT_ZH", "MONO", "linear", "smooth"]
