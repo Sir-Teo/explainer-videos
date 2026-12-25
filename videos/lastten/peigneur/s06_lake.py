@@ -103,7 +103,7 @@ class Lake(StoryScene):
         path = D.smooth_path([(1.9, 1.0), (1.1, 0.35), (0.5, -0.55), (-0.9, -1.0), (-1.5, -2.2)]).set_fill(opacity=0).set_stroke("#3E86B8", 13)
         lake = Circle(1.12, fill_color="#3E86B8", fill_opacity=1, stroke_width=0).move_to([2.6, 1.75, 0])
         hole = Circle(0.32, fill_color="#15110D", fill_opacity=1, stroke_color="#8A6136", stroke_width=5).move_to([2.85, 1.45, 0])
-        names = VGroup(T("Lake Peigneur", "佩尼尔湖", 32, INK, bold=True).move_to([5.45, 1.75, 0]), T("Delcambre Canal", "德尔坎布尔运河", 32, INK, bold=True).move_to([-1.7, 0.45, 0]),
+        names = VGroup(T("Lake Peigneur", "佩尼尔湖", 32, INK, bold=True).move_to([5.0, 3.05, 0]), T("Delcambre Canal", "德尔坎布尔运河", 32, INK, bold=True).move_to([-1.7, 0.45, 0]),
                        T("Gulf of Mexico", "墨西哥湾", 36, "#BFE0F5", bold=True).move_to([-3.4, -3.25, 0]))
         sch = T("schematic", "示意图", 22, SOFT).to_corner(DR, buff=0.35)
         flow = VGroup(*[Dot(radius=0.085, color="#DDF1FF") for _ in range(11)])

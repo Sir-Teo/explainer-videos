@@ -138,7 +138,7 @@ class Drums(StoryScene):
         self.mark("mine:off")
         with self.voiceover("Nobody is hurt. <bookmark mark='a'/>Everyone, the investigators wrote, had done exactly what they should have done.") as vo:
             vo.wait_until("a")
-            q = lines(("“All persons underground", "“井下和地面的"), ("and on the surface had performed", "所有人，都做到了"), ("exactly as they should", "他们应该"), ("have performed.”", "做到的一切。”"), size=46, buff=0.2).move_to([0, 0.35, 0])
+            q = lines(*([("", "“井下和地面的所有人，"), ("", "都做到了"), ("", "他们应该做到的一切。”")] if ZH else ["“All persons underground", "and on the surface had performed", "exactly as they should", "have performed.”"]), size=46, buff=0.2).move_to([0, 0.35, 0])
             by = T("the federal report, 1981", "联邦调查报告，1981年", 26, SOFT).next_to(q, DOWN, buff=0.5, aligned_edge=LEFT)
             self.play(LaggedStart(*[FadeIn(x) for x in q], lag_ratio=0.35), run_time=1.8)
             self.play(FadeIn(by), run_time=0.4)

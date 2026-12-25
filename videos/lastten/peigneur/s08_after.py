@@ -52,7 +52,7 @@ class After(StoryScene):
         self.mark("music:still")
         name = T("THE LAST TEN MINUTES", "最后十分钟", 34 if not ZH else 44, AMBER, bold=True)
         ttl = T("LAKE PEIGNEUR", "佩尼尔湖", 80, bold=True)
-        src = lines(("From the US Mine Safety and Health Administration's report (1981), as published", "依据美国矿山安全与健康管理局1981年调查报告（经已发表的逐页引述），"), ("and quoted, and news reports of 1980 and 1983. The pictures are a reconstruction.", "以及1980年和1983年的新闻报道。动态画面为复原。"), size=24, color=SOFT, buff=0.1)
+        src = lines(("From the US Mine Safety and Health Administration's report (1981), as published", "依据美国矿山安全与健康管理局1981年调查报告（经已发表的逐页引述），"), ("and quoted, and news reports of 1980 and 1983. The pictures are a reconstruction.", "以及1980年和1983年的新闻报道。动态画面为复原。"), size=21, color=SOFT, buff=0.12)
         nxt = T("Next: The Molasses Flood", "下一集：糖蜜洪水", 32, INK, bold=True)
         g = VGroup(name, ttl, src, nxt).arrange(DOWN, buff=0.45)
         self.play(FadeIn(g[:2]), run_time=1.0)

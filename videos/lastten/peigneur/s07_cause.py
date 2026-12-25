@@ -78,11 +78,18 @@ class Cause(StoryScene):
         with self.voiceover("In nineteen eighty-three the companies settled out of court. Texaco and its drilling contractor paid the salt company thirty-two million dollars. "
                             "<bookmark mark='a'/>The contractor's lawyer still said that a number of experts had concluded the well did not drill into the mine. "
                             "<bookmark mark='b'/>The lawsuits brought by the miners had not been settled.") as vo:
+            y = T("1983", "1983年", 40, SOFT, bold=True).move_to([0, 3.35, 0])
+            self.play(FadeIn(y), run_time=0.5)
+            till(self, vo, when(vo, "Texaco", "德士古") - 0.2)
+            who = VGroup(T("Texaco + drilling contractor", "德士古 ＋ 钻井承包商", 36, bold=True), Arrow([0, 0, 0], [1.3, 0, 0], buff=0, color=AMBER, stroke_width=6),
+                         T("salt company", "盐业公司", 36, bold=True)).arrange(RIGHT, buff=0.4).move_to([0, 2.45, 0])
+            self.play(FadeIn(who[0]), run_time=0.5)
+            self.play(FadeIn(who[1], shift=RIGHT * 0.3), FadeIn(who[2]), run_time=0.7)
             till(self, vo, when(vo, "thirty-two", "三千二百万") - 0.2)
-            m = T("$32,000,000", "3200万美元", 96, AMBER, bold=True).move_to([0, 1.7, 0])
+            m = T("$32,000,000", "3200万美元", 96, AMBER, bold=True).move_to([0, 1.25, 0])
             self.play(FadeIn(m, scale=1.06), run_time=0.5)
             vo.wait_until("a")
-            q = lines(("“the well did not drill", "“这口井并没有"), ("into the salt mine”", "钻进盐矿”"), size=44, buff=0.16).move_to([0, -0.35, 0])
+            q = lines(("“the well did not drill", "“这口井并没有"), ("into the salt mine”", "钻进盐矿”"), size=44, buff=0.16).move_to([0, -0.55, 0])
             by = T("the contractor's lawyer, 1983", "钻井承包商的律师，1983年", 25, SOFT).next_to(q, DOWN, buff=0.3)
             self.play(FadeIn(q), FadeIn(by), run_time=0.6)
             vo.wait_until("b")
