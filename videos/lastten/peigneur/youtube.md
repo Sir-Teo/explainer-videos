@@ -24,12 +24,12 @@ THE LAST TEN MINUTES: true stories about the last few minutes before something w
 
 0:00 Thursday morning, Lake Peigneur
 1:00 1. Under the island
-2:12 2. Well number twenty
-3:18 3. Twenty to five
-4:49 4. Fuel drums
-6:40 5. The lake
-8:36 6. Who did it?
-10:01 7. One map
+2:11 2. Well number twenty
+3:17 3. Twenty to five
+4:47 4. Fuel drums
+6:37 5. The lake
+8:31 6. Who did it?
+9:56 7. One map
 
 **Tags:** Lake Peigneur, Jefferson Island, Louisiana, salt mine, oil rig, whirlpool, 1980, Texaco, mine disaster, Delcambre Canal
 
