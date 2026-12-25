@@ -19,8 +19,8 @@ how many people already knew that it might.
 ## Sources
 
 **[I]** The surviving fragment of the inquest of 5 September 1628, translated by Fred Hocker (*Partial transcript of inquest into sinking of Vasa*,
-[Vasa Museum](https://cdn.imbox.io/helpcenter/2814/images/pf4T6GdkpBrSLgRNnrb95W84xRwTKou9artialtranscriptofinquestintosinkingofVasa.pdf)). All
-quotations in the English film are his words.
+[Vasa Museum](https://cdn.imbox.io/helpcenter/2814/images/pf4T6GdkpBrSLgRNnrb95W84xRwTKou9artialtranscriptofinquestintosinkingofVasa.pdf)). The English
+film's quotations from the inquest are his words; those from [C] and [S] are our own translations.
 **[C]** The Council of the Realm to the king, 12 August 1628 ([transcription](https://www.vasamuseet.se/siteassets/start-vasa/dokument/skola/dokumenten/radets-brev-till-kungen-renskrift.pdf)).
 **[S]** The questioning of Captain Söfring Hansson, 11 August 1628 ([transcription](https://www.vasamuseet.se/siteassets/start-vasa/dokument/skola/dokumenten/forhor-med-sofring-hansson-renskrift.pdf),
 [minutes](https://stockholmskallan.stockholm.se/skblobs/47/47256fc4-c004-4a19-9bb6-39896d40a94d.pdf)).
@@ -32,8 +32,10 @@ quotations in the English film are his words.
 
 | In the film | Where |
 |---|---|
-| Sunday, between three and four, small gusts, wind south-south-west; both topsails, mizzen, fore course; the salute; hard to port at Tegelviken, partly back "once or twice", over off Beckholmen; down slowly with sails and flags | [C] |
+| Sunday, just after evensong, between three and four, small gusts, wind south-south-west; both topsails, mizzen, fore course; the salute; hard to port at Tegelviken, partly back "once or twice", over off Beckholmen; down slowly with sails and flags | [C] |
 | About 20 minutes under sail, 32 metres deep, 120 metres from the shore, 150 to 200 on board (estimates); families invited along | [M] accident, timeline, FAQ |
+| Her mastheads above the water when she lay on the bottom | [M] accident |
+| Much of the city watching from the shore | [M] accident, timeline (the museum's account; no text of 1628 found for its "thousands") |
 | 64 guns, a lion three metres long, about 700 carvings and ornaments | [M] war machine, sculptures |
 | The captain's report that she was unsteady ("crank"), the thirty men, three planks, "If only His Royal Majesty were home", "God grant that it will still stand upright on the keel" | [I], the master Jöran Matsson, who is the only source for them |
 | The admiral did not tell the king, was abroad during the inquest and was never questioned; the king's letters urging him on; why nobody was convicted; Jacobsson's doubts | [M] inquest (the museum's reading) |
@@ -74,6 +76,8 @@ crew, church bells that evening, a wind speed, an order to close the gunports, a
   museum's data.
 - **The squadron at Domesnäs.** Fifteen ships are drawn. Only the ten losses have a source we trust; the fifteen rests on Swedish Wikipedia, so the
   film does not say it.
+- **The king's army on the map** stands in Livonia, by the Gulf of Riga, and the map says 1625: that is where the war was when he signed for the ships.
+  By 1628 it had moved to Prussia.
 - **The people.** No likeness is used or claimed. Clothes are of the time.
 - **The page of the record** is drawn, not a facsimile.
 

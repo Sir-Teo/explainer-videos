@@ -114,8 +114,9 @@ class Hook(StoryScene):
             self.till(vo, vo.mark_time("b") - 0.45)
             self.mark("music:none")
             self.mark("hit:gust")
+            self.till(vo, vo.mark_time("b") - 0.25)
+            self.film(shots.cliff_last, start=0.0 if ZH else 0.55, dissolve=0.7)            # a soft change: she lies in the same place in both views
             vo.wait_until("b")
-            self.film(shots.cliff_last, start=0.0 if ZH else 0.8, dissolve=0.15)
             vo.wait_until("c")
             self.till(vo, vo.duration - 0.1)
         self.wait(1.0)

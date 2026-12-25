@@ -1,6 +1,7 @@
 from manim import CapStyleType, Ellipse, LineJointType, ManimColor, interpolate_color
 
 from videos.lastten.vasa.common import *
+from videos.lastten.vasa.s01_hook import shade
 from videos.lastten.vasa.s02_thirty import Tracks, joined
 
 ROPE, ROPE_DARK = "#CDB583", "#5E4C2E"
@@ -354,7 +355,7 @@ class Haul(Leaning):
     DECK = -1.55
 
     def __init__(self):
-        super().__init__(tilt=-3.0, pull=0.0, men=0.0, slope=0.0)
+        super().__init__(tilt=-9.0, pull=0.0, men=0.0, slope=0.0)
         k, y0 = 1.08, self.DECK
         gun = cannon().scale(k, about_point=ORIGIN).shift([2.05, y0 + 1.25 * k, 0])
         self.tie = np.array([2.05 - 2.32 * k, y0 + 1.25 * k - 0.70 * k])
@@ -532,7 +533,7 @@ class Gust(StoryScene):
         ton = T("more than 1 ton", "1吨多", 60 if not ZH else 72, AMBER, bold=True).move_to([0.75, 2.75, 0])
         with self.voiceover("Others are ordered to haul in the guns. Each of the big ones weighs more than a ton, and the deck is now a slope. <bookmark mark='a'/>They do not get "
                             "a single one in.") as vo:
-            until(self, vo, when(vo, "Each", "一门大炮") - 0.45)
+            until(self, vo, when(vo, "to haul", "把炮往里拉") - 0.2)
             self.hush(0.30)
             self.play(FadeIn(gun), run_time=0.7)
             gun.go("pull", 0.45, 0.8)
@@ -540,7 +541,7 @@ class Gust(StoryScene):
             self.play(FadeIn(ton, shift=UP * 0.12), run_time=0.45)
             slope = when(vo, "and the deck", "而甲板")
             until(self, vo, slope)
-            gun.go("tilt", -12.0, when(vo, "slope.", "斜坡") + 0.5 - slope).go("slope", 1.0, 1.3, 0.3).go("pull", 1.0, 1.0, 0.8)
+            gun.go("tilt", -13.0, when(vo, "slope.", "斜坡") + 0.5 - slope).go("slope", 1.0, 1.3, 0.3).go("pull", 1.0, 1.0, 0.8)
             vo.wait_until("a")
             until(self, vo, vo.duration - 0.5)
             gun.go("pull", 0.0, 0.7)
@@ -575,12 +576,12 @@ class Gust(StoryScene):
 
         # u5 [S13] on her side, 20 to 70 degrees, then settles, sails on the water, flags trail; camera level
         self.mark("rush:off")
-        self.film(shots.goes_down, start=0.6, speed=1.0, dissolve=1.2)
+        self.film(shots.goes_down, start=0.6 if not ZH else -1.4, dissolve=1.2)          # (in Chinese the sails and flags are named two seconds later)
         self.sweep(run_time=0.8)
         self.wait(1.4)
         with self.voiceover("She went down slowly, the Council wrote to the king, <bookmark mark='a'/>with her sails up, and her flags, and all.") as vo:
             vo.wait_until("a")
-            said = lines(("“with her sails up,", "“帆还张着，旗还挂着，"), ("and her flags, and all”", "连同船上的一切”"), size=42, buff=0.16)
+            said = lines(("“with her sails up,", "“帆还张着，旗还挂着，"), ("and her flags, and all”", "船上的一切都沉了下去”"), size=42, buff=0.16)
             by = T("The Council to the king, 12 August 1628", "王国枢密院致国王，1628年8月12日", 24, "#DDE3EC")
             q = VGroup(said, by).arrange(DOWN, buff=0.28, aligned_edge=LEFT).move_to([6.55, 3.55, 0], aligned_edge=UR)
             veil = Rectangle(width=15.6, height=4.6, stroke_width=0).move_to([0, 4.3, 0], aligned_edge=UP)      # the top of the sky, darker, with no edge to it
@@ -592,7 +593,12 @@ class Gust(StoryScene):
 
         # u6 [S23 S24 S28 S27] two slanting mast tops, small boats
         self.film(shots.masts_left, start=1.0, dissolve=1.6)
-        self.wait(1.7)
+        self.wait(1.2)
+        rest = lines(("She lies 32 metres down.", "船沉在32米深处，"), ("Her mastheads stand above the water.", "桅顶还露在水面上。"), size=34, buff=0.14)
+        rest = shade(rest.move_to([-6.45, -3.35, 0], aligned_edge=DL), 0.6, 0.6)
+        self.play(FadeIn(rest), run_time=0.4)
+        self.wait(2.4)
+        self.play(FadeOut(rest), run_time=0.4)
         with self.voiceover("The shore is a hundred and twenty metres away. Small boats that had followed her out pick up the people they can reach. <bookmark mark='a'/>About "
                             "thirty people die, or perhaps as many as fifty. They are sailors, and wives and children who had wanted to come along.") as vo:
             way = ValueTracker(0.0)
@@ -623,9 +629,13 @@ class Gust(StoryScene):
             self.play(FadeIn(dead[0]), run_time=0.9)
             until(self, vo, when(vo, "perhaps", "也许"))
             self.play(FadeIn(dead[1]), run_time=0.9)
-        self.wait(1.8)
+            until(self, vo, when(vo, "They are", "有水手") - 0.2)                      # and back to the water, a little darker than it was
+            f = self._film
+            f.now[2], f.goal, f.soft_goal = 1.0, 0.75, 0.0
+            self.play(FadeOut(dead), run_time=0.8)
+        self.wait(1.2)
         self.mark("water:off")
-        self.film(None, dissolve=1.6)
-        self.sweep(run_time=1.4)
         self.mark("hit:bell")
-        self.wait(4.6)
+        self.wait(3.0)                                                                 # the bell, over the mastheads and the boats
+        self.film(None, dissolve=1.4)
+        self.wait(1.7)

@@ -387,7 +387,7 @@ def castle() -> Mesh:
 
 
 # ------------------------------------------------------------------------------------------------------------- trees and forest
-GREEN = {"oak": (0.148, 0.172, 0.074), "birch": (0.200, 0.220, 0.100), "pine": (0.112, 0.136, 0.078), "spruce": (0.076, 0.100, 0.060), "bush": (0.155, 0.176, 0.082)}
+GREEN = {"oak": (0.165, 0.198, 0.080), "birch": (0.210, 0.240, 0.104), "pine": (0.118, 0.148, 0.080), "spruce": (0.080, 0.108, 0.062), "bush": (0.155, 0.176, 0.082)}
 
 
 @lru_cache(maxsize=96)
@@ -402,21 +402,24 @@ def _tree(kind: str, variant: int, fine: int = 2) -> Mesh:
     if kind in ("oak", "bush"):                                                        # clusters over an uneven dome
         up = np.clip(1 - 1.50 * q / n, -0.5, 1)
         r = np.sqrt(np.maximum(0, 1 - up ** 2)) * rng.uniform(0.72, 1.10, n)
+        if kind == "oak":                                                              # an old one that has stood free: its boughs begin low, and it is as broad as it is high
+            up = np.clip(1 - 1.80 * q / n, -0.8, 1)
+            r = np.sqrt(np.maximum(0, 1 - 0.75 * np.abs(up) ** 2.6)) * np.where(q < n / 6, 0.45, 1) * np.where(q % 4 < 1, 0.35, 1) * rng.uniform(0.85, 1.12, n)
         lop = 1 + 0.22 * np.cos(ang - rng.uniform(0, 6))
-        at = np.stack([0.33 * r * lop * np.cos(ang), 0.33 * r * lop * np.sin(ang), 0.62 + 0.30 * up * rng.uniform(0.85, 1.05, n)], 1)
-        size, flat = rng.uniform(0.105, 0.155, n) * (1.25 if fine == 0 else 1.0), 0.80
+        at = np.stack([0.33 * r * lop * np.cos(ang), 0.33 * r * lop * np.sin(ang), (0.62 if kind == "bush" else 0.56) + 0.30 * up * rng.uniform(0.85, 1.05, n)], 1)
+        size, flat = rng.uniform(0.105, 0.155, n) * (1.25 if kind == "bush" and fine == 0 else (1.65, 1.40, 1.20)[fine] if kind == "oak" else 1.0), 0.80
         if kind == "bush":
             at, size = at * [1.5, 1.5, 1.0] - [0, 0, 0.36], size * 1.9
     elif kind == "birch":                                                              # a narrow, loose crown that hangs
-        h = 0.26 + 0.68 * (q / n)
-        r = 0.150 * np.sin(np.pi * np.clip((h - 0.12) / 0.92, 0, 1)) ** 0.8 * rng.uniform(0.45, 1.25, n)
+        h = 0.24 + 0.68 * (q / n)
+        r = 0.175 * np.sin(np.pi * np.clip((h - 0.06) / 1.00, 0, 1)) ** 0.8 * rng.uniform(0.45, 1.20, n)
         at = np.stack([r * np.cos(ang), r * np.sin(ang), h], 1)
-        size, flat = rng.uniform(0.060, 0.095, n) * (1.2 if fine == 0 else 1.0), 1.25
-    elif kind == "pine":                                                               # flat cushions high on a bare stem
-        h = 0.60 + 0.34 * np.sqrt(q / n)
-        r = (0.17 - 0.33 * (h - 0.60)) * rng.uniform(0.5, 1.25, n)
+        size, flat = rng.uniform(0.060, 0.095, n) * (1.95, 1.60, 1.35)[fine], 1.20
+    elif kind == "pine":                                                               # cushions over the upper half of a bare stem
+        h = 0.42 + 0.50 * (q / n) ** 0.8
+        r = (0.20 - 0.30 * (h - 0.42)) * rng.uniform(0.5, 1.20, n)
         at = np.stack([r * np.cos(ang), r * np.sin(ang), h], 1)
-        size, flat = rng.uniform(0.070, 0.115, n) * (1.2 if fine == 0 else 1.0), 0.50
+        size, flat = rng.uniform(0.070, 0.115, n) * (1.75, 1.50, 1.30)[fine], 0.65
     else:                                                                              # tiers of boughs that droop
         h = 0.14 + 0.80 * q / n
         r = 0.150 * (1 - h) * rng.uniform(0.6, 1.0, n)
@@ -426,7 +429,7 @@ def _tree(kind: str, variant: int, fine: int = 2) -> Mesh:
     wide = np.linalg.norm((at - mid) * [1, 1, 0.8], axis=1).max() + 1e-6
     ms = []
     m = (12, 34, 84)[fine]                                                              # leaves to a cluster
-    leaf = {"oak": 0.034, "birch": 0.024, "pine": 0.026, "spruce": 0.025, "bush": 0.055}[kind] * (1.7, 1.05, 0.68)[fine]
+    leaf = {"oak": 0.036, "birch": 0.027, "pine": 0.028, "spruce": 0.025, "bush": 0.055}[kind] * (1.7, 1.05, 0.68)[fine]
     d = rng.normal(size=(n, m, 3))
     d /= np.linalg.norm(d, axis=2, keepdims=True)
     far = rng.uniform(0.35, 1.0, (n, m, 1)) ** 0.5 * (1 + 0.28 * (rng.random((n, m, 1)) > 0.86))
@@ -462,7 +465,7 @@ def _tree(kind: str, variant: int, fine: int = 2) -> Mesh:
     limbs = [tube(knee, [r0 * 1.35, r0 * 0.92, r0 * 0.7, r0 * 0.25], bark, ks)]
     if fine and kind in ("oak", "pine", "birch"):
         for i in rng.permutation(n)[:(7 if fine == 2 else 4)]:
-            z = float(np.clip(at[i, 2] - (0.26 if kind == "oak" else 0.07), 0.2 * top, top * 0.95))
+            z = float(np.clip(at[i, 2] - (0.24 if kind == "oak" else 0.07), 0.2 * top, top * 0.95))
             f = z / top
             a = np.array([np.interp(f, (0, .35, .7, 1), [w[q_] for w in knee]) for q_ in (0, 1)] + [z])
             limbs.append(tube([a, 0.5 * (a + at[i]) + [0, 0, -0.02], at[i]], [r0 * 0.45, r0 * 0.30, 0.004], bark, 4))
@@ -1061,21 +1064,24 @@ def _isles() -> dict:
     """Name -> (land, its pieces): the islands with their trees and few houses."""
     out = {}
 
-    def grown(name, land, trees, kinds, houses=0, seed=0, fine=2, key=None, tall=(7, 14), lo=8.0, avoid=None, lines=()):
+    def grown(name, land, trees, kinds, houses=0, seed=0, fine=2, key=None, tall=(7, 14), lo=8.0, avoid=None, lines=(), groves=0.0):
         rng = np.random.default_rng(seed)
         g = land.grid.reshape(-1, 3)
         dry = g[(g[:, 2] > 1.6)]
         parts = _parts(land.mesh, key, lines) if key else {0: land.mesh}
         cells = {k: [m] for k, m in parts.items()}
         at = lambda x, y: key(x, y) if key else 0
+        leafy = fine if callable(fine) else lambda x, y: fine
         spots = []
         if land.grid[0, -1, 0] == land.grid[5, -1, 0]:                                 # a clump on the middle, where the rings of the ground meet
             for _ in range(9):
                 x, y = land.grid[0, -1, :2] + rng.normal(0, 7, 2)
-                cells.setdefault(at(x, y), []).append(tree(rng, (x, y, land.at(x, y) - 0.2), rng.uniform(*tall), str(rng.choice(kinds)), fine))
+                cells.setdefault(at(x, y), []).append(tree(rng, (x, y, land.at(x, y) - 0.2), rng.uniform(*tall), str(rng.choice(kinds)), leafy(x, y)))
         for q in range(houses + trees):
             for _ in range(30):
                 x, y = dry[rng.integers(len(dry))][:2] + rng.uniform(-6, 6, 2)
+                if q > houses + 9 and rng.random() < groves:                              # most trees stand near another one
+                    x, y = np.array(spots[houses + int(rng.integers(len(spots) - houses))][:2]) + rng.normal(0, 11, 2)
                 z = land.at(x, y)
                 near = min((math.hypot(x - a, y - b) for a, b, r in spots), default=99)
                 if z > 1.5 and near > (8 if q < houses else 4) and not (avoid and avoid(x, y)) and np.hypot(land.p[:, 0] - x, land.p[:, 1] - y).min() > lo:
@@ -1087,15 +1093,15 @@ def _isles() -> dict:
                 m = house(rng.uniform(7, 13), rng.uniform(5, 6.5), rng.uniform(2.7, 4.2), int(rng.integers(999)), "logs", np.array(LOGS if rng.random() < 0.7 else (0.175, 0.078, 0.058)) * rng.uniform(0.8, 1.3), "shingles", chimneys=1, below=2.0)
                 cells.setdefault(at(x, y), []).append(m.moved(rotation(rng.uniform(0, 180)), (x, y, z)))
             else:
-                cells.setdefault(at(x, y), []).append(tree(rng, (x, y, z - 0.15), rng.uniform(*tall), str(rng.choice(kinds)), fine))
-        n = {"beckholmen": 90, "kastellholmen": 70, "lustholmen": 150}.get(name, 0)
+                cells.setdefault(at(x, y), []).append(tree(rng, (x, y, z - 0.15), rng.uniform(*tall), str(rng.choice(kinds)), leafy(x, y)))
+        n = {"beckholmen": 90, "kastellholmen": 70, "lustholmen": 150, "djurgarden": 50}.get(name, 0)
         for q in range(2 * n):                                                          # juniper and sallow in the hollows; stones the ice left
             i = int(rng.integers(len(land.p)))
             d0 = rng.uniform(9, 60) if q < n else rng.exponential(5.0)
             x, y = land.p[i] + land.u[i] * d0
             z = land.at(x, y)
             if q < n and z > 1.5:
-                cells.setdefault(at(x, y), []).append(tree(rng, (x, y, z - 0.15), rng.uniform(0.7, 2.4), "bush", 1 if name[0] != "l" else 0))
+                cells.setdefault(at(x, y), []).append(tree(rng, (x, y, z - 0.15), rng.uniform(0.7, 2.4), "bush", 1 if name[0] in "bk" else 0))
             elif q >= n and z > -0.3:
                 r = min(1.3, 0.18 + rng.exponential(0.25))
                 cells.setdefault(at(x, y), []).append(grounded(boulder(rng, r).moved(None, (x, y, z + 0.1 * r))))
@@ -1104,7 +1110,8 @@ def _isles() -> dict:
     grown("kastellholmen", kastellholmen(), 26, ["birch", "pine", "oak"], 1, 6, 1, tall=(5, 11), lo=12)
     grown("lustholmen", lustholmen(), 90, ["oak", "oak", "birch", "pine"], 5, 7, 0, tall=(8, 15), key=lambda x, y: 0 if y > 60 else 1 if y > -120 else 2, lo=9, lines=[(1, 60), (1, -120)])
     grown("blasieholmen", blasieholmen(), 40, ["birch", "oak"], 44, 8, 0, tall=(6, 11), lo=30, avoid=lambda x, y: x > 205 and 235 < y < 470 or x > 185 and 325 < y < 420, key=lambda x, y: 0 if y < 480 else 1, lines=[(1, 480)])
-    grown("djurgarden", djurgarden(), 250, ["oak", "oak", "oak", "birch", "pine", "spruce"], 9, 9, 0, lambda x, y: int(np.searchsorted([1150, 1500, 1950, 2500], x)), (10, 19), 14, lines=[(0, q) for q in (1150, 1500, 1950, 2500)])
+    near = lambda x, y: 1 if math.hypot(x - 1470, y + 460) < 260 else 0       # where she comes up and is docked in 1961
+    grown("djurgarden", djurgarden(), 320, ["oak", "oak", "oak", "oak", "birch", "birch", "pine", "spruce"], 9, 9, near, lambda x, y: int(np.searchsorted([1150, 1500, 1950, 2500], x)), (10, 19), 14, avoid=lambda x, y: math.hypot(x - 1449, y + 438) < 80, lines=[(0, q) for q in (1150, 1500, 1950, 2500)], groves=0.72)
     return out
 
 

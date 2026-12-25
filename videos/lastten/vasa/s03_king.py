@@ -565,14 +565,16 @@ class King(StoryScene):
             army.set_stroke("#0B0E14", 6, 0.9, background=True)
             way = D.smooth_path([ch(*q) for q in ((18.35, 59.28), (19.4, 59.12), (20.6, 58.45), (21.7, 57.93), (22.7, 57.92), (23.4, 57.55), (23.85, 57.18))])
             trail = DashedVMobject(way.copy().set_stroke("#DCE9EF", 3, 0.75), num_dashes=34)
-            self.play(FadeOut(VGroup(prize, ties, claim, n1, n2), run_time=0.45), FadeOut(halo, run_time=0.45), veil.animate.set_fill(opacity=0.0),
-                      gustav.animate.scale(0.52).move_to([-2.35, 0.99, 0]), sigis.animate.scale(0.52).move_to([2.15, -1.98, 0]),       # each in his own kingdom
-                      self.camera.frame.animate.set(width=12.3).move_to([0.45, -0.02, 0]),
-                      FadeIn(tents, shift=UP * 0.15), FadeIn(army), run_time=0.9)
+            self.play(FadeOut(VGroup(prize, ties, claim, n1, n2), run_time=0.45), FadeOut(halo, run_time=0.45), veil.animate(run_time=0.9).set_fill(opacity=0.0),
+                      gustav.animate(run_time=0.9).scale(0.52).move_to([-2.35, 0.99, 0]), sigis.animate(run_time=0.9).scale(0.52).move_to([2.15, -1.98, 0]),       # each in his own kingdom
+                      self.camera.frame.animate(run_time=0.9).set(width=12.3).move_to([0.45, -0.02, 0]),
+                      *[FadeIn(m, run_time=0.9, rate_func=lambda t: smooth(max(0.0, 2 * t - 1))) for m in (tents, army)])     # (a run_time given to play itself would replace them all)
             cue(vo, "far side", "远在")
             fleet = VGroup(*[follow(A.hullmark(0.34, "#A87243"), way, 0.5 + 1.15 * k, 5.4) for k in range(5)])
             self.add(trail, fleet)
-            self.play(FadeIn(home), Create(trail), run_time=1.0)
+            year = T("1625", "1625年", 38, "#D9CFBB", bold=True).move_to([-5.15, 2.95, 0], aligned_edge=LEFT)       # the war as it stood then, in Livonia
+            year.set_stroke("#0B0E14", 6, 0.9, background=True)
+            self.play(FadeIn(home), FadeIn(year), Create(trail), run_time=1.0)
         self.wait(0.9)
         self.sweep()
 
@@ -638,7 +640,7 @@ class King(StoryScene):
             partner = frame_of(alive(A.person("partner", 2, 2.75, -1), 6), 2.75 / 3).move_to([4.70, -0.62, 0])
             m1 = named(master, [("Henrik Hybertsson", "亨里克·许贝特松"), ("master shipwright", "造船师")], 0.16, 30)
             m2 = named(partner, [("Arendt de Groote", "阿伦特·德赫罗特"), ("his partner", "合伙人")], 0.16, 30)
-            self.play(*[MoveToTarget(f) for f in fleet], FadeOut(l1, run_time=0.3), FadeOut(l2, run_time=0.3), Succession(FadeIn(VGroup(), run_time=0.3), FadeIn(master, shift=UP * 0.2, run_time=0.6)), run_time=0.9)
+            self.play(*[MoveToTarget(f, run_time=0.9) for f in fleet], FadeOut(l1, run_time=0.3), FadeOut(l2, run_time=0.3), Succession(FadeIn(VGroup(), run_time=0.3), FadeIn(master, shift=UP * 0.2, run_time=0.6)))
             cue(vo, "Henrik", "亨里克")
             self.play(FadeIn(m1), run_time=0.4)
             cue(vo, "his business", "他的生意")
@@ -659,10 +661,13 @@ class King(StoryScene):
             c.set_stroke("#0B0E14", 8, 0.6, background=True).set_opacity(0)
         of = T("ships wrecked", "艘船被毁", 40, INK, bold=True).move_to([-3.9, -2.95, 0])
         when = T("September 1625", "1625年9月", 38, "#D9CFBB", bold=True).move_to([-6.3, 3.15, 0], aligned_edge=LEFT)
-        for m in (of, when):
+        small = T("(schematic)", "（示意图）", 22, SOFT).move_to([6.35, -3.35, 0], aligned_edge=RIGHT)
+        for m in (of, when, small):
             m.set_stroke("#0B0E14", 6, 0.8, background=True)
         self.mark("water:on")
-        self.play(FadeIn(gulf), FadeIn(fleet), FadeIn(cape), FadeIn(when), run_time=0.8)
+        self.play(FadeIn(gulf), FadeIn(fleet), FadeIn(cape), FadeIn(when), FadeIn(small), run_time=0.8)
+        fleet.t += 0.8                                                                  # a fade runs on copies: the ships themselves have not sailed yet
+        gulf.waves.t += 0.8
         # k3 [B4 B6] storm: ten small ships struck out one by one; then a keel on the slip in snow
         with self.voiceover("That September, ten of the navy's ships were wrecked in a single storm. <bookmark mark='a'/>Before the winter was over, the keel of the first large "
                             "ship was laid. <bookmark mark='b'/>She would be the Vasa.") as vo:
@@ -676,7 +681,7 @@ class King(StoryScene):
                 m.set_x(-23.5 + 16.5 * (1 - (1 - k) ** 2) + 0.35 * m.t)
                 gulf.waves.rough = 1 + 1.5 * k
             cloud.add_updater(blow)
-            self.add(cloud, fleet, wet, cape, when)
+            self.add(cloud, fleet, wet, cape, when, small)
             fleet.begin(0.26 * end, 0.80 * end)
 
             def tell(m, dt=0):
@@ -784,7 +789,7 @@ class King(StoryScene):
                 m.set_fill(c, 0.85 * (1 - a)).set_stroke(c, 3, 1)
             self.play(UpdateFromAlphaFunc(tale.upper, plain, suspend_mobject_updating=False), FadeOut(longer), FadeOut(more), FadeOut(slip), FadeOut(floor),
                       gap.animate(rate_func=smooth).set_value(0.0), FadeIn(no), run_time=0.9)
-            self.play(turn.animate(rate_func=rate_functions.ease_in_out_sine).set_value(1.0), FadeOut(tale.upper, run_time=0.5), run_time=3.0)
+            self.play(turn.animate(rate_func=rate_functions.ease_in_out_sine, run_time=3.0).set_value(1.0), FadeOut(tale.upper, run_time=0.5))
         self.wait(0.3)
         self.sweep()
 
@@ -836,6 +841,7 @@ class King(StoryScene):
         pass_on(clock, 0)
         n1 = VGroup(T("Henrik Hybertsson", "亨里克·许贝特松", 32, bold=True)).move_to([seat[0], -3.02, 0], aligned_edge=UP)
         n2 = VGroup(T("Hein Jacobsson", "海因·雅各布松", 32, bold=True)).move_to([table[0], -3.02, 0], aligned_edge=UP)
+        first, after = (lambda t: smooth(min(1.0, t / 0.4))), (lambda t: smooth(min(1.0, max(0.0, t - 0.4) / 0.4)))      # one date is gone before the next comes
         when = [T(*w, 38, "#D9CFBB", bold=True).move_to([0, 3.2, 0]) for w in (("late winter 1626", "1626年 冬末"), ("summer 1626", "1626年 夏"), ("spring 1627", "1627年 春"))]
         for m in (n1, n2, *when):
             m.set_stroke("#0B0E14", 6, 0.8, background=True)
@@ -858,7 +864,7 @@ class King(StoryScene):
             old.resume_updating()
             cue(vo, "by the summer", "到了夏天")
             self.hush(0.30, shot=shots.yard_frames)
-            self.play(FadeOut(when[0], shift=UP * 0.1), FadeIn(when[1], shift=UP * 0.1), run_time=0.5)
+            self.play(FadeOut(when[0], shift=UP * 0.1, rate_func=first), FadeIn(when[1], shift=UP * 0.1, rate_func=after), run_time=0.7)
             cue(vo, "handed the work", "工作交给")
             self.play(step.animate(rate_func=linear).set_value(2.0), run_time=1.0)
             self.play(step.animate(rate_func=linear).set_value(3.0), where.animate.set_value(1.0), run_time=1.1)
@@ -866,7 +872,7 @@ class King(StoryScene):
             self.play(FadeIn(n2), run_time=0.4)
             vo.wait_until("b")
             self.mark("music:none")
-            self.play(FadeOut(when[1], shift=UP * 0.1), FadeIn(when[2], shift=UP * 0.1), FadeOut(old), FadeOut(his), FadeOut(his.thumb), n1.animate.set_color(FAINT), force.animate.set_value(0.35), run_time=1.6)
+            self.play(FadeOut(when[1], shift=UP * 0.1, rate_func=first), FadeIn(when[2], shift=UP * 0.1, rate_func=after), FadeOut(old), FadeOut(his), FadeOut(his.thumb), n1.animate.set_color(FAINT), force.animate.set_value(0.35), run_time=1.6)
         self.wait(1.6)
         self.film(None, dissolve=0.9)
         self.sweep(run_time=0.9)

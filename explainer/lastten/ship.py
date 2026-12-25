@@ -343,7 +343,7 @@ def _figure(kind: str, seed: int, step: float = 0.038) -> Mesh:
 
 
 def _lion_figurehead() -> Mesh:
-    """The lion on the beak: three metres long, springing forward and up."""
+    """The lion on the beak: three metres long, springing forward and up, the arms of the house of Vasa, a sheaf, between its forepaws."""
     c, dk, dd = (0.62, 0.445, 0.185), (0.47, 0.31, 0.115), (0.10, 0.055, 0.03)
     def T(p, r, k=c, s=10, fine=1):
         p, r = np.asarray(p, float), np.asarray(r, float)
@@ -355,8 +355,8 @@ def _lion_figurehead() -> Mesh:
     m = [T([(-1.25, 0, .05), (-.98, 0, .14), (-.45, 0, .18), (.1, 0, .36), (.6, 0, .64), (.95, 0, .92)], [.18, .35, .30, .34, .44, .30], c, 18, 4)]
     for s in (1, -1):
         m += [T([(-1.17, .15 * s, .17), (-1.13, .16 * s, .16), (-1.0, .18 * s, .12), (-.72, .33 * s, -.16), (-.93, .36 * s, -.44), (-1.05, .36 * s, -.60), (-.72, .37 * s, -.68)], [.04, .16, .24, .21, .115, .085, .10], c, 12, 3),
-              T([(.42, .24 * s, .58), (.75, .36 * s, .30), (1.08, .37 * s, .32), (1.35, .36 * s, .46), (1.52, .36 * s, .44)], [.23, .165, .11, .085, .12], c, 10, 3)]
-        for at, w in (((1.52, .36 * s, .44), .1), ((-.70, .37 * s, -.68), .09)):                    # claws
+              T([(.42, .24 * s, .58), (.75, .36 * s, .30), (1.08, .37 * s, .32), (1.35, .31 * s, .46), (1.52, .27 * s, .44)], [.23, .165, .11, .085, .12], c, 10, 3)]
+        for at, w in (((1.52, .27 * s, .44), .1), ((-.70, .37 * s, -.68), .09)):                    # claws
             m += [T([np.array(at) + [0, e, 0], np.array(at) + [.10, e * 1.1, -.03], np.array(at) + [.15, e * 1.15, -.09]], [.05, .045, .015], c, 6) for e in (-w * .8, 0, w * .8)]
         m += [T([(1.06, .20 * s, 1.42), (1.01, .26 * s, 1.50), (1.00, .27 * s, 1.56)], [.085, .07, .025], dk, 7), T([(1.325, .115 * s, 1.285), (1.345, .125 * s, 1.285)], [.034, .024], dd, 6),
               T([(1.27, .06 * s, 1.33), (1.36, .15 * s, 1.335), (1.33, .19 * s, 1.29)], [.035, .04, .02], c, 6), T([(1.30, .08 * s, 1.15), (1.46, .075 * s, 1.13), (1.52, .04 * s, 1.14)], [.09, .075, .04], c, 8)]
@@ -370,6 +370,17 @@ def _lion_figurehead() -> Mesh:
     m += [T([(.80, 0, .90), (1.02, 0, 1.12), (1.20, 0, 1.23), (1.30, 0, 1.24)], [.38, .34, .25, .14], c, 14, 2), T([(1.26, 0, 1.20), (1.44, 0, 1.19), (1.53, 0, 1.17)], [.13, .085, .05], c, 9, 2),
           T([(1.50, 0, 1.205), (1.56, 0, 1.19)], [.055, .035], dd, 7), T([(1.16, 0, 1.02), (1.34, 0, .96), (1.44, 0, .97)], [.14, .09, .04], c, 9, 2), T([(1.22, 0, 1.06), (1.38, 0, 1.045), (1.50, 0, .99)], [.07, .055, .025], (.33, .09, .06), 7),
           T([(-1.2, 0, .15), (-1.52, .05, .35), (-1.52, .1, .72), (-1.28, .12, .98), (-1.05, .1, .92), (-.98, .08, .76)], [.075, .055, .05, .05, .085, .12], c, 8, 4)]
+    q, e = np.linspace(0, 1, 13), np.linspace(-1, 1, 9)                                                    # the shield, upright, its foot a blunt point
+    half = 0.275 * np.where(q > 0.45, 1.0, np.sqrt(np.clip(1 - (np.maximum(0.45 - q, 0) / 0.45) ** 2.2, 0, 1)))
+    y, x = half[:, None] * e, 0.05 * (1 - e ** 2)[None] * np.ones((13, 1))
+    z = np.repeat((-.37 + .72 * q)[:, None], 9, 1)
+    face, back = np.dstack([x, y, z]) + [1.55, 0, .44], np.dstack([x - .07, y, z]) + [1.55, 0, .44]
+    edge = np.concatenate([face[:, 0], face[-1, 1:], face[-2::-1, -1]])
+    m += [surface(face, (0.38, 0.235, 0.085), 0.15).painted("gilt", face.reshape(-1, 3)), surface(back, dk, 0.15), T(edge, np.full(len(edge), .036), c, 6)]
+    at = lambda y, z, d=.055: (1.55 + d, y, .44 + z)                                                              # a sheaf of corn on it: bound in the middle, wide at head and foot
+    for k in (-2, -1, 0, 1, 2):
+        m.append(T([at(.050 * k, -.26 + .012 * k * k, .045), at(.016 * k, -.04), at(.060 * k, .19 - .012 * k * k, .045), at(.083 * k, .27 - .025 * k * k, .025)], [.020, .018, .030, .014], c, 6, 2))
+    m.append(T([at(-.075, -.04, .06), at(0, -.04, .085), at(.075, -.04, .06)], [.028, .032, .028], c, 7))
     return Mesh.join(*m)
 
 
@@ -1298,15 +1309,16 @@ def _rig(sails, belly, brace, thick) -> list[Mesh]:
 @lru_cache(maxsize=12)
 def vasa(sails=("fore topsail", "main topsail", "mizzen", "fore course"), belly=1.0, ports="open", guns=True, state="new", brace=28.0, ropes_=1.0) -> Mesh:
     """The ship in her body axes.  ``sails``: which of ``SAILS`` are set (the rest are furled on their yards), filled by ``belly`` from 0,
-    hanging slack, to 1, full, towards the bow and to port.  ``ports``: 'open' or 'shut'.  ``state``: 'new', or 'raised', the wreck of 1961.
+    hanging slack, to 1, full, towards the bow and to port.  ``ports``: 'open' or 'shut'.  ``state``: 'new'; 'raised', the wreck as
+    the divers found it; 'floated', the wreck of April and May 1961, new hatches in all her ports.
     ``brace``: how many degrees the yards are swung for a wind from starboard.  ``ropes_``: thickens the rigging for far shots."""
-    if state == "raised":
-        return _raised()
+    if state in ("raised", "floated"):
+        return _raised(state == "floated")
     parts = _skin() + _sides() + _stern() + _gallery(1) + _gallery(-1) + _keel() + _ports(LOWER + UPPER, ports, guns) + _beak() + _decks()
     return shaded(Mesh.join(*parts, *_rig(set(sails), float(belly), brace, ropes_)))
 
 
-def _raised() -> Mesh:
+def _raised(plugged=False) -> Mesh:
     g = np.random.default_rng(8)
     parts = _skin(True) + _stern(True) + _keel(True) + _ports(LOWER + UPPER, "gone", False, True) + _decks(True)
     xs = _stations(holes=False)
@@ -1324,6 +1336,12 @@ def _raised() -> Mesh:
     for y in np.linspace(-3.0, 3.0, 9):
         h = g.uniform(6.3, 8.2)
         parts.append(bar(_transom(y, 5.6, -.15), _transom(y + g.normal(0, .08), h, -.15), [0, 1, 0], .22, .24, WET, .15, "wreck"))
+    if plugged:                                                                                    # plain new boards in her ports, so that she floats
+        for x, sill, w, h in LOWER + UPPER:
+            for side in (1, -1):
+                c = hull(np.array([x - w + .03, x + w - .03, x + w - .03, x - w + .03]), np.array([sill + .03, sill + .03, sill + h - .03, sill + h - .03]), side)
+                n = normal(x, sill + h / 2) * [1, side, 1]
+                parts.append(slabs([c - .04 * n], [-.10 * n], (0.30, 0.235, 0.160)))
     for name, z in (("fore", 6.6), ("main", 7.3), ("mizzen", 7.4)):
         m = MASTS[name]
         parts.append(tube([_on(name, m["foot"]), _on(name, z), _on(name, z + .25)], [m["r"][0], m["r"][0] * .95, m["r"][0] * .4], WET, 12, 0.15, "wreck", cap=True))

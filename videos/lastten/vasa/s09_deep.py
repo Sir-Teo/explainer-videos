@@ -1,4 +1,4 @@
-from manim import CapStyleType, Ellipse, ImageMobject, ManimColor, interpolate_color
+from manim import CapStyleType, Ellipse, ManimColor, interpolate_color
 
 from videos.lastten.vasa.common import *
 from videos.lastten.vasa.s02_thirty import Tracks, Trial, alive, count, joined
@@ -35,7 +35,7 @@ class Worms(Tracks):
         half = lambda x, c: Rectangle(width=7.2, height=8.2, fill_color=c, fill_opacity=0.60, stroke_width=0).move_to([x, 0, 0])  # noqa: E731
         ground = VGroup(half(-3.6, "#14394C"), half(3.6, "#27443A"), Line([0, -4.1, 0], [0, 4.1, 0], color="#0B0E14", stroke_width=9))
         words = VGroup(T("the ocean", "海洋", 40, INK, bold=True).move_to([-3.55, 2.25, 0]), T("the Baltic", "波罗的海", 40, INK, bold=True).move_to([3.55, 2.25, 0]))
-        sub = VGroup(T("shipworm", "船蛆", 34, "#F0C9B4").move_to([-3.55, -2.05, 0]), T("too little salt for it", "盐分太低，活不了", 34, "#CFE3D6").move_to([3.55, -2.05, 0]))
+        sub = VGroup(T("shipworm", "船蛆", 34, "#F0C9B4").move_to([-3.55, -2.05, 0]), T("too little salt for it", "水不够咸，活不了", 34, "#CFE3D6").move_to([3.55, -2.05, 0]))
         one = VGroup(self.a, *[q for h in self.holes for q in h], *self.worms, *self.heads, words[0], sub[0])
         two = VGroup(self.b, words[1], sub[1])
         self.add(ground, self.specks, one, two)
@@ -152,17 +152,6 @@ def plug() -> VGroup:
     return VGroup(far, side, shade_, grain, gleam, crack, rims, end, rings)
 
 
-def soft_light(rx, ry) -> ImageMobject:
-    """A soft light behind a thing, as one picture: circles laid over each other turn purple as they fade."""
-    y, x = np.mgrid[-1:1:180j, -1:1:260j]
-    a = np.clip(1 - np.hypot(x, y), 0, 1) ** 1.3
-    im = np.full((180, 260, 4), 255, np.uint8)
-    im[..., :3], im[..., 3] = (205, 222, 230), np.round(105 * a)
-    m = ImageMobject(im)
-    m.stretch_to_fit_width(2 * rx).stretch_to_fit_height(2 * ry)
-    return m
-
-
 def dark(p):
     """The same person before the light finds them."""
     q = p.copy()
@@ -213,12 +202,12 @@ class Deep(StoryScene):
             until(self, vo, when(vo, "thirty-two", "三十二") - 0.8)
             self.play(Create(far[0], rate_func=linear), run_time=0.8)
             self.play(FadeIn(far[1]), FadeIn(deep), run_time=0.3)
-            until(self, vo, when(vo, "The worm", "波罗的海") - 0.75)
+            until(self, vo, when(vo, "The worm", "专蛀") - 0.75)
             worm = Worms()
             self.hush(0.25)
             self.play(FadeOut(far), FadeOut(deep), FadeIn(worm), run_time=0.6)
             left = vo.duration - vo.elapsed()
-            first, second = (0.0, when(vo, "cannot", "")) if not ZH else (when(vo, "", "专蛀"), 0.0)
+            first, second = 0.0, when(vo, "cannot", "在波罗的海")
             first, second = (max(0.0, q - vo.elapsed() - 0.3) for q in (first, second))
             worm.go("left", 1.0, 0.6, first).go("eat", 1.0, max(2.5, left + 1.4 - first), first + 0.1, linear).go("right", 1.0, 0.7, second)
         self.wait(1.5)
@@ -252,10 +241,21 @@ class Deep(StoryScene):
             look.go("deep", 0.10, 1.6).go("hull", 1.0, 0.9, 0.15)
             black = when(vo, "a plug", "一小块")
             until(self, vo, black - 0.2)
-            piece = plug().scale(1.05).move_to([3.5, -0.55, 0]).rotate(0.16)
-            halo = soft_light(4.9, 3.4).move_to(piece)
-            named = T("black oak", "发黑的橡木", 40, AMBER, bold=True).move_to([3.5, -2.35, 0])
-            self.play(FadeIn(halo), FadeIn(piece, shift=UP * 0.5), run_time=0.7)
+            glass = Circle(1.70, fill_color="#0D1A24", fill_opacity=0.97, stroke_color="#C9B483", stroke_width=7).move_to([3.75, -0.45, 0])
+            piece = plug().scale(0.72).move_to(glass).rotate(0.16)
+            rays = VGroup(*[Line(ORIGIN, RIGHT, color="#C9B483", stroke_width=2.5) for _ in range(2)])                # out of the tube, and enlarged
+
+            def point_at(m):
+                a = look.tube.get_bottom()
+                d = glass.get_center() - a
+                far, turn = np.hypot(*d[:2]), np.arctan2(d[1], d[0])
+                for r, k in zip(m, (1, -1)):
+                    u = turn + k * np.arccos(1.70 / far)                                 # where a line from the tube only touches the rim
+                    r.put_start_and_end_on(a, glass.get_center() - 1.70 * np.array([np.cos(u), np.sin(u), 0]))
+            rays.add_updater(point_at)
+            point_at(rays)
+            named = T("a plug of oak, enlarged", "一小块橡木，放大", 33 if not ZH else 38, AMBER, bold=True).move_to([3.75, -2.53, 0])
+            self.play(FadeIn(rays), FadeIn(glass), FadeIn(piece), run_time=0.7)
             piece.add_updater(lambda m, dt: m.rotate(-0.030 * dt).shift(UP * 0.015 * dt))
             self.play(FadeIn(named), run_time=0.35)
             vo.wait_until("a")
@@ -327,14 +327,17 @@ class Deep(StoryScene):
         people = [A.person(k, s, 3.0, f).shift([x, base + 1.5, 0]) for k, s, f, x in (("builder", 1, 1, xs[0]), ("captain", 0, 1, xs[1]), ("master", 0, -1, xs[2]), ("admiral", 0, -1, xs[3]))]
         floor = Line([-7.4, base, 0], [7.4, base, 0], color="#8A6A45", stroke_width=6)
         names = (("Hein Jacobsson", "海因·雅各布松"), ("Söfring Hansson", "瑟夫林·汉松"), ("Jöran Matsson", "约兰·马特松"), ("Klas Fleming", "克拉斯·弗莱明"))
-        said = ((("made her wider", "把它加宽过"),), (("“unsteady”", "“不稳”"),), (("asked God", "求过上帝"),), (("stopped the test", "叫停了试验"), ("wished the king", "盼国王在国内"), ("were home", "")))
+        said = ((("made her wider", "把船造宽了"),), (("called her", "说过它不稳"), ("unsteady", "")), (("asked God", "求过上帝"),), (("stopped the test", "叫停了试验"), ("wished the king", "盼国王在国内"), ("were home", "")))
         cards = []
         for x, n, rows in zip(xs, names, said):
             name = T(*n, 27, "#C3C9D3").move_to([x, base - 0.45, 0])
             text = VGroup(*[T(*r, 30 if not ZH else 34, INK, bold=True) for r in rows if not ZH or r[1]]).arrange(DOWN, buff=0.13).move_to([x, base - 0.90, 0], aligned_edge=UP)
             if not ZH:
                 name.shift(UP * (base - 0.55 - name[0].get_bottom()[1]))                  # all four on one line, whatever hangs below it
-            text[1:].shift(DOWN * 0.10)                                               # the second thing he did stands by itself
+            if len(rows) > 2:
+                text[1:].shift(DOWN * 0.10)                                           # the second thing he did stands by itself
+            elif len(text) > 1:
+                text[1:].shift(DOWN * 0.07)                                           # nothing hangs below its first line
             cards.append(VGroup(name, text))
         shades = VGroup(*[dark(p) for p in people])
         self.mark("music:inquest")
@@ -346,14 +349,14 @@ class Deep(StoryScene):
             until(self, vo, 0.3)
             self.play(LaggedStart(*[FadeIn(p) for p in shades], lag_ratio=0.6), run_time=vo.mark_time("a") - 0.6)      # how many people?
             vo.wait_until("a")
-            deed = [when(vo, "made", "加宽"), when(vo, "unsteady,", "不稳"), when(vo, "asked", "求过"), when(vo, "stopped", "叫停")]
+            deed = [when(vo, "made", "造宽"), when(vo, "unsteady,", "不稳"), when(vo, "asked", "求过"), when(vo, "stopped", "叫停")]
             seen = [vo.mark_time("a"), vo.mark_time("b"), when(vo, "and the master", "航海长"), vo.mark_time("c")]
             for i, p in enumerate(people):
                 until(self, vo, seen[i] - 0.05)
                 self.play(FadeIn(p), FadeIn(cards[i][0]), run_time=0.55)
                 alive(p, i)
                 until(self, vo, deed[i] - 0.1)
-                self.play(FadeIn(cards[i][1][0], shift=UP * 0.08), run_time=0.35)
+                self.play(FadeIn(cards[i][1][:1] if i == 3 else cards[i][1], shift=UP * 0.08), run_time=0.35)
             until(self, vo, when(vo, "wished", "要是"))
             self.play(FadeIn(cards[3][1][1:], shift=UP * 0.08), run_time=0.35)
             vo.wait_until("d")
@@ -382,6 +385,7 @@ class Deep(StoryScene):
         ship.show()
         note = VGroup(T("her side, enlarged", "船舷，放大", 28, INK), T("(schematic)", "（示意图）", 22, SOFT)).arrange(RIGHT, buff=0.18).move_to([0, -3.4, 0])
         self.play(FadeIn(ship), FadeIn(note), run_time=1.2)
+        ship.t += 1.2                                                                 # its copies have moved on by that much
         with self.voiceover("And thirty men had felt her lean under their feet. <bookmark mark='a'/>One plank. <bookmark mark='b'/>Two planks. <bookmark mark='c'/>Three.") as vo:
             m = [vo.mark_time(k) for k in "abc"]
             go = max(0.2, m[0] - 2.7)
@@ -409,11 +413,12 @@ class Deep(StoryScene):
         name = T("THE LAST TEN MINUTES", "最后十分钟", 62 if not ZH else 76, bold=True)
         rule = Line(LEFT * 1.4, RIGHT * 1.4, color=RED, stroke_width=4)
         nxt = T("Next: Lake Peigneur, 1980", "下一集：佩尼尔湖，1980年", 34, AMBER)
-        src = lines(("Sources: the record of the inquest, 1628, translated by Fred Hocker;", "资料来源：1628年审讯记录（弗雷德·霍克英译）；"),
-                    ("the Council’s letter to the king, 12 August 1628; the Vasa Museum, Stockholm.", "王国枢密院1628年8月12日致国王的信；斯德哥尔摩瓦萨博物馆。"),
+        src = lines(("Sources: the inquest of 1628, translated by Fred Hocker; the Vasa Museum, Stockholm;", "资料来源：1628年审讯记录（弗雷德·霍克英译）；斯德哥尔摩瓦萨博物馆；"),
+                    ("the captain’s questioning, 11 August 1628, and the Council’s letter to the king,", "1628年8月11日对船长的讯问，以及王国枢密院8月12日致国王的信"),
+                    ("12 August 1628 (both in our own translation).", "（后两种为自译）。"),
                     ("Pictures are reconstructions. Every sound was computed.", "画面均为复原。所有声音均由程序合成。"), size=22, color=SOFT, buff=0.16, align=ORIGIN)
         g = VGroup(name, rule, nxt).arrange(DOWN, buff=0.5).move_to([0, 0.7, 0])
-        src.move_to([0, -2.7, 0])
+        src.move_to([0, -2.62, 0])
         self.play(FadeIn(g), FadeIn(src), run_time=1.0)
         self.wait(7.0)
         self.sweep(run_time=1.2)

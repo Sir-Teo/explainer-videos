@@ -1,11 +1,12 @@
 import math
 from functools import lru_cache
 
-from manim import CubicBezier, Ellipse, config, interpolate_color
+from manim import AnimationGroup, CubicBezier, Ellipse, config, interpolate_color
 
 from explainer import zh_text
 from explainer.lastten.brush import fbm
 from videos.lastten.vasa.common import *
+from videos.lastten.vasa.s07_gust import when
 
 NIGHT = "#0C0908"               # what a person or a thing is before the light finds it
 TOP = -2.30                     # the far edge of the table, where everybody stands
@@ -284,30 +285,24 @@ def pennant(t, at=(4.7, 2.75), long=4.7):
 
 
 def plan(w=5.0, sheet=True):
-    """The measurements: the hull from above, how long and how wide."""
-    b, ink = w * 0.90, A.INKBROWN
-    k = b / 2
-    out = D.smooth_path([(-k, 0.30 * k * 0.55), (-0.55 * k, 0.24 * k), (0.25 * k, 0.24 * k), (0.74 * k, 0.15 * k), (k, 0)])
-    out.append_points(D.smooth_path([(k, 0), (0.74 * k, -0.15 * k), (0.25 * k, -0.24 * k), (-0.55 * k, -0.24 * k), (-k, -0.30 * k * 0.55)]).points)
-    D.line_to(out, [-k, 0.30 * k * 0.55, 0])
-    hull = out.set_stroke(ink, 4).set_fill("#C9A874", 0.55)
-    ribs = VGroup(*[Line([x * k, -y * k, 0], [x * k, y * k, 0], color=ink, stroke_width=1.4, stroke_opacity=0.55) for x, y in ((-0.75, 0.21), (-0.5, 0.24), (-0.25, 0.245), (0.0, 0.245), (0.5, 0.205), (0.72, 0.155))])
-    keel = DashedLine([-k, 0, 0], [k, 0, 0], color=ink, stroke_width=1.6, dash_length=0.12)
+    """The measurements, as chapter 2 drew them: how long and how broad, and no drawing of the ship, because there was none."""
+    k, ink = w * 0.45, A.INKBROWN
 
-    def dim(p, q, color):
-        p, q = np.array([*p, 0.0]), np.array([*q, 0.0])
-        d = (q - p) / np.linalg.norm(q - p)
-        s = np.array([-d[1], d[0], 0])
-        return VGroup(Line(p, q, color=color, stroke_width=5), *[VGroup(Line(e, e + 0.17 * o * d + 0.11 * s, color=color, stroke_width=5), Line(e, e + 0.17 * o * d - 0.11 * s, color=color, stroke_width=5)) for e, o in ((p, 1), (q, -1))])
-    length, width = dim((-k, -0.44 * k), (k, -0.44 * k), "#8E2E22"), dim((0.0, -0.245 * k), (0.0, 0.245 * k), "#8E2E22")
-    g = VGroup(hull, ribs, keel)
-    g.long, g.broad = length, width
+    def ruled(y, half, en, zh):
+        line = VGroup(Line([-half, y, 0], [half, y, 0]), *[Line([x, y - 0.14, 0], [x, y + 0.14, 0]) for x in (-half, half)]).set_stroke(ink, 5)
+        return VGroup(line, T(en, zh, 34, ink).move_to([0, y + 0.40, 0]))
+    g = VGroup()
+    g.long, g.broad = ruled(-0.36 * k - 0.10, k, "the keel", "龙骨"), ruled(0.20 * k + 0.02, 0.29 * k, "the breadth", "船宽")
     if sheet:
         paper = A.page(w + 0.5, 0.95 * k * 1.55, fold=False)
         paper.remove(paper[2])                              # the stain would lie on the measurements
-        g.add_to_back(paper)
-    g.add(length, width)
-    return g
+        g.add(paper)
+    return g.add(g.long, g.broad)
+
+
+def rule_out(m, **kw):
+    """A measurement goes onto the page: the line is drawn, and its name comes with it."""
+    return AnimationGroup(Create(m[0]), FadeIn(m[1]), **kw)
 
 
 def chair(h=3.6):
@@ -396,8 +391,9 @@ def drawn(path, pen=None):
 
 class Inquest(StoryScene):
     # ------------------------------------------------------------------------------------------------------------ small stage directions
-    def till(self, vo, mark, lead=0.0):
-        dt = vo.mark_time(mark) - lead - vo.elapsed()
+    def till(self, vo, mark, lead=0.0, zh=None):
+        """Wait for a mark or a few words of the line; ``zh``: the words to wait for in Chinese, where the sentence runs in another order."""
+        dt = (when(vo, mark, zh) if zh and ZH else vo.mark_time(mark)) - lead - vo.elapsed()
         if dt > 1 / 60:
             self.wait(dt)
 
@@ -465,14 +461,14 @@ class Inquest(StoryScene):
             self.play(FadeIn(name), FadeIn(day), run_time=0.6)
             vo.wait_until("a")
             gun = self.rocking(lashed_gun().scale(0.98).move_to([3.35, 1.60, 0]))
-            self.play(FadeIn(gun, shift=LEFT * 0.2), FadeOut(day, run_time=0.4), council.animate.shift(DOWN * 3.2), run_time=0.8)
+            self.play(FadeIn(gun, shift=LEFT * 0.2, run_time=0.8), FadeOut(day, run_time=0.35), council.animate(run_time=0.8).shift(DOWN * 3.2))
             self.remove(council)
             said = lines(("“… into a", "“……剁成"), ("thousand pieces.”", "一千块。”"), size=48, buff=0.16).move_to([3.35, -1.28, 0])
             self.till(vo, "they could hack him", 0.1)
             self.play(FadeIn(said), run_time=0.9)
             vo.wait_until("b")
             cups = VGroup(*[tankard(1.30).move_to([1.00 + 1.55 * k, -2.70, 0], aligned_edge=DOWN) for k in range(4)]).set_z_index(7)
-            sober = T("“Sober.”", "“人人清醒。”", 56, INK).move_to([3.2, 0.55, 0])
+            sober = T("“Sober.”", "“没有人喝醉。”", 56, INK).move_to([3.2, 0.55, 0])
             gun.clear_updaters()
             self.play(FadeOut(gun), FadeOut(said), run_time=0.35)
             self.play(LaggedStart(*[FadeIn(c, shift=DOWN * 0.18) for c in cups], lag_ratio=0.25), run_time=0.9)
@@ -484,7 +480,7 @@ class Inquest(StoryScene):
             self.add(sea)
             self.play(FadeIn(ship), run_time=0.7)
             vo.wait_until("c")
-            crank = lines(("“Nothing but", "“毛病只有"), ("crankness.”", "一样：不稳。”"), size=44, buff=0.16).move_to([0.85 if not ZH else 0.70, 0.85, 0])
+            crank = lines(("“Nothing but", "“毛病就一条："), ("crankness.”", "不稳。”"), size=44, buff=0.16).move_to([0.85 if not ZH else 0.70, 0.85, 0])
             if not ZH:
                 crank.add(T("(crank: unsteady)", None, 30, SOFT).next_to(crank, DOWN, buff=0.34, aligned_edge=LEFT).shift(RIGHT * 0.17))
             small = T("(schematic)", "（示意图）", 22, SOFT).move_to([4.72, -2.04, 0]).set_z_index(6)
@@ -527,7 +523,11 @@ class Inquest(StoryScene):
         cloth = ["#2B2A31", "#3B2B26", "#27313F", "#3A3431", "#2E3A34", "#40302F", "#24242C"]
         bench = VGroup()
         for k, kind in enumerate(kinds):
-            p = grave(A.person(kind, (k * 3 + 1) % 4, 1.85 if k != 8 else 2.05, 1 if k < 8 else -1))
+            p = grave(A.person("officer" if kind == "old" else kind, (k * 3 + 1) % 4, 1.85 if k != 8 else 2.05, 1 if k < 8 else -1))
+            if kind == "old":                                                                  # grey, but not in the dead shipwright's bonnet
+                for m in p.family_members_with_points():
+                    if m.get_fill_opacity() > 0 and m.get_fill_color().to_hex().upper() == "#4A3222":
+                        m.set_fill("#C9C5BC", family=False)
             p[1 if kind == "partner" else 0].set_fill(cloth[(k * 3) % 7])                      # nobody here is one of the witnesses
             bench.add(p.move_to([(k - 8) * 0.765, TOP + 0.28, 0], aligned_edge=DOWN).set_z_index(2 - 0.1 * abs(k - 8)))
         lit = [shade(p.copy(), 0.10 + 0.045 * abs(k - 8)) for k, p in enumerate(bench)]
@@ -538,7 +538,7 @@ class Inquest(StoryScene):
         self.play(FadeIn(bench), FadeOut(self.tab), FadeOut(self.light), FadeIn(tab), FadeIn(lights), home, run_time=0.6)
         self.creep(0.004)
         with self.voiceover("In September, seventeen commissioners sat in the castle. <bookmark mark='a'/>The lieutenant said he would never have thought a ship could capsize in "
-                            "such light weather. <bookmark mark='b'/>The master said she was narrow in the bottom, and had no belly. <bookmark mark='c'/>Then he told them about "
+                            "such light weather. <bookmark mark='b'/>The master said she was narrow in the bottom, and had no belly. <bookmark mark='c'/>He also told them about "
                             "the thirty men. <bookmark mark='d'/>The admiral was abroad, and he was never questioned.") as vo:
             day = T("5 September 1628", "1628年9月5日", 40, INK).move_to([0, 2.62, 0])
             count = T("17 commissioners", "十七位委员", 64, bold=True).move_to([0, 1.62, 0])
@@ -555,12 +555,14 @@ class Inquest(StoryScene):
             man = stand("lieutenant", -3.7, 4.5, 1, 1, 5)
             flag = self.flag()
             self.enter(man, run_time=0.6, also=[FadeIn(flag)])
+            self.add(flag.clock)                                                        # it stirs only once it is there: drawn anew, it would not fade in
+            flag.cloth.add_updater(lambda m: m.become(pennant(flag.clock.get_value(), (4.46, 2.95))))
             vo.wait_until("a")
             self.creep(0.0013)
-            name = label("Lieutenant Petter Gierdsson", "上尉", -3.7).set_z_index(8)
+            name = label("Lieutenant Petter Gierdsson", "上尉 彼得·耶尔德松", -3.7).set_z_index(8)
             self.play(FadeIn(name), run_time=0.5)
-            calm = lines(("“… in such", "“……这么"), ("light weather.”", "小的风。”"), size=46, buff=0.16).move_to([0.55, 0.45, 0])
-            self.till(vo, "in such light weather", 0.15)
+            calm = lines(("“… in such", "“……这么小的风，"), ("light weather.”", "也能把船吹翻。”"), size=46, buff=0.16).move_to([0.55, 0.45, 0])
+            self.till(vo, "in such light weather", 0.15, "这么小")
             self.play(FadeIn(calm), run_time=0.8)
             self.till(vo, "b", 0.45)
             self.leave(man, name, calm, flag)
@@ -602,13 +604,14 @@ class Inquest(StoryScene):
             self.play(FadeIn(side), FadeIn(thirty), run_time=0.45)
             vo.wait_until("c")
             step = max(0.42, min(0.8, (vo.mark_time("d") - vo.elapsed() - 0.75) / 3))
+            late = lambda a: smooth(max(0.0, (a - 0.38) / 0.62))                       # one figure is gone before the next comes up  # noqa: E731
             for k in range(3):
-                extra = [FadeIn(count[0]), FadeIn(planked[0])] if k == 0 else [FadeOut(count[k - 1], run_time=0.15), FadeIn(count[k])]
+                extra = [FadeIn(count[0]), FadeIn(planked[0])] if k == 0 else [FadeOut(count[k - 1], run_time=0.15), FadeIn(count[k], run_time=0.4, rate_func=late)]
                 if k == 1:
-                    extra += [FadeOut(planked[0], run_time=0.15), FadeIn(planked[1])]
+                    extra += [FadeOut(planked[0], run_time=0.15), FadeIn(planked[1], run_time=0.4, rate_func=late)]
                 sunk = reds.copy().shift(DOWN * PL)
                 sunk[k].set_fill(opacity=0.62).set_stroke(opacity=1)
-                self.play(side.animate.shift(DOWN * PL), Transform(reds, sunk), *extra, run_time=step)
+                self.play(side.animate(run_time=step).shift(DOWN * PL), Transform(reds, sunk, run_time=step), *extra)     # (a run_time given to play would replace theirs)
             self.till(vo, "d", 0.45)
             self.leave(man, name, side, reds, tide, thirty, count[2], planked[1])
             seat = chair(3.75).move_to([-3.55, TOP - 0.25, 0], aligned_edge=DOWN)
@@ -631,11 +634,11 @@ class Inquest(StoryScene):
     def flag(self):
         clock = ValueTracker(0.0)
         clock.add_updater(lambda m, dt: m.increment_value(dt))
-        self.add(clock)
         pole = VGroup(Line([4.55, TOP, 0], [4.55, 3.25, 0], color=A.OAK, stroke_width=13), Line([4.51, TOP, 0], [4.51, 3.25, 0], color=A.OAK_LIGHT, stroke_width=3), Circle(0.13, fill_color="#C9A23A", fill_opacity=1, stroke_width=0).move_to([4.55, 3.33, 0]))
         cloth = pennant(0, (4.46, 2.95))
-        cloth.add_updater(lambda m: m.become(pennant(clock.get_value(), (4.46, 2.95))))
-        return VGroup(pole, cloth)
+        g = VGroup(pole, cloth)
+        g.cloth, g.clock = cloth, clock
+        return g
 
     def builders(self):
         # q3 [Q26 Q28 Q29] Jacobsson, de Groote, the prosecutor
@@ -650,47 +653,51 @@ class Inquest(StoryScene):
         light = new
         with self.voiceover("The shipwright, Hein Jacobsson, said he had followed the measurements he was given, and the king's command. <bookmark mark='a'/>The dead builder's "
                             "partner, Arendt de Groote, said that no shipwright would find fault with her. <bookmark mark='b'/>Then why, asked the prosecutor, did she capsize?") as vo:
-            paper, body = sheet[0], VGroup(sheet[1], sheet[2], sheet[3])
+            paper = sheet[0]
             self.enter(one, run_time=0.7)
             self.creep(0.0013)
             n1 = label("Hein Jacobsson", "海因·雅各布松", -4.95, ("shipwright", "造船师")).set_z_index(8)
-            self.play(FadeIn(n1), FadeIn(paper, shift=UP * 0.15), run_time=0.6)
-            self.play(Create(body[0]), FadeIn(VGroup(body[1], body[2])), run_time=1.4)
+            self.play(FadeIn(n1), run_time=0.6)
+            self.till(vo, "he had followed", 0.35)
+            self.play(FadeIn(paper, shift=UP * 0.15), run_time=0.6)
             self.till(vo, "the measurements", 0.15)
-            self.play(Create(sheet.long), Create(sheet.broad), run_time=0.7)
+            self.play(rule_out(sheet.long), run_time=0.7)
+            self.play(rule_out(sheet.broad), run_time=0.5)
             king = A.crown(1.25).move_to([2.75, 2.85, 0])
             self.till(vo, "the king's command", 0.15)
             self.play(FadeIn(king, shift=DOWN * 0.15), run_time=0.7)
             self.till(vo, "a", 0.3)
-            ship, sea = self.astern((2.62, -1.15), sway=1.2, u=0.103, sails=True, wide=3.7)
+            ship, sea = self.astern((2.75, -1.15), sway=1.2, u=0.085, sails=True, wide=3.3)
             ship.set_z_index(-1)
-            self.play(FadeOut(VGroup(paper, body, sheet.long, sheet.broad, king)), run_time=0.3)
+            self.play(FadeOut(VGroup(sheet, king)), run_time=0.3)
             self.add(sea)
             self.enter(two, shift=RIGHT * 0.3, run_time=0.7, also=[self.dimmed(one, 0.45), FadeIn(ship)])
             n2 = label("Arendt de Groote", "阿伦特·德赫罗特", -1.25, ("builder's partner", "造船师的合伙人")).set_z_index(8)
             self.play(FadeIn(n2), run_time=0.5)
             good = T("no fault", "挑不出毛病", 50 if not ZH else 44, BLUE, bold=True).move_to([5.20 if not ZH else 5.02, 1.72, 0])
-            small = T("(schematic)", "（示意图）", 22, SOFT).move_to([2.62, -2.04, 0]).set_z_index(6)
-            self.till(vo, "no shipwright would", 0.0)
+            small = T("(schematic)", "（示意图）", 22, SOFT).move_to([2.75, -2.04, 0]).set_z_index(6)
+            self.till(vo, "no shipwright would", 0.0, "都挑不出")
             self.play(FadeIn(good), FadeIn(small), run_time=0.6)
             self.till(vo, "b", 0.5)
             self.play(FadeOut(good), run_time=0.3)
-            why = T("“Then why did she capsize?”", "“那么，船为什么会翻？”", 48, INK, bold=True).move_to([0, 3.10, 0])
+            why = T("“What is the reason it capsized?”", "“那么，船为什么会翻？”", 48, INK, bold=True).move_to([0, 3.10, 0])
             self.enter(law, shift=RIGHT * 0.35, run_time=0.6)
             vo.wait_until("b")
             n3 = label("the prosecutor", "检察官", 5.22).set_z_index(8)
             ship.clear_updaters()
             start = ship.ship.heel
             self.mark("hit:timber")
-            over = UpdateFromAlphaFunc(ship, lambda m, a: m.pose(round(start + (76 - start) * a ** 2, 1), 5 * a ** 3), rate_func=linear, run_time=2.0)
+            over = UpdateFromAlphaFunc(ship, lambda m, a: m.pose(round(start + (45 - start) * a ** 2, 1), 1.5 * a ** 3), rate_func=linear, run_time=2.0)
             self.play(FadeIn(n3, run_time=0.6), FadeIn(why, run_time=0.9), FadeOut(small, run_time=0.8), over)
-            self.play(FadeOut(ship, shift=DOWN * 0.8), run_time=1.0)
+            self.wait(0.5)
+            sea.clear_updaters()
+            self.play(FadeOut(ship), FadeOut(sea), run_time=0.8)
         self.mark("music:none")
-        self.gone = (one, two, law, n1, n2, n3, sea, why, tab, light)
+        self.gone = (one, two, law, n1, n2, n3, why, tab, light)
         self.wait(1.0)
 
     def words(self):
-        one, two, law, n1, n2, n3, sea, why, tab, light = self.gone
+        one, two, law, n1, n2, n3, why, tab, light = self.gone
         # q4 [Q29 Q30] the words; then the measurements passed up to a crown
         with self.voiceover("They answered that they did not know. <bookmark mark='a'/>“God must know.” <bookmark mark='b'/>And de Groote said that he had told the king how long "
                             "and how wide she was. The king had been satisfied, and wanted it so.") as vo:
@@ -700,7 +707,7 @@ class Inquest(StoryScene):
             for p in low:
                 p.eyes.shift(DOWN * 0.055 + LEFT * 0.03).stretch(0.6, 1)
             shade(low[1], 0.12)
-            self.play(Transform(one, low[0]), Transform(two, low[1]), self.dimmed(law, 0.72), FadeOut(VGroup(why, sea, n3)), run_time=1.0)
+            self.play(Transform(one, low[0]), Transform(two, low[1]), self.dimmed(law, 0.72), FadeOut(VGroup(why, n3)), run_time=1.0)
             self.till(vo, "a", 0.70)
             self.dim(0.07, 0.6)
             self.play(*[Transform(p, shade(p.copy(), 1.0, "#050302")) for p in (one, two, law)], FadeOut(VGroup(n1, n2, tab)), FadeOut(light), run_time=0.55)
@@ -716,23 +723,17 @@ class Inquest(StoryScene):
             man = stand("partner", -4.6, 4.2, 1, 2, 21)
             self.play(FadeOut(god), FadeIn(tab), FadeIn(light), run_time=0.45)
             sheet = plan(5.2, sheet=False)
-            sheet[0].set_stroke("#E9DCC0", 4).set_fill(A.OAK, 0.55)
-            sheet[1].set_stroke("#E9DCC0", opacity=0.45)
-            sheet[2].set_stroke("#E9DCC0", opacity=0.7)
-            for d in (sheet.long, sheet.broad):
-                d.set_color(AMBER)
-            sheet.move_to([1.90, -0.45, 0])
-            body = VGroup(sheet[0], sheet[1], sheet[2])
-            self.enter(man, run_time=0.45, also=[FadeIn(body)])
+            sheet.set_color(AMBER).move_to([1.90, -0.30, 0])
+            self.enter(man, run_time=0.45)
             self.till(vo, "how long and", 0.1)
-            self.play(Create(sheet.long), run_time=0.6)
+            self.play(rule_out(sheet.long), run_time=0.6)
             self.till(vo, "how wide", 0.05)
-            self.play(Create(sheet.broad), run_time=0.45)
+            self.play(rule_out(sheet.broad), run_time=0.45)
             king = A.crown(2.0).move_to([3.0, 2.25, 0])
             glow = VGroup(*[Circle(r, fill_color="#FFC765", fill_opacity=0.030, stroke_width=0) for r in np.linspace(0.6, 2.4, 10)]).move_to(king)
             self.till(vo, "The king had been satisfied", 0.55)
-            self.play(FadeIn(glow), FadeIn(king), VGroup(body, sheet.long, sheet.broad).animate.move_to([3.0, 0.15, 0]), run_time=1.1)
-            so = T("“… and wanted it so.”", "“要的就是这样的船。”", 50, AMBER).move_to([3.0, -1.62, 0])
+            self.play(FadeIn(glow), FadeIn(king), sheet.animate.move_to([3.0, 0.0, 0]), run_time=1.1)
+            so = T("“… and wanted to have it so.”", "“要的就是这样的船。”", 38 if not ZH else 50, AMBER).move_to([3.15, -1.68, 0])
             self.till(vo, "wanted it so", 0.25)
             self.play(FadeIn(so), run_time=0.7)
         self.wait(0.7)
@@ -839,7 +840,8 @@ class Inquest(StoryScene):
         for p in (one, two, light):
             p.clear_updaters()
         self.dim(0.02, 2.4)
-        self.play(FadeOut(light, run_time=0.8), FadeOut(tab), FadeOut(glow), Transform(king, shade(king.copy(), 0.86)), Transform(one, shade(one.copy(), 1.0)), Transform(two, shade(two.copy(), 1.0)), Transform(sheet, shade(sheet.copy(), 0.95)), run_time=2.2)
+        dark = [Transform(m, shade(m.copy(), k), run_time=2.2) for m, k in ((king, 0.86), (one, 1.0), (two, 1.0), (sheet, 0.95))]
+        self.play(FadeOut(light, run_time=0.8), FadeOut(tab, run_time=2.2), FadeOut(glow, run_time=2.2), *dark)
 
     def crowned(self):
         self.mark("music:none")

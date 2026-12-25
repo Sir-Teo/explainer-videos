@@ -685,10 +685,11 @@ class Shape(StoryScene):
             self.play(FadeIn(who), run_time=0.4)
             rig.to(0.6, weight=1.0, push=1.0)
             rig.to(2.0, lean=8.0)
-            self.wait(max(0.4, vo.until(say(vo, "and very little", "能把它托回来")) - 0.7))
+            self.wait(max(0.4, vo.until(say(vo, "and very little", "能把它托回来")) - 1.4))
             rig.to(0.6, guides=1.0, gap=1.0, rock=1.2)
-            glass = self.lens(rig, [4.15, 0.95, 0], 1.55)
-            words = T("very little left", "所剩无几", 44, bold=True).move_to([4.15, -1.35, 0])
+            glass = self.lens(rig, [4.15, 1.05, 0], 1.70)
+            words = T("", "所剩无几", 44, bold=True) if ZH else lines("very little", "to bring her back", size=40, bold=True, align=ORIGIN)
+            words.move_to([4.15, -1.62, 0])
             self.play(FadeIn(glass), run_time=0.6)
             self.play(FadeIn(words, shift=UP * 0.12), run_time=0.5)
             vo.wait_until("a")
@@ -727,8 +728,9 @@ class Shape(StoryScene):
 
     def lens(self, rig, at, r):
         """The gap between the two pulls, twelve times as large as beside it."""
-        g = Sheet(12)
+        g = Sheet(24)
         c = np.array(at, float)
+        push, weight = T("push", "浮力", 26, PUSH, bold=True), T("weight", "重心", 26, AMBER, bold=True)
 
         def draw(m):
             w = 12 * (rig.w[0] - rig.p[0])
@@ -740,12 +742,14 @@ class Shape(StoryScene):
             heads = VGroup(poly([[xs[0] - 0.24, c[1] + 0.25, 0], [xs[0] + 0.24, c[1] + 0.25, 0], [xs[0], c[1] + 0.75, 0]], PUSH),
                            poly([[xs[1] - 0.24, c[1] - 0.25, 0], [xs[1] + 0.24, c[1] - 0.25, 0], [xs[1], c[1] - 0.75, 0]], AMBER))
             q = np.array([mid[0], c[1], 0])
-            small = Circle(0.24, stroke_color="#C9B483", stroke_width=4).move_to([q[0], 1.42, 0])
+            small = Circle(0.24, stroke_color="#C9B483", stroke_width=4).move_to([q[0], mid[1], 0])
             tie = [Line(small.get_center() + 0.24 * np.array([np.cos(a), np.sin(a), 0]), c + r * np.array([np.cos(b), np.sin(b), 0]), color="#C9B483", stroke_width=2, stroke_opacity=0.5)
                    for a, b in ((1.45, 1.75), (-1.45, -2.25))]
             disc = Circle(r, fill_color="#0D1A24", fill_opacity=0.97, stroke_width=0).move_to(c)
             rim = Circle(r, stroke_color="#C9B483", stroke_width=9).move_to(c)
-            m.fill_with([*tie, small, disc, strip, rows, heads, rim])
+            push.move_to([xs[0] - 0.17, c[1] - 0.22, 0], aligned_edge=RIGHT)                 # each word on its own side of the gap, clear of the arrowheads
+            weight.move_to([xs[1] + 0.17, c[1] + 0.22, 0], aligned_edge=LEFT)
+            m.fill_with([*tie, small, disc, strip, rows, heads, push, weight, rim])
         draw(g)
         g.add_updater(draw)
         return g
@@ -779,8 +783,8 @@ class Shape(StoryScene):
                             "full decks of guns. So he played safe, Hocker thinks, <bookmark mark='b'/>and made those decks heavier than they needed to be.") as vo:
             rig.clear_updaters()
             spot = rig.hull.place((0, 7.3))
-            self.play(FadeOut(self.gone, run_time=0.35), rig.animate.scale(DECK_U / UNIT, about_point=spot).shift([-spot[0], 0.07 - spot[1], 0]), FadeIn(shot, rate_func=lambda t: ease(1.6 * t - 0.6)),
-                      run_time=1.15)
+            self.play(FadeOut(self.gone, run_time=0.35), rig.animate(run_time=1.15).scale(DECK_U / UNIT, about_point=spot).shift([-spot[0], 0.07 - spot[1], 0]), FadeIn(shot, rate_func=lambda t: ease(1.6 * t - 0.6), run_time=1.15))
+            # (a run_time given to play itself would replace those of its parts: the words must be gone before the ship grows over them)
             self.remove(rig)
             for w in sea:
                 w.resume_updating()
@@ -824,14 +828,14 @@ class Shape(StoryScene):
             self.wait(max(0.05, vo.until(say(vo, "So he played", "霍克认为")) - 0.15))
             front.add_updater(grow)
             need = VGroup(*[DashedVMobject(poly([deck_at(-4.95, z - NEEDED), deck_at(4.95, z - NEEDED), deck_at(4.95, z), deck_at(-4.95, z)], "#000", 0, INK, 3.5), num_dashes=90) for z in DECKS[:2]])
-            wn = T("needed", "实际需要的", 44, bold=True).move_to([0, 0.05, 0])
+            wn = T("needed", "需要的厚度", 44, bold=True).move_to([0, 0.05, 0])
             self.play(size.animate.set_value(NEEDED), FadeOut(one), FadeOut(two), run_time=0.8)
             self.play(FadeIn(need), FadeIn(wn, shift=UP * 0.1), run_time=0.5)
             vo.wait_until("b")
             extra = always_redraw(lambda: VGroup(*[poly([deck_at(-4.95, z - size.get_value()), deck_at(4.95, z - size.get_value()), deck_at(4.95, z - NEEDED), deck_at(-4.95, z - NEEDED)],
                                                         AMBER, 0.75) for z in DECKS[:2]]))
             self.add(extra, need)
-            wb = T("built", "造出来的", 56, AMBER, bold=True).move_to([0, -0.25, 0])
+            wb = T("built", "造出来的厚度", 56, AMBER, bold=True).move_to([0, -0.25, 0])
             self.mark("hit:timber")
             self.play(size.animate.set_value(BUILT), FadeOut(wn, shift=DOWN * 0.3), run_time=0.9)
             self.play(FadeIn(wb, shift=UP * 0.1), run_time=0.5)
@@ -882,7 +886,7 @@ class Shape(StoryScene):
             vo.wait_until(say(vo, "He built her", "比交给他的"))
             rig.to(0.4, bare=1.0)
             given = VGroup(Line([cx - hg, y, 0], [cx + hg, y, 0]), *[Line([cx + k * hg, y - 0.15, 0], [cx + k * hg, y + 0.15, 0]) for k in (-1, 1)]).set_stroke(BLUE, 6)
-            asked = T("the breadth he was given", "交给他的船宽", 32, BLUE).move_to([cx, y + 0.42, 0])
+            asked = T("the breadth he was given", "原定的船宽", 32, BLUE).move_to([cx, y + 0.42, 0])
             more = VGroup(*[Line([cx + k * hg, y, 0], [cx + k * h, y, 0]) for k in (-1, 1)]).set_stroke(AMBER, 14)
             self.play(Create(given), FadeIn(asked), run_time=0.4)
             vo.wait_until(say(vo, "forty-two centimetres", "四十二厘米"))

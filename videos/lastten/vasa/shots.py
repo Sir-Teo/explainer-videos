@@ -181,7 +181,7 @@ def along_hull(t, w, h):
 def lion(t, w, h):
     """The figurehead, close."""
     s, at = W.sky(16.8), W.route(0.44)
-    cam = Camera(_place(at, *_go((35.0, -11.6, 5.6), (37.6, -9.2, 6.4), t / 9)), _place(at, 31.9, 0, 8.3), 38)
+    cam = Camera(_place(at, *_go((39.0, -10.2, 6.6), (41.2, -7.4, 7.2), t / 9)), _place(at, 32.1, 0, 8.3), 38)
     return _view(cam, w, h, t, s, _ship(cam, s, t, at, mesh=_hull(()), flags=0.4), people=False, rough=0.35)
 
 
@@ -213,7 +213,7 @@ def cliff_last(t, w, h):
     """From the end of the cliffs: she starts to lean at t=1, hangs at 15 degrees until t=5, and does not stop (t = 0 to 15)."""
     s = W.sky(16.8)
     at = W.route(0.86 + 0.0008 * min(t, 6))
-    cam = Camera((846, -978, 36), (at[0] - 3 + 0.2 * t, at[1], keys(t, (3.0, 20.0), (12.0, 9.0))), keys(t, (3.0, 22.5), (14.0, 19.5)))
+    cam = Camera((846, -978, 36), (at[0] - 3 + 0.2 * t, at[1], keys(t, (4.5, 21.3), (12.0, 9.0))), keys(t, (3.0, 18.4), (14.0, 17.0)))
     lean = keys(t, (0.7, 2.0), (4.0, 13.5), (5.0, 15.0), (12.0, 66.0), (15.0, 75.0))
     return _view(cam, w, h, t, s, _ship(cam, s, t, at, lean, mesh=_filled(0.6 + 0.4 * ease(1, 4, t)), flags=0.8, sink=1.6 * ease(7, 15, t)),
                  gusts=[_gust(t, at, 1.6, 1.3, 60)], foam=_wake(at, 0.6 * (1 - ease(4, 7, t))) + _boil(at, ease(6.5, 11.5, t)))
@@ -237,10 +237,10 @@ def _warp(at, t) -> list:
     """The rope she is hauled along the shore by, made fast ahead of her under the south cliffs, and a boat that rows ahead with the next one."""
     ring, bow = np.array([318.0, -838.0, 5.0]), np.array(_place(at, 24, -1.2, 4.6))
     u = np.linspace(0, 1, 41)[:, None]
-    rope = bow * (1 - u) + ring * u - np.array([0, 0, 1.0]) * 21.0 * u * (1 - u)                      # its middle hangs in the water
+    rope = bow * (1 - u) + ring * u - np.array([0, 0, 1.0]) * 13.0 * u * (1 - u)                      # its middle hangs in the water
     x, y, _ = _place(at, 88 + 0.4 * t, -7, 0)
     boat = V.launch(V.boat(6, "longboat", round((t / 2.6 % 1) * 40) / 40), heading=at[2] - 6, at=(x, y))
-    return [V.ropes(np.stack([rope[:-1], rope[1:]], 1), 0.075, (0.30, 0.25, 0.17)), boat]
+    return [V.ropes(np.stack([rope[:-1], rope[1:]], 1), 0.11, (0.55, 0.47, 0.33)), boat]
 
 
 def hauled(t, w, h):
@@ -254,7 +254,7 @@ def hauled(t, w, h):
 def towed(t, w, h):
     """No sails: from ahead of her, the rope from her bow to the shore on the left, a boat rowing ahead, the ship, the city's quays behind her (t = 0 to 8)."""
     s = W.sky(15.9)
-    at = W.route(0.366 + 0.0006 * t)
+    at = W.route(0.366 + 0.0012 * t)
     cam = Camera(_place(at, *_go((139, 11.7, 3.3), (128, 13.5, 3.8), t / 8)), _place(at, 60, -3.0, 13.0), 50)
     return _view(cam, w, h, t, s, _ship(cam, s, t, at, 0.3, mesh=_hull(()), crew=44, flags=0.4) + _warp(at, t), foam=_wake(at, 0.3))
 
@@ -335,10 +335,10 @@ def _smoke(img, cam, at, t, shots, sky):
             continue
         for far, jit in a:
             out = 6.6 + 17.0 * far * (1 - math.exp(-q * 2.6))
-            size = (0.4 + 1.1 * math.sqrt(q) + 1.0 * far * min(1, q)) * (0.65 + 0.35 * abs(jit[1]))
-            p = np.array(_place(at, x + 0.10 * jit[0] * size * 2, out + 0.25 * jit[1] * size, z)) + [0, 0, 0.30 * q + 0.35 * jit[2] * size]
+            size = (0.4 + 1.5 * math.sqrt(q) + 1.0 * far * min(1, q)) * (0.65 + 0.35 * abs(jit[1]))
+            p = np.array(_place(at, x + 0.10 * jit[0] * size * 2, out + 0.25 * jit[1] * size, z)) + [0, 0, (0.55 + 0.5 * far) * q + 0.6 * jit[2] * size]
             p[:2] += drift * q
-            k = 0.42 * (1 - ease(4.5, 15.0, q)) * min(1.0, q / 0.08) / (1 + 0.10 * q)
+            k = 0.42 * (1 - ease(1.2, 6.0, q)) * min(1.0, q / 0.08) / (1 + 0.10 * q)
             shade = min(1.05, max(0.5, 0.82 + 0.16 * jit[2]))
             puff(img, cam, tuple(p), size, tuple(np.array([1.45, 1.40, 1.32]) * shade), max(0.0, k))
         if q < 0.16:
@@ -378,7 +378,7 @@ def tegelviken(t, w, h):
     Before t=1.5 there is hardly any wind."""
     s = W.sky(16.8)
     at = W.route(0.735 + 0.0011 * min(t, 24))
-    cam = Camera(_place(at, -87, 31, 11.0), _place(at, 14, -27, 19.4), 64)
+    cam = Camera(_place(at, -64, 27, 4.2), _place(at, 6, -9, 22.2), 70)
     lean = keys(t, (1.3, 1.6), (5.0, 11.0), (6.4, 10.5), (10.2, 6.0), (14.5, 12.0), (19.0, 9.5))
     return _view(cam, w, h, t, s, _ship(cam, s, t, at, lean, mesh=_filled(0.55 + 0.45 * lean / 12), crew=44, flags=0.30 + 0.45 * ease(0.5, 4, t)),
                  gusts=[_gust(t, at, 2.6, 2.4, 56), _gust(t, at, 12.0, 2.4, 56)], foam=_wake(at, 0.7))
@@ -450,7 +450,9 @@ def goes_down(t, w, h):
     lean, trim, sink = _down(t)
     up = keys(t, (1.0, 1.0), (8.5, 0.0))                                              # it looks up at her masts, and down again with them
     cam = Camera((at[0] - 104 + 0.5 * t - 9 * up, at[1] + 46, 11.5), (at[0] - 2, at[1] + 12, 6.0 + 9.5 * up), 44 + 3 * up)
-    return _view(cam, w, h, t, s, _ship(cam, s, t, at, lean, trim, sink, mesh=_wet(_filled(1 - 0.7 * ease(4, 12, t)), ease(6, 14, t)), flags=0.45, rock=0.2),
+    boats = [V.launch(V.boat(6, "longboat", round(((t / 3.0 + q) % 1) * 40) / 40), heading=math.degrees(math.atan2(-y, -x)), at=(at[0] + x * (1 - 0.8 * t / math.hypot(x, y)), at[1] + y * (1 - 0.8 * t / math.hypot(x, y))))
+             for x, y, q in ((-52, 16, 0.0), (-30, 48, 0.4))]                         # two that pull towards her
+    return _view(cam, w, h, t, s, boats + _ship(cam, s, t, at, lean, trim, sink, mesh=_wet(_filled(1 - 0.7 * ease(4, 12, t)), ease(6, 14, t)), flags=0.45, rock=0.2),
                  foam=_boil(at, ease(1, 7, t) * (1 - 0.6 * ease(18, 30, t))), rough=0.35)
 
 
@@ -579,9 +581,9 @@ def hold(t, w, h):
 
 def gun_deck(t, w, h):
     """The lower gun deck, sloping down to port, light coming in at the ports."""
-    cam = Camera((-2.9, 0.9, 1.80), (-16.0, 0.2, 1.45), 80)
+    cam = Camera((-2.9 - 0.30 * t, 0.9, 1.80), (-16.0, 0.2, 1.45), 80)
     s = (-0.12, -0.92, 0.36)
-    lean = 12.0 + 0.6 * math.sin(0.5 * t)
+    lean = keys(t, (2.0, 9.5), (5.0, 13.0))
     m = V.launch(_inside(-2.4), heel=lean)
     deep, lit = W._solid(cam, w, h, W.front_first(m, cam.eye), s, np.array([27.0, 22.5, 15.5]), np.array([4.6, 4.7, 4.8]), Shade(m, s, 2400))
     fog = np.exp(-deep / 40.0)[..., None]
@@ -695,7 +697,7 @@ def raised(t, w, h):
     s, sink = _april(), 3.6 + 8.4 * math.exp(-max(t - 1.0, 0.0) / 3.2)
     at = (1500.0, -420.0, 12.0)
     cam = Camera(_place(at, -52 + 0.4 * t, -7.0, 9.5), _place(at, 0, 3.6, 0.6), 50)
-    hull = V.launch(_hull(state="raised"), heel=1.5, trim=0.5, heading=at[2], at=at[:2], sink=sink, eye=cam.eye, sun=s.sun)
+    hull = V.launch(_hull(state="floated"), heel=1.5, trim=0.5, heading=at[2], at=at[:2], sink=sink, eye=cam.eye, sun=s.sun)
     ps = [_pontoon().moved(rotation(at[2] + (0 if q < 0 else 180)), (*_place(at, 2, -q * 15.0, 0)[:2], 0)) for q in (1, -1)]
     k = 0.42 * ease(0.5, 3, t) * (1 - 0.6 * ease(7, 16, t))
     foam = [(*_place(at, x, y, 0)[:2], 1.5, k) for x, y in ((-25.5, -1), (-23, 3.5), (-22, -4), (-15, 4.5), (-14, -4.5), (-6, 5), (-4, -5), (6, 4.5))]
@@ -720,28 +722,38 @@ def _dock() -> Mesh:
 
 
 def docked(t, w, h):
-    """4 May 1961: the dark hull afloat on her own, water streaming off her; she glides in along the wall of a dock."""
+    """4 May 1961: the dark hull afloat on her own, new hatches in her ports; she glides in along the wall of a dock."""
     s, berth = _april(), (1500.0, -420.0, 12.0)
-    at = (*_place(berth, -4 + 0.75 * t, 0, 0)[:2], berth[2])
-    cam = Camera(_place(berth, -47 + 0.55 * t, -50, 7.0), _place(berth, -4 + 0.65 * t, 0, 4.6), 54)
-    hull = V.launch(_hull(state="raised"), heel=0.8, heading=at[2], at=at[:2], sink=0.6, eye=cam.eye, sun=s.sun)
-    foam = [(*_place(at, q[0], -6.4, 0)[:2], 0.9, 0.7) for q in V.LOWER[::3]]
+    at = (*_place(berth, -4 + 1.0 * t, 0, 0)[:2], berth[2])
+    cam = Camera(_place(berth, -44, -50, 7.0), _place(berth, -2 + 0.30 * t, 0, 4.6), 54)
+    hull = V.launch(_hull(state="floated"), heel=0.8, heading=at[2], at=at[:2], sink=0.6, eye=cam.eye, sun=s.sun)
     walls = _dock().moved(rotation(berth[2]), (berth[0], berth[1], 0))
-    img = _modern(cam, w, h, t, s, [walls, hull], foam)
-    rng = np.random.default_rng(2)
-    for q in V.LOWER[::3]:
-        for i in range(16):
-            u = (t * 1.1 + i / 16 + rng.random() * 0.03) % 1.0
-            p = _place(at, q[0] + 0.05 * rng.normal(), -5.75 - 0.55 * u, (q[1] - 0.6) * (1 - u * u))
-            puff(img, cam, p, 0.10 + 0.10 * u, (0.80, 0.84, 0.86), 0.34)
-    return img
+    return _modern(cam, w, h, t, s, [walls, hull], _wake(at, 0.25))
+
+
+@lru_cache(maxsize=1)
+def _wood() -> Mesh:
+    """The strip of the wooded shore she lies off, with the trees that have grown on its slope by 1961, in groves."""
+    rng, land, k = np.random.default_rng(1961), W.djurgarden(), []
+    for q in range(13):
+        i, d = int(rng.integers(len(land.p))), rng.uniform(26, 85)
+        while not 1530 < land.p[i][0] < 1800:
+            i = int(rng.integers(len(land.p)))
+        mid = land.p[i] + land.u[i] * d
+        kind = "birch" if q % 3 == 0 else "oak"
+        for _ in range(int(rng.integers(3, 8))):
+            x, y = mid + rng.normal(0, 9, 2)
+            z = land.at(x, y)
+            if z > 1.5:
+                k.append(W.tree(rng, (x, y, z - 0.2), rng.uniform(8, 15), kind if rng.random() < 0.8 else "pine", 1))
+    return Mesh.join(W._groups()["djurgarden"][2], *k)
 
 
 def _modern(cam, w, h, t, s, extra, foam):
     """The harbour without the town of 1628: water, and wooded shores far off."""
     lo_hi = {q: b for q, b in W._boxes().items() if q[0] == "djurgarden"}                    # strips side by side from west to east: the far ones first
     off = lambda q: max(lo_hi[q][0][0] - cam.eye[0], cam.eye[0] - lo_hi[q][1][0], 0.0)
-    shores = [W._groups()[n][k] for n, k in sorted(lo_hi, key=off, reverse=True)]
+    shores = [_wood() if k == 2 else W._groups()[n][k] for n, k in sorted(lo_hi, key=off, reverse=True)]
     ps = [(m, None) for m in shores]
     return scene(cam, w, h, s, Water(t, wind=30, rough=0.38, foam=foam), ps + [(m, Shade(m, s.sun, 1500)) for m in extra])
 

@@ -376,7 +376,7 @@ ENGINE_LUFS, WIND_LUFS, FIELD_LUFS = -34.0, -36.0, -40.0
 # ====================================================================================================================
 # 1628: the second film, *Vasa*.  Everything below was added for it; what is above belongs to the pilot film and must stay as it is,
 # so the clips made here are kept under a version of their own.
-VASA = "vasa_v2"
+VASA = "vasa_v3"
 CTRL = 400                                                                       # control points a second for held notes
 
 
@@ -1665,7 +1665,13 @@ def hammer():
     return _fade(_press(_space(out, "court", 0.36), 1.8), 0.0008, 0.8)
 
 
-NEW_HITS = {"gun": (gun, -23.0), "gust": (gust, -27.0), "bell": (bell, -31.0), "feet": (feet, -26.0), "timber": (timber, -27.0), "loose": (loose, -24.0), "quill": (quill, -36.0), "axe": (axe, -31.0),
+def _salute() -> np.ndarray:
+    """The gun with its first crack rounded off: two of them are fired while the narrator speaks."""
+    y = gun()
+    return np.tanh(3.2 * y / np.abs(y).max())
+
+
+NEW_HITS = {"gun": (_salute, -26.0), "gust": (gust, -27.0), "bell": (bell, -31.0), "feet": (feet, -26.0), "timber": (timber, -27.0), "loose": (loose, -24.0), "quill": (quill, -36.0), "axe": (axe, -31.0),
             "bubbles": (bubbles, -33.0), "hammer": (hammer, -30.0)}
 HITS.update(NEW_HITS)
 

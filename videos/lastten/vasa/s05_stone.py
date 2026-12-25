@@ -236,7 +236,8 @@ class Stone(StoryScene):
             bay.show()
             self.sweep(run_time=0.7, extra=[FadeIn(timbers), FadeIn(bay)])
             self._pushing = False
-            crew = VGroup(A.person("sailor", 3, 3.2, 1), A.person("old", 1, 3.5, 1), A.person("sailor", 2, 3.2, 1))
+            crew = VGroup(A.person("sailor", 3, 3.2, 1), A.person("sailor", 1, 3.4, 1), A.person("sailor", 2, 3.2, 1))
+            crew[1][0].set_fill("#6F8570")                                                  # another coat, so that no two of them look like twins
             for p, x in zip(crew, (-5.75, -3.2, -0.65)):
                 p.move_to([x, FLOOR, 0], aligned_edge=DOWN)
             vo.wait_until("a")
@@ -321,7 +322,7 @@ class Stone(StoryScene):
         ship.go("heel", 0.0, 1.8)
         self.wait(0.7)
         # g3 [Q23] words on screen
-        self.play(view.animate.set(width=6.2).move_to([-4.35, 1.95, 0]), FadeOut(was, run_time=0.4), run_time=1.3)         # to the two men on the quay
+        self.play(view.animate(run_time=1.3).set(width=6.2).move_to([-4.35, 1.95, 0]), FadeOut(was, run_time=0.4))         # to the two men on the quay
         said = VGroup(*[T(*r, 60, INK) for r in ((("“God grant that it will", ""), ("still stand upright", ""), ("on the keel.”", "")) if not ZH else (("", "“愿上帝保佑，它还能"), ("", "端端正正地立在龙骨上。”")))]).arrange(DOWN, buff=0.32)
         by = T("Jöran Matsson, by his own account", "约兰·马特松，据他自己所说", 28, SOFT)
         words = VGroup(said, by).arrange(DOWN, buff=0.7)
@@ -333,7 +334,7 @@ class Stone(StoryScene):
             gone = [m for m in self.mobjects if m not in (self._film, view, words)]
             for m in gone:
                 m.clear_updaters()
-            self.play(*[FadeOut(m, run_time=0.5) for m in gone], FadeIn(said, run_time=1.0, rate_func=after), run_time=1.0)
+            self.play(*[FadeOut(m, run_time=0.5) for m in gone], FadeIn(said, run_time=1.0, rate_func=after))                 # (a run_time given to play itself would replace these)
             self.creep(0.004)
             self.play(FadeIn(by), run_time=0.6)
         self.wait(1.5)
@@ -349,7 +350,7 @@ class Stone(StoryScene):
         alive(adm, 0.9)
         with self.voiceover("The admiral told him not to worry. The shipwright had built good ships before.") as vo:
             for k in range(3):
-                calm.go(f"ship{k}", 1.0, 1.0, (0.05, max(0.1, when(vo, "The shipwright", "这位造船师") - 0.3), 0.25 * vo.duration)[k])
+                calm.go(f"ship{k}", 1.0, 1.0, (0.05, max(0.1, when(vo, "The shipwright", "造这艘船") - 0.3), 0.25 * vo.duration)[k])
         self.wait(1.2)
         self.sweep(run_time=0.7)
         # g5 [B29 Q20 S37] the king's letters arrive on the admiral's table; nothing goes back

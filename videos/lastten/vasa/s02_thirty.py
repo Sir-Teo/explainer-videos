@@ -440,11 +440,12 @@ class Thirty(StoryScene):
         self.wait(1.5)
         # t4 [Q20 Q22 S37] the admiral raises his hand
         wall = sea.veil("quay", quay(4.05, 8.2, 0.95, -5.0))
-        sea.beside.add(wall)
+        hand = raised_hand(0.86).move_to([4.38, 0.95, 0], aligned_edge=DOWN)
+        reach = UP * (hand.height + 0.08) + LEFT * 0.22
+        sea.beside.add(hand.shift(-reach).set_opacity(0), wall)                    # his arm waits behind the wall, and comes up from there
         sea.show()
         adm = A.person("admiral", 0, 2.55, -1)
         adm.move_to([5.55, 0.95, 0], aligned_edge=DOWN)
-        hand = raised_hand(0.86).move_to([4.38, 0.95, 0], aligned_edge=DOWN)
         name = T("Klas Fleming", "克拉斯·弗莱明", 28, INK, bold=True).move_to([5.46, 0.53, 0])
         rank = T("admiral", "海军上将", 26, "#C9CED8").move_to([5.46, 0.07, 0])
         sea.go("sides", 0.0, 0.9).go("lens", 0.0, 0.3).go("quay", 1.0, 0.9, 0.45)
@@ -464,7 +465,8 @@ class Thirty(StoryScene):
             sea.go("heel", 0.6, 2.6, 0.3)
             self.wait(max(0.05, 0.74 * a - vo.elapsed()))
             self.mark("music:none")
-            self.play(FadeIn(hand, shift=UP * 0.9), run_time=0.4)
+            hand.set_opacity(1)
+            self.play(hand.animate(rate_func=rate_functions.ease_out_cubic).shift(reach), run_time=0.45)
             hand.add_updater(lambda m, dt: m.shift(UP * 0.02 * dt * np.cos(1.7 * sea.t)))
             vo.wait_until("a")
             over = ValueTracker(1.0)
@@ -486,13 +488,15 @@ class Thirty(StoryScene):
             hand.clear_updaters()
             edge.clear_updaters()
             near = max(1.0, vo.until("a") - 0.55)                                       # in on the man who says it, where he stands
+            # (a run_time given to play itself would replace those of its parts)
             self.play(view.animate(rate_func=smooth, run_time=near).set(width=6.6).move_to([4.35, 1.62, 0]), FadeOut(edge, run_time=0.7),
-                      FadeOut(hand, shift=DOWN * 0.7, run_time=0.8), run_time=near)
+                      hand.animate(run_time=0.7).shift(-reach))                                   # the arm goes back down behind the wall
+            hand.set_opacity(0)                                                         # and is not seen through it when everything fades
             in_view(self, words)
             gone = [m for m in self.mobjects if m not in (self._film, view, words)]
             for m in gone:
                 m.clear_updaters()
-            self.play(*[FadeOut(m, run_time=0.5) for m in gone], FadeIn(said, run_time=1.0, rate_func=after), run_time=1.0)
+            self.play(*[FadeOut(m, run_time=0.5) for m in gone], FadeIn(said, run_time=1.0, rate_func=after))
             self._pushing = True
             self.creep(0.004)
             self.play(FadeIn(by), run_time=0.6)

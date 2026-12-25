@@ -341,7 +341,7 @@ class Voyage(StoryScene):
 
     # v1 [S1 S2 S25 S26] she leaves the quay; then who is on board
     def aboard(self):
-        self.slate("10 August 1628", "1628年8月10日", "between 3 and 4 in the afternoon", "下午3点到4点之间", hold=6.0)
+        self.slate("10 August 1628", "1628年8月10日", "after evensong, between 3 and 4", "晚祷之后，下午3点到4点之间", hold=6.0)
         self.wait(0.3)
         with self.voiceover("The tenth of August again, between three and four in the afternoon. The air is calm, with small gusts from the south-south-west. "
                             "<bookmark mark='a'/>There are a hundred and fifty people on board, perhaps two hundred. Some are wives and children, who want to come along for the "
@@ -417,13 +417,12 @@ class Voyage(StoryScene):
             self.till(vo, vo.duration - 0.1)
         self.wait(0.7)
 
-    # v3 [S6 S8] four sails, each with its name; the long lever; the salute
+    # v3 [S6 S8] four sails, the two topsails with their names; the long lever; the salute
     def sails(self):
         self.film(shots.sails_set, start=0.0, speed=1.3 if not ZH else 1.0, dissolve=0.7)
         self.sweep(run_time=0.6)
         starts = shots.SAIL_STARTS
-        tops = [((16.4, 0.0, 29.5), (-1.55, 0.55), "fore topsail", "前桅上帆", LEFT), ((-2.3, 0.0, 34.5), (1.45, 0.75), "main topsail", "主桅上帆", RIGHT),
-                ((-19.5, 0.0, 14.5), (1.55, 2.6), "mizzen", "后桅帆", RIGHT), ((16.4, 0.0, 14.0), (-1.55, 0.05), "fore course", "前桅下帆", LEFT)]
+        tops = [((16.4, 0.0, 29.5), (-1.55, 0.55), "fore topsail", "前桅上帆", LEFT), ((-2.3, 0.0, 34.5), (1.45, 0.75), "main topsail", "主桅上帆", RIGHT)]
         shown = VGroup()
 
         def due(k, extra=0.35):
@@ -440,18 +439,14 @@ class Voyage(StoryScene):
             due(1)
             for g in shown:                                                       # "two high up": the two topsails' names turn the colour of the lever
                 gild(g, when(vo, "two high up", "两面高高") - vo.elapsed())
-            due(2)
-            due(3)
-            self.till(vo, when(vo, "where the wind", "风在那里") + (0.45 if ZH else 0.3))
+            self.till(vo, when(vo, "two high up", "两面高高") + 0.9)
             arms = [self.lever(tops[k][0]) for k in (0, 1)]
             self.add(*arms)
-            for g in shown[:3]:
+            for g in shown:
                 g.clear_updaters()
-            self.play(*[FadeOut(g) for g in shown[:3]], run_time=0.3)
-            far = shade(T("the longest lever", "最长的力臂", 42, AMBER, bold=True), 0.8, 0.45).move_to([-4.15, 2.85, 0])
-            self.till(vo, when(vo, "has the longest", "最容易") + 0.15)
-            shown[3].clear_updaters()
-            self.play(FadeIn(far), FadeOut(shown[3]), run_time=0.45)
+            self.play(*[FadeOut(g) for g in shown], run_time=0.4)
+            far = shade(T("the longest lever", "最长的力臂", 42 if ZH else 36, AMBER, bold=True), 0.8, 0.45).move_to([4.5, 3.05, 0])                       # clear of the flag on the mizzen mast
+            self.play(FadeIn(far), run_time=0.45)
             vo.wait_until("a")
             t0 = 0.1
             self.film(shots.salute, start=t0, dissolve=0.3)
@@ -480,14 +475,16 @@ class Voyage(StoryScene):
             vo.wait_until("a")
             self.film(shots.open_ports, dissolve=0.45)
             self.till(vo, vo.duration - 0.1)
-        self.wait(1.7)
+        self.wait(1.25)
 
     # v5 [H34] the harbour from above: the lee of the cliffs, and the gap ahead
     def ahead(self):
         fr = self.camera.frame
         fr.set(width=config.frame_width).move_to(P(255, Y0))
         chart = Harbour(fr, 0.585)
-        veil = Rectangle(width=40, height=20, fill_color="#0B0E14", fill_opacity=1, stroke_width=0).move_to(fr)
+        veil = Rectangle(width=40, height=20, fill_color="#0B0E14", fill_opacity=0, stroke_width=0).move_to(fr)
+        self.add(veil)
+        self.play(veil.animate.set_fill(opacity=1), run_time=0.45)                    # the light goes before the page is turned
         self.film(None, dissolve=0)
         self._film.now = None
         small = T("(schematic)", "（示意图）", 20, "#D5D9E0")

@@ -5,18 +5,19 @@ Chapter times are those of the finished films (`renders/vasa.chapters.txt` and `
 
 ## English
 
-**Title:** The Warship That Sank 20 Minutes Into Her First Voyage | The Vasa
+**Title:** The Warship That Sank 20 Minutes After Setting Sail | The Vasa
 
 **Description:**
 
 Stockholm, Sunday 10 August 1628. Crowds come down to the water to watch the king's new warship sail for the first time. She has
-sixty-four guns, some seven hundred carvings and four of her ten sails set. There is hardly any wind. About twenty minutes later she is
-on the bottom of the harbour.
+sixty-four guns, some seven hundred carvings and four of her ten sails set. There is hardly any wind. About twenty minutes after
+the sails go up, the water is coming in.
 
 How does a brand-new warship fall over in a light wind, within sight of the yard that built her? And how many people already knew that
 she might?
 
-Sources: the Vasa Museum, Stockholm, and what survives of the inquest of 1628, in Fred Hocker's translation. The pictures are reconstructions. All of the music and sound was computed, and the
+Sources: what survives of the inquest of 1628, in Fred Hocker's translation; the questioning of the captain on 11 August 1628 and the
+Council's letter to the king of 12 August 1628 (our translations); the Vasa Museum, Stockholm. The pictures are reconstructions. All of the music and sound was computed, and the
 narration is a synthetic voice.
 
 THE LAST TEN MINUTES: true stories about the last few minutes before something went wrong, or nearly did.
@@ -27,16 +28,17 @@ CHAPTERS_EN
 
 ## 中文
 
-**标题：** 首航才二十分钟，国王的新战舰就沉了｜瓦萨号
+**标题：** 国王的新战舰，升帆才二十分钟就沉了｜瓦萨号
 
 **简介：**
 
 1628年8月10日，星期天，斯德哥尔摩。人们涌到水边，看国王的新战舰第一次扬帆。舰上有六十四门炮、大约七百件雕刻，十面帆只张了四面，
-几乎没有风。大约二十分钟后，它沉到了港湾底下。
+几乎没有风。升帆大约二十分钟后，水灌进了炮门。
 
 一艘崭新的战舰，怎么会在微风里翻倒，而且就在造它的船厂看得见的地方？又有多少人早就知道，它可能会倒？
 
-资料来源：斯德哥尔摩瓦萨博物馆；1628年审讯记录的残存部分（弗雷德·霍克英译）。画面均为复原，音乐与音效均由程序合成，旁白为合成语音。
+资料来源：1628年审讯记录的残存部分（弗雷德·霍克英译）；1628年8月11日对船长的讯问，王国枢密院1628年8月12日致国王的信（均为自译）；
+斯德哥尔摩瓦萨博物馆。画面均为复原，音乐与音效均由程序合成，旁白为合成语音。
 
 《最后十分钟》：真实的故事，讲的是出事之前（或者差一点出事之前）的最后几分钟。
 

@@ -204,9 +204,18 @@ class StoryScene(VoiceoverScene, MovingCameraScene):
         self._film = Film(self)
         self.add(self._film)
         self._pushing, self._creep = True, 0.0
+        self._home = None                   # while a shot dissolves in over a drawn page: where the frame is on its way back to its own size
         fr = self.camera.frame
 
         def drift(m, dt):
+            if self._home is not None and not np.allclose(self._home, (m.width, *m.get_center()), atol=1e-4):
+                self._home = None                                                    # the scene has moved the camera itself: that counts
+            if self._home is not None:
+                left = (1 - self._film.mix) * self._film.fade                        # seconds of the dissolve still to come
+                k = dt / (dt + left) if dt > 0 else 0.0
+                m.set(width=m.width + (config.frame_width - m.width) * k).move_to(m.get_center() * (1 - k))
+                self._home = (m.width, *m.get_center()) if left > 1e-6 else None
+                return
             page = self._film.now is None or self._film.soft_goal > 0
             if self._creep:
                 m.scale(1 - self._creep * dt)
@@ -248,7 +257,11 @@ class StoryScene(VoiceoverScene, MovingCameraScene):
         f.goal, f.pace, f.soft_goal = bright, 1.0, 0.0
         self._creep = 0.0
         if shot is not None:
-            self.level()
+            if dissolve > 0:
+                fr = self.camera.frame                                               # not at once: the drawn page is still on the screen
+                self._home = (fr.width, *fr.get_center())
+            else:
+                self.level()
 
     def film_time(self) -> float:
         return self._film.now[1]
@@ -271,6 +284,7 @@ class StoryScene(VoiceoverScene, MovingCameraScene):
         self._creep = rate
 
     def level(self):
+        self._home = None
         self.camera.frame.set(width=config.frame_width).move_to(ORIGIN)
 
     def sweep(self, *keep, run_time: float = 0.7, extra=()):
@@ -315,6 +329,7 @@ class StoryScene(VoiceoverScene, MovingCameraScene):
         num = T(n, None, 34, RED, bold=True)
         ttl = T(en, zh, 72, bold=True)
         g = VGroup(num, ttl).arrange(DOWN, buff=0.32)
+        g.set_stroke("#05070B", 7, 0.75, background=True)                            # it may lie over a pale sail
         rule = Line(LEFT * 0.9, RIGHT * 0.9, color=RED, stroke_width=4).next_to(g, DOWN, buff=0.42)
         if shot is not None:
             self.film(shot, start=start, dissolve=1.2, bright=0.26, **kw)
