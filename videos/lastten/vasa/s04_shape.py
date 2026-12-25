@@ -941,7 +941,7 @@ class Shape(StoryScene):
             last = A.stone(0.85, 12).move_to([0.1, -1.2, 0])
             self.play(FadeIn(heap, shift=UP * 0.3), run_time=max(0.3, vo.until(say(vo, "stone", "石头")) - 0.45))
             self.play(FadeIn(last, shift=DOWN * 4.8, rate_func=lambda t: t * t), run_time=0.45)
-            self.mark("hit:clunk")
+            self.mark("hit:thud")
         self.creep(0.006)
         self.wait(1.2)
         self.film(None, dissolve=0.8)

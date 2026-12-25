@@ -17,7 +17,7 @@ The second film, *Vasa* (1628), has its own pieces, noises and sounds, in lute, 
   the time they are given, so each closes on the next ``music:`` mark instead of being faded there.
 * ``water`` ``crowd`` ``rig`` ``rush`` ``under``, each with ``:on`` … ``:off``: waves on a quay, people and gulls, a wooden ship, water coming in, and
   the inside of the water.
-* ``hit:gun`` ``gust`` ``bell`` ``feet`` ``timber`` ``loose`` ``quill`` ``axe`` ``bubbles`` ``hammer``.
+* ``hit:gun`` ``gust`` ``bell`` ``feet`` ``timber`` ``loose`` ``quill`` ``axe`` ``bubbles`` ``hammer`` ``thud``.
 
 ``python -m explainer.lastten.score`` writes them all to ``renders/score_vasa/`` with a sheet of spectrograms.
 """
@@ -376,7 +376,7 @@ ENGINE_LUFS, WIND_LUFS, FIELD_LUFS = -34.0, -36.0, -40.0
 # ====================================================================================================================
 # 1628: the second film, *Vasa*.  Everything below was added for it; what is above belongs to the pilot film and must stay as it is,
 # so the clips made here are kept under a version of their own.
-VASA = "vasa_v3"
+VASA = "vasa_v5"
 CTRL = 400                                                                       # control points a second for held notes
 
 
@@ -1671,7 +1671,13 @@ def _salute() -> np.ndarray:
     return np.tanh(3.2 * y / np.abs(y).max())
 
 
-NEW_HITS = {"gun": (_salute, -26.0), "gust": (gust, -27.0), "bell": (bell, -31.0), "feet": (feet, -26.0), "timber": (timber, -27.0), "loose": (loose, -24.0), "quill": (quill, -36.0), "axe": (axe, -31.0),
+def thud() -> np.ndarray:
+    """The keel coming to rest: the pilot film's clunk without its spike, which stood alone above everything else in this film."""
+    y = _two(clunk())
+    return np.tanh(2.6 * y / np.abs(y).max())
+
+
+NEW_HITS = {"gun": (_salute, -30.0), "thud": (thud, -28.0), "gust": (gust, -27.0), "bell": (bell, -31.0), "feet": (feet, -26.0), "timber": (timber, -27.0), "loose": (loose, -24.0), "quill": (quill, -36.0), "axe": (axe, -31.0),
             "bubbles": (bubbles, -33.0), "hammer": (hammer, -30.0)}
 HITS.update(NEW_HITS)
 

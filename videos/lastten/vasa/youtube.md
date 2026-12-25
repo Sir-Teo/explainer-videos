@@ -22,7 +22,15 @@ narration is a synthetic voice.
 
 THE LAST TEN MINUTES: true stories about the last few minutes before something went wrong, or nearly did.
 
-CHAPTERS_EN
+0:00 Sunday afternoon, Stockholm
+1:00 Thirty men running
+1:59 1. The king's order
+3:13 2. By eye
+5:00 3. God grant
+6:15 4. After evensong
+7:32 5. Tegelviken
+9:04 6. God must know
+10:49 7. Upright on the keel
 
 **Tags:** Vasa, Vasa ship, Stockholm 1628, Swedish warship, shipwreck, Vasa Museum, Gustavus Adolphus, maritime history, centre of gravity
 
