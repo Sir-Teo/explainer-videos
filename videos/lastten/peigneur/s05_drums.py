@@ -33,7 +33,7 @@ class Drums(StoryScene):
         sec = A.section()
         self.film(None, dissolve=0.6)
         self.sweep(run_time=0.4)
-        with self.voiceover("Most of the others are two hundred feet below, on the lowest level. They would never hear a shout. <bookmark mark='a'/>So Gaddison goes to the switch that feeds their lights.") as vo:
+        with self.voiceover("Others are working two hundred feet below, on the lowest level. They would never hear a shout. <bookmark mark='a'/>So Gaddison goes to the switch that feeds their lights.") as vo:
             here = Dot([4.35, A.depth(1300) + 0.09, 0], 0.10, color=AMBER)
             rng = np.random.default_rng(5)
             them = VGroup(*[Dot([x, A.depth(1500) + 0.07, 0], 0.055, color=INK) for x in np.sort(rng.uniform(-1.8, 4.4, 38))])

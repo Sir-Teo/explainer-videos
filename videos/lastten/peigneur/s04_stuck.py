@@ -7,7 +7,7 @@ class Stuck(StoryScene):
         self.chapter("3", "Twenty to five", "四点四十分", shots.rig_night, start=4.0)
         self.mark("rigs:on")
         self.play(FadeIn(clock("4:40")), run_time=0.5)
-        with self.voiceover("Thursday, twenty to five in the morning. High on the derrick, someone whistles to the driller. <bookmark mark='a'/>The pipe is stuck, more than twelve hundred feet down.") as vo:
+        with self.voiceover("Thursday, twenty to five in the morning. On the rig, the pipe stops moving. <bookmark mark='a'/>It is stuck, more than twelve hundred feet down.") as vo:
             vo.wait_until("a")
             self.mark("hit:groan")
             t = shade(T("stuck at 1,228 feet", "卡在约375米深处", 44, INK, bold=True).to_corner(DR, buff=0.8), 0.5, 0.5)
@@ -65,8 +65,8 @@ class Stuck(StoryScene):
         self.sweep(run_time=0.5)
         self.mark("hit:groan")
         self.wait(0.4)
-        with self.voiceover("And the platform begins to lean. That can happen: a few piles sink, and somebody comes and levels it. <bookmark mark='a'/>But the foreman thinks this is far worse. "
-                            "<bookmark mark='b'/>The barges are cut loose, a tug pulls them clear, and everybody gets off.") as vo:
+        with self.voiceover("And the platform begins to lean. They send for a contractor, to come and level it. <bookmark mark='a'/>Then the foreman orders everyone off. "
+                            "<bookmark mark='b'/>The barges are cut loose, and a tug pulls them clear.") as vo:
             vo.wait_until("b")
         self.wait(2.2)
         self.mark("rigs:off")

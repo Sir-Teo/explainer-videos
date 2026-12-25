@@ -61,10 +61,10 @@
    "en": "In nineteen seventy-one, engineers whom the company had hired wrote it a letter. <bookmark mark='a'/>The salt above the thirteen-hundred-foot level, they said, was not stable.",
    "zh": "一九七一年，公司请来的工程师，写了一封信。<bookmark mark='a'/>信上说，四百米那一层以上的盐，是不稳定的。"
   },
-  "d67e87f93e0a": {
+  "482501fe998a": {
    "scene": "Salt",
-   "en": "In January nineteen eighty, they marked a critical zone at the western end of the dome. <bookmark mark='a'/>The mine went on working.",
-   "zh": "一九八零年一月，他们在盐丘的西端，划出了一块危险区。<bookmark mark='a'/>矿井照常开工。"
+   "en": "In January nineteen eighty, a critical zone was marked at the western end of the mine. <bookmark mark='a'/>The mine went on working.",
+   "zh": "一九八零年一月，矿井的西端，被划出了一块危险区。<bookmark mark='a'/>矿井照常开工。"
   },
   "6008162af9b1": {
    "scene": "Well",
@@ -81,20 +81,20 @@
    "en": "The well needed a permit, and the salt company did object. <bookmark mark='a'/>It was worried about silt, in the channel that its barges used.",
    "zh": "打井要先拿到许可。盐业公司确实提出了异议。<bookmark mark='a'/>他们担心的是淤泥，怕它堵住自家驳船走的航道。"
   },
-  "5b03c9e4bb11": {
+  "882b0d6f1b88": {
    "scene": "Well",
-   "en": "Texaco said afterwards that it had not been told about the mine shaft. <bookmark mark='a'/>The crews on the rig had drilled near other salt mines without trouble. <bookmark mark='b'/>And nobody, the report says, had given them any sign that they might touch the salt here.",
-   "zh": "德士古事后说，没有人告诉过他们，那里有矿井。<bookmark mark='a'/>井队的人，以前也在别的盐矿附近打过井，从没出过事。<bookmark mark='b'/>报告说，没有任何迹象告诉他们，这一次可能会碰到盐。"
+   "en": "Texaco said afterwards that it had not been told about the mine shaft. <bookmark mark='a'/>The crews on the rig had drilled near other salt mines before. <bookmark mark='b'/>And nobody, the report says, had given them any sign that they might touch the salt here.",
+   "zh": "德士古事后说，没有人告诉过他们，那里有矿井。<bookmark mark='a'/>井队的人，以前也在别的盐矿附近打过井。<bookmark mark='b'/>报告说，没有任何迹象告诉他们，这一次可能会碰到盐。"
   },
   "fbdb9266d87c": {
    "scene": "Well",
    "en": "On Tuesday the eighteenth of November, at six in the evening, they started down. <bookmark mark='a'/>The hole was less than fifteen inches wide.",
    "zh": "十一月十八日，星期二，傍晚六点，他们开钻了。<bookmark mark='a'/>这个洞，直径还不到四十厘米。"
   },
-  "1b0c28a3c54b": {
+  "194e82f6e408": {
    "scene": "Stuck",
-   "en": "Thursday, twenty to five in the morning. High on the derrick, someone whistles to the driller. <bookmark mark='a'/>The pipe is stuck, more than twelve hundred feet down.",
-   "zh": "星期四，凌晨四点四十分。井架高处，有人朝司钻吹了一声口哨。<bookmark mark='a'/>钻杆卡住了，卡在三百七十多米深的地方。"
+   "en": "Thursday, twenty to five in the morning. On the rig, the pipe stops moving. <bookmark mark='a'/>It is stuck, more than twelve hundred feet down.",
+   "zh": "星期四，凌晨四点四十分。钻台上，钻杆突然不动了。<bookmark mark='a'/>它卡住了，卡在三百七十多米深的地方。"
   },
   "fe92d00fbd97": {
    "scene": "Stuck",
@@ -111,10 +111,10 @@
    "en": "At a quarter to six a fresh crew comes on. From under the rig they hear popping sounds. <bookmark mark='a'/>The needle passes four hundred thousand.",
    "zh": "五点四十五分，换班的人来了。他们听见钻台底下，传来噼啪的响声。<bookmark mark='a'/>指针冲过了一百八十吨。"
   },
-  "9c8c38b79be2": {
+  "f66547205fcf": {
    "scene": "Stuck",
-   "en": "And the platform begins to lean. That can happen: a few piles sink, and somebody comes and levels it. <bookmark mark='a'/>But the foreman thinks this is far worse. <bookmark mark='b'/>The barges are cut loose, a tug pulls them clear, and everybody gets off.",
-   "zh": "平台开始歪了。这种事以前也有过：几根桩子下沉，找人来垫平就行。<bookmark mark='a'/>可是工头觉得，这一回严重得多。<bookmark mark='b'/>驳船的缆绳被砍断，拖船把它们拉开，所有人都撤了下来。"
+   "en": "And the platform begins to lean. They send for a contractor, to come and level it. <bookmark mark='a'/>Then the foreman orders everyone off. <bookmark mark='b'/>The barges are cut loose, and a tug pulls them clear.",
+   "zh": "平台开始歪了。他们叫人去请承包商，来把它垫平。<bookmark mark='a'/>接着，工头下令，所有人都撤下来。<bookmark mark='b'/>驳船的缆绳被砍断，拖船把它们拉开了。"
   },
   "7eed6fc6cee4": {
    "scene": "Stuck",
@@ -136,10 +136,10 @@
    "en": "It is fuel drums, knocking against each other. They are afloat. <bookmark mark='a'/>A stream of muddy water, more than two feet deep, is coming towards the station.",
    "zh": "是油桶，在互相碰撞。它们漂起来了。<bookmark mark='a'/>一股泥水，有六十多厘米深，正朝着井口这边涌过来。"
   },
-  "a10e230b7a4b": {
+  "7789afc2a102": {
    "scene": "Drums",
-   "en": "Most of the others are two hundred feet below, on the lowest level. They would never hear a shout. <bookmark mark='a'/>So Gaddison goes to the switch that feeds their lights.",
-   "zh": "其他人大多在更下面，还要再深六十米，喊是听不见的。<bookmark mark='a'/>于是，加迪森走向一个开关，下面那一层的电，就从这里走。"
+   "en": "Others are working two hundred feet below, on the lowest level. They would never hear a shout. <bookmark mark='a'/>So Gaddison goes to the switch that feeds their lights.",
+   "zh": "还有人在更下面的一层干活，再深六十米，喊是听不见的。<bookmark mark='a'/>于是，加迪森走向一个开关，下面那一层的电，就从这里走。"
   },
   "cc3a70e8f633": {
    "scene": "Drums",
@@ -191,10 +191,10 @@
    "en": "The whirlpool grows until it is a quarter of a mile across.",
    "zh": "漩涡越来越大，最后，横宽有四百米。"
   },
-  "937715f8ead2": {
+  "d5e16ab845fe": {
    "scene": "Lake",
-   "en": "At about half past ten, the drilling platform goes in. <bookmark mark='a'/>By noon it has been followed by a string of barges, loaded with drill pipe, and by the crew's trailer.",
-   "zh": "大约十点半，钻井平台被吞了进去。<bookmark mark='a'/>到中午，装着钻杆的一串驳船，还有井队住的拖车屋，也跟着下去了。"
+   "en": "At about half past ten, the drilling platform goes in. <bookmark mark='a'/>By noon it has been followed by the barges, and by the crew's trailer house.",
+   "zh": "大约十点半，钻井平台被吞了进去。<bookmark mark='a'/>到中午，那些驳船，还有井队的拖车屋，也跟着下去了。"
   },
   "8bcc83b5ddf0": {
    "scene": "Lake",
@@ -231,20 +231,20 @@
    "en": "The lake used to drain through a canal, down towards the Gulf of Mexico.",
    "zh": "原来，湖水顺着一条运河，流向墨西哥湾。"
   },
-  "34e5d42e88b8": {
+  "4cd5d38ce167": {
    "scene": "Cause",
-   "en": "That same afternoon, officials met on the shore. Texaco gave them the position of its well, and they drew it on the salt company's own map of the mine. <bookmark mark='a'/>They marked it with an X. <bookmark mark='b'/>It fell just inside a part that had already been dug out.",
-   "zh": "就在那天下午，官员们在岸边开了会。德士古交出了油井的位置，他们把它画到了盐矿自己的图上。<bookmark mark='a'/>画了一个叉。<bookmark mark='b'/>它刚好落在，一块已经采空的地方。"
+   "en": "That same afternoon, Texaco gave the position of its well, and somebody drew it on the salt company's own map of the mine. <bookmark mark='a'/>They marked it with an X. <bookmark mark='b'/>It fell just inside a part that had already been dug out.",
+   "zh": "就在那天下午，德士古交出了油井的位置。有人把它画到了盐矿自己的图上。<bookmark mark='a'/>画了一个叉。<bookmark mark='b'/>它刚好落在，一块已经采空的地方。"
   },
   "52c90e7b1df4": {
    "scene": "Cause",
    "en": "So the drill went through the roof, and the lake went through the hole. That is how the story is usually told. <bookmark mark='a'/>The investigators did not say that.",
    "zh": "这么说，是钻头打穿了矿顶，湖水从洞里灌了下去。人们通常都是这么讲的。<bookmark mark='a'/>可是调查人员，没有这么说。"
   },
-  "63eb71e165a1": {
+  "0ef9bc812317": {
    "scene": "Cause",
-   "en": "They could not rule out the mine. Its own consultants had called the salt unstable. <bookmark mark='a'/>The roof may have begun to fail by itself, and caught the drill as it moved.",
-   "zh": "他们说，不能排除是矿井自己出了问题。公司请的工程师，早就说过盐层不稳定。<bookmark mark='a'/>也许是矿顶自己先塌了，塌的时候，把钻杆夹住了。"
+   "en": "They could not rule out the mine. Its own consultants had called the salt unstable. <bookmark mark='a'/>The roof may have begun to fail by itself.",
+   "zh": "他们说，不能排除是矿井自己出了问题。公司请的工程师，早就说过盐层不稳定。<bookmark mark='a'/>也许，是矿顶自己先塌了。"
   },
   "afe2a6eb1f0c": {
    "scene": "Cause",
@@ -256,20 +256,20 @@
    "en": "Or it was both: a weak roof, with a drill beside it.",
    "zh": "又或者，两样都有：矿顶本来就弱，旁边，又来了一根钻杆。"
   },
-  "1ae05481430c": {
+  "30cc41c32c2e": {
    "scene": "Cause",
-   "en": "Nobody could go and look. The mine was full of water, and it still is. <bookmark mark='a'/>“It was not possible,” they wrote, “to determine the exact cause.”",
-   "zh": "没有人能下去看。矿里灌满了水，到今天也是。<bookmark mark='a'/>他们写道：无法确定这次淹井的确切原因。"
+   "en": "Nobody could go and look. The mine was full of water. <bookmark mark='a'/>“It was not possible,” they wrote, “to determine the exact cause.”",
+   "zh": "没有人能下去看。矿里灌满了水。<bookmark mark='a'/>他们写道：无法确定这次淹井的确切原因。"
   },
   "2a556090d9ec": {
    "scene": "Cause",
    "en": "In nineteen eighty-three the companies settled out of court. Texaco and its drilling contractor paid the salt company thirty-two million dollars. <bookmark mark='a'/>The contractor's lawyer still said that a number of experts had concluded the well did not drill into the mine. <bookmark mark='b'/>The lawsuits brought by the miners had not been settled.",
    "zh": "一九八三年，几家公司在庭外和解。德士古和它的钻井承包商，赔给盐业公司三千二百万美元。<bookmark mark='a'/>承包商的律师仍然说，有好几位专家认为，这口井并没有钻进盐矿。<bookmark mark='b'/>而矿工们提起的诉讼，还没有结果。"
   },
-  "a9eda2db8938": {
+  "bcbda784e2f2": {
    "scene": "After",
-   "en": "The mine never opened again. The lake is still there. <bookmark mark='a'/>It used to be a few feet deep. Now, in one place, the bottom is about two hundred feet down.",
-   "zh": "盐矿再也没有重开。湖还在那里。<bookmark mark='a'/>它从前只有几米深。现在，有一处的湖底，在大约六十米以下。"
+   "en": "The mine is gone. The lake is still there. <bookmark mark='a'/>It used to be a few feet deep. Now, in one place, the bottom is about two hundred feet down.",
+   "zh": "盐矿没有了。湖还在那里。<bookmark mark='a'/>它从前只有几米深。现在，有一处的湖底，在大约六十米以下。"
   },
   "b499aa8b60b2": {
    "scene": "After",

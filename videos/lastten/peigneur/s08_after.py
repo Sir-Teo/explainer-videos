@@ -8,7 +8,7 @@ class After(StoryScene):
         self.mark("music:still")
         self.mark("water:on")
         self.wait(0.6)
-        with self.voiceover("The mine never opened again. The lake is still there. <bookmark mark='a'/>It used to be a few feet deep. Now, in one place, the bottom is about two hundred feet down.") as vo:
+        with self.voiceover("The mine is gone. The lake is still there. <bookmark mark='a'/>It used to be a few feet deep. Now, in one place, the bottom is about two hundred feet down.") as vo:
             vo.wait_until("a")
             t = shade(T("about 200 feet", "约60米", 56, BLUE, bold=True).move_to([3.4, 2.6, 0]), 0.5, 0.45)
             till(self, vo, when(vo, "about two hundred", "六十米") - 0.1)

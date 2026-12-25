@@ -10,7 +10,7 @@ class Cause(StoryScene):
 
         p = A.plan(8.8).move_to([0.9, -0.1, 0])
         at = p.get_center() * 0 + np.array([0.9, -0.1, 0]) + p.x_at
-        with self.voiceover("That same afternoon, officials met on the shore. Texaco gave them the position of its well, and they drew it on the salt company's own map of the mine. "
+        with self.voiceover("That same afternoon, Texaco gave the position of its well, and somebody drew it on the salt company's own map of the mine. "
                             "<bookmark mark='a'/>They marked it with an X. <bookmark mark='b'/>It fell just inside a part that had already been dug out.") as vo:
             self.play(FadeIn(p), run_time=0.7)
             lab = VGroup(T("the 1,300-foot level", "1300英尺（约400米）层", 32, INK, bold=True).move_to([1.2, 3.25, 0]), T("from above, schematic", "俯视图，示意", 22, FAINT).to_corner(DR, buff=0.35))
@@ -35,7 +35,7 @@ class Cause(StoryScene):
 
         cards = VGroup(*[A.corner(k) for k in ("roof", "drill", "both")]).arrange(RIGHT, buff=0.55).move_to([0, 0.55, 0])
         names = VGroup(*[T(e, z, 38, bold=True).next_to(c, DOWN, buff=0.35) for c, (e, z) in zip(cards, (("the mine", "矿井自身"), ("the drill", "钻井"), ("both", "两者都有")))])
-        with self.voiceover("They could not rule out the mine. Its own consultants had called the salt unstable. <bookmark mark='a'/>The roof may have begun to fail by itself, and caught the drill as it moved.") as vo:
+        with self.voiceover("They could not rule out the mine. Its own consultants had called the salt unstable. <bookmark mark='a'/>The roof may have begun to fail by itself.") as vo:
             quiet(cards[0])
             self.play(FadeIn(cards[0]), FadeIn(names[0]), run_time=0.6)
             vo.wait_until("a")
@@ -65,7 +65,7 @@ class Cause(StoryScene):
         self.sweep(run_time=0.6)
         self.mark("water:on")
         self.wait(0.6)
-        with self.voiceover("Nobody could go and look. The mine was full of water, and it still is. <bookmark mark='a'/>“It was not possible,” they wrote, “to determine the exact cause.”") as vo:
+        with self.voiceover("Nobody could go and look. The mine was full of water. <bookmark mark='a'/>“It was not possible,” they wrote, “to determine the exact cause.”") as vo:
             vo.wait_until("a")
             q = lines(("“it was not possible", "“无法确定"), ("to determine the exact cause", "这次淹井的"), ("of the inundation”", "确切原因”"), size=50, buff=0.18).move_to([1.7, 2.0, 0])
             self.play(FadeIn(shade(q, 0.6, 0.6)), run_time=0.8)

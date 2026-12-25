@@ -85,7 +85,7 @@ class Well(StoryScene):
         self.film(shots.rig_night, dissolve=0.9)
         self.mark("rigs:on")
         self.wait(0.5)
-        with self.voiceover("Texaco said afterwards that it had not been told about the mine shaft. <bookmark mark='a'/>The crews on the rig had drilled near other salt mines without trouble. "
+        with self.voiceover("Texaco said afterwards that it had not been told about the mine shaft. <bookmark mark='a'/>The crews on the rig had drilled near other salt mines before. "
                             "<bookmark mark='b'/>And nobody, the report says, had given them any sign that they might touch the salt here.") as vo:
             vo.wait_until("b")
             q = lines(("“they were given no indication", "“没有任何迹象告诉他们，"), ("that the salt dome might be", "钻井过程中"), ("contacted during the drilling”", "可能碰到盐丘”"), size=34, buff=0.12)

@@ -31,7 +31,7 @@ class Lake(StoryScene):
         self.film(shots.barges, dissolve=0.8)
         self.sweep(run_time=0.4)
         self.mark("hit:groan")
-        with self.voiceover("At about half past ten, the drilling platform goes in. <bookmark mark='a'/>By noon it has been followed by a string of barges, loaded with drill pipe, and by the crew's trailer.") as vo:
+        with self.voiceover("At about half past ten, the drilling platform goes in. <bookmark mark='a'/>By noon it has been followed by the barges, and by the crew's trailer house.") as vo:
             c = clock("10:30")
             self.play(FadeIn(c), run_time=0.4)
             vo.wait_until("a")

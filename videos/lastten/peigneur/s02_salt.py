@@ -70,7 +70,7 @@ class Salt(StoryScene):
             self.play(LaggedStart(*[FadeIn(x) for x in q], lag_ratio=0.5), run_time=2.2)
             self.play(q[-1].animate.set_color("#B4231C"), run_time=0.5)
         self.wait(1.0)
-        with self.voiceover("In January nineteen eighty, they marked a critical zone at the western end of the dome. <bookmark mark='a'/>The mine went on working.") as vo:
+        with self.voiceover("In January nineteen eighty, a critical zone was marked at the western end of the mine. <bookmark mark='a'/>The mine went on working.") as vo:
             self.play(FadeOut(VGroup(page, date, q)), run_time=0.4)
             p = A.plan(8.6).move_to([0.9, 0.15, 0])
             zone = D.smooth_path([(-3.6, 1.2), (-2.5, 2.4), (-1.0, 2.0), (-0.5, 0.2), (-0.8, -2.0), (-2.3, -2.8), (-3.6, -1.6)], closed=True).set_fill(RED, 0.30).set_stroke(RED, 6)
