@@ -142,16 +142,66 @@ def _shadow(x, y, z, smap, sb, slo, sres):
     return o
 
 
+@njit(cache=True)
+def _tops(z, w, n, rim):
+    """The highest thing in each block of ``n`` by ``n`` cells; ``rim``: say nothing of the outermost blocks, where two grids melt together."""
+    h, k = z.shape
+    a, b = (h - 2) // n + 1, (k - 2) // n + 1
+    out = np.empty((a, b))
+    for q in range(a):
+        for p in range(b):
+            m = 1e9 if rim > 0 and (q * n < rim or p * n < rim or (q + 1) * n > h - 1 - rim or (p + 1) * n > k - 1 - rim) else -1e9
+            for j in range(q * n, min(h, (q + 1) * n + 1)):
+                for i in range(p * n, min(k, (p + 1) * n + 1)):
+                    m = max(m, z[j, i], w[j, i])
+            out[q, p] = m
+    return out
+
+
+@njit(cache=True)
+def _cover(tops, n, g, f, m):
+    """Raise the coarse blocks to whatever the fine grid has in them, so that a block is never lower than what is drawn there."""
+    for q in range(f.shape[0]):
+        for p in range(f.shape[1]):
+            i, j = int((g[3] + (p + 0.5) * m * g[5] - g[0]) / (g[2] * n)), int((g[4] + (q + 0.5) * m * g[5] - g[1]) / (g[2] * n))
+            for jj in range(j - 1, j + 2):
+                for ii in range(i - 1, i + 2):
+                    if 0 <= jj < tops.shape[0] and 0 <= ii < tops.shape[1]:
+                        tops[jj, ii] = max(tops[jj, ii], f[q, p])
+
+
+@njit(cache=True, inline="always", fastmath=True)
+def _leap(tops, size, x0, y0, x, y, z, dx, dy, dz):
+    """How far a ray can go and be sure of touching nothing: to the block's far side, or down to the top of the highest thing in it."""
+    p, q = min(max(int(np.floor((x - x0) / size)), 0), tops.shape[1] - 1), min(max(int(np.floor((y - y0) / size)), 0), tops.shape[0] - 1)
+    over = z - tops[q, p]
+    if over <= 0:
+        return 0.0
+    d = 14000.0
+    if dx > 1e-9 and p < tops.shape[1] - 1:
+        d = min(d, (x0 + (p + 1) * size - x) / dx)
+    elif dx < -1e-9 and p > 0:
+        d = min(d, (x0 + p * size - x) / dx)
+    if dy > 1e-9 and q < tops.shape[0] - 1:
+        d = min(d, (y0 + (q + 1) * size - y) / dy)
+    elif dy < -1e-9 and q > 0:
+        d = min(d, (y0 + q * size - y) / dy)
+    if dz < 0:
+        d = min(d, over / -dz)
+    return max(0.0, d)
+
+
 def make_land(paint):
     """Compile the marcher for a film's ``paint(x, y, z, z0, up, foot, out)`` (``njit``): the colour of the ground at a point that stood at ``z0``
     before anything moved, with ``up`` the steepness (1 level, 0 a wall).  Returns ``view``."""
 
     @njit(parallel=True, fastmath=True)
-    def march(img, dep, mir, eye, basis, scale, sun, zen, hor, haze, glow, light, shade, high, high_z, see, cz, cw, fz, fw, c0, f0, g, top, waves, t,
+    def march(img, dep, mir, eye, basis, scale, sun, zen, hor, haze, glow, light, shade, high, high_z, see, cz, cw, fz, fw, c1, c2, f1, f2, c0, f0, g, top, waves, t,
               deep, mud, muddy, sw, streams, white, smap, sb, slo, sres, wet, seed):
         h, w = img.shape[0], img.shape[1]
         mh, mw = mir.shape[0], mir.shape[1]
         q0 = mw / w
+        fx1, fy1 = g[3] + g[5] * (fz.shape[1] - 1), g[4] + g[5] * (fz.shape[0] - 1)
         for j in prange(h):
             sk, col = np.zeros(3), np.zeros(3)
             v = (h / 2 - j - 0.5) / scale
@@ -175,8 +225,21 @@ def make_land(paint):
                         if gap < 0.0006 * s + 0.004:
                             hit = True
                             break
-                        last = s
-                        s += max(0.55 * gap, 0.0014 * s + 0.04)
+                        last, step = s, max(0.55 * gap, 0.0014 * s + 0.04)
+                        if g[3] < x < fx1 and g[4] < y < fy1:
+                            jump = _leap(f2, 32 * g[5], g[3], g[4], x, y, z, dx, dy, dz)
+                            if jump <= step:
+                                jump = _leap(f1, 8 * g[5], g[3], g[4], x, y, z, dx, dy, dz)
+                        else:
+                            jump = _leap(c2, 32 * g[2], g[0], g[1], x, y, z, dx, dy, dz)
+                            if jump <= step:
+                                jump = _leap(c1, 8 * g[2], g[0], g[1], x, y, z, dx, dy, dz)
+                        if jump > step:
+                            s += jump
+                            last = s                                                      # still clear of everything here
+                            s += 1e-3
+                        else:
+                            s += step
                         if s > far:
                             break
                 if not hit and dz < -1e-4 and s > far:
@@ -339,8 +402,13 @@ def make_land(paint):
         img, dep = np.zeros((h, w, 3), np.float32), np.zeros((h, w), np.float32)
         c, f, s = land.coarse, land.fine, flow.swirl
         g = np.array([c.x0, c.y0, c.step, f.x0, f.y0, f.step])
+        rim = int(30 / f.step) + 1
+        c1, c2, f1, f2 = _tops(c.z, c.w, 8, 0), _tops(c.z, c.w, 32, 0), _tops(f.z, f.w, 8, rim), _tops(f.z, f.w, 32, rim)
+        plain = _tops(f.z, f.w, 8, 0)
+        _cover(c1, 8, g, plain, 8)
+        _cover(c2, 32, g, plain, 8)
         sm = (shade.map, shade.basis, shade.lo, shade.res) if shade else (np.zeros((1, 1), np.float32), np.eye(3), np.zeros(3), 1.0)
-        march(img, dep, mir, eye, b, scale, sun, zen, hor, haze, glow, light, dark, float(sky.high), float(sky.high_z), float(sky.see), c.z, c.w, f.z, f.w, first.coarse.z,
+        march(img, dep, mir, eye, b, scale, sun, zen, hor, haze, glow, light, dark, float(sky.high), float(sky.high_z), float(sky.see), c.z, c.w, f.z, f.w, c1, c2, f1, f2, first.coarse.z,
               first.fine.z, g, float(land.top), _waves(flow.wind, flow.rough, seed, 14), float(t), np.asarray(flow.deep, float), np.asarray(flow.mud, float), float(flow.muddy),
               np.array([s.x, s.y, s.r, s.strength, s.rate, s.pull], float), np.array(flow.streams, float).reshape(-1, 6), float(flow.white), *sm, float(wet), seed)
         if mesh is not None:

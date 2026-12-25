@@ -83,3 +83,22 @@ def test_the_new_music_fits_the_time_it_is_given():
     for name in score_lake.PIECES:
         y = score.finished(name, 9.0)
         assert y.shape[1] == 2 and 9.0 <= len(y) / score.SR <= 12.1 and np.isfinite(y).all() and np.abs(y).max() < 0.5, name
+
+
+def test_a_leap_never_goes_through_the_ground():
+    from explainer.lastten import basin
+    rng = np.random.default_rng(4)
+    z = np.cumsum(rng.normal(0, 0.8, (90, 90)), 0) * 0.5
+    w = np.full_like(z, 0.5)
+    tops = basin._tops(z, w, 8, 0)
+    g = basin.Grid(z, w, -100.0, -50.0, 2.0)
+    for _ in range(300):
+        x, y, h = rng.uniform(-95, 70), rng.uniform(-45, 120), rng.uniform(0, 25)
+        d = rng.normal(size=3) * (1, 1, 0.4)
+        d /= np.linalg.norm(d)
+        far = min(basin._leap(tops, 16.0, g.x0, g.y0, x, y, h, *d), 60.0)
+        s = np.linspace(0, far, 40)
+        px, py = x + s * d[0], y + s * d[1]
+        inside = (px > g.x0) & (px < g.x0 + 178) & (py > g.y0) & (py < g.y0 + 178)
+        if far > 0:
+            assert (h + s * d[2] - np.maximum(g.at(px, py), g.at(px, py, "w")))[inside].min() > -1e-6
