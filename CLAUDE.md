@@ -195,12 +195,12 @@ Manim videos with local neural narration. See README.md for layout and build com
   and the instruments. It calls Agora (`explainer/economics/agora/`) for theory already built there.
 - *The Last Ten Minutes* (`videos/lastten/`): not a course. Stand-alone 10–18 minute films, each one true disaster or near miss, in English and
   Chinese; no labs, problems or course table, and it is not on the course site. The season and the standard are `videos/lastten/README.md`
-  (every fact from the inquiry's report or listed with its source in the film's README; reconstructions labelled). Built: `gimli`, `vasa`. Shared code in
-  `explainer/lastten/` (tested in `tests/lastten/`): `render3d.py`, `airliner.py`, `sea.py` (water with reflections) and `ship.py` (the Vasa; paints in `paint_ship.py`, `paint_town.py`, `brush.py`; what numba compiles is kept in `.cache/numba/` under a hash of these sources; a film's `shots.py` lists the modules it draws with in `DRAWN_WITH`) (numpy and numba 3D frames; a film's `shots.py` holds functions
+  (every fact from the inquiry's report or listed with its source in the film's README; reconstructions labelled). Built: `gimli`, `vasa`, `peigneur`. Shared code in
+  `explainer/lastten/` (tested in `tests/lastten/`): `render3d.py`, `airliner.py`, `basin.py` (land and water as height maps: a lake that turns, sinks and drains), `saltmine.py` (a room-and-pillar mine, its lamps and flood), `sea.py` (water with reflections) and `ship.py` (the Vasa; paints in `paint_ship.py`, `paint_town.py`, `brush.py`; what numba compiles is kept in `.cache/numba/` under a hash of these sources; a film's `shots.py` lists the modules it draws with in `DRAWN_WITH`) (numpy and numba 3D frames; a film's `shots.py` holds functions
   `shot(t, w, h)`, its `world.py` the places), `kit.py` (`StoryScene`: `self.film(shot)` plays a shot behind the drawing, `self.hush(shot=)`
   lets it go dark and out of focus behind a drawn page, `self.chapter(n, en, zh, shot=)` lays a chapter's name over its first shot,
   `self.creep()` moves the drawn camera slowly, `T(en, zh, size)` sets a line in the film's language, `slate`, `dim`, `sweep`), `draw.py` (gauges, breakers, a cockpit, tanks, maps) and `score.py` (music and
-  noises placed by `self.mark("music:glide")`, `"engine:off"`, `"hit:bong"`). Rendered shots are cached in `.cache/lastten/` by the source of the
+  noises placed by `self.mark("music:glide")`, `"engine:off"`, `"hit:bong"`; a film's own pieces may live in a module like `score_lake.py`, which hands them over with `score._take_in`). Rendered shots are cached in `.cache/lastten/` by the source of the
   shots, so the two languages share them; build one language after the other. `python -m videos.lastten.gimli.thumbnail` draws the
   thumbnails, and `youtube.md` in the film's folder has the titles and descriptions. Chinese narration is written in the film's `zh_lines.py` and kept in `narration_zh.json`.
   `python tools/lastten_walk.py gimli [--lang zh]` saves a still at every spoken cue in under a minute; look at it before a build.
