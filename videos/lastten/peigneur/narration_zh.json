@@ -1,0 +1,285 @@
+{
+ "title": "最后十分钟：佩尼尔湖",
+ "chapters": {
+  "Hook": "星期四早晨，佩尼尔湖",
+  "Salt": "一、小岛下面",
+  "Well": "二、二十号井",
+  "Stuck": "三、四点四十分",
+  "Drums": "四、油桶",
+  "Lake": "五、湖",
+  "Cause": "六、是谁干的？",
+  "After": "七、一张图"
+ },
+ "lines": {
+  "824c1b020e5b": {
+   "scene": "Hook",
+   "en": "Louisiana, the twentieth of November, nineteen eighty. It is just after dawn, on a wide and shallow lake. <bookmark mark='a'/>And an oil rig is starting to lean.",
+   "zh": "一九八零年十一月二十日，美国路易斯安那州。天刚亮，湖面很宽，水很浅。<bookmark mark='a'/>湖上的一座钻井架，正在慢慢倾斜。"
+  },
+  "ea5247c93286": {
+   "scene": "Hook",
+   "en": "At twenty-five past seven, two supervisors from the oil company watch it go over.",
+   "zh": "七点二十五分，石油公司的两位主管，眼看着它倒了下去。"
+  },
+  "d0fef5066ac0": {
+   "scene": "Hook",
+   "en": "The water here is less than eleven feet deep. <bookmark mark='a'/>A tower that falls into it should be lying there, with most of it in the air. <bookmark mark='b'/>It is gone.",
+   "zh": "这里的水，不到三米四深。<bookmark mark='a'/>一座铁塔倒进去，应该就躺在那儿，大半截还露在外面。<bookmark mark='b'/>可是，它不见了。"
+  },
+  "fae6d8672925": {
+   "scene": "Hook",
+   "en": "Within hours the whole lake will follow it down. <bookmark mark='a'/>A thousand acres of water. Barges, trees, and the ground the trees stood on.",
+   "zh": "几个小时之内，整个湖都会跟着它下去。<bookmark mark='a'/>四平方公里的水面，还有驳船，还有树，还有树脚下的地。"
+  },
+  "211efaa7be58": {
+   "scene": "Hook",
+   "en": "Where does it all go? <bookmark mark='a'/>Under the lake there is a salt mine. This morning, fifty-one people are inside it.",
+   "zh": "它们都到哪儿去了？<bookmark mark='a'/>湖的下面，有一座盐矿。这天早上，有五十一个人在矿里。"
+  },
+  "95f99ce5d8ae": {
+   "scene": "Salt",
+   "en": "Beside the lake is Jefferson Island. It is not an island in the sea. It is a low hill in flat country, with old oaks and gardens on it. <bookmark mark='a'/>The hill is there because of what is under it.",
+   "zh": "湖边是杰斐逊岛。它并不是海里的岛，而是平原上一座矮矮的小山，长着老橡树，还有花园。<bookmark mark='a'/>这里会有一座小山，是因为它下面的东西。"
+  },
+  "41474244cbbd": {
+   "scene": "Salt",
+   "en": "Salt. A plug of it, thousands of feet tall, has pushed up through the ground. <bookmark mark='a'/>The Diamond Crystal Salt Company digs it out, <bookmark mark='b'/>on levels a thousand, <bookmark mark='c'/>thirteen hundred, <bookmark mark='d'/>and fifteen hundred feet down.",
+   "zh": "盐。一根巨大的盐柱，有上千米高，从地底下顶了上来。<bookmark mark='a'/>钻石水晶盐业公司在这里采盐。<bookmark mark='b'/>一层在地下三百米，<bookmark mark='c'/>一层在四百米，<bookmark mark='d'/>最深的一层，大约四百六十米。"
+  },
+  "7a574cc99596": {
+   "scene": "Salt",
+   "en": "And over the far end of the mine lies the lake. <bookmark mark='a'/>This drawing is to scale. That thin blue line is all the water there is.",
+   "zh": "而矿井远端的上方，就是那个湖。<bookmark mark='a'/>这张图是按比例画的。那条细细的蓝线，就是湖里全部的水。"
+  },
+  "e31bcd97a760": {
+   "scene": "Salt",
+   "en": "On the lowest level the rooms are a hundred and sixty feet wide and seventy-five feet high. <bookmark mark='a'/>Between them, the miners leave thick pillars of salt, to hold up everything above.",
+   "zh": "最下面一层的矿房，宽将近五十米，高二十多米。<bookmark mark='a'/>矿房之间，矿工留下粗大的盐柱，撑住上面的一切。"
+  },
+  "9b313d6bc7fc": {
+   "scene": "Salt",
+   "en": "In nineteen seventy-one, engineers whom the company had hired wrote it a letter. <bookmark mark='a'/>The salt above the thirteen-hundred-foot level, they said, was not stable.",
+   "zh": "一九七一年，公司请来的工程师，写了一封信。<bookmark mark='a'/>信上说，四百米那一层以上的盐，是不稳定的。"
+  },
+  "d67e87f93e0a": {
+   "scene": "Salt",
+   "en": "In January nineteen eighty, they marked a critical zone at the western end of the dome. <bookmark mark='a'/>The mine went on working.",
+   "zh": "一九八零年一月，他们在盐丘的西端，划出了一块危险区。<bookmark mark='a'/>矿井照常开工。"
+  },
+  "6008162af9b1": {
+   "scene": "Well",
+   "en": "Texaco had a lease to look for oil under the lake. Oil often gathers against the side of a salt dome. <bookmark mark='a'/>So well number twenty would go down beside the salt, <bookmark mark='b'/>never closer to it than fifty feet.",
+   "zh": "德士古公司租下了这个湖，要在湖底找石油。石油常常聚在盐丘的边上。<bookmark mark='a'/>所以，二十号井要贴着盐丘往下打，<bookmark mark='b'/>但离盐最近的地方，也要有十五米。"
+  },
+  "a18b582a7133": {
+   "scene": "Well",
+   "en": "To do that, you have to know where the salt is. Texaco's map of the dome had one line for every thousand feet of depth. <bookmark mark='a'/>Above the first line, it said nothing at all.",
+   "zh": "要做到这一点，就得知道盐在哪里。德士古手里的盐丘图，每三百米深，才画一条线。<bookmark mark='a'/>第一条线以上，图上什么也没有。"
+  },
+  "cfe615197563": {
+   "scene": "Well",
+   "en": "The well needed a permit, and the salt company did object. <bookmark mark='a'/>It was worried about silt, in the channel that its barges used.",
+   "zh": "打井要先拿到许可。盐业公司确实提出了异议。<bookmark mark='a'/>他们担心的是淤泥，怕它堵住自家驳船走的航道。"
+  },
+  "5b03c9e4bb11": {
+   "scene": "Well",
+   "en": "Texaco said afterwards that it had not been told about the mine shaft. <bookmark mark='a'/>The crews on the rig had drilled near other salt mines without trouble. <bookmark mark='b'/>And nobody, the report says, had given them any sign that they might touch the salt here.",
+   "zh": "德士古事后说，没有人告诉过他们，那里有矿井。<bookmark mark='a'/>井队的人，以前也在别的盐矿附近打过井，从没出过事。<bookmark mark='b'/>报告说，没有任何迹象告诉他们，这一次可能会碰到盐。"
+  },
+  "fbdb9266d87c": {
+   "scene": "Well",
+   "en": "On Tuesday the eighteenth of November, at six in the evening, they started down. <bookmark mark='a'/>The hole was less than fifteen inches wide.",
+   "zh": "十一月十八日，星期二，傍晚六点，他们开钻了。<bookmark mark='a'/>这个洞，直径还不到四十厘米。"
+  },
+  "1b0c28a3c54b": {
+   "scene": "Stuck",
+   "en": "Thursday, twenty to five in the morning. High on the derrick, someone whistles to the driller. <bookmark mark='a'/>The pipe is stuck, more than twelve hundred feet down.",
+   "zh": "星期四，凌晨四点四十分。井架高处，有人朝司钻吹了一声口哨。<bookmark mark='a'/>钻杆卡住了，卡在三百七十多米深的地方。"
+  },
+  "fe92d00fbd97": {
+   "scene": "Stuck",
+   "en": "Something else is wrong. When you drill, you pump mud down the pipe, and it comes back up around the outside. <bookmark mark='a'/>Now the mud goes down, <bookmark mark='b'/>and it does not come back.",
+   "zh": "还有一件事不对劲。钻井的时候，要把泥浆从钻杆里压下去，它再从外面一圈返上来。<bookmark mark='a'/>现在，泥浆下去了，<bookmark mark='b'/>却没有回来。"
+  },
+  "37f554403ff0": {
+   "scene": "Stuck",
+   "en": "They pull. The pipe itself weighs seventy-eight thousand pounds. <bookmark mark='a'/>The needle swings past two hundred thousand. They let the line go slack, and it drops. <bookmark mark='b'/>And then, while nobody is pulling, it starts to climb again.",
+   "zh": "他们往上拉。钻杆自己，重三十五吨。<bookmark mark='a'/>指针一下子冲过了九十吨。他们放松钢绳，指针又落了下来。<bookmark mark='b'/>接着，没有人在拉，它却自己又往上爬。"
+  },
+  "b2892c20f63e": {
+   "scene": "Stuck",
+   "en": "At a quarter to six a fresh crew comes on. From under the rig they hear popping sounds. <bookmark mark='a'/>The needle passes four hundred thousand.",
+   "zh": "五点四十五分，换班的人来了。他们听见钻台底下，传来噼啪的响声。<bookmark mark='a'/>指针冲过了一百八十吨。"
+  },
+  "9c8c38b79be2": {
+   "scene": "Stuck",
+   "en": "And the platform begins to lean. That can happen: a few piles sink, and somebody comes and levels it. <bookmark mark='a'/>But the foreman thinks this is far worse. <bookmark mark='b'/>The barges are cut loose, a tug pulls them clear, and everybody gets off.",
+   "zh": "平台开始歪了。这种事以前也有过：几根桩子下沉，找人来垫平就行。<bookmark mark='a'/>可是工头觉得，这一回严重得多。<bookmark mark='b'/>驳船的缆绳被砍断，拖船把它们拉开，所有人都撤了下来。"
+  },
+  "7eed6fc6cee4": {
+   "scene": "Stuck",
+   "en": "On the shore, just before seven, the day shift goes down the mine. Forty-eight miners, and three visitors from the university. <bookmark mark='a'/>The report records no warning from the rig.",
+   "zh": "岸上，快到七点的时候，白班的人下井了。四十八名矿工，还有大学来的三位访客。<bookmark mark='a'/>报告里，没有钻井那边发出过警告的记录。"
+  },
+  "a58de0b2d27f": {
+   "scene": "Stuck",
+   "en": "Twenty-five minutes later, the rig is gone.",
+   "zh": "二十五分钟以后，井架没了。"
+  },
+  "70ba365ee8be": {
+   "scene": "Drums",
+   "en": "Thirteen hundred feet down, the master electrician, Junius Gaddison, is checking the supplies of wire. <bookmark mark='a'/>There is a banging noise.",
+   "zh": "地下四百米，电工领班朱尼厄斯·加迪森，正在清点电线。<bookmark mark='a'/>他听见，有什么东西在咣咣地响。"
+  },
+  "d432e1581cd4": {
+   "scene": "Drums",
+   "en": "It is fuel drums, knocking against each other. They are afloat. <bookmark mark='a'/>A stream of muddy water, more than two feet deep, is coming towards the station.",
+   "zh": "是油桶，在互相碰撞。它们漂起来了。<bookmark mark='a'/>一股泥水，有六十多厘米深，正朝着井口这边涌过来。"
+  },
+  "a10e230b7a4b": {
+   "scene": "Drums",
+   "en": "Most of the others are two hundred feet below, on the lowest level. They would never hear a shout. <bookmark mark='a'/>So Gaddison goes to the switch that feeds their lights.",
+   "zh": "其他人大多在更下面，还要再深六十米，喊是听不见的。<bookmark mark='a'/>于是，加迪森走向一个开关，下面那一层的电，就从这里走。"
+  },
+  "cc3a70e8f633": {
+   "scene": "Drums",
+   "en": "Off and on, three times. <bookmark mark='a'/>Everyone in the mine knows what that means. Get out. <bookmark mark='b'/>They had gone over the plan at a safety meeting, three days before.",
+   "zh": "关掉，再打开，一共三次。<bookmark mark='a'/>矿里每个人都知道这是什么意思：马上撤离。<bookmark mark='b'/>就在三天前的安全会上，他们刚把撤离方案过了一遍。"
+  },
+  "c3c0ddefd1f8": {
+   "scene": "Drums",
+   "en": "But four men are working far out, where the signal does not reach them. <bookmark mark='a'/>The maintenance foreman, Randy La Salle, takes a truck, drives into the dark to look for them, <bookmark mark='b'/>and finds them.",
+   "zh": "可是有四个人，在很远的地方干活，看不到这个信号。<bookmark mark='a'/>维修工头兰迪·拉萨尔开上一辆卡车，钻进黑暗里去找他们。<bookmark mark='b'/>找到了。"
+  },
+  "59aa5a934f8e": {
+   "scene": "Drums",
+   "en": "Gaddison and eight others go up in the cage. They are standing ankle-deep in muddy water.",
+   "zh": "加迪森和另外八个人，坐罐笼上去了。他们站着的地方，泥水已经没过脚踝。"
+  },
+  "ae37100b088a": {
+   "scene": "Drums",
+   "en": "Wilfred Johnson, who is in charge of that level, goes the other way, to find out where the water is coming from. <bookmark mark='a'/>The current is too strong.",
+   "zh": "这一层的负责人，威尔弗雷德·约翰逊，却往反方向走，想弄清水是从哪儿来的。<bookmark mark='a'/>水流太急了，过不去。"
+  },
+  "a02b9d25885e": {
+   "scene": "Drums",
+   "en": "Now there is a flooded level between the men at the bottom and the way out. <bookmark mark='a'/>So they go past it, up to the thousand-foot level, and wait there for the cage.",
+   "zh": "这时候，最下面的人要出去，中间隔着一层水。<bookmark mark='a'/>他们就绕过这一层，一直上到三百米的那一层，在那里等罐笼。"
+  },
+  "ed5980c30064": {
+   "scene": "Drums",
+   "en": "Between twenty to nine and nine o'clock, the cage makes four trips. <bookmark mark='a'/>Fifty-one people went down that morning. <bookmark mark='b'/>Fifty-one come up.",
+   "zh": "八点四十分到九点，罐笼一共跑了四趟。<bookmark mark='a'/>那天早上，下去了五十一个人。<bookmark mark='b'/>上来了，五十一个人。"
+  },
+  "7f0313ccefc8": {
+   "scene": "Drums",
+   "en": "Nobody is hurt. <bookmark mark='a'/>Everyone, the investigators wrote, had done exactly what they should have done.",
+   "zh": "没有人受伤。<bookmark mark='a'/>调查人员写道，每一个人，都做到了应该做的一切。"
+  },
+  "62c93a36e662": {
+   "scene": "Lake",
+   "en": "Out on the water that morning, Leonce Viator is fishing with a nephew, Timmy Dore. <bookmark mark='a'/>And the lake has begun to turn.",
+   "zh": "那天早上，利昂斯·维亚托和外甥蒂米·多尔，正在湖上钓鱼。<bookmark mark='a'/>湖水，开始打转了。"
+  },
+  "4005b6380e4a": {
+   "scene": "Lake",
+   "en": "“I thought it was the world coming to an end,” said Viator. <bookmark mark='a'/>They reached the bank. Behind them, a tree went into the swirling water.",
+   "zh": "“我还以为，世界末日到了。”维亚托说。<bookmark mark='a'/>他们逃到了岸边。身后，一棵树被卷进了旋转的水里。"
+  },
+  "dd482080bd1c": {
+   "scene": "Lake",
+   "en": "The whirlpool grows until it is a quarter of a mile across.",
+   "zh": "漩涡越来越大，最后，横宽有四百米。"
+  },
+  "937715f8ead2": {
+   "scene": "Lake",
+   "en": "At about half past ten, the drilling platform goes in. <bookmark mark='a'/>By noon it has been followed by a string of barges, loaded with drill pipe, and by the crew's trailer.",
+   "zh": "大约十点半，钻井平台被吞了进去。<bookmark mark='a'/>到中午，装着钻杆的一串驳船，还有井队住的拖车屋，也跟着下去了。"
+  },
+  "8bcc83b5ddf0": {
+   "scene": "Lake",
+   "en": "Then the shore begins to go. <bookmark mark='a'/>Sixty-five acres of it slide down below the level of the lake: oaks, greenhouses, gardens, <bookmark mark='b'/>and the home of the family who owned them.",
+   "zh": "接着，湖岸也开始塌了。<bookmark mark='a'/>二十六公顷的土地，滑到了湖面以下。橡树，温室，花园，<bookmark mark='b'/>还有花园主人一家的房子。"
+  },
+  "91bbbb6274e3": {
+   "scene": "Lake",
+   "en": "It takes about three hours. <bookmark mark='a'/>And then there is no lake.",
+   "zh": "前后大约三个小时。<bookmark mark='a'/>然后，湖没有了。"
+  },
+  "b52c662ef8bb": {
+   "scene": "Lake",
+   "en": "The water going in pushes the air out. <bookmark mark='a'/>At about one o'clock, the mine's air shaft throws mud and water into the sky.",
+   "zh": "水灌进去，空气就被挤了出来。<bookmark mark='a'/>大约下午一点，矿井的风井，把泥和水喷上了天。"
+  },
+  "91f0f3be354b": {
+   "scene": "Lake",
+   "en": "Now it runs the other way. About thirty shrimp boats are left lying on the bottom.",
+   "zh": "现在，它倒着流了。大约三十条捕虾船，搁在了河底。"
+  },
+  "e711cb3416dd": {
+   "scene": "Lake",
+   "en": "At the edge of the crater, the canal has become a waterfall. <bookmark mark='a'/>For two days, the sea runs in from the Gulf of Mexico.",
+   "zh": "在大坑的边上，运河变成了瀑布。<bookmark mark='a'/>整整两天，墨西哥湾的海水往里灌。"
+  },
+  "3e5bf163c046": {
+   "scene": "Lake",
+   "en": "The lake fills up again. <bookmark mark='a'/>And one after another, some of the barges come back.",
+   "zh": "湖，又满了。<bookmark mark='a'/>有几条驳船，一条接一条，自己浮了上来。"
+  },
+  "c924a771a92e": {
+   "scene": "Lake",
+   "en": "The lake used to drain through a canal, down towards the Gulf of Mexico.",
+   "zh": "原来，湖水顺着一条运河，流向墨西哥湾。"
+  },
+  "34e5d42e88b8": {
+   "scene": "Cause",
+   "en": "That same afternoon, officials met on the shore. Texaco gave them the position of its well, and they drew it on the salt company's own map of the mine. <bookmark mark='a'/>They marked it with an X. <bookmark mark='b'/>It fell just inside a part that had already been dug out.",
+   "zh": "就在那天下午，官员们在岸边开了会。德士古交出了油井的位置，他们把它画到了盐矿自己的图上。<bookmark mark='a'/>画了一个叉。<bookmark mark='b'/>它刚好落在，一块已经采空的地方。"
+  },
+  "52c90e7b1df4": {
+   "scene": "Cause",
+   "en": "So the drill went through the roof, and the lake went through the hole. That is how the story is usually told. <bookmark mark='a'/>The investigators did not say that.",
+   "zh": "这么说，是钻头打穿了矿顶，湖水从洞里灌了下去。人们通常都是这么讲的。<bookmark mark='a'/>可是调查人员，没有这么说。"
+  },
+  "63eb71e165a1": {
+   "scene": "Cause",
+   "en": "They could not rule out the mine. Its own consultants had called the salt unstable. <bookmark mark='a'/>The roof may have begun to fail by itself, and caught the drill as it moved.",
+   "zh": "他们说，不能排除是矿井自己出了问题。公司请的工程师，早就说过盐层不稳定。<bookmark mark='a'/>也许是矿顶自己先塌了，塌的时候，把钻杆夹住了。"
+  },
+  "afe2a6eb1f0c": {
+   "scene": "Cause",
+   "en": "They could not ignore the drill. If the X was in the right place, it was there. <bookmark mark='a'/>And it need not even have broken through. Coming close might have been enough.",
+   "zh": "他们也说，不能忽视钻井。要是那个叉画对了，钻头就在那里。<bookmark mark='a'/>它甚至不需要打穿矿顶，靠得很近，也许就够了。"
+  },
+  "06a5da4b0dcb": {
+   "scene": "Cause",
+   "en": "Or it was both: a weak roof, with a drill beside it.",
+   "zh": "又或者，两样都有：矿顶本来就弱，旁边，又来了一根钻杆。"
+  },
+  "1ae05481430c": {
+   "scene": "Cause",
+   "en": "Nobody could go and look. The mine was full of water, and it still is. <bookmark mark='a'/>“It was not possible,” they wrote, “to determine the exact cause.”",
+   "zh": "没有人能下去看。矿里灌满了水，到今天也是。<bookmark mark='a'/>他们写道：无法确定这次淹井的确切原因。"
+  },
+  "2a556090d9ec": {
+   "scene": "Cause",
+   "en": "In nineteen eighty-three the companies settled out of court. Texaco and its drilling contractor paid the salt company thirty-two million dollars. <bookmark mark='a'/>The contractor's lawyer still said that a number of experts had concluded the well did not drill into the mine. <bookmark mark='b'/>The lawsuits brought by the miners had not been settled.",
+   "zh": "一九八三年，几家公司在庭外和解。德士古和它的钻井承包商，赔给盐业公司三千二百万美元。<bookmark mark='a'/>承包商的律师仍然说，有好几位专家认为，这口井并没有钻进盐矿。<bookmark mark='b'/>而矿工们提起的诉讼，还没有结果。"
+  },
+  "a9eda2db8938": {
+   "scene": "After",
+   "en": "The mine never opened again. The lake is still there. <bookmark mark='a'/>It used to be a few feet deep. Now, in one place, the bottom is about two hundred feet down.",
+   "zh": "盐矿再也没有重开。湖还在那里。<bookmark mark='a'/>它从前只有几米深。现在，有一处的湖底，在大约六十米以下。"
+  },
+  "b499aa8b60b2": {
+   "scene": "After",
+   "en": "The investigators made nine recommendations. This is the first. <bookmark mark='a'/>The people who want to drill and the people who mine should sit down together, <bookmark mark='b'/>and draw one map, that shows the hole and the mine.",
+   "zh": "调查人员提了九条建议。这是第一条：<bookmark mark='a'/>想打井的人，和采矿的人，应该坐到一起，<bookmark mark='b'/>画一张图，把井和矿都画在上面。"
+  },
+  "5a8516bda8e5": {
+   "scene": "After",
+   "en": "There was a map like that at Lake Peigneur. <bookmark mark='a'/>It was drawn on the afternoon of the twentieth of November. <bookmark mark='b'/>The lake was already gone.",
+   "zh": "佩尼尔湖，其实有过这样一张图。<bookmark mark='a'/>它画于十一月二十日的下午。<bookmark mark='b'/>那时候，湖已经没有了。"
+  }
+ }
+}

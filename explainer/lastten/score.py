@@ -19,7 +19,10 @@ The second film, *Vasa* (1628), has its own pieces, noises and sounds, in lute, 
   the inside of the water.
 * ``hit:gun`` ``gust`` ``bell`` ``feet`` ``timber`` ``loose`` ``quill`` ``axe`` ``bubbles`` ``hammer`` ``thud``.
 
-``python -m explainer.lastten.score`` writes them all to ``renders/score_vasa/`` with a sheet of spectrograms.
+The third, *Lake Peigneur* (1980), has its sounds in ``score_lake``.
+
+``python -m explainer.lastten.score`` writes Vasa's to ``renders/score_vasa/`` with a sheet of spectrograms, and with the word ``lake`` the
+third film's to ``renders/score_lake/``.
 """
 
 from __future__ import annotations
@@ -1682,6 +1685,19 @@ NEW_HITS = {"gun": (_salute, -30.0), "thud": (thud, -28.0), "gust": (gust, -27.0
 HITS.update(NEW_HITS)
 
 
+# --------------------------------------------------------------------------------------------------- the third film's sounds
+MADE_TO_TIME, VERSIONS, LATER_NOISES = set(NEW_PIECES), {}, []       # VERSIONS: under which version a later film's sounds are kept, by name
+
+
+def _take_in(film, version: str):
+    """Add a later film's own tables of pieces, noises and single sounds."""
+    PIECES.update(film.PIECES)
+    HITS.update(film.HITS)
+    MADE_TO_TIME.update(film.PIECES)
+    LATER_NOISES.extend(film.NOISES)
+    VERSIONS.update({f"music:{n}": version for n in film.PIECES} | {n: version for n, _, _ in film.NOISES} | {f"hit:{n}": version for n in film.HITS})
+
+
 # --------------------------------------------------------------------------------------------------------------- cues
 def cues(timeline, cache: Path) -> list[dict]:
     """The whole film's sound as music-stem cues, from the marks its scenes left."""
@@ -1706,12 +1722,12 @@ def cues(timeline, cache: Path) -> list[dict]:
         if n in PIECES and u - t > 1:
             make, level = PIECES[n]
             sec = round(u - t, 1)
-            if n in NEW_PIECES:
-                cue(f"{n} {sec}", lambda: _at(make(sec), level), t, VASA)
+            if n in MADE_TO_TIME:
+                cue(f"{n} {sec}", lambda: _at(make(sec), level), t, VERSIONS.get(f"music:{n}", VASA))
                 continue
             cue(f"{n} {sec}", lambda: _at(_fade(_room(make(sec + 1.5)[: int((sec + 1.5) * SR)], 0.30)[: int((sec + 2.5) * SR)], 1.2, 3.0), level), t)
 
-    for kind, make, level in (("engine", engine, ENGINE_LUFS), ("wind", wind, WIND_LUFS), ("crickets", crickets, FIELD_LUFS), *NEW_NOISES):
+    for kind, make, level in (("engine", engine, ENGINE_LUFS), ("wind", wind, WIND_LUFS), ("crickets", crickets, FIELD_LUFS), *NEW_NOISES, *LATER_NOISES):
         on = None
         for t, n in marks + [(end, f"{kind}:off")]:
             if n == f"{kind}:on" and on is None:
@@ -1721,7 +1737,7 @@ def cues(timeline, cache: Path) -> list[dict]:
                 half = kind == "engine" and any(m == "engine:one" and abs(u - on) < 0.01 for u, m in marks)
                 if sec > 0.5:
                     lv = level - (3.0 if half else 0.0)
-                    cue(f"{kind} {sec} {half}", lambda: _at(_fade(make(sec), 0.12 if half else 1.0, 0.12 if kind == "engine" else 1.5), lv), on, VASA if make in NEW_MAKERS else VERSION)
+                    cue(f"{kind} {sec} {half}", lambda: _at(_fade(make(sec), 0.12 if half else 1.0, 0.12 if kind == "engine" else 1.5), lv), on, VERSIONS.get(kind, VASA if make in NEW_MAKERS else VERSION))
                 if kind == "engine" and t < end:
                     cue(f"spin {n[-3:]}", lambda: _at(spin_down(), level + 1.0), t - 0.1)
                 on = t if n == "engine:one" else None
@@ -1730,7 +1746,7 @@ def cues(timeline, cache: Path) -> list[dict]:
         what = "low" if n == "card" else n.split(":")[1] if n.startswith("hit:") else None
         if what in HITS:
             make, level = HITS[what]
-            cue(f"hit {what}", lambda: _at(_two(make()), level, 0.6), t, VASA if what in NEW_HITS else VERSION)
+            cue(f"hit {what}", lambda: _at(_two(make()), level, 0.6), t, VERSIONS.get(f"hit:{what}", VASA if what in NEW_HITS else VERSION))
     return out
 
 
@@ -1761,12 +1777,12 @@ def _picture(y: np.ndarray, w: int = 620, h: int = 220) -> np.ndarray:
     return (255 * (1 - np.vstack([img, np.zeros((2, w)), low]))).astype(np.uint8)
 
 
-def show(folder="renders/score_vasa", sec: float = 20.0) -> Path:
-    """Twenty seconds of every piece and noise of the second film and each of its sounds as WAV files, and one sheet of their spectrograms."""
+def show(folder="renders/score_vasa", sec: float = 20.0, pieces=NEW_PIECES, noises=NEW_NOISES, hits=NEW_HITS) -> Path:
+    """Twenty seconds of every piece and noise of a film and each of its sounds as WAV files, and one sheet of their spectrograms."""
     from PIL import Image, ImageDraw, ImageFont
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    clips = [(n, finished(n, sec)) for n in NEW_PIECES] + [(n, _at(_fade(make(sec), 1.0, 1.5), lv)) for n, make, lv in NEW_NOISES] + [(n, _at(_two(make()), lv, 0.6)) for n, (make, lv) in NEW_HITS.items()]
+    clips = [(n, finished(n, sec)) for n in pieces] + [(n, _at(_fade(make(sec), 1.0, 1.5), lv)) for n, make, lv in noises] + [(n, _at(_two(make()), lv, 0.6)) for n, (make, lv) in hits.items()]
     import soundfile
     tiles, font = [], ImageFont.load_default(17)
     for n, y in clips:
@@ -1782,5 +1798,10 @@ def show(folder="renders/score_vasa", sec: float = 20.0) -> Path:
     return folder / "sheet.png"
 
 
-if __name__ == "__main__":
-    print(show())
+if __name__ != "__main__":
+    from explainer.lastten import score_lake  # noqa: F401  (it hands its tables to _take_in)
+else:
+    import sys
+
+    from explainer.lastten import score, score_lake
+    print(score.show("renders/score_lake", 20.0, score_lake.PIECES, score_lake.NOISES, score_lake.HITS) if "lake" in sys.argv else score.show())
