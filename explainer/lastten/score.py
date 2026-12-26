@@ -1799,9 +1799,9 @@ def show(folder="renders/score_vasa", sec: float = 20.0, pieces=NEW_PIECES, nois
 
 
 if __name__ != "__main__":
-    from explainer.lastten import score_lake  # noqa: F401  (it hands its tables to _take_in)
+    from explainer.lastten import score_lake, score_molasses  # noqa: F401  (they hand their tables to _take_in)
 else:
     import sys
 
-    from explainer.lastten import score, score_lake
-    print(score.show("renders/score_lake", 20.0, score_lake.PIECES, score_lake.NOISES, score_lake.HITS) if "lake" in sys.argv else score.show())
+    from explainer.lastten import score, score_lake, score_molasses
+    print(score.show("renders/score_molasses", 20.0, score_molasses.PIECES, score_molasses.NOISES, score_molasses.HITS) if "molasses" in sys.argv else score.show("renders/score_lake", 20.0, score_lake.PIECES, score_lake.NOISES, score_lake.HITS) if "lake" in sys.argv else score.show())

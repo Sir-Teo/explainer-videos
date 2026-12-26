@@ -1,0 +1,80 @@
+from videos.lastten.molasses.common import *
+
+
+class Sum(StoryScene):
+    def construct(self):
+        self.mark("music:none")
+        self.chapter("3", "The sum", "一道算术题")
+        self.mark("music:load")
+        k = A.Tank(5.0, A.SYRUP, (-4.1, -1.9))
+        k.deep.set_value(C.DEEP)
+        k.inside.clear_updaters()
+        with self.voiceover("Was the tank strong enough? Nobody had to guess. It is one short sum. <bookmark mark='a'/>Cut a ring from the bottom of the wall, one foot high, and look at it from above.") as vo:
+            self.play(FadeIn(k), run_time=0.6)
+            vo.wait_until("a")
+            cut = Rectangle(width=5.16, height=k.u * 1.6, color=AMBER, stroke_width=6).move_to([-4.1, k.y(0.8), 0])
+            self.play(Create(cut), run_time=0.6)
+            r = A.Ring(1.9).move_to([3.2, 0.4, 0])
+            self.play(FadeIn(VGroup(r.syrup, r.halves), shift=RIGHT * 0.5), run_time=0.7)
+        self.wait(0.3)
+        with self.voiceover("The molasses pushes outwards, all the way round. So the ring is being pulled apart. <bookmark mark='a'/>With the tank full, by a hundred and ninety-eight thousand pounds.") as vo:
+            self.play(LaggedStart(*[GrowFromCenter(a) for a in r.push], lag_ratio=0.06), run_time=0.9)
+            till(self, vo, when(vo, "pulled apart", "往两边扯") - 0.4)
+            p = r.pulls(1.1)
+            self.play(LaggedStart(*[FadeIn(a, scale=0.7) for a in p], lag_ratio=0.1), run_time=0.7)
+            vo.wait_until("a")
+            till(self, vo, when(vo, "a hundred and", "将近九十吨") - 0.1)
+            n = T("198,000 pounds", "近90吨", 64, RED, bold=True).move_to([3.2, -2.75, 0])
+            self.play(FadeIn(n, scale=1.06), run_time=0.5)
+        self.wait(1.2)
+        self.play(FadeOut(VGroup(k, cut)), FadeOut(VGroup(r, p)), FadeOut(n), run_time=0.5)
+
+        j = A.joint(6.4, 3.6).move_to([-3.1, 0.35, 0])
+        e = A.edge_on(5.4).move_to([-3.1, -2.75, 0])
+        with self.voiceover("That whole pull hangs on steel half an inch thick, <bookmark mark='a'/>and at each joint on eleven rivets. "
+                            "<bookmark mark='b'/>By the city's own building law, every one of them was carrying more than twice what was allowed.") as vo:
+            self.play(FadeIn(VGroup(j[0], j[1]), e[0], e[1]), run_time=0.5)
+            t = VGroup(T("½ inch", "12.7毫米", 64, bold=True), T("of steel", "厚的钢板", 32, SOFT)).arrange(DOWN, buff=0.15, aligned_edge=LEFT).move_to([4.0, 2.4, 0], aligned_edge=UP).align_to([1.8, 0, 0], LEFT)
+            self.play(FadeIn(t), run_time=0.4)
+            vo.wait_until("a")
+            self.play(LaggedStart(*[FadeIn(q, scale=1.5) for q in j.rivets], lag_ratio=0.1), FadeIn(e[2]), run_time=1.0)
+            u = VGroup(T("11 rivets", "11颗铆钉", 64, bold=True), T("to the foot", "每30厘米高", 32, SOFT)).arrange(DOWN, buff=0.15, aligned_edge=LEFT).next_to(t, DOWN, buff=0.45, aligned_edge=LEFT)
+            self.play(FadeIn(u), run_time=0.4)
+            vo.wait_until("b")
+            till(self, vo, when(vo, "more than twice", "两倍") - 0.2)
+            self.play(j.rivets.animate.set_color(RED), e[2].animate.set_color(RED), run_time=0.5)
+            v = VGroup(T("2.2 ×", None, 76, RED, bold=True), T("the legal limit", "法定上限", 32, RED)).arrange(DOWN, buff=0.15, aligned_edge=LEFT).next_to(u, DOWN, buff=0.45, aligned_edge=LEFT)
+            self.play(FadeIn(v), run_time=0.5)
+        self.wait(1.7)
+        self.mark("music:none")
+        self.sweep()
+
+        s = A.sheet(8.8, 5.8).move_to([-1.9, 0.1, 0])
+        self.mark("music:hearing")
+        with self.voiceover("The city had asked for the plans. The examiner admitted afterwards, in court, that the problem had been beyond him. "
+                            "<bookmark mark='a'/>He passed them all the same. They had an engineer's stamp on them.") as vo:
+            self.play(FadeIn(s, shift=UP * 0.2), run_time=0.7)
+            till(self, vo, when(vo, "beyond him", "看不懂") - 0.3)
+            q = lines(("“beyond him”", "“超出了他的"), ("", "能力”"), size=44, color=AMBER, bold=True, buff=0.14) if ZH else T("“beyond him”", None, 38, AMBER, bold=True)
+            q.move_to([4.95, 1.6, 0])
+            self.play(FadeIn(q), run_time=0.5)
+            vo.wait_until("a")
+            till(self, vo, when(vo, "They had", "盖着") - 0.1)
+            st = A.stamp(2.1).move_to(s.get_center() + np.array([2.95, -1.55, 0]))
+            self.mark("hit:stamp")
+            self.play(FadeIn(st, scale=1.5), run_time=0.2)
+        self.wait(1.1)
+        with self.voiceover("But all that engineer had done was lay out the foundation. <bookmark mark='a'/>He had not checked the steel.") as vo:
+            c = s.found
+            box_ = Rectangle(width=c.width + 0.3, height=c.height + 0.2, color="#2F8F4E", stroke_width=7).move_to(c)
+            till(self, vo, when(vo, "lay out", "地基") - 0.3)
+            self.play(Create(box_), FadeOut(q), run_time=0.6)
+            f = T("checked", "他负责的", 38, GREEN, bold=True).move_to([4.95, box_.get_center()[1], 0])
+            self.play(FadeIn(f), run_time=0.3)
+            vo.wait_until("a")
+            b2 = Rectangle(width=s.tank.width + 0.3, height=s.tank.height + 0.12, color="#C0392B", stroke_width=7).move_to(s.tank).shift(UP * 0.03)
+            g = T("not checked", "没人核对", 38, RED, bold=True).move_to([4.95, b2.get_center()[1], 0])
+            self.play(Create(b2), FadeIn(g), run_time=0.6)
+        self.wait(1.6)
+        self.mark("music:none")
+        self.sweep()
