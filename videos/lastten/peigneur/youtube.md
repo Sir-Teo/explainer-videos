@@ -1,7 +1,7 @@
 # For YouTube
 
 Thumbnails: `python -m videos.lastten.peigneur.thumbnail`. Captions: the `.srt` next to each film in `renders/`.
-Chapter times are those of the draft films until the full-size ones are finished (`renders/peigneur.chapters.txt` and `peigneur_zh.chapters.txt`).
+Chapter times are those of the finished films (`renders/peigneur.chapters.txt` and `peigneur_zh.chapters.txt`).
 
 ## English
 
@@ -39,7 +39,7 @@ THE LAST TEN MINUTES: true stories about the last few minutes before something w
 
 **简介：**
 
-1980年11月20日，星期四，美国路易斯安那州。一座石油钻井平台立在不到十一英尺深的湖水里，忽然歪倒，整个不见了。接着，湖水也跟着往下漏。
+1980年11月20日，星期四，美国路易斯安那州。一座石油钻井平台立在不到3.4米深的湖水里，忽然歪倒，整个不见了。接着，湖水也跟着往下漏。
 湖底下是一座盐矿，里面有五十一个人正在干活。
 
 一整个湖，大约三个小时，去了哪儿？井下的人是怎么全部出来的？到底是谁干的？最后这个问题，并不像通常讲的那样已有定论。
@@ -51,12 +51,12 @@ THE LAST TEN MINUTES: true stories about the last few minutes before something w
 《最后十分钟》：真实的故事，讲的是出事之前（或者差一点出事之前）的最后几分钟。
 
 0:00 星期四早晨，佩尼尔湖
-1:12 一、小岛下面
-2:35 二、二十号井
-3:53 三、四点四十分
-5:45 四、油桶
-7:59 五、湖
-10:06 六、是谁干的？
-11:51 七、一张图
+1:11 一、小岛下面
+2:34 二、二十号井
+3:52 三、四点四十分
+5:42 四、油桶
+7:56 五、湖
+10:01 六、是谁干的？
+11:46 七、一张图
 
 **标签：** 佩尼尔湖, 杰斐逊岛, 路易斯安那, 盐矿, 钻井平台, 漩涡, 1980年, 德士古, 矿难, 湖水消失
