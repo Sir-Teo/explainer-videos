@@ -1,0 +1,287 @@
+{
+ "title": "最后十分钟：花旗中心大厦",
+ "chapters": {
+  "Hook": "星期五，天亮之前",
+  "Stilts": "一、踩着高跷",
+  "Call": "二、一个电话",
+  "Corner": "三、从墙角来的风",
+  "Bolts": "四、螺栓",
+  "Sixteen": "五、十六年",
+  "Telling": "六、告诉谁？",
+  "Nights": "七、夜班",
+  "Ella": "八、艾拉",
+  "After": "九、十七年"
+ },
+ "lines": {
+  "35ca5c64dcf2": {
+   "scene": "Hook",
+   "en": "New York, the first of September, nineteen seventy-eight, an hour before dawn. <bookmark mark='a'/>The silver tower with the sloping top is the seventh-tallest building in the world. It opened less than a year ago.",
+   "zh": "一九七八年九月一日，纽约，离天亮还有一个小时。<bookmark mark='a'/>这座顶上斜切一刀的银色大楼，是世界第七高楼，启用还不到一年。"
+  },
+  "883a961ca924": {
+   "scene": "Hook",
+   "en": "Seven hundred miles to the south there is a hurricane. <bookmark mark='a'/>Its name is Ella, and it is heading for New York.",
+   "zh": "南边一千一百多公里外，有一场飓风。<bookmark mark='a'/>它叫艾拉，正朝着纽约来。"
+  },
+  "fd3028435659": {
+   "scene": "Hook",
+   "en": "And for three weeks, every night, while the city sleeps, men have been welding inside that tower. <bookmark mark='a'/>Its own engineer has worked out that a storm strong enough to bring it down, if the power failed, <bookmark mark='b'/>comes to New York about once every sixteen years.",
+   "zh": "而最近三个星期，每天夜里，全城都睡下以后，这座楼里一直有人在焊接。<bookmark mark='a'/>设计它的工程师已经算出来：万一停电，能把它吹倒的那种风暴，<bookmark mark='b'/>纽约大约每十六年，就会遇上一次。"
+  },
+  "b3fc84ca2b27": {
+   "scene": "Hook",
+   "en": "The people who work there have been told that there is no danger. <bookmark mark='a'/>So how does a finished tower turn out to be too weak? <bookmark mark='b'/>And if you were the first to know it, whom would you tell?",
+   "zh": "在楼里上班的人，得到的说法是：没有危险。<bookmark mark='a'/>一座已经建好的大楼，怎么会不够结实呢？<bookmark mark='b'/>如果你是第一个知道的人，你会告诉谁？"
+  },
+  "54a3dca0432b": {
+   "scene": "Stilts",
+   "en": "In the early seventies, the bank wanted this whole block. But a church stood on one corner, and the corner was its own. <bookmark mark='a'/>In the end they made a bargain. The bank could pull the old church down, if it built a new one, standing free, on the same spot.",
+   "zh": "七十年代初，花旗银行想要这一整个街区。可是街角上有一座教堂，那块地是教堂自己的。<bookmark mark='a'/>最后双方谈成了：银行可以拆掉老教堂，但是要在原来的位置上，盖一座独立的新教堂。"
+  },
+  "d41c6779e14e": {
+   "scene": "Stilts",
+   "en": "A tower usually stands on its four corners. <bookmark mark='a'/>Here, one of them was taken. <bookmark mark='b'/>So the engineer, William LeMessurier, put the legs in the middle of the sides.",
+   "zh": "高楼一般都站在四个角上。<bookmark mark='a'/>可是这里，有一个角已经被占了。<bookmark mark='b'/>于是，工程师威廉·勒梅苏里尔，把四条腿，放在了四条边的正中间。"
+  },
+  "43fb90232c7f": {
+   "scene": "Stilts",
+   "en": "Nine storeys up, the building begins. <bookmark mark='a'/>Its corners hang seventy-two feet out, over the pavement and over the church, with nothing under them.",
+   "zh": "从地面往上九层楼高的地方，大楼才真正开始。<bookmark mark='a'/>它的四个角，向外悬空二十二米，伸到人行道和教堂的上方，底下什么也没有。"
+  },
+  "c6393402897e": {
+   "scene": "Stilts",
+   "en": "It went up in three years: fifty-nine storeys, nine hundred and fifteen feet, in bright aluminium and mirror glass.",
+   "zh": "三年时间，它就建起来了：五十九层，二百七十九米高，外面是闪亮的铝板和镜面玻璃。"
+  },
+  "b39c008578fb": {
+   "scene": "Stilts",
+   "en": "What holds it up cannot be seen. Behind the skin run forty-eight great steel braces, <bookmark mark='a'/>eight to every eight storeys. They bring the weight in to the legs, and they stand against the wind. <bookmark mark='b'/>LeMessurier would have liked them to show. The architect would not have it. Never mind, said LeMessurier: they would be seen by God.",
+   "zh": "真正撑住它的东西，从外面看不见。外墙后面，有四十八根巨大的钢斜撑，<bookmark mark='a'/>每八层楼一组，一组八根。它们把重量引到四条腿上，也替大楼顶住风。<bookmark mark='b'/>勒梅苏里尔本来想让它们露在外面，建筑师不答应。他说，没关系，上帝看得见。"
+  },
+  "bb79ddc1f85a": {
+   "scene": "Stilts",
+   "en": "It was a light building for its height, and in a wind it would sway. So at the top they put a block of concrete weighing four hundred tons, floating on a film of oil. <bookmark mark='a'/>As the tower swings one way, the block pulls it back. <bookmark mark='b'/>It runs on electricity.",
+   "zh": "以这个高度来说，它很轻，风一大，就会摇晃。所以，他们在楼顶放了一大块混凝土，重三百六十多吨，浮在一层油膜上。<bookmark mark='a'/>大楼往这边晃，它就往那边拉。<bookmark mark='b'/>它要靠电才能工作。"
+  },
+  "a7c4b86866c3": {
+   "scene": "Call",
+   "en": "June, nineteen seventy-eight. The tower is finished, and full of people. <bookmark mark='a'/>In Cambridge, Massachusetts, LeMessurier is called out of a meeting to talk to a student. <bookmark mark='b'/>The student has been told by a professor that the legs are in the wrong place.",
+   "zh": "一九七八年六月。大楼早已完工，里面全是上班的人。<bookmark mark='a'/>在麻省剑桥，勒梅苏里尔正在开会，有人叫他出来，接一个学生的电话。<bookmark mark='b'/>这个学生说，教授告诉他们，那几条腿，放错了地方。"
+  },
+  "66cb8b0ac74b": {
+   "scene": "Call",
+   "en": "LeMessurier is kind about it. The professor, he says, <bookmark mark='a'/>doesn't know what the hell he's talking about.",
+   "zh": "勒梅苏里尔很和气。他说，你去告诉那位教授，<bookmark mark='a'/>他根本不知道自己在说什么。"
+  },
+  "622841eff822": {
+   "scene": "Call",
+   "en": "He calls back, and explains the whole design. And it strikes him that this would make a good lecture for his own students, at Harvard. <bookmark mark='a'/>So, for the pleasure of it, he sits down to work out one thing that nobody had asked him for. <bookmark mark='b'/>What does this tower do when the wind comes at a corner?",
+   "zh": "后来他回了电话，把整个设计讲了一遍。讲着讲着，他想到，这可以拿来给自己在哈佛的学生上一课。<bookmark mark='a'/>于是，纯粹出于兴趣，他坐下来，算了一件没有人要他算的事。<bookmark mark='b'/>如果风从墙角吹过来，这座楼会怎么样？"
+  },
+  "9fe73747c568": {
+   "scene": "Corner",
+   "en": "New York's building code asked about one kind of wind: straight on, against a flat side. The tower had been checked for that. <bookmark mark='a'/>But the wind does not have to come from there.",
+   "zh": "纽约的建筑法规，只问一种风：从正面，直直地吹在墙上。这种风，大楼是核算过的。<bookmark mark='a'/>可是，风不一定从正面来。"
+  },
+  "b398ba2a727d": {
+   "scene": "Corner",
+   "en": "Head on, it pushes against one side. <bookmark mark='a'/>From the corner, it pushes against two at once.",
+   "zh": "从正面来，风推的是一面墙。<bookmark mark='a'/>从墙角来，风同时推着两面墙。"
+  },
+  "7c016e1c2e4e": {
+   "scene": "Corner",
+   "en": "LeMessurier followed that push down through the frame, brace by brace. Every tier of the tower has eight of them. <bookmark mark='a'/>In four of the eight, the strain went up by forty per cent.",
+   "zh": "勒梅苏里尔顺着这股力，一根一根斜撑往下算。这座楼每一组有八根斜撑。<bookmark mark='a'/>其中有四根，受的力增加了百分之四十。"
+  },
+  "5b7c3b50bbd3": {
+   "scene": "Corner",
+   "en": "It surprised him. It did not frighten him. The braces had been designed to be welded end to end, and a good weld makes two pieces of steel into one. <bookmark mark='a'/>They could take forty per cent. <bookmark mark='b'/>Then he remembered a telephone call from a few weeks before.",
+   "zh": "他很意外，但并不害怕。按照设计，这些斜撑是一根接一根焊成一体的，而一条好的焊缝，能让两块钢变成一块。<bookmark mark='a'/>多出百分之四十，它们受得住。<bookmark mark='b'/>这时候，他想起了几个星期前的一个电话。"
+  },
+  "852a7cef4a9b": {
+   "scene": "Bolts",
+   "en": "In May he had been planning two towers for Pittsburgh. The steel company was worried about the price of all that welding. So he rang his New York office, to ask how the welds had gone at Citicorp. <bookmark mark='a'/>“Oh, didn't you know?” they said. “They were changed.”",
+   "zh": "五月，他正在给匹兹堡设计两座高楼。钢铁公司嫌焊接太贵。他就打电话到自己的纽约办公室，想问问，花旗那座楼，当时焊得怎么样。<bookmark mark='a'/>“哦，你不知道吗？”那边说，“已经改了。”"
+  },
+  "8d99fc1ba301": {
+   "scene": "Bolts",
+   "en": "The builders had asked to use bolts. Bolts were cheaper, and quite good enough. His New York office had said yes, <bookmark mark='a'/>four years ago. Nobody had thought to tell him.",
+   "zh": "施工的一方提出，改用螺栓。螺栓更便宜，也够结实。他的纽约办公室同意了，<bookmark mark='a'/>那是四年前的事。没有人想到要告诉他。"
+  },
+  "e8975e50e00b": {
+   "scene": "Bolts",
+   "en": "Here is why that mattered. The wind pulls a brace apart. <bookmark mark='a'/>The weight of the building squeezes it together. <bookmark mark='b'/>The bolts have to hold only the difference.",
+   "zh": "这件事为什么要紧？风要把一根斜撑往外拉开，<bookmark mark='a'/>而楼的重量，把它往里压紧。<bookmark mark='b'/>螺栓要扛住的，只是两者的差。"
+  },
+  "0f6111c72261": {
+   "scene": "Bolts",
+   "en": "Now let the wind pull forty per cent harder. <bookmark mark='a'/>The building gets no heavier. <bookmark mark='b'/>All of the extra lands on the bolts. <bookmark mark='c'/>Forty per cent for the brace is a hundred and sixty per cent for them.",
+   "zh": "现在，让风的拉力增加百分之四十。<bookmark mark='a'/>可是楼不会变重。<bookmark mark='b'/>多出来的力，全都落在螺栓上。<bookmark mark='c'/>斜撑多受了百分之四十，螺栓就多受了百分之一百六。"
+  },
+  "76fec7de2097": {
+   "scene": "Bolts",
+   "en": "On the twenty-fourth of July he went to New York, to see what they had allowed for. They had looked only at a wind from the front. <bookmark mark='a'/>And they had put the braces in a class for which the rules ask no margin of safety. <bookmark mark='b'/>There were far too few bolts.",
+   "zh": "七月二十四日，他去了纽约，查当时是怎么算的。他们只算过从正面来的风。<bookmark mark='a'/>而且，他们把斜撑归到了另一类构件里，按规范，这一类不要求留安全余量。<bookmark mark='b'/>螺栓的数量，远远不够。"
+  },
+  "90a567bd16ed": {
+   "scene": "Sixteen",
+   "en": "Two days later he was in Canada, with the people who had tested a model of the tower in their wind tunnel. <bookmark mark='a'/>“You have to tell me the truth,” he said. <bookmark mark='b'/>They told him. A real storm would also set the tower swinging. It could be worse than his forty per cent.",
+   "zh": "两天以后，他到了加拿大，去找当年用风洞测试大楼模型的那些人。<bookmark mark='a'/>他说：“你们必须跟我说实话。”<bookmark mark='b'/>他们说了实话。真正的风暴，还会让大楼晃起来，情况可能比他算的百分之四十更糟。"
+  },
+  "a9433cd36cd5": {
+   "scene": "Sixteen",
+   "en": "Then he went to be alone with the figures. He had a house in Maine, on a small island in a lake. <bookmark mark='a'/>There he went through the tower, joint by joint and floor by floor.",
+   "zh": "然后，他想一个人对着这些数字待一阵。他在缅因州有一栋房子，在湖中间的一座小岛上。<bookmark mark='a'/>就在那里，他把整座楼，一个接头一个接头，一层一层，全算了一遍。"
+  },
+  "56704950749c": {
+   "scene": "Sixteen",
+   "en": "The weakest joint was at the thirtieth floor. <bookmark mark='a'/>If that one went, the rest of the tower would go with it.",
+   "zh": "最弱的接头，在三十层。<bookmark mark='a'/>它要是断了，整座楼都会跟着倒。"
+  },
+  "88ee323274e7": {
+   "scene": "Sixteen",
+   "en": "How strong a storm would that take? And how often does New York get one? He looked it up in the weather records. <bookmark mark='a'/>On average, once in sixteen years. <bookmark mark='b'/>One chance in sixteen, every year, including this one.",
+   "zh": "要多大的风暴，才能弄断它？这样的风暴，纽约多久会来一次？他去查了气象记录。<bookmark mark='a'/>平均十六年一次。<bookmark mark='b'/>也就是说，每一年都有十六分之一的可能，包括这一年。"
+  },
+  "dd39cb24774f": {
+   "scene": "Sixteen",
+   "en": "With the block at the top doing its work, once in fifty-five years. <bookmark mark='a'/>But the block needs electricity. And in a great storm, the power goes out.",
+   "zh": "如果楼顶那块混凝土能正常工作，就是五十五年一次。<bookmark mark='a'/>但是它需要电，而大风暴一来，就会停电。"
+  },
+  "452b00f76ee9": {
+   "scene": "Sixteen",
+   "en": "It was the end of July. <bookmark mark='a'/>The hurricane season was already open.",
+   "zh": "这时候已经是七月底。<bookmark mark='a'/>飓风季节，早就开始了。"
+  },
+  "94cf47e19c87": {
+   "scene": "Telling",
+   "en": "“I had information that nobody else in the world had,” he said later. <bookmark mark='a'/>He thought about keeping quiet. That meant betting other people's lives. <bookmark mark='b'/>And then, he said, he was almost thankful. The problem was so clear that there was no choice to make.",
+   "zh": "“我知道一件事，全世界没有别人知道。”他后来说。<bookmark mark='a'/>他想过不说出去。可那就等于，拿别人的命去赌。<bookmark mark='b'/>他说，后来他几乎有点感激：这个问题这样清楚，清楚到不用再选。"
+  },
+  "2dddc89a9d74": {
+   "scene": "Telling",
+   "en": "He told the lawyers and the insurers. He thought it might be the end of him. <bookmark mark='a'/>He told the architect, who winced. <bookmark mark='b'/>And on the second of August he sat down in the bank, across the street from the tower, and said: <bookmark mark='c'/>“I have a real problem for you, sir.”",
+   "zh": "他告诉了律师和保险公司。他知道，自己的事业可能就到此为止了。<bookmark mark='a'/>他告诉了建筑师，对方听得脸色都变了。<bookmark mark='b'/>八月二日，在大楼对面的银行总部，他坐下来，说：<bookmark mark='c'/>“先生，我给您带来了一个大麻烦。”"
+  },
+  "2469087f499e": {
+   "scene": "Telling",
+   "en": "The head of the bank, Walter Wriston, did not shout. He asked for something to write on. <bookmark mark='a'/>“All wars,” he said, “are won by generals writing on yellow pads.”",
+   "zh": "花旗的董事长沃尔特·瑞斯顿，没有发火。他只要一样东西，能写字的东西。<bookmark mark='a'/>他说：“所有的仗，都是在黄色便笺本上写字的将军打赢的。”"
+  },
+  "5aedd6874ee5": {
+   "scene": "Telling",
+   "en": "They would weld steel plates over the joints, all of them, at night. <bookmark mark='a'/>And the public would be told this. Some connections were to be strengthened. The engineers <bookmark mark='b'/>“have assured us that there is no danger.”",
+   "zh": "他们决定，在所有的接头上，都焊上钢板，夜里干。<bookmark mark='a'/>而对公众，他们是这样说的：有些连接的地方要加固，工程师们<bookmark mark='b'/>“已向我们保证，没有危险。”"
+  },
+  "24a20aca9f75": {
+   "scene": "Telling",
+   "en": "That same afternoon LeMessurier told the city's officials the whole truth. One of them thanked him for it. <bookmark mark='a'/>But the public had only the bank's word.",
+   "zh": "同一天下午，勒梅苏里尔把全部实情，告诉了市政府的官员。其中一位，还向他道了谢。<bookmark mark='a'/>可是公众听到的，只有银行的那句话。"
+  },
+  "10b4702281ae": {
+   "scene": "Telling",
+   "en": "The next evening there was a message at his hotel. A reporter from The New York Times had been trying to reach him all afternoon. <bookmark mark='a'/>At two minutes past six he rang back, <bookmark mark='b'/>and heard a recording.",
+   "zh": "第二天傍晚，他回到旅馆，得知《纽约时报》的一位记者，找了他整整一个下午。<bookmark mark='a'/>六点零二分，他把电话打了回去。<bookmark mark='b'/>听到的，是一段录音。"
+  },
+  "6d5d75d656dd": {
+   "scene": "Telling",
+   "en": "The city's big newspapers had just gone on strike. <bookmark mark='a'/>The strike lasted eighty-eight days.",
+   "zh": "纽约的几家大报，刚刚开始罢工。<bookmark mark='a'/>这场罢工，持续了八十八天。"
+  },
+  "80bec8bc6683": {
+   "scene": "Nights",
+   "en": "Every afternoon at five, when the offices emptied, the night shift came in.",
+   "zh": "每天下午五点，办公室的人走空了，夜班的人就进来了。"
+  },
+  "125e20b9bbe9": {
+   "scene": "Nights",
+   "en": "First the carpenters. They took down the wall in front of a joint, <bookmark mark='z'/>and built a little house of plywood round it. <bookmark mark='a'/>At eight the welders began, with the fire alarms switched off, and they went on until four in the morning. <bookmark mark='b'/>Then the cleaners, so that all of it was gone when the first secretaries arrived.",
+   "zh": "先来的是木工。他们拆开接头前面的墙板，<bookmark mark='z'/>在四周用胶合板搭起一间小屋。<bookmark mark='a'/>八点，焊工开始干活，楼里的火警先关掉，一直焊到凌晨四点。<bookmark mark='b'/>然后是清洁工。等第一批秘书来上班的时候，什么痕迹都看不见了。"
+  },
+  "3063e02eb6f7": {
+   "scene": "Nights",
+   "en": "Over every bolted joint they laid a plate of steel two inches thick, <bookmark mark='a'/>and welded it down. <bookmark mark='b'/>There were more than two hundred.",
+   "zh": "每一个螺栓接头上，都盖上一块五厘米厚的钢板，<bookmark mark='a'/>再把它焊死。<bookmark mark='b'/>这样的接头，一共有两百多个。"
+  },
+  "5dbf46582027": {
+   "scene": "Nights",
+   "en": "At the top of the tower, technicians and spare generators stood by, to keep the block moving. Weather forecasters reported four times a day.",
+   "zh": "楼顶上，有技术人员和备用发电机守着，保证那块混凝土一直能动。气象员每天报告四次天气。"
+  },
+  "0e1f35c4641a": {
+   "scene": "Nights",
+   "en": "And there was a plan that was not made public. If the wind came, the police would empty the tower, <bookmark mark='a'/>and the streets around it. <bookmark mark='b'/>The Red Cross was ready to call out as many as two thousand people.",
+   "zh": "还有一个没有公开的计划。万一大风来了，警察就清空这座大楼，<bookmark mark='a'/>还有周围的街区。<bookmark mark='b'/>红十字会准备好了，最多出动两千人。"
+  },
+  "5ce6fcc82686": {
+   "scene": "Nights",
+   "en": "One Sunday night in August, LeMessurier flew home with his wife from a weekend in Maine. As the plane came in to land, he saw his tower. <bookmark mark='a'/>“Nobody knows what's going on,” he told her. <bookmark mark='b'/>“But we know, and we can see it light up the sky.”",
+   "zh": "八月的一个星期天晚上，勒梅苏里尔和妻子在缅因州过完周末，坐飞机回来。快要降落的时候，他看见了自己的大楼。<bookmark mark='a'/>“没有人知道发生了什么。”他对妻子说，<bookmark mark='b'/>“但是我们知道，而且我们看得见，它照亮了天空。”"
+  },
+  "4ad6b6255323": {
+   "scene": "Ella",
+   "en": "Friday the first of September. Before it was light, the forecasters brought the news that everybody had been dreading. <bookmark mark='a'/>Ella: winds of a hundred and twenty-five miles an hour, and New York ahead of it.",
+   "zh": "九月一日，星期五。天还没亮，气象员带来了所有人最怕听到的消息。<bookmark mark='a'/>艾拉，风速达到时速两百公里，前方就是纽约。"
+  },
+  "8f7b68155158": {
+   "scene": "Ella",
+   "en": "At half past six the emergency group met. “Everybody was sweating blood,” said LeMessurier. <bookmark mark='a'/>How strong was the tower now? <bookmark mark='b'/>The worst joints were done. <bookmark mark='c'/>With the block working, he told them, it would stand a storm that comes once in two hundred years.",
+   "zh": "六点半，应急小组开会。勒梅苏里尔后来说，“每个人都急得冒血汗。”<bookmark mark='a'/>大楼现在有多结实？<bookmark mark='b'/>最危险的接头，已经焊好了。<bookmark mark='c'/>他告诉他们，只要楼顶那块混凝土在动，大楼能顶住两百年一遇的风暴。"
+  },
+  "f0911e9cc2b8": {
+   "scene": "Ella",
+   "en": "Nobody could say that Ella was not that storm. <bookmark mark='a'/>There was nothing left to do but watch.",
+   "zh": "可是谁也不敢说，艾拉不是那样的风暴。<bookmark mark='a'/>剩下能做的，只有盯着它。"
+  },
+  "162884b79994": {
+   "scene": "Ella",
+   "en": "Off the Carolinas, it slowed. For a day it hardly moved. <bookmark mark='a'/>Then it turned away, north-east, out to sea.",
+   "zh": "到了卡罗来纳外海，它慢了下来，整整一天，几乎没有动。<bookmark mark='a'/>然后，它掉头向东北，往大海里去了。"
+  },
+  "5114fb13f11c": {
+   "scene": "Ella",
+   "en": "At its nearest it was more than four hundred miles off.",
+   "zh": "离纽约最近的时候，它还在七百公里以外。"
+  },
+  "63c57c90dde9": {
+   "scene": "Ella",
+   "en": "“Saturday,” said LeMessurier, <bookmark mark='a'/>“was the most beautiful day that the world's ever seen.”",
+   "zh": "勒梅苏里尔说：“那个星期六，<bookmark mark='a'/>是这个世界上，有过的最美的一天。”"
+  },
+  "49c47a21923d": {
+   "scene": "Ella",
+   "en": "On the thirteenth of September the watch was called off. In October the last plate was welded on. <bookmark mark='a'/>By then the tower could stand a storm that comes once in seven hundred years.",
+   "zh": "九月十三日，警戒解除。十月，最后一块钢板焊好了。<bookmark mark='a'/>到这时候，大楼已经能顶住七百年一遇的风暴。"
+  },
+  "1d9048392b63": {
+   "scene": "After",
+   "en": "Nobody went to court. LeMessurier's insurers paid the bank two million dollars. <bookmark mark='a'/>And the people who had worked in the tower that summer, and lived beside it, <bookmark mark='b'/>were not told.",
+   "zh": "没有人打官司。勒梅苏里尔的保险公司，赔了银行两百万美元。<bookmark mark='a'/>而那个夏天在楼里上班的人，还有住在它旁边的人，<bookmark mark='b'/>没有人告诉他们真相。"
+  },
+  "a13058938d22": {
+   "scene": "After",
+   "en": "Not until nineteen ninety-five, when a magazine printed the story. <bookmark mark='a'/>Engineering schools have taught it ever since, as a lesson in owning up. <bookmark mark='b'/>Others ask why, if it was so honest, it stayed a secret.",
+   "zh": "直到一九九五年，一家杂志登出了这个故事。<bookmark mark='a'/>从那以后，工程学院一直拿它当教材，教学生怎样承认错误。<bookmark mark='b'/>也有人问：既然这么诚实，为什么一直瞒着大家？"
+  },
+  "1b0d08e74588": {
+   "scene": "After",
+   "en": "And the student? Nobody had kept the name. Two people have since been put forward. <bookmark mark='a'/>Diane Hartley wrote a thesis on the tower at Princeton, and had asked his New York office about the wind on the corners. <bookmark mark='b'/>Lee DeCarolis, a first-year student in New Jersey, remembers making the call.",
+   "zh": "那么，那个学生是谁？没有人记下名字。后来，有两个人被认为可能是。<bookmark mark='a'/>黛安·哈特利，在普林斯顿写过一篇关于这座楼的论文，也问过他的纽约办公室，风从墙角来会怎样。<bookmark mark='b'/>李·德卡罗利斯，当时是新泽西的一年级学生，他记得，自己打过那个电话。"
+  },
+  "bdffec90c100": {
+   "scene": "After",
+   "en": "There is one more turn. In twenty nineteen, government engineers worked it out again, on a model of much the same shape. <bookmark mark='a'/>The wind on the corner came out weaker than the wind on the flat side. Not stronger. <bookmark mark='b'/>If they are right, the tower had never needed the plates.",
+   "zh": "故事还有最后一个转折。二〇一九年，美国政府的工程师，用一个形状差不多的模型，重新算了一遍。<bookmark mark='a'/>结果，从墙角来的风，不是更强，而是比正面的风更弱。<bookmark mark='b'/>如果他们是对的，这座楼，从来就不需要那些钢板。"
+  },
+  "07b7406d3fbc": {
+   "scene": "After",
+   "en": "Nobody outside can check it against the first tests. Those have never been published.",
+   "zh": "外人没有办法拿当年的测试去核对。那些数据，一直没有公开。"
+  },
+  "c193249ec7f8": {
+   "scene": "After",
+   "en": "So he may have been wrong about the danger. <bookmark mark='a'/>But he could not know that. What he had was a sum, and it said that people could die. <bookmark mark='b'/>He checked it. <bookmark mark='c'/>And then he told them.",
+   "zh": "所以，他可能把危险算错了。<bookmark mark='a'/>但是，当时的他，不可能知道。他手里只有一道算术题，答案是：会死人。<bookmark mark='b'/>他核对了一遍。<bookmark mark='c'/>然后，他告诉了他们。"
+  }
+ }
+}

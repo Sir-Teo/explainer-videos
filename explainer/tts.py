@@ -53,6 +53,10 @@ LEXICON: list[tuple[str, str]] = [
     (r"\bGimli\b", "[Gimli](/ɡˈɪmli/)"),
     (r"\bQuintal\b", "[Quintal](/kæntˈɑl/)"),
     (r"\bJean Ouellet\b", "[Jean](/ʒˈɑn/) [Ouellet](/wəlˈɛt/)"),
+    (r"\bLeMessurier\b", "[LeMessurier](/ləmˈɛʒəɹ/)"),
+    (r"\bCiticorp\b", "[Citicorp](/sˈɪTikˌɔɹp/)"),
+    (r"\bWriston\b", "[Wriston](/ɹˈɪstən/)"),
+    (r"\bDeCarolis\b", "[DeCarolis](/dˌikəɹˈOlɪs/)"),
     (r"\bYaremko\b", "[Yaremko](/jəɹˈɛmkO/)"),
     # Music, Built: people and instruments (misaki reads these as English spellings otherwise)
     (r"\bJean (?=[Dd]['’]Alembert)", "[Jean](/ʒˈɑn/) "),

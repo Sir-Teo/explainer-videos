@@ -907,6 +907,8 @@ def _loud(y: np.ndarray, db: float) -> np.ndarray:
     """A track set to a level measured only where it sounds."""
     z = y if y.ndim == 2 else np.stack([y, y], 1)
     n = len(z) // 9600 * 9600
+    if not n:                                                                               # a player with nothing to play
+        return z * 0
     p = (_band(z[:n], 80) ** 2).sum(1).reshape(-1, 9600).mean(1)
     on = p[p > 0.03 * p.max()] if p.max() > 0 else np.ones(1)
     return z * 10 ** (db / 20) / np.sqrt(on.mean() + 1e-20) * 0.1
@@ -1799,9 +1801,12 @@ def show(folder="renders/score_vasa", sec: float = 20.0, pieces=NEW_PIECES, nois
 
 
 if __name__ != "__main__":
-    from explainer.lastten import score_lake, score_molasses  # noqa: F401  (they hand their tables to _take_in)
+    from explainer.lastten import score_lake, score_molasses, score_citicorp  # noqa: F401  (they hand their tables to _take_in)
 else:
+    import importlib
     import sys
 
-    from explainer.lastten import score, score_lake, score_molasses
-    print(score.show("renders/score_molasses", 20.0, score_molasses.PIECES, score_molasses.NOISES, score_molasses.HITS) if "molasses" in sys.argv else score.show("renders/score_lake", 20.0, score_lake.PIECES, score_lake.NOISES, score_lake.HITS) if "lake" in sys.argv else score.show())
+    from explainer.lastten import score
+    name = next((n for n in ("citicorp", "molasses", "lake") if n in sys.argv), None)
+    m = name and importlib.import_module(f"explainer.lastten.score_{name}")
+    print(score.show(f"renders/score_{name}", 20.0, m.PIECES, m.NOISES, m.HITS) if m else score.show())

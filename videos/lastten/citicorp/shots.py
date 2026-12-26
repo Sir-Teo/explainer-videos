@@ -67,7 +67,7 @@ def _arcs(t, n=14, seed=1, low=0, high=6, much=1.0):
     return np.array(arcs).reshape(-1, 4), points
 
 
-EXPOSE = {"night": 1.9, "storm": 1.35, "dusk": 1.0, "day": 1.0, "west": 1.0, "evening": 1.0, "clear": 1.0, "grey": 1.0}
+EXPOSE = {"night": 1.9, "storm": 1.35, "dusk": 1.0, "day": 1.0, "west": 1.0, "evening": 1.0, "clear": 1.0, "grey": 1.35}
 NIGHT = {"night": 1.0, "storm": 0.9, "dusk": 0.6}
 
 
@@ -208,11 +208,11 @@ def _tunnel(t, w, h, deg, eye, look, fov):
 
 def tunnel(t, w, h):
     """The model on its table: first the wind meets a flat side, then the table turns by half a right angle."""
-    return _tunnel(t, w, h, 45 * ease(*TURN, t), _go((-330, -370, 290), (-280, -380, 275), ease(-2, 16, t)), (0, 0, 138), 54)
+    return _tunnel(t, w, h, 45 * ease(*TURN, t), _go((-330, -370, 290), (-280, -380, 275), ease(-2, 16, t)), (0, 0, 152), 58)
 
 
 def tunnel_flat(t, w, h):
-    return _tunnel(t, w, h, 0, _go((-60, -430, 300), (-30, -430, 300), ease(-2, 20, t)), (0, 0, 118), 50)
+    return _tunnel(t, w, h, 0, _go((-60, -430, 300), (-30, -430, 300), ease(-2, 20, t)), (0, 0, 146), 56)
 
 
 # ------------------------------------------------------------------------------------------------------------------ the island
