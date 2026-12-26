@@ -310,8 +310,8 @@ def damper(t, w, h):
     s = math.sin(2 * math.pi * t / 6.7)
     cam = Camera(_go((11.2, 10.4, 5.4), (10.6, 9.0, 4.7), ease(-2, 18, t)), (-1.2, -1.2, 1.0), 62)
     men = [W.man("bend", (0.36, 0.38, 0.40), (0.12, 0.13, 0.16), "hair", 4).moved(rotation(80), (9.0, -6.3, 0)), W.man("point", (0.50, 0.46, 0.38), (0.10, 0.10, 0.11), "hair", 7).moved(rotation(178), (7.5, 2.4, 0))]
-    lamps = [(-5, -7, 7.2, 1.0, 0.95, 0.82, 26), (6, -6, 7.2, 1.0, 0.95, 0.82, 26), (4, 6, 7.2, 1.0, 0.95, 0.82, 20)]
-    return K.render(cam, w, h, _room((0.62, 0.64, 0.68)), [W.damper_room(), W.damper(a * s, 0.25 * a * math.sin(2 * math.pi * t / 6.7 + 1)), *men], None, K.Look(t=t), lamps=lamps)
+    lamps = [(-5, -7, 7.2, 1.0, 0.95, 0.82, 60), (6, -6, 7.2, 1.0, 0.95, 0.82, 60), (4, 6, 7.2, 1.0, 0.95, 0.82, 48)]
+    return K.render(cam, w, h, _room((0.85, 0.88, 0.95)), [W.damper_room(), W.damper(a * s, 0.25 * a * math.sin(2 * math.pi * t / 6.7 + 1)), *men], None, K.Look(t=t), lamps=lamps)
 
 
 def flicker(t, w, h):

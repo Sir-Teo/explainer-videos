@@ -157,7 +157,7 @@ def night_ring(r: float = 2.35) -> VGroup:
     g = VGroup(Circle(r, stroke_color="#465364", stroke_width=3), Circle(r - 0.62, stroke_color="#465364", stroke_width=3))
     g.parts = VGroup(*[AnnularSector(inner_radius=r - 0.60, outer_radius=r - 0.02, angle=ang(b) - ang(a), start_angle=ang(a), fill_color=c, fill_opacity=1, stroke_width=0) for a, b, c in ((17, 20, "#B98A4E"), (20, 28, "#8FC3FF"), (28, 32, "#5D8A6B"))])
     g.marks = VGroup(*[VGroup(Line([(r - 0.10) * np.cos(ang(q)), (r - 0.10) * np.sin(ang(q)), 0], [(r + 0.10) * np.cos(ang(q)), (r + 0.10) * np.sin(ang(q)), 0], color=INK, stroke_width=4),
-                              T(s, None, 28, SOFT).move_to([(r + 0.48) * np.cos(ang(q)), (r + 0.40) * np.sin(ang(q)), 0])) for q, s in ((17, "5 pm"), (20, "8 pm"), (28, "4 am")) ])
+                              T(s, z, 28, SOFT).move_to([(r + 0.48) * np.cos(ang(q)), (r + 0.40) * np.sin(ang(q)), 0])) for q, s, z in ((17, "5 pm", "17点"), (20, "8 pm", "20点"), (28, "4 am", "4点")) ])
     g.add(g.parts, g.marks)
     return g
 

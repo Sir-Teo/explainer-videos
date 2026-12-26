@@ -14,7 +14,7 @@ and exists in English and Chinese, with its own computed music and sound.
 | 2 | [The Vasa](vasa/) | A new warship sinks on its first voyage, in sight of the harbour, 1628 | built, English and Chinese |
 | 3 | [Lake Peigneur](peigneur/) | A drilling rig sinks and a whole lake follows it into a salt mine, 1980 | built, English and Chinese |
 | 4 | [The Molasses Flood](molasses/) | A tank of molasses bursts beside a street in Boston, 1919 | built, English and Chinese |
-| 5 | Citicorp Center | A finished tower turns out to be weaker than its engineer thought, 1978 | planned |
+| 5 | [The Tower at Citicorp Center](citicorp/) | A finished tower turns out to be weaker than its engineer thought, 1978 | built, English and Chinese |
 | 6 | Tacoma Narrows | A new bridge begins to twist, 1940 | planned |
 | 7 | Apollo 13 | A tank explodes most of the way to the Moon, 1970 | planned |
 | 8 | Mars Climate Orbiter | A spacecraft is flown with two systems of units, 1999 | planned |
@@ -41,6 +41,8 @@ The one-line descriptions of the planned films are from memory. Each is checked 
   stored frames are drawn again when one of them changes; `python -m videos.lastten.vasa.shots` draws a sheet of all of them.
 - `explainer/lastten/basin.py`, `saltmine.py`: land and water as height maps, for a lake that turns, sinks and drains; and the inside of a salt mine, its
   lamps, its flood and its dark. The film's music and noises are in `score_lake.py`.
+- `explainer/lastten/city.py`: a city of thousands of buildings, by day, by night and as a card model in a wind tunnel, with one tower whose skin can be
+  taken off. The film's music and noises are in `score_citicorp.py`.
 - `explainer/lastten/kit.py`: `StoryScene`, which plays a shot behind the drawing (`self.film(shots.camp)`), lets it go
   dark and out of focus behind a drawn page (`self.hush()`) and lays chapter names over it (`self.chapter`), and `T(en, zh, size)`,
   the words on screen in the language being filmed.
