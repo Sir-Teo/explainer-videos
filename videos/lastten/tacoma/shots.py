@@ -66,9 +66,9 @@ def left_behind(t, w, h):
 
 
 def far_side(t, w, h):
-    """The span from the south, a good way off, and the sky going over it."""
-    m = full(t, 38)
-    cam = aim((372 + 1.0 * t, -150, 28), (90, 0, 62), t, 56, 0.6)
+    """From beside the roadway, near the tower: the whole of it lies over, and the car on it, and then goes back."""
+    m = full(t, 41)
+    cam = aim((404 - 0.7 * t, -62, 59), (190 - 0.5 * t, 0, 53), t, 40, 0.35)
     return light(view(cam, w, h, 120 + t, m, extra=[ride(OLD, motor_car(BLACK), CAR, 1.6, m, 166)]))
 
 

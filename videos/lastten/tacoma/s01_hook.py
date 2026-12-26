@@ -41,7 +41,7 @@ class Hook(StoryScene):
             till(self, vo, when(vo, "forty-two", "六十八") - 0.1)
             a = T("wind today: 42 mph", "今天的风：时速68公里", 50, INK, bold=True)
             b = T("built for: 100 mph", "设计能承受：时速160公里", 50, BLUE, bold=True)
-            g = VGroup(a, b).arrange(DOWN, buff=0.3, aligned_edge=LEFT).to_corner(UL, buff=0.75)
+            g = VGroup(a, b).arrange(DOWN, buff=0.3, aligned_edge=LEFT).to_corner(DL, buff=0.75)
             pa, pb = shade(a, 0.5, 0.45), shade(b, 0.5, 0.45)
             self.play(FadeIn(pa), run_time=0.4)
             vo.wait_until("a")
