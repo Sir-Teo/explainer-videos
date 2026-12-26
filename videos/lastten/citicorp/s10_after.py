@@ -78,9 +78,9 @@ class After(StoryScene):
         self.mark("music:morning")
         name = T("THE LAST TEN MINUTES", "最后十分钟", 34 if not ZH else 44, AMBER, bold=True)
         ttl = T("THE TOWER AT CITICORP CENTER", "花旗中心大厦", 52 if not ZH else 80, bold=True)
-        src = lines(("From Joe Morgenstern, “The Fifty-Nine-Story Crisis” (The New Yorker, 1995), the New York", "依据乔·摩根斯特恩《五十九层楼的危机》（《纽约客》，1995年）、纽约市地标保护委员会报告（2016年）、"),
-                    ("Landmarks Preservation Commission (2016), NIST (2019) and NOAA's hurricane records.", "美国国家标准与技术研究院（2019年）和美国国家海洋和大气管理局的飓风记录。"),
-                    ("The moving pictures are reconstructions.", "动态画面均为复原。"), size=21, color=SOFT, buff=0.12)
+        src = lines(("From Joe Morgenstern, “The Fifty-Nine-Story Crisis” (The New Yorker, 1995), the New York", "依据乔·摩根斯特恩《五十九层楼的危机》（《纽约客》，1995年）、"),
+                    ("Landmarks Preservation Commission (2016), NIST (2019) and NOAA's hurricane records.", "纽约市地标保护委员会（2016年）和美国国家标准与技术研究院（2019年）的报告，"),
+                    ("The moving pictures are reconstructions.", "以及美国国家海洋和大气管理局的飓风记录。动态画面均为复原。"), size=21, color=SOFT, buff=0.12)
         nxt = T("Next: The Tacoma Narrows Bridge", "下一集：塔科马海峡大桥", 32, INK, bold=True)
         g = VGroup(name, ttl, src, nxt).arrange(DOWN, buff=0.45)
         self.play(FadeIn(g[:2]), run_time=1.0)
