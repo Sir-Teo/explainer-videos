@@ -22,7 +22,16 @@ where the sources disagree. The pictures are reconstructions. All of the music a
 
 THE LAST TEN MINUTES: true stories about the last few minutes before something went wrong, or nearly did.
 
-EN_CHAPTERS
+0:00 Friday, before dawn
+0:59 1. On stilts
+2:31 2. A phone call
+3:21 3. From the corner
+4:13 4. Bolts
+5:26 5. Sixteen years
+6:41 6. Whom do you tell?
+8:16 7. The night shift
+9:46 8. Ella
+11:11 9. Seventeen years
 
 **Tags:** Citicorp Center, William LeMessurier, 601 Lexington Avenue, New York, 1978, skyscraper, engineering ethics, Hurricane Ella, tuned mass damper, Diane Hartley, structural engineering, history
 
