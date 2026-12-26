@@ -36,7 +36,7 @@ class Model(StoryScene):
             vo.wait_until("a")
             self.play(FadeOut(VGroup(size, ends, n)), run_time=0.4)
             vo.wait_until("b")
-            q = T("“…it would be the end of the bridge.”", "“……那座桥就完了。”", 56, RED, bold=True).move_to([0, -2.7, 0])
+            q = T("“…it would be the end of the bridge.”", "“……那座桥就完了。”", 46, RED, bold=True).move_to([0, -2.7, 0])
             self.play(FadeIn(q), run_time=0.5)
         self.wait(2.0)
         self.sweep()

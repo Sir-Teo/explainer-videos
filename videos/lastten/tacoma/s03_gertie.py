@@ -48,7 +48,7 @@ class Gertie(StoryScene):
             till(self, vo, when(vo, "at the middle", "正中间") - 0.2)
             self.play(Create(ring(0, 0.0)), FadeIn(lab("ties", "拉索", 0, 0.95)), run_time=0.5)
             vo.wait_until("a")
-            self.play(Create(ring(-4.46, -0.25)), Create(ring(4.46, -0.25)), FadeIn(lab("shock absorbers", "减震器", -2.95, -1.35)), FadeIn(lab("shock absorbers", "减震器", 2.95, -1.35)), run_time=0.5)
+            self.play(Create(ring(-4.46, -0.25)), Create(ring(4.46, -0.25)), FadeIn(lab("shock absorbers", "减震器", -2.35, -1.35)), FadeIn(lab("shock absorbers", "减震器", 2.35, -1.35)), run_time=0.5)
             vo.wait_until("b")
             ropes = VGroup(*[Line([s * 5.5, -0.35, 0], [s * 5.8, -2.0, 0], color=AMBER, stroke_width=6) for s in (-1, 1)], *[Rectangle(width=0.7, height=0.4, fill_color="#8B8F96", fill_opacity=1, stroke_width=0).move_to([s * 5.8, -2.1, 0]) for s in (-1, 1)])
             self.play(FadeIn(ropes), FadeIn(lab("ropes", "缆绳", -5.8, -2.65)), FadeIn(lab("ropes", "缆绳", 5.8, -2.65)), run_time=0.5)

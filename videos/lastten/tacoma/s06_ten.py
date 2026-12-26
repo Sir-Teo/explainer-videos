@@ -26,7 +26,7 @@ class Ten(StoryScene):
             self.dim(0.62, 0.6)
             q = lines(("“My breath was coming in gasps;", "“我大口大口地喘气，"), ("my knees were raw and bleeding…”", "膝盖磨破了，流着血……”"), size=50, bold=True)
             vo.wait_until("a")
-            p = shade(q.to_corner(DL, buff=0.85), 0.6, 0.5)
+            p = shade(q.to_corner(DR, buff=0.75), 0.6, 0.5)
             self.play(FadeIn(p), run_time=0.5)
         self.wait(1.1)
         self.sweep(run_time=0.4)
@@ -39,11 +39,10 @@ class Ten(StoryScene):
         self.wait(1.4)
         self.hush(0.25, 0.35)
         self.mark("hit:phone")
-        with self.voiceover("At seven minutes past ten, the telephone rang in Eldridge's office. <bookmark mark='a'/>The bridge, it said, was about to go.") as vo:
-            n = T("10:07", None, 150, AMBER, bold=True).move_to([0, 0.5, 0])
-            self.play(FadeIn(n), run_time=0.4)
+        with self.voiceover("A few minutes after ten, the telephone rang in Eldridge's office. <bookmark mark='a'/>The bridge, it said, was about to go.") as vo:
             vo.wait_until("a")
-            m = T("“It's about to go.”", "“桥快要塌了。”", 56, INK, bold=True).move_to([0, -1.4, 0])
+            till(self, vo, when(vo, "about to go", "快要塌") - 0.1)
+            m = T("“about to go”", "“快要塌了”", 104, AMBER, bold=True)
             self.play(FadeIn(m), run_time=0.4)
         self.wait(1.4)
         self.mark("music:none")

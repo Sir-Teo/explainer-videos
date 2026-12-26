@@ -21,6 +21,7 @@ class After(StoryScene):
             self.play(FadeIn(x, scale=1.2), run_time=0.3)
         self.wait(1.1)
         self.sweep()
+        self.hush(0.24, 0.35, shot=shots.slender)
         with self.voiceover("Leon Moisseiff said that he was completely at a loss to explain it. The report did not blame him; <bookmark mark='a'/>he had followed the best knowledge that the whole profession had. <bookmark mark='b'/>He died three years later.") as vo:
             a = VGroup(T("Leon Moisseiff", "利昂·莫伊塞夫", 72, bold=True), T("1872 – 1943", None, 46, SOFT)).arrange(DOWN, buff=0.3).move_to([0, 0.9, 0])
             self.play(FadeIn(a[0]), run_time=0.5)
@@ -31,6 +32,7 @@ class After(StoryScene):
             self.play(FadeIn(a[1]), run_time=0.5)
         self.wait(1.6)
         self.sweep()
+        self.hush(0.24, 0.35, shot=shots.evening)
         with self.voiceover("Clark Eldridge took a job on the island of Guam. A few months later came the war, and he was taken prisoner. <bookmark mark='a'/>In the camp in Japan, an officer walked up to him, who had once been a student in America. "
                             "<bookmark mark='b'/>He knew that face. He said two words: <bookmark mark='c'/>“Tacoma Bridge.”") as vo:
             a = T("Clark Eldridge", "克拉克·埃尔德里奇", 72, bold=True).move_to([0, 2.0, 0])

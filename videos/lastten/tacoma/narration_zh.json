@@ -1,0 +1,327 @@
+{
+ "title": "最后十分钟：塔科马海峡大桥",
+ "chapters": {
+  "Hook": "十点刚过",
+  "Price": "一、按价钱造的桥",
+  "Gertie": "二、“奔马葛蒂”",
+  "Model": "三、模型",
+  "Thursday": "四、星期四早晨",
+  "Ten": "五、十点钟",
+  "Middle": "六、路中间的那条线",
+  "Eleven": "七、十一点钟",
+  "Wind": "八、它本该顶得住的风",
+  "After": "九、“那是我的桥”"
+ },
+ "lines": {
+  "0ed609657181": {
+   "scene": "Hook",
+   "en": "Puget Sound, in the state of Washington. The seventh of November, nineteen forty, a little after ten in the morning. <bookmark mark='a'/>This is the third-longest bridge in the world, and it is four months old.",
+   "zh": "美国华盛顿州，普吉特海湾。一九四〇年十一月七日，上午十点刚过。<bookmark mark='a'/>这是世界上第三长的大桥，建成才四个月。"
+  },
+  "643843ed8d1e": {
+   "scene": "Hook",
+   "en": "The roadway is concrete and steel, and it is turning over like a ribbon. <bookmark mark='a'/>One edge stands twenty-eight feet above the other. <bookmark mark='b'/>Then it goes back, and over to the other side, every five seconds.",
+   "zh": "桥面是混凝土和钢做的，现在却像一条丝带，翻来翻去。<bookmark mark='a'/>一边的边缘，比另一边高出八米半。<bookmark mark='b'/>然后它翻回来，再翻向另一边，每五秒钟一次。"
+  },
+  "2c4b3e55fa2e": {
+   "scene": "Hook",
+   "en": "There is a car on it. The driver has climbed out, and is crawling away on his hands and knees. <bookmark mark='a'/>His daughter's dog is still inside.",
+   "zh": "桥上有一辆汽车。开车的人已经爬了出来，正手脚并用，往岸边爬。<bookmark mark='a'/>他女儿的狗，还在车里。"
+  },
+  "c0b0ed87db8d": {
+   "scene": "Hook",
+   "en": "The wind is blowing at forty-two miles an hour. <bookmark mark='a'/>The bridge was built to stand a hundred.",
+   "zh": "现在的风，时速六十八公里。<bookmark mark='a'/>而这座桥，是按时速一百六十公里的大风设计的。"
+  },
+  "d576fc78d074": {
+   "scene": "Hook",
+   "en": "So why is it tearing itself apart? <bookmark mark='a'/>And there is a man standing on it, this morning, who has seen this before. <bookmark mark='b'/>Why has he come too late?",
+   "zh": "那么，它为什么会把自己撕碎？<bookmark mark='a'/>今天早上，桥上站着一个人，这样的景象，他以前见过。<bookmark mark='b'/>他为什么还是来晚了？"
+  },
+  "78b016ce5369": {
+   "scene": "Price",
+   "en": "West of Tacoma, the sea runs through a channel a little less than a mile wide. <bookmark mark='a'/>For years the only way over was a ferry, and people on both shores wanted a bridge.",
+   "zh": "塔科马以西，海水从一条不到一英里宽的水道里流过。<bookmark mark='a'/>多少年来，过海只能靠渡船。两岸的人，都盼着有一座桥。"
+  },
+  "d08cd817b91c": {
+   "scene": "Price",
+   "en": "The state's bridge engineer, Clark Eldridge, drew one. <bookmark mark='a'/>Under its road ran a steel truss, twenty-five feet deep: tall, stiff, and open to the wind. <bookmark mark='b'/>It would cost eleven million dollars.",
+   "zh": "州里的桥梁工程师克拉克·埃尔德里奇，画了一座。<bookmark mark='a'/>桥面底下，是一道七米六高的钢桁架：又高，又硬，风可以从中间穿过去。<bookmark mark='b'/>造价，一千一百万美元。"
+  },
+  "9b791c2f7880": {
+   "scene": "Price",
+   "en": "The money was to come from the government in the other Washington, and for the government that was too much. <bookmark mark='a'/>Engineers in New York had said that they could do it for seven.",
+   "zh": "这笔钱要由联邦政府出，而政府觉得太贵了。<bookmark mark='a'/>纽约的工程师说，他们只要七百万。"
+  },
+  "6f48f76bf4c2": {
+   "scene": "Price",
+   "en": "The one who designed it was Leon Moisseiff. <bookmark mark='a'/>He had had a hand in almost every great suspension bridge of the age, <bookmark mark='b'/>and there was no bigger name.",
+   "zh": "设计它的人，叫利昂·莫伊塞夫。<bookmark mark='a'/>那个年代的大悬索桥，几乎每一座，他都出过力。<bookmark mark='b'/>这一行里，没有比他更响的名字。"
+  },
+  "51c707942ecc": {
+   "scene": "Price",
+   "en": "He took the truss away. In its place he put two plain steel plates, one along each side of the road, <bookmark mark='a'/>only eight feet deep. <bookmark mark='b'/>Bridges had been growing slimmer for thirty years, and this was the slimmest of all. <bookmark mark='c'/>He called it the most beautiful in the world.",
+   "zh": "他把桁架拿掉，换成两块平平的钢板，路的两边各一块，<bookmark mark='a'/>只有两米四高。<bookmark mark='b'/>三十年来，桥越造越细，而这是最纤细的一座。<bookmark mark='c'/>他说，这是世界上最美的桥。"
+  },
+  "451d6fdc3682": {
+   "scene": "Price",
+   "en": "His reasoning was good, as far as it went. A long bridge is so heavy that its own weight holds it steady, so it hardly needs stiffening. <bookmark mark='a'/>And he checked it against the wind: a hundred miles an hour, pushing from the side and never letting up. <bookmark mark='b'/>It would lean over a little, and hold.",
+   "zh": "他的道理，就它所讲到的部分来说，是对的。一座很长的桥，本身就非常重，靠自身的重量就能稳住，几乎不用再加固。<bookmark mark='a'/>他也核算过风：每小时一百六十公里，从侧面一直推，一刻不停。<bookmark mark='b'/>桥会稍微偏过去一点，然后顶住。"
+  },
+  "d0265a777f40": {
+   "scene": "Price",
+   "en": "One man was uneasy. An engineer named Condron read the plans for the people lending the money, and noticed how narrow it was. <bookmark mark='a'/>The Golden Gate Bridge is forty-seven times as long as it is wide. <bookmark mark='b'/>This one was seventy-two. Nobody had ever built such a thing.",
+   "zh": "有一个人不放心。工程师康德伦，替出钱的一方审查图纸，他注意到，这座桥太窄了。<bookmark mark='a'/>金门大桥的长度，是宽度的四十七倍。<bookmark mark='b'/>而这一座，是七十二倍。这样的桥，从来没有人造过。"
+  },
+  "3b9c77b2538b": {
+   "scene": "Price",
+   "en": "He advised them to make it wider. But in view of Mr. Moisseiff's reputation, he wrote, <bookmark mark='a'/>“I hesitate to make any criticism.” <bookmark mark='b'/>It was built as drawn.",
+   "zh": "他建议把桥加宽。可是他又写道，考虑到莫伊塞夫先生的声望，<bookmark mark='a'/>“我不大愿意提出批评”。<bookmark mark='b'/>桥，还是照原样建了。"
+  },
+  "370ae83f4dd9": {
+   "scene": "Gertie",
+   "en": "It was moving before it was finished. In May of nineteen forty the men laying the roadway felt it rise and fall under their feet, <bookmark mark='a'/>and some of them sucked lemons, so as not to be seasick.",
+   "zh": "还没有完工，它就开始动了。一九四〇年五月，铺桥面的工人觉得脚下一起一伏，<bookmark mark='a'/>有人只好含着柠檬，免得晕船。"
+  },
+  "72b4d4ca0e29": {
+   "scene": "Gertie",
+   "en": "On the first of July it opened. On some days, in a breeze you would hardly notice, the whole road rolled in long waves. <bookmark mark='a'/>Drivers saw the car in front sink out of sight, and come up again.",
+   "zh": "七月一日，大桥通车。有些日子，风小得几乎感觉不到，整条路却卷起长长的波浪。<bookmark mark='a'/>开车的人看见，前面那辆车沉了下去，不见了，然后又升上来。"
+  },
+  "6514c8a07d63": {
+   "scene": "Gertie",
+   "en": "People came from miles around to ride on her. <bookmark mark='a'/>They called her Galloping Gertie, <bookmark mark='b'/>and three times as many cars paid the toll as anybody had expected.",
+   "zh": "人们从很远的地方赶来，就为了坐车过一趟桥。<bookmark mark='a'/>大家叫它“奔马葛蒂”。<bookmark mark='b'/>交过桥费的车，是预计的三倍。"
+  },
+  "8c356c9c333b": {
+   "scene": "Gertie",
+   "en": "Nobody in charge thought that she could fall. A bank in Tacoma put up a big advertisement by the road: <bookmark mark='a'/>as secure as the Narrows Bridge.",
+   "zh": "管事的人，没有一个觉得它会塌。塔科马的一家银行，在路边竖起一块大广告牌：<bookmark mark='a'/>像海峡大桥一样牢靠。"
+  },
+  "97e34e922118": {
+   "scene": "Gertie",
+   "en": "Still, the engineers tried to calm her. They tied the big cables to the road at the middle of the span. <bookmark mark='a'/>They put shock absorbers at the towers. <bookmark mark='b'/>They roped the ends down to blocks of concrete on the shore. <bookmark mark='c'/>She went on galloping.",
+   "zh": "不过，工程师们还是想让它安静下来。他们在桥的正中间，用拉索把主缆和桥面绑在一起。<bookmark mark='a'/>在桥塔旁边，装上减震器。<bookmark mark='b'/>又用缆绳，把两头拴在岸上的混凝土块上。<bookmark mark='c'/>它照样奔腾不停。"
+  },
+  "87e87ffad712": {
+   "scene": "Model",
+   "en": "So the state asked a professor at the University of Washington to find a cure. His name was Bert Farquharson. <bookmark mark='a'/>He and his students built the whole bridge again, two hundred times smaller, <bookmark mark='b'/>and made it move.",
+   "zh": "于是，州里请华盛顿大学的一位教授想办法。他叫伯特·法夸尔森。<bookmark mark='a'/>他带着学生，把整座桥又造了一遍，只有原来的两百分之一大，<bookmark mark='b'/>然后让它动起来。"
+  },
+  "09fbcf48eaba": {
+   "scene": "Model",
+   "en": "It did what the real bridge did. It rose and fell. <bookmark mark='a'/>But now and then, it did something else. <bookmark mark='b'/>It twisted.",
+   "zh": "真桥怎么动，它就怎么动，一起一伏。<bookmark mark='a'/>但是偶尔，它会做另一种动作。<bookmark mark='b'/>它会扭。"
+  },
+  "3b1fe37c9f3e": {
+   "scene": "Model",
+   "en": "The real bridge had never done that. “We watched it,” he said afterwards, <bookmark mark='a'/>“and we said that if that sort of motion ever occurred on the real bridge, <bookmark mark='b'/>it would be the end of the bridge.”",
+   "zh": "真正的大桥，从来没有这样动过。他后来说：“我们看着它，<bookmark mark='a'/>心里明白，要是真桥也这么动起来，<bookmark mark='b'/>那座桥就完了。”"
+  },
+  "0bee0f7123d8": {
+   "scene": "Model",
+   "en": "At the beginning of November, he had his answer. The flat steel sides were the trouble: the wind ran into them, and tumbled. <bookmark mark='a'/>Give the bridge a curved nose, and the wind would slip past.",
+   "zh": "十一月初，他找到了答案。问题出在两边平直的钢板上：风一头撞上去，就翻滚起来。<bookmark mark='a'/>给桥装上一个弯弯的“鼻子”，风就会顺着滑过去。"
+  },
+  "014f1caae4cf": {
+   "scene": "Model",
+   "en": "On Wednesday the sixth of November, everybody agreed. The work would begin at once. <bookmark mark='a'/>In ten days, there would be enough of it up to make a difference.",
+   "zh": "十一月六号，星期三，所有人都同意了，马上动工。<bookmark mark='a'/>再过十天，装上去的部分，就足够见效了。"
+  },
+  "97ecb13bb90a": {
+   "scene": "Model",
+   "en": "Before the next day's sun was up, the wind had risen.",
+   "zh": "第二天，太阳还没出来，风就起来了。"
+  },
+  "1d515f512362": {
+   "scene": "Thursday",
+   "en": "Kenneth Arkin, who was in charge of the bridge, was woken by the wind at five. <bookmark mark='a'/>At half past seven he stood at the middle of the span and measured it: thirty-eight miles an hour. <bookmark mark='b'/>The road was going up and down about three feet. He had seen it worse.",
+   "zh": "负责大桥的肯尼思·阿金，早上五点就被风吵醒了。<bookmark mark='a'/>七点半，他站在桥的正中间量风速：每小时六十一公里。<bookmark mark='b'/>桥面上下起伏，大约九十厘米。比这更厉害的，他也见过。"
+  },
+  "df10ee8e4210": {
+   "scene": "Thursday",
+   "en": "At half past eight, Clark Eldridge drove across. It was no different from other windy days. <bookmark mark='a'/>He went on to his office, and to the drawings that would cure it.",
+   "zh": "八点半，克拉克·埃尔德里奇开车过桥。和别的刮风天相比，没什么不同。<bookmark mark='a'/>他接着去了办公室，去画那些能治好它的图纸。"
+  },
+  "88a089364ec2": {
+   "scene": "Thursday",
+   "en": "Professor Farquharson had driven down from Seattle, to film the waves for his study. Cars were still paying the toll. <bookmark mark='a'/>A van with two people in it. A student, who paid ten cents to walk out for the thrill. <bookmark mark='b'/>And Leonard Coatsworth, an editor at the Tacoma paper, with a small black dog in the back.",
+   "zh": "法夸尔森教授从西雅图开车赶来，想把波浪拍下来，留作研究。这时候，还有车在交费过桥。<bookmark mark='a'/>一辆货车，里面坐着两个人。一个学生，花了一毛钱，走上桥去找刺激。<bookmark mark='b'/>还有伦纳德·科茨沃思，塔科马一家报社的编辑，车后座上，有一只黑色的小狗。"
+  },
+  "f81b5399e300": {
+   "scene": "Thursday",
+   "en": "The dog was a cocker spaniel, and belonged to his daughter. <bookmark mark='a'/>His name was Tubby.",
+   "zh": "那是一只可卡犬，是他女儿的。<bookmark mark='a'/>它叫塔比。"
+  },
+  "85ed6402f1c5": {
+   "scene": "Thursday",
+   "en": "At the middle of the bridge, the ropes that tied the cables to the road were going slack, and snapping tight again. <bookmark mark='a'/>All of them hung from one steel collar on each cable.",
+   "zh": "在桥的正中间，绑着主缆和桥面的那些拉索，松下去，又猛地绷紧。<bookmark mark='a'/>每一根主缆上，它们全都挂在同一个钢箍上。"
+  },
+  "cdf94f69a04c": {
+   "scene": "Thursday",
+   "en": "And about ten o'clock, the collar on the north side began to slip.",
+   "zh": "大约十点钟，北边的那个钢箍，开始滑动了。"
+  },
+  "a247356a6750": {
+   "scene": "Ten",
+   "en": "It happened in a moment. The waves were gone. One half of the bridge tipped to the left, and the other half to the right, <bookmark mark='a'/>and then they changed places.",
+   "zh": "事情就发生在一瞬间。波浪没有了。半座桥往左翻，另外半座往右翻，<bookmark mark='a'/>然后，两边又换过来。"
+  },
+  "e250bbba3fe5": {
+   "scene": "Ten",
+   "en": "It was the motion the professor had seen on his model.",
+   "zh": "这正是教授在模型上看到过的那种动作。"
+  },
+  "1758ded3b870": {
+   "scene": "Ten",
+   "en": "Coatsworth had just passed the tower. The road tipped, his car slid into the kerb, and he was thrown out on to his face. <bookmark mark='a'/>He got up, and was thrown down again. <bookmark mark='b'/>So he crawled. The tower was a hundred and fifty yards away.",
+   "zh": "科茨沃思刚刚开过桥塔。路面一斜，车滑向路边，他被甩出来，脸朝下摔在地上。<bookmark mark='a'/>他爬起来，又被甩倒。<bookmark mark='b'/>于是，他只好爬。桥塔就在一百四十米外。"
+  },
+  "f63a4fdc8053": {
+   "scene": "Ten",
+   "en": "“On hands and knees most of the time,” he wrote. <bookmark mark='a'/>“My breath was coming in gasps; my knees were raw and bleeding, <bookmark mark='b'/>my hands bruised and swollen from gripping the concrete.”",
+   "zh": "“大部分时间，我都是手脚并用。”他后来写道。<bookmark mark='a'/>“我大口大口地喘气，膝盖磨破了，流着血，<bookmark mark='b'/>两只手因为死死抓着混凝土，又青又肿。”"
+  },
+  "1fad1fe58aac": {
+   "scene": "Ten",
+   "en": "On the far side the van had gone over, a moment after the two inside it jumped. They held on to the kerb, <bookmark mark='a'/>until two workmen backed a truck out along the road and picked them up.",
+   "zh": "在桥的另一头，那辆货车翻了，车里的两个人，刚刚才跳出来。他们紧紧抓住路边，<bookmark mark='a'/>直到两个工人把一辆卡车倒着开上桥，把他们接走。"
+  },
+  "dba0260e20d2": {
+   "scene": "Ten",
+   "en": "They were bruised, and alive. <bookmark mark='a'/>Coatsworth reached the tower, and looked back at his car. He had not been able to get the dog out.",
+   "zh": "他们受了伤，但是活着。<bookmark mark='a'/>科茨沃思爬到桥塔，回头看自己的车。他没能把狗带出来。"
+  },
+  "3f9ad1d98ead": {
+   "scene": "Ten",
+   "en": "A few minutes after ten, the telephone rang in Eldridge's office. <bookmark mark='a'/>The bridge, it said, was about to go.",
+   "zh": "十点过了几分钟，埃尔德里奇办公室的电话响了。<bookmark mark='a'/>电话里说，桥快要塌了。"
+  },
+  "cabfbd1d37fd": {
+   "scene": "Middle",
+   "en": "Farquharson knew this motion. He knew it as well as anybody alive. <bookmark mark='a'/>And he knew one more thing about it.",
+   "zh": "这种动作，法夸尔森认识。世界上没有几个人比他更熟悉。<bookmark mark='a'/>而且他还知道一件事。"
+  },
+  "dfbb0b05ad43": {
+   "scene": "Middle",
+   "en": "When a road twists, one edge goes up and the other goes down. <bookmark mark='a'/>But the line painted down the middle, where the two meet, <bookmark mark='b'/>hardly moves at all.",
+   "zh": "一条路扭动的时候，一边升上去，另一边落下来。<bookmark mark='a'/>可是，画在路正中间的那条线，正好在两边相接的地方，<bookmark mark='b'/>几乎一动不动。"
+  },
+  "2070870b13ef": {
+   "scene": "Middle",
+   "en": "At the shore, Eldridge had rung the Weather Bureau. They thought that the wind would drop later in the day. <bookmark mark='a'/>If she could only last until then. <bookmark mark='b'/>He began to telephone for steel ropes.",
+   "zh": "岸上，埃尔德里奇给气象局打了电话。气象局认为，再晚一些，风就会小下来。<bookmark mark='a'/>只要大桥能撑到那时候。<bookmark mark='b'/>他开始打电话，到处找钢缆。"
+  },
+  "51e7a2b7e49e": {
+   "scene": "Middle",
+   "en": "The dog was still in the car. A newspaper photographer went out for him, and had to turn back. <bookmark mark='a'/>Then, a few minutes before eleven, the motion eased a little, <bookmark mark='b'/>and Farquharson went. He walked along the painted line.",
+   "zh": "狗还在车里。一位报社摄影师走上桥去救它，半路又不得不退回来。<bookmark mark='a'/>快到十一点的时候，桥动得稍微轻了一点，<bookmark mark='b'/>法夸尔森去了。他沿着那条画出来的线，往前走。"
+  },
+  "d32a10a8cb05": {
+   "scene": "Middle",
+   "en": "He reached the car, and put in his hand. <bookmark mark='a'/>The dog was terrified, and bit him.",
+   "zh": "他走到车旁，把手伸进去。<bookmark mark='a'/>狗吓坏了，咬了他一口。"
+  },
+  "a254c7464927": {
+   "scene": "Middle",
+   "en": "He had to leave him there. <bookmark mark='a'/>He went back up the line, to the tower.",
+   "zh": "他只能把它留在那里。<bookmark mark='a'/>他沿着那条线，走回了桥塔。"
+  },
+  "8c138b5aacea": {
+   "scene": "Eleven",
+   "en": "Pieces of the road had been dropping out of the middle for half an hour. A coast guard cutter had gone through underneath, with the concrete coming down around her.",
+   "zh": "半个小时以来，桥中间一直有碎块往下掉。海岸警卫队的一艘小艇，就从底下开了过去，混凝土在它四周落进水里。"
+  },
+  "a6be79520af1": {
+   "scene": "Eleven",
+   "en": "Six hundred feet of it, all at once.",
+   "zh": "一百八十米长的桥面，一下子就没了。"
+  },
+  "dbb4da600f08": {
+   "scene": "Eleven",
+   "en": "Then what was left went almost quiet. <bookmark mark='a'/>Some of the people watching thought that it might stay up.",
+   "zh": "然后，剩下的桥几乎安静了。<bookmark mark='a'/>有些看着的人想，也许，它还能撑住。"
+  },
+  "2f2d18790aeb": {
+   "scene": "Eleven",
+   "en": "It began to turn again.",
+   "zh": "它又开始扭了。"
+  },
+  "407f9e9d459c": {
+   "scene": "Eleven",
+   "en": "Farquharson was running for the shore. Twice the road under him fell away, sixty feet, and threw him up again. <bookmark mark='a'/>He kept to the line, and he got there.",
+   "zh": "法夸尔森正往岸上跑。脚下的路两次突然落下去，落了十八米，又把他弹起来。<bookmark mark='a'/>他一直沿着那条线跑，跑到了。"
+  },
+  "25dccf7fbb4b": {
+   "scene": "Eleven",
+   "en": "Not one person was killed.",
+   "zh": "没有一个人死亡。"
+  },
+  "28e111705c52": {
+   "scene": "Eleven",
+   "en": "That day, Leonard Coatsworth sat down at his paper, and wrote. <bookmark mark='a'/>“What appalls me most is that within a few hours I must tell my daughter that her dog is dead, <bookmark mark='b'/>when I might have saved him.”",
+   "zh": "那天，伦纳德·科茨沃思在报社坐下来，写稿子。<bookmark mark='a'/>“最让我难受的是，再过几个小时，我得告诉女儿，她的狗死了，<bookmark mark='b'/>而我本来也许能救它。”"
+  },
+  "15cd5bd740cb": {
+   "scene": "Wind",
+   "en": "Three engineers were asked to find out why. They reported that the bridge had been well built, of good steel. <bookmark mark='a'/>A steady wind of a hundred miles an hour would not have broken it, just as Moisseiff had said. <bookmark mark='b'/>But nobody had asked what the wind would do to a bridge that moved.",
+   "zh": "三位工程师受命调查原因。他们报告说，桥造得很好，用的钢也很好。<bookmark mark='a'/>每小时一百六十公里的风，只要是稳稳地吹，就吹不断它，这一点莫伊塞夫没有说错。<bookmark mark='b'/>可是，没有人问过：如果桥自己在动，风会对它做什么？"
+  },
+  "aad0a96e9a59": {
+   "scene": "Wind",
+   "en": "You may have heard that it was resonance: that the wind came in puffs, in time with the bridge, <bookmark mark='a'/>as you push a child on a swing.",
+   "zh": "你也许听说过，这是共振：风一阵一阵地吹，正好合上了桥的节拍，<bookmark mark='a'/>就像推着小孩荡秋千。"
+  },
+  "76a7a3f4bd0e": {
+   "scene": "Wind",
+   "en": "But the times do not fit. When a wind like that blows past a deck standing still, eddies come off it <bookmark mark='a'/>about once a second. <bookmark mark='b'/>The bridge was turning once in five.",
+   "zh": "可是，时间对不上。这样的风，吹过一段不动的桥面，后面会甩出一个个旋涡，<bookmark mark='a'/>大约每秒一个。<bookmark mark='b'/>而大桥，五秒钟才扭一次。"
+  },
+  "88b531dadf47": {
+   "scene": "Wind",
+   "en": "It did not need a rhythm from outside. It was making its own. <bookmark mark='a'/>Each time the deck tilts, the wind trips over the raised edge, and rolls up into one great eddy. <bookmark mark='b'/>The eddy drifts across the road, sucking at it as it goes. <bookmark mark='c'/>And by the time it gets to the other side, the deck is already turning that way, <bookmark mark='d'/>and it pulls it further.",
+   "zh": "它不需要外面的节拍，它自己就在造节拍。<bookmark mark='a'/>桥面每斜一次，风就在翘起的那一边绊一跤，卷成一个巨大的旋涡。<bookmark mark='b'/>旋涡慢慢漂过路面，一边漂，一边往上吸。<bookmark mark='c'/>等它漂到另一边，桥面正好也在往那边翻，<bookmark mark='d'/>它就再拉上一把。"
+  },
+  "48e47b493916": {
+   "scene": "Wind",
+   "en": "In a light wind, that takes away more than it gives. <bookmark mark='a'/>In a strong wind, every turn feeds the next. <bookmark mark='b'/>The wind does not have to be in time with anything. It only has to keep blowing.",
+   "zh": "风小的时候，这样做，拿走的比给的多。<bookmark mark='a'/>风大的时候，每转一次，都在给下一次加力。<bookmark mark='b'/>风不用合上任何节拍，它只要一直吹。"
+  },
+  "3ec2a54ca00c": {
+   "scene": "Wind",
+   "en": "A stiff, heavy bridge would have soaked it up. This one had nothing to soak it up with. <bookmark mark='a'/>Sooner or later, the report said, it would have come down anyway, <bookmark mark='b'/>in a wind far short of a hundred.",
+   "zh": "换成一座又重又硬的桥，这些力气会被它吃掉。可是这座桥，拿不出什么来吃掉它。<bookmark mark='a'/>报告说，它迟早都会塌，<bookmark mark='b'/>而且用不着多大的风，远远不到每小时一百六十公里。"
+  },
+  "0154199e0732": {
+   "scene": "Wind",
+   "en": "And it was not even new. An engineer went through the old papers, and found that wind had wrecked one hanging bridge after another, <bookmark mark='a'/>a hundred years before. <bookmark mark='b'/>These difficulties, he wrote, “were not new. <bookmark mark='c'/>They had simply been forgotten.”",
+   "zh": "而且，这根本不是新鲜事。有一位工程师翻了旧资料，发现早在一百年前，风就毁掉过一座又一座悬索桥。<bookmark mark='a'/>那些教训，写得清清楚楚。<bookmark mark='b'/>他写道，这些难题“并不新，<bookmark mark='c'/>只是被忘记了”。"
+  },
+  "ba7e610df307": {
+   "scene": "After",
+   "en": "Within the hour, workmen had covered up the bank's advertisement. <bookmark mark='a'/>An insurance agent had written one of the policies on the bridge, and kept the money for himself, since nothing could possibly happen to it. <bookmark mark='b'/>He went to prison.",
+   "zh": "不到一个小时，工人就把银行的那块广告牌盖住了。<bookmark mark='a'/>有一个保险代理人，经手了大桥的一份保单，却把保费装进了自己的口袋，反正桥不可能出事。<bookmark mark='b'/>他进了监狱。"
+  },
+  "8ff3e8465cee": {
+   "scene": "After",
+   "en": "Leon Moisseiff said that he was completely at a loss to explain it. The report did not blame him; <bookmark mark='a'/>he had followed the best knowledge that the whole profession had. <bookmark mark='b'/>He died three years later.",
+   "zh": "利昂·莫伊塞夫说，他完全无法解释。报告没有责怪他，<bookmark mark='a'/>他用的，是当时整个行业最好的知识。<bookmark mark='b'/>三年后，他去世了。"
+  },
+  "734d55ee7671": {
+   "scene": "After",
+   "en": "Clark Eldridge took a job on the island of Guam. A few months later came the war, and he was taken prisoner. <bookmark mark='a'/>In the camp in Japan, an officer walked up to him, who had once been a student in America. <bookmark mark='b'/>He knew that face. He said two words: <bookmark mark='c'/>“Tacoma Bridge.”",
+   "zh": "克拉克·埃尔德里奇去了关岛工作。几个月后，战争爆发，他被俘了。<bookmark mark='a'/>有一天，在日本的战俘营里，一名军官走到他面前。这个人以前在美国留过学。<bookmark mark='b'/>他认出了这张脸，只说了几个字：<bookmark mark='c'/>“塔科马大桥。”"
+  },
+  "aec8f53ab05f": {
+   "scene": "After",
+   "en": "In nineteen fifty, a new bridge opened, on the piers that he had designed for the old one. <bookmark mark='a'/>Under its road there is a steel truss, thirty-three feet deep, and the wind goes through it. <bookmark mark='b'/>A model of it was tried in a wind tunnel first. That is how it is done now.",
+   "zh": "一九五〇年，新桥通车了，就架在他当年设计的桥墩上。<bookmark mark='a'/>桥面底下，是一道十米高的钢桁架，风可以从中间穿过去。<bookmark mark='b'/>它的模型，先在风洞里试过。现在的大桥，都是这样造出来的。"
+  },
+  "01137c36e595": {
+   "scene": "After",
+   "en": "Eldridge lived to be a very old man. “I go over the Tacoma Bridge frequently,” he wrote, <bookmark mark='a'/>“and always with an ache in my heart. <bookmark mark='b'/>It was my bridge.”",
+   "zh": "埃尔德里奇活到了很老。他写道：“我常常从塔科马大桥上过，<bookmark mark='a'/>每一次，心里都会痛。<bookmark mark='b'/>那是我的桥。”"
+  }
+ }
+}

@@ -60,12 +60,13 @@ class Wind(StoryScene):
         self.film(None, dissolve=0.9)
         with self.voiceover("A stiff, heavy bridge would have soaked it up. This one had nothing to soak it up with. <bookmark mark='a'/>Sooner or later, the report said, it would have come down anyway, <bookmark mark='b'/>in a wind far short of a hundred.") as vo:
             base = Line([-5.6, -1.0, 0], [5.6, -1.0, 0], color="#8B95A5", stroke_width=5)
-            px = lambda v: -5.6 + 11.2 * v / 100
-            ticks = VGroup(*[VGroup(Line([px(v), -1.12, 0], [px(v), -0.88, 0], color="#8B95A5", stroke_width=4), T(str(v) if not ZH else str(round(v * 1.609)), None, 34, SOFT).move_to([px(v), -1.55, 0])) for v in (0, 25, 50, 75, 100)])
+            full, marks, fell = (160, (0, 40, 80, 120, 160), 68) if ZH else (100, (0, 25, 50, 75, 100), 42)
+            px = lambda v: -5.6 + 11.2 * v / full
+            ticks = VGroup(*[VGroup(Line([px(v), -1.12, 0], [px(v), -0.88, 0], color="#8B95A5", stroke_width=4), T(str(v), None, 34, SOFT).move_to([px(v), -1.55, 0])) for v in marks])
             un = T("wind, miles an hour", "风速，公里每小时", 32, SOFT).move_to([0, -2.3, 0])
             self.play(Create(base), FadeIn(ticks), FadeIn(un), run_time=0.7)
-            f = VGroup(Line([px(100), -0.88, 0], [px(100), 1.2, 0], color=BLUE, stroke_width=7), T("built for 100", "设计：160", 40, BLUE, bold=True).move_to([px(100) - 0.7, 1.6, 0]))
-            g = VGroup(Line([px(42), -0.88, 0], [px(42), 1.2, 0], color=RED, stroke_width=7), T("fell in 42", "倒塌：68", 48, RED, bold=True).move_to([px(42), 1.65, 0]))
+            f = VGroup(Line([px(full), -0.88, 0], [px(full), 1.2, 0], color=BLUE, stroke_width=7), T("built for 100", "设计：160", 40, BLUE, bold=True).move_to([px(full) - 0.7, 1.6, 0]))
+            g = VGroup(Line([px(fell), -0.88, 0], [px(fell), 1.2, 0], color=RED, stroke_width=7), T("fell in 42", "倒塌：68", 48, RED, bold=True).move_to([px(fell), 1.65, 0]))
             self.play(FadeIn(f), run_time=0.5)
             vo.wait_until("b")
             self.play(FadeIn(g), run_time=0.5)

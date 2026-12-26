@@ -43,7 +43,7 @@ def ribbons(long: float = 11.6, gap: float = 1.32) -> VGroup:
         r = C.RATIO[en]
         bar = fill(Rectangle(width=long, height=long / r), RED if k == 2 else "#8894A5").move_to([0, -k * gap, 0])
         t = T(en, zh, 34, INK, bold=k == 2).next_to(bar, UP, buff=0.14).align_to(bar, LEFT)
-        n = T(f"1 : {r:g}", None, 38, RED if k == 2 else INK, bold=True).next_to(bar, UP, buff=0.12).align_to(bar, RIGHT)
+        n = T(f"1 : {round(r)}", None, 38, RED if k == 2 else INK, bold=True).next_to(bar, UP, buff=0.12).align_to(bar, RIGHT)
         g.add(VGroup(bar, t, n))
     return g
 

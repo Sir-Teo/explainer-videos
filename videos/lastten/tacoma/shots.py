@@ -62,7 +62,7 @@ def left_behind(t, w, h):
     m = full(t, 34, 1.2, 2.0)
     x = CAR + 8 + 0.45 * t
     cam = riding(m, CAR + 30, -3.4, 2.7, (CAR + 4, 0.6, 0.6), 44, t, 0.10)
-    return light(view(cam, w, h, 80 + t, m, extra=[ride(OLD, motor_car(BLACK), CAR, 1.6, m, 166), ride(OLD, crawler(3, t), x, -3.2, m, 0)]))
+    return light(view(cam, w, h, 80 + t, m, extra=[ride(OLD, motor_car(BLACK), CAR, 1.6, m, 166), ride(OLD, crawler(3, t), x, -3.0, m, -38)]))
 
 
 def far_side(t, w, h):
@@ -207,7 +207,7 @@ def crawling(t, w, h):
     m = full(t, 32, 1.0, 0.4)
     x = 366 + 0.55 * t
     cam = riding(m, 381 + 0.3 * t, -1.0, 1.5, (360, -3.0, 0.6), 46, t, 0.10)
-    return light(view(cam, w, h, 460 + t, m, extra=[ride(OLD, crawler(3, t), x, -3.4, m, 0), ride(OLD, motor_car(BLACK), CAR, 1.6, m, 166)]))
+    return light(view(cam, w, h, 460 + t, m, extra=[ride(OLD, crawler(3, t), x, -3.2, m, -30), ride(OLD, motor_car(BLACK), CAR, 1.6, m, 166)]))
 
 
 # ----------------------------------------------------------------------------------------------------------------- the line

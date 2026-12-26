@@ -46,7 +46,7 @@ ZH = {
     "“On hands and knees most": "“大部分时间，我都是手脚并用。”他后来写道。<bookmark mark='a'/>“我大口大口地喘气，膝盖磨破了，流着血，<bookmark mark='b'/>两只手因为死死抓着混凝土，又青又肿。”",
     "On the far side the": "在桥的另一头，那辆货车翻了，车里的两个人，刚刚才跳出来。他们紧紧抓住路边，<bookmark mark='a'/>直到两个工人把一辆卡车倒着开上桥，把他们接走。",
     "They were bruised, and alive.": "他们受了伤，但是活着。<bookmark mark='a'/>科茨沃思爬到桥塔，回头看自己的车。他没能把狗带出来。",
-    "At seven minutes past ten,": "十点零七分，埃尔德里奇办公室的电话响了。<bookmark mark='a'/>电话里说，桥快要塌了。",
+    "A few minutes after ten,": "十点过了几分钟，埃尔德里奇办公室的电话响了。<bookmark mark='a'/>电话里说，桥快要塌了。",
     # Middle
     "Farquharson knew this motion. He": "这种动作，法夸尔森认识。世界上没有几个人比他更熟悉。<bookmark mark='a'/>而且他还知道一件事。",
     "When a road twists, one": "一条路扭动的时候，一边升上去，另一边落下来。<bookmark mark='a'/>可是，画在路正中间的那条线，正好在两边相接的地方，<bookmark mark='b'/>几乎一动不动。",
