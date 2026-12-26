@@ -19,6 +19,7 @@ import numpy as np
 from numba import njit, prange
 
 from .brush import _hash, _line, _mix, fbm, smooth, value_noise  # noqa: F401
+from .paint_road import paint_road
 from .paint_ship import SHIP_PAINT, paint_ship
 from .paint_town import TOWN_PAINT, paint_town
 
@@ -303,13 +304,15 @@ def rotation(heading: float = 0.0, pitch: float = 0.0, bank: float = 0.0) -> np.
 
 
 PAINT = {"plain": 0, "body": 1, "body lit": 2, "wing": 3, "fan": 4, "canvas": 5, "slide": 6,
-         **SHIP_PAINT, **TOWN_PAINT}      # 20 to 39: paint_ship.py; 40 to 59: paint_town.py
+         **SHIP_PAINT, **TOWN_PAINT}      # 20 to 39: paint_ship.py; 40 to 59: paint_town.py; 60 on: paint_road.py
 
 
 @njit(cache=True)
 def _paint(what, x, y, up, foot, c):
     """The paint of one point.  ``x``, ``y``, ``up``: its own coordinates (see airliner.py); ``foot``: metres to a pixel there."""
-    if what >= 40:
+    if what >= 60:
+        paint_road(what, x, y, up, foot, c)
+    elif what >= 40:
         paint_town(what, x, y, up, foot, c)
     elif what >= 20:
         paint_ship(what, x, y, up, foot, c)

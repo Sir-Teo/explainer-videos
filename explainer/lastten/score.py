@@ -1801,12 +1801,12 @@ def show(folder="renders/score_vasa", sec: float = 20.0, pieces=NEW_PIECES, nois
 
 
 if __name__ != "__main__":
-    from explainer.lastten import score_lake, score_molasses, score_citicorp  # noqa: F401  (they hand their tables to _take_in)
+    from explainer.lastten import score_lake, score_molasses, score_citicorp, score_tacoma  # noqa: F401  (they hand their tables to _take_in)
 else:
     import importlib
     import sys
 
     from explainer.lastten import score
-    name = next((n for n in ("citicorp", "molasses", "lake") if n in sys.argv), None)
+    name = next((n for n in ("tacoma", "citicorp", "molasses", "lake") if n in sys.argv), None)
     m = name and importlib.import_module(f"explainer.lastten.score_{name}")
     print(score.show(f"renders/score_{name}", 20.0, m.PIECES, m.NOISES, m.HITS) if m else score.show())
