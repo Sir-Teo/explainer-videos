@@ -22,7 +22,15 @@ calculation. All of the music and sound was computed, and the narration is a syn
 
 THE LAST TEN MINUTES: true stories about the last few minutes before something went wrong, or nearly did.
 
-@EN@
+0:00 Wednesday noon, Commercial Street
+0:58 1. Six inches of water
+2:12 2. It leaks
+3:02 3. The sum
+4:00 4. Full
+5:02 5. The wave
+7:00 6. Cold
+8:05 7. A bomb
+9:09 8. Under the grass
 
 **Tags:** Great Molasses Flood, Boston, 1919, North End, molasses, engineering disaster, tank failure, Commercial Street, Purity Distilling, history
 
