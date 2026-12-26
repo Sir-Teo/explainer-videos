@@ -52,7 +52,7 @@ class Wave(StoryScene):
                             "<bookmark mark='a'/>When the wall goes, all that weight falls outwards. For the first few seconds, being sticky hardly holds it back. "
                             "<bookmark mark='b'/>It comes at you as water would. Then, when you are in it, it is molasses again.") as vo:
             till(self, vo, when(vo, "half as heavy", "重将近") - 0.3)
-            w = shade(T("44% heavier than water", "比水重44%", 44, bold=True).move_to([3.7, -1.2, 0]), 0.4, 0.7)
+            w = shade(T("44% heavier than water", "比水重44%", 44, bold=True).move_to([2.8, -1.2, 0]), 0.4, 0.7)
             self.play(FadeIn(w), run_time=0.5)
             vo.wait_until("b")
             self.play(FadeOut(w), run_time=0.4)
