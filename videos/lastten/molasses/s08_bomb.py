@@ -58,10 +58,10 @@ class Bomb(StoryScene):
 
         with self.voiceover("In April nineteen twenty-five the auditor, Hugh Ogden, found against the company. <bookmark mark='a'/>“If leaking in the joints was plain to third parties,” he wrote, “it should have been plain to the defendant.”") as vo:
             self.mark("hit:gavel")
-            h = T("April 1925", "1925年4月", 40, AMBER, bold=True).move_to([0, 2.7, 0])
+            h = T("April 1925", "1925年4月", 40, AMBER, bold=True).move_to([0, 3.1, 0])
             self.play(FadeIn(h), run_time=0.4)
             vo.wait_until("a")
-            q = lines(("“If leaking in the joints", "“如果外人都看得出"), ("was plain to third parties,", "接缝在漏，"), ("it should have been plain", "被告就更应该"), ("to the defendant.”", "看得出来。”"), size=54, buff=0.22, bold=True).move_to([0, 0.35, 0])
+            q = lines(("“If leaking in the joints", "“如果外人都看得出"), ("was plain to third parties,", "接缝在漏，"), ("it should have been plain", "被告就更应该"), ("to the defendant.”", "看得出来。”"), size=54, buff=0.22, bold=True).move_to([0, 0.2, 0])
             by = T("Hugh W. Ogden, auditor", "休·奥格登，法院指定的审计官", 28, SOFT).next_to(q, DOWN, buff=0.45)
             self.play(FadeIn(q), FadeIn(by), run_time=0.7)
         self.wait(1.8)

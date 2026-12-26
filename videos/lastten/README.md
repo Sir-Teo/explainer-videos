@@ -13,7 +13,7 @@ and exists in English and Chinese, with its own computed music and sound.
 | 1 | [The Gimli Glider](gimli/) | A new airliner runs out of fuel at 41,000 feet, 1983 | built, English and Chinese |
 | 2 | [The Vasa](vasa/) | A new warship sinks on its first voyage, in sight of the harbour, 1628 | built, English and Chinese |
 | 3 | [Lake Peigneur](peigneur/) | A drilling rig sinks and a whole lake follows it into a salt mine, 1980 | built, English and Chinese |
-| 4 | The Molasses Flood | A tank bursts over a street in Boston, 1919 | planned |
+| 4 | [The Molasses Flood](molasses/) | A tank of molasses bursts beside a street in Boston, 1919 | built, English and Chinese |
 | 5 | Citicorp Center | A finished tower turns out to be weaker than its engineer thought, 1978 | planned |
 | 6 | Tacoma Narrows | A new bridge begins to twist, 1940 | planned |
 | 7 | Apollo 13 | A tank explodes most of the way to the Moon, 1970 | planned |

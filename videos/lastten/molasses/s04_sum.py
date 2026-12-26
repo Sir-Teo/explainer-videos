@@ -54,7 +54,7 @@ class Sum(StoryScene):
         with self.voiceover("The city had asked for the plans. The examiner admitted afterwards, in court, that the problem had been beyond him. "
                             "<bookmark mark='a'/>He passed them all the same. They had an engineer's stamp on them.") as vo:
             self.play(FadeIn(s, shift=UP * 0.2), run_time=0.7)
-            till(self, vo, when(vo, "beyond him", "看不懂") - 0.3)
+            till(self, vo, when(vo, "beyond him", "超出了") - 0.3)
             q = lines(("“beyond him”", "“超出了他的"), ("", "能力”"), size=44, color=AMBER, bold=True, buff=0.14) if ZH else T("“beyond him”", None, 38, AMBER, bold=True)
             q.move_to([4.95, 1.6, 0])
             self.play(FadeIn(q), run_time=0.5)

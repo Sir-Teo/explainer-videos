@@ -14,7 +14,7 @@ from videos.lastten.gimli import thumbnail as pattern
 from videos.lastten.molasses import shots
 
 WIDE, HIGH = pattern.W, pattern.H
-WORDS = {"en": (("SLOW AS", "MOLASSES?"), "Inter", 118), "zh": (("比人跑得", "还快的糖浆"), "Noto Sans CJK SC", 118)}
+WORDS = {"en": (("SLOW AS", "MOLASSES?"), "Inter", 118), "zh": (("比人跑得", "还快的糖蜜"), "Noto Sans CJK SC", 118)}
 
 
 def picture(w: int = 2 * WIDE, h: int = 2 * HIGH) -> np.ndarray:

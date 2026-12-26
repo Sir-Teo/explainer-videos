@@ -337,6 +337,8 @@ def gatherers(t, w, h):
 
 
 WINDOW_AT = 9.0
+WINDOW_BY = 285                                                                         # how far right of the middle it is, in thousandths of the height
+SPLASH = 1.25
 
 
 def window(t, w, h):
@@ -346,11 +348,41 @@ def window(t, w, h):
     img = _let_go(cam, w, h, t, s, extra=[*(_traffic(0.4 * t)[:3] if s <= 0 else ()), W.train(62) if t > 6 else W.train(20 + 7 * t)])
     if s > 0:
         img = _mist(img, cam, s)
-    k = 1 - 0.40 * ease(0.0, 1.3, s)
+    k = 1 - 0.20 * ease(0.0, 1.0, s) - 0.24 * ease(0.35, 1.1, s) * (1 - ease(1.6, 2.6, s))
     frame, a = _sash(w, h)
     shake = 0.004 * math.sin(41 * t) * math.exp(-0.5 * max(0, s)) * (s > 0) * w
-    img = np.roll(img, int(round(shake)), 1)
+    img = np.roll(img, int(round(shake + WINDOW_BY / 1000 * h)), 1)
+    if s > SPLASH:
+        wet = _spatter(w, h, (s - SPLASH) / 0.30)[..., None]
+        img = img * (1 - wet) + np.array((0.055, 0.022, 0.009)) * wet
     return ((img * (1 - a) + frame * a) * k).astype(np.float32)
+
+
+def _spatter(w, h, t):
+    """What lands on the panes and runs down them, ``t`` seconds after it reaches the window; cover, 0 to 1."""
+    from scipy.ndimage import gaussian_filter
+    m = np.zeros((h, w), np.float32)
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    x, y = (x / h - w / h / 2) * 1000 - WINDOW_BY, (y / h - 0.5) * 1000
+    rng = np.random.default_rng(23)
+    for k in range(190):
+        cx, cy, r, at = rng.uniform(-500, 500), 390 - 700 * rng.random() ** 2.0, 4 + 20 * rng.random() ** 3, 0.55 * rng.random() + 0.35 * (k > 90) * rng.random()
+        run, slow = (24 + 8 * r) * rng.uniform(0.5, 1.5), rng.uniform(1.5, 4.0)
+        a = t - at
+        if a <= 0:
+            continue
+        low = run * (1 - math.exp(-a / slow))
+        i0, i1 = (np.array((cx - 1.4 * r, cx + 1.4 * r)) + WINDOW_BY) / 1000 * h + w / 2
+        j0, j1 = (np.array((cy - 1.4 * r, cy + low + 1.4 * r)) / 1000 + 0.5) * h
+        c = np.s_[max(int(j0), 0):max(int(j1) + 2, 0), max(int(i0), 0):max(int(i1) + 2, 0)]
+        X, Y = x[c] - cx, y[c] - cy
+        size = r * min(1.0, a / 0.10)
+        blob = size - np.hypot(X * (1 + 0.2 * np.sin(3 * np.arctan2(Y, X) + k)), Y)
+        down = np.clip(Y / max(low, 1), 0, 1)
+        neck = 0.66 * size * (1 - 0.35 * down) - np.abs(X - 0.10 * size * np.sin(Y / 17 + k)) - 1e3 * ((Y < 0) | (Y > low))
+        bead = 0.62 * size - np.hypot(X - 0.10 * size * np.sin(low / 17 + k), Y - low)
+        m[c] = np.maximum(m[c], np.clip(np.maximum(np.maximum(blob, neck), bead) * h / 1000 + 0.5, 0, 1))
+    return 0.94 * gaussian_filter(m, 0.0006 * h)
 
 
 @lru_cache(maxsize=4)
@@ -359,7 +391,7 @@ def _sash(w, h):
     from scipy.ndimage import gaussian_filter
     q = 2
     y, x = np.mgrid[0:q * h, 0:q * w].astype(np.float32)
-    x, y = (x / (q * h) - w / h / 2) * 1000, (y / (q * h) - 0.5) * 1000                     # thousandths of the height, from the middle
+    x, y = (x / (q * h) - w / h / 2) * 1000 - WINDOW_BY, (y / (q * h) - 0.5) * 1000                     # thousandths of the height, from the middle
     c, a = np.zeros((q * h, q * w, 3), np.float32), np.ones((q * h, q * w), np.float32)
     c[:] = np.array((0.085, 0.078, 0.066)) * (1 + 0.05 * np.sin(x / 9.0))[..., None]                      # paper on the wall
     wood = np.array((0.20, 0.185, 0.155))

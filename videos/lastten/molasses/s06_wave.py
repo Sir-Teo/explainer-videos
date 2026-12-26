@@ -18,8 +18,8 @@ class Wave(StoryScene):
         self.wait(0.5)
         with self.voiceover("“Then it became dark,” he said. <bookmark mark='a'/>“I looked out the windows, and saw this great black wave coming.”") as vo:
             vo.wait_until("a")
-            q = lines(("“I looked out the windows", "“我朝窗外一看，"), ("and saw this great", "一道巨大的黑浪，"), ("black wave coming.”", "正涌过来。”"), size=48, buff=0.16)
-            q = shade(q.to_corner(DL, buff=0.8), 0.6, 0.6)
+            q = lines(*((("", "“我朝窗外一看，"), ("", "一道巨大的黑浪，"), ("", "正涌过来。”")) if ZH else (("“I looked out", ""), ("the windows,", ""), ("and saw this", ""), ("great black", ""), ("wave coming.”", ""))), size=44, buff=0.2)
+            q.move_to([-6.6, 0.3, 0], aligned_edge=LEFT)
             self.play(FadeIn(q), run_time=0.6)
         self.wait(0.9)
         with self.voiceover("They ran for the stairs, but the molasses was already at the top of them. <bookmark mark='a'/>So they went up, on to the roof.") as vo:
