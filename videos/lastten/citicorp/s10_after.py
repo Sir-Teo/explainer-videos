@@ -73,7 +73,7 @@ class After(StoryScene):
         self.wait(0.9)
         self.mark("music:morning")
         name = T("THE LAST TEN MINUTES", "最后十分钟", 34 if not ZH else 44, AMBER, bold=True)
-        ttl = T("THE TOWER AT CITICORP CENTER", "花旗中心大厦", 58 if not ZH else 80, bold=True)
+        ttl = T("THE TOWER AT CITICORP CENTER", "花旗中心大厦", 52 if not ZH else 80, bold=True)
         src = lines(("From Joe Morgenstern, “The Fifty-Nine-Story Crisis” (The New Yorker, 1995), the New York", "依据乔·摩根斯特恩《五十九层楼的危机》（《纽约客》，1995年）、纽约市地标保护委员会报告（2016年）、"),
                     ("Landmarks Preservation Commission (2016), NIST (2019) and NOAA's hurricane records.", "美国国家标准与技术研究院（2019年）和美国国家海洋和大气管理局的飓风记录。"),
                     ("The moving pictures are reconstructions.", "动态画面均为复原。"), size=21, color=SOFT, buff=0.12)
