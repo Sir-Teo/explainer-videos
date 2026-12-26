@@ -24,9 +24,11 @@ class After(StoryScene):
         self.sweep(run_time=0.5)
         with self.voiceover("An engineers' journal wrote that the disaster had nothing to teach them. <bookmark mark='a'/>“Engineers know thoroughly well how to build tanks.” "
                             "<bookmark mark='b'/>So they did. But in three years, not one had been sent to look at this one.") as vo:
-            vo.wait_until("a")
             q = VGroup(lines(("“Engineers know thoroughly well", "“工程师完全知道，"), ("how to build tanks.”", "罐子该怎么造。”"), size=52, buff=0.24, bold=True), T("Engineering News-Record, 1919", "《工程新闻记录》，1919年", 28, SOFT)).arrange(DOWN, buff=0.4, aligned_edge=LEFT)
-            self.play(FadeIn(q), run_time=0.7)
+            src = q[1].copy().scale(1.5).move_to(ORIGIN)            # the journal first, then what it said
+            self.play(FadeIn(src), run_time=0.5)
+            till(self, vo, vo.mark_time("a") - 0.3)
+            self.play(src.animate.become(q[1]), FadeIn(q[0]), run_time=0.7)
         self.wait(1.5)
         self.mark("music:none")
 
