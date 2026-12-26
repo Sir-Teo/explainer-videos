@@ -25,5 +25,5 @@ if __name__ == "__main__":
     base = Image.fromarray(develop(picture(), exposure=1.5, vignette=0.12, grain=0.0, bloom=0.6)[..., :3]).resize((WIDE, HIGH), Image.LANCZOS)
     Path("renders").mkdir(exist_ok=True)
     for lang in WORDS:
-        pattern.thumbnail(lang, base, 440 if lang == "en" else 390).save(f"renders/citicorp_thumb_{lang}.png")
+        pattern.thumbnail(lang, base, 440 if lang == "en" else 390, (52, 52) if lang == "en" else (-10, 116)).save(f"renders/citicorp_thumb_{lang}.png")
         print(f"renders/citicorp_thumb_{lang}.png")

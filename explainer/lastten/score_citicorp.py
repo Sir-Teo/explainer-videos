@@ -17,7 +17,7 @@ from explainer.lastten import score as S
 from explainer.lastten.score import SR, _add, _band, _fade, _line, _noise, _press, _ringing, _set, _space, _swells, _t, _through, hz
 from explainer.lastten.score_lake import _bars, _low
 
-CITICORP = "citicorp_v1"
+CITICORP = "citicorp_v3"
 
 
 # ------------------------------------------------------------------------------------------------------------ instruments
@@ -368,6 +368,6 @@ def pen():
     return _fade(_band(rng.standard_normal(len(t)), 1500, 6000, 1) * env, 0.02, 0.2)
 
 
-HITS = {"phone": (phone, -31.0), "strike": (strike, -31.0), "plate": (plate, -27.0), "presses": (presses, -31.0), "jet": (jet, -33.0), "tone": (tone, -36.0), "pen": (pen, -38.0)}
+HITS = {"phone": (phone, -31.0), "strike": (strike, -31.0), "plate": (plate, -32.5), "presses": (presses, -31.0), "jet": (jet, -33.0), "tone": (tone, -36.0), "pen": (pen, -38.0)}
 
 S._take_in(sys.modules[__name__], CITICORP)
