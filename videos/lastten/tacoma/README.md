@@ -67,4 +67,5 @@ Left out: the lawsuits, the salvage and the towers' damage, and the student's na
 - **The wind** in "A wind it was built for" is a small lattice Boltzmann model in two dimensions at a far lower Reynolds number than the real one
   (`explainer/lastten/windflow.py`). It is given the deck's motion and shows the eddies. In it the air did work *on* the deck in every one of its eight turns. It illustrates [G];
   it is not evidence of its own.
+- **The old papers** that the engineer leafs through are drawn, not copies of real pages, and the telephone is a generic one.
 - **The people.** No likeness is used or claimed. Quotations are spoken by the narrator.

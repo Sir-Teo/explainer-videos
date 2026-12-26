@@ -6,6 +6,7 @@ import numpy as np
 from manim import DOWN, LEFT, ORIGIN, PI, RIGHT, UP, Arc, Circle, Dot, Ellipse, Line, Polygon, Rectangle, RoundedRectangle, VGroup, VMobject
 
 from explainer.lastten.kit import AMBER, BLUE, FAINT, INK, RED, SOFT, T
+from explainer.lastten import draw as D
 from videos.lastten.tacoma import compute as C
 
 STEEL, DARK, ROAD = "#8FB0A6", "#33443F", "#B9BCC0"
@@ -112,10 +113,32 @@ def beats(every: float, sec: float, w: float, color: str, r: float) -> VGroup:
     return VGroup(*[Dot([-w / 2 + w * q / sec, 0, 0], r, color=color) for q in k])
 
 
-def dog(h: float = 1.5, color: str = "#12151B", rim: str = "#5C6878") -> VGroup:
-    """A small dog sitting, seen from behind."""
-    s = h / 2
-    body = Ellipse(width=1.05 * s, height=1.35 * s).move_to([0, -0.35 * s, 0])
-    head = Ellipse(width=0.80 * s, height=0.72 * s).move_to([0, 0.52 * s, 0])
-    ears = VGroup(*[Ellipse(width=0.30 * s, height=0.72 * s).rotate(q * 0.18).move_to([q * 0.42 * s, 0.38 * s, 0]) for q in (-1, 1)])
-    return VGroup(*[m.set_fill(color, 1).set_stroke(rim, 2.5) for m in (body, head, *ears)])
+def telephone(w: float = 3.4) -> VGroup:
+    """A desk telephone of the thirties."""
+    c, d = "#20242B", "#66707E"
+    body = D.smooth_path([(-1.15, -0.95), (-1.05, -0.35), (-0.72, 0.42), (0.72, 0.42), (1.05, -0.35), (1.15, -0.95)])
+    D.line_to(body, [-1.15, -0.95, 0])
+    fill(body, c)
+    dial = VGroup(Circle(0.52, fill_color="#E9E2CC", fill_opacity=1, stroke_color=d, stroke_width=3).move_to([0, -0.32, 0]), Circle(0.18, fill_color=c, fill_opacity=1, stroke_color=d, stroke_width=2).move_to([0, -0.32, 0]),
+                  *[Circle(0.068, fill_color="#14171C", fill_opacity=1, stroke_width=0).move_to([0.35 * np.cos(a), -0.32 + 0.35 * np.sin(a), 0]) for a in np.linspace(-0.6, 4.6, 10)])
+    hand = VGroup(fill(RoundedRectangle(corner_radius=0.16, width=2.3, height=0.32), c).move_to([0, 0.80, 0]), *[fill(RoundedRectangle(corner_radius=0.16, width=0.66, height=0.52), c).move_to([s * 0.95, 0.62, 0]) for s in (-1, 1)])
+    hand.set_stroke(d, 2.5)
+    g = VGroup(body, dial, hand)
+    g.hand = hand
+    return g.scale(w / 2.3)
+
+
+def old_page(k: int = 0) -> VGroup:
+    """A page of an old journal: columns of print too small to read, and on some an engraving of a hanging bridge."""
+    g = VGroup(fill(Rectangle(width=3.3, height=4.3), "#000000", 0.4).shift(RIGHT * 0.07 + DOWN * 0.07), fill(Rectangle(width=3.3, height=4.3), "#E6D9BB"))
+    ink, rng = "#6E6048", np.random.default_rng(40 + k)
+    low = 0.35 if k % 2 == 0 else 1.75
+    for x in (-0.72, 0.72):
+        g.add(*[Line([x - 0.58, y, 0], [x - 0.58 + (1.16 if rng.random() < 0.8 else 0.7), y, 0], color=ink, stroke_width=3, stroke_opacity=0.65) for y in np.arange(low, -1.85, -0.2)])
+    if k % 2 == 0:
+        q = np.linspace(-0.75, 0.75, 13)
+        c = lambda x: 0.85 + 0.75 * (x / 0.75) ** 2
+        cable = VMobject(color=ink, stroke_width=4).set_points_as_corners([[x, c(x), 0] for x in q])
+        g.add(cable, Line([-1.3, 0.75, 0], [1.3, 0.75, 0], color=ink, stroke_width=6), *[Line([x, 0.75, 0], [x, c(x), 0], color=ink, stroke_width=1.5) for x in q],
+              *[Line([s * 0.75, 0.55, 0], [s * 0.75, 1.68, 0], color=ink, stroke_width=6) for s in (-1, 1)], *[Line([s * 0.75, 1.6, 0], [s * 1.3, 0.8, 0], color=ink, stroke_width=4) for s in (-1, 1)])
+    return g

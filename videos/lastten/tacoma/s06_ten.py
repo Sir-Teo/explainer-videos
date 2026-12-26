@@ -40,9 +40,20 @@ class Ten(StoryScene):
         self.hush(0.25, 0.35)
         self.mark("hit:phone")
         with self.voiceover("A few minutes after ten, the telephone rang in Eldridge's office. <bookmark mark='a'/>The bridge, it said, was about to go.") as vo:
+            ph = A.telephone(3.6).move_to([0, 0.1, 0])
+            self.play(FadeIn(ph), run_time=0.35)
+            home, t = ph.hand.get_center(), [0.0]
+
+            def ring(m, dt):
+                t[0] += dt
+                on = t[0] % 2.0 < 1.0
+                m.move_to(home + np.array([0.035 * np.sin(2 * PI * 11 * t[0]) * on, 0.05 * on, 0]))
+            ph.hand.add_updater(ring)
             vo.wait_until("a")
+            ph.hand.clear_updaters()
+            self.play(ph.animate.scale(0.62).move_to([0, 1.9, 0]), run_time=0.5)
             till(self, vo, when(vo, "about to go", "快要塌") - 0.1)
-            m = T("“about to go”", "“快要塌了”", 104, AMBER, bold=True)
+            m = T("“about to go”", "“快要塌了”", 104, AMBER, bold=True).move_to([0, -0.9, 0])
             self.play(FadeIn(m), run_time=0.4)
         self.wait(1.4)
         self.mark("music:none")

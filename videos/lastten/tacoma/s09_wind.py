@@ -75,6 +75,15 @@ class Wind(StoryScene):
         with self.voiceover("And it was not even new. An engineer went through the old papers, and found that wind had wrecked one hanging bridge after another, <bookmark mark='a'/>a hundred years before. "
                             "<bookmark mark='b'/>These difficulties, he wrote, “were not new. <bookmark mark='c'/>They had simply been forgotten.”") as vo:
             rows = VGroup(*[VGroup(T(y, None, 46, AMBER, bold=True), T(en, zh, 44, INK)).arrange(RIGHT, buff=0.5) for y, en, zh in (("1833", "Brighton, England", "英国，布赖顿"), ("1836", "Brighton again", "还是布赖顿"), ("1854", "Wheeling Bridge, Ohio River", "美国俄亥俄河，惠灵大桥"), ("1889", "Niagara–Clifton Bridge", "尼亚加拉－克利夫顿大桥"))]).arrange(DOWN, buff=0.34, aligned_edge=LEFT).move_to([0, 1.0, 0])
+            pages, k = VGroup(), 0
+            end = when(vo, "one hanging", "一座又一座") - 0.8
+            while vo.elapsed() < end - 0.5:
+                p = A.old_page(k).rotate(0.16 * np.sin(2.4 * k + 0.6)).move_to([0.34 * np.sin(1.7 * k), 0.12 * np.cos(2.1 * k), 0])
+                pages.add(p)
+                self.play(FadeIn(p, shift=LEFT * 1.4 + DOWN * 0.3), run_time=0.45)
+                self.wait(0.35)
+                k += 1
+            self.play(FadeOut(pages), run_time=0.45)
             till(self, vo, when(vo, "one hanging", "一座又一座") - 0.3)
             self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in rows], lag_ratio=0.5), run_time=2.2)
             vo.wait_until("c")

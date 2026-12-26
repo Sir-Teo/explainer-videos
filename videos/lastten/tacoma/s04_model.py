@@ -3,7 +3,7 @@ from videos.lastten.tacoma.common import *
 
 class Model(StoryScene):
     def construct(self):
-        self.chapter("3", "The model", "模型")
+        self.chapter("3", "The model", "模型", shot=shots.evening)
         self.mark("music:model")
         t, up, turn = [0.0], ValueTracker(0.0), ValueTracker(0.0)
 
@@ -13,8 +13,10 @@ class Model(StoryScene):
                             "<bookmark mark='a'/>He and his students built the whole bridge again, two hundred times smaller, <bookmark mark='b'/>and made it move.") as vo:
             nm = VGroup(T("Bert Farquharson", "伯特·法夸尔森", 74, bold=True), T("professor of engineering, Seattle", "工程学教授，西雅图", 38, SOFT)).arrange(DOWN, buff=0.28)
             till(self, vo, when(vo, "His name", "他叫") - 0.1)
+            self.hush(0.22)
             self.play(FadeIn(nm, shift=UP * 0.12), run_time=0.5)
             vo.wait_until("a")
+            self.film(None, dissolve=0.7)
             m = always_redraw(draw)
             self.play(FadeOut(nm, shift=UP * 0.2), FadeIn(m), run_time=0.7)
             m.add_updater(lambda _, dt: t.__setitem__(0, t[0] + dt), index=0)
