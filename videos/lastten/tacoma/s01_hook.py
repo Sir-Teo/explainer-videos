@@ -26,7 +26,7 @@ class Hook(StoryScene):
             n = stamp(self, "28 feet", "8.5米", 70, DL)
             vo.wait_until("b")
             till(self, vo, when(vo, "every five", "每五秒") - 0.1)
-            n2 = stamp(self, "every 5 seconds", "5秒一次", 70, DR)
+            n2 = stamp(self, "every 5 seconds", "5秒一次", 70, DR, by=0.62 if not ZH else 0.75)
         self.wait(1.0)
         self.sweep(run_time=0.4)
 

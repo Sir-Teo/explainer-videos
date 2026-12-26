@@ -68,9 +68,9 @@ class After(StoryScene):
         self.mark("music:ebb")
         name = T("THE LAST TEN MINUTES", "最后十分钟", 34 if not ZH else 44, AMBER, bold=True)
         ttl = T("THE TACOMA NARROWS BRIDGE", "塔科马海峡大桥", 56 if not ZH else 80, bold=True)
-        src = lines(("From Ammann, von Kármán and Woodruff's report to the Federal Works Agency (1941) and the", "依据阿曼、冯·卡门和伍德拉夫提交的调查报告（1941年）、"),
-                    ("Washington State Department of Transportation's history of the bridge. The wind after Larsen, and", "华盛顿州交通部整理的大桥历史，以及拉森、格林和昂鲁对风的研究。"),
-                    ("Green and Unruh (2006). The moving pictures are reconstructions.", "动态画面均为复原。"), size=21, color=SOFT, buff=0.12)
+        src = lines(("From Ammann, von Kármán and Woodruff's report to the Federal Works Agency (1941)", "依据阿曼、冯·卡门和伍德拉夫提交的调查报告（1941年）、"),
+                    ("and the Washington State Department of Transportation's history of the bridge.", "华盛顿州交通部整理的大桥历史，以及拉森、格林和昂鲁对风的研究。"),
+                    ("The wind after Larsen, and Green and Unruh. The moving pictures are reconstructions.", "动态画面均为复原。"), size=21, color=SOFT, buff=0.12)
         nxt = T("Next: Apollo 13", "下一集：阿波罗13号", 32, INK, bold=True)
         g = VGroup(name, ttl, src, nxt).arrange(DOWN, buff=0.45)
         self.play(FadeIn(g[:2]), run_time=1.0)
