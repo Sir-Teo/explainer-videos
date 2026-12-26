@@ -47,8 +47,9 @@ class After(StoryScene):
         self.mark("music:grass")
         name = T("THE LAST TEN MINUTES", "最后十分钟", 34 if not ZH else 44, AMBER, bold=True)
         ttl = T("THE MOLASSES FLOOD", "糖蜜洪水", 80, bold=True)
-        src = lines(("From Engineering News-Record (February and May 1919), the Boston papers of January 1919, Hugh Ogden's report (1925)", "依据《工程新闻记录》（1919年2月、5月）、1919年1月的波士顿报纸、休·奥格登的报告（1925年）"),
-                    ("and Stephen Puleo's Dark Tide, as published and quoted. The pictures and the calculated flow are reconstructions.", "和斯蒂芬·普莱奥的《黑潮》，均经已发表的文字转引。动态画面和流动计算均为复原。"), size=21, color=SOFT, buff=0.12)
+        src = lines(("From Engineering News-Record (February and May 1919), the Boston papers", "依据《工程新闻记录》（1919年2月、5月）、1919年1月的波士顿报纸、"),
+                    ("of January 1919, Hugh Ogden's report (1925) and Stephen Puleo's Dark Tide,", "休·奥格登的报告（1925年）和斯蒂芬·普莱奥的《黑潮》，均经已发表的文字转引。"),
+                    ("as published and quoted. The pictures and the calculated flow are reconstructions.", "动态画面和流动计算均为复原。"), size=21, color=SOFT, buff=0.12)
         nxt = T("Next: The Tower at Citicorp Center", "下一集：花旗中心大厦", 32, INK, bold=True)
         g = VGroup(name, ttl, src, nxt).arrange(DOWN, buff=0.45)
         self.play(FadeIn(g[:2]), run_time=1.0)

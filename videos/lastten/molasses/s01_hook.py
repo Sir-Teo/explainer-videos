@@ -67,7 +67,7 @@ class Hook(StoryScene):
         self.film(None, dissolve=0.9)
         self.mark("music:noonday")
         name = T("THE LAST TEN MINUTES", "最后十分钟", 34 if not ZH else 46, AMBER, bold=True)
-        ttl = T("THE MOLASSES FLOOD", "糖蜜洪水", 104 if not ZH else 130, bold=True)
+        ttl = T("THE MOLASSES FLOOD", "糖蜜洪水", 80 if not ZH else 130, bold=True)
         rule = Line(LEFT * 1.5, RIGHT * 1.5, color=RED, stroke_width=6)
         year = T("Boston, 1919", "波士顿，1919年", 40, SOFT)
         g = VGroup(name, ttl, rule, year).arrange(DOWN, buff=0.42)
