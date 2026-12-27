@@ -1,0 +1,389 @@
+{
+ "title": "最后十分钟：阿波罗13号",
+ "chapters": {
+  "Hook": "晚安",
+  "Ships": "一、奥德赛与宝瓶座",
+  "Inches": "二、五厘米",
+  "Hours": "三、八个小时",
+  "Stir": "四、搅一搅贮箱",
+  "Funnies": "五、“仪表有点怪”",
+  "Lifeboat": "六、救生艇",
+  "RoundMoon": "七、绕过月球",
+  "Peg": "八、方木塞，圆窟窿",
+  "OneSide": "九、整整一面",
+  "Blackout": "十、没有信号",
+  "After": "十一、那个贮箱"
+ },
+ "lines": {
+  "b794fa25a58a": {
+   "scene": "Hook",
+   "en": "The thirteenth of April, nineteen seventy, two hundred thousand miles from the Earth. <bookmark mark='a'/>Three men on their way to the Moon have just said good night to everybody at home, on television.",
+   "zh": "一九七〇年四月十三日，离地球三十三万公里。<bookmark mark='a'/>三个飞往月球的人，刚刚在电视里，向家乡的每一个人道了晚安。"
+  },
+  "99e767eaaaf3": {
+   "scene": "Hook",
+   "en": "Hardly anybody saw it. Men had already walked on the Moon twice, <bookmark mark='a'/>and none of the American networks had put them on the air.",
+   "zh": "几乎没有人看到。人类已经两次踏上月球，<bookmark mark='a'/>美国的电视网，没有一家播出他们的画面。"
+  },
+  "c0a60983c5dd": {
+   "scene": "Hook",
+   "en": "In Houston, the controllers had one more small thing to ask of them before they went to sleep. <bookmark mark='a'/>Would they please stir up their oxygen tanks?",
+   "zh": "在休斯敦，控制人员请他们睡觉之前，再做一件小事。<bookmark mark='a'/>能不能把氧气贮箱，搅一搅？"
+  },
+  "c04b1e778b5b": {
+   "scene": "Hook",
+   "en": "One of them turned a switch. <bookmark mark='a'/>For a minute and a half, nothing happened.",
+   "zh": "他们中的一个，扳动了一个开关。<bookmark mark='a'/>整整一分半钟，什么也没有发生。"
+  },
+  "351db7ee7f3a": {
+   "scene": "Hook",
+   "en": "“Houston,” said the commander, James Lovell, “we've had a problem.”",
+   "zh": "“休斯敦，”指令长詹姆斯·洛弗尔说，“我们出问题了。”"
+  },
+  "e14c16ecaecc": {
+   "scene": "Hook",
+   "en": "Thirteen minutes later he looked out of the window, and saw something streaming away from his ship, into the dark. <bookmark mark='a'/>It was their oxygen.",
+   "zh": "十三分钟以后，他往窗外看，只见有什么东西，正从他的飞船里涌出来，流进黑暗中。<bookmark mark='a'/>那是他们的氧气。"
+  },
+  "92992ea584a3": {
+   "scene": "Hook",
+   "en": "What had happened to that tank, before it ever left the ground? <bookmark mark='a'/>And how do three people come home from the Moon in half a ship?",
+   "zh": "那个贮箱，在离开地面之前，到底出过什么事？<bookmark mark='a'/>只剩下半艘飞船，三个人又怎么从月球回家？"
+  },
+  "d866c379ca81": {
+   "scene": "Ships",
+   "en": "There were really two ships, flying nose to nose. <bookmark mark='a'/>This is Odyssey: a cabin for three, and the only part of it all that could come down through the air alive. <bookmark mark='b'/>And this is Aquarius, made to set two men down on the Moon, and to keep them there for two days.",
+   "zh": "其实是两艘船，头对着头，一起飞。<bookmark mark='a'/>这是奥德赛号：一个能坐三个人的座舱，也是整个飞船里，唯一能活着穿过大气层的部分。<bookmark mark='b'/>这是宝瓶座号，造它是为了把两个人送上月球，让他们在那里住两天。"
+  },
+  "b2a4e5dafc29": {
+   "scene": "Ships",
+   "en": "Behind Odyssey's cabin was a silver drum. In it were the engine, <bookmark mark='a'/>and nearly everything that the crew lived on.",
+   "zh": "奥德赛座舱的后面，是一个银色的大圆筒。里面装着发动机，<bookmark mark='a'/>还有船员赖以活命的几乎一切东西。"
+  },
+  "c8403330ac86": {
+   "scene": "Ships",
+   "en": "Two round tanks in there held oxygen. <bookmark mark='a'/>It was what the men breathed. And joined with hydrogen in the fuel cells, <bookmark mark='b'/>it made their electricity, and their water. <bookmark mark='c'/>There were two of them, so that one could fail.",
+   "zh": "其中有两个圆圆的贮箱，装着氧气。<bookmark mark='a'/>船员呼吸靠它。它和氢在燃料电池里结合，<bookmark mark='b'/>又变成了电，和水。<bookmark mark='c'/>贮箱有两个，这样，坏掉一个也不要紧。"
+  },
+  "6805293f0096": {
+   "scene": "Ships",
+   "en": "Oxygen that cold, and pressed that hard, is neither quite a liquid nor quite a gas. <bookmark mark='a'/>With no weight to settle it, it lies about in layers, and the gauge is fooled. <bookmark mark='b'/>So inside each tank there were fans to stir it, and a heater, <bookmark mark='c'/>and wires that ran down to them, through the oxygen.",
+   "zh": "这么冷、压得这么紧的氧，既不完全是液体，也不完全是气体。<bookmark mark='a'/>没有重量，它就不会沉下去，而是一层一层地待着，仪表也就看不准。<bookmark mark='b'/>所以每个贮箱里都有风扇来搅动它，还有一根加热器，<bookmark mark='c'/>通电的电线，就从氧气里穿过去。"
+  },
+  "9e4754142a0b": {
+   "scene": "Ships",
+   "en": "By itself, it is safe enough. <bookmark mark='a'/>But in pure oxygen, almost anything will burn if something lights it: the Teflon round the wires, <bookmark mark='b'/>even the metal.",
+   "zh": "单是这样，并没有危险。<bookmark mark='a'/>但是在纯氧里，只要有东西把它点着，几乎什么都能烧：电线外面的特氟龙，<bookmark mark='b'/>甚至金属。"
+  },
+  "0d0862502e33": {
+   "scene": "Inches",
+   "en": "The tank that went wrong had nearly flown before. <bookmark mark='a'/>In October nineteen sixty-eight it was in the ship being built for Apollo 10, and it had to come out again, to be altered.",
+   "zh": "出事的这个贮箱，差一点早就飞上天了。<bookmark mark='a'/>一九六八年十月，它装在阿波罗十号的飞船里，后来因为要改装，又得拆下来。"
+  },
+  "910ba07eda8a": {
+   "scene": "Inches",
+   "en": "Both tanks sat on one shelf, and a crane took hold of it. <bookmark mark='a'/>But somebody had left one bolt in. <bookmark mark='b'/>The front of the shelf rose two inches, the lifting gear broke, <bookmark mark='c'/>and it fell back.",
+   "zh": "两个贮箱装在同一个架子上，吊车钩住了它。<bookmark mark='a'/>可是有人漏拆了一颗螺栓。<bookmark mark='b'/>架子的前沿抬起了五厘米，吊具断了，<bookmark mark='c'/>架子落了回去。"
+  },
+  "23c0b8e64397": {
+   "scene": "Inches",
+   "en": "They looked it over, and they tested it, and found nothing wrong. <bookmark mark='a'/>So the shelf was put into the next ship that needed one. That was Apollo 13.",
+   "zh": "他们检查了，也测试了，没有发现任何毛病。<bookmark mark='a'/>于是，这个架子装进了下一艘等着用它的飞船。那就是阿波罗十三号。"
+  },
+  "03ffe12e67e4": {
+   "scene": "Inches",
+   "en": "What they could not see was inside. There is a short tube, for filling the tank and for emptying it, and on this one it had always fitted loosely. <bookmark mark='a'/>Now, it had probably been knocked aside.",
+   "zh": "他们看不见的，是里面。贮箱里有一截短管，加注和排空都要靠它，而这一个贮箱里的，本来就装得有点松。<bookmark mark='a'/>这一下，它很可能被撞歪了。"
+  },
+  "d3e1fc75242d": {
+   "scene": "Hours",
+   "en": "March nineteen seventy, at the Cape. The rocket was on its pad, and all of its tanks were filled for a rehearsal. <bookmark mark='a'/>Afterwards the oxygen had to come out again. <bookmark mark='b'/>Tank number one did as it was told. <bookmark mark='c'/>Number two would not.",
+   "zh": "一九七〇年三月，卡纳维拉尔角。火箭立在发射台上，为了演练，所有的贮箱都加满了。<bookmark mark='a'/>演练结束，氧气又得放出来。<bookmark mark='b'/>一号贮箱很听话。<bookmark mark='c'/>二号贮箱，却放不出来。"
+  },
+  "b31146e519c7": {
+   "scene": "Hours",
+   "en": "In space, nobody would ever need to empty it. And to change the shelf would take two days, and might break something else. <bookmark mark='a'/>So they thought of another way: <bookmark mark='b'/>switch the heater on, and boil it dry.",
+   "zh": "到了太空，谁也不需要把它排空。而换掉整个架子，要花两天，还可能碰坏别的东西。<bookmark mark='a'/>于是，他们想了另一个办法：<bookmark mark='b'/>打开加热器，把它煮干。"
+  },
+  "5b3c8200508b": {
+   "scene": "Hours",
+   "en": "It took eight hours. <bookmark mark='a'/>And it should have been safe, because on the heater there was a small switch. At the warmth of a summer's day, it would open, <bookmark mark='b'/>and cut the power off.",
+   "zh": "这花了八个小时。<bookmark mark='a'/>本来应该是安全的，因为加热器上有一个小开关。温度升到像夏天的白天那样，它就会断开，<bookmark mark='b'/>切断电源。"
+  },
+  "405d8b3bb0d0": {
+   "scene": "Hours",
+   "en": "But years before, a number had been changed. In flight, the heaters would run on twenty-eight volts. At the launch pad, they would now be given sixty-five. <bookmark mark='a'/>The order went out to alter the tank to suit. <bookmark mark='b'/>The switch was never altered. <bookmark mark='c'/>The firm that made the tank missed it. The firm that made the ship missed it. And NASA missed it.",
+   "zh": "但是几年以前，有一个数字改过。飞行的时候，加热器用的是二十八伏的电。而在发射台上，现在要给它六十五伏。<bookmark mark='a'/>通知发下去了：贮箱要照着改。<bookmark mark='b'/>那个开关，却一直没有改。<bookmark mark='c'/>造贮箱的公司，漏掉了。造飞船的公司，漏掉了。航天局，也漏掉了。"
+  },
+  "b3e285def092": {
+   "scene": "Hours",
+   "en": "So when the tank grew warm, and the switch began to open, there were sixty-five volts across the gap. <bookmark mark='a'/>A spark jumped, and two points of metal melted into one. <bookmark mark='b'/>From that moment, nothing would turn the heat off.",
+   "zh": "所以，当贮箱渐渐变暖，开关刚要断开的时候，缝隙两边是六十五伏的电压。<bookmark mark='a'/>电火花一跳，两个金属触点，熔成了一个。<bookmark mark='b'/>从那一刻起，再没有什么能把加热器关掉。"
+  },
+  "116d3c2f5662": {
+   "scene": "Hours",
+   "en": "There was a gauge. Its needle went up to the end of the scale, and stayed there, <bookmark mark='a'/>and nobody saw what that meant. <bookmark mark='b'/>Inside, the heater was still climbing, probably to a thousand degrees. <bookmark mark='c'/>It baked the covering of the wires, until it cracked, and fell away.",
+   "zh": "那里有一块温度表。指针一直升到刻度的尽头，就停在那里，<bookmark mark='a'/>没有人看出这意味着什么。<bookmark mark='b'/>而里面，加热器还在升温，很可能到了五百四十摄氏度。<bookmark mark='c'/>电线的外皮被烤焦，开裂，一片片掉了下来。"
+  },
+  "cda7b9c4cb45": {
+   "scene": "Hours",
+   "en": "Then they filled it with oxygen again. <bookmark mark='a'/>Lovell had been told about the trouble with it. He could have asked them to change it. <bookmark mark='b'/>“The truth is,” he wrote, “I went along.”",
+   "zh": "然后，他们又给它加满了氧。<bookmark mark='a'/>洛弗尔听说过这个贮箱的麻烦。他本来可以要求换掉。<bookmark mark='b'/>他后来写道：“说实话，我也就同意了。”"
+  },
+  "207a71b3c293": {
+   "scene": "Hours",
+   "en": "On the eleventh of April, they flew.",
+   "zh": "四月十一日，他们出发了。"
+  },
+  "9f23989ec295": {
+   "scene": "Stir",
+   "en": "For two days it was as smooth a flight as there had ever been. <bookmark mark='a'/>“The spacecraft's in real good shape,” Houston told them. “We're bored to tears down here.”",
+   "zh": "头两天，一切顺利得不能再顺利。<bookmark mark='a'/>“飞船状况好极了，”休斯敦告诉他们，“我们这儿都快无聊哭了。”"
+  },
+  "8d56403e1f5a": {
+   "scene": "Stir",
+   "en": "The fans had been switched on six times by then, and all had been well. <bookmark mark='a'/>Now Jack Swigert reached out, and switched them on for the seventh.",
+   "zh": "到这时，风扇已经开过六次，每次都平安无事。<bookmark mark='a'/>现在，杰克·斯威格特伸出手，打开了第七次。"
+  },
+  "f178ed05f004": {
+   "scene": "Stir",
+   "en": "Somewhere in the tank, two bare wires touched. <bookmark mark='a'/>A spark. <bookmark mark='b'/>And a small fire began to creep along what was left of the covering, without a sound, <bookmark mark='c'/>in the best place for a fire that there could be.",
+   "zh": "贮箱里的某个地方，两根裸露的电线碰到了一起。<bookmark mark='a'/>一个火花。<bookmark mark='b'/>一小团火，开始顺着残留的外皮，无声无息地往前爬，<bookmark mark='c'/>而这里，是世界上最适合着火的地方。"
+  },
+  "03da01ed042f": {
+   "scene": "Stir",
+   "en": "The pressure climbed. There was an alarm for that. <bookmark mark='a'/>But an older warning, of something harmless, was already lit, and it kept the new one from ringing.",
+   "zh": "压力在上升。本来有一个警报，专门管这件事。<bookmark mark='a'/>可是另一个无关紧要的旧警告，早就亮着，新的警报，就这样响不起来了。"
+  },
+  "63b6b2e5cb41": {
+   "scene": "Stir",
+   "en": "Ninety-three seconds after the switch, the tank let go. <bookmark mark='a'/>And it took the whole side of the ship with it.",
+   "zh": "扳动开关九十三秒以后，贮箱裂开了。<bookmark mark='a'/>飞船的整整一面，也跟着飞了出去。"
+  },
+  "061a572a048a": {
+   "scene": "Funnies",
+   "en": "In Houston, half the numbers on the screens had stopped making sense. <bookmark mark='a'/>“We've got some instrumentation funnies,” said one of the controllers. “Let me add them up.”",
+   "zh": "在休斯敦，屏幕上有一半的数字，突然不对劲了。<bookmark mark='a'/>“仪表有点怪，”一名控制人员说，“让我把它们理一理。”"
+  },
+  "3487a4010004": {
+   "scene": "Funnies",
+   "en": "It was a sensible thing to think. Two oxygen tanks and two fuel cells could hardly all fail in the same second. <bookmark mark='a'/>But the gauges could.",
+   "zh": "这么想，很有道理。两个氧气贮箱，两组燃料电池，总不会在同一秒钟里全都坏掉。<bookmark mark='a'/>可是仪表会。"
+  },
+  "8ca9368b8972": {
+   "scene": "Funnies",
+   "en": "Only, there were things that no gauge could explain. <bookmark mark='a'/>The men had heard a bang, and felt it. <bookmark mark='b'/>And the ship would not hold still. Something was pushing it.",
+   "zh": "只是，有些事情，仪表是解释不了的。<bookmark mark='a'/>船上的人听见了一声巨响，也感到了震动。<bookmark mark='b'/>而且飞船怎么也稳不住。有什么东西，在推着它。"
+  },
+  "a5b93b523b72": {
+   "scene": "Funnies",
+   "en": "Then Lovell went to the window. “We are venting something,” he said. <bookmark mark='a'/>“Out into space.”",
+   "zh": "这时，洛弗尔走到了窗边。“我们在往外漏东西，”他说，<bookmark mark='a'/>“漏进太空里。”"
+  },
+  "7b83b1184ec5": {
+   "scene": "Funnies",
+   "en": "Number two was already empty. Number one had been cracked by the blast, and was leaking away. <bookmark mark='a'/>In two hours it would be empty too. <bookmark mark='b'/>And then Odyssey would have no light, no water, and no air.",
+   "zh": "二号贮箱已经空了。一号贮箱被爆炸震裂，也正在漏光。<bookmark mark='a'/>再过两个小时，它也会空。<bookmark mark='b'/>到那时，奥德赛号就没有灯光，没有水，也没有空气了。"
+  },
+  "b87c64ad3412": {
+   "scene": "Funnies",
+   "en": "Nobody talked about gauges after that. The flight director, Gene Kranz, spoke to the whole room. <bookmark mark='a'/>“Let's solve the problem,” he said, “but let's not make it any worse by guessing.”",
+   "zh": "从那以后，再没有人提仪表。飞行主任吉恩·克兰兹，对整个大厅说：<bookmark mark='a'/>“我们来解决问题，但别靠瞎猜，把它弄得更糟。”"
+  },
+  "b1f2cd9ae8b3": {
+   "scene": "Lifeboat",
+   "en": "There was one ship left with its tanks full. <bookmark mark='a'/>Aquarius had been built to keep two men alive for two days. <bookmark mark='b'/>Now it would have to keep three alive for four.",
+   "zh": "还有一艘船，贮箱是满的。<bookmark mark='a'/>宝瓶座号，是按两个人、两天造的。<bookmark mark='b'/>现在，它要让三个人，活上四天。"
+  },
+  "908d98c0547a": {
+   "scene": "Lifeboat",
+   "en": "“We're starting to think about the lifeboat,” said Houston. <bookmark mark='a'/>“That's what we have been thinking about, too,” said Swigert.",
+   "zh": "“我们开始考虑救生艇了，”休斯敦说。<bookmark mark='a'/>“我们也正这么想呢，”斯威格特回答。"
+  },
+  "1cf09dac2f30": {
+   "scene": "Lifeboat",
+   "en": "But only Odyssey knew which way it was pointing. Those figures had to be carried over to Aquarius by hand, before the power died. <bookmark mark='a'/>And there were fifteen minutes of it left. <bookmark mark='b'/>Lovell did the sum on paper, and for once he did not trust himself. <bookmark mark='c'/>“I want you to double-check my arithmetic,” he said.",
+   "zh": "但是，只有奥德赛号知道自己正朝着哪个方向。这些数字，必须赶在断电之前，用手抄到宝瓶座号上。<bookmark mark='a'/>而电，只够用十五分钟了。<bookmark mark='b'/>洛弗尔在纸上算好了，可是这一次，他信不过自己。<bookmark mark='c'/>“请帮我把算术，再核对一遍，”他说。"
+  },
+  "68f30a882f67": {
+   "scene": "Lifeboat",
+   "en": "The answer came back. <bookmark mark='a'/>“Your arithmetic looks good.”",
+   "zh": "回答来了：<bookmark mark='a'/>“你的算术没问题。”"
+  },
+  "5005c26d24fe": {
+   "scene": "Lifeboat",
+   "en": "Then they switched Odyssey off, one thing after another, until it was dark. <bookmark mark='a'/>That had never been done in flight. <bookmark mark='b'/>There was no list anywhere that told how to wake it again.",
+   "zh": "然后，他们把奥德赛号上的东西，一样一样关掉，直到一片漆黑。<bookmark mark='a'/>飞行途中，从来没有人这样做过。<bookmark mark='b'/>怎么再把它叫醒，哪一本手册上都没有写。"
+  },
+  "5f0ba711ebb8": {
+   "scene": "Lifeboat",
+   "en": "The quick way home was to stop, and turn round. That meant firing Odyssey's big engine, <bookmark mark='a'/>right behind that hole. <bookmark mark='b'/>Nobody dared. So they would go the long way: on, round the Moon, and let it swing them back.",
+   "zh": "回家最快的办法，是停下来，掉头。可那就要点燃奥德赛号的大发动机，<bookmark mark='a'/>而它，就在那个大洞的后面。<bookmark mark='b'/>没有人敢。于是，他们要走远路：继续向前，绕过月球，让月球把他们甩回来。"
+  },
+  "617f79c474da": {
+   "scene": "Lifeboat",
+   "en": "But they were not even on the right road for that. If they did nothing, they would come back, <bookmark mark='a'/>and miss the Earth. <bookmark mark='b'/>Aquarius had an engine, for landing on the Moon. They burned it for half a minute, <bookmark mark='c'/>and the line bent, until it ended at home.",
+   "zh": "可是，就连这条路，他们也没走对。什么都不做的话，他们会飞回来，<bookmark mark='a'/>却和地球擦肩而过。<bookmark mark='b'/>宝瓶座号有一台发动机，本来是登月用的。他们点火半分钟，<bookmark mark='c'/>那条线弯了过来，终点，落在了家里。"
+  },
+  "1844b606125e": {
+   "scene": "RoundMoon",
+   "en": "The next evening, they went behind the Moon. <bookmark mark='a'/>Houston could not hear them any more.",
+   "zh": "第二天晚上，他们飞到了月球背面。<bookmark mark='a'/>休斯敦，再也听不见他们了。"
+  },
+  "881a76b8cd0f": {
+   "scene": "RoundMoon",
+   "en": "Swigert and Haise had never seen it before, and they stood at the windows with their cameras. <bookmark mark='a'/>Lovell had, and he was thinking of the next burn. <bookmark mark='b'/>“If we don't make this next maneuver correctly,” he said, “you won't get your pictures developed.”",
+   "zh": "斯威格特和海斯，从来没有见过它，两个人举着相机，守在窗边。<bookmark mark='a'/>洛弗尔见过，他心里想的，是下一次点火。<bookmark mark='b'/>“下一次机动要是做不对，”他说，“你们的照片，就没人冲洗了。”"
+  },
+  "3b106725c9b8": {
+   "scene": "RoundMoon",
+   "en": "“Well,” they said, “you've been here before, and we haven't.”",
+   "zh": "“可是，”他们说，“你以前来过，我们没有啊。”"
+  },
+  "74ae2323359e": {
+   "scene": "RoundMoon",
+   "en": "Then they came round the edge of it. <bookmark mark='a'/>And there was home.",
+   "zh": "然后，他们从月球的边缘绕了出来。<bookmark mark='a'/>家，就在那里。"
+  },
+  "60e0f11c6a10": {
+   "scene": "RoundMoon",
+   "en": "Two hours later the engine burned again, for four minutes and a half. It saved them ten hours. <bookmark mark='a'/>They were going to need them.",
+   "zh": "两个小时以后，发动机再次点火，烧了四分半钟，替他们省下了十个小时。<bookmark mark='a'/>这十个小时，他们用得着。"
+  },
+  "bacf0f46ce27": {
+   "scene": "RoundMoon",
+   "en": "To make the batteries last, they turned off nearly everything: the computer, the heaters, most of the lights. <bookmark mark='a'/>Now Aquarius lived on less than four hundred watts: <bookmark mark='b'/>about as much as a few light bulbs.",
+   "zh": "为了省电，他们几乎关掉了一切：计算机，加热器，大部分的灯。<bookmark mark='a'/>宝瓶座号现在用的电，不到四百瓦，<bookmark mark='b'/>也就是几个灯泡的样子。"
+  },
+  "3af93763bed4": {
+   "scene": "RoundMoon",
+   "en": "It grew cold. In Odyssey it went down to forty-three degrees, and the walls ran with water. <bookmark mark='a'/>They were drinking six ounces a day, each: less than one cup. <bookmark mark='b'/>And they hardly slept.",
+   "zh": "天气冷了下来。奥德赛号里面，降到了六摄氏度，墙壁上流着水。<bookmark mark='a'/>每个人每天只喝一百八十毫升水，还不到一杯。<bookmark mark='b'/>他们几乎没有睡着过。"
+  },
+  "0f8bc8abcf4c": {
+   "scene": "Peg",
+   "en": "There was something worse than the cold. Three men were breathing in there, <bookmark mark='a'/>and the air was slowly going bad with what they breathed out.",
+   "zh": "还有比寒冷更糟的事。三个人都在这里呼吸，<bookmark mark='a'/>空气，正被他们呼出来的气，一点一点地弄坏。"
+  },
+  "6cb6422d4c32": {
+   "scene": "Peg",
+   "en": "Canisters clean the air, and those of Aquarius would not last. There were plenty more in Odyssey. <bookmark mark='a'/>But Odyssey's were square, <bookmark mark='b'/>and the holes in Aquarius were round.",
+   "zh": "清洁空气，要靠一种罐子，宝瓶座号自己的那些，撑不到最后。奥德赛号上倒是还有很多。<bookmark mark='a'/>可是，奥德赛的罐子是方的，<bookmark mark='b'/>而宝瓶座的洞，是圆的。"
+  },
+  "4ebdd47a8336": {
+   "scene": "Peg",
+   "en": "On the ground, engineers put together something that would work, using only what the men had with them. <bookmark mark='a'/>The canister. <bookmark mark='b'/>A stiff card from a checklist. <bookmark mark='c'/>A plastic bag. <bookmark mark='d'/>A hose from a spacesuit. <bookmark mark='e'/>And grey tape.",
+   "zh": "在地面上，工程师们做出了一个能用的东西，而且只用船上有的材料。<bookmark mark='a'/>那种罐子。<bookmark mark='b'/>手册上的一张硬纸封面。<bookmark mark='c'/>一个塑料袋。<bookmark mark='d'/>宇航服上的一根软管。<bookmark mark='e'/>还有灰色的胶带。"
+  },
+  "18a2792367dc": {
+   "scene": "Peg",
+   "en": "Then somebody had to tell them how to build it, by radio, one step at a time. <bookmark mark='a'/>It took an hour.",
+   "zh": "然后，要有人通过无线电，一步一步地，教他们怎么做。<bookmark mark='a'/>这花了一个小时。"
+  },
+  "cf74c6aa41c5": {
+   "scene": "Peg",
+   "en": "They tried it. <bookmark mark='a'/>The needle came down, and down, almost to nothing. <bookmark mark='b'/>“The contraption wasn't very handsome,” Lovell wrote. “But it worked.”",
+   "zh": "他们试了一下。<bookmark mark='a'/>指针往下走，再往下走，几乎降到了零。<bookmark mark='b'/>“这个玩意儿不怎么好看，”洛弗尔写道，“但是管用。”"
+  },
+  "cf913dbdd4ee": {
+   "scene": "OneSide",
+   "en": "Friday the seventeenth of April. The Earth was growing in the window. <bookmark mark='a'/>First of all, they let the silver drum go. <bookmark mark='b'/>And as it drifted away, they saw it, for the first time.",
+   "zh": "四月十七日，星期五。窗外的地球，越来越大。<bookmark mark='a'/>首先，他们放开了那个银色的大圆筒。<bookmark mark='b'/>它慢慢飘远，他们这才第一次看清了它。"
+  },
+  "76933b68c814": {
+   "scene": "OneSide",
+   "en": "“There's one whole side of that spacecraft missing,” said Lovell. <bookmark mark='a'/>“It's really a mess,” said Haise.",
+   "zh": "“飞船有整整一面，都没了，”洛弗尔说。<bookmark mark='a'/>“真是一塌糊涂，”海斯说。"
+  },
+  "2e19d260a370": {
+   "scene": "OneSide",
+   "en": "And the shield that had to carry them down through the fire of the air had been sitting right against it. <bookmark mark='a'/>If it was cracked, there was nothing that anybody could do.",
+   "zh": "而那块隔热盾，要带着他们穿过大气层的烈火，这些天来，它就紧挨着那个地方。<bookmark mark='a'/>如果它裂了，谁也没有办法。"
+  },
+  "35cab97e2c53": {
+   "scene": "OneSide",
+   "en": "Then Odyssey had to be woken, cold and dark, on the small batteries meant for its last few minutes. <bookmark mark='a'/>To write the list of switches usually took three months. This one had been written in three days. <bookmark mark='b'/>And there was water on every panel, and behind them too.",
+   "zh": "接着，要把又冷又黑的奥德赛号叫醒，靠的只是几块小电池，本来是留给最后几分钟用的。<bookmark mark='a'/>这样一份开关清单，平时要写三个月。这一份，是三天里写出来的。<bookmark mark='b'/>而且每一块面板上都是水，后面也是。"
+  },
+  "f5d878e7cdbf": {
+   "scene": "OneSide",
+   "en": "They switched it on. <bookmark mark='a'/>Nothing sparked. One after another, the lamps came up.",
+   "zh": "他们打开了开关。<bookmark mark='a'/>没有火花。一盏接着一盏，灯亮了起来。"
+  },
+  "ea02c431460a": {
+   "scene": "OneSide",
+   "en": "Last of all, the lifeboat had to go. It had no shield against the heat. <bookmark mark='a'/>It had kept them alive for three days and a half. <bookmark mark='b'/>“Farewell, Aquarius,” said Houston, “and we thank you.”",
+   "zh": "最后，救生艇也得放走。它没有隔热盾。<bookmark mark='a'/>它让他们活了三天半。<bookmark mark='b'/>“再见，宝瓶座，”休斯敦说，“谢谢你。”"
+  },
+  "805859b5899f": {
+   "scene": "Blackout",
+   "en": "Now there was only one small cabin, falling. <bookmark mark='a'/>When it met the air, the air round it would glow, and no radio can be heard through that. <bookmark mark='b'/>It should last a little over three minutes.",
+   "zh": "现在，只剩下一个小小的座舱，在往下落。<bookmark mark='a'/>它撞进大气层的时候，周围的空气会发光，什么无线电也穿不过去。<bookmark mark='b'/>这应该持续三分多钟。"
+  },
+  "7e8b52af2a97": {
+   "scene": "Blackout",
+   "en": "Shortly before, Swigert had spoken to Houston. “I know all of us here want to thank all you guys down there, <bookmark mark='a'/>for the very fine job you did.”",
+   "zh": "在那之前不久，斯威格特对休斯敦说：“我知道，我们这里的每一个人，都想谢谢下面的你们，<bookmark mark='a'/>你们干得真好。”"
+  },
+  "f21f9aed42c5": {
+   "scene": "Blackout",
+   "en": "Three minutes. Three and a half. <bookmark mark='a'/>Now.",
+   "zh": "三分钟。三分半。<bookmark mark='a'/>到了。"
+  },
+  "9b7663094096": {
+   "scene": "Blackout",
+   "en": "Nobody answered.",
+   "zh": "没有人回答。"
+  },
+  "f5423f20f8da": {
+   "scene": "Blackout",
+   "en": "“Odyssey, Houston, standing by.”",
+   "zh": "“奥德赛，休斯敦在等你。”"
+  },
+  "acaa7a5ea5ad": {
+   "scene": "Blackout",
+   "en": "“Okay, Joe.”",
+   "zh": "“好的，乔。”"
+  },
+  "478a58370c0d": {
+   "scene": "Blackout",
+   "en": "It was Swigert. They were a minute and three quarters late, and it has never been quite settled why. <bookmark mark='a'/>As the ship slowed down, it had rained in the cabin: all the water on the cold walls came down at once.",
+   "zh": "是斯威格特。他们晚了一分四十多秒，为什么会晚，至今没有定论。<bookmark mark='a'/>飞船减速的时候，座舱里下起了雨：冷冰冰的墙上所有的水，一下子全落了下来。"
+  },
+  "02d77557fd60": {
+   "scene": "Blackout",
+   "en": "Everybody could see them now, <bookmark mark='a'/>under three good parachutes.",
+   "zh": "现在，每个人都看得见他们了，<bookmark mark='a'/>三顶降落伞，都好好地张着。"
+  },
+  "ac20c235e6af": {
+   "scene": "Blackout",
+   "en": "It was seven minutes past noon in Houston. <bookmark mark='a'/>They had been gone for not quite six days.",
+   "zh": "休斯敦时间，中午十二点零七分。<bookmark mark='a'/>他们离开了还不到六天。"
+  },
+  "ed77117b8619": {
+   "scene": "After",
+   "en": "Two months later, the board of inquiry had its answer. It was not bad luck, they wrote. <bookmark mark='a'/>It was “an unusual combination of mistakes, coupled with a somewhat deficient and unforgiving design.”",
+   "zh": "两个月以后，调查委员会找到了答案。他们写道，这不是运气不好。<bookmark mark='a'/>而是“种种失误，少见地凑到了一起，再加上一个有缺陷、又不容人出错的设计”。"
+  },
+  "08b397eecfb5": {
+   "scene": "After",
+   "en": "One bolt left in. <bookmark mark='a'/>One tube knocked aside. <bookmark mark='b'/>One number changed on one page, and not on another. <bookmark mark='c'/>One needle at the end of its scale. <bookmark mark='d'/>None of them was enough by itself.",
+   "zh": "一颗漏拆的螺栓。<bookmark mark='a'/>一截撞歪的管子。<bookmark mark='b'/>一个数字，这一页改了，那一页没有改。<bookmark mark='c'/>一根走到了尽头的指针。<bookmark mark='d'/>单独哪一样，都不至于出事。"
+  },
+  "85b79f1b4774": {
+   "scene": "After",
+   "en": "NASA made the tank again. The fans went. The wires were sheathed in steel. <bookmark mark='a'/>And there was a third tank now, by itself, on the other side of the ship. <bookmark mark='b'/>Ten months later, Apollo 14 landed at the place where these three had been going.",
+   "zh": "航天局重新做了贮箱。风扇拆掉了。电线包进了钢管。<bookmark mark='a'/>还多了第三个贮箱，单独放在飞船的另一边。<bookmark mark='b'/>十个月以后，阿波罗十四号，落在了这三个人原本要去的地方。"
+  },
+  "9c049520c026": {
+   "scene": "After",
+   "en": "One thing more. That tank could have gone at any time. <bookmark mark='a'/>It went on the way out, with a whole second ship on the nose of the first, and its tanks full. <bookmark mark='b'/>On the way home from the Moon, there would have been nothing there.",
+   "zh": "还有一件事。那个贮箱，随时都可能炸。<bookmark mark='a'/>它炸在去的路上，那时候，第一艘船的头上，还顶着完完整整的第二艘，贮箱都是满的。<bookmark mark='b'/>要是在从月球回来的路上，那里就什么都没有了。"
+  },
+  "48cabb1b924f": {
+   "scene": "After",
+   "en": "James Lovell never did walk on the Moon. What he wrote about was the end of it: <bookmark mark='a'/>“A beautiful landing in a blue-ink ocean, <bookmark mark='b'/>on a lovely, lovely planet.”",
+   "zh": "詹姆斯·洛弗尔，始终没有踏上月球。他后来写下的，是结束的那一刻：<bookmark mark='a'/>“在墨水一样蓝的大海上，一次美丽的降落，<bookmark mark='b'/>落在一颗可爱的，可爱的星球上。”"
+  }
+ }
+}

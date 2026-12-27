@@ -24,7 +24,7 @@ def coast(t, w, h):
     """Two ships nose to nose, and the Earth far behind them."""
     s = (0.55, -0.62, 0.42)
     cam = aim((17.0 - 0.18 * t, -15.0 - 0.10 * t, 5.0 + 0.05 * t), (1.6, 0.6, 0.6), 50)
-    img = heavens(cam, w, h, s, [earth((-1.0, 1.02, -0.02), big=2.0)])
+    img = heavens(cam, w, h, s, [earth((-1.0, 1.02, -0.07), big=2.0)])
     ship(img, cam, "stack", s)
     return img
 
@@ -131,7 +131,7 @@ def window(t, w, h):
     cam = aim((0, 0, 0), (0.10 * np.sin(0.05 * t), 1.0, 0.16 + 0.03 * np.sin(0.21 * t)), 62, 2.0 * np.sin(0.13 * t))
     img = heavens(cam, w, h, s, [earth((-0.42, 1.0, 0.02), big=1.6)])
     grow = float(ease(0.0, 3.0, t))
-    gas(img, cam, 60 + t, (-4.6, 3.4, -2.6), (0.62, 0.42, 0.55), speed=1.5, wide=0.50, life=14.0, thick=0.05 + 0.42 * grow, n=1500, seed=8)
+    gas(img, cam, 60 + t, (-4.6, 3.4, -2.6), (0.62, 0.42, 0.55), speed=1.5, wide=0.50, life=14.0, thick=0.06 + 0.72 * grow, n=1500, seed=8)
     d = _pane(w, h, 0.02, 0.02, 1.02, 0.80, -6)
     return framed(img, d, glow=np.array([0.012, 0.016, 0.022]) * grow)
 
@@ -308,15 +308,6 @@ def far_on(t, w, h):
     return 0.95 * heavens(cam, w, h, s, [b], 0.7)
 
 
-def over_the_moon(t, w, h):
-    """The ships over the Moon."""
-    b, s = over_moon(-8.0, 151.0 - 0.055 * t)
-    cam = aim((-13.0 + 0.1 * t, -18.0, 9.0), (2.0, 0.0, 0.2), 50)
-    img = heavens(cam, w, h, s, [Body(b.kind, b.at, b.radius, b.turn)], 0.7)
-    ship(img, cam, "torn", s)
-    return img
-
-
 def earthrise(t, w, h):
     """And round the edge of it, home."""
     b, s = over_moon(-4.0, 103.0 - 0.055 * t, 900.0)
@@ -352,6 +343,24 @@ def drifting(t, w, h):
     rng = np.random.default_rng(2)
     bits = rng.normal(0, 1, (70, 3)) * [4, 3, 3] + [0, -1, 1]
     motes(img, cam, bits * (1 + 0.02 * t), 0.02, (1, 0.95, 0.85), 1.2 * (0.5 + 0.5 * np.sin(rng.uniform(1, 5, 70) * t + rng.uniform(0, 6, 70))), 0.7)
+    return img
+
+
+def nearing(t, w, h):
+    """The Earth, no longer small."""
+    s = (0.40, -0.62, 0.45)
+    cam = aim((19.0, -13.0 + 0.12 * t, 3.5), (0.8, 0.6, 0.6), 48)
+    img = heavens(cam, w, h, s, [earth((-1.0, 0.62, 0.10), 74_000 - 260 * t, -10, 110)])
+    ship(img, cam, "torn", s)
+    return img
+
+
+def seam(t, w, h):
+    """Where the cabin sits on the drum, with the torn side above."""
+    s = (0.30, -0.45, 0.80)
+    cam = aim((3.6 - 0.14 * t, -5.4, 4.6), (-0.5, 0, 0.75), 50)
+    img = heavens(cam, w, h, s, [])
+    ship(img, cam, "torn", s)
     return img
 
 
@@ -477,10 +486,10 @@ def chutes_below(t, w, h):
     return img
 
 
-def splash(t, w, h, at: float = 2.6):
+def splash(t, w, h, at: float = 3.6):
     """Down."""
     s = t - at
-    z = max(-1.0, -8.6 * s) + 3.4 if s < 0 else 2.2 - 0.9 * np.exp(-s * 1.2) * np.cos(2.6 * s) + 0.25 * np.sin(1.1 * s)
+    z = -8.6 * s + 2.2 if s < 0 else 2.2 - 0.9 * np.exp(-s * 1.2) * np.cos(2.6 * s) + 0.25 * np.sin(1.1 * s)
     foam = [(0, 0, 9 + 5 * s, 1.0 * max(0, 1 - s / 14))] if s > 0 else []
     cam = aim((-78, -46, 6.0), (0, 0, 13 - 6.0 * float(ease(0.5, at + 2, t))), 50)
     sea = _sea(cam, w, h, t, foam=foam)
@@ -515,7 +524,7 @@ def afloat(t, w, h):
     sea = _sea(cam, w, h, 20 + t, foam=foam)
     big = carrier().moved(rotation(200), (3600, 1200, 0))
     cap = A.capsule(True, False).moved(rotation(20) @ rotation(0, 90 + 4 * np.sin(0.9 * t), 3 * np.sin(0.7 * t)), (0, 0, -1.0 + 0.22 * np.sin(0.8 * t)))
-    heli = helicopter(t, (12 - 0.2 * t, 20, 17 + 0.4 * np.sin(0.6 * t)), 205)
+    heli = helicopter(t, (12 - 0.2 * t, 22, 13.5 + 0.4 * np.sin(0.6 * t)), 205)
     for m in (big, cap, heli):
         sea.mirror(m)
     img = sea.surface()
@@ -533,7 +542,7 @@ def lovely(t, w, h):
     return 1.1 * img
 
 
-ALL = {f.__name__: f for f in (coast, side, passing_by, bang, bleeding, window, wet, pad_evening, pad_near, liftoff, room, room_uneasy, room_low, lifeboat, dark_ship, burn, far_side, far_on, over_the_moon, earthrise, homeward, drifting, farewell, alone, entry,
+ALL = {f.__name__: f for f in (coast, side, passing_by, bang, bleeding, window, wet, pad_evening, pad_near, liftoff, room, room_uneasy, room_low, lifeboat, dark_ship, burn, far_side, far_on, earthrise, homeward, nearing, seam, drifting, farewell, alone, entry,
                                empty_sky, chutes, chutes_below, splash, afloat, lovely)}
 
 
