@@ -20,10 +20,10 @@ class Gertie(StoryScene):
             vo.wait_until("b")
         self.wait(1.0)
         self.sweep(run_time=0.4)
-        self.hush(0.22, 0.3)
         with self.voiceover("Nobody in charge thought that she could fall. A bank in Tacoma put up a big advertisement by the road: <bookmark mark='a'/>as secure as the Narrows Bridge.") as vo:
             b = A.billboard("“As secure as the Narrows Bridge.”", "“像海峡大桥一样牢靠。”").move_to([0, 0.1, 0])
-            till(self, vo, when(vo, "A bank", "一家银行") - 0.1)
+            till(self, vo, when(vo, "A bank", "一家银行") - 0.6)
+            self.hush(0.22, 0.3)
             self.play(FadeIn(b[0]), FadeIn(b[1]), FadeIn(b[3]), run_time=0.6)
             vo.wait_until("a")
             self.play(FadeIn(b[2]), run_time=0.5)
