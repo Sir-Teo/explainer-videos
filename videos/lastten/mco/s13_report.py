@@ -34,7 +34,7 @@ class Report(StoryScene):
         src = lines(("From the reports of NASA's Mishap Investigation Board (1999, 2000), NASA's press kits and releases,", "依据美国航天局事故调查委员会的两份报告（1999年、2000年）、该局的新闻资料，"),
                     ("James Oberg in IEEE Spectrum (1999), and Euler, Jolly and Curtis of the project (2001).", "詹姆斯·奥伯格在《科技纵览》上的调查（1999年），以及项目成员的回顾论文（2001年）。"),
                     ("Mars is drawn from NASA's MOLA heights and Solar System Scope's map (CC BY 4.0).", "火星依据美国航天局的激光测高数据和 Solar System Scope 的地图（CC BY 4.0）绘制。"),
-                    ("The moving pictures are reconstructions.", "动态画面均为复原。"), size=21, color=SOFT, buff=0.12)
+                    ("The moving pictures are reconstructions.", "动态画面均为复原。"), size=19 if not ZH else 21, color=SOFT, buff=0.13)
         end = T("The end of the first season", "第一季 完", 32, INK, bold=True)
         g = VGroup(name, ttl, src, end).arrange(DOWN, buff=0.45)
         self.play(FadeIn(g[:2]), run_time=1.0)

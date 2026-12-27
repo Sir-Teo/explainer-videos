@@ -51,7 +51,7 @@ class LastNight(StoryScene):
             # what lies behind the planet, seen from far to the left
             sh = Rectangle(width=8 - c[0] + 0.2, height=2 * r, fill_color="#05070B", fill_opacity=0.75, stroke_width=0).move_to([c[0] + (8 - c[0]) / 2, c[1], 0])
             self.play(FadeIn(sh), FadeIn(m), FadeIn(e), FadeIn(ar), run_time=0.5)
-            hid = T("out of hearing", "听不见的地方", 36, FAINT, bold=True).move_to([4.6, c[1], 0])
+            hid = T("out of hearing", "听不见的地方", 36, FAINT, bold=True).move_to([4.6, c[1] - 1.15, 0])
             self.play(FadeIn(hid), run_time=0.3)
             vo.wait_until("a")
             self.bring_to_front(m)

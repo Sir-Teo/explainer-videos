@@ -5,7 +5,7 @@ class FiftySeven(StoryScene):
     def construct(self):
         self.chapter("10", "Fifty-seven", "五十七", shot=shots.limb)
         with self.voiceover("While they waited for it to come round, the last hour of radio was worked through. <bookmark mark='a'/>Ninety-five kilometres. <bookmark mark='b'/>And then, fifty-seven.") as vo:
-            b = VGroup(A.rung(C.AIM, BLUE, dashed=True, width=4), A.rung(C.SURVIVES, RED, dashed=True, below=True, size=32, gap=0.1))
+            b = VGroup(A.rung(C.AIM, BLUE, dashed=True, width=4), A.rung(C.SURVIVES, RED, dashed=True, size=32, gap=0.1))
             self.play(FadeIn(b), run_time=0.5)
             vo.wait_until("a")
             g = A.rung(C.WAITING, AMBER, at=-3.2, size=62)
