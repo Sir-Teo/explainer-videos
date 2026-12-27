@@ -46,9 +46,9 @@ class TooLow(StoryScene):
             said(self, "“…should have people screaming down the halls.”", "“……就该有人在走廊里大喊大叫了。”", AMBER, 36 if not ZH else 44)
         self.wait(1.0)
         self.sweep(run_time=0.4)
-        self.hush(0.25, 0.4)
         with self.voiceover("Nobody screamed. The board of inquiry found a feeling in those rooms, <bookmark mark='a'/>and put it into four words. <bookmark mark='b'/>“Orbiting Mars is routine.”") as vo:
             vo.wait_until("b")
+            self.hush(0.25, 0.4)
             q = T("“Orbiting Mars is routine.”", "“绕火星飞行，是家常便饭。”", 68, INK, bold=True)
             self.play(FadeIn(q), run_time=0.5)
         self.wait(2.0)
