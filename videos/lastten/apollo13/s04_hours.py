@@ -48,8 +48,9 @@ class Hours(StoryScene):
                             "<bookmark mark='c'/>The firm that made the tank missed it. The firm that made the ship missed it. And NASA missed it.") as vo:
             p, q = A.plug("28", BLUE).move_to([-2.6, 1.4, 0]), A.plug("65", RED).move_to([2.6, 1.4, 0])
             pl, ql = T("volts, in flight", "伏，飞行中", 36, SOFT).next_to(p, DOWN, buff=0.25), T("volts, on the pad", "伏，发射台上", 36, SOFT).next_to(q, DOWN, buff=0.25)
+            self.play(FadeIn(p, scale=0.8), run_time=0.6)
             till(self, vo, when(vo, "twenty-eight", "二十八") - 0.5)
-            self.play(FadeIn(p), FadeIn(pl), run_time=0.4)
+            self.play(FadeIn(pl), run_time=0.4)
             till(self, vo, when(vo, "sixty-five", "六十五") - 0.4)
             self.play(FadeIn(q), FadeIn(ql), run_time=0.4)
             vo.wait_until("b")

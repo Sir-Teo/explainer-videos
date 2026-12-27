@@ -16,10 +16,10 @@ class Peg(StoryScene):
         with self.voiceover("Canisters clean the air, and those of Aquarius would not last. There were plenty more in Odyssey. <bookmark mark='a'/>But Odyssey's were square, <bookmark mark='b'/>and the holes in Aquarius were round.") as vo:
             sq, ro = A.canister().scale(1.35).move_to([-3.2, 0.2, 0]), A.round_hole().scale(1.15).move_to([3.2, 0.2, 0])
             sl, rl = T("Odyssey", "奥德赛号", 44, SOFT, bold=True).next_to(sq, DOWN, buff=0.4), T("Aquarius", "宝瓶座号", 44, SOFT, bold=True).next_to(ro, DOWN, buff=0.4)
+            self.play(FadeIn(ro), FadeIn(rl), run_time=0.5)
             till(self, vo, when(vo, "There were plenty", "奥德赛") - 0.1)
             self.play(FadeIn(sq), FadeIn(sl), run_time=0.4)
             vo.wait_until("b")
-            self.play(FadeIn(ro), FadeIn(rl), run_time=0.4)
             self.bring_to_front(sq)
             self.play(sq.animate.move_to([3.2, 0.2, 0]), FadeOut(sl), run_time=0.7)
             self.play(sq.animate.move_to([-0.6, 0.0, 0]).rotate(0.14), run_time=0.45)
