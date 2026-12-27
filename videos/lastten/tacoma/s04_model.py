@@ -31,8 +31,8 @@ class Model(StoryScene):
             vo.wait_until("a")
             self.play(up.animate.set_value(0.0), run_time=max(0.8, vo.mark_time("b") - vo.elapsed() - 0.1))
             vo.wait_until("b")
-            self.mark("hit:low")
             self.play(turn.animate.set_value(0.95), run_time=1.6)
+        self.mark("hit:low")   # after the words: on the loudest of them the mix goes over its ceiling
         self.wait(2.0)
         with self.voiceover("The real bridge had never done that. “We watched it,” he said afterwards, <bookmark mark='a'/>“and we said that if that sort of motion ever occurred on the real bridge, <bookmark mark='b'/>it would be the end of the bridge.”") as vo:
             vo.wait_until("a")
