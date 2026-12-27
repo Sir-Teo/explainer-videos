@@ -10,7 +10,7 @@ class LastNight(StoryScene):
         self.wait(0.6)
         self.film(shots.limb, dissolve=0.9)
         with self.voiceover("An hour before the engine was to fire, the answer was <bookmark mark='a'/>a hundred and ten kilometres.") as vo:
-            b = VGroup(A.rung(C.AIM, BLUE, dashed=True, width=4), A.rung(C.SURVIVES, RED, dashed=True))
+            b = VGroup(A.rung(C.AIM, BLUE, dashed=True, width=4), A.rung(C.SURVIVES, RED, dashed=True, below=True, size=32, gap=0.1))
             self.play(FadeIn(b), run_time=0.5)
             vo.wait_until("a")
             self.mark("hit:wrong")
@@ -42,16 +42,16 @@ class LastNight(StoryScene):
         self.sweep(run_time=0.4)
         self.film(None, dissolve=0.8)
         with self.voiceover("Forty-nine seconds early. Why early? <bookmark mark='a'/>Because the lower you fly round a ball, <bookmark mark='b'/>the sooner you are behind it.") as vo:
-            c = np.array([1.6, -1.2, 0])
+            c = np.array([0.4, -1.2, 0])
             r = 1.9
             m = A.planet(r).move_to(c)
             hi, lo = A.ways(c, r, 1.25, 7.4, BLUE, 6), A.ways(c, r, 0.18, 7.4, RED, 6)
-            e = T("the Earth is over there", "地球在那边", 34, SOFT).move_to([-5.0, 3.3, 0])
-            ar = Arrow([-5.0, 2.4, 0], [-6.7, 2.4, 0], color=SOFT, stroke_width=7, buff=0)
+            e = T("the Earth is over there", "地球在那边", 34, SOFT).move_to([-6.6, 3.3, 0], aligned_edge=LEFT)
+            ar = Arrow([-4.9, 2.5, 0], [-6.6, 2.5, 0], color=SOFT, stroke_width=7, buff=0)
             # what lies behind the planet, seen from far to the left
             sh = Rectangle(width=8 - c[0] + 0.2, height=2 * r, fill_color="#05070B", fill_opacity=0.75, stroke_width=0).move_to([c[0] + (8 - c[0]) / 2, c[1], 0])
             self.play(FadeIn(sh), FadeIn(m), FadeIn(e), FadeIn(ar), run_time=0.5)
-            hid = T("out of hearing", "听不见的地方", 36, FAINT, bold=True).move_to([5.4, c[1], 0])
+            hid = T("out of hearing", "听不见的地方", 36, FAINT, bold=True).move_to([4.6, c[1], 0])
             self.play(FadeIn(hid), run_time=0.3)
             vo.wait_until("a")
             self.bring_to_front(m)

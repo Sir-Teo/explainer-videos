@@ -50,7 +50,7 @@ class Found(StoryScene):
                 bx = D.rrect(4.3, 3.1, 0.18, "#141B28", "#2F3B50", 3).move_to([x, y, 0])
                 if pic.width > 3.6 or pic.height > 1.9:
                     pic.scale(min(3.6 / pic.width, 1.9 / pic.height))
-                cards.add(VGroup(bx, pic.move_to([x, y + 0.32, 0]), T(en, zh, 32, INK, bold=True).move_to([x, y - 1.15, 0])))
+                cards.add(VGroup(bx, pic.move_to([x, y + 0.32, 0]), T(en, zh, 28 if not ZH else 34, INK, bold=True).move_to([x, y - 1.15, 0])))
             for q, m in zip((None, "a", "b", "c", "d"), cards):
                 if q:
                     vo.wait_until(q)

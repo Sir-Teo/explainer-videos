@@ -66,6 +66,7 @@ def bus() -> Mesh:
     for x in (-1, 1):                                                                                       # four clusters of thrusters at the lower corners
         for y in (-1, 1):
             at = np.array([x * (d + 0.10), y * (w + 0.06), -0.72])
+            k += [rod(at, (x * (d - 0.06), y * (w - 0.06), -0.38 + dz), 0.022, GREY, 0.3, 6) for dz in (0.0, -0.20)]
             k += [box((0.16, 0.16, 0.18), at, (0.22, 0.22, 0.23), 0.3), rod(at, at + [0, 0, -0.24], 0.055, SILVER, 0.6), rod(at, at + [x * 0.17, 0, 0], 0.028, SILVER, 0.6)]
     # the dish, folded flat against the box
     k += [dish((d + 0.10, -0.10, 0.20), (1, 0, 0), 0.65, (0.72, 0.72, 0.73), 0.24), dish((d + 0.09, -0.10, 0.20), (1, 0, 0), 0.655, (0.40, 0.41, 0.44), 0.24)]

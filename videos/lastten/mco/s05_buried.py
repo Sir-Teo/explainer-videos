@@ -1,11 +1,16 @@
 from videos.lastten.mco.common import *
 
 
-def formula(hot: bool = False) -> VGroup:
+def program(*rows) -> VGroup:
+    """Some lines of a program."""
+    return VGroup(*[T(r, None, 42, "#9FB0C6", mono=True) for r in rows]).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to([0, 0.3, 0])
+
+
+def formula() -> VGroup:
     """A long line of a program; one number in it matters."""
-    row = lambda *w: VGroup(*[T(x, None, 40, c, mono=True) for x, c in w]).arrange(RIGHT, buff=0.18)
-    s = "#9FB0C6"
-    return VGroup(row(("F = (A + B*P + C*P*P)", s)), row(("    *", s), ("4.45", RED if hot else s), ("* (D + E*T)", s)), row(("    * (1 - EXP(-T/K))", s))).arrange(DOWN, buff=0.35, aligned_edge=LEFT)
+    g = program("F = (A + B*P + C*P*P)", "* 4.45 * (D + E*T)", "* (1 - EXP(-T/K))")
+    g.number = g[1][1:5]
+    return g
 
 
 class Buried(StoryScene):
@@ -15,29 +20,29 @@ class Buried(StoryScene):
         with self.voiceover("How does a thing like that get past everybody? The program was not new. It had been written for the older ship. "
                             "<bookmark mark='a'/>And in that one, the right number was there: four point four five. <bookmark mark='b'/>But it stood inside a long formula, without one word to say what it was for.") as vo:
             pg = D.rrect(11.2, 4.6, 0.2, "#101722", "#33415A", 3).move_to([0, 0.3, 0])
-            f = formula().move_to([0, 0.3, 0])
-            n = T("(schematic)", "（示意）", 26, SOFT).move_to([5.0, -2.35, 0])
+            f = formula()
+            n = T("(schematic)", "（示意）", 26, SOFT).move_to([4.7, -2.3, 0])
             self.play(FadeIn(pg), FadeIn(n), run_time=0.4)
             self.play(LaggedStart(*[FadeIn(x) for x in f], lag_ratio=0.4), run_time=1.6)
             vo.wait_until("a")
-            t = f[1][1]
-            self.play(t.animate.set_color(AMBER).scale(1.35), run_time=0.4)
-            ring = RoundedRectangle(corner_radius=0.15, width=t.width + 0.35, height=t.height + 0.35, stroke_color=AMBER, stroke_width=5).move_to(t)
+            t = f.number
+            self.play(t.animate.set_color(AMBER), run_time=0.4)
+            ring = RoundedRectangle(corner_radius=0.15, width=t.width + 0.26, height=t.height + 0.3, stroke_color=AMBER, stroke_width=5).move_to(t)
             self.play(Create(ring), run_time=0.4)
             vo.wait_until("b")
-            q = T("What is this for? It does not say.", "这个数是干什么用的？没有写。", 42, SOFT).move_to([0, -3.1, 0])
-            self.play(FadeOut(ring), t.animate.set_color("#9FB0C6").scale(1 / 1.35), FadeIn(q), run_time=0.8)
+            q = T("What is this for? It does not say.", "这个数是干什么用的？没有写。", 42, SOFT).move_to([0, -3.05, 0])
+            self.play(FadeOut(ring), t.animate.set_color("#9FB0C6"), FadeIn(q), run_time=0.8)
         self.wait(1.2)
         self.sweep()
         with self.voiceover("The new ship had a different thruster. So the old formula came out, <bookmark mark='a'/>and a new one went in, from the people who made the thruster. It was in pounds. "
                             "<bookmark mark='b'/>The four point four five had gone out with the old one. <bookmark mark='c'/>Nobody saw it go.") as vo:
             pg = D.rrect(11.2, 4.6, 0.2, "#101722", "#33415A", 3).move_to([0, 0.3, 0])
-            f = formula().move_to([0, 0.3, 0])
+            f = formula()
             self.play(FadeIn(pg), FadeIn(f), run_time=0.4)
             till(self, vo, when(vo, "came out", "拿了出来") - 0.2)
             self.play(f.animate.shift(DOWN * 7), run_time=0.7)
             vo.wait_until("a")
-            g = VGroup(T("F = (A + B*P + C*P*P)", None, 40, "#9FB0C6", mono=True), T("    * (G + H*T + J*T*T)", None, 40, "#9FB0C6", mono=True), T("    * W / (W + K)", None, 40, "#9FB0C6", mono=True)).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to([0, 0.3, 0])
+            g = program("F = (A + B*P + C*P*P)", "* (G + H*T + J*T*T)", "* W / (W + K)").shift(UP * 0.35)
             self.play(FadeIn(g, shift=DOWN * 0.6), run_time=0.5)
             till(self, vo, when(vo, "in pounds", "磅") - 0.1)
             self.play(FadeIn(T("in pounds", "单位：磅", 42, RED, bold=True).move_to([0, -1.45, 0])), run_time=0.3)

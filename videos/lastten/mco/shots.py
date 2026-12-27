@@ -182,7 +182,7 @@ def silver(t, w, h):
     s = (0.72, -0.30, 0.62)
     cam = aim((3.6, 4.3 - 0.10 * t, -2.8 + 0.20 * t), (0, 1.75, 0.3 + 0.10 * t), 50)
     img = _sky(cam, w, h, s)
-    ship(img, cam, s)
+    ship(img, cam, s, power=0.62)
     return img
 
 
@@ -425,7 +425,7 @@ def later(t, w, h):
     s = unit((0.62, -0.55, 0.56))
     cam = aim((9.5, -11.5 - 0.10 * t, 6.0), (0, 0.6, 0.3), 56)
     img = _sky(cam, w, h, s, over(12, 285 + 0.12 * t, 300))
-    loose(img, cam, _later(), s, 0.8)
+    loose(img, cam, _later(), s, 0.8, 0.62)
     return img
 
 

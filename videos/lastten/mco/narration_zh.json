@@ -1,0 +1,340 @@
+{
+ "title": "最后十分钟：火星气候探测者号",
+ "chapters": {
+  "Hook": "四十九秒",
+  "Weather": "一、一座气象站",
+  "OneWing": "二、一只翅膀",
+  "SmallForces": "三、“小推力”",
+  "Buried": "四、埋在里面的数字",
+  "Months": "五、有点不对",
+  "Radio": "六、无线电能听出什么",
+  "SixWeeks": "七、六个星期",
+  "TooLow": "八、太低了",
+  "LastNight": "九、最后一夜",
+  "FiftySeven": "十、五十七",
+  "Found": "十一、四点四五",
+  "Report": "十二、火星的天气"
+ },
+ "lines": {
+  "601a9729e094": {
+   "scene": "Hook",
+   "en": "The twenty-third of September, nineteen ninety-nine. In California it is two o'clock in the morning. <bookmark mark='a'/>Near Mars, a small spacecraft has turned its engine to the front, and is firing it.",
+   "zh": "一九九九年九月二十三日，加利福尼亚，凌晨两点。<bookmark mark='a'/>在火星附近，一艘小小的飞船，把发动机转到了前面，正在点火。"
+  },
+  "3275b1b1470b": {
+   "scene": "Hook",
+   "en": "It has come six hundred and sixty-nine million kilometres. <bookmark mark='a'/>Now it has sixteen minutes to slow down enough to stay.",
+   "zh": "它已经走了六亿六千九百万公里。<bookmark mark='a'/>现在，它有十六分钟，把速度降下来，好留在这里。"
+  },
+  "44c1f07c6bd8": {
+   "scene": "Hook",
+   "en": "Four minutes later, its voice disappears. <bookmark mark='a'/>That was expected. It has gone behind the planet.",
+   "zh": "四分钟后，它的声音消失了。<bookmark mark='a'/>这在预料之中。它飞到了火星的背后。"
+  },
+  "8ca43a182a4e": {
+   "scene": "Hook",
+   "en": "Only, it went <bookmark mark='a'/>forty-nine seconds too soon.",
+   "zh": "只是，它消失得<bookmark mark='a'/>早了四十九秒。"
+  },
+  "cb39703d6922": {
+   "scene": "Hook",
+   "en": "In twenty-one minutes it should come out on the other side, and call. <bookmark mark='a'/>Twenty-one minutes passed.",
+   "zh": "再过二十一分钟，它应该从另一边出来，发出呼叫。<bookmark mark='a'/>二十一分钟过去了。"
+  },
+  "6de3c70aca7c": {
+   "scene": "Hook",
+   "en": "Nothing came.",
+   "zh": "什么也没有。"
+  },
+  "7050c2c450e3": {
+   "scene": "Hook",
+   "en": "Where was it? <bookmark mark='a'/>And how do you lose a spacecraft because two rooms full of clever people did not mean the same thing by a number?",
+   "zh": "它在哪里？<bookmark mark='a'/>两间屋子，坐满了聪明人，怎么会因为对一个数字的理解不同，就丢掉了一艘飞船？"
+  },
+  "101ce73ce025": {
+   "scene": "Weather",
+   "en": "It was called the Mars Climate Orbiter, and it was going to be the first weather satellite of another planet. <bookmark mark='a'/>For nearly two years it would watch the dust, and the clouds, and the ice at the poles come and go.",
+   "zh": "它叫火星气候探测者号，将是人类放到另一颗行星上空的第一颗气象卫星。<bookmark mark='a'/>在将近两年的时间里，它要看着那里的尘土、云，还有两极的冰，来了又去。"
+  },
+  "46c85a61df8b": {
+   "scene": "Weather",
+   "en": "Those were lean years. The motto at NASA was “faster, better, cheaper”. <bookmark mark='a'/>This ship, and a lander that was to follow it, had been developed for a hundred and ninety-three million dollars, the two of them together.",
+   "zh": "那几年，日子过得很紧。美国航天局的口号是：“更快，更好，更省”。<bookmark mark='a'/>这艘飞船，加上随后出发的一个着陆器，两个一起，研制费用是一亿九千三百万美元。"
+  },
+  "2158bac7fbe9": {
+   "scene": "Weather",
+   "en": "On the eleventh of December, nineteen ninety-eight, it left Florida. <bookmark mark='a'/>It would be on its way for more than nine months.",
+   "zh": "一九九八年十二月十一日，它从佛罗里达出发。<bookmark mark='a'/>这一路，要走九个多月。"
+  },
+  "91d2e8e401dd": {
+   "scene": "Weather",
+   "en": "It had been built near Denver, in Colorado, and the people there looked after it every day. <bookmark mark='a'/>The people who worked out where it was, the navigators, sat in Pasadena, in California. <bookmark mark='b'/>Between them lay thirteen hundred kilometres. What one room knew, it sent to the other, <bookmark mark='c'/>in files.",
+   "zh": "它是在科罗拉多州的丹佛附近造的，那里的人，每天照管着它。<bookmark mark='a'/>而计算它在哪里的人，也就是导航员，坐在加利福尼亚的帕萨迪纳。<bookmark mark='b'/>两地相隔一千三百公里。一间屋子知道的事，要传给另一间，<bookmark mark='c'/>靠的是文件。"
+  },
+  "bf25e66c39eb": {
+   "scene": "OneWing",
+   "en": "Look at it. <bookmark mark='a'/>It has one wing. <bookmark mark='b'/>An older ship, already in orbit round Mars, had two: one on each side.",
+   "zh": "看看它。<bookmark mark='a'/>它只有一只翅膀。<bookmark mark='b'/>另一艘更早的飞船，已经在绕着火星飞，它有两只：一边一只。"
+  },
+  "96c1b20a0ede": {
+   "scene": "OneWing",
+   "en": "Sunlight pushes. Very gently, but it never stops. <bookmark mark='a'/>And with a wing on one side only, it slowly turns the whole ship, like the wind on a weathercock.",
+   "zh": "阳光是会推东西的。很轻很轻，但是从不停下。<bookmark mark='a'/>只有一边有翅膀，整艘船就会被它慢慢推得转起来，就像风吹着风向标。"
+  },
+  "cff20e5d0614": {
+   "scene": "OneWing",
+   "en": "So there were heavy wheels inside. They took up the turning, and ran faster, and faster. <bookmark mark='a'/>About every seventeen hours they had to be slowed down again. <bookmark mark='b'/>And while that was done, small thrusters held the ship still.",
+   "zh": "所以，船里装着沉重的轮子，把这股转劲接过去，于是越转越快，越转越快。<bookmark mark='a'/>大约每隔十七个小时，就得让它们慢下来一次。<bookmark mark='b'/>这时候，要靠几个小推进器，把船稳住。"
+  },
+  "e6f48f8b2d38": {
+   "scene": "OneWing",
+   "en": "Each time, it took about a teaspoonful of fuel. <bookmark mark='a'/>And each time, the thrusters also moved the whole ship a very little, <bookmark mark='b'/>off its way.",
+   "zh": "每一次，大约要用掉一茶匙燃料。<bookmark mark='a'/>而每一次，推进器也会把整艘船，轻轻地推开一点点，<bookmark mark='b'/>推离它的路线。"
+  },
+  "11302793aa9d": {
+   "scene": "OneWing",
+   "en": "That was no secret. It only had to be written down each time, and added up. <bookmark mark='a'/>But it came at least ten times as often as the navigators had been expecting. <bookmark mark='b'/>There had been a plan to turn the ship over once a day, so that the sunlight would undo its own work. The plan was dropped. <bookmark mark='c'/>What that would mean, nobody told the navigators.",
+   "zh": "这不是什么秘密。只要每次都记下来，加在一起，就行了。<bookmark mark='a'/>可是它来得太频繁，至少是导航员料想的十倍。<bookmark mark='b'/>本来有一个办法：每天把船翻个身，让阳光自己抵消自己。这个办法后来取消了。<bookmark mark='c'/>这意味着什么，没有人告诉导航员。"
+  },
+  "1ab65daa7a0e": {
+   "scene": "SmallForces",
+   "en": "After every firing, the ship reported home. In Denver, a program worked out from that how hard the push had been, and wrote it into a file for the navigators. <bookmark mark='a'/>The program was called Small Forces.",
+   "zh": "每次点火以后，飞船都会向家里报告。在丹佛，有一个程序，据此算出这一下推得有多重，再写进一个文件，交给导航员。<bookmark mark='a'/>这个程序，就叫“小推力”。"
+  },
+  "4348843ff21b": {
+   "scene": "SmallForces",
+   "en": "How big is a push? In most of the world, it is measured in newtons. <bookmark mark='a'/>One newton is about the weight of one apple. <bookmark mark='b'/>In American workshops it was measured in pounds. <bookmark mark='c'/>And a pound is four and a half of them.",
+   "zh": "一次推力，有多大？在世界上大多数地方，用的单位是牛顿。<bookmark mark='a'/>一牛顿，差不多就是一个苹果的重量。<bookmark mark='b'/>在美国的工厂里，用的却是磅。<bookmark mark='c'/>而一磅，等于四个半牛顿。"
+  },
+  "2d5b6c85485f": {
+   "scene": "SmallForces",
+   "en": "The two rooms had agreed, in writing, on newtons. <bookmark mark='a'/>The program wrote pounds. <bookmark mark='b'/>And a file is only numbers. <bookmark mark='c'/>It does not say what they are.",
+   "zh": "两间屋子有过书面约定，用牛顿。<bookmark mark='a'/>程序写出来的，却是磅。<bookmark mark='b'/>而文件里，只有数字。<bookmark mark='c'/>它不会告诉你，那是什么。"
+  },
+  "861e07c0c5cf": {
+   "scene": "SmallForces",
+   "en": "So in Pasadena, every push looked four and a half times smaller than it was. <bookmark mark='a'/>The ship was being nudged off its road, again, and again. <bookmark mark='b'/>And on their map, it was very nearly where it ought to be.",
+   "zh": "于是，在帕萨迪纳，每一次推力看上去，都只有实际的四分之一还不到。<bookmark mark='a'/>飞船被一次又一次，轻轻推离了路线。<bookmark mark='b'/>而在他们的图上，它几乎就在该在的地方。"
+  },
+  "e4a27d3a37b5": {
+   "scene": "Buried",
+   "en": "How does a thing like that get past everybody? The program was not new. It had been written for the older ship. <bookmark mark='a'/>And in that one, the right number was there: four point four five. <bookmark mark='b'/>But it stood inside a long formula, without one word to say what it was for.",
+   "zh": "这样的事，怎么会瞒过所有的人？这个程序并不是新的，它本来是给那艘更早的飞船写的。<bookmark mark='a'/>在那一版里，正确的数字就在里面：四点四五。<bookmark mark='b'/>只是，它埋在一个长长的公式里，没有一个字说明，它是干什么用的。"
+  },
+  "555aaf06628d": {
+   "scene": "Buried",
+   "en": "The new ship had a different thruster. So the old formula came out, <bookmark mark='a'/>and a new one went in, from the people who made the thruster. It was in pounds. <bookmark mark='b'/>The four point four five had gone out with the old one. <bookmark mark='c'/>Nobody saw it go.",
+   "zh": "新飞船换了一种推进器。于是，旧的公式拿了出来，<bookmark mark='a'/>换上一个新的，是造推进器的厂家给的。它用的是磅。<bookmark mark='b'/>四点四五，跟着旧公式一起出去了。<bookmark mark='c'/>谁也没有看见。"
+  },
+  "cdbc0bafcc52": {
+   "scene": "Buried",
+   "en": "There were tests. Somebody worked out by hand what the answer should be, to compare. <bookmark mark='a'/>And made the same mistake. <bookmark mark='b'/>So the two agreed.",
+   "zh": "测试是做过的。有人用手算出了正确答案应该是多少，好拿来对照。<bookmark mark='a'/>可是，犯了同样的错。<bookmark mark='b'/>于是，两边对上了。"
+  },
+  "67b3bcd450f3": {
+   "scene": "Buried",
+   "en": "And they tested whether the file could be sent from Denver to Pasadena.",
+   "zh": "他们还测试了，文件能不能从丹佛传到帕萨迪纳。"
+  },
+  "b4022b47c9fd": {
+   "scene": "Buried",
+   "en": "It could.",
+   "zh": "能。"
+  },
+  "74c76a34df03": {
+   "scene": "Months",
+   "en": "The ship itself had it right. After every firing it did the same sum, on board, in newtons, and sent the answer home. <bookmark mark='a'/>The navigators did not know that it was there.",
+   "zh": "飞船自己，算得是对的。每次点火之后，它都在船上做同一道题，用的是牛顿，再把答案发回家。<bookmark mark='a'/>导航员不知道，还有这么一个答案。"
+  },
+  "9eb2aec7aad7": {
+   "scene": "Months",
+   "en": "For the first four months, the files from Denver could not be used at all. They were laid out wrongly. <bookmark mark='a'/>So the numbers came by e-mail instead, and the navigators made do with sums of their own.",
+   "zh": "头四个月，丹佛来的文件，根本没法用。格式不对。<bookmark mark='a'/>于是，数字改用电子邮件来传，导航员也只好自己另外估算。"
+  },
+  "c9bbe91fa20a": {
+   "scene": "Months",
+   "en": "In April, the files were mended. <bookmark mark='a'/>And within days, the navigators thought that something looked wrong. <bookmark mark='b'/>The pushes were too small.",
+   "zh": "到了四月，文件修好了。<bookmark mark='a'/>没过几天，导航员就觉得，有点不对。<bookmark mark='b'/>推力太小了。"
+  },
+  "3574750ff89d": {
+   "scene": "Months",
+   "en": "There were e-mails. There was a meeting in Denver. <bookmark mark='a'/>And there was a proper form, for anything that was not as it should be. Once it was filled in, somebody had to find an answer. <bookmark mark='b'/>Nobody filled it in.",
+   "zh": "他们发了邮件。在丹佛，还开了一次会。<bookmark mark='a'/>另外，还有一种正式的表格，专门用来报告不对劲的事。只要填了，就必须有人给出答复。<bookmark mark='b'/>没有人填。"
+  },
+  "c1008d0376eb": {
+   "scene": "Radio",
+   "en": "Could they not simply see where it was? <bookmark mark='a'/>No. It was far too small, and too far away. They listened to it. <bookmark mark='b'/>A ship that flies away from you sounds a little lower than it is, <bookmark mark='c'/>like a siren going off down the street.",
+   "zh": "难道就不能看一看，它在哪里吗？<bookmark mark='a'/>不能。它太小，也太远了。他们靠的是听。<bookmark mark='b'/>一艘飞船离你而去的时候，声音听起来会低一点点，<bookmark mark='c'/>就像救护车的警笛，沿着街道远去。"
+  },
+  "ac8493ae11dd": {
+   "scene": "Radio",
+   "en": "From that, you can tell to a hair how fast it is coming, or going. <bookmark mark='a'/>But when something pushes it sideways, the note hardly changes. <bookmark mark='b'/>And seen from the Earth, most of these small pushes were very nearly sideways.",
+   "zh": "靠这一点，就能非常精确地知道，它正以多快的速度靠近，或者多快离开。<bookmark mark='a'/>可是，如果有什么东西从侧面推它，音调就几乎不变。<bookmark mark='b'/>而从地球上看过去，这些小小的推力，大多几乎正好来自侧面。"
+  },
+  "040d20b9d0fa": {
+   "scene": "Radio",
+   "en": "So for that, they had to trust the numbers in the file. <bookmark mark='a'/>And yet there was a sign. When they left the file aside, and used the radio alone, <bookmark mark='b'/>the road came out nearer to Mars. Every time. <bookmark mark='c'/>Nobody could say why.",
+   "zh": "所以这一部分，只能相信文件里的数字。<bookmark mark='a'/>然而，有过一个征兆。只要把文件放在一边，单用无线电来算，<bookmark mark='b'/>路线就会离火星更近。每一次都是这样。<bookmark mark='c'/>没有人说得出，为什么。"
+  },
+  "31921fb04be6": {
+   "scene": "SixWeeks",
+   "en": "At the end of July they corrected the course, for the third time. <bookmark mark='a'/>Then the joint of the wing gave trouble. The ship shut itself down to the least it could live on, and waited for help.",
+   "zh": "七月底，他们第三次修正了航向。<bookmark mark='a'/>接着，翅膀的关节出了毛病。飞船自动关掉了几乎所有的东西，只留下活命必需的，等着救援。"
+  },
+  "5b8a16673f0e": {
+   "scene": "SixWeeks",
+   "en": "It was a small team, and that kept them busy for six weeks. <bookmark mark='a'/>The road already looked rather low by then. <bookmark mark='b'/>But there would be another correction. It could wait.",
+   "zh": "这是一支很小的队伍，这件事，让他们忙了六个星期。<bookmark mark='a'/>那时候，路线看上去就已经有点低了。<bookmark mark='b'/>不过，后面还有一次修正。可以等一等。"
+  },
+  "4671df710de3": {
+   "scene": "SixWeeks",
+   "en": "It came on the fifteenth of September, eight days before Mars. <bookmark mark='a'/>They aimed to pass two hundred and twenty-six kilometres above the ground.",
+   "zh": "这次修正，是在九月十五日，离到达火星还有八天。<bookmark mark='a'/>他们的目标，是从离地面二百二十六公里的高度飞过。"
+  },
+  "85d0802a1682": {
+   "scene": "SixWeeks",
+   "en": "After a road like that, it is as if you threw a ball for a hundred kilometres, <bookmark mark='a'/>and wanted it to pass three centimetres above the grass.",
+   "zh": "走了这么远的路，这就好比你把一个球，扔出一百公里远，<bookmark mark='a'/>还要让它在草地上方三厘米的地方飞过去。"
+  },
+  "f4a51ca9f766": {
+   "scene": "SixWeeks",
+   "en": "Two hundred and twenty-six was safe. <bookmark mark='a'/>Below eighty, the ship could not live. The air of Mars is thin, but at that speed it would be enough.",
+   "zh": "二百二十六公里，是安全的。<bookmark mark='a'/>低于八十公里，飞船就活不了。火星的空气很稀薄，但是以那样的速度，已经足够了。"
+  },
+  "2e68a5abd7de": {
+   "scene": "TooLow",
+   "en": "Two days later, they worked out again how close it would come. <bookmark mark='a'/>Not two hundred and twenty-six. <bookmark mark='b'/>A hundred and sixty-four.",
+   "zh": "两天以后，他们重新计算了，它会从多近的地方飞过。<bookmark mark='a'/>不是二百二十六公里。<bookmark mark='b'/>是一百六十四。"
+  },
+  "93fe61ee3a7f": {
+   "scene": "TooLow",
+   "en": "The day after, it was a hundred and seventy-three. <bookmark mark='a'/>Then a hundred and sixty-one. The answers would not stand still. <bookmark mark='b'/>And the lowest that anybody could make of it was a hundred and forty.",
+   "zh": "第二天，变成了一百七十三。<bookmark mark='a'/>接着，又是一百六十一。答案就是不肯停下来。<bookmark mark='b'/>所有人算出来的，最低的一个，是一百四十。"
+  },
+  "db3da10f7552": {
+   "scene": "TooLow",
+   "en": "There was time for one more correction, a fifth. That Saturday, they talked about it. <bookmark mark='a'/>A hundred and forty was low. But it was a long way from eighty. <bookmark mark='b'/>They decided to do without.",
+   "zh": "还来得及再修正一次，也就是第五次。那个星期六，他们讨论了这件事。<bookmark mark='a'/>一百四十，是低了点。可是离八十，还远得很。<bookmark mark='b'/>他们决定，不做了。"
+  },
+  "6b6f21164ba4": {
+   "scene": "TooLow",
+   "en": "An expert in navigation said afterwards that numbers which jump about like that “should have people screaming down the halls”.",
+   "zh": "一位经验丰富的导航专家后来说，数字这样跳来跳去，就该有人在走廊里大喊大叫了。"
+  },
+  "e2acfe5b9c11": {
+   "scene": "TooLow",
+   "en": "Nobody screamed. The board of inquiry found a feeling in those rooms, <bookmark mark='a'/>and put it into four words. <bookmark mark='b'/>“Orbiting Mars is routine.”",
+   "zh": "没有人喊叫。事故调查委员会发现，那些屋子里有一种感觉，<bookmark mark='a'/>并且用一句话写了下来：<bookmark mark='b'/>“绕火星飞行，是家常便饭。”"
+  },
+  "59b97bdbd8cf": {
+   "scene": "LastNight",
+   "en": "On the last evening, Mars took hold of it. <bookmark mark='a'/>A planet pulls hard, and that the radio hears at once. Now, for the first time, they could really tell where it was going.",
+   "zh": "最后一个晚上，火星抓住了它。<bookmark mark='a'/>行星的引力很强，无线电一下子就能听出来。现在，他们第一次真正能够知道，它正飞向哪里。"
+  },
+  "4905def3e7e0": {
+   "scene": "LastNight",
+   "en": "An hour before the engine was to fire, the answer was <bookmark mark='a'/>a hundred and ten kilometres.",
+   "zh": "在发动机点火前一个小时，答案是：<bookmark mark='a'/>一百一十公里。"
+  },
+  "c7fc49f6146b": {
+   "scene": "LastNight",
+   "en": "It was too late to change the road. <bookmark mark='a'/>But a hundred and ten was still above eighty. They began to plan how to lift it higher, afterwards.",
+   "zh": "要改路线，已经来不及了。<bookmark mark='a'/>不过，一百一十，仍然高于八十。他们开始计划，事后怎样再把它抬高。"
+  },
+  "b10b71759df5": {
+   "scene": "LastNight",
+   "en": "At forty-six seconds past two, the news arrived that the engine was burning. <bookmark mark='a'/>It was exactly on time.",
+   "zh": "两点零分四十六秒，消息传来：发动机点着了。<bookmark mark='a'/>分秒不差。"
+  },
+  "c8988f1f167d": {
+   "scene": "LastNight",
+   "en": "It was supposed to go behind Mars nearly five minutes later.",
+   "zh": "照计划，将近五分钟以后，它会飞到火星背后。"
+  },
+  "e8b034702e8c": {
+   "scene": "LastNight",
+   "en": "At four minutes and fifty-two seconds past two, the voice stopped.",
+   "zh": "两点零四分五十二秒，声音停了。"
+  },
+  "5de4c2193cc3": {
+   "scene": "LastNight",
+   "en": "Forty-nine seconds early. Why early? <bookmark mark='a'/>Because the lower you fly round a ball, <bookmark mark='b'/>the sooner you are behind it.",
+   "zh": "早了四十九秒。为什么会早？<bookmark mark='a'/>因为你绕着一个球飞，飞得越低，<bookmark mark='b'/>就越早被它挡住。"
+  },
+  "d818e6175097": {
+   "scene": "LastNight",
+   "en": "It was lower than anybody had thought.",
+   "zh": "它比所有人想的，都要低。"
+  },
+  "ca0ca5c48ed7": {
+   "scene": "FiftySeven",
+   "en": "While they waited for it to come round, the last hour of radio was worked through. <bookmark mark='a'/>Ninety-five kilometres. <bookmark mark='b'/>And then, fifty-seven.",
+   "zh": "在等它绕出来的时候，最后一小时的无线电信号，也算完了。<bookmark mark='a'/>九十五公里。<bookmark mark='b'/>然后，是五十七。"
+  },
+  "057f2b03df05": {
+   "scene": "FiftySeven",
+   "en": "Nobody saw what happened there. It may have been like this. <bookmark mark='a'/>At nearly twenty thousand kilometres an hour, even thin air grows hot.",
+   "zh": "那里发生了什么，没有人看见。也许是这样的。<bookmark mark='a'/>以每小时将近两万公里的速度，再稀薄的空气，也会变得灼热。"
+  },
+  "34efd7210343": {
+   "scene": "FiftySeven",
+   "en": "The wing would have gone first. <bookmark mark='a'/>And then the rest.",
+   "zh": "最先断掉的，应该是那只翅膀。<bookmark mark='a'/>接着，是其余的一切。"
+  },
+  "9cc803cbbc2f": {
+   "scene": "FiftySeven",
+   "en": "Perhaps it burned up, and what was left came down.",
+   "zh": "也许它烧掉了，剩下的落到了地上。"
+  },
+  "796fcdf1ac97": {
+   "scene": "FiftySeven",
+   "en": "Perhaps some of it flew out again, past Mars, and round the Sun. <bookmark mark='a'/>To this day, nobody knows.",
+   "zh": "也许有一部分又飞了出去，越过火星，绕着太阳转。<bookmark mark='a'/>直到今天，没有人知道。"
+  },
+  "0a22f114f842": {
+   "scene": "FiftySeven",
+   "en": "At twenty-seven minutes past two, the great dishes listened at the edge of Mars. <bookmark mark='a'/>There was only the hiss of the sky.",
+   "zh": "两点二十七分，巨大的天线，对着火星的边缘倾听。<bookmark mark='a'/>只有天空的沙沙声。"
+  },
+  "621b5961cbc8": {
+   "scene": "FiftySeven",
+   "en": "The sun came up. They went on calling, all that day, and the next. <bookmark mark='a'/>Then they stopped.",
+   "zh": "太阳升起来了。他们继续呼叫，叫了一整天，又叫了一天。<bookmark mark='a'/>然后，停下了。"
+  },
+  "3df0c4dec364": {
+   "scene": "Found",
+   "en": "Four days after the night, the navigators asked the engineers in Denver about the small pushes. <bookmark mark='a'/>Two days after that, they had it. <bookmark mark='b'/>The two columns of numbers were the same, line for line, <bookmark mark='c'/>if you multiplied one of them by four point four five.",
+   "zh": "那一夜过去四天以后，导航员去问丹佛的工程师，那些小推力是怎么回事。<bookmark mark='a'/>又过了两天，他们找到了。<bookmark mark='b'/>那两列数字，一行一行，全都一样，<bookmark mark='c'/>只要把其中一列，乘上四点四五。"
+  },
+  "46db52cecfc4": {
+   "scene": "Found",
+   "en": "“People sometimes make errors,” said NASA's head of science, Edward Weiler. <bookmark mark='a'/>“The problem here was not the error.” It was that nothing had caught it.",
+   "zh": "“人有时候会犯错。”美国航天局的科学主管，爱德华·韦勒说。<bookmark mark='a'/>“这一次，问题不在于这个错。”而在于，没有什么把它拦住。"
+  },
+  "2721de3f5b57": {
+   "scene": "Found",
+   "en": "A test that was compared with the same mistake. <bookmark mark='a'/>The right answer, sent home by the ship, that nobody read. <bookmark mark='b'/>A form that stayed empty. <bookmark mark='c'/>A road that always came out too low. <bookmark mark='d'/>A fifth correction. <bookmark mark='e'/>Any one of them would have been enough.",
+   "zh": "一次测试，拿来对照的答案，犯了同样的错。<bookmark mark='a'/>一个正确的答案，飞船发回了家，却没有人看。<bookmark mark='b'/>一张空着的表格。<bookmark mark='c'/>一条总是偏低的路线。<bookmark mark='d'/>还有第五次修正。<bookmark mark='e'/>这里面，随便哪一个，都已经够了。"
+  },
+  "bc36ab90f426": {
+   "scene": "Report",
+   "en": "The lander that was following it was lost too, ten weeks later, when it tried to land. <bookmark mark='a'/>That was another mistake altogether.",
+   "zh": "跟在它后面的那个着陆器，也丢了。那是十个星期以后，正要着陆的时候。<bookmark mark='a'/>那完全是另一个错误。"
+  },
+  "991f398386f4": {
+   "scene": "Report",
+   "en": "Then, in two thousand and six, a new ship went into orbit round Mars. <bookmark mark='a'/>It carried a camera built as a copy of the one that was lost, and an instrument to do the work of the other.",
+   "zh": "后来，到了二〇〇六年，一艘新的飞船，开始绕着火星飞。<bookmark mark='a'/>它带着一台相机，是照着丢掉的那一台，重新造的。还有一台仪器，来做另一台没能做成的事。"
+  },
+  "7b25de30def8": {
+   "scene": "Report",
+   "en": "It saw the dust, and the clouds, and the ice at the poles come and go. <bookmark mark='a'/>And every week, there was a weather report from Mars.",
+   "zh": "它看着尘土、云，还有两极的冰，来了又去。<bookmark mark='a'/>每个星期，都有一份来自火星的天气报告。"
+  },
+  "9f53aabe0502": {
+   "scene": "Report",
+   "en": "Somewhere on that red ground, or somewhere round the Sun, is what is left of the first one. <bookmark mark='a'/>It had done its sums correctly, all the way.",
+   "zh": "在那片红色的土地上，或者在绕着太阳的什么地方，还留着第一艘飞船的残骸。<bookmark mark='a'/>一路上，它自己的题，全都算对了。"
+  }
+ }
+}

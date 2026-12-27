@@ -44,7 +44,7 @@ class SixWeeks(StoryScene):
             km = T("100 km", "100公里", 56, INK, bold=True).move_to([0.2, 1.0, 0])
             self.play(MoveAlongPath(ball, arc), Create(tr_), FadeIn(km), run_time=1.6)
             vo.wait_until("a")
-            cm = T("3 cm", "3厘米", 60, AMBER, bold=True).move_to([4.9, -0.8, 0])
+            cm = T("3 cm", "3厘米", 60, AMBER, bold=True).move_to([3.3, -1.7, 0])
             self.play(FadeIn(cm), run_time=0.35)
         self.wait(1.3)
         self.sweep()

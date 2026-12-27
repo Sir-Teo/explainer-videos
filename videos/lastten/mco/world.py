@@ -128,7 +128,7 @@ def hills(seed: int = 4) -> Mesh:
 
 # --------------------------------------------------------------------------------------------------------------------- the rooms
 NIGHTROOM = Sky(sun=(-0.35, 0.15, 0.92), zenith=(0.05, 0.05, 0.055), horizon=(0.04, 0.045, 0.05), haze=(0, 0, 0), glow=(0, 0, 0), light=(0.46, 0.44, 0.39), shade=(0.32, 0.34, 0.39), see=1e12)
-DAYROOM = Sky(sun=(-0.25, 0.55, 0.80), zenith=(0.12, 0.12, 0.115), horizon=(0.10, 0.10, 0.10), haze=(0, 0, 0), glow=(0.2, 0.2, 0.18), light=(0.85, 0.83, 0.76), shade=(0.85, 0.85, 0.82), see=1e12)
+DAYROOM = Sky(sun=(-0.25, 0.55, 0.80), zenith=(0.12, 0.12, 0.115), horizon=(0.10, 0.10, 0.10), haze=(0, 0, 0), glow=(0.2, 0.2, 0.18), light=(0.74, 0.72, 0.66), shade=(0.62, 0.62, 0.60), see=1e12)
 
 
 def people(t: float, rows: int = 3, across: int = 4, uneasy: float = 0.0, empty: float = 0.15, seed: int = 0) -> Mesh:

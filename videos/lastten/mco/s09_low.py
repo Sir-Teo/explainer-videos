@@ -27,7 +27,7 @@ class TooLow(StoryScene):
             show(C.AFTER_FOURTH[2], "18 Sept", "9月18日", rt=0.4)
             vo.wait_until("b")
             till(self, vo, when(vo, "a hundred and forty", "一百四十") - 0.3)
-            show(C.WORST_SAID, "the lowest", "最低估计", rt=0.4)
+            show(C.WORST_SAID, "the lowest", "最低估计", at=-2.4, rt=0.4)
         self.wait(1.0)
         self.sweep(run_time=0.4)
         self.film(shots.pasadena_uneasy, dissolve=0.9)
@@ -41,9 +41,9 @@ class TooLow(StoryScene):
         self.mark("music:none")
         self.sweep(run_time=0.4)
         self.film(shots.alone, dissolve=0.9)
-        with self.voiceover("A navigator of long experience said afterwards that numbers which jump about like that “should have people screaming down the halls”.") as vo:
+        with self.voiceover("An expert in navigation said afterwards that numbers which jump about like that “should have people screaming down the halls”.") as vo:
             till(self, vo, when(vo, "should have", "就该有人") - 0.1)
-            said(self, "“…should have people screaming down the halls.”", "“……就该有人在走廊里大喊大叫了。”", AMBER)
+            said(self, "“…should have people screaming down the halls.”", "“……就该有人在走廊里大喊大叫了。”", AMBER, 36 if not ZH else 44)
         self.wait(1.0)
         self.sweep(run_time=0.4)
         self.hush(0.25, 0.4)

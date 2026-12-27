@@ -106,7 +106,7 @@ def level(alt: float, x: float = 0.0) -> float:
     return (alt - GROUND_KM - km * km / (2 * C.R)) / TOP_KM * 8
 
 
-def rung(alt: float, color=INK, x0: float = -7.2, x1: float = 7.2, width: float = 5, dashed: bool = False, word=None, size: float = 40, at: float = 5.0) -> VGroup:
+def rung(alt: float, color=INK, x0: float = -7.2, x1: float = 7.2, width: float = 5, dashed: bool = False, word=None, size: float = 40, at: float = 5.0, below: bool = False, gap: float = 0.2) -> VGroup:
     """A way past Mars at a height, with the number on it."""
     xs = np.linspace(x0, x1, 40)
     p = VMobject(stroke_color=color, stroke_width=width).set_points_smoothly([[x, level(alt, x), 0] for x in xs])
@@ -116,7 +116,7 @@ def rung(alt: float, color=INK, x0: float = -7.2, x1: float = 7.2, width: float 
     g = VGroup(p)
     t = word if word is not None else T(f"{alt:.0f} km", f"{alt:.0f} 公里", size, color, bold=True)
     t.set_stroke("#05070B", 6, 0.8, background=True)
-    g.add(t.move_to([at, level(alt, at) + 0.12 + t.height / 2, 0]))
+    g.add(t.move_to([at, level(alt, at) + (-gap - t.height / 2 if below else gap + t.height / 2), 0]))
     g.way, g.word = p, t
     return g
 

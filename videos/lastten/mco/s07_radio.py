@@ -30,7 +30,7 @@ class Radio(StoryScene):
             a2 = Arrow([3.4, -0.9, 0], [3.4, -2.6, 0], color=RED, stroke_width=12, buff=0)
             self.play(Transform(wv, w(9)), FadeOut(a1), FadeOut(ok), run_time=0.4)
             self.play(FadeIn(a2), s.animate.shift(DOWN * 0.25), run_time=0.8)
-            no = T("the note stays the same", "音调几乎不变", 44, RED, bold=True).move_to([-0.9, 1.6, 0])
+            no = T("the note hardly changes", "音调几乎不变", 44, RED, bold=True).move_to([-0.9, 1.6, 0])
             self.play(FadeIn(no), run_time=0.3)
             vo.wait_until("b")
             for k in range(3):
@@ -52,7 +52,7 @@ class Radio(StoryScene):
             self.play(f.animate.scale(0.75).move_to([-5.4, 2.0, 0]), FadeIn(m), Create(blue), FadeIn(wb), run_time=0.9)
             vo.wait_until("b")
             red = [A.ways(c, 1.9, z, 6.3, RED, 4) for z in (0.62, 0.45, 0.74, 0.52)]
-            wr = T("radio alone", "只用无线电", 40, RED, bold=True).move_to([-4.6, -2.6, 0])
+            wr = T("radio alone", "只用无线电", 40, RED, bold=True).move_to([-4.9, -3.1, 0])
             self.play(FadeOut(f), FadeIn(wr), run_time=0.25)
             for r in red:
                 self.play(Create(r), run_time=0.5)

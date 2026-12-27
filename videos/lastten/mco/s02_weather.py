@@ -16,7 +16,7 @@ class Weather(StoryScene):
             till(self, vo, when(vo, "faster", "更快") - 0.1)
             w = VGroup(*[T(e, z, 76 if not ZH else 88, INK, bold=True) for e, z in (("faster", "更快"), ("better", "更好"), ("cheaper", "更省"))]).arrange(RIGHT, buff=0.9)
             for m in w:
-                m.align_to(w[0], DOWN) if ZH else None
+                m.align_to(w[0], UP)
                 self.play(FadeIn(m, shift=UP * 0.15), run_time=0.32)
             vo.wait_until("a")
             self.play(w.animate.scale(0.55).move_to([0, 3.0, 0]).set_color(SOFT), run_time=0.5)
@@ -43,19 +43,19 @@ class Weather(StoryScene):
         with self.voiceover("It had been built near Denver, in Colorado, and the people there looked after it every day. "
                             "<bookmark mark='a'/>The people who worked out where it was, the navigators, sat in Pasadena, in California. "
                             "<bookmark mark='b'/>Between them lay thirteen hundred kilometres. What one room knew, it sent to the other, <bookmark mark='c'/>in files.") as vo:
-            ch = D.Chart((-107.6, 37.0), 0.0094, (0, 0.2))
+            ch = D.Chart((-108.6, 36.3), 0.0094, (0, 0.2))
             ld = D.land(ch, (-170, 5, -50, 75))
             self.play(FadeIn(ld), run_time=0.6)
             den, pas = (39.6, -105.1), (34.15, -118.15)
             till(self, vo, when(vo, "Denver", "丹佛") - 0.1)
             d = D.place(ch, den, "Denver", "丹佛", INK, UP, 44, 0.14)
-            r1 = A.pair((0, 2)).next_to(d.dot, RIGHT, buff=0.35).shift(DOWN * 0.35)
-            c1 = T("built it, looks after it", "建造和照管它", 32, SOFT).next_to(r1, DOWN, buff=0.15)
+            r1 = A.pair((0, 2), 1.35).next_to(d.dot, RIGHT, buff=0.35).shift(DOWN * 0.35)
+            c1 = T("built it, looks after it", "建造和照管它", 36, SOFT).next_to(r1, DOWN, buff=0.15)
             self.play(FadeIn(d), FadeIn(r1), FadeIn(c1), run_time=0.5)
             vo.wait_until("a")
             p = D.place(ch, pas, "Pasadena", "帕萨迪纳", INK, UP, 44, 0.14)
-            r2 = A.pair((1, 3)).next_to(p.dot, DOWN, buff=0.2).shift(RIGHT * 0.2)
-            c2 = T("works out where it is", "计算它在哪里", 32, SOFT).next_to(r2, DOWN, buff=0.12)
+            r2 = A.pair((1, 3), 1.25).next_to(p.dot, DOWN, buff=0.2).shift(RIGHT * 0.2)
+            c2 = T("works out where it is", "计算它在哪里", 36, SOFT).next_to(r2, DOWN, buff=0.12)
             self.play(FadeIn(p), FadeIn(r2), FadeIn(c2), run_time=0.5)
             vo.wait_until("b")
             ln = DashedLine(d.dot.get_center(), p.dot.get_center(), color=AMBER, stroke_width=5)

@@ -7,7 +7,7 @@ class OneWing(StoryScene):
         self.mark("music:onewing")
         with self.voiceover("Look at it. <bookmark mark='a'/>It has one wing. <bookmark mark='b'/>An older ship, already in orbit round Mars, had two: one on each side.") as vo:
             vo.wait_until("b")
-            self.hush(0.22, 0.4)
+            self.hush(0.10, 0.4)
             a, b = A.craft(2.0).move_to([-3.6 - 0.6, 0.5, 0]), A.craft(2.0, 2).scale(0.82).move_to([3.3, 0.5, 0])
             n1, n2 = T("one wing", "一只翅膀", 44, AMBER, bold=True).move_to([-3.6, -1.6, 0]), T("two wings", "两只翅膀", 44, SOFT, bold=True).move_to([3.3, -1.6, 0])
             self.play(FadeIn(a), FadeIn(n1), run_time=0.4)
@@ -71,7 +71,7 @@ class OneWing(StoryScene):
             self.play(FadeIn(n1), run_time=0.4)
             self.play(LaggedStart(*[FadeIn(m) for m in r1], lag_ratio=0.3), run_time=1.2)
             vo.wait_until("a")
-            n2 = T("as they came: 10 to 14 times as many", "实际情况：多出十到十四倍", 38, RED, bold=True).move_to([-5.7, 0.55, 0], aligned_edge=LEFT)
+            n2 = T("as they came: 10 to 14 times as many", "实际情况：十到十四倍", 38, RED, bold=True).move_to([-5.7, 0.55, 0], aligned_edge=LEFT)
             r2 = row(60, -0.35, RED).set_stroke(width=5)
             self.play(FadeIn(n2), run_time=0.3)
             self.play(LaggedStart(*[FadeIn(m) for m in r2], lag_ratio=0.06), run_time=2.0)
