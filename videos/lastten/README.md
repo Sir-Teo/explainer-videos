@@ -17,9 +17,9 @@ and exists in English and Chinese, with its own computed music and sound.
 | 5 | [The Tower at Citicorp Center](citicorp/) | A finished tower turns out to be weaker than its engineer thought, 1978 | built, English and Chinese |
 | 6 | [The Tacoma Narrows Bridge](tacoma/) | A new bridge twists itself apart in an ordinary gale, 1940 | built, English and Chinese |
 | 7 | [Apollo 13](apollo13/) | An oxygen tank bursts most of the way to the Moon, 1970 | built, English and Chinese |
-| 8 | Mars Climate Orbiter | A spacecraft is flown with two systems of units, 1999 | planned |
+| 8 | [Mars Climate Orbiter](mco/) | A spacecraft is lost because a number was in pounds and was read as newtons, 1999 | built, English and Chinese |
 
-The one-line descriptions of the planned films are from memory. Each is checked against its inquiry report before it is written.
+Season one is complete.
 
 ## The standard
 
@@ -47,6 +47,8 @@ The one-line descriptions of the planned films are from memory. Each is checked 
   rough sea; and the wind round its deck, computed on a grid and drawn as threads of smoke. The film's music and noises are in `score_tacoma.py`.
 - `explainer/lastten/heavens.py`, `heavens_data.py`, `apollo.py`: the Earth, the Moon with her real hills (NASA's maps, fetched on first use) and the stars, from
   anywhere, with gas and sparks; and Apollo's two ships, the rocket on its pad and the control room. The film's music and noises are in `score_apollo.py`.
+- `explainer/lastten/mars.py`, `orbiter.py`: Mars with its real hills and colours (fetched on first use), and the Mars Climate Orbiter, its rocket, a 70-metre dish and an
+  office of 1999. The film's music and noises are in `score_units.py`.
 - `explainer/lastten/kit.py`: `StoryScene`, which plays a shot behind the drawing (`self.film(shots.camp)`), lets it go
   dark and out of focus behind a drawn page (`self.hush()`) and lays chapter names over it (`self.chapter`), and `T(en, zh, size)`,
   the words on screen in the language being filmed.
