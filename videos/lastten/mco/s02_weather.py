@@ -10,10 +10,10 @@ class Weather(StoryScene):
             vo.wait_until("a")
             self.film(shots.planet, dissolve=1.0)
         self.wait(1.2)
-        self.film(None, dissolve=0.7)
         with self.voiceover("Those were lean years. The motto at NASA was “faster, better, cheaper”. "
                             "<bookmark mark='a'/>This ship, and a lander that was to follow it, had been developed for a hundred and ninety-three million dollars, the two of them together.") as vo:
-            till(self, vo, when(vo, "faster", "更快") - 0.1)
+            till(self, vo, when(vo, "faster", "更快") - 0.8)
+            self.film(None, dissolve=0.7)
             w = VGroup(*[T(e, z, 76 if not ZH else 88, INK, bold=True) for e, z in (("faster", "更快"), ("better", "更好"), ("cheaper", "更省"))]).arrange(RIGHT, buff=0.9)
             for m in w:
                 m.align_to(w[0], UP)
