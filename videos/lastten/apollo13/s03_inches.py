@@ -44,7 +44,7 @@ class Inches(StoryScene):
             self.play(LaggedStart(*[FadeIn(q, scale=1.3) for q in ok], lag_ratio=0.4), run_time=0.6)
             vo.wait_until("a")
             till(self, vo, when(vo, "That was", "就是阿波罗") - 0.1)
-            m = T("APOLLO 13", "阿波罗13号", 46, AMBER, bold=True).move_to([5.0, 3.2, 0])
+            m = T("APOLLO 13", "阿波罗13号", 46, AMBER, bold=True).move_to([4.4, 3.2, 0])
             self.play(FadeIn(m), run_time=0.4)
         self.wait(1.0)
         self.sweep()
