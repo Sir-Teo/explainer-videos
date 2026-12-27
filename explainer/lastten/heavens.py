@@ -5,7 +5,7 @@
 Everything is in metres and in one frame of reference, whatever the film chooses.  A body is a sphere at ``at``; ``turn`` takes a direction in that frame to
 the body's own axes (x through longitude 0, y through 90 degrees east, z north).  The Moon's hills are real (see heavens_data.py): each pixel is lit by the
 slope of the ground there, and near the edge of night the hills throw their shadows.  Finer ground than the map knows is invented, in craters.
-Air: ``glow`` draws the hot gas round a capsule coming home; ``gas`` a cloud of gas that thins as it spreads.
+``gas`` draws a cloud of gas that thins as it spreads, ``motes`` small bright bits.
 """
 
 from __future__ import annotations

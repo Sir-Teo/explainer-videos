@@ -16,7 +16,7 @@ and exists in English and Chinese, with its own computed music and sound.
 | 4 | [The Molasses Flood](molasses/) | A tank of molasses bursts beside a street in Boston, 1919 | built, English and Chinese |
 | 5 | [The Tower at Citicorp Center](citicorp/) | A finished tower turns out to be weaker than its engineer thought, 1978 | built, English and Chinese |
 | 6 | [The Tacoma Narrows Bridge](tacoma/) | A new bridge twists itself apart in an ordinary gale, 1940 | built, English and Chinese |
-| 7 | Apollo 13 | A tank explodes most of the way to the Moon, 1970 | planned |
+| 7 | [Apollo 13](apollo13/) | An oxygen tank bursts most of the way to the Moon, 1970 | built, English and Chinese |
 | 8 | Mars Climate Orbiter | A spacecraft is flown with two systems of units, 1999 | planned |
 
 The one-line descriptions of the planned films are from memory. Each is checked against its inquiry report before it is written.
@@ -45,6 +45,8 @@ The one-line descriptions of the planned films are from memory. Each is checked 
   taken off. The film's music and noises are in `score_citicorp.py`.
 - `explainer/lastten/bridge.py`, `paint_road.py`, `windflow.py`: a suspension bridge that waves, twists and falls, with its cars and people over a
   rough sea; and the wind round its deck, computed on a grid and drawn as threads of smoke. The film's music and noises are in `score_tacoma.py`.
+- `explainer/lastten/heavens.py`, `heavens_data.py`, `apollo.py`: the Earth, the Moon with her real hills (NASA's maps, fetched on first use) and the stars, from
+  anywhere, with gas and sparks; and Apollo's two ships, the rocket on its pad and the control room. The film's music and noises are in `score_apollo.py`.
 - `explainer/lastten/kit.py`: `StoryScene`, which plays a shot behind the drawing (`self.film(shots.camp)`), lets it go
   dark and out of focus behind a drawn page (`self.hush()`) and lays chapter names over it (`self.chapter`), and `T(en, zh, size)`,
   the words on screen in the language being filmed.

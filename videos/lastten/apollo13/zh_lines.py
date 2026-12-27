@@ -11,7 +11,7 @@ ZH = {
     "In Houston, the controllers had": "在休斯敦，控制人员请他们睡觉之前，再做一件小事。<bookmark mark='a'/>能不能把氧气贮箱，搅一搅？",
     "One of them turned a": "他们中的一个，扳动了一个开关。<bookmark mark='a'/>整整一分半钟，什么也没有发生。",
     "“Houston,” said the commander": "“休斯敦，”指令长詹姆斯·洛弗尔说，“我们出问题了。”",
-    "Thirteen minutes later he looked": "十三分钟以后，他往窗外看，只见有什么东西，正从他的飞船里涌出来，流进黑暗中。<bookmark mark='a'/>那是他们的氧气。",
+    "Fourteen minutes later he looked": "十四分钟以后，他往窗外看，只见有什么东西，正从他的飞船里涌出来，流进黑暗中。<bookmark mark='a'/>那是他们的氧气。",
     "What had happened to that": "那个贮箱，在离开地面之前，到底出过什么事？<bookmark mark='a'/>只剩下半艘飞船，三个人又怎么从月球回家？",
     # Ships
     "There were really two ships": "其实是两艘船，头对着头，一起飞。<bookmark mark='a'/>这是奥德赛号：一个能坐三个人的座舱，也是整个飞船里，唯一能活着穿过大气层的部分。<bookmark mark='b'/>这是宝瓶座号，造它是为了把两个人送上月球，让他们在那里住两天。",

@@ -9,7 +9,7 @@ class After(StoryScene):
                             "<bookmark mark='a'/>It was “an unusual combination of mistakes, coupled with a somewhat deficient and unforgiving design.”") as vo:
             p = D.paper(10.4, 5.4).move_to([0, 0, 0])
             self.play(FadeIn(p), run_time=0.5)
-            rp = VGroup(T("REPORT OF APOLLO 13 REVIEW BOARD", "阿波罗13号事故审查委员会报告", 44, "#1E2A44", bold=True), T("June 15, 1970", "1970年6月15日", 38, "#5A6270")).arrange(DOWN, buff=0.4).move_to([0, 0.2, 0])
+            rp = VGroup(T("REPORT OF APOLLO 13 REVIEW BOARD", "阿波罗13号事故审查委员会报告", 36 if not ZH else 44, "#1E2A44", bold=True), T("June 15, 1970", "1970年6月15日", 38, "#5A6270")).arrange(DOWN, buff=0.4).move_to([0, 0.2, 0])
             self.play(FadeIn(rp), run_time=0.4)
             vo.wait_until("a")
             self.play(FadeOut(rp), run_time=0.3)

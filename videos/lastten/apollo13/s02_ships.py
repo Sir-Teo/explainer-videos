@@ -66,7 +66,7 @@ class Ships(StoryScene):
         self.wait(1.1)
         with self.voiceover("By itself, it is safe enough. <bookmark mark='a'/>But in pure oxygen, almost anything will burn if something lights it: the Teflon round the wires, <bookmark mark='b'/>even the metal.") as vo:
             till(self, vo, when(vo, "almost anything", "几乎什么") - 0.1)
-            q = T("All it needs is a spark.", "只差一个火花。", 46, RED, bold=True).move_to([3.3, -3.0, 0])
+            q = T("All it needs is a spark.", "只差一个火花。", 42, RED, bold=True).move_to([3.3, -3.0, 0])
             vo.wait_until("b")
             self.play(FadeIn(q), run_time=0.5)
         self.wait(1.4)

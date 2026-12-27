@@ -46,7 +46,7 @@ class Hook(StoryScene):
         self.wait(1.0)
         self.sweep(run_time=0.4)
         self.film(shots.window, dissolve=0.9)
-        with self.voiceover("Thirteen minutes later he looked out of the window, and saw something streaming away from his ship, into the dark. <bookmark mark='a'/>It was their oxygen.") as vo:
+        with self.voiceover("Fourteen minutes later he looked out of the window, and saw something streaming away from his ship, into the dark. <bookmark mark='a'/>It was their oxygen.") as vo:
             pass
         self.wait(1.6)
         self.hush(0.30, 0.4)

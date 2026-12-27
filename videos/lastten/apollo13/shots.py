@@ -468,7 +468,7 @@ def chutes(t, w, h):
     z = 1500 - 9.0 * t
     sway = rotation(9 * t, 2.2 * np.sin(0.7 * t), 1.8 * np.sin(0.55 * t + 1))
     at = np.array([0.0, 0.0, z])
-    cam = aim((-118, -52, z + 16 - 0.8 * t), at + np.array([0, 0, 21]), 50)
+    cam = aim((-118, -52, z + 16 - 0.8 * t), at + np.array([0, 0, 27]), 54)
     sky = replace(MORNING, cloud_top=780.0, cover=0.42, see=36_000.0)
     img = pacific(cam, w, h, sky)
     draw_mesh(img, cam, _three().moved(sway, at), MORNING, 2, fog=False)

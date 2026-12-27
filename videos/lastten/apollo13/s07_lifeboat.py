@@ -77,7 +77,7 @@ class Lifeboat(StoryScene):
             self.play(FadeIn(x), run_time=0.3)
             vo.wait_until("b")
             till(self, vo, when(vo, "They burned", "他们点火") - 0.1)
-            b = T("31 seconds", "31秒", 48, AMBER, bold=True).next_to(dot, DOWN, buff=0.3)
+            b = T("31 seconds", "31秒", 48, AMBER, bold=True).next_to(dot, DOWN, buff=0.7)
             self.play(FadeIn(b), run_time=0.3)
             vo.wait_until("c")
             home = ch.way(-21.3, ch.ends[1], stroke_color=GREEN, stroke_width=7)
