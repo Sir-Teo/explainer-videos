@@ -60,7 +60,7 @@ class Hook(StoryScene):
 
         self.film(None, dissolve=0.9)
         name = T("THE LAST TEN MINUTES", "最后十分钟", 34 if not ZH else 46, AMBER, bold=True)
-        ttl = T("MARS CLIMATE ORBITER", "火星气候探测者号", 88 if not ZH else 104, bold=True)
+        ttl = T("MARS CLIMATE ORBITER", "火星气候探测者号", 72 if not ZH else 104, bold=True)
         rule = Line(LEFT * 1.5, RIGHT * 1.5, color=RED, stroke_width=6)
         year = T("23 September 1999", "1999年9月23日", 40, SOFT)
         g = VGroup(name, ttl, rule, year).arrange(DOWN, buff=0.42)
