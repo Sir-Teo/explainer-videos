@@ -125,7 +125,7 @@ class Redundancy(WatchScene):
         to_s = Arrow(users_l.get_bottom(), stby.get_top(), buff=0.08, color=DATA, stroke_width=2.5)
         repl = DashedLine(prim.get_right(), stby.get_left(), color=GREY_B, stroke_width=2)
         repl_l = label(r"log", font_size=16, color=GREY_B).next_to(repl, DOWN, buff=0.06)
-        x_p = cross(prim[0])
+        x_p = Cross(stroke_color=NO, stroke_width=7, scale_factor=0.24).move_to(prim[0].get_corner(UL))   # its name stays readable
         # the failover, on a little timeline (illustrative)
         t0 = xl - 2.6
         tl_d = Rectangle(width=1.6, height=0.3, stroke_width=0, fill_color=NO, fill_opacity=0.8).move_to(

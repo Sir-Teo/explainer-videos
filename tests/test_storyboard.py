@@ -20,6 +20,12 @@ def test_words_break_into_two_lines_rather_than_shrink():
     assert one.height < two.height and two.width <= 12.8
 
 
+def test_a_wide_space_at_the_break_is_dropped():
+    """The space of "a: \\ b" alone at a line's end is a backslash TeX cannot read: the film would not build."""
+    two = B.phrase_of(r"metastability: \ an exponential tail", size=28, width=3.9)
+    assert [line.tex_string.strip()[-1] for line in two] == [":", "l"]
+
+
 def test_a_hole_in_the_balance_sheet_hangs_below_the_line():
     s = B.sheet([("loans", 57, "#fff")], [("equity", -3, "#f00"), ("deposits", 60, "#00f")])
     equity, deposits = s[1][0][0], s[1][1][0]

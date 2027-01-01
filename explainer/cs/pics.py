@@ -117,7 +117,7 @@ def graph(at, edges, directed=False, lit=(), hot=(), color="#5BA8FF", hue="#F6C4
         ball = Circle(radius=r, stroke_width=4, stroke_color=c, fill_color=c, fill_opacity=0.3).move_to([x, y, 0])
         says = names.get(n, n if len(str(n)) <= 3 else "")
         one = VGroup(ball)
-        if says:
+        if says != "":
             t = label(str(says), font_size=size, color=INK)
             if t.width > 1.6 * r:
                 t.scale(1.6 * r / t.width)

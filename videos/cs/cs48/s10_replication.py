@@ -143,7 +143,7 @@ class Replication(WatchScene):
         f1 = module_box(r"follower 1", DATA, w=1.6, h=0.55, font=18).move_to([5.3, 1.7, 0])
         olog = log_strip(7, color=KERN).next_to(old, DOWN, buff=0.15)
         flog = log_strip(5).next_to(f1, DOWN, buff=0.15)
-        dead = Cross(old, stroke_color=NO, stroke_width=5, scale_factor=0.7)
+        dead = Cross(stroke_color=NO, stroke_width=7, scale_factor=0.24).move_to(old[0].get_corner(UL))   # its name stays readable
         new_lab = module_box(r"new leader", YES, w=1.6, h=0.55, font=18).move_to(f1)
         lost = SurroundingRectangle(olog[5:7], color=NO, buff=0.05)
         lost_l = wrapped_label(r"acknowledged, \ never shipped: \ gone", 2.6, font_size=17, color=NO).next_to(

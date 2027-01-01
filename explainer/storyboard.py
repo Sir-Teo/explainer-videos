@@ -53,7 +53,12 @@ def phrase_of(words: str, color=WHITE, size: float = WORDS, width: float = 12.8)
     cuts = [k for k in range(1, len(parts)) if " ".join(parts[:k]).replace(r"\$", "").count("$") % 2 == 0
             and " ".join(parts[:k]).count("{") == " ".join(parts[:k]).count("}")]
     k = min(cuts, key=lambda k: abs(len(" ".join(parts[:k])) - len(" ".join(parts[k:]))))
-    two = VGroup(*[label(" ".join(p), font_size=size, color=color) for p in (parts[:k], parts[k:])]).arrange(DOWN, buff=0.16)
+    lines = [parts[:k], parts[k:]]
+    while lines[0][-1:] in (["\\"], [""]):         # the wide space of "a: \ b" has no place at a break, and alone it is no TeX
+        lines[0].pop()
+    while lines[1][:1] in (["\\"], [""]):
+        lines[1].pop(0)
+    two = VGroup(*[label(" ".join(p), font_size=size, color=color) for p in lines]).arrange(DOWN, buff=0.16)
     if two.width > width:
         two.scale(width / two.width)
     return two

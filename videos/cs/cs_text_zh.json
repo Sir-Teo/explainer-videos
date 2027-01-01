@@ -34345,7 +34345,7 @@
     "the qubit": "量子比特",
     "entanglement wins CHSH": "纠缠赢下 CHSH",
     "the QFT": "量子傅里叶变换",
-    "Shor on our simulator": "在我们的模拟器上运行 Shor 算法",
+    "Shor on our simulator": "模拟器上的 Shor 算法",
     "Grover, \\ and no faster": "Grover，\\ 以及不可能更快",
     "verifying quantum and classical programs": "验证量子程序与经典程序",
     "trust, \\ and the post-quantum migration": "信任，\\ 以及后量子迁移",
