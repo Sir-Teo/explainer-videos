@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, CTRL, DATA, HEAD, KERN, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,26 +22,22 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ The Kernel", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\textsf{ecall}\;/\;\textsf{eret}", font_size=48, color=KERN), r"the mode bit; \ traps",
-                 KERN),
-            tile(MathTex(r"\textsf{ready} \rightleftarrows \textsf{running}", font_size=44, color=YES),
-                 r"processes; \ switches", YES),
-            tile(MathTex(r"\textsf{fork} + \textsf{exec}", font_size=48, color=DATA), r"the shell; \ pipes", DATA),
-            tile(MathTex(r"\textsf{SJF}, \textsf{MLFQ}, \textsf{CFS}", font_size=44, color=HEAD), r"scheduling",
-                 HEAD),
-            tile(MathTex(r"U \le n(2^{1/n} - 1)", font_size=48, color=LAM), r"real time", LAM),
-            tile(MathTex(r"W = \frac{1}{\mu - \lambda}", font_size=52, color=NO), r"queueing", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Time-sharing, from CTSS to Linux. A mode bit, traps and a timer for Pebble, "
             "and a kernel that uses them. Processes, context switches, and fork, exec and a shell, measured on this "
             "machine. Schedulers from first come first served to MLFQ, lottery, stride and Linux's own, with the "
             "proof that shortest first is optimal. Rate monotonic and earliest deadline first, and a bug on Mars. "
             "And queueing theory: Little's law, the hockey stick, and why variance and order matter."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.switch(True), r"the mode bit; \ traps", KERN),
+                (B.pic("slices"), r"processes; \ switches", YES),
+                (pix.tree(("sh", "ls", "wc")), r"the shell; \ pipes", DATA),
+                (pix.grid(((0, 0, 1, 2, 2, 2), (1, 1, 0, 0, 2, 1), (2, 0, 1, 2, 0, 1)), side=0.55, colors={0: "#5BA8FF", 1: "#F6C453", 2: "#4CD98A"}), r"scheduling", HEAD),
+                (B.pic("clock"), r"real time", LAM),
+                (B.people(6, h=1.5, lit=(0,)), r"queueing", NO),
+            ], cols=3, vo=vo, marks=["A mode", "Processes context", "fork exec", "Schedulers from", "Rate monotonic", "queueing theory"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

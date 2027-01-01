@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ The Browser and the Web", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(label(r"every input $\to$ a tree", font_size=40, color=HEAD), r"a forgiving parser", HEAD),
-            tile(MathTex(r"(a,\ b,\ c)", font_size=60, color=DATA), r"specificity", DATA),
-            tile(MathTex(r"\min \sum \text{badness}", font_size=48, color=YES), r"Knuth--Plass", YES),
-            tile(label(r"task, \ microtasks, \ frame", font_size=36, color=KERN), r"the event loop", KERN),
-            tile(label(r"shape + offset", font_size=40, color=LAM), r"inline caches", LAM),
-            tile(MathTex(r"\frac{L_1+0.05}{L_2+0.05}", font_size=56, color=NO), r"contrast", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. An HTML parser that turns every input into a tree, because the web's "
             "standard says what to do with every mistake. A cascade that orders rules by origin, by specificity as "
@@ -51,9 +31,16 @@ class Outro(WatchScene):
             "a long task that drops seven frames. Hidden classes and inline caches, keyed lists and signals. And "
             "caches, origins and a contrast ratio derived from the physics of light. One idea runs through it: a "
             "browser does as little work as possible, as late as possible, inside a sixteen-millisecond frame."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.row(B.pic("browser", 1.9), B.arrow(0.9), B.pic("multiply_tree", 1.9), buff=0.35), r"a forgiving parser", HEAD),
+                (pix.cells(("1", "0", "3"), lit=(0,), side=1.1), r"specificity", DATA),
+                (VGroup(*[Rectangle(width=w, height=0.16, stroke_width=0, fill_color=c, fill_opacity=1) for w, c in ((3.0, GREY_B), (2.9, GREY_B), (3.0, YES), (2.95, GREY_B), (1.6, GREY_B))]).arrange(DOWN, buff=0.26, aligned_edge=LEFT), r"Knuth--Plass", YES),
+                (B.pic("repeat"), r"the event loop", KERN),
+                (B.pic("bolt"), r"inline caches", LAM),
+                (B.pic("two_squares"), r"contrast", NO),
+            ], cols=3, vo=vo, marks=["An HTML", "specificity as", "line breaking", "An event", "Hidden classes", "a contrast"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

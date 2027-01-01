@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Distributed Computing Theory", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\log^* n", font_size=60, color=HEAD), r"locality", HEAD),
-            tile(MathTex(r"n > 3f", font_size=60, color=NO), r"Byzantine agreement", NO),
-            tile(MathTex(r"f + 1", font_size=60, color=YES), r"rounds with crashes", YES),
-            tile(label(r"flip a coin", font_size=40, color=DATA), r"randomized consensus", DATA),
-            tile(label(r"Sperner's triangle", font_size=34, color=LAM), r"topology", LAM),
-            tile(label(r"$A + B \to a + b$", font_size=40, color=KERN), r"population protocols", KERN),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Models of distributed computation, and the faults they allow. Cole and "
             "Vishkin's colouring of a million-node ring in seven rounds, and Linial's proof that log star is "
@@ -50,9 +30,16 @@ class Outro(WatchScene):
             "topological proof that k-set agreement is impossible; failure detectors; and protocols for "
             "populations of anonymous agents. One idea runs through it: in a distributed system, what each process "
             "cannot know limits what all of them can do."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.ring(9, colors={k: ("#FF7A7A", "#4CD98A", "#F6C453")[k % 3] for k in range(9)}, r=1.7, size=10), r"locality", HEAD),
+                (B.pic("clock"), r"rounds with crashes", YES),
+                (pix.ring(6, lit=(0,), hue="#FF7A7A"), r"Byzantine agreement", NO),
+                (D.coin(0.9), r"randomized consensus", DATA),
+                (pix.graph({0: (0, 0), 1: (1.3, 0), 2: (2.6, 0), 3: (0.65, 1.1), 4: (1.95, 1.1), 5: (1.3, 2.2)}, [(0, 1), (1, 2), (0, 3), (1, 3), (1, 4), (2, 4), (3, 4), (3, 5), (4, 5)], names={k: "" for k in range(6)}, r=0.2, colors={0: "#FF7A7A", 2: "#4CD98A", 5: "#F6C453", 1: "#FF7A7A", 3: "#F6C453", 4: "#4CD98A"}), r"topology", LAM),
+                (B.pic("crowd_dots"), r"population protocols", KERN),
+            ], cols=3, vo=vo, marks=["Cole and", "The f", "the hexagon", "Randomized consensus", "the topological", "and protocols"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

@@ -5,20 +5,9 @@ import numpy as np
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.endscreen import end_screen
+from explainer import storyboard as B
 from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, COST, CTRL, DATA, FUNC, HEAD, NO, PART, STATE_COLOR, YES,
                                    box, load, wire_diagram)
-
-
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
 
 
 class Outro(WatchScene):
@@ -49,14 +38,6 @@ class Outro(WatchScene):
         sn = load("sortnet")["bitonic8"]
         net = wire_diagram(8, [[tuple(c) for c in l] for l in sn["layers"]], dy=0.3, dx=0.2, gap=0.15)
         led = ledger_table(load("split")["ledger"], font_size=18, row_h=0.4, label_width=1.8, bar_width=3.0)
-        tiles = Group(
-            tile(eq, r"the power wall", NO),
-            tile(mesi, r"MESI coherence", DATA),
-            tile(fsg, r"false sharing, \ measured", CTRL),
-            tile(brent, r"Brent's theorem", HEAD),
-            tile(net, r"sorting networks", YES),
-            tile(led, r"the Job: \ ledger row 4", COST),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Parallel Machines", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
@@ -69,9 +50,16 @@ class Outro(WatchScene):
             "work, with several machine costs still omitted. Host C timings are separate measurements. Knowing "
             "which kind of evidence supports each number is part of understanding the machine."
         )
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (eq, r"the power wall", NO),
+                (mesi, r"MESI coherence", DATA),
+                (fsg, r"false sharing, \ measured", CTRL),
+                (brent, r"Brent's theorem", HEAD),
+                (net, r"sorting networks", YES),
+                (led, r"the Job: \ ledger row 4", COST),
+            ], cols=3, vo=vo, marks=["voltage and", "MESI tracks", "false-sharing measurements", "work and span", "the zero-one", "The four-core"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

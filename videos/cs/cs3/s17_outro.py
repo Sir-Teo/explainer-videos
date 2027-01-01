@@ -12,18 +12,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import COST, CTRL, DATA, HEAD, NO, PART, WIRE, YES, gate, load, nmos, pmos, wire
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    box = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D, stroke_width=1.5,
-                           fill_color="#121722", fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(box.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(box.get_bottom() + UP * 0.3)
-    return Group(box, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -41,19 +29,6 @@ class Outro(WatchScene):
         curve = VGroup(ax, VMobject(color=CTRL, stroke_width=3).set_points_as_corners(
             [ax.c2p(x, y) for x, y in zip(vin[::8], vout[::8])]))
         nand = gate("NAND", size=1.0)
-        eq = MathTex(r"x\,y \leftrightarrow \text{series}", r"\\ x + y \leftrightarrow \text{parallel}", font_size=30,
-                     color=DATA)
-        kmap = MathTex(r"f = A'D' + B'D' + BD", font_size=30, color=YES)
-        bdd = MathTex(r"2k + 2 \ \text{vs} \ 2^{k+1}", font_size=34, color=COST)
-        count = MathTex(r"\approx 2^n / n", font_size=44, color=NO)
-        tiles = Group(
-            tile(eq, r"Shannon: \ circuits are expressions", DATA),
-            tile(curve, r"the CMOS inverter restores", CTRL),
-            tile(nand, r"NAND alone is complete", YES),
-            tile(kmap, r"maps and normal forms", YES),
-            tile(bdd, r"BDDs: \ order matters", COST),
-            tile(count, r"most functions are huge", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Logic from Switches", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "What we built in this part. Shannon's dictionary, which turns switching circuits into Boole's algebra and "
@@ -61,9 +36,16 @@ class Outro(WatchScene):
             "stage. NAND and NOR in four transistors each, and the proof that NAND alone builds everything. Normal "
             "forms, maps and decision diagrams, the ways to write a function down and to shrink it. And Shannon's "
             "counting argument: almost every function needs an enormous circuit, though nobody can name one."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.row(pix.switch(True, 1.0), pix.switch(False, 1.0), buff=0.4), r"Shannon: \ circuits are expressions", DATA),
+                (curve, r"the CMOS inverter restores", CTRL),
+                (nand, r"NAND alone is complete", YES),
+                (pix.grid(((1, 0, 0, 1), (0, 1, 1, 0), (0, 1, 1, 0), (1, 0, 0, 1)), on="#F6C453", side=0.55), r"maps and normal forms", YES),
+                (pix.tree(("x", ("y", "0", "1"), "1")), r"BDDs: \ order matters", COST),
+                (B.pic("curves_race"), r"most functions are huge", NO),
+            ], cols=3, vo=vo, marks=["Shannon's dictionary", "the CMOS", "NAND and", "Normal forms", "decision diagrams", "Shannon's counting"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

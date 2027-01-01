@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Learning Theory", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"m \ge \tfrac{1}{\epsilon}\left(\ln|\mathcal H| + \ln\tfrac1\delta\right)",
-                         font_size=40, color=HEAD), r"PAC", HEAD),
-            tile(MathTex(r"\sum_{i \le d} \binom{m}{i}", font_size=50, color=YES), r"Sauer--Shelah", YES),
-            tile(MathTex(r"(R/\gamma)^2", font_size=56, color=DATA), r"margins", DATA),
-            tile(MathTex(r"\sqrt{T \ln N}", font_size=56, color=KERN), r"regret", KERN),
-            tile(label(r"parity hides from statistics", font_size=30, color=NO), r"limits", NO),
-            tile(label(r"keep four points", font_size=36, color=LAM), r"compression", LAM),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. PAC learning, where a finite class needs examples in proportion to the "
             "logarithm of its size. The VC dimension, the Sauer–Shelah lemma, and the fundamental theorem: a class is "
@@ -51,9 +30,16 @@ class Outro(WatchScene):
             "a square root, and bandits that balance exploring against exploiting. Problems such as sparse parity "
             "that no statistical learner can find quickly. And double descent and compression. One idea runs through "
             "it: learning is possible exactly when the hypotheses are simple enough to be pinned down by the data."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("target"), r"PAC", HEAD),
+                (pix.grid(((1, 1, 1), (1, 1, 0), (1, 0, 1), (0, 1, 1)), side=0.55), r"Sauer--Shelah", YES),
+                (B.pic("separator"), r"margins", DATA),
+                (B.pic("slots"), r"regret", KERN),
+                (B.row(pix.bits("10110"), pix.math("?", NO, 130), buff=0.4), r"limits", NO),
+                (VGroup(*[Dot([x, y, 0], radius=0.09, color=GREY_D) for x, y in ((0.3, 0.2), (0.8, 1.3), (1.2, 0.5), (0.5, 0.8), (2.6, 0.4), (3.0, 1.2), (2.4, 1.6), (3.2, 0.7))], *[Dot([x, y, 0], radius=0.2, color="#F6C453") for x, y in ((1.4, 1.4), (1.5, 0.1), (2.1, 1.0), (2.2, 0.0))]), r"compression", LAM),
+            ], cols=3, vo=vo, marks=["PAC learning", "The VC", "Margins which", "Online learning", "Problems such", "and compression"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

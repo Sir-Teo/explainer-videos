@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -33,16 +21,6 @@ class Outro(WatchScene):
         end_screen(self)
 
     def recap(self):
-        a = load("astar")["avg"]
-        tiles = Group(
-            tile(MathTex(r"\text{all degrees even}", font_size=36, color=HEAD), r"Euler", HEAD),
-            tile(MathTex(r"[d(u), f(u)]", font_size=44, color=DATA), r"DFS's parentheses", DATA),
-            tile(MathTex(r"d(y) \le \ell(P) < d(u)", font_size=36, color=YES), r"Dijkstra's invariant", YES),
-            tile(MathTex(rf"{a['dijkstra'] / a['ch']:.0f}\times \text{{ fewer}}", font_size=40, color=LAM),
-                 r"city expansion count", LAM),
-            tile(MathTex(r"\max \text{flow} = \min \text{cut}", font_size=36, color=CTRL), r"flows", CTRL),
-            tile(MathTex(r"V - E + F = 2", font_size=44, color=FUNC), r"planarity", FUNC),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Graphs", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "We built checked examples of Euler circuits, breadth-first layers and bipartiteness; "
@@ -52,9 +30,16 @@ class Outro(WatchScene):
             "feasible flows and matching certificates show how a proof can accompany an answer. Subset "
             "dynamic programming, damped PageRank and planar colouring illustrate different guarantees. "
             ""
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.graph({"a": (0, 1.5), "b": (0, 0), "c": (0, -1.5), "d": (2.4, 0)}, ["ab", "bc", "ad", "bd", "cd"]), r"Euler", HEAD),
+                (B.pic("maze"), r"DFS's parentheses", DATA),
+                (pix.graph({"s": (0, 0), "a": (1.6, 1.1), "b": (1.6, -1.1), "t": (3.2, 0)}, ["sa", "sb", "bt", "ba", "at"], hot=("sb", "ba", "at"), lit=("s", "t")), r"Dijkstra's invariant", YES),
+                (B.pic("taxi"), r"city expansion count", LAM),
+                (B.pic("water_pump"), r"flows", CTRL),
+                (pix.graph({"a": (0, 0), "b": (2, 0), "c": (1, 1.7), "d": (1, 0.62)}, ["ab", "bc", "ac", "ad", "bd", "cd"], colors={"a": "#FF7A7A", "b": "#4CD98A", "c": "#F6C453", "d": "#5BA8FF"}, names={k: "" for k in "abcd"}, r=0.3), r"planarity", FUNC),
+            ], cols=3, vo=vo, marks=["Euler circuits", "depth-first intervals", "We proved", "compared actual", "feasible flows", "planar colouring"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

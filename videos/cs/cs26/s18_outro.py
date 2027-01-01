@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,20 +22,18 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ P versus NP", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\mathrm{P} \subsetneq \mathrm{EXP}", font_size=46, color=DATA), r"hierarchies; \ Savitch",
-                 DATA),
-            tile(MathTex(r"\exists c:\ V(x, c)", font_size=46, color=HEAD), r"NP and certificates", HEAD),
-            tile(MathTex(r"x_{t,j,s}", font_size=54, color=LAM), r"Cook--Levin's tableau", LAM),
-            tile(MathTex(r"\le_p", font_size=60, color=YES), r"the reduction web", YES),
-            tile(MathTex(r"4.27", font_size=56, color=NO), r"CDCL; \ the phase transition", NO),
-            tile(MathTex(r"\sqrt{t \log t}", font_size=50, color=COST), r"barriers; \ five worlds", COST),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             'This part built a map of computational complexity. Polynomial time under standard cost models; the correct time hierarchy and Savitch proof ideas; NP certificates; a bounded Cook-Levin encoding with complete traces; concrete reductions and mapped witnesses; coNP, prime certificates and quantifier alternation; games and space; the multitape square-root-space theorem; and a clause-learning SAT solver with finite random-instance measurements. The experiments verify finite implementations, while theorems keep their model assumptions. Barriers, hypothetical worlds and meta-complexity explain both progress and what remains unresolved.'
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.nested(("#8B95A7", "#5BA8FF", "#F6C453")), r"hierarchies; \ Savitch", DATA),
+                (B.pic("seal"), r"NP and certificates", HEAD),
+                (pix.grid(((0, 1, 0, 0, 1), (1, 0, 0, 1, 0), (0, 0, 1, 0, 1), (1, 1, 0, 0, 0)), side=0.6), r"Cook--Levin's tableau", LAM),
+                (B.pic("hops"), r"the reduction web", YES),
+                (B.pic("logistic"), r"CDCL; \ the phase transition", NO),
+                (B.pic("barrier"), r"barriers; \ five worlds", COST),
+            ], cols=3, vo=vo, marks=["the correct", "NP certificates", "bounded Cook-Levin", "concrete reductions", "a clause-learning", "Barriers hypothetical"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

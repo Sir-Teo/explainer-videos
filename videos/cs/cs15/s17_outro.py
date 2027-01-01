@@ -11,18 +11,6 @@ from videos.cs.cs15.common import (BG, BLACK_OBJ, CODE, COST, CTRL, DATA, FUNC, 
                                    WHITE_OBJ, YES, cell_obj, code, load, mono)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 def _evalapply():
     a = VGroup(Circle(radius=0.55, color=DATA, stroke_width=2.5), label(r"eval", font_size=22, color=DATA))
     b = VGroup(Circle(radius=0.55, color=LAM, stroke_width=2.5), label(r"apply", font_size=22, color=LAM))
@@ -64,16 +52,6 @@ class Outro(WatchScene):
         end_screen(self)
 
     def recap(self):
-        tiles = Group(
-            tile(_evalapply(), r"interpreters", DATA),
-            tile(cell_obj("closure", ["code", 5], w=0.9, font_size=18), r"closures", LAM),
-            tile(code(["fact_cps n k =", "  ... (fun r -> k (n * r))"], size=18, color=CODE), r"continuations",
-                 CTRL),
-            tile(code(["LOCAL 3", "FST", "LOCAL 0", "EQ", "JF 184"], size=18, color=CODE), r"bytecode, \ on Pebble",
-                 FUNC),
-            tile(_cheney(), r"copying and generations", YES),
-            tile(_tricolor(), r"three colours, \ two barriers", HEAD),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Runtimes", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
@@ -86,9 +64,16 @@ class Outro(WatchScene):
             "deoptimization, dispatch, exceptions and WebAssembly. Each model explains a mechanism; each "
             "measurement keeps its own scope."
         )
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (_evalapply(), r"interpreters", DATA),
+                (cell_obj("closure", ["code", 5], w=0.9, font_size=18), r"closures", LAM),
+                (code(["fact_cps n k =", "  ... (fun r -> k (n * r))"], size=18, color=CODE), r"continuations", CTRL),
+                (code(["LOCAL 3", "FST", "LOCAL 0", "EQ", "JF 184"], size=18, color=CODE), r"bytecode, \ on Pebble", FUNC),
+                (_cheney(), r"copying and generations", YES),
+                (_tricolor(), r"three colours, \ two barriers", HEAD),
+            ], cols=3, vo=vo, marks=["We built", "closures and", "Continuations make", "We implemented", "We ran", "tri-color invariants"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -35,15 +23,6 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Version Control, \ Builds and Dependencies", font_size=34).to_edge(UP,
                                                                                                     buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\text{id} = H(\text{content})", font_size=44, color=DATA), r"a Merkle graph", DATA),
-            tile(MathTex(r"\text{base},\ \text{ours},\ \text{theirs}", font_size=40, color=HEAD),
-                 r"three-way merge", HEAD),
-            tile(MathTex(r"\lceil \log_2 n \rceil", font_size=60, color=YES), r"bisect", YES),
-            tile(label(r"hash, \ not time", font_size=40, color=LAM), r"early cutoff", LAM),
-            tile(MathTex(r"\text{3-SAT} \le \text{install}", font_size=44, color=NO), r"NP-complete versions", NO),
-            tile(MathTex(r"(1-p)^b", font_size=60, color=KERN), r"merge queues", KERN),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. A git object store whose names match the real git, and the Merkle graph "
             "those names form. Merge bases, three-way merges and their conflicts, rebasing, and bisection in "
@@ -52,9 +31,16 @@ class Outro(WatchScene):
             "parallel. Package versions as satisfiability, NP-complete by a reduction you can read. And merge "
             "queues, test selection, canaries and migrations that deliver a change a little at a time. Three "
             "machines, one idea: name things by what they contain, and redo only what a change can reach."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.tree(("h1", ("h2", "h4", "h5"), "h3")), r"a Merkle graph", DATA),
+                (B.pic("commits"), r"three-way merge", HEAD),
+                (B.row(pix.cells(("", "", "", "", ""), lit=(2,), side=0.75), B.pic("bug", 1.2), buff=0.35), r"bisect", YES),
+                (B.row(B.pic("hash", 2), pix.tick(1.1), buff=0.5), r"early cutoff", LAM),
+                (B.many(lambda k: D.carton(1.0), 6, 3), r"NP-complete versions", NO),
+                (B.pic("tram"), r"merge queues", KERN),
+            ], cols=3, vo=vo, marks=["the Merkle", "three-way merges", "bisection in", "A build", "Package versions", "And merge"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

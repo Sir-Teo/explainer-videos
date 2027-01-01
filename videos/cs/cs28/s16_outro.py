@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,23 +22,22 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Error-Correcting Codes", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"H r^{\mathsf T} = 5", font_size=50, color=DATA), r"Hamming(7,4); \ distance", DATA),
-            tile(MathTex(r"4096 \times 2048 = 2^{23}", font_size=40, color=HEAD), r"bounds; \ the Golay code", HEAD),
-            tile(MathTex(r"d = n - k + 1", font_size=46, color=YES), r"GF(256); \ Reed--Solomon", YES),
-            tile(MathTex(r"\textsf{QR}", font_size=64, color=LAM), r"a QR code, \ scratched", LAM),
-            tile(MathTex(r"C = 1 - H(p)", font_size=46, color=NO), r"CRCs; \ Shannon", NO),
-            tile(MathTex(r"0.084", font_size=56, color=CTRL), r"Viterbi, \ LDPC, \ polar", CTRL),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. The noisy channel and the repetition code. Hamming distance, and Hamming's "
             "code, whose syndrome names the bad bit. The bounds on how good any code can be, and the perfect Golay "
             "code, enumerated. The field of bytes, Reed-Solomon codes decoded by Berlekamp and Welch, and our own QR "
             "code, scratched three ways. CRCs from Part 5's shift registers. Shannon's theorem, watched in random "
             "codes. And the codes that reach his limit: Viterbi's trellis, an LDPC waterfall, and polarization."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.cells("1011010", lit=(3,), hue="#FF7A7A"), r"Hamming(7,4); \ distance", DATA),
+                (B.many(lambda k: VGroup(Circle(radius=0.55, stroke_width=6, color="#F6C453", fill_opacity=0.15), Dot(radius=0.1)), 6, 3, 0.0), r"bounds; \ the Golay code", HEAD),
+                (B.pic("disc"), r"GF(256); \ Reed--Solomon", YES),
+                (pix.grid(((1, 1, 1, 0, 1, 1, 1), (1, 0, 1, 0, 1, 0, 1), (1, 1, 1, 1, 1, 1, 1), (0, 1, 0, 1, 0, 0, 1), (1, 1, 1, 0, 1, 1, 0), (1, 0, 1, 1, 0, 0, 1), (1, 1, 1, 0, 1, 1, 0)), on="#F2F4F8", side=0.34, buff=0.0), r"a QR code, \ scratched", LAM),
+                (B.pic("wave"), r"CRCs; \ Shannon", NO),
+                (pix.graph({(x, y): (1.3 * x, 1.1 * y) for x in range(4) for y in range(3)}, [((x, y), (x + 1, z)) for x in range(3) for y in range(3) for z in range(3) if abs(y - z) < 2], hot=[((0, 0), (1, 1)), ((1, 1), (2, 1)), ((2, 1), (3, 2))], names={(x, y): "" for x in range(4) for y in range(3)}, r=0.14, width=4), r"Viterbi, \ LDPC, \ polar", CTRL),
+            ], cols=3, vo=vo, marks=["Hamming distance", "The bounds", "The field", "our own", "Shannon's theorem", "Viterbi's trellis"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

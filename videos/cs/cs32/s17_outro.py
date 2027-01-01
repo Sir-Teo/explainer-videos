@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,24 +22,22 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Virtual Memory", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\textsf{VPN} \,|\, \textsf{offset}", font_size=48, color=DATA), r"paging; \ the walk", DATA),
-            tile(MathTex(r"\textsf{TLB}: 63 \text{ misses}", font_size=44, color=YES), r"translation, \ cached", YES),
-            tile(MathTex(r"\textsf{OPT} \le \textsf{LRU}", font_size=48, color=LAM), r"replacement; \ Belady", LAM),
-            tile(MathTex(r"\textsf{fork} \to \textsf{copy on write}", font_size=40, color=HEAD), r"sharing pages",
-                 HEAD),
-            tile(MathTex(r"(n+1)(m+1)-1", font_size=48, color=KERN), r"virtual machines", KERN),
-            tile(MathTex(r"\textsf{pid } 1,\ \textsf{uid } 0", font_size=44, color=NO), r"containers", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Address translation, from Atlas to the four-level radix tree, and a TLB "
             "that makes it nearly free. Page faults, demand paging, and Belady's optimum, his anomaly, and the stack "
             "property that rules it out for LRU. Working sets, thrashing, copy-on-write, and the allocators the "
             "kernel uses for itself. Virtual machines, from Popek and Goldberg to the nested walk, and containers. "
             "And PebbleOS, with an MMU, running every process at the same addresses."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("pagetable"), r"paging; \ the walk", DATA),
+                (B.pic("bolt"), r"translation, \ cached", YES),
+                (B.pic("crystal"), r"replacement; \ Belady", LAM),
+                (B.pic("two_docs"), r"sharing pages", HEAD),
+                (pix.nested(("#8B95A7", "#5BA8FF", "#4CD98A")), r"virtual machines", KERN),
+                (B.many(lambda k: D.carton(1.0), 6, 3), r"containers", NO),
+            ], cols=3, vo=vo, marks=["Address translation", "a TLB", "Belady's optimum", "copy-on-write and", "Virtual machines", "and containers"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

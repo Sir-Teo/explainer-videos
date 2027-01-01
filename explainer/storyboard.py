@@ -22,8 +22,8 @@ from typing import Callable
 
 import numpy as np
 from manim.constants import LineJointType
-from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, UP, WHITE, AnimationGroup, Arc, Arrow, Create, Dot, FadeIn, FadeOut, LaggedStart, Line,
-                   Rectangle, ManimColor, RoundedRectangle, VGroup, VMobject, interpolate_color, Polygon, Circle)
+from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, UP, WHITE, AnimationGroup, Arc, Arrow, Create, Dot, FadeIn, FadeOut, Group, LaggedStart,
+                   Line, Rectangle, ManimColor, RoundedRectangle, VGroup, VMobject, interpolate_color, Polygon, Circle)
 
 from explainer.alive import Life, enter
 from explainer.analysis import label
@@ -468,14 +468,15 @@ def mosaic(scene, items, cols: int = 4, run_time: float = 46.0, top: float = 2.6
     else they share `run_time`."""
     rows = -(-len(items) // cols)
     w, h = 13.4 / cols, (top + 3.75) / rows
-    tiles = VGroup()
+    tiles = []
     for k, (m, words, col) in enumerate(items):
         here = min(cols, len(items) - k // cols * cols)      # a short last row stands in the middle
         at = np.array([(k % cols - (here - 1) / 2) * w, top - h * (k // cols + 0.5), 0])
         t = phrase_of(words, col, size, w - 0.3)
         t.move_to(at + DOWN * (h / 2 - 0.12 - t.height / 2))
         fit(m, (w - 0.7, h - t.height - 0.5), at + UP * (t.height / 2 + 0.05))
-        tiles.add(VGroup(m, t))
+        drawn = all(isinstance(x, VMobject) for x in m.get_family())        # a bitmap is neither dimmed nor moved
+        tiles.append(VGroup(m, t) if drawn else Group(m, t))
     each = 0.8 if marks else run_time / len(items)
     with scene.wide():
         life = None
@@ -484,15 +485,18 @@ def mosaic(scene, items, cols: int = 4, run_time: float = 46.0, top: float = 2.6
                 vo.wait_until(marks[k])
             if life is not None:
                 life.stop(back=False)
-            dim = [tiles[k - 1][0].animate.fade(0.45)] if k else []     # as it stands now, not as it was before the wait
+            dim = [tiles[k - 1][0].animate.fade(0.45)] if k and isinstance(tiles[k - 1], VGroup) else []     # as it stands now, not as it was before the wait
             scene.mark(f"tile:{k}/{len(tiles)}")
-            scene.play(enter(scene, tile[0], min(0.8, each)), FadeIn(tile[1], shift=UP * 0.1), *dim, run_time=min(0.8, each))
+            come = enter(scene, tile[0], min(0.8, each)) if isinstance(tile, VGroup) else FadeIn(tile[0])
+            scene.play(come, FadeIn(tile[1], shift=UP * 0.1), *dim, run_time=min(0.8, each))
             scene.add(tile)
-            life = Life(scene, tile[0]).start()
+            life = Life(scene, tile[0] if isinstance(tile, VGroup) else VGroup()).start()
             if each > 0.85 and not marks:
                 scene.wait(each - 0.8)
         life.stop(back=False)
         scene.mark("recap")
-        scene.play(*[t[0].animate.fade(-0.8) for t in tiles[:-1]], run_time=0.6)
-        for t in tiles:         # and the whole wall comes to life
+        drawn = [t for t in tiles if isinstance(t, VGroup)]
+        if up := [t[0].animate.fade(-0.8) for t in drawn if t is not tiles[-1]]:
+            scene.play(*up, run_time=0.6)
+        for t in drawn:         # and the whole wall comes to life
             Life(scene, t[0]).start()

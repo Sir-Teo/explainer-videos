@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Databases", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\sigma\ \pi\ \bowtie", font_size=60, color=DATA), r"Codd's algebra", DATA),
-            tile(MathTex(r"3(M + N)", font_size=56, color=YES), r"joins, \ counted in pages", YES),
-            tile(MathTex(r"2^n \ll n!", font_size=56, color=HEAD), r"Selinger's search", HEAD),
-            tile(MathTex(r"\log_{400} n", font_size=56, color=LAM), r"B+ trees", LAM),
-            tile(MathTex(r"T_1 \rightleftarrows T_2", font_size=56, color=NO), r"serializability and its cycles", NO),
-            tile(MathTex(r"\textsf{redo, undo}", font_size=50, color=KERN), r"ARIES", KERN),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. A relational database: Codd's algebra over tables, the theory of good "
             "design, a SQL parser, iterators, four join algorithms whose page counts match their formulas, and "
@@ -49,9 +29,16 @@ class Outro(WatchScene):
             "they fail. B-plus trees. Then transactions: serializability and its graph, two-phase locking and "
             "deadlock, snapshots and write skew, the isolation levels, and ARIES recovering from five hundred crashes. "
             "Column stores, and the Job as one line of SQL."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.table_(), r"Codd's algebra", DATA),
+                (B.row(B.table_(1.5, 1.8, 3, 5), pix.math(r"\bowtie", YES, 110), B.table_(1.5, 1.8, 3, 5), buff=0.3), r"joins, \ counted in pages", YES),
+                (pix.tree((r"$\bowtie$", (r"$\bowtie$", "A", "B"), "C")), r"Selinger's search", HEAD),
+                (B.pic("btree"), r"B+ trees", LAM),
+                (pix.graph({"1": (0, 0), "2": (2.6, 0)}, ["12", "21"], directed=True, color="#FF7A7A", r=0.7, size=60), r"serializability and its cycles", NO),
+                (B.pic("lifebuoy"), r"ARIES", KERN),
+            ], cols=3, vo=vo, marks=["Codd's algebra", "four join", "Selinger's optimizer", "B-plus trees", "serializability and", "and ARIES"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

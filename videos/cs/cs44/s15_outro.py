@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ People and Products", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"a + b \log_2\!\left(\tfrac{D}{W}+1\right)", font_size=44, color=HEAD), r"Fitts's law", HEAD),
-            tile(MathTex(r"a + b\,H", font_size=60, color=DATA), r"Hick--Hyman", DATA),
-            tile(MathTex(r"\frac{L_1+0.05}{L_2+0.05}", font_size=56, color=YES), r"contrast", YES),
-            tile(MathTex(r"1-(1-L)^n", font_size=56, color=LAM), r"how many users", LAM),
-            tile(MathTex(r"n \approx \frac{16\sigma^2}{\delta^2}", font_size=52, color=KERN), r"sample size", KERN),
-            tile(MathTex(r"(1-\rho^2)\,\sigma^2", font_size=56, color=NO), r"CUPED", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Fitts's law, out of a noisy channel of corrected movements, and Hick's "
             "law, out of the entropy of a choice. Predictions of task time from a few operators. Colour as "
@@ -50,9 +30,16 @@ class Outro(WatchScene):
             "sample size, the false winners that come from looking every day, a sequential test that is safe to "
             "look at, and CUPED, which removes the variance a user's past already explains. One idea runs through "
             "it: people can be measured, but measuring them well takes the same care as any other experiment."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("target"), r"Fitts's law", HEAD),
+                (B.pic("options"), r"Hick--Hyman", DATA),
+                (B.pic("two_squares"), r"contrast", YES),
+                (B.people(5, h=1.7, lit=(0, 1, 2)), r"how many users", LAM),
+                (B.pic("ab"), r"sample size", KERN),
+                (VGroup(B.curve(lambda x: 1.0 * np.exp(-x * x / 2.2), -3, 3, GREY_B, 8), B.curve(lambda x: 2.1 * np.exp(-x * x / 0.3), -3, 3, NO, 10)), r"CUPED", NO),
+            ], cols=3, vo=vo, marks=["Fitts's law", "Hick's law", "Colour as", "The number", "The A/B", "and CUPED"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

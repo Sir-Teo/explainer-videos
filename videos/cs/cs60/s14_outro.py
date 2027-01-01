@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Domain-Specific Hardware", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\min(P, \ I \beta)", font_size=54, color=KERN), r"the roofline", KERN),
-            tile(MathTex(r"s \leftarrow s + a \cdot b", font_size=50, color=HEAD), r"a systolic cell", HEAD),
-            tile(MathTex(r"\tfrac{N}{3N - 2}", font_size=60, color=DATA), r"which number stays put", DATA),
-            tile(label(r"8 bits, \ 32-bit sums", font_size=38, color=YES), r"the TPU's bargain", YES),
-            tile(label(r"move less", font_size=44, color=NO), r"memory, \ sparsity, \ space", NO),
-            tile(label(r"1 byte per cycle", font_size=40, color=LAM), r"the Job as a circuit", LAM),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. A roofline, measured on this machine, which says whether a kernel waits for "
             "arithmetic or for memory. A cell that multiplies and adds, from Part 4's gates, and a grid of them that "
@@ -50,9 +30,16 @@ class Outro(WatchScene):
             "GPUs, spatial machines, memory that computes, and sparsity, which are all ways to move fewer bytes. And "
             "the Job as a circuit, counting one byte every cycle. One idea runs through it: when the free speedups "
             "ended, speed came from fitting the machine to the work."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.terrace(), r"the roofline", KERN),
+                (B.row(B.arrow(0.8), pix.box(r"$\times\,+$", HEAD, 90), B.arrow(0.8), buff=0.15), r"a systolic cell", HEAD),
+                (pix.grid(((1, 1, 1, 0), (1, 1, 0, 0), (1, 0, 0, 0), (0, 0, 0, 0)), side=0.58, buff=0.1), r"which number stays put", DATA),
+                (D.chip(2.2), r"the TPU's bargain", YES),
+                (B.row(D.chip(1.5), B.arrow(0.7), pix.grid(((1, 1, 1), (1, 1, 1), (1, 1, 1)), side=0.5), buff=0.2), r"memory, \ sparsity, \ space", NO),
+                (B.row(D.book(1.9), B.arrow(0.9), D.chip(1.9), buff=0.35), r"the Job as a circuit", LAM),
+            ], cols=3, vo=vo, marks=["A roofline", "A cell", "Two dataflows", "The TPU's", "GPUs spatial", "And the Job"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

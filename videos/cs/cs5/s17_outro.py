@@ -5,19 +5,9 @@ import numpy as np
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.endscreen import end_screen
+from explainer import storyboard as B
+from explainer.cs import pics as pix
 from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, load, nand_latch, wave
-
-
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    box = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D, stroke_width=1.5,
-                           fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(box.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(box.get_bottom() + UP * 0.3)
-    return Group(box, content, cap)
 
 
 class Outro(WatchScene):
@@ -43,7 +33,6 @@ class Outro(WatchScene):
                    axis_config={"color": GREY_D})
         surv = VGroup(ax2, VMobject(color=NO, stroke_width=3).set_points_as_corners(
             [ax2.c2p(t, np.log10(p)) for t, p in sv]))
-        fsm = MathTex(r"\equiv_L \text{ classes} = \text{states}", font_size=34, color=CODE)
         lf = VGroup(*[MathTex(format(v, "04b")[::-1], font_size=18, color=DATA) for v in load("lfsr")["seq4"][:8]]).arrange(
             DOWN, buff=0.02)
         dr = load("dram")
@@ -51,14 +40,6 @@ class Outro(WatchScene):
                    axis_config={"color": GREY_D})
         dram = VGroup(ax3, VMobject(color=YES, stroke_width=3).set_points_as_corners(
             [ax3.c2p(a, b) for a, b in zip(dr["t"], dr["v_ref"])]))
-        tiles = Group(
-            tile(lat, r"feedback: \ the SR latch", YES),
-            tile(trs, r"two wells and a saddle", HEAD),
-            tile(surv, r"metastability: \ an exponential tail", NO),
-            tile(fsm, r"Myhill--Nerode", CODE),
-            tile(lf, r"LFSRs: \ period $2^n - 1$", DATA),
-            tile(dram, r"DRAM: \ refresh or forget", YES),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Memory and Time", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "What we built in this part. Feedback, and the SR latch that holds a bit. The latch as a dynamical "
@@ -67,9 +48,16 @@ class Outro(WatchScene):
             "synchronizer. Finite-state machines, and the Myhill-Nerode theorem that gives the smallest one. "
             "Primitive-feedback LFSRs that visit every nonzero state from a nonzero seed, Pebble's register file, "
             "and memory chips that must rewrite their bits to keep them."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (lat, r"feedback: \ the SR latch", YES),
+                (trs, r"two wells and a saddle", HEAD),
+                (surv, r"metastability: \ an exponential tail", NO),
+                (pix.graph({0: (0, 0), 1: (1.9, 0), 2: (3.8, 0)}, [(0, 1), (1, 2)], directed=True, lit=(2,)), r"Myhill--Nerode", CODE),
+                (lf, r"LFSRs: \ period $2^n - 1$", DATA),
+                (dram, r"DRAM: \ refresh or forget", YES),
+            ], cols=3, vo=vo, marks=["Feedback and", "two wells", "metastability whose", "Finite-state machines", "Primitive-feedback", "and memory chips"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

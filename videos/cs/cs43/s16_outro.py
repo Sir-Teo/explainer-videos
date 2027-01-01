@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ APIs and Services", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(label(r"\texttt{96 01}", font_size=56, color=DATA), r"varints", DATA),
-            tile(MathTex(r"\text{new} <: \text{old}", font_size=52, color=HEAD), r"schema evolution", HEAD),
-            tile(MathTex(r"\text{exactly} = \text{at least} + \text{dedup}", font_size=36, color=YES),
-                 r"delivery", YES),
-            tile(label(r"backoff, \ jitter, \ budgets", font_size=34, color=KERN), r"retry storms", KERN),
-            tile(label(r"do, \ undo", font_size=48, color=LAM), r"sagas and outboxes", LAM),
-            tile(MathTex(r"1-(1-p)^k", font_size=56, color=NO), r"fan-out tails", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Protocol Buffers' wire format from first principles, byte for byte "
             "against the published examples, and schema evolution as a question about subtypes. Pagination with "
@@ -52,9 +31,16 @@ class Outro(WatchScene):
             "sagas that undo what they cannot finish. And tails that grow with fan-out. One idea runs through it: "
             "a remote call can fail in ways a local one cannot, so every message must be safe to lose, and safe to "
             "repeat."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.cells(("96", "01"), side=1.3, size=56, lit=(0,)), r"varints", DATA),
+                (B.row(D.carton(1.2), B.arrow(0.9), D.carton(2.0), buff=0.35), r"schema evolution", HEAD),
+                (B.row(B.pic("envelope", 1.7), pix.tick(1.1), buff=0.5), r"delivery", YES),
+                (B.pic("rain"), r"retry storms", KERN),
+                (B.pic("swap"), r"sagas and outboxes", LAM),
+                (pix.tree(("", "", "", "", "", ""), lit=(4,)), r"fan-out tails", NO),
+            ], cols=3, vo=vo, marks=["Protocol Buffers'", "schema evolution", "Exactly-once delivery", "Retry storms", "sagas that", "tails that"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

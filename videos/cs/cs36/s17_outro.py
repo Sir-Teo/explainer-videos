@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (BG, DATA, ETH, HEAD, IPC, KERN, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Networks I", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"B\log_2(1 + S/N)", font_size=50, color=HEAD), r"Shannon's capacity", HEAD),
-            tile(MathTex(r"\frac{1}{2e}", font_size=60, color=NO), r"ALOHA's ceiling", NO),
-            tile(MathTex(r"x^{32} + \dots + 1", font_size=48, color=ETH), r"frames and CRCs", ETH),
-            tile(MathTex(r"\texttt{/24}", font_size=56, color=IPC), r"prefixes and tries", IPC),
-            tile(MathTex(r"1, 2, 3, \dots, 16", font_size=48, color=KERN), r"counting to infinity", KERN),
-            tile(MathTex(r"\text{customer} > \text{peer}", font_size=42, color=YES), r"BGP's policies", YES),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Packets instead of circuits, and the layers that wrap them. Shannon's limit "
             "and QAM measured against it. Bit stuffing and CRCs; ALOHA, Ethernet's backoff and Wi-Fi's hidden "
@@ -49,9 +29,16 @@ class Outro(WatchScene):
             "forwarding in nanoseconds. Distance vector and its count to infinity, link state and its microloops, "
             "BGP's policies and its hijacks. Our own internet, wireless channels, and networks you can program and "
             "verify."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("wave"), r"Shannon's capacity", HEAD),
+                (B.pic("envelope"), r"frames and CRCs", ETH),
+                (B.row(D.person(1.8, NO), B.pic("explosion", 1.5), D.person(1.8, NO), buff=0.25), r"ALOHA's ceiling", NO),
+                (pix.tree(("", ("0", "00", "01"), ("1", "10", "11"))), r"prefixes and tries", IPC),
+                (B.pic("hops"), r"counting to infinity", KERN),
+                (B.pic("world"), r"BGP's policies", YES),
+            ], cols=3, vo=vo, marks=["Shannon's limit", "Bit stuffing", "ALOHA Ethernet's", "Addresses prefixes", "Distance vector", "BGP's policies"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

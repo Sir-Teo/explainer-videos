@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (BG, COST, CTRL, DATA, HEAD, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -33,16 +21,6 @@ class Outro(WatchScene):
         end_screen(self)
 
     def recap(self):
-        tiles = Group(
-            tile(MathTex(r"\max\, c^{\mathsf T} x", font_size=46, color=DATA), r"simplex: \ walk the edges", DATA),
-            tile(MathTex(r"c^{\mathsf T} x \le b^{\mathsf T} y", font_size=44, color=YES), r"duality's certificate",
-                 YES),
-            tile(MathTex(r"2^n - 1", font_size=48, color=NO), r"Klee--Minty; \ smoothed analysis", NO),
-            tile(MathTex(r"\det \in \{0, \pm 1\}", font_size=42, color=HEAD), r"free integrality", HEAD),
-            tile(MathTex(r"0.878", font_size=50, color=LAM), r"a random hyperplane", LAM),
-            tile(MathTex(r"\sqrt{\tfrac{T}{2}\ln n}", font_size=44, color=COST), r"online; \ multiplicative weights",
-                 COST),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Optimization", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
@@ -55,9 +33,16 @@ class Outro(WatchScene):
             'Discrete ski rental, unit-cost paging and multiplicative weights keep their adversary and '
             'expected-loss models explicit.'
         )
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.row(pix.box("max", YES, 60), pix.math("=", YES, 110), pix.box("min", YES, 60), buff=0.3), r"duality's certificate", YES),
+                (B.pic("polytope"), r"simplex: \ walk the edges", DATA),
+                (pix.graph({0: (0, 0), 1: (1.7, 0), 2: (1.7, 1.7), 3: (0, 1.7), 4: (0.7, 0.6), 5: (2.4, 0.6), 6: (2.4, 2.3), 7: (0.7, 2.3)}, [(0, 1), (1, 2), (2, 3), (3, 0), (4, 5), (5, 6), (6, 7), (7, 4), (0, 4), (1, 5), (2, 6), (3, 7)], hot=[(0, 1), (1, 2), (2, 3), (3, 7), (6, 7), (5, 6), (4, 5)], names={k: "" for k in range(8)}, r=0.16), r"Klee--Minty; \ smoothed analysis", NO),
+                (pix.cells(("0", "1", "-1", "0"), lit=(1, 2)), r"free integrality", HEAD),
+                (VGroup(pix.ring(7), pix.path(((-2, -0.9), (2, 1.1)), "#F6C453", 12)), r"a random hyperplane", LAM),
+                (B.pic("heights"), r"online; \ multiplicative weights", COST),
+            ], cols=3, vo=vo, marks=["linear programs", "a feasible-basis", "Klee-Minty instances", "total unimodularity", "hyperplane rounding", "multiplicative weights"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (BG, CCC, DATA, HEAD, KERN, LAM, NO, PART, WIN, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Networks II", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"W \le S/2", font_size=56, color=DATA), r"sequence space", DATA),
-            tile(MathTex(r"\text{SRTT} + 4\,\text{RTTVAR}", font_size=40, color=LAM), r"timers that learn", LAM),
-            tile(MathTex(r"x \to x + a,\ \ x \to bx", font_size=42, color=YES), r"AIMD, \ proved fair", YES),
-            tile(MathTex(r"\frac{\text{MSS}}{\text{RTT}}\sqrt{\frac{3}{2p}}", font_size=46, color=CCC["reno"]),
-                 r"the Mathis formula", CCC["reno"]),
-            tile(MathTex(r"x_r = 1/q_r", font_size=52, color=WIN), r"prices on links", WIN),
-            tile(MathTex(r"k^{-1.22}", font_size=56, color=KERN), r"Zipf, \ and caches", KERN),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Reliable delivery from nothing: stop-and-wait, the alternating bit, and "
             "windows, with the exact number of sequence numbers they need. TCP's handshake, its cookies and its "
@@ -50,9 +29,16 @@ class Outro(WatchScene):
             "fair. The Mathis formula, measured; queues, bufferbloat and CoDel; CUBIC and BBR; and Kelly's theorem "
             "that all of this is an optimization algorithm, with prices on links. Then names, the web over QUIC, "
             "and caches shaped by Zipf's law."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (VGroup(pix.cells(("1", "2", "3", "4", "5", "6"), lit=(1, 2, 3))), r"sequence space", DATA),
+                (B.pic("clock"), r"timers that learn", LAM),
+                (pix.sawtooth(), r"AIMD, \ proved fair", YES),
+                (B.pic("phillips"), r"the Mathis formula", CCC["reno"]),
+                (B.row(B.pic("hops", 2), D.coin(0.6), buff=0.5), r"prices on links", WIN),
+                (pix.falling(), r"Zipf, \ and caches", KERN),
+            ], cols=3, vo=vo, marks=["windows with", "its cookies", "Jacobson's cure", "The Mathis", "Kelly's theorem", "caches shaped"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

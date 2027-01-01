@@ -5,20 +5,9 @@ import numpy as np
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.endscreen import end_screen
+from explainer import storyboard as B
 from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, STAGE_COLOR,
                                   STAGES, YES, PipeChart, box, fmt, load, mono)
-
-
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
 
 
 class Outro(WatchScene):
@@ -52,21 +41,8 @@ class Outro(WatchScene):
         perc = VGroup(*[Rectangle(width=0.16, height=0.03 + 1.5 * abs(x) / 40, stroke_width=0,
                                   fill_color=YES if x > 0 else NO, fill_opacity=0.85) for x in w]).arrange(
             RIGHT, buff=0.05, aligned_edge=DOWN)
-        d = load("depth")
-        ax = Axes(x_range=[0, 60, 20], y_range=[0, 2700, 1000], x_length=3.0, y_length=2.0, tips=False,
-                  axis_config={"color": GREY_D})
-        curve = VGroup(ax, VMobject(color=CLOCK, stroke_width=3).set_points_as_corners(
-            [ax.c2p(k, t) for k, t in zip(d["k"], d["time_ps"]) if k <= 60]))
         job = load("job")
         led = ledger_table(job["ledger"], font_size=18, row_h=0.4, label_width=1.8, bar_width=3.0)
-        tiles = Group(
-            tile(law, rf"the iron law: \ {il['speedup']:.2f}$\times$", HEAD),
-            tile(bars, r"five stages, \ one clock", DATA),
-            tile(pc_all, r"hazards, \ stalls, \ forwarding", FUNC),
-            tile(fsm, r"two-bit counters", CTRL),
-            tile(perc, r"a perceptron, \ predicting", YES),
-            tile(led, r"the Job: \ ledger row 1", COST),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Pipelines", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             " We visualized hazards, forwarding, load-use stalls, and precise architectural exceptions, "
@@ -74,9 +50,16 @@ class Outro(WatchScene):
             "traces, without claiming an absolute prediction limit. Short Job passages were simulated cycle by cycle; "
             "the full-corpus ledger row is a fitted projection, nearly twice as fast under its assumptions. Multiple "
             "instructions overlap, while this one-wide pipeline retires them in order."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pc_all, r"hazards, \ stalls, \ forwarding", FUNC),
+                (fsm, r"two-bit counters", CTRL),
+                (perc, r"a perceptron, \ predicting", YES),
+                (led, r"the Job: \ ledger row 1", COST),
+                (law, rf"the iron law: \ {il['speedup']:.2f}$\times$", HEAD),
+                (bars, r"five stages, \ one clock", DATA),
+            ], cols=3, vo=vo, marks=["We visualized", "We measured", "perceptron implementations", "Short Job", "nearly twice", "Multiple instructions"])
         self.wait(0.5)
         self.clear_scene()
 

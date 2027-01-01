@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -33,20 +21,19 @@ class Outro(WatchScene):
         end_screen(self)
 
     def recap(self):
-        tiles = Group(
-            tile(MathTex(r"\le 2n", font_size=48, color=DATA), r"KMP's automaton", DATA),
-            tile(MathTex(r"\approx n/m", font_size=48, color=YES), 'Boyer--Moore: favorable text', YES),
-            tile(MathTex(r"O(m \log n)", font_size=44, color=LAM), r"suffix arrays", LAM),
-            tile(mono("annb$aa", 40, HEAD), r"the BWT and FM-index", HEAD),
-            tile(MathTex(r"(L, D)", font_size=48, color=CTRL), r"Lempel--Ziv; \ ANS", CTRL),
-            tile(MathTex('O(N(D+1))', font_size=48, color=COST), 'Myers: \\ insertions/deletions', COST),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Strings", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "What we built in this part. Naive search and its worst case; rolling hashes; Knuth, Morris and Pratt's automaton; Boyer and Moore's skips; Aho–Corasick for many patterns. A small suffix tree and a suffix array for all the novels. The Burrows–Wheeler transform and the FM-index. Lempel–Ziv, Huffman and ANS. Alignment, Myers' diff, rsync and content-defined chunking. Periods, palindromes and Lyndon words."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.graph({"0": (0, 0), "1": (1.6, 0), "2": (3.2, 0), "3": (4.8, 0)}, ["01", "12", "23"], directed=True, lit=("3",)), r"KMP's automaton", DATA),
+                (pix.over(pix.cells("thewhale", side=0.7, lit=(3, 4, 5, 6, 7)), pix.cells("whale", side=0.7, lit=(0, 1, 2, 3, 4)), buff=0.3, align=RIGHT), 'Boyer--Moore: favorable text', YES),
+                (D.bookshelf(2.4), r"suffix arrays", LAM),
+                (mono("annb$aa", 40, HEAD), r"the BWT and FM-index", HEAD),
+                (B.row(D.book(2.2), B.arrow(0.9), D.book(1.0), buff=0.35), r"Lempel--Ziv; \ ANS", CTRL),
+                (B.pic("two_docs"), 'Myers: \\ insertions/deletions', COST),
+            ], cols=3, vo=vo, marks=["Knuth Morris", "Boyer and", "a suffix array", "The Burrows–Wheeler", "Lempel–Ziv Huffman", "Alignment Myers'"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

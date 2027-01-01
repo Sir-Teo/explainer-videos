@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load
 
@@ -59,6 +61,12 @@ class Dataflow(WatchScene):
             wrapped_label(r"a count of one minute of event time cannot learn from the clock alone whether all of "
                           r"that minute's events have arrived", 5.8, font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([3.75, -0.2, 0])
+        # until there are events to plot: the phone that stamps one, and the machine that hears of it later
+        phone = D.phone(2.6).move_to([-6.0, -0.6, 0])
+        rack = D.server_rack(2.6).move_to([-1.2, -0.6, 0])
+        way = Arrow(phone.get_right(), rack.get_left(), buff=0.3, color=GREY_B, stroke_width=6)
+        stamped = B.pic("clock", 1.1).next_to(phone, UP, buff=0.3)
+        seen = B.pic("clock", 1.1).next_to(rack, UP, buff=0.3)
         with self.voiceover(
             "Every event in a stream carries two times. <bookmark mark='a'/> Its event time is when it happened, "
             "stamped by the phone that recorded the click. <bookmark mark='b'/> Its processing time is when the "
@@ -69,14 +77,15 @@ class Dataflow(WatchScene):
             "<bookmark mark='d'/> So a pipeline counting one minute's clicks cannot tell from its own clock when "
             "that minute's events have all arrived."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(g), Create(diag[0]), FadeIn(diag[1]))
-            self.add(dots, sweep)
+            self.play(FadeIn(head), FadeIn(phone))
             vo.wait_until("a")
-            self.play(FadeIn(notes[0]))
+            self.play(FadeIn(stamped, scale=1.3), FadeIn(notes[0]))
             vo.wait_until("b")
-            self.play(FadeIn(notes[1]))
+            self.play(GrowArrow(way), FadeIn(rack), FadeIn(seen, scale=1.3), FadeIn(notes[1]))
             vo.wait_until("c")
-            self.play(FadeIn(notes[2]))
+            self.play(FadeOut(VGroup(phone, stamped, way, rack, seen)), run_time=0.4)
+            self.play(FadeIn(g), Create(diag[0]), FadeIn(diag[1]), FadeIn(notes[2]))
+            self.add(dots, sweep)
             self.play(now.animate.set_value(68.0), run_time=7, rate_func=linear)
             sweep.clear_updaters()
             self.play(FadeOut(sweep), run_time=0.4)

@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Secrets", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"26! \approx 4 \times 10^{26}", font_size=42, color=DATA), r"substitution; \ Vigen\`ere",
-                 DATA),
-            tile(MathTex(r"S\,(R_1 R_4)\,S", font_size=50, color=CTRL), r"Enigma; \ Rejewski", CTRL),
-            tile(MathTex(r"|K| \ge |M|", font_size=54, color=YES), r"perfect secrecy", YES),
-            tile(MathTex(r"G,\ F_k,\ (R,\, L \oplus f(R))", font_size=38, color=LAM), r"PRGs, \ PRFs, \ PRPs", LAM),
-            tile(Text("69c4e0d8", font="DejaVu Sans Mono", font_size=40, color=HEAD), r"AES; \ modes; \ MACs", HEAD),
-            tile(MathTex(r"2^{n/2}", font_size=60, color=NO), r"hashes; \ attacks", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Substitution ciphers broken by counting and climbing, and Vigenère by the "
             "index of coincidence. Enigma, simulated, and Rejewski's theorem that the plugboard cannot hide the "
@@ -50,9 +29,16 @@ class Outro(WatchScene):
             "permutations, with Feistel's networks. AES from scratch, matching the standard, its avalanche, and "
             "the modes and MACs that make it safe, with the padding oracle that shows why. And hash functions, the "
             "birthday bound, and the attacks: differential, timing, and a key that was never random."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.over(pix.cells("HELLO", side=0.85), pix.cells("KHOOR", side=0.85, lit=range(5)), buff=0.35), r"substitution; \ Vigen\`ere", DATA),
+                (B.row(D.gear(0.8), D.gear(0.8, color="#F6C453"), D.gear(0.8), buff=0.12), r"Enigma; \ Rejewski", CTRL),
+                (B.row(B.pic("safe", 2.2), B.pic("key", 1.1), buff=0.5), r"perfect secrecy", YES),
+                (B.row(pix.bits("101", size=56), B.arrow(0.9), pix.bits("0110100111", size=56), buff=0.3), r"PRGs, \ PRFs, \ PRPs", LAM),
+                (B.pic("matrix"), r"AES; \ modes; \ MACs", HEAD),
+                (B.pic("hash"), r"hashes; \ attacks", NO),
+            ], cols=3, vo=vo, marks=["Substitution ciphers", "Enigma simulated", "Shannon's perfect", "Pseudorandom generators", "AES from", "And hash"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

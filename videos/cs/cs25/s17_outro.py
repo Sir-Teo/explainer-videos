@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (BG, COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono, wang_grid)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -37,20 +25,19 @@ class Outro(WatchScene):
         g8 = next(r for r in t["rects"] if r["n"] == 8)["grid"]
         hat = load("hat")
         hp = Polygon(*[np.array([x, y, 0]) for x, y in hat["P"]], color=HEAD, stroke_width=3).set_fill(HEAD, 0.35)
-        tiles = Group(
-            tile(MathTex(r"A \le_m B", font_size=50, color=DATA), r"reductions; \ Rice", DATA),
-            tile(mono("print(s % s)", 30, LAM), r"quines; \ Kleene", LAM),
-            tile(wang_grid(t["tiles"], g8, s=0.26), r"dominoes and tiles", YES),
-            tile(MathTex(r"x^2 - 61y^2 = 1", font_size=44, color=CTRL), r"Hilbert's tenth", CTRL),
-            tile(MathTex(r"C(x),\ \Omega", font_size=50, color=NO), r"G\"odel; \ Chaitin", NO),
-            tile(hp, r"the hat \ (2023)", HEAD),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Undecidable", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "What we built in this part. Decidable, recognizable and co-recognizable, and reductions that carry impossibility from one problem to the next. Rice's theorem for nontrivial extensional properties of unbounded programs. Programs that print their own source, in Python and in Pebble. Dominoes, tiles and Diophantine equations, each hiding a Turing machine, and the hat. Gödel's theorems, proved from halting; oracles and the arithmetic hierarchy; Kolmogorov complexity and Chaitin's Omega; and the busy beaver, where proof runs out."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t_, shift=UP * 0.15) for t_ in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.row(pix.box("A", DATA, 90), B.arrow(0.9), pix.box("B", DATA, 90), buff=0.35), r"reductions; \ Rice", DATA),
+                (B.row(B.pic("code_page", 2), B.arrow(0.9), B.pic("code_page", 2), buff=0.35), r"quines; \ Kleene", LAM),
+                (wang_grid(t["tiles"], g8, s=0.26), r"dominoes and tiles", YES),
+                (MathTex(r"x^2 - 61y^2 = 1", font_size=44, color=CTRL), r"Hilbert's tenth", CTRL),
+                (hp, r"the hat \ (2023)", HEAD),
+                (B.row(B.pic("code_page", 2.2), pix.math("?", NO, 190), buff=0.6), r"G\"odel; \ Chaitin", NO),
+            ], cols=3, vo=vo, marks=["reductions that", "Programs that", "Dominoes tiles", "Diophantine equations", "and the hat", "Gödel's theorems"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

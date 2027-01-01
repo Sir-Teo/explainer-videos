@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -33,14 +21,6 @@ class Outro(WatchScene):
         end_screen(self)
 
     def recap(self):
-        tiles = Group(
-            tile(MathTex(r"\text{exchange}", font_size=40, color=YES), r"greedy and matroids", YES),
-            tile(MathTex(r"3^{\lg n} = n^{1.585}", font_size=40, color=DATA), r"Karatsuba", DATA),
-            tile(MathTex(r"7^{\lg n} = n^{2.807}", font_size=40, color=HEAD), r"Strassen", HEAD),
-            tile(MathTex(r"\omega^{k + n/2} = -\omega^k", font_size=40, color=LAM), r"the FFT", LAM),
-            tile(MathTex(r"D(i, j)", font_size=44, color=CTRL), r"dynamic programming", CTRL),
-            tile(MathTex(r"L[R[x]] \gets x", font_size=40, color=FUNC), r"dancing links", FUNC),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ The Great Paradigms", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "What we built in this part. Greedy algorithms and the exchange argument; Huffman codes; matroids and "
@@ -48,9 +28,16 @@ class Outro(WatchScene):
             "fast Fourier transform, from the roots of unity to butterflies, and the multiplication of million-digit "
             "numbers. The closest pair. Dynamic programming, from Fibonacci through edit distance, knapsack, matrix "
             "chains, search trees and trees. Backtracking and dancing links. And one problem solved four ways."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.coins(5), r"greedy and matroids", YES),
+                (pix.grid(((1, 1), (1, 0)), side=1.0), r"Karatsuba", DATA),
+                (pix.grid(((1, 1, 1, 1), (1, 1, 1, 0)), side=0.8), r"Strassen", HEAD),
+                (B.pic("waves_match"), r"the FFT", LAM),
+                (pix.grid(((2, 1, 1, 1), (1, 2, 1, 1), (1, 1, 2, 2), (0, 0, 0, 2)), side=0.6, colors={0: "#263044", 1: "#5BA8FF", 2: "#F6C453"}), r"dynamic programming", CTRL),
+                (B.pic("puzzle"), r"dancing links", FUNC),
+            ], cols=3, vo=vo, marks=["Greedy algorithms", "Karatsuba's three", "Strassen's seven", "The fast", "Dynamic programming", "Backtracking and"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

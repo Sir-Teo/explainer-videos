@@ -5,19 +5,8 @@ import numpy as np
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.endscreen import end_screen
+from explainer import storyboard as B
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, KIND_COLOR, NO, PART, YES, load
-
-
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    box = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D, stroke_width=1.5,
-                           fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(box.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(box.get_bottom() + UP * 0.3)
-    return Group(box, content, cap)
 
 
 class Outro(WatchScene):
@@ -57,14 +46,6 @@ class Outro(WatchScene):
         fr = load("wilkinson")["frames"][-1]
         roots = VGroup(Line([0, 0, 0], [4.2, 0, 0], color=GREY_C),
                        *[Dot([x / 5, y / 3, 0], radius=0.05, color=NO if abs(y) > 1e-3 else YES) for x, y in fr])
-        tiles = Group(
-            tile(clock, r"integers on a clock", DATA),
-            tile(ks, r"carries as a parallel prefix", YES),
-            tile(dots, r"multipliers: \ trees of adders", CTRL),
-            tile(srt, r"SRT, \ and five missing cells", NO),
-            tile(ruler, r"floats: \ a logarithmic ruler", FUNC),
-            tile(roots, r"ill conditioning", HEAD),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Arithmetic", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "What we built in this part. Integers on a clock, with two's complement letting one adder serve signed "
@@ -73,9 +54,16 @@ class Outro(WatchScene):
             "with the table that cost Intel half a billion dollars. Pebble's ALU, built and verified. And floating "
             "point: a ruler with roughly constant relative precision in the normal range, correctly rounded operations, and the "
             "difference between an unstable formula and an ill-conditioned problem."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (clock, r"integers on a clock", DATA),
+                (ks, r"carries as a parallel prefix", YES),
+                (dots, r"multipliers: \ trees of adders", CTRL),
+                (srt, r"SRT, \ and five missing cells", NO),
+                (ruler, r"floats: \ a logarithmic ruler", FUNC),
+                (roots, r"ill conditioning", HEAD),
+            ], cols=3, vo=vo, marks=["Integers on", "the associative", "Multipliers as", "division by", "And floating", "an unstable"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

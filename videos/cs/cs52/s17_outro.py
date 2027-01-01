@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Computing with Real Numbers", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\kappa = \|A\|\,\|A^{-1}\|", font_size=46, color=HEAD), r"conditioning", HEAD),
-            tile(MathTex(r"PA = LU", font_size=56, color=YES), r"stable elimination", YES),
-            tile(MathTex(r"H = I - 2vv^{\mathsf T}", font_size=46, color=DATA), r"mirrors and QR", DATA),
-            tile(MathTex(r"\left(\tfrac{\sqrt\kappa - 1}{\sqrt\kappa + 1}\right)^{k}", font_size=46, color=KERN),
-                 r"conjugate gradients", KERN),
-            tile(MathTex(r"z \mapsto z - \tfrac{z^3 - 1}{3z^2}", font_size=44, color=LAM), r"Newton's fractal", LAM),
-            tile(label(r"leapfrog keeps energy", font_size=34, color=NO), r"geometric integration", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. The condition number, which says how hard a problem is, separate from "
             "backward stability, which says how good an algorithm is, and the rule that joins them: forward error "
@@ -52,9 +31,16 @@ class Outro(WatchScene):
             "Chebyshev points, Gauss quadrature, stiff solvers and symplectic integrators. One idea runs through it: "
             "with rounding everywhere, the right question is not whether an answer is exact, but whether it is the "
             "exact answer to a nearby problem."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.row(Circle(radius=0.6, stroke_width=8, color=HEAD), B.arrow(0.8), Ellipse(width=2.9, height=0.5, stroke_width=8, color=HEAD).rotate(0.3), buff=0.3), r"conditioning", HEAD),
+                (pix.grid(((1, 1, 1, 1), (0, 1, 1, 1), (0, 0, 1, 1), (0, 0, 0, 1)), side=0.55), r"stable elimination", YES),
+                (VGroup(pix.path(((0, -1.2), (0, 1.2)), GREY_A, 10), Arrow([0, 0, 0], [-1.5, 0.9, 0], buff=0, stroke_width=9, color=DATA), Arrow([0, 0, 0], [1.5, 0.9, 0], buff=0, stroke_width=9, color=HEAD)), r"mirrors and QR", DATA),
+                (B.pic("contour"), r"conjugate gradients", KERN),
+                (B.pic("tangent"), r"Newton's fractal", LAM),
+                (pix.orbit(), r"geometric integration", NO),
+            ], cols=3, vo=vo, marks=["The condition", "Elimination made", "Householder's mirrors", "conjugate gradients", "Newton's method", "symplectic integrators"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

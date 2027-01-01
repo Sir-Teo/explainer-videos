@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,23 +22,22 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Public Keys", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"(g^a)^b = (g^b)^a", font_size=48, color=DATA), r"Diffie--Hellman; \ groups", DATA),
-            tile(MathTex(r"m^{ed} \equiv m", font_size=52, color=HEAD), r"RSA; \ its padding", HEAD),
-            tile(MathTex(r"\rho", font_size=80, color=NO), r"factoring; \ discrete logs", NO),
-            tile(MathTex(r"P + Q", font_size=60, color=YES), r"curves; \ signatures", YES),
-            tile(MathTex(r"\textsf{TLS 1.3}", font_size=52, color=LAM), r"certificates; \ handshake", LAM),
-            tile(MathTex(r"b = As + e", font_size=52, color=CTRL), r"Shor; \ lattices", CTRL),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Merkle's puzzles, and the number theory of groups, from Euclid to Lagrange. "
             "Diffie-Hellman, and RSA from scratch, with the padding oracle that haunted it for twenty years. Factoring "
             "by rho and by a sieve, and discrete logarithms by baby steps, Pohlig-Hellman and index calculus, which set "
             "the key sizes. Elliptic curves, ECDSA, and the repeated nonce that gave away a console's key. "
             "Certificates and a TLS 1.3 handshake. And Shor's threat, with the lattices that answer it."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.row(D.person(2.0, DATA), B.pic("key", 1.1), D.person(2.0, HEAD), buff=0.35), r"Diffie--Hellman; \ groups", DATA),
+                (B.pic("lock"), r"RSA; \ its padding", HEAD),
+                (pix.tree(("91", "7", "13")), r"factoring; \ discrete logs", NO),
+                (VGroup(*[B.curve(lambda x, s=s: s * np.sqrt(max(x ** 3 - 2 * x + 2, 0)), -1.7693, 1.7, YES, 10) for s in (1, -1)]), r"curves; \ signatures", YES),
+                (B.pic("seal"), r"certificates; \ handshake", LAM),
+                (pix.lattice(), r"Shor; \ lattices", CTRL),
+            ], cols=3, vo=vo, marks=["Diffie-Hellman and", "RSA from", "Factoring by", "Elliptic curves", "Certificates and", "Shor's threat"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

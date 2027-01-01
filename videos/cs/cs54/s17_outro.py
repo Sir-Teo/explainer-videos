@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Proving Programs Correct", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\{P\}\ c\ \{Q\}", font_size=60, color=HEAD), r"Hoare triples", HEAD),
-            tile(MathTex(r"\mathit{wp}(x := e, Q) = Q[e/x]", font_size=40, color=YES), r"weakest preconditions", YES),
-            tile(MathTex(r"P * Q", font_size=60, color=DATA), r"separation logic", DATA),
-            tile(MathTex(r"\mathbf{AG}\,\neg(cs_0 \wedge cs_1)", font_size=42, color=KERN), r"model checking", KERN),
-            tile(MathTex(r"[0, +\infty] \to [0, 100]", font_size=44, color=LAM), r"widening, \ narrowing", LAM),
-            tile(label(r"a small trusted kernel", font_size=32, color=NO), r"proof assistants", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Floyd–Hoare logic and its rules, with invariants for loops and variants for "
             "termination. Weakest preconditions, turned into formulas and checked by our own SAT solver, which found "
@@ -50,9 +30,16 @@ class Outro(WatchScene):
             "philosophers, two-phase commit and Raft. Abstract interpretation with widening; an LCF kernel; and a "
             "fuzzer that caught a planted bug in our own compiler. One idea runs through it: correctness cannot be "
             "decided in general, but it can be proved in particular."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.row(pix.box("P", HEAD, 76), B.pic("code_page", 1.6), pix.box("Q", HEAD, 76), buff=0.25), r"Hoare triples", HEAD),
+                (B.row(B.pic("code_page", 1.9), B.arrow(1.0, YES).rotate(PI), pix.box("Q", YES, 90), buff=0.3), r"weakest preconditions", YES),
+                (B.row(*[VGroup(Circle(radius=0.95, stroke_width=8, color=c, fill_opacity=0.18), *[Dot([x, y, 0], radius=0.13) for x, y in ((-0.35, 0.25), (0.35, 0.1), (-0.05, -0.4))]) for c in ("#5BA8FF", "#F6C453")], buff=0.5), r"separation logic", DATA),
+                (pix.graph({0: (0, 0), 1: (1.5, 1), 2: (1.5, -1), 3: (3, 1), 4: (3, -1), 5: (4.5, 0)}, [(0, 1), (0, 2), (1, 3), (2, 4), (3, 5), (4, 5), (1, 4)], directed=True, names={k: "" for k in range(6)}, r=0.28), r"model checking", KERN),
+                (B.row(pix.path(((0, 0), (1, 0)), "#B79CFF", 16), B.arrow(0.8), pix.path(((0, 0), (2.4, 0)), "#B79CFF", 16), buff=0.3), r"widening, \ narrowing", LAM),
+                (B.pic("shield_check"), r"proof assistants", NO),
+            ], cols=3, vo=vo, marks=["Floyd–Hoare logic", "Weakest preconditions", "Separation logic", "Model checking", "Abstract interpretation", "an LCF"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

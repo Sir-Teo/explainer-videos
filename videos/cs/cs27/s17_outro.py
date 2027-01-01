@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,21 +22,18 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Proofs and Randomness", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\mathrm{BPP} \subseteq \mathrm{P/poly}", font_size=44, color=DATA),
-                 r"randomness and hardness", DATA),
-            tile(MathTex(r"\oplus \notin \mathrm{AC}^0", font_size=50, color=HEAD), r"circuits; \ communication",
-                 HEAD),
-            tile(MathTex(r"\mathrm{IP} = \mathrm{PSPACE}", font_size=44, color=YES), r"sum-check, \ run", YES),
-            tile(MathTex(r"(1 - \tfrac1m)^k", font_size=54, color=LAM), r"zero knowledge", LAM),
-            tile(MathTex(r"\tfrac78", font_size=64, color=NO), r"PCP; \ approximation; \ UGC", NO),
-            tile(MathTex(r"2^k, \ \mathrm{perm}", font_size=50, color=CTRL), r"fine-grained; \ FPT; \ \#P", CTRL),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             'This part built executable examples of amplification, fingerprints, random restrictions, interactive proofs and sum-check; checked salted-hash commitments and opened-colour marginals; explored PCP and approximation theorems, unique games, fine-grained and parameterized algorithms; and compared exact counting with average-case experiments. Full finite inputs, models and transcripts support the measurements. A marginal simulator histogram and a small hash-challenge demonstration do not independently establish cryptographic security.'
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("dice"), r"randomness and hardness", DATA),
+                (B.pic("gate"), r"circuits; \ communication", HEAD),
+                (B.row(D.person(2.0, DATA), B.pic("speech", 1.3), D.person(2.0, YES), buff=0.35), r"sum-check, \ run", YES),
+                (B.pic("mask"), r"zero knowledge", LAM),
+                (B.row(B.pic("code_page", 2.1), D.magnifier(1.3), buff=0.3), r"PCP; \ approximation; \ UGC", NO),
+                (B.pic("hourglass"), r"fine-grained; \ FPT; \ \#P", CTRL),
+            ], cols=3, vo=vo, marks=["amplification fingerprints", "random restrictions", "interactive proofs", "salted-hash commitments", "explored PCP", "fine-grained and"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

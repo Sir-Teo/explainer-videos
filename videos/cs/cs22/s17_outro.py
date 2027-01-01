@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -33,21 +21,19 @@ class Outro(WatchScene):
         end_screen(self)
 
     def recap(self):
-        tiles = Group(
-            tile(MathTex(r"\det\begin{pmatrix} q - p \\ r - p \end{pmatrix}", font_size=40, color=DATA),
-                 r"exact orientation", DATA),
-            tile(MathTex(r"\Omega(n \log n)", font_size=46, color=YES), r"hulls and sorting", YES),
-            tile(MathTex(r"2n + k", font_size=48, color=LAM), r"the sweep line", LAM),
-            tile(MathTex(r"z = x^2 + y^2", font_size=44, color=HEAD), r"Voronoi, \ Delaunay, \ lifting", HEAD),
-            tile(MathTex(r"\mathbb{E}[\deg] < 6", font_size=46, color=CTRL), r"backwards analysis", CTRL),
-            tile(MathTex(r"\sqrt n + k", font_size=48, color=COST), '2D kd-tree range reporting', COST),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Geometry", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             'We built exact integer predicates and a floating orientation filter with a rational fallback. We compared five convex-hull implementations with explicit counters, swept intersections, and proved a guard bound. Voronoi, Delaunay and lifting linked planar diagrams to three-dimensional hulls. Random order explained expected update costs and low-dimensional linear programming. Range queries, point location and approximate neighbour graphs showed different storage and query tradeoffs. Finally, a translating robot used configuration obstacles and independently checked collision-free segments. Every measurement belongs to its stated input, arithmetic and implementation model.'
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("orient"), r"exact orientation", DATA),
+                (VGroup(pix.path(((0, 0.2), (1.3, -0.5), (2.8, 0), (3, 1.3), (1.5, 2), (0.2, 1.4), (0, 0.2)), "#4CD98A", 8, dots=True), *[Dot([x, y, 0], radius=0.11, color=GREY_B) for x, y in ((1, 0.6), (1.8, 1.1), (2.3, 0.6), (1.2, 1.4))]), r"hulls and sorting", YES),
+                (VGroup(pix.path(((0, 0), (3, 1.6)), "#5BA8FF"), pix.path(((0, 1.7), (3, 0.3)), "#FF7A7A"), pix.path(((1.0, -0.3), (1.0, 2.1)), "#F6C453", 10)), r"the sweep line", LAM),
+                (B.pic("mosaic_cells"), r"Voronoi, \ Delaunay, \ lifting", HEAD),
+                (B.pic("dice"), r"backwards analysis", CTRL),
+                (VGroup(*[Dot([x, y, 0], radius=0.11, color="#F6C453" if 0.7 < x < 2.3 and 0.4 < y < 1.5 else GREY_B) for x, y in ((0.2, 0.3), (0.5, 1.6), (1, 0.8), (1.4, 1.3), (1.9, 0.6), (2.1, 1.2), (2.7, 1.7), (2.9, 0.5), (1.6, 0.1), (1.3, 1.9))], Rectangle(width=1.6, height=1.1, stroke_width=6, color="#F6C453").move_to([1.5, 0.95, 0])), '2D kd-tree range reporting', COST),
+            ], cols=3, vo=vo, marks=["exact integer", "five convex-hull", "swept intersections", "Voronoi Delaunay", "Random order", "Range queries"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

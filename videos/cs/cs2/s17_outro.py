@@ -12,18 +12,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import CLOCK, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, load, tile_board
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    box = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D, stroke_width=1.5,
-                           fill_color="#121722", fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(box.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(box.get_bottom() + UP * 0.3)
-    return Group(box, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -35,19 +23,7 @@ class Outro(WatchScene):
 
     def recap(self):
         loyd = tile_board(list(range(1, 14)) + [15, 14, 0], 4, cell=0.5, font_size=22, hot=(14, 15))
-        jug = MathTex(r"\gcd(3, 5) = 1 \Rightarrow 4", font_size=40, color=YES)
         sier = bitmap(np.asarray(load("pascal")["mod2"]), ["#0E131C", C.CS_HEAD], width=3.4, height=1.75)
-        es = MathTex(r"n^2 + 1 \Rightarrow \text{run of } n + 1", font_size=36, color=CTRL)
-        der = MathTex(r"D_n / n! \to 1/e", font_size=44, color=COST)
-        crt = MathTex(r"x \equiv 2, 3, 2 \ \Rightarrow\ x = 23", font_size=36, color=CLOCK)
-        tiles = Group(
-            tile(loyd, r"an invariant settles the puzzle", HEAD),
-            tile(jug, r"what every move preserves", YES),
-            tile(sier, r"Pascal's triangle, mod 2", HEAD),
-            tile(es, r"pigeons: \ Erd\H{o}s--Szekeres", CTRL),
-            tile(der, r"inclusion--exclusion", COST),
-            tile(crt, r"remainders: \ Sunzi, \ Bezout", CLOCK),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Proof and Counting", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "What we built in this part. Logic, the grammar of precise statements, and the ways to prove them: "
@@ -55,9 +31,16 @@ class Outro(WatchScene):
             "Invariants, which proved Loyd's puzzle impossible and every jug amount a multiple of the gcd. Counting: "
             "choices, Pascal's triangle and its hidden fractal, pigeonholes, inclusion and exclusion, and the Catalan "
             "numbers. And remainders, chance and graphs, the raw materials of cryptography, algorithms and networks."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (loyd, r"an invariant settles the puzzle", HEAD),
+                (B.row(D.bottle(2.2, water=0.9), D.bottle(1.5, water=0.4), buff=0.6), r"what every move preserves", YES),
+                (sier, r"Pascal's triangle, mod 2", HEAD),
+                (B.pic("pigeon"), r"pigeons: \ Erd\H{o}s--Szekeres", CTRL),
+                (B.pic("venn"), r"inclusion--exclusion", COST),
+                (B.pic("clock"), r"remainders: \ Sunzi, \ Bezout", CLOCK),
+            ], cols=3, vo=vo, marks=["Invariants which", "every jug", "Pascal's triangle", "pigeonholes", "inclusion and", "And remainders"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,16 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Software Engineering", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(label(r"one module, \\ one secret", font_size=40, color=YES), r"Parnas' KWIC, \ 3 against 1", YES),
-            tile(MathTex(r"I = \frac{C_e}{C_a + C_e}", font_size=44, color=HEAD), r"coupling, \ measured here",
-                 HEAD),
-            tile(MathTex(r"\text{Square} \not<: \text{Rectangle}", font_size=40, color=NO), r"behavioural subtyping",
-                 NO),
-            tile(label(r"62\% \ of mutants killed", font_size=36, color=KERN), r"tests, \ tested", KERN),
-            tile(MathTex(r"\tfrac{n(n-1)}{2}", font_size=60, color=LAM), r"Brooks and Conway", LAM),
-            tile(MathTex(r"L = \lambda W", font_size=56, color=DATA), r"limit work in progress", DATA),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Parnas' index, built two ways, and changes that cost three modules or one. "
             "Abstract types, contracts, and a square that is not a rectangle. This repository measured: its layers, "
@@ -52,9 +30,16 @@ class Outro(WatchScene):
             "and a mutation score that coverage hid. Code shown to be more predictable than prose. Debt as a "
             "model, and evidence that much folklore lacks. Little's law for work in progress, Conway's law, Brooks' "
             "law with its condition, and estimates with their tails."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("puzzle"), r"Parnas' KWIC, \ 3 against 1", YES),
+                (B.row(Square(side_length=1.6, stroke_width=8, color=NO), pix.math(r"\neq", NO, 110), Rectangle(width=2.4, height=1.4, stroke_width=8, color=NO), buff=0.35), r"behavioural subtyping", NO),
+                (B.pic("map_dots"), r"coupling, \ measured here", HEAD),
+                (B.pic("bug"), r"tests, \ tested", KERN),
+                (B.many(lambda k: D.kanban(0.9), 3, 3, 0.3), r"limit work in progress", DATA),
+                (pix.ring(7, chords=[(a, b) for a in range(7) for b in range(a + 2, 7)], r=1.8, color="#B79CFF"), r"Brooks and Conway", LAM),
+            ], cols=3, vo=vo, marks=["Parnas' index", "a square", "This repository", "a mutation", "Little's law", "Brooks' law"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

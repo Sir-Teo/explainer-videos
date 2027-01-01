@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Light and Pixels", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"x' = \tfrac{n\,x}{-z}", font_size=54, color=HEAD), r"perspective", HEAD),
-            tile(MathTex(r"\tfrac{u/w}{1/w}", font_size=60, color=YES), r"perspective-correct", YES),
-            tile(label(r"mipmaps, \ not moir\'e", font_size=36, color=DATA), r"sampling", DATA),
-            tile(label(r"$O(\log n)$ per ray", font_size=40, color=KERN), r"BVHs", KERN),
-            tile(MathTex(r"L_o = L_e + \int f\,L_i \cos\theta", font_size=40, color=LAM), r"the rendering equation",
-                 LAM),
-            tile(MathTex(r"1/\sqrt{N}", font_size=60, color=NO), r"path tracing", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Transforms as matrices, with quaternions to rotate smoothly; perspective "
             "as linear algebra plus one division, and the depth buffer that division distorts. A rasterizer with "
@@ -52,9 +31,16 @@ class Outro(WatchScene):
             "samples, made practical by importance sampling and denoising. And the Bézier curves that draw every "
             "letter on screen. One idea runs through it: a picture is an integral, and every technique is a way of "
             "estimating it."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("eye"), r"perspective", HEAD),
+                (VGroup(*[pix.path(((1.5, 2.2), (x, 0)), "#6B7688", 5) for x in (-1, 0, 1, 2, 3, 4)], *[pix.path(((1.5 - 2.5 * k, 2.2 - 2.2 * k), (1.5 + 2.5 * k, 2.2 - 2.2 * k)), "#F6C453", 6) for k in (0.35, 0.5, 0.72, 1.0)]), r"perspective-correct", YES),
+                (B.pic("photo"), r"sampling", DATA),
+                (pix.nested(("#8B95A7", "#5BA8FF", "#F6C453")), r"BVHs", KERN),
+                (B.pic("render_sphere"), r"the rendering equation", LAM),
+                (B.pic("random_walk"), r"path tracing", NO),
+            ], cols=3, vo=vo, marks=["perspective as", "perspective-correct interpolation", "textures sampled", "bounding volume", "the rendering", "a path"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

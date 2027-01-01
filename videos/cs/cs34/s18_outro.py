@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (BG, BITS, DATA, HEAD, JRN, KERN, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Storage", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"475\times", font_size=56, color=NO), r"random against sequential", NO),
-            tile(MathTex(r"\frac{1 + p}{2p}", font_size=56, color=DATA), r"flash's write amplification", DATA),
-            tile(MathTex(r"2^k", font_size=60, color=HEAD), r"every crash point, \ checked", HEAD),
-            tile(MathTex(r"\textsf{commit}", font_size=52, color=JRN), r"journals and replay", JRN),
-            tile(MathTex(r"\frac{2}{1 - u}", font_size=56, color=YES), r"logs and their cleaners", YES),
-            tile(MathTex(r"P \oplus Q", font_size=56, color=BITS), r"RAID, \ and real failure rates", BITS),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. A model of the disk, where reading in order is nearly five hundred times "
             "faster than reading at random, and a simulated flash drive with its translation layer and garbage "
@@ -49,9 +29,16 @@ class Outro(WatchScene):
             "ordering, journaling with its commit block, logs and their cleaners, copy-on-write trees with checksums, "
             "RAID and the failure rates disks really have. What fsync means, LSM trees, and PebbleOS reading the "
             "novels from a disk of its own."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("disc"), r"random against sequential", NO),
+                (D.chip(2.2), r"flash's write amplification", DATA),
+                (B.pic("power_cut"), r"every crash point, \ checked", HEAD),
+                (B.pic("clipboard"), r"journals and replay", JRN),
+                (pix.cells(("a", "b", "a", "c", "a"), lit=(3, 4)), r"logs and their cleaners", YES),
+                (B.row(B.pic("disc", 1.5), B.pic("disc", 1.5), B.pic("disc", 1.5), buff=0.25), r"RAID, \ and real failure rates", BITS),
+            ], cols=3, vo=vo, marks=["A model", "a simulated", "crashed at", "journaling with", "logs and", "RAID and"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

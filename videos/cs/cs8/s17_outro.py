@@ -5,20 +5,9 @@ import numpy as np
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.endscreen import end_screen
+from explainer import storyboard as B
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, RobRing, box,
                                   dag_figure, fmt, load, mono)
-
-
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
 
 
 class Outro(WatchScene):
@@ -55,14 +44,6 @@ class Outro(WatchScene):
                                                                          color=YES))
         job = load("job")
         led = ledger_table(job["ledger"], font_size=18, row_h=0.4, label_width=1.8, bar_width=3.0)
-        tiles = Group(
-            tile(dag, r"the dataflow limit", HEAD),
-            tile(rat, r"renaming", CTRL),
-            tile(ring, r"the reorder buffer", DATA),
-            tile(curve, r"the ILP wall: \ branches", NO),
-            tile(probe, r"Spectre, \ on our core", INF),
-            tile(led, rf"the Job: \ ledger row 2", COST),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Out of Order", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "This part connected dependency graphs to scheduling under stated latencies and resources, then "
@@ -73,9 +54,16 @@ class Outro(WatchScene):
             "observable cache effects, while two mitigations stopped that supplied witness under the model's rules. "
             "Finally, passage simulations supported a fitted full-corpus ledger projection. "
             "Each conclusion travels with that evidence and scope."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (dag, r"the dataflow limit", HEAD),
+                (rat, r"renaming", CTRL),
+                (ring, r"the reorder buffer", DATA),
+                (curve, r"the ILP wall: \ branches", NO),
+                (probe, r"Spectre, \ on our core", INF),
+                (led, rf"the Job: \ ledger row 2", COST),
+            ], cols=3, vo=vo, marks=["This part", "register-name hazards", "precise architectural", "Trace-oracle studies", "A simulated", "passage simulations"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

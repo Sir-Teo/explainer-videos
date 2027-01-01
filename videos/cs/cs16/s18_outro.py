@@ -11,18 +11,6 @@ from videos.cs.cs16.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
                                    value_bars)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
         end_screen(self)
 
     def recap(self):
-        tiles = Group(
-            tile(MathTex(r"f = \Theta(g)", font_size=44, color=DATA), r"orders of growth", DATA),
-            tile(value_bars([1, 2, 4, 5, 6, 3], labels=False), r"invariants and inversions", YES),
-            tile(MathTex(r"T(n) = aT(n/b) + f(n)", font_size=34, color=LAM), r"the master theorem", LAM),
-            tile(MathTex(r"\lg n! \approx n \lg n - 1.44n", font_size=34, color=HEAD), r"the lower bound", HEAD),
-            tile(MathTex(r"\tfrac{2}{j - i + 1}", font_size=48, color=CTRL), r"quicksort's $2n \ln n$", CTRL),
-            tile(MathTex(r"T(n/5) + T(7n/10) + n", font_size=32, color=FUNC), r"linear selection", FUNC),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Counting Steps", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
@@ -53,9 +33,16 @@ class Outro(WatchScene):
             "ledger improvement is a checked projection, with corpus counts, fitted instructions and sampled IPC "
             "kept separate."
         )
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("curves_race"), r"orders of growth", DATA),
+                (value_bars([1, 2, 4, 5, 6, 3], labels=False), r"invariants and inversions", YES),
+                (pix.tree((r"$n$", (r"$\frac{n}{2}$", r"$\frac{n}{4}$", r"$\frac{n}{4}$"), (r"$\frac{n}{2}$", r"$\frac{n}{4}$", r"$\frac{n}{4}$"))), r"the master theorem", LAM),
+                (pix.tree(("?", ("?", "1", "2"), ("?", "3", "4")), lit=(0, 1, 3)), r"the lower bound", HEAD),
+                (pix.cells(("2", "1", "3", "9", "7", "8"), lit=(2,)), r"quicksort's $2n \ln n$", CTRL),
+                (pix.tape(("", "", "?", "", ""), head=2), r"linear selection", FUNC),
+            ], cols=3, vo=vo, marks=["We built", "Invariants establish", "Recursion trees", "Comparison trees", "random pivots", "selection avoids"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

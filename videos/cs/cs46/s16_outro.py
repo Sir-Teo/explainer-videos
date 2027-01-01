@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Logs, \ Streams and Warehouses", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(label(r"(partition, \ offset)", font_size=40, color=HEAD), r"the partitioned log", HEAD),
-            tile(label(r"state $=$ fold(events)", font_size=40, color=DATA), r"event sourcing", DATA),
-            tile(label(r"event time $\ne$ arrival", font_size=38, color=NO), r"watermarks", NO),
-            tile(label(r"barriers $\to$ snapshots", font_size=38, color=YES), r"exactly-once state", YES),
-            tile(label(r"dictionary, \ RLE, \ delta", font_size=38, color=KERN), r"columnar encodings", KERN),
-            tile(MathTex(r"(r,\ d)", font_size=60, color=LAM), r"Dremel's levels", LAM),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. A partitioned log, where order holds per key and consumer groups share the "
             "partitions, and a compacted log that rebuilds the same state from fifty records instead of two "
@@ -51,9 +31,16 @@ class Outro(WatchScene):
             "of words a fraction of its size, and Dremel's two levels that put nested records into flat columns. "
             "One idea runs through it: record what happened, in order, once, and every answer can be derived, and "
             "derived again."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.over(*[pix.cells(("",) * n, side=0.62, color=c) for n, c in ((6, "#F6C453"), (4, "#5BA8FF"), (5, "#4CD98A"))], buff=0.2, align=LEFT), r"the partitioned log", HEAD),
+                (B.row(pix.cells(("+3", "+2", "-1")), B.arrow(0.9), pix.math("4", DATA, 130), buff=0.35), r"event sourcing", DATA),
+                (B.row(B.pic("clock", 1.8), B.pic("envelope", 1.3), buff=0.4), r"watermarks", NO),
+                (B.pic("photo"), r"exactly-once state", YES),
+                (pix.grid(((0, 1, 2), (0, 1, 2), (0, 1, 3), (4, 1, 3)), side=0.6, buff=0.12, colors={0: "#5BA8FF", 1: "#F6C453", 2: "#4CD98A", 3: "#FF7A7A", 4: "#B79CFF"}), r"columnar encodings", KERN),
+                (B.pic("multiply_tree"), r"Dremel's levels", LAM),
+            ], cols=3, vo=vo, marks=["A partitioned", "State as", "watermarks that", "Barrier snapshots", "Columnar files", "Dremel's two"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

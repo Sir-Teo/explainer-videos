@@ -11,18 +11,6 @@ from videos.cs.cs13.common import (BG, CODE, COST, CTRL, DATA, DEMO_POS_SMALL, F
                                    code, graph, load, mono, region)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -41,17 +29,6 @@ class Outro(WatchScene):
         bars = VGroup(*[Rectangle(width=3.4 * r["array"] / p["rows"][0]["array"], height=0.18, stroke_width=0,
                                   fill_color=YES if k else NO, fill_opacity=0.85) for k, r in enumerate(p["rows"])])
         bars.arrange(DOWN, aligned_edge=LEFT, buff=0.08)
-        tiles = Group(
-            tile(VGroup(*[region(2.6, 0.55, t, c, font_size=20) for t, c in
-                          ((r"front end", DATA), (r"middle end", YES), (r"back end", FUNC))]).arrange(DOWN, buff=0.2),
-                 r"the shape of a compiler", DATA),
-            tile(cfg, r"CFGs and dominators", CTRL),
-            tile(mono("%s.5 = φ(%s.4, %s.3)", 20, HEAD), r"SSA", HEAD),
-            tile(MathTex(r"\mathrm{lfp}(F) = \bigsqcup_k F^k(\bot)", font_size=40), r"dataflow as fixed points",
-                 YES),
-            tile(g, r"allocation by colouring", FUNC),
-            tile(bars, r"the Job, pass by pass", COST),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ The Compiler", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
@@ -66,9 +43,16 @@ class Outro(WatchScene):
             "supply different kinds of evidence. Candidate search then explores some transformations our "
             "hand-written rules miss."
         )
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (VGroup(*[region(2.6, 0.55, t, c, font_size=20) for t, c in ((r"front end", DATA), (r"middle end", YES), (r"back end", FUNC))]).arrange(DOWN, buff=0.2), r"the shape of a compiler", DATA),
+                (cfg, r"CFGs and dominators", CTRL),
+                (mono("%s.5 = φ(%s.4, %s.3)", 20, HEAD), r"SSA", HEAD),
+                (B.pic("repeat"), r"dataflow as fixed points", YES),
+                (bars, r"the Job, pass by pass", COST),
+                (g, r"allocation by colouring", FUNC),
+            ], cols=3, vo=vo, marks=["We built", "control-flow graphs", "static single", "dataflow equations", "We measured", "allocation maps"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

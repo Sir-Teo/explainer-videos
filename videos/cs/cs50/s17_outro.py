@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Keeping It Running", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"1 - \prod (1 - A_i)", font_size=48, color=HEAD), r"availability composes", HEAD),
-            tile(MathTex(r"b = \tfrac{f \cdot 30\,\mathrm{d}}{w}", font_size=50, color=YES), r"burn-rate alerts", YES),
-            tile(label(r"retries $+$ jitter, \ under a budget", font_size=36, color=NO), r"overload", NO),
-            tile(label(r"eject, \ shed, \ hedge", font_size=40, color=KERN), r"defences", KERN),
-            tile(MathTex(r"\tfrac{2\gamma^i}{\gamma + 1}", font_size=56, color=DATA), r"sketches that do not lie",
-                 DATA),
-            tile(label(r"break it on purpose", font_size=38, color=LAM), r"chaos engineering", LAM),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Availability that multiplies in series and is rescued in parallel, until "
             "a common cause breaks the independence it relies on. An error budget, and alerts derived from it that "
@@ -51,9 +30,16 @@ class Outro(WatchScene):
             "ejection and hedges. Metrics, sketches, traces and profiles that do not lie, and load generators that "
             "do. And the Job's own service, broken on purpose, kept within its objective. One idea runs through it: "
             "reliability is not hoped for, it is measured and paid for."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.row(D.server_rack(2.1), B.crossed(D.server_rack(2.1)), D.server_rack(2.1), buff=0.3), r"availability composes", HEAD),
+                (B.pic("bell_ring"), r"burn-rate alerts", YES),
+                (B.pic("outage"), r"overload", NO),
+                (D.ship(3.4), r"defences", KERN),
+                (B.pic("hist"), r"sketches that do not lie", DATA),
+                (B.pic("monkey"), r"chaos engineering", LAM),
+            ], cols=3, vo=vo, marks=["Availability that", "alerts derived", "Retries that", "Breakers bulkheads", "Metrics sketches", "And the Job's"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

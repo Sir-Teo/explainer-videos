@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono, slots)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -33,16 +21,6 @@ class Outro(WatchScene):
         end_screen(self)
 
     def recap(self):
-        tiles = Group(
-            tile(MathTex(r"1 - e^{-n^2/2m}", font_size=44, color=CTRL), r"the birthday bound", CTRL),
-            tile(MathTex(r"\tfrac12\Bigl(1 + \tfrac{1}{(1-\alpha)^2}\Bigr)", font_size=40, color=DATA),
-                 r"linear probing", DATA),
-            tile(MathTex(r"h < \frac{\lg(n+2)}{\lg\varphi}", font_size=44, color=LAM), r"balanced trees", LAM),
-            tile(MathTex(r"3\bigl(r(t) - r(x)\bigr) + 1", font_size=38, color=YES), r"the access lemma", YES),
-            tile(MathTex(r"O\bigl(m\,\alpha(n)\bigr)", font_size=44, color=HEAD), r"union--find", HEAD),
-            tile(MathTex(rf"\text{{row 8: }} {load('job')['seconds']:.2f}\text{{ s}}", font_size=40, color=COST),
-                 r"the Job, \ projected", COST),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Data Structures", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "What this part connects. Birthday probabilities under independent uniform choices; universal"
@@ -53,9 +31,16 @@ class Outro(WatchScene):
             "structure, and succinct theory distinguishes topology bits from navigation redundancy. "
             "Finally, native event counts and sample-checked models project the Job's new ledger row. "
             "Every number and bound carries its scope."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("calendar"), r"the birthday bound", CTRL),
+                (pix.cells(("7", "", "3", "8", "4", ""), lit=(4,)), r"linear probing", DATA),
+                (pix.tree(("4", ("2", "1", "3"), ("6", "5", "7"))), r"balanced trees", LAM),
+                (B.row(pix.tree(("b", ("a", "1", "2"), "3"), lit=(1,)), B.arrow(0.9), pix.tree(("a", "1", ("b", "2", "3")), lit=(0,)), buff=0.4), r"the access lemma", YES),
+                (pix.graph({"a": (0, 1.3), "b": (-1.1, 0), "c": (1.1, 0), "d": (3.2, 1.3), "e": (3.2, 0)}, ["ba", "ca", "ed"], directed=True, lit=("a", "d")), r"union--find", HEAD),
+                (pix.job(), r"the Job, \ projected", COST),
+            ], cols=3, vo=vo, marks=["Birthday probabilities", "collision resolution", "balanced trees", "splaying uses", "Heap and", "native event"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

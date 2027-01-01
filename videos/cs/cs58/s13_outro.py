@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,16 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Semantics", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"e \to e'", font_size=60, color=HEAD), r"steps", HEAD),
-            tile(MathTex(r"\mathrm{fix}\,F = \bigsqcup_k F^k(\bot)", font_size=42, color=YES), r"least fixed points",
-                 YES),
-            tile(label(r"same traces, \ not bisimilar", font_size=30, color=DATA), r"equivalence", DATA),
-            tile(MathTex(r"\mathit{map}\,f \circ r = r \circ \mathit{map}\,f", font_size=40, color=KERN),
-                 r"theorems for free", KERN),
-            tile(MathTex(r"M\,a \to (a \to M\,b) \to M\,b", font_size=40, color=LAM), r"monads", LAM),
-            tile(MathTex(r"\Pi\,x{:}A.\ B(x)", font_size=50, color=NO), r"dependent types", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Three operational semantics for one language, small-step, big-step and the "
             "CEK machine, agreeing on every program we tried. A denotational semantics, where recursion is a least "
@@ -52,9 +30,16 @@ class Outro(WatchScene):
             "Parametricity's free theorems; Hoare logic proved sound; effects as monads; dependent types; and "
             "processes that communicate. One idea runs through it: meaning is compositional, the meaning of a whole is "
             "built from the meanings of its parts."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("steps"), r"steps", HEAD),
+                (pix.nested(("#4CD98A", "#4CD98A", "#4CD98A", "#4CD98A"), step=0.3), r"least fixed points", YES),
+                (B.row(pix.tree(("", ("a", "b", "c"))), pix.math(r"\neq", DATA, 100), pix.tree(("", ("a", "b"), ("a", "c"))), buff=0.4), r"equivalence", DATA),
+                (B.pic("gift"), r"theorems for free", KERN),
+                (B.row(pix.nested(("#B79CFF", "#F6C453"), 1.5, 1.6, 0.4), B.arrow(0.9), pix.nested(("#B79CFF", "#4CD98A"), 1.5, 1.6, 0.4), buff=0.35), r"monads", LAM),
+                (B.row(B.pic("key", 1.1), B.pic("lock", 2.0), buff=0.5), r"dependent types", NO),
+            ], cols=3, vo=vo, marks=["Three operational", "a least", "Equivalence by", "Parametricity's free", "effects as", "dependent types"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ System Design II: \ Case Studies", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\lceil \log_{62} N \rceil", font_size=56, color=HEAD), r"short IDs", HEAD),
-            tile(label(r"push, \ pull, \ or both", font_size=40, color=DATA), r"feed fan-out", DATA),
-            tile(label(r"assign, \ not grab", font_size=44, color=KERN), r"dispatch", KERN),
-            tile(label(r"buffer $\to$ bitrate", font_size=40, color=NO), r"adaptive streaming", NO),
-            tile(MathTex(r"\textstyle\sum = 0", font_size=60, color=YES), r"the ledger", YES),
-            tile(label(r"transform, \ or CRDT", font_size=40, color=LAM), r"collaborative editing", LAM),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. A shortener whose identifiers are sized by a logarithm and protected by the "
             "birthday bound. A feed whose fan-out is chosen on a power-law graph, pushing for most users and pulling "
@@ -50,9 +30,16 @@ class Outro(WatchScene):
             "that trades quality against stalls. A ledger whose entries always sum to zero, and whose payments are "
             "charged once. Editors that converge. And the Job, at a million books a day, for a hundredth of a cent a "
             "book. One idea runs through it: every design is a few hard ideas, and you have met them all before."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("links"), r"short IDs", HEAD),
+                (B.row(B.pic("megaphone", 1.9), B.people(4, h=0.95, cols=2), buff=0.5), r"feed fan-out", DATA),
+                (B.pic("taxi"), r"dispatch", KERN),
+                (B.pic("stream"), r"adaptive streaming", NO),
+                (B.row(B.coins(4), pix.math("=", YES, 130), B.coins(4), buff=0.4), r"the ledger", YES),
+                (B.row(D.person(1.9, DATA), D.book(1.6), D.person(1.9, HEAD), buff=0.3), r"collaborative editing", LAM),
+            ], cols=3, vo=vo, marks=["A shortener", "A feed", "A dispatcher", "Bitrate adaptation", "A ledger", "Editors that"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

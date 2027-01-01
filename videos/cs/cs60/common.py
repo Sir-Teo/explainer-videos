@@ -173,5 +173,6 @@ class LogPlot(VGroup):
         """The roof min(peak, I bw) in log units: peak in ops/s, bw in bytes/s."""
         x0, x1 = self.x0, self.x0 + self.ax.x_range[1]
         lr = math.log10(peak / bw)
+        x0 = max(x0, self.y0 - math.log10(bw))         # a slow memory's slope comes up through the floor of the chart
         pts = [self.c2p(x0, x0 + math.log10(bw)), self.c2p(lr, math.log10(peak)), self.c2p(x1, math.log10(peak))]
         return VMobject(color=color, stroke_width=width).set_points_as_corners(pts)

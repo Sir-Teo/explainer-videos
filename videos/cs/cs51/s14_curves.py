@@ -202,6 +202,18 @@ class Curves(WatchScene):
                               r"\ starts and ends on $P_0$ and $P_3$ tangent to the end legs, \ and moving the four "
                               r"points by a matrix moves the curve \ (chapter 1)", 6.4, font_size=19,
                               color=HEAD).to_edge(DOWN, buff=0.35).to_edge(RIGHT, buff=0.35)
+        # until the weights have a chart: the construction itself, halfway along, on three points
+        P3 = [np.array(p) for p in ([-6.3, -1.7, 0], [-4.5, 1.5, 0], [-1.9, -1.1, 0])]
+        m01, m12 = (P3[0] + P3[1]) / 2, (P3[1] + P3[2]) / 2
+        ctrl = VGroup(*[Dot(p, radius=0.11, color=WHITE) for p in P3])
+        names = VGroup(*[MathTex(f"P_{k}", font_size=36).next_to(p, d, buff=0.15)
+                         for k, (p, d) in enumerate(zip(P3, (DOWN, UP, DOWN)))])
+        legs = VGroup(Line(P3[0], P3[1], color=DATA, stroke_width=4), Line(P3[1], P3[2], color=DATA, stroke_width=4))
+        firsts = VGroup(Dot(m01, radius=0.11, color=LAM), Dot(m12, radius=0.11, color=LAM))
+        inner = Line(m01, m12, color=LAM, stroke_width=4)
+        last = Dot((m01 + m12) / 2, radius=0.14, color=HEAD)
+        quad = ParametricFunction(lambda t: (1 - t) ** 2 * P3[0] + 2 * (1 - t) * t * P3[1] + t * t * P3[2],
+                                  t_range=[0, 1, 0.02], color=YES, stroke_width=6)
         with self.voiceover(
             "What polynomial is the construction computing? <bookmark mark='a'/> One level is a linear "
             "interpolation between two points. <bookmark mark='b'/> Two levels nest them, a lerp of lerps. "
@@ -212,16 +224,19 @@ class Curves(WatchScene):
             "tangent to the first and last legs; and moving the four points by a matrix moves the curve, so chapter "
             "one's transforms act on control points alone."
         ) as vo:
-            self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl))
+            self.play(FadeIn(head), FadeIn(ctrl), FadeIn(names))
             vo.wait_until("a")
-            self.play(Write(r0), FadeIn(notes[0]))
+            self.play(Write(r0), FadeIn(notes[0]), Create(legs), FadeIn(firsts))
             vo.wait_until("b")
-            self.play(Write(r1), FadeIn(notes[1]))
+            self.play(Write(r1), FadeIn(notes[1]), Create(inner), FadeIn(last, scale=1.5))
+            self.play(Create(quad), run_time=1.2)
             vo.wait_until("c")
             self.play(TransformMatchingTex(r1, r2), FadeTransform(notes[1], notes[2].move_to(notes[1],
                                                                                              aligned_edge=LEFT)))
             vo.wait_until("d")
-            self.play(Write(r3), FadeIn(notes[3]), LaggedStart(*[Create(c) for c in curves], lag_ratio=0.3),
+            self.play(FadeOut(VGroup(legs, inner, quad, ctrl, names, firsts, last)), run_time=0.5)
+            self.play(FadeIn(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), Write(r3), FadeIn(notes[3]),
+                      LaggedStart(*[Create(c) for c in curves], lag_ratio=0.3),
                       FadeIn(tags), run_time=2.5)
             vo.wait_until("e")
             self.play(Create(sum1), FadeIn(s1l), FadeIn(props))

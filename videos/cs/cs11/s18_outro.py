@@ -3,20 +3,9 @@ from __future__ import annotations
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.endscreen import end_screen
+from explainer import storyboard as B
 from videos.cs.cs11.common import (BG, CODE, COST, CTRL, DATA, FILE_COLORS, FUNC, HEAD, NO, PART, YES, box, code, load,
                                    memory_strip, region)
-
-
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
 
 
 class Outro(WatchScene):
@@ -44,14 +33,6 @@ class Outro(WatchScene):
         asl = code([r[0] for r in load("aslr")["runs"]], size=16)
         smash = VGroup(region(2.6, 0.5, r"buffer", DATA, font_size=16), region(2.6, 0.4, r"\texttt{ra}", NO,
                                                                              font_size=16)).arrange(UP, buff=0)
-        tiles = Group(
-            tile(mem, r"the address space", DATA),
-            tile(frames, r"frames and conventions", CTRL),
-            tile(bars, r"five allocators, \ one trace", YES),
-            tile(objs, r"object files, \ linked", FUNC),
-            tile(asl, r"randomized layout", HEAD),
-            tile(smash, r"the stack smash", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ The Running Program", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
@@ -63,9 +44,16 @@ class Outro(WatchScene):
             "virtual mappings. Finally, a toy stack overwrite showed how distinct defenses interrupt different "
             "parts of an attack."
         )
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (mem, r"the address space", DATA),
+                (frames, r"frames and conventions", CTRL),
+                (bars, r"five allocators, \ one trace", YES),
+                (objs, r"object files, \ linked", FUNC),
+                (smash, r"the stack smash", NO),
+                (asl, r"randomized layout", HEAD),
+            ], cols=3, vo=vo, marks=["We followed", "branches frames", "Five simulated", "Pebble gained", "a toy stack", "distinct defenses"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

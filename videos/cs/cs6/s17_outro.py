@@ -6,20 +6,9 @@ from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble import isa as I
 from explainer.endscreen import end_screen
+from explainer import storyboard as B
 from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, Datapath, box, fmt,
                                   load, sci, word_bits)
-
-
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
 
 
 class Outro(WatchScene):
@@ -50,15 +39,6 @@ class Outro(WatchScene):
         job = load("job")
         led = ledger_table([{"part": 6, "label": r"Pebble", "seconds": job["ledger"][0]["seconds"]}], font_size=18,
                            row_h=0.4, label_width=1.6, bar_width=3.0)
-        tm = MathTex("\\text{bounded TM simulation}", font_size=32, color=FUNC)
-        tiles = Group(
-            tile(wb, r"an instruction set, \ bit by bit", CODE),
-            tile(dp, r"the single-cycle datapath", YES),
-            tile(grid, r"control: \ a truth table", CTRL),
-            tile(st, r"Euclid, \ gate by gate", DATA),
-            tile(led, r"the Job: \ ledger row 0", COST),
-            tile(tm, "bounded simulation", FUNC),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ The Stored-Program Computer", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "What we built in this part. An instruction set, designed bit by bit. A single-cycle datapath, assembled "
@@ -66,9 +46,16 @@ class Outro(WatchScene):
             "assembler, the first programs, and devices at memory addresses. A gate-level machine that agrees with its "
             "emulator on every program we tried, runs Euclid and a Turing machine, and counts the words of a "
             "paragraph. And the first row of the ledger: a hundred and seven billion cycles for thirty novels."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (wb, r"an instruction set, \ bit by bit", CODE),
+                (dp, r"the single-cycle datapath", YES),
+                (grid, r"control: \ a truth table", CTRL),
+                (st, r"Euclid, \ gate by gate", DATA),
+                (B.pic("tape"), "bounded simulation", FUNC),
+                (led, r"the Job: \ ledger row 0", COST),
+            ], cols=3, vo=vo, marks=["An instruction", "A single-cycle", "a control unit", "A gate-level", "a Turing", "And the first"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

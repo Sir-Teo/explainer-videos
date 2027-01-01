@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Agreement", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"V(a) < V(b) \iff a \to b", font_size=40, color=LAM), r"vector clocks", LAM),
-            tile(MathTex(r"f + 1", font_size=60, color=YES), r"rounds, \ with clocks", YES),
-            tile(MathTex(r"\text{bivalent}", font_size=52, color=NO), r"FLP", NO),
-            tile(MathTex(r"Q_1 \cap Q_2 \neq \varnothing", font_size=44, color=HEAD), r"Paxos and Raft", HEAD),
-            tile(MathTex(r"n \ge 3f + 1", font_size=52, color=KERN), r"Byzantine generals", KERN),
-            tile(MathTex(r"(q/p)^z", font_size=56, color=DATA), r"Nakamoto", DATA),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. The two generals, who cannot be certain. Causality instead of time, with "
             "Lamport's clocks and vector clocks, and snapshots of a system that never stops. Consensus in f plus "
@@ -49,9 +29,16 @@ class Outro(WatchScene):
             "failure detectors and partial synchrony as the ways around. Paxos and Raft, safe because majorities "
             "intersect, and our Raft surviving a thousand storms while its broken twins did not. And traitors: "
             "three f plus one, PBFT, HotStuff, and Nakamoto's chain of work."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.row(B.pic("clock", 1.7), B.arrow(0.9), B.pic("clock", 1.7), buff=0.35), r"vector clocks", LAM),
+                (B.pic("round_table"), r"rounds, \ with clocks", YES),
+                (B.row(pix.box("0", NO, 100), pix.math("?", NO, 150), pix.box("1", NO, 100), buff=0.35), r"FLP", NO),
+                (B.pic("raft"), r"Paxos and Raft", HEAD),
+                (B.row(D.castle(2.0), B.people(4, h=1.3, lit=(3,), color="#FF7A7A", other="#C9D3E0"), buff=0.35), r"Byzantine generals", KERN),
+                (B.pic("links"), r"Nakamoto", DATA),
+            ], cols=3, vo=vo, marks=["Lamport's clocks", "Consensus in", "FLP's proof", "Paxos and", "And traitors", "Nakamoto's chain"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

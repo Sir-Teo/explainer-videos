@@ -5,20 +5,9 @@ import numpy as np
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.endscreen import end_screen
+from explainer import storyboard as B
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, Shelves,
                                   address_bits, box, fmt, load, mono, plot_range)
-
-
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
 
 
 class Outro(WatchScene):
@@ -54,14 +43,6 @@ class Outro(WatchScene):
             for key, c in (("ijk", NO), ("ikj", DATA), ("tiled", YES))])
         bound = MathTex(r"Q \ge \frac{2n^3}{\sqrt{M}} - 2M", font_size=40, color=HEAD)
         led = ledger_table(load("job")["ledger"], font_size=18, row_h=0.4, label_width=1.8, bar_width=3.0)
-        tiles = Group(
-            tile(bits, r"tag, \ index, \ offset", DATA),
-            tile(sh, r"sets and ways", CTRL),
-            tile(stairs, r"this machine's staircase", HEAD),
-            tile(mm, r"programming for caches", YES),
-            tile(bound, r"the red-blue pebble game", HEAD),
-            tile(led, r"the Job: \ ledger row 3", COST),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ The Memory Hierarchy", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "We built cache lookup and replacement models, examined signed miss-accounting comparisons, and measured "
@@ -73,9 +54,16 @@ class Outro(WatchScene):
             "assumptions; the billions of table-line visits are not billions of physical DRAM misses. These "
             "distinctions let us connect a visualization to a calculation without claiming more than either "
             "establishes."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (bits, r"tag, \ index, \ offset", DATA),
+                (sh, r"sets and ways", CTRL),
+                (stairs, r"this machine's staircase", HEAD),
+                (mm, r"programming for caches", YES),
+                (bound, r"the red-blue pebble game", HEAD),
+                (led, r"the Job: \ ledger row 3", COST),
+            ], cols=3, vo=vo, marks=["We built", "replacement models", "measured this", "Loop ordering", "The red-blue", "The Job's"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

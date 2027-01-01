@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Scale", font_size=38).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"R + W > N", font_size=56, color=HEAD), r"quorums", HEAD),
-            tile(MathTex(r"a \sqcup b = b \sqcup a", font_size=48, color=YES), r"CRDTs converge", YES),
-            tile(MathTex(r"\tfrac{1}{n+1}", font_size=64, color=LAM), r"keys moved, \ consistent hashing", LAM),
-            tile(MathTex(r"2\varepsilon", font_size=64, color=KERN), r"Spanner's commit wait", KERN),
-            tile(MathTex(r"\text{map} \to \text{shuffle} \to \text{reduce}", font_size=36, color=DATA),
-                 r"re-execution, \ not replication", DATA),
-            tile(MathTex(r"1 - 0.99^{100}", font_size=52, color=NO), r"the tail at scale", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. The datacenter as one computer, and what its distances cost. Replicas, "
             "their lag, and quorums whose overlap buys fresh reads, with the staleness of sloppier quorums "
@@ -51,9 +30,16 @@ class Outro(WatchScene):
             "block for ever, and Spanner, which waits out its clock uncertainty. The Job as MapReduce on sixteen "
             "Pebbles, surviving a crash. And the tail: one slow server in a hundred, hedged requests, two choices, "
             "and failures that feed themselves."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("venn"), r"quorums", HEAD),
+                (B.pic("deal"), r"CRDTs converge", YES),
+                (B.pic("ring"), r"keys moved, \ consistent hashing", LAM),
+                (B.row(B.pic("world", 1.8), B.pic("clock", 1.6), buff=0.35), r"Spanner's commit wait", KERN),
+                (B.row(D.book(1.9), B.arrow(0.9), B.many(lambda k: D.server_rack(1.0), 6, 3), buff=0.35), r"re-execution, \ not replication", DATA),
+                (B.row(D.server_rack(1.8), D.server_rack(1.8), D.server_rack(1.8), B.pic("hourglass", 1.8), buff=0.3), r"the tail at scale", NO),
+            ], cols=3, vo=vo, marks=["quorums whose", "CRDTs whose", "A hash", "and Spanner", "The Job", "And the tail"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

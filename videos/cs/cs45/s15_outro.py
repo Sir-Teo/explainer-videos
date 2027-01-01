@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ The Cloud", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"\text{desired} - \text{actual}", font_size=44, color=YES), r"reconciliation", YES),
-            tile(MathTex(r"\tfrac{11}{9}\,\mathrm{OPT} + \tfrac{6}{9}", font_size=52, color=HEAD), r"first fit decreasing",
-                 HEAD),
-            tile(MathTex(r"u_{t} = K\,e_{t-d}", font_size=56, color=KERN), r"autoscaling", KERN),
-            tile(MathTex(r"C(c, a)", font_size=60, color=DATA), r"Erlang C", DATA),
-            tile(MathTex(r"\text{MTTDL}", font_size=56, color=LAM), r"durability", LAM),
-            tile(label(r"\$ per request", font_size=40, color=NO), r"the bill", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Control loops that compare what should be with what is and close the gap, "
             "and stay correct when events are lost. Scheduling as bin packing, NP-hard, with heuristics that come "
@@ -51,9 +30,16 @@ class Outro(WatchScene):
             "for how many servers a queue needs. Durability derived from a Markov chain, and the correlated failures "
             "that decide it in practice. And a bill for everything. One idea runs through it: the cloud is the "
             "series' ideas at the scale of buildings, with a price on every decision."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("thermometer"), r"reconciliation", YES),
+                (B.row(*[VGroup(*[Rectangle(width=1.0, height=h - 0.07, stroke_width=3, color=c, fill_color=c, fill_opacity=0.5) for h, c in hs]).arrange(UP, buff=0.07) for hs in (((1.3, DATA), (0.9, YES)), ((1.6, HEAD), (0.6, DATA)), ((1.0, YES), (1.2, HEAD)))], buff=0.3), r"first fit decreasing", HEAD),
+                (B.pic("cycle_wave"), r"autoscaling", KERN),
+                (B.row(B.people(4, h=1.4), D.server_rack(2.0), buff=0.5), r"Erlang C", DATA),
+                (B.pic("safe"), r"durability", LAM),
+                (B.coins(5), r"the bill", NO),
+            ], cols=3, vo=vo, marks=["Control loops", "Scheduling as", "Autoscalers as", "Erlang's formula", "Durability derived", "And a bill"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

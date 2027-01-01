@@ -3,20 +3,9 @@ from __future__ import annotations
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.endscreen import end_screen
+from explainer import storyboard as B
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, chips, code, load, region, tree)
 from videos.cs.cs12.s03_regex import mod3_diagram
-
-
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
 
 
 def lr_actions():
@@ -36,19 +25,6 @@ class Outro(WatchScene):
 
     def recap(self):
         lx = load("lexer")
-        tiles = Group(
-            tile(mod3_diagram(), r"automata", DATA),
-            tile(Text("(0|1(01*0)*1)*", font="DejaVu Sans Mono", font_size=26, color=HEAD), r"Kleene's theorem",
-                 HEAD),
-            tile(VGroup(*[Text(f"{x}[{y}{y}]{z}", font="DejaVu Sans Mono", font_size=18, color=NO) for x, y, z in
-                          (("a", "a", "aaabbbbb"), ("", "aa", "aaabbbbb"), ("aa", "a", "aabbbbb"))]).arrange(DOWN),
-                 r"the pumping lemma", NO),
-            tile(chips(lx["sample_tokens"][:8], font_size=16, max_width=4), r"tokens", CTRL),
-            tile(tree(("E", [("E", [("T", [("F", ["id"])])]), "+", ("T", [("T", [("F", ["id"])]), "*",
-                                                                            ("F", ["id"])])]), dx=0.5, dy=0.45,
-                      font_size=15), r"grammars and parse trees", YES),
-            tile(code(lr_actions(), size=18), r"LR parsing", FUNC),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Languages and Automata", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "What we built in this part. Languages as sets of strings, and the machines that recognize them. "
@@ -58,9 +34,16 @@ class Outro(WatchScene):
             "Pebble language. Context-free grammars, ambiguity and pushdown automata; CYK and Earley; LL one and "
             "Pratt from the top down, and LR, SLR and LALR from the bottom up, checked against bison. And the "
             "Pebble language's own grammar and parser, run on the Job."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (mod3_diagram(), r"automata", DATA),
+                (Text("(0|1(01*0)*1)*", font="DejaVu Sans Mono", font_size=26, color=HEAD), r"Kleene's theorem", HEAD),
+                (VGroup(*[Text(f"{x}[{y}{y}]{z}", font="DejaVu Sans Mono", font_size=18, color=NO) for x, y, z in (("a", "a", "aaabbbbb"), ("", "aa", "aaabbbbb"), ("aa", "a", "aabbbbb"))]).arrange(DOWN), r"the pumping lemma", NO),
+                (chips(lx["sample_tokens"][:8], font_size=16, max_width=4), r"tokens", CTRL),
+                (tree(("E", [("E", [("T", [("F", ["id"])])]), "+", ("T", [("T", [("F", ["id"])]), "*", ("F", ["id"])])]), dx=0.5, dy=0.45, font_size=15), r"grammars and parse trees", YES),
+                (code(lr_actions(), size=18), r"LR parsing", FUNC),
+            ], cols=3, vo=vo, marks=["the machines that", "Regular expressions", "The pumping", "A lexer", "Context-free grammars", "and LR"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Quantum Computation", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"kT \ln 2", font_size=56, color=KERN), r"the price of forgetting", KERN),
-            tile(MathTex(r"\alpha|0\rangle + \beta|1\rangle", font_size=48, color=DATA), r"the qubit", DATA),
-            tile(MathTex(r"\cos^2 \tfrac{\pi}{8} > \tfrac34", font_size=50, color=YES), r"entanglement wins CHSH", YES),
-            tile(MathTex(r"\tfrac{1}{\sqrt{N}} \sum_k \omega^{jk} |k\rangle", font_size=44, color=HEAD), r"the QFT",
-                 HEAD),
-            tile(MathTex(r"15 = 3 \times 5", font_size=52, color=NO), r"Shor on our simulator", NO),
-            tile(MathTex(r"\tfrac{\pi}{4}\sqrt{N}", font_size=56, color=LAM), r"Grover, \ and no faster", LAM),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. The energy cost of erasing a bit, and reversible computation that avoids "
             "it. The qubit, a unit vector of two complex amplitudes, and gates that rotate it on the Bloch sphere. "
@@ -51,9 +30,16 @@ class Outro(WatchScene):
             "quantum Fourier transform, built from Part 19's butterflies; phase estimation; Shor's algorithm, "
             "factoring fifteen and twenty-one on our own simulator; Grover's square-root search, and the proof that "
             "it cannot be beaten; and error correction, which turns many noisy qubits into fewer good ones."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("thermometer"), r"the price of forgetting", KERN),
+                (B.pic("qubit"), r"the qubit", DATA),
+                (B.row(B.pic("qubit", 1.7), B.pic("bolt", 1.0), B.pic("qubit", 1.7), buff=0.2), r"entanglement wins CHSH", YES),
+                (B.pic("waves_match"), r"the QFT", HEAD),
+                (pix.tree(("15", "3", "5")), r"Shor on our simulator", NO),
+                (pix.falling(9, lit=5), r"Grover, \ and no faster", LAM),
+            ], cols=3, vo=vo, marks=["The energy", "The qubit", "Entanglement which", "The quantum", "Shor's algorithm", "Grover's square-root"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

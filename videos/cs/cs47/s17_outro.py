@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,14 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Search Engines", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"f \propto r^{-1}", font_size=60, color=GREY_A), r"Zipf's law", GREY_A),
-            tile(label(r"term $\to$ sorted ids", font_size=40, color=HEAD), r"the inverted index", HEAD),
-            tile(MathTex(r"2\lfloor\log_2 g\rfloor + 1", font_size=48, color=DATA), r"Elias gamma", DATA),
-            tile(MathTex(r"\frac{tf\,(k_1+1)}{tf + k_1 \cdots}", font_size=48, color=YES), r"BM25", YES),
-            tile(MathTex(r"r = \tfrac{1-d}{N} + d\,M r", font_size=46, color=LAM), r"PageRank", LAM),
-            tile(label(r"layers of neighbours", font_size=38, color=KERN), r"HNSW", KERN),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. Zipf's and Heaps' laws, fitted on the novels. An inverted index, and three "
             "ways to intersect its lists, from a linear merge to galloping search. Gap codes whose lengths we "
@@ -50,9 +30,16 @@ class Outro(WatchScene):
             "candidates; PageRank as the stationary distribution of a random surfer; SimHash for near-duplicates; and "
             "vectors compressed by product quantization and searched through a layered graph. One idea runs through "
             "it: a good index does almost all of the work before the query arrives."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (pix.falling(), r"Zipf's law", GREY_A),
+                (B.row(pix.mono("whale"), B.arrow(0.9), pix.cells(("3", "5", "8"), side=1.0), buff=0.3), r"the inverted index", HEAD),
+                (pix.cells(("1000", "3", "4", "2"), side=1.1, size=40, lit=(1, 2, 3)), r"Elias gamma", DATA),
+                (B.pic("results"), r"BM25", YES),
+                (B.pic("hops"), r"PageRank", LAM),
+                (pix.over(*[pix.graph({k: (w * k, 0) for k in range(n)}, [(k, k + 1) for k in range(n - 1)], names={k: "" for k in range(n)}, r=0.17, color="#F6C453" if n == 2 else "#5BA8FF") for n, w in ((2, 3.6), (4, 1.2), (7, 0.6))], buff=0.4), r"HNSW", KERN),
+            ], cols=3, vo=vo, marks=["Zipf's and", "An inverted", "Gap codes", "BM25 from", "PageRank as", "a layered"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

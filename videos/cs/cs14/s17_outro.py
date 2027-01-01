@@ -12,18 +12,6 @@ from videos.cs.cs14.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PA
                                    deriv_tree, lam_tree, load, mono)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
         end_screen(self)
 
     def recap(self):
-        tiles = Group(
-            tile(lam_tree(parse(r"(\x. x x) ((\y. y) z)"), font_size=18), r"terms and $\beta$", LAM),
-            tile(church_boxes(3), r"Church encodings", FUNC),
-            tile(MathTex(r"Y = \lambda f.\,(\lambda x.\, f\,(x\,x))\,(\lambda x.\, f\,(x\,x))", font_size=30),
-                 r"recursion", CTRL),
-            tile(deriv_tree(load("stlc")["small_deriv"], font_size=20), r"types and safety", YES),
-            tile(mono("('a -> 'a) -> 'a -> 'a", 22, YES), r"inference", DATA),
-            tile(MathTex(r"((A \to B) \to A) \to A", font_size=34, color=HEAD), r"propositions as types", HEAD),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Lambda and Types", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
@@ -56,9 +35,16 @@ class Outro(WatchScene):
             "Propositions-as-types connected proof search with programs, with Kripke countermodels certifying the "
             "displayed intuitionistic non-theorems."
         )
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (lam_tree(parse(r"(\x. x x) ((\y. y) z)"), font_size=18), r"terms and $\beta$", LAM),
+                (church_boxes(3), r"Church encodings", FUNC),
+                (B.pic("repeat"), r"recursion", CTRL),
+                (deriv_tree(load("stlc")["small_deriv"], font_size=20), r"types and safety", YES),
+                (mono("('a -> 'a) -> 'a -> 'a", 22, YES), r"inference", DATA),
+                (B.row(B.pic("seal", 2.2), pix.math("=", HEAD, 130), B.pic("code_page", 1.9), buff=0.35), r"propositions as types", HEAD),
+            ], cols=3, vo=vo, marks=["We built", "Church encodings", "fixed points", "simple types", "Hindley Milner", "Propositions-as-types connected"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

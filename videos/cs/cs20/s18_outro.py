@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono)
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -32,14 +20,6 @@ class Outro(WatchScene):
         end_screen(self)
 
     def recap(self):
-        tiles = Group(
-            tile(MathTex(r"A(Br) \overset{?}{=} Cr", font_size=40, color=DATA), r"Freivalds; \ Schwartz--Zippel", DATA),
-            tile(MathTex(r"\binom{n}{2}^{-1}", font_size=44, color=LAM), r"Karger's contraction", LAM),
-            tile(MathTex(r"\le \tfrac14", font_size=44, color=YES), r"Miller--Rabin", YES),
-            tile(MathTex(r"(1 - e^{-kn/m})^k", font_size=40, color=HEAD), r"Bloom filters", HEAD),
-            tile(MathTex(r"\frac{eN}{w},\ e^{-d}", font_size=40, color=COST), r"Count-Min: \ ledger row 9", COST),
-            tile(MathTex(r"\frac{1.04}{\sqrt{m}}", font_size=44, color=CTRL), r"HyperLogLog", CTRL),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ Randomness as a Resource", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
@@ -49,9 +29,16 @@ class Outro(WatchScene):
             'filters, reservoirs, Misra–Gries and Count-Min, and the Job in eighteen kilobytes. HyperLogLog, the AMS'
             ' sketch and MinHash. The probabilistic method, and the ways to remove the coins.'
         )
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.row(B.pic("matrix", 2.2), pix.tick(1.3), buff=0.6), r"Freivalds; \ Schwartz--Zippel", DATA),
+                (B.row(B.pic("graph", 2.2), B.pic("snip", 1.7), buff=0.6), r"Karger's contraction", LAM),
+                (B.row(pix.mono("561"), pix.cross(0.8), buff=0.5), r"Miller--Rabin", YES),
+                (pix.cells("01101001", lit=(1, 2, 4, 7)), r"Bloom filters", HEAD),
+                (pix.grid(((1, 0, 2, 0, 1), (0, 2, 1, 1, 0), (2, 0, 0, 1, 1)), side=0.6, colors={0: "#263044", 1: "#5BA8FF", 2: "#F6C453"}), r"Count-Min: \ ledger row 9", COST),
+                (pix.bits("00001"), r"HyperLogLog", CTRL),
+            ], cols=3, vo=vo, marks=["Freivalds' check", "Karger's random", "Miller–Rabin", "Bloom filters", "and Count-Min", "HyperLogLog the"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

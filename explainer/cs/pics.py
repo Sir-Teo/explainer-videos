@@ -8,7 +8,7 @@ whole frame.  Used with ``explainer/storyboard.py`` (``B``) and the drawing libr
 from __future__ import annotations
 
 import numpy as np
-from manim import (BOLD, DOWN, GREY_B, LEFT, ORIGIN, RIGHT, UP, WHITE, Arrow, Circle, Dot, Ellipse, Line, MathTex,
+from manim import (BOLD, DOWN, GREY_B, LEFT, ORIGIN, RIGHT, UP, WHITE, Arrow, Circle, Dot, Ellipse, Line, MathTex, Rectangle,
                    RoundedRectangle, Square, Text, VGroup, VMobject)
 
 from explainer.analysis import label
@@ -219,3 +219,68 @@ def orbit(h=2.4, color="#F6C453"):
     planet = Dot(path.point_from_proportion(0.3), radius=0.2, color="#58A6FF")
     g = VGroup(path, sun, planet)
     return g.scale_to_fit_height(h)
+
+
+# ------------------------------------------------------------------------------------------ for the recaps' small tiles
+def job(h=1.8):
+    """The Job: a book, and the time it takes to count its words."""
+    from ..industry.draw import book
+    from ..storyboard import pic
+
+    return VGroup(book(h), Arrow(LEFT * 0.45, RIGHT * 0.45, buff=0, stroke_width=9, color=INK, tip_length=0.3),
+                  pic("clock", h)).arrange(RIGHT, buff=0.35)
+
+
+def falling(n=7, h=2.2, color="#5BA8FF", lit=None, hue="#F6C453"):
+    """Bars that fall like 1/rank; or, with ``lit``, equal low bars with one that stands out."""
+    tall = [1 / (k + 1) for k in range(n)] if lit is None else [1.0 if k == lit else 0.16 for k in range(n)]
+    return VGroup(*[Rectangle(width=0.36, height=h * t, stroke_width=0, fill_color=hue if k == (lit or 0) else color, fill_opacity=1)
+                    for k, t in enumerate(tall)]).arrange(RIGHT, buff=0.12, aligned_edge=DOWN)
+
+
+def path(points, color=INK, width=8, dots=False):
+    """A line through ``points``, with a dot at each if asked."""
+    at = [np.array([*p, 0.0]) for p in points]
+    g = VGroup(VMobject(stroke_color=color, stroke_width=width).set_points_as_corners(at))
+    return g.add(*[Circle(radius=0.13, stroke_width=0, fill_color=INK, fill_opacity=1).move_to(p) for p in at]) if dots else g
+
+
+def hilbert(color="#F6C453", s=0.5):
+    """Hilbert's curve, third order."""
+    def at(n, d):
+        x = y = 0
+        k = 1
+        while k < n:
+            rx = 1 & (d // 2)
+            ry = 1 & (d ^ rx)
+            if ry == 0:
+                if rx == 1:
+                    x, y = k - 1 - x, k - 1 - y
+                x, y = y, x
+            x, y, d, k = x + k * rx, y + k * ry, d // 4, 2 * k
+        return x * s, y * s
+    return path([at(8, d) for d in range(64)], color, 7)
+
+
+def lattice(n=5, m=4, slant=0.35, color="#5BA8FF", lit=(2, 1)):
+    """The points of a slanted lattice, and a target beside one of them."""
+    g = VGroup(*[Circle(radius=0.11, stroke_width=0, fill_color=color, fill_opacity=1).move_to([x * 0.7 + y * slant, y * 0.6, 0])
+                 for x in range(n) for y in range(m)])
+    x, y = lit
+    return g.add(Circle(radius=0.15, stroke_width=0, fill_color="#FF7A7A", fill_opacity=1).move_to([x * 0.7 + y * slant + 0.26, y * 0.6 + 0.24, 0]))
+
+
+def nested(colors, h=2.4, w=3.4, step=0.45):
+    """Boxes inside boxes, from the outside in."""
+    return VGroup(*[RoundedRectangle(corner_radius=0.12, width=w - 2 * k * step * 1.2, height=h - 2 * k * step, stroke_width=6, stroke_color=c,
+                                     fill_color=c, fill_opacity=0.12) for k, c in enumerate(colors)])
+
+
+def terrace(color="#F6C453", w=3.0, h=1.9):
+    """A roof: a slope, then a flat top."""
+    return VGroup(path([(0, h + 0.3), (0, 0), (w + 0.3, 0)], "#6B7688", 6), path([(0.1, 0.15), (0.45 * w, h), (w + 0.1, h)], color, 11))
+
+
+def sawtooth(color="#4CD98A", n=4):
+    """A rate that climbs, halves and climbs again."""
+    return path([(0, 0.4), *[p for k in range(n) for p in ((0.9 * (k + 1), 1.9), (0.9 * (k + 1), 0.95))]][:-1], color, 11)

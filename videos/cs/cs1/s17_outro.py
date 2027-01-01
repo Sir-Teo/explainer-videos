@@ -5,21 +5,10 @@ import numpy as np
 from explainer import narration_credit
 from explainer.cs import *  # noqa: F403
 from explainer.endscreen import end_screen
+from explainer import storyboard as B
 from videos.cs.cs1.common import CODE, COST, CTRL, DATA, FUNC, HEAD, LIMIT, PART, YES, fmt, load, spacetime_mob
 from videos.cs.cs1.s02_algorithms import ramp
 from videos.cs.cs1.s14_beavers import density_rgb
-
-
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    box = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D, stroke_width=1.5,
-                           fill_color="#121722", fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(box.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(box.get_bottom() + UP * 0.3)
-    return Group(box, content, cap)
 
 
 class Outro(WatchScene):
@@ -36,21 +25,8 @@ class Outro(WatchScene):
         heat = bitmap(ramp(np.asarray(e["grid"], float).T / e["max_steps"])[::-1], width=2.2, height=2.2)
         pal = load("palindrome")
         zig = spacetime_mob(np.asarray(pal["st_long"]), width=1.2, height=2.2)
-        u = load("universal")
-        utab = VGroup(*[label(rf"${r['m_steps']}$ \ $\to$ \ ${fmt(r['u_steps'])}$", font_size=30, color=CODE)
-                        for r in u["rows"]]).arrange(DOWN, buff=0.18)
-        lam_ = VGroup(MathTex(r"\mathrm{PLUS}\ 2\ 3", font_size=40, color=FUNC),
-                      MathTex(r"\to_\beta^{6}\ \lambda f\,x.\, f^5 x", font_size=36, color=FUNC)).arrange(DOWN)
         r110 = bitmap(np.asarray(load("rule110")["grid"])[:150, -200:], [BACKGROUND, HEAD], width=3.2, height=2.2)
         bb = bitmap(density_rgb(np.asarray(load("beavers")["st5"])), width=3.4, height=2.2, smooth=True)
-        tiles = Group(
-            tile(heat, r"Euclid: \ Lam\'e's worst cases", DATA),
-            tile(zig, r"one tape: \ $n^2/2$ steps", COST),
-            tile(utab, r"$U$ runs any machine", CODE),
-            tile(lam_, r"functions alone compute", FUNC),
-            tile(r110, r"Rule 110 is universal", HEAD),
-            tile(bb, r"BB(5): \ $47{,}176{,}870$ steps", LIMIT),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         head = label(rf"Part {PART}: \ What Is a Computation?", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             "What we found in this part. Euclid's rule, followed without understanding, and Lamé's bound on its worst "
@@ -58,9 +34,16 @@ class Outro(WatchScene):
             "universal machine, running any other from its description, for a price. Functions alone, bowls of "
             "pebbles, and a row of cells, all computing the same things. And beyond them all, the halting problem, and "
             "a five-state machine whose forty-seven million steps took the world until 2024 to understand."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (heat, r"Euclid: \ Lam\'e's worst cases", DATA),
+                (zig, r"one tape: \ $n^2/2$ steps", COST),
+                (B.pic("tape"), r"$U$ runs any machine", CODE),
+                (B.pic("lambda"), r"functions alone compute", FUNC),
+                (r110, r"Rule 110 is universal", HEAD),
+                (bb, r"BB(5): \ $47{,}176{,}870$ steps", LIMIT),
+            ], cols=3, vo=vo, marks=["Euclid's rule", "Turing's machine which", "A universal", "Functions alone", "a row of", "a five-state"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

@@ -10,18 +10,6 @@ from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
 
-def tile(content, caption, color, TW=3.6, TH=2.3):
-    frame = RoundedRectangle(width=TW + 0.3, height=TH + 0.75, corner_radius=0.15, stroke_color=GREY_D,
-                             stroke_width=1.5, fill_color=BG, fill_opacity=1)
-    if content.width > TW:
-        content.scale_to_fit_width(TW)
-    if content.height > TH:
-        content.scale_to_fit_height(TH)
-    content.move_to(frame.get_center() + UP * 0.25)
-    cap = label(caption, font_size=22, color=color).move_to(frame.get_bottom() + UP * 0.3)
-    return Group(frame, content, cap)
-
-
 class Outro(WatchScene):
     def construct(self):
         self.recap()
@@ -34,15 +22,6 @@ class Outro(WatchScene):
 
     def recap(self):
         head = label(rf"Part {PART}: \ Spectral Graphs and Expanders", font_size=34).to_edge(UP, buff=0.3)
-        tiles = Group(
-            tile(MathTex(r"x^{\mathsf T} L x = \sum_{ij} (x_i - x_j)^2", font_size=40, color=HEAD), r"energy", HEAD),
-            tile(MathTex(r"\tfrac{\lambda_2}{2} \le \phi \le \sqrt{2\lambda_2}", font_size=46, color=YES),
-                 r"Cheeger", YES),
-            tile(MathTex(r"(1 - \tfrac{\gamma}{2})^t", font_size=54, color=DATA), r"mixing", DATA),
-            tile(MathTex(r"2\sqrt{d - 1}", font_size=56, color=KERN), r"Ramanujan", KERN),
-            tile(label(r"step, \ cloud, \ step", font_size=38, color=LAM), r"the zig-zag product", LAM),
-            tile(MathTex(r"C = 2m\,R_{\mathrm{eff}}", font_size=50, color=NO), r"graphs as circuits", NO),
-        ).arrange_in_grid(rows=2, cols=3, buff=(0.35, 0.35)).move_to(DOWN * 0.2)
         with self.voiceover(
             "What we built in this part. The Laplacian, whose quadratic form is the energy of a labelling, and whose "
             "second eigenvalue says how connected a graph is. The Fiedler vector and the sweep cut, with Cheeger's "
@@ -51,9 +30,16 @@ class Outro(WatchScene):
             "networks, where commute times are resistances, and the sparsifiers and solvers that led to maximum flow "
             "in almost linear time. One idea runs through it: a graph's eigenvalues summarize its global shape in a "
             "handful of numbers."
-        ):
-            self.play(FadeIn(head))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.15) for t in tiles], lag_ratio=0.25), run_time=4.0)
+        ) as vo:
+            self.play(FadeIn(head), run_time=0.4)
+            B.mosaic(self, [
+                (B.pic("map_dots"), r"energy", HEAD),
+                (pix.graph({0: (0, 0), 1: (0, 1.6), 2: (1.2, 0.8), 3: (3.2, 0.8), 4: (4.4, 1.6), 5: (4.4, 0)}, [(0, 1), (1, 2), (0, 2), (2, 3), (3, 4), (4, 5), (3, 5)], hot=[(2, 3)], names={k: "" for k in range(6)}, r=0.24), r"Cheeger", YES),
+                (B.pic("random_walk"), r"mixing", DATA),
+                (B.pic("expander"), r"Ramanujan", KERN),
+                (pix.path(((0, 0), (0.7, 1.5), (2.3, 0.3), (3.0, 1.8)), "#B79CFF", 11, dots=True), r"the zig-zag product", LAM),
+                (B.pic("light_bulb"), r"graphs as circuits", NO),
+            ], cols=3, vo=vo, marks=["The Laplacian", "The Fiedler", "Random walks", "Expanders random", "the zig-zag", "Graphs as"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(
