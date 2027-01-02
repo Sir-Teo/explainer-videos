@@ -134,23 +134,23 @@ class Pitfalls(WatchScene):
         s = load("srm")
         bad, fine = s["bad"], s["fine"]
         head = label(r"Check the split first", font_size=36).to_edge(UP, buff=0.3)
-        lo, hi, H = 48_000, 51_000, 3.6
+        mid, per = -0.9, 1.6 / 500                 # the height of half, and of one user above or below it
 
         def bars(case, x0):
+            """Each arm's distance from half: a bar from the expected count, so its length is the mismatch."""
             g = VGroup()
-            for j, (n, col, nm) in enumerate(((case["a"], DATA, "A"), (case["b"], LAM, "B"))):
-                h = (n - lo) / (hi - lo) * H
-                r = Rectangle(width=0.9, height=h, stroke_width=0, fill_color=col, fill_opacity=0.85)
-                r.move_to([x0 + j * 1.3, -2.4, 0], aligned_edge=DOWN)
-                g.add(VGroup(r, VGroup(label(nm, font_size=20, color=col), label(f"{n:,}", font_size=18, color=col))
-                             .arrange(DOWN, buff=0.08).next_to(r, DOWN, buff=0.12)))
             e = (case["a"] + case["b"]) / 2
-            ey = -2.4 + (e - lo) / (hi - lo) * H
-            g.add(DashedLine([x0 - 0.7, ey, 0], [x0 + 2.0, ey, 0], color=GREY_A))
+            for j, (n, col, nm) in enumerate(((case["a"], DATA, "A"), (case["b"], LAM, "B"))):
+                side = UP if n >= e else DOWN
+                r = Rectangle(width=0.9, height=max(abs(n - e) * per, 0.02), stroke_width=0, fill_color=col,
+                              fill_opacity=0.85).move_to([x0 + j * 1.3, mid, 0], aligned_edge=-side)
+                g.add(VGroup(r, VGroup(label(nm, font_size=20, color=col), label(f"{n:,}", font_size=18, color=col))
+                             .arrange(DOWN, buff=0.08).next_to(r, side, buff=0.12)))
+            g.add(DashedLine([x0 - 0.7, mid, 0], [x0 + 2.0, mid, 0], color=GREY_A))
             return g
         b1, b2 = bars(bad, -5.6), bars(fine, -2.3)
-        cut = note(r"bars start at 48,000", font_size=16).move_to([-3.3, -3.45, 0])
-        exp = label(r"expected: \ half", font_size=16, color=GREY_A).next_to(b1[2], UP, buff=0.1).align_to(b1[2], LEFT)
+        cut = note(r"bars: \ users above or below half", font_size=16).move_to([-3.3, -3.45, 0])
+        exp = label(r"expected: \ half", font_size=16, color=GREY_A).next_to(b1[2], DOWN, buff=0.1).align_to(b1[2], LEFT)
         chi = MathTex(r"\chi^2 = \sum \frac{(O - E)^2}{E}", font_size=32, color=WHITE)
         r1 = wrapped_label(rf"{bad['a']:,} against {bad['b']:,}: \ $\chi^2 = {bad['chi2']:.1f}$, \ "
                            rf"$p = {bad['p']:.4f}$: \ the split is broken", 5.0, font_size=20, color=NO)
@@ -172,13 +172,13 @@ class Pitfalls(WatchScene):
         ) as vo:
             self.play(FadeIn(head), FadeIn(cut))
             vo.wait_until("a")
-            self.play(*[GrowFromEdge(b[0], DOWN) for b in b1[:2]], *[FadeIn(b[1:]) for b in b1[:2]], Create(b1[2]),
+            self.play(*[GrowFromEdge(b[0], e) for b, e in zip(b1[:2], (DOWN, UP))], *[FadeIn(b[1:]) for b in b1[:2]], Create(b1[2]),
                       FadeIn(exp))
             vo.wait_until("b")
             self.play(Write(chi))
             self.play(FadeIn(r1))
             vo.wait_until("c")
-            self.play(*[GrowFromEdge(b[0], DOWN) for b in b2[:2]], *[FadeIn(b[1:]) for b in b2[:2]], Create(b2[2]),
+            self.play(*[GrowFromEdge(b[0], e) for b, e in zip(b2[:2], (DOWN, UP))], *[FadeIn(b[1:]) for b in b2[:2]], Create(b2[2]),
                       FadeIn(r2))
             vo.wait_until("d")
             self.play(FadeIn(causes))

@@ -160,7 +160,7 @@ class Network(WatchScene):
         backs.arrange(RIGHT, buff=0.18).move_to([-4.0, -0.1, 0])
         links = VGroup(*[Line(lb.get_bottom(), b.get_top(), color=GREY_B, stroke_width=2) for b in backs])
         bad = 2
-        xb = Cross(backs[bad], stroke_color=NO, stroke_width=4)
+        xb = Cross(stroke_color=NO, stroke_width=7, scale_factor=0.18).move_to(backs[bad].get_top() + UP * 0.1)   # its name stays readable
         hc = label(r"fails its health check: \ no new connections", font_size=16, color=NO).next_to(backs, DOWN,
                                                                                                     buff=0.15)
         hl = label(r"one name in front; \ layer 4 by connection, \ or layer 7 by request", font_size=16,

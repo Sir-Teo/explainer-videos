@@ -29,7 +29,7 @@ class Outro(WatchScene):
             m[1].move_to(m[0])
         mesi.arrange_in_grid(2, 2, buff=0.5)
         fs = load("falseshare")["rows"]
-        ax = Axes(x_range=[0.5, 4.5, 1], y_range=[0, 90, 30], x_length=3.0, y_length=2.0, tips=False,
+        ax = Axes(x_range=[0.5, 4.5, 1], y_range=[0, 1.1 * max(r["same"] for r in fs), 10], x_length=3.0, y_length=2.0, tips=False,
                   axis_config={"color": GREY_D})
         fsg = VGroup(ax, VMobject(color=NO, stroke_width=3).set_points_as_corners(
             [ax.c2p(r["threads"], r["same"]) for r in fs]), VMobject(color=YES, stroke_width=3).set_points_as_corners(

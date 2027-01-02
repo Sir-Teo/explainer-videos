@@ -26925,7 +26925,7 @@
     "with nothing real, \\ at least one false discovery in 5.0\\% of experiments, \\ against 64.1\\% uncorrected": "什么都不真实时，\\ 5.0\\% 的实验至少有一个错误发现，\\ 不校正则是 64.1\\%",
     "four real effects among twenty: \\ illustrative": "二十个中有四个真实效应：\\ 示意",
     "Check the split first": "先检查分流",
-    "bars start at 48,000": "柱子从 48,000 开始",
+    "bars: \\ users above or below half": "柱：\\ 比一半多或少的用户数",
     "expected: \\ half": "期望：\\ 一半",
     "50,000 against 49,000: \\ $\\chi^2 = 10.1$, \\ $p = 0.0015$: \\ the split is broken": "50,000 对 49,000：\\ $\\chi^2 = 10.1$，\\ $p = 0.0015$：\\ 分流出了问题",
     "50,100 against 49,900: \\ $\\chi^2 = 0.4$, \\ $p = 0.53$: \\ chance": "50,100 对 49,900：\\ $\\chi^2 = 0.4$，\\ $p = 0.53$：\\ 偶然",
