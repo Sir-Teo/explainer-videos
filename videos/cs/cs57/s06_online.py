@@ -523,13 +523,13 @@ class Online(WatchScene):
             "And online turns into batch: feed a training set in one example at a time and average the points played."
             " By convexity the average's expected risk exceeds the best by at most the regret over T."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(g), FadeIn(ill))
-            vo.wait_until("a")
-            self.play(Write(col[0][0]), FadeIn(col[0][1]))
-            vo.wait_until("b")
             dot = Dot(ax.c2p(ws[0], 0), radius=0.09, color=HEAD)
             par = ax.plot(lambda w: (w - z[0]) ** 2, x_range=[0, 1], color=DATA, stroke_width=2.5)
-            self.play(FadeIn(dot), Create(par), run_time=0.6)
+            self.play(FadeIn(head), FadeIn(g), FadeIn(ill), FadeIn(dot, scale=2))
+            vo.wait_until("a")
+            self.play(Create(par), run_time=1)
+            self.play(Write(col[0][0]), FadeIn(col[0][1]))
+            vo.wait_until("b")
             for t in range(R):
                 newp = ax.plot(lambda w, c=z[t]: (w - c) ** 2, x_range=[0, 1], color=DATA, stroke_width=2.5)
                 self.play(Transform(par, newp), run_time=0.3)

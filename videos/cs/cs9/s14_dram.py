@@ -46,10 +46,10 @@ class Dram(WatchScene):
                         fill_opacity=0.15).next_to(rows, DOWN, buff=0.3)
         bl = label(r"row buffer \ (8 KiB)", font_size=20, color=HEAD).next_to(buf, DOWN, buff=0.1)
         steps = VGroup(
-            flush("\\textit{activate}: \\ sense and restore a row; \\ \\\\ assigned $t_{RCD}=14$ ns", font_size=22,
+            flush(r"\textit{activate}: \ sense and restore a row; \ \\ $t_{RCD}=14$ ns here", font_size=22,
                   color=DATA),
-            flush("\\textit{read}: \\ select columns; \\ \\\\ assigned $t_{CAS}=14$ ns", font_size=22, color=YES),
-            flush("\\textit{precharge}: \\ prepare bitlines; \\ \\\\ assigned $t_{RP}=14$ ns", font_size=22,
+            flush(r"\textit{read}: \ select columns; \ \\ $t_{CAS}=14$ ns here", font_size=22, color=YES),
+            flush(r"\textit{precharge}: \ prepare bitlines; \ \\ $t_{RP}=14$ ns here", font_size=22,
                   color=NO),
             flush("refresh interval depends on \\\\ device, temperature and mode", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.35).shift(UP * 0.3)
@@ -87,7 +87,7 @@ class Dram(WatchScene):
         ch = bar_chart([100 * d[k] for k in keys], [r"sequential", r"every 4 KiB", r"random"], [YES, CTRL, NO],
                        height=3.4, bar_w=1.4, gap=1.4, font_size=22, fmt_=lambda v: rf"{v:.0f}\%").move_to(DOWN * 0.3)
         cap = note(r"assigned model: \ 8 banks, \ 8 KiB rows, \ last row left open", font_size=18).next_to(ch, UP, buff=0.3)
-        punch = label("row hits avoid a row switch; \\ full timing and scheduling still matter", font_size=24,
+        punch = label(r"an open row is quick; \\ a new row means closing the old one first", font_size=24,
                       color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             "DRAM keeps the last row it opened on the desk. Ask for something in that row, and it's "

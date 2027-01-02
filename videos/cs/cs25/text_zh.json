@@ -228,6 +228,11 @@
   "the front door is safe": "前门是安全的",
   "what about the others?": "别的门呢？",
   "2024: a whole row settled": "2024年：一整排有了定论",
-  "one is still open": "还有一扇悬而未决"
+  "one is still open": "还有一扇悬而未决",
+  "searching and finding nothing proves nothing about the numbers you didn't try": "搜了没找到，对没试过的数什么都说明不了",
+  "a short program that prints $\\pi$: \\\\ 100,000 digits, \\ all checked": "一个打印 $\\pi$ 的短程序：100,000 位，全部核对过",
+  "toss a coin for every bit, \\ and run what you get": "每一位抛一次硬币，得到什么就运行什么",
+  "you creep closer and closer, \\ but never know how close you are": "你越来越近，却永远不知道有多近",
+  "with a limited memory, \\ you could at least try everything": "内存有限时，至少还可以全试一遍"
  }
 }

@@ -175,19 +175,18 @@ class Derand(WatchScene):
         with self.voiceover(
             (
             (
-            f'The probabilistic guarantees use ideal randomness, with limited independence sufficient for some '
-            f"arguments. Our reproducible experiments use seeded generators. <bookmark mark='a'/> In the 1960s and "
-            f"70s, many scientific programs used IBM's RANDU: multiply by sixty-five thousand five hundred and "
-            f"thirty-nine, modulo two to the thirty-one. <bookmark mark='b'/> Here are two and a half thousand "
-            f"consecutive triples of its outputs, plotted as points in a cube. They look random. <bookmark mark='c'/>"
-            f' Now turn the cube slowly. A projection can hide structure: watch how a cloud of points collapses into '
-            f"evenly spaced sheets as the viewpoint changes. <bookmark mark='d'/> The multiplier is two to the "
-            f'sixteen plus three, and squaring it shows that each output is six times the previous one minus nine '
-            f"times the one before, modulo two to the thirty-one. <bookmark mark='e'/> So nine u minus six v plus w "
-            f'is always a whole number, and every point lies on one of just '
-            f"{len(d['planes'])}"
-            f' planes. Any simulation that sampled points in space with RANDU was sampling fifteen sheets. Donald '
-            f'Knuth called it truly horrible.'
+            f"All our promises assume that the dice are fair. A computer's dice come from a formula, "
+            f"and a formula can be bad. <bookmark mark='a'/> In the 1960s and 70s, many scientific "
+            f"programs used IBM's RANDU: multiply by sixty-five thousand five hundred and "
+            f"thirty-nine, modulo two to the thirty-one. <bookmark mark='b'/> Here are two and a half "
+            f"thousand triples of its numbers, one after another, drawn as points in a cube. They "
+            f"look random. <bookmark mark='c'/> Now turn the cube slowly. Watch: the cloud falls into "
+            f"thin, even sheets. <bookmark mark='d'/> Why? The multiplier is two to the sixteen plus "
+            f"three. Square it, and you find that each number is six times the last one, minus nine "
+            f"times the one before, modulo two to the thirty-one. <bookmark mark='e'/> So nine u "
+            f"minus six v plus w is always a whole number, and every point lies on one of just "
+            f"{len(d['planes'])} planes. Any program that picked points in space with RANDU was "
+            f"picking from fifteen sheets. Donald Knuth called it truly horrible."
         )
         )
         ) as vo:

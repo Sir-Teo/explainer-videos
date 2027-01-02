@@ -84,7 +84,15 @@ class Loading(WatchScene):
             label(r"code can run but not be written", font_size=19, color=DATA),
             flush(r"data and stack can be written \\ but not run \ (chapter 14)", font_size=19, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(RIGHT, buff=0.4)
-        with self.voiceover("This is a schematic built from one Linux process's proc self maps snapshot. <bookmark mark='a'/> It orders selected mappings by virtual address: executable segments, a brk heap region, libraries and stack. Large allocations can use other mappings, and the layout is neither universal nor drawn to scale. Mapping virtual space does not mean every byte occupies physical RAM. <bookmark mark='b'/> The actual snapshot records permissions per mapping. In this build the code is executable and not writable; ordinary data and stack are writable and not executable. The schematic groups library mappings for readability, although those mappings have different permissions. Part 32 connects virtual mappings to physical pages.") as vo:
+        with self.voiceover(
+            "Where does everything live while a program runs? Linux will tell you: this map is drawn "
+            "from a real program. <bookmark mark='a'/> At one end, the code. Then the heap, the "
+            "libraries, and the stack. We picked out the main pieces, and the sizes aren't to scale. "
+            "Very big blocks may live somewhere else. And an address on this map doesn't mean that "
+            "memory is being used for it. <bookmark mark='b'/> Every piece has its own rules. You "
+            "can run the code, but you can't change it. You can change the data and the stack, but "
+            "you can't run them. Each library is really several pieces with different rules, and "
+            "we've drawn them as one. How these addresses become real memory is the story of Part 32.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(LaggedStart(*[FadeIn(g, shift=UP * 0.1) for g in reversed(list(strip))], lag_ratio=0.3), FadeIn(gaps), run_time=0.6)
             vo.wait_until('a')
@@ -104,7 +112,7 @@ class Loading(WatchScene):
                        font_size=19, colors=[[GREY_A, CODE, CODE, CODE]] * len(rows), mono_cols=(1, 2, 3)).move_to(
             UP * 0.6)
         pts = VGroup(
-            label("ASLR randomizes selected regions; PIE, platform and configuration determine coverage",
+            label(r"the system deals out new addresses at every start",
                   font_size=21, color=HEAD),
             label("less predictable addresses; leaks and repeated guesses can weaken protection", font_size=21,
                   color=YES),

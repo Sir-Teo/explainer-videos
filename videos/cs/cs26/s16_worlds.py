@@ -58,7 +58,7 @@ class Worlds(WatchScene):
         arrow = Arrow(cards[0].get_bottom() + DOWN * 0.3, cards[-1].get_bottom() + DOWN * 0.3, buff=0, color=GREY_B)
         al = VGroup(label(r"algorithms win", font_size=18, color=YES).next_to(arrow.get_start(), DOWN, buff=0.12),
                     label(r"cryptography wins", font_size=18, color=HEAD).next_to(arrow.get_end(), DOWN, buff=0.12))
-        note = label('hypothetical worlds with distributional / security assumptions; P $\\ne$ NP alone does not choose one',
+        note = label(r"five worlds we might be living in; \ nobody knows which",
                      font_size=22, color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             

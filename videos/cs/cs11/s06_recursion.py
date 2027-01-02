@@ -87,7 +87,15 @@ class Recursion(WatchScene):
         l2 = label(rf"as a jump: \ {b['deepest']} bytes, \ {b['steps']:,} instructions", font_size=18,
                    color=YES).next_to(ax.c2p(b["steps"], 0), UR, buff=0.1)
         yl = label(r"stack depth, \ $n = 100$", font_size=16, color=GREY_B).next_to(ax, LEFT, buff=0.1).shift(UP * 0.9)
-        with self.voiceover(f"A tail call can reuse a frame when nothing remains to do after it. <bookmark mark='a'/> This recursive call returns its result directly: no addition, cleanup or other pending operation follows it. <bookmark mark='b'/> In this Pebble example the arguments can be updated and control can jump back without saving another return address. General tail calls also have to respect calling conventions and language cleanup rules. <bookmark mark='c'/> Our ordinary sum uses {a['deepest']:,} bytes of stack and {a['steps']:,} instructions; this hand-written tail version uses no additional stack. Scheme requires proper tail recursion. C compilers may optimize eligible calls, but the language does not guarantee it. CPython does not generally eliminate Python tail-call frames.") as vo:
+        with self.voiceover(
+            f"If a call is the very last thing a function does, why keep its frame? "
+            f"<bookmark mark='a'/> Look at this one. It calls itself and hands the answer straight "
+            f"back. Nothing is left to add or to tidy up. <bookmark mark='b'/> So we can change the "
+            f"arguments in place and jump back to the top. No new return address is needed. "
+            f"<bookmark mark='c'/> Our ordinary sum needs {a['deepest']:,} bytes of stack and "
+            f"{a['steps']:,} instructions. This version needs no extra stack at all. Will your "
+            f"language do it for you? Scheme promises to. A C compiler may, but it doesn't have to. "
+            f"Python, as a rule, doesn't.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(src), run_time=0.6)
             vo.wait_until('a')

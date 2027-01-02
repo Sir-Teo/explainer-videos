@@ -108,13 +108,13 @@ class External(WatchScene):
             label(r"Parts 17 and 35 build them", font_size=25, color=HEAD),
         ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "B-trees organize search around blocks. Bayer and McCreight's work appeared in 1972. <bookmark "
-            "mark='a'/> A node groups many ordered keys and child pointers, with a node size chosen for a page or "
-            "other useful transfer unit. <bookmark mark='b'/> With maintained occupancy and fan-out on the order of "
-            "B, search height is on the order of one plus log base B of N. Cached upper nodes can reduce slow-store "
-            "reads, while variable-size records, updates and concurrency add design choices. B-tree relatives are "
-            "common in databases and file systems, alongside hash indexes, log-structured merge trees and other "
-            "structures."
+            "If every trip to the disk is slow, make every trip count. That's the B-tree, published "
+            "by Bayer and McCreight in 1972. <bookmark mark='a'/> One node holds hundreds of keys, "
+            "in order, with a pointer between each pair. It's as big as one page, so one trip brings "
+            "all of them. <bookmark mark='b'/> With so many ways to go at every step, the tree stays "
+            "very flat: its height is about log base B of N. And the top levels usually sit in "
+            "memory already, so you skip those trips too. Today most databases, and many file "
+            "systems, keep their indexes in some relative of this tree."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(root), Create(edges), FadeIn(kids), FadeIn(dots))

@@ -214,7 +214,7 @@ class AStar(WatchScene):
                   font_size=22, color=HEAD),
             flush(rf"{a['dijkstra'] / a['ch']:.0f}$\times$ fewer vertices than Dijkstra, \\ every answer identical",
                   font_size=22, color=YES),
-            flush("one fixed synthetic city; \\\\ query latency and scaling \\\\ are unmeasured",
+            flush(r"one made-up city; \\ counted: \ crossings searched, \\ not seconds",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         if side.width > 5.0:

@@ -53,7 +53,7 @@ class Hilbert(WatchScene):
             label(rf"brute force over $y$: \ $D = 13$ in {b[13]['tried']} tries, \ $D = 29$ in {words(b[29]['tried'])}; "
                   rf"\ $D = 61$: \ {words(b[61]['tried'])} tries, \ nothing", font_size=21, color=NO),
             label('positive nonsquare $D$, $y>0$: a solution exists; all convergents and nine timing runs retained', font_size=21, color=YES),
-            label('a bounded unsuccessful search excludes its searched range; a general no-solution claim needs proof', font_size=21,
+            label(r"searching and finding nothing proves nothing about the numbers you didn't try", font_size=21,
                   color=WHITE),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(

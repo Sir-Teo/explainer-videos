@@ -154,7 +154,7 @@ class IntegerPrograms(WatchScene):
                   r"\ and re-solve", font_size=21, color=HEAD),
             label(r"branch and \textbf{cut}: \ both, \ plus presolve and heuristics: \ CPLEX, \ Gurobi, \ SCIP, \ "
                   r"HiGHS", font_size=21, color=LAM),
-            label('solver progress depends on the benchmark family and protocol; \\ no universal speedup claimed', font_size=21, color=YES),
+            label(r"how much faster are solvers now? \ it depends which problems you ask about", font_size=21, color=YES),
             label(r"airline crews, \ power grids, \ kidney exchanges, \ chip placement", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.24).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(

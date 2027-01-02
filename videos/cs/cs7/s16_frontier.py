@@ -85,7 +85,7 @@ class Frontier(WatchScene):
                   font_size=20, color=GREY_A),
             label(rf"the Job: \ {100 * (1 - two):.1f}\% wrong $\to$ {100 * (1 - tage[2]['accuracy']):.1f}\% "
                   rf"$\to$ {100 - top:.1f}\%", font_size=20, color=COST),
-            flush('this tested perceptron plateaus; \\\\ size alone does not establish its cause', font_size=20, color=FUNC),
+            flush(r"this perceptron stops improving; \ making it bigger didn't help", font_size=20, color=FUNC),
             flush('one trace, online training; \\\\ compare algorithms, not an absolute ceiling', font_size=18, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.2)
         with self.voiceover(

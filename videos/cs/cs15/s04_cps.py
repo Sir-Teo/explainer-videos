@@ -54,7 +54,7 @@ class Continuations(WatchScene):
             [r"CPS", words(r["cps"]["max_stack"]), words(r["cps"]["closures"]), words(r["cps"]["words"])],
         ], widths=[3.6, 3.0, 2.4, 2.2], row_h=0.5, font_size=20,
             colors=[[WHITE, NO, WHITE, WHITE], [WHITE, YES, LAM, LAM]]).next_to(blk, DOWN, buff=0.45)
-        qual=label('logical VM slots; excludes host big-integer storage and time',font_size=18,color=HEAD).next_to(tab,DOWN,buff=.2)
+        qual=label(r"slots on the machine's stack",font_size=18,color=HEAD).next_to(tab,DOWN,buff=.2)
         pts = VGroup(
             label('these CPS calls are tail calls; pending work is explicit in closures', font_size=21,
                   color=GREY_A),

@@ -224,6 +224,14 @@
   "a thousand versions": "一千个版本",
   "a thousand files": "一千个文件",
   "one document, and some commas": "一份文件，几个逗号",
-  "one file's space, and searchable?": "一份的空间，还能搜索？"
+  "one file's space, and searchable?": "一份的空间，还能搜索？",
+  "build it once, \\ and every search takes only as long as the word": "造一次，之后每次查找只花一个词的时间",
+  "all those arrows take room: \\\\ far more than the text itself": "那些箭头都要占地方：远比文字本身多",
+  "the transform saves nothing by itself; \\ it makes saving easy": "变换本身什么都没省；它让节省变得容易",
+  "a step here looks things up in a table; \\ it isn't one letter compared": "这里的一步是查一次表，不是比较一个字母",
+  "zip only looks back 32 KB; \\ ours looks back further": "zip 只往回看 32 KB；我们的看得更远",
+  "each letter adds about $\\log_2(M/f_s)$ bits": "每个字母大约增加 $\\log_2(M/f_s)$ 位",
+  "Duda \\ (2009--2014): \\ one number holds the whole message": "杜达（2009--2014）：一个数装下整条消息",
+  "how many lines went in or out, \\ version by version": "每个版本有多少行进来或出去"
  }
 }

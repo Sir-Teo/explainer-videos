@@ -130,7 +130,7 @@ class Linear(WatchScene):
                          row_h=0.5, font_size=20,
                          colors=[[WHITE, NO, CTRL, YES, YES]] * len(rows)).next_to(head, DOWN, buff=0.5)
         protocol = VGroup(label(r"three runs per size, minimum shown; every result checked against a full sorted reference",font_size=18,color=GREY_B),
-                          label(r"counting uses a separate 16-bit domain; input copies/checks excluded; counter allocation included",font_size=18,color=GREY_B),
+                          label(r"counting sort: \ 16-bit numbers only",font_size=18,color=GREY_B),
                           label(d["gcc"]+r"; \ "+d["gxx"],font_size=16,color=GREY_B)).arrange(DOWN,buff=0.08).to_edge(DOWN,buff=0.32)
         if protocol.width>12.7:protocol.scale_to_fit_width(12.7)
         big = d["rows"][-1]

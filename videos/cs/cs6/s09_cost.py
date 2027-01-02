@@ -74,7 +74,7 @@ class Cost(WatchScene):
                   r"gate delays", font_size=24, color=GREY_A),
             label(rf"toy logic budget: \ 10 ps per gate + 70 ps registers: \ {cp['period_ps']} ps; "
                   rf"{cp['fmax_ghz']:.1f} GHz", font_size=24, color=CLOCK),
-            label("assume two 1 ns accesses: \\ $T=2.63$ ns, \\ $f\\approx380$ MHz \\\\ illustrative budget; \\ not a certified hardware clock", font_size=24, color=NO),
+            label(r"assume two 1 ns accesses: \ $T=2.63$ ns, \ $f\approx380$ MHz \\ an estimate, \ not a real chip", font_size=24, color=NO),
         ).arrange(DOWN, buff=0.3).move_to(DOWN * 1.2)
         with self.voiceover(
             

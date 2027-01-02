@@ -156,7 +156,7 @@ class Euler(WatchScene):
                            colors=[[WHITE,DATA,HEAD,YES]]*3).move_to(DOWN * .9)
         protocol = label(r"minimum of three complete scans; same graph; both counts equal $2E$",
                          font_size=20,color=YES).next_to(times,DOWN,buff=.2)
-        scope = label(r"different execution paths; packed-bit scan and cache-level causes are unmeasured",
+        scope = label(r"same answer, \ different roads through the memory",
                       font_size=20,color=GREY_A).to_edge(DOWN,buff=.35)
         with self.voiceover(
             "How do you store a graph? <bookmark mark='a'/> You can give every vertex a list of its neighbours. "

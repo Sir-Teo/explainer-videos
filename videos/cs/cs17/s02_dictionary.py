@@ -174,7 +174,7 @@ class Dictionary(WatchScene):
                          colors=[[WHITE, GREY_A, HEAD], [WHITE, GREY_A, NO]]).next_to(head, DOWN, buff=0.7)
         pts = VGroup(
             MathTex(r"\mathbb{E}[\text{colliding pairs}] = \binom{n}{2}\frac{1}{m}", font_size=32),
-            label(r"fixed polynomial hash observations; \ uniform expectation is a separate model", font_size=22,
+            label(r"middle: \ pure chance; \ right: \ our own hash, \ counted", font_size=22,
                   color=GREY_A),
             label(r"so a table must compare the keys themselves, \ and decide where the second one goes",
                   font_size=22, color=YES),

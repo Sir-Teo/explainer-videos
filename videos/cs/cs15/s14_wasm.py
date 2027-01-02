@@ -119,7 +119,7 @@ class Machines(WatchScene):
                   font_size=20, color=GREY_A),
             label('isolation also needs runtime bounds checks and a host-import policy', font_size=21,
                   color=YES),
-            label('Watt (2018): mechanized specification/checker/interpreter; not all browser engines', font_size=20, color=HEAD),
+            label(r"Watt \ (2018): \ the whole rule book, \ checked by machine", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.13).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "This is the scanner at the door. <bookmark mark='a'/> We broke the factorial on purpose. When it "
@@ -153,7 +153,7 @@ class Machines(WatchScene):
                   r"Kowalski, \ 1972)", font_size=20, color=GREY_A),
             label(rf"our tiny Prolog: \ depth-first resolution, \ {st['unify']} unifications, \ "
                   rf"{len(d['backwards'])} answers", font_size=20, color=GREY_A),
-            label('related unification ideas; details such as occurs checks depend on the engine',
+            label(r"the same matching idea, \ in every engine",
                   font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.13).to_edge(DOWN, buff=0.35)
         with self.voiceover(

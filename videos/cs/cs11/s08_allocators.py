@@ -207,7 +207,7 @@ class Allocators(WatchScene):
             label(r"glibc's \texttt{malloc} \ (ptmalloc, \ after Doug Lea's dlmalloc): \ size-class bins, \ boundary "
                   r"tags, \ coalescing", font_size=21, color=DATA),
             label("jemalloc, tcmalloc, mimalloc: size classes and local fast paths; ownership varies", font_size=21, color=YES),
-            label("large requests may use separate OS mappings; thresholds depend on policy",
+            label(r"a very big block comes straight from the system, \ and goes straight back",
                   font_size=21, color=FUNC),
             label(r"why per-thread caches: \ Part 10's lesson, \ a shared free list is a contended line", font_size=21,
                   color=CTRL),

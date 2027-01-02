@@ -133,7 +133,7 @@ class PolyTime(WatchScene):
         head2 = label(r"Polynomial, \ but slow", font_size=34).to_edge(UP, buff=0.35)
         tab.next_to(head2, DOWN, buff=0.4).to_edge(LEFT, buff=1.0)
         notes = VGroup(
-            flush('these fixed 2D regions: \\ widths and actual cut counts; \\\\ no universal fitted iteration law', font_size=21,
+            flush(r"our flat examples: \\ how much each cut takes away", font_size=21,
                   color=WHITE),
             flush('rational LP: \\ polynomial bit complexity; \\\\ coefficient encoding and radius assumptions matter',
                   font_size=21, color=HEAD),

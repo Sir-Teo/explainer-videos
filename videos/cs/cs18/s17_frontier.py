@@ -48,7 +48,7 @@ class Frontier(WatchScene):
             label(r"standard Dijkstra also outputs a nondecreasing distance order",font_size=21,color=GREY_A),
             label(r"comparison lower bound: some graph families encode sorting; not every fixed graph",font_size=21,color=GREY_A),
             label(r"2024 universal optimality: fixed graph, worst arc lengths, distance-ordering task",font_size=21,color=YES),
-            label(r"requires the specified working-set heap; our Python heap is an ordinary binary heap",font_size=21,color=LAM),
+            label(r"it needs a very special heap; \ ours is an ordinary one",font_size=21,color=LAM),
             label(r"distance-only algorithms have a different output requirement",font_size=22,color=HEAD),
         ).arrange(DOWN,buff=.2).move_to([0,-1.65,0])
         if steps.width>12.8:steps.scale_to_fit_width(12.8)
@@ -127,7 +127,7 @@ class Frontier(WatchScene):
         cost=label(r"amortized subpolynomial updates; not constant work for every update",font_size=22,color=LAM).set_y(-1.65)
         scope=VGroup(
             label(r"not an arbitrary-real-input or practical wall-time guarantee",font_size=23,color=HEAD),
-            label(r"a cited theorem; this episode implements Edmonds--Karp",font_size=22,color=GREY_A),
+            label(r"this result is theory; \ our own program uses Edmonds--Karp",font_size=22,color=GREY_A),
         ).arrange(DOWN,buff=.2).set_y(-2.65)
         with self.voiceover(
             "Flows had a breakthrough too. <bookmark mark='a'/> In 2022 Li Chen and colleagues found the maximum "

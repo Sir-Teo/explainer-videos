@@ -183,7 +183,7 @@ class RangeMin(WatchScene):
             label(r"built in $O(n)$ with one stack \ (chapter 5's monotonic stack)", font_size=21, color=WHITE),
             label(r"RMQ$(l, r)$ on the array $=$ LCA$(l, r)$ in this tree: \ the two problems are \textbf{the same}",
                   font_size=21, color=YES),
-            label('cited: linear preprocessing and constant queries; \\\\ implemented here: sparse-table $O(n\\log n)$ preprocessing', font_size=20, color=GREY_A),
+            label(r"possible: \ linear preparation, \ constant questions; \\ built here: \ the simpler table, \ $O(n\log n)$", font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             

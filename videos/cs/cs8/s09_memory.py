@@ -146,15 +146,15 @@ class Memory(WatchScene):
         said.scale(min(1.0, (right - left) / said.width)).move_to([left, ch.rows[8].get_center()[1] - 0.25, 0],
                                                                   aligned_edge=LEFT)
         with self.voiceover(
-            "This recorded example makes the ordering mistake visible. <bookmark mark='a'/> A younger load executes "
-            "before the older store's address is ready and reads zero from memory. <bookmark mark='b'/> The delayed "
-            "address resolves to the same word, which the older store must write with seventy-seven. <bookmark "
-            "mark='c'/> The model detects the overlapping younger load, squashes it and its dependents, and "
-            "refetches. The corrected load obtains seventy-seven after the required older-store ordering is "
-            "respected. In this recording the store retires before the replayed load starts; forwarding can satisfy "
-            "other valid cases before a store retires. <bookmark mark='d'/> The speculative run takes thirty-five "
-            "cycles and the conservative one twenty-nine. Speculation is not always faster: a wrong guess can cost "
-            "more than the waiting it avoided."
+            "Here is that mistake, caught in the act. <bookmark mark='a'/> A young load doesn't want "
+            "to wait. It reads zero from memory, while an older store is still working out its "
+            "address. <bookmark mark='b'/> Then the address arrives. It's the same place, and the "
+            "store is about to put seventy-seven there. <bookmark mark='c'/> So the load has read an "
+            "old value. The machine notices, throws away the load and everything that used it, and "
+            "fetches them again. This time the load gets seventy-seven. Here it waits until the "
+            "store is done; sometimes a store can hand its value straight over. <bookmark mark='d'/> "
+            "The gamble took thirty-five cycles. Waiting politely would have taken twenty-nine. "
+            "Guessing isn't always faster: a wrong guess can cost more than the wait."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ch.heads), FadeIn(leg),
                       LaggedStart(*[FadeIn(VGroup(ch.rows[i], ch.bars[i], ch.commits[i])) for i in range(6)],

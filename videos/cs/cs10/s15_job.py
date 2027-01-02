@@ -123,7 +123,16 @@ class Job(WatchScene):
                   r"than one plain core", font_size=24, color=HEAD),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            f"Now measured host runs of the C implementation, with the same counting strategy but a different layout and instruction stream. Threads are not pinned; host or container CPU limits can constrain the result. <bookmark mark='a'/> One thread, scalar: {base:.0f} seconds. With AVX2, {jc[1, True]['seconds']:.0f}. Two threads, then four: the four-thread scalar version takes {jc[4, False]['seconds']:.1f} seconds, a measured speedup of {base / jc[4, False]['seconds']:.2f}. Frequency, scheduling, memory behavior and reduced dictionary work all affect this result. <bookmark mark='b'/> And four threads with vectors: {jc[4, True]['seconds']:.1f} seconds, {base / jc[4, True]['seconds']:.0f} times faster than where we started. Combining thread and vector parallelism helps here; their gains need not multiply independently on every workload. The timer covers counting and merging, excludes corpus loading and final top-twenty printing, and reports the faster of two runs."
+            f"Now the same counting in C, on a real machine. We don't tie threads to cores, and the "
+            f"machine has other things to do. <bookmark mark='a'/> One thread, one number at a time: "
+            f"{base:.0f} seconds. With vectors, {jc[1, True]['seconds']:.0f}. Now more threads. Two, "
+            f"then four: four of them, without vectors, take {jc[4, False]['seconds']:.1f} seconds. "
+            f"That's {base / jc[4, False]['seconds']:.2f} times as fast as one. <bookmark mark='b'/> "
+            f"And both tricks together: {jc[4, True]['seconds']:.1f} seconds, "
+            f"{base / jc[4, True]['seconds']:.0f} times faster than where we started. Here the two "
+            f"gains work well together, but don't expect that of every program. We time the counting "
+            f"and the merging, not reading the novels or printing the list, and we show the better of "
+            f"two runs."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*t.cells[0])), FadeIn(t.rule), FadeIn(cap[0]), FadeIn(cap[1]))
             vo.wait_until("a")

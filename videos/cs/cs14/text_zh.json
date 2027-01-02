@@ -161,6 +161,8 @@
   "spelling is the easy part": "拼写是容易的部分",
   "no mistakes, and the wrong day": "没有错字，日子却错了",
   "tell it what you meant": "告诉它你的本意",
-  "how far can it go?": "能走多远？"
+  "how far can it go?": "能走多远？",
+  "tests can't show that it always holds; \\ the theorem does": "测试说明不了它永远成立；定理可以",
+  "inside the logic everything ends; \\ the rest is marked off": "逻辑里面的一切都会结束；其余的单独标出"
  }
 }

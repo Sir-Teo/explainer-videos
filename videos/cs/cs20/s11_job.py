@@ -155,27 +155,22 @@ class JobSketch(WatchScene):
                   r"its slot", font_size=22, color=WHITE),
             label(rf"{d['v2_bytes'] / 1e6:.1f} MB", font_size=30, color=NO),
             label(rf"the v3 needs {d['memory_ratio']:.0f}$\times$ less", font_size=28, color=YES),
-            label(r"sampled data working set fits the modeled L1; \ full-corpus stall count is extrapolated",
+            label(r"everything it touches fits in the first cache",
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             (
-            f"What does the program remember? <bookmark mark='a'/> The sketch contains four-byte counters; the "
-            f"retained candidates, letters, heap and index slots add storage. <bookmark mark='b'/> The complete "
-            f'global-data block contains '
-            f'{words(total)}'
-            f' bytes, about eighteen and a half decimal kilobytes. This excludes the host interpreter, input corpus, '
-            f"code and stack. <bookmark mark='c'/> Part 17's modeled exact table stores every distinct word and uses "
-            f"{d['v2_bytes'] / 1000000.0:.1f}"
-            f" decimal megabytes. <bookmark mark='d'/> This comparison is about a hundredfold data-storage reduction."
-            f" <bookmark mark='e'/> A "
-            f"{d['passage_bytes'] // 1000}"
-            f"-kilobyte passage was traced through Part 9's cache model: "
-            f"{d['traced_lines']}"
-            f' distinct data lines, at most '
-            f"{d['max_lines_per_set']}"
-            f' in one eight-way set. We extrapolate its stalls under the fixed-working-set model; we did not trace '
-            f'every full-corpus cache access.'
+            f"What does the program have to remember? <bookmark mark='a'/> The counters, four bytes "
+            f"each. Then the thirty-two words it's watching, and a little bookkeeping. "
+            f"<bookmark mark='b'/> All together that's {words(total)} bytes, about eighteen and a "
+            f"half kilobytes: less than a small photo. The novels themselves and the program's code "
+            f"aren't in that number. <bookmark mark='c'/> Part 17's exact table keeps every different "
+            f"word, and needs {d['v2_bytes'] / 1000000.0:.1f} megabytes. <bookmark mark='d'/> So we "
+            f"use about a hundred times less. <bookmark mark='e'/> And does it fit in the fastest "
+            f"cache? We followed a {d['passage_bytes'] // 1000}-kilobyte passage through Part 9's "
+            f"model. It touched {d['traced_lines']} different lines, and never more than "
+            f"{d['max_lines_per_set']} in a set that holds eight. It fits. For all thirty novels we "
+            f"worked out the waiting from that; we didn't follow every single access."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -258,7 +253,7 @@ class JobSketch(WatchScene):
             label(r"twenty different hash functions per row, \ the same text", font_size=20, color=GREY_A),
             label(rf"an intruder: \ \textit{{{ex[0]}}}, \ which occurs {ex[2]} time, \ estimated at "
                   rf"{words(ex[1])}", font_size=20, color=NO),
-            label(r"bounded storage; \ top-20 exactness observed for 5/20 seeds; \ no universal guarantee here", font_size=22,
+            label(r"memory: \ always small; \ a perfect list: \ 5 times in 20", font_size=22,
                   color=HEAD),
             label(r"the true top 20 were always among the 32 candidates: \ a second pass, \ counting only them, "
                   r"\ is exact every time", font_size=20, color=WHITE),

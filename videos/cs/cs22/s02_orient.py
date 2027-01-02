@@ -150,7 +150,7 @@ class Orient(WatchScene):
                          colors=[[WHITE, GREY_A, NO, YES, HEAD, GREY_A]] * len(rows))
         tab.next_to(steps, DOWN, buff=0.5).set_x(0)
         foot = VGroup(
-            label('finite normal inputs often pass the filter; \\ measured fallback rates and times are instance-specific',
+            label(r"the quick check settles nearly everything; \ the exact one does the rest",
                   font_size=21, color=YES),
             label('integer hulls and incremental triangulations use Python integers; \\\\ floating constructions remain numerical', font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)

@@ -119,7 +119,7 @@ class Growth(WatchScene):
         rows=[[rf"${FN_TEX[name]}$",*[_sci(d["budget"][name][unit]) for unit in ("second","day","year")]] for name in names]
         tab=grid_table([r"steps",r"1 second",r"1 day",r"1 year"],rows,widths=[1.3,1.7,1.8,1.8],row_h=0.54,font_size=18,mono_cols=(),colors=[[FN_COLOR[n],WHITE,WHITE,WHITE] for n in names])
         title=label(r"maximum integer $n$, assuming 1 ns per step",font_size=20,color=GREY_A)
-        cap=label(r"$\approx$ marks display rounding; no machine overhead modeled",font_size=17,color=GREY_B)
+        cap=label(r"$\approx$: \ rounded; \ counting steps, \ not seconds",font_size=17,color=GREY_B)
         right=VGroup(title,tab,cap).arrange(DOWN,buff=0.22).to_edge(RIGHT,buff=0.32).shift(UP*0.2)
         note=label(r"$1000\times$ speed: $n^2$ permits about $32\times$ more items; $2^n$ about 10 more",font_size=21,color=HEAD).to_edge(DOWN,buff=0.35)
         with self.voiceover(

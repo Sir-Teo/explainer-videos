@@ -170,11 +170,13 @@ class Reversible(WatchScene):
         rot = MathTex(r"U", font_size=32, color=HEAD).move_to(c0 + LEFT * 2.2 + UP * 0.4)
         inv = MathTex(r"U^{-1}", font_size=32, color=YES).move_to(c0 + LEFT * 2.2 + DOWN * 0.4)
         with self.voiceover(
-            "This is not just a curiosity. <bookmark mark='a'/> Coherent quantum gates are unitary transformations of "
-            "the state, so each has an inverse. Measurement and reset are different operations. <bookmark mark='b'/> The Toffoli gate is one of the "
-            "standard quantum gates, and in Part 53 we will simulate a small quantum computer, Toffoli gates included. "
-            "<bookmark mark='c'/> And the idea of keeping what you would have thrown away, so you can go back, appears "
-            "much higher up the tower, in the logs that let databases and file systems undo a crash."
+            "This is not just a curiosity. <bookmark mark='a'/> Every gate in a quantum computer "
+            "must be one that can run backwards. Only looking at the answer, or wiping the slate, "
+            "can't be undone. <bookmark mark='b'/> The Toffoli gate is one of the standard quantum "
+            "gates, and in Part 53 we will simulate a small quantum computer, Toffoli gates "
+            "included. <bookmark mark='c'/> And the idea of keeping what you would have thrown away, "
+            "so you can go back, appears much higher up the tower, in the logs that let databases "
+            "and file systems undo a crash."
         ) as vo:
             self.play(FadeIn(head), Create(ring), FadeIn(vec), FadeIn(st))
             vo.wait_until("a")

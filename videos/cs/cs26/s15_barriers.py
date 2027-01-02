@@ -54,7 +54,7 @@ class Barriers(WatchScene):
         two.arrange(RIGHT, buff=0.6).next_to(head, DOWN, buff=0.5)
         lines = VGroup(
             label(r"Baker, \ Gill and Solovay \ (1975): \ both oracles exist", font_size=22, color=WHITE),
-            label('many standard diagonal / simulation arguments relativize; no claim about every use of these tools',
+            label(r"running one machine inside another is this kind of proof",
                   font_size=22, color=DATA),
             label(r"so no such proof can settle P vs NP: \ it would have to give the same answer for $A$ and $B$",
                   font_size=22, color=NO),

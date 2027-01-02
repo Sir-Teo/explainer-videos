@@ -136,16 +136,15 @@ class Sram(WatchScene):
                   r"$t = \tfrac{1}{\lambda}\ln(1/\delta_0)$", font_size=24, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(RIGHT * 2.9 + DOWN * 0.3)
         with self.voiceover(
-            "An idealized regenerative sense amplifier reuses chapter two's instability. <bookmark mark='a'/> It "
-            "is a latch too, but one that is deliberately parked on its saddle: the two internal nodes are first "
-            "balanced near an unstable operating point. Real circuits choose suitable bias and common-mode "
-            "voltages; this normalized phase portrait illustrates the regeneration. <bookmark mark='b'/> Then the "
-            "bit lines, nudged a few percent apart by the cell, are connected to it. <bookmark mark='c'/> When it "
-            "is released, the instability that makes metastability dangerous does useful work: the imbalance "
-            "grows exponentially, and the latch falls quickly to the side it was nudged towards, turning a "
-            "whisper into a full zero or one. A smaller nudge simply takes longer to resolve, which is chapter "
-            "five's tail again, and why memory designers specify the smallest signal their amplifiers can read in "
-            "time."
+            "The chip listens with an amplifier, and the amplifier uses chapter two's danger on "
+            "purpose. <bookmark mark='a'/> It's a latch too, but one that is carefully balanced on "
+            "the saddle, like a ball on a ridge. The picture is simplified; real circuits need more "
+            "care to hold it there. <bookmark mark='b'/> Then the cell nudges the two bit lines a "
+            "few percent apart, and they're connected to it. <bookmark mark='c'/> Let go. The same "
+            "instability that made trouble before now does the work. The small difference grows and "
+            "grows, and the latch falls to the side it was nudged towards. A whisper has become a "
+            "full zero or one. A weaker nudge takes longer to fall, which is chapter five's problem "
+            "again. So designers say how small a signal the amplifier can still read in time."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(axl), Create(diag), FadeIn(st))
             vo.wait_until("a")

@@ -43,7 +43,7 @@ class Omega(WatchScene):
         eq = MathTex(r"\Omega \;=\; \sum_{p \text{ halts}} 2^{-|p|}", font_size=48, color=HEAD).next_to(head, DOWN,
                                                                                                     buff=0.4)
         lines = VGroup(
-            label('feed an optimal prefix-free machine an infinite fair coin stream; a halting prefix may never appear',
+            label(r"toss a coin for every bit, \ and run what you get",
                   font_size=22, color=WHITE),
             label(r"the programs are \textbf{prefix-free} \ (none is the start of another), \ so the "
                   r"probabilities add to at most 1 \ (Kraft)", font_size=22, color=GREY_A),
@@ -51,7 +51,7 @@ class Omega(WatchScene):
                   r"and 1", font_size=22, color=DATA),
             label(r"it can be approached \textbf{from below}: \ run every program, \ add $2^{-|p|}$ each time one "
                   r"halts", font_size=22, color=YES),
-            label('no uniform computable convergence modulus for arbitrary precision; particular finite prefixes may be certified', font_size=22, color=NO),
+            label(r"you creep closer and closer, \ but never know how close you are", font_size=22, color=NO),
         ).arrange(DOWN, buff=0.28).next_to(eq, DOWN, buff=0.45)
         with self.voiceover(
             

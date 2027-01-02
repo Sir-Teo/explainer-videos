@@ -62,7 +62,7 @@ class TheJob(WatchScene):
                   r"byte for byte, \ as the Python reference", font_size=21, color=WHITE),
             label(rf"{d['speedup']:.1f}$\times$ by best time; \ the engineered runs spread widely \ (chapter 12: "
                   r"this machine is shared)", font_size=21, color=YES),
-            label('fixed-capacity corpus experiment; no measured cache-miss floor', font_size=21, color=GREY_A),
+            label(r"the same thirty novels, \ the same table size", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
             
@@ -119,7 +119,7 @@ class TheJob(WatchScene):
         head = label(r"Ledger row 10", font_size=36).to_edge(UP, buff=0.35)
         tab = ledger_table(led, shown=len(led), highlight=(len(led) - 1,), font_size=20, row_h=0.34,
                            label_width=4.8).scale(0.92).move_to(UP * 1.0)
-        notes=VGroup(label('rows1--9: modeled Pebble costs; native row: measured host wall time',font_size=21,color=WHITE),label('model/native ratios are not empirical cross-processor speedups',font_size=21,color=WHITE),label('same-host native comparison: identical corpus, complete checked counts',font_size=21,color=WHITE),label('seven observations per native program; minimum and median retained',font_size=21,color=WHITE)).arrange(DOWN,buff=0.22).to_edge(DOWN,buff=0.4)
+        notes=VGroup(label(r"rows 1--9: \ estimates for Pebble; \ last row: \ timed on a real machine",font_size=21,color=WHITE),label(r"don't compare the two: \ one is an estimate, \ one is a clock",font_size=21,color=WHITE),label(r"the same novels for everyone; \ every count checked",font_size=21,color=WHITE),label(r"each program timed seven times",font_size=21,color=WHITE)).arrange(DOWN,buff=0.22).to_edge(DOWN,buff=0.4)
         with self.voiceover(
             
             "So the ledger gets a new row, and it's a different kind of number. <bookmark mark='a'/> The earlier "

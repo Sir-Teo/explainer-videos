@@ -141,7 +141,7 @@ class Amdahl(WatchScene):
                   color=NO),
             label(rf"ideal single-cycle ceiling, no replacement work: \ at most $1/(1 - p) \approx {a['job_limit']:.0f}$ "
                   r"times", font_size=26, color=YES),
-            label('pipeline: throughput, not shorter instruction latency; \\\\ algorithm changes require new instruction and time accounting', font_size=24, color=HEAD),
+            label(r"a pipeline finishes more per second; \ each instruction takes as long as before", font_size=24, color=HEAD),
         ).arrange(DOWN, buff=0.35).move_to(DOWN * 0.1)
         with self.voiceover(
             

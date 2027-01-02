@@ -268,6 +268,11 @@
   "one day, a different answer": "有一天，答案变了",
   "guess the answer, and run on?": "猜好答案，先往下跑？",
   "one is cheap, one isn't": "一个便宜，一个不便宜",
-  "thousands": "几千条"
+  "thousands": "几千条",
+  "results become official oldest first; \\ the cache doesn't wait": "结果按从老到新的顺序生效；缓存可不等",
+  "our model's own barrier; \\ real chips each have theirs": "这是我们模型里的屏障；真的芯片各有各的",
+  "the results are thrown away; \\\\ the footprint in the cache stays": "结果被扔掉；缓存里的脚印还在",
+  "it stops this attack; \\ other attacks need other walls": "它挡住了这种攻击；别的攻击要别的墙",
+  "typical waits; \\ every machine is a little different": "典型的等待时间；每台机器略有不同"
  }
 }

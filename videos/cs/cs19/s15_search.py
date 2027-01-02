@@ -122,7 +122,7 @@ class Search(WatchScene):
         pts = VGroup(
             label(rf"8 queens: \ {r8['nodes']:,} nodes, \ against {r8['placements']:,} placements", font_size=22,
                   color=YES),
-            label('partial nodes versus complete assignments; observed counts do not prove a growth law', font_size=21, color=NO),
+            label(r"counted: \ boards tried, \ finished or not", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             

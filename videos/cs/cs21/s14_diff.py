@@ -190,7 +190,7 @@ class Diff(WatchScene):
         side = VGroup(
             flush(rf"the first rewrite: \ {words(first['D'])} edits \\ between {words(first['n'])} and "
                   rf"{words(first['m'])} lines, \ {first['seconds']:.2f} s", font_size=20, color=WHITE),
-            label(r"checked edit distance $D$; \ timing is a host observation", font_size=20, color=YES),
+            label(r"how many lines went in or out, \ version by version", font_size=20, color=YES),
             flush(r"each $D$ checked against $n + m - 2\,\mathrm{LCS}$ \\ (quadratic DP): \ minimal", font_size=20,
                   color=LAM),
             label(rf"\texttt{{git diff --minimal}}: \ {diffs} different distances among {len(rows)} pairs", font_size=20, color=HEAD),

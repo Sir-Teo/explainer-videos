@@ -50,7 +50,7 @@ class Dynamic(WatchScene):
                   rf"\texttt{{{dy['plt'][0].replace('_', chr(92) + '_')}}}", font_size=21, color=YES),
             flush(rf"batch launch: \ {st['start_ms']:.2f} ms static, \ {dy['start_ms']:.2f} ms dynamic \\ (process creation and execution included; "
                   r"not isolated linker time)", font_size=21, color=GREY_A),
-            flush("read-only library pages can be shared; \\\\ updates require compatibility and process lifecycle handling", font_size=21, color=HEAD),
+            flush(r"one copy of the library for everybody; \\ fix it once, \ and every new start is fixed", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5).shift(DOWN * 0.2)
         ldd = code(d["ldd"], size=14, color=GREY_B).to_edge(DOWN, buff=0.25)
         with self.voiceover(

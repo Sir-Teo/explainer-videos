@@ -129,7 +129,7 @@ class Lz(WatchScene):
             label(r"Welch (1984): \ start with all 256 bytes; \ Unix \texttt{compress}, \ GIF", font_size=22,
                   color=GREY_A),
             label('classic universal LZ schemes: \\ asymptotic entropy rate for stationary ergodic sources', font_size=22, color=YES),
-            label('a fixed 32 KB window is a separate constraint; \\ no universality claim for this instrument', font_size=22, color=HEAD),
+            label(r"zip only looks back 32 KB; \ ours looks back further", font_size=22, color=HEAD),
         )
         lines[:2].arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.45)
         lines[2:].arrange(DOWN, buff=0.3).to_edge(DOWN, buff=0.5)

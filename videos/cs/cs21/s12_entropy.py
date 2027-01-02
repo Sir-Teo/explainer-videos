@@ -89,11 +89,11 @@ class Entropy(WatchScene):
             MathTex(r"x' = \Big\lfloor \frac{x}{f_s} \Big\rfloor M + (x \bmod f_s) + c_s", font_size=36, color=LAM),
             label(r"$f_s$: \ the symbol's frequency out of $M$; \ $c_s$: \ the frequencies before it", font_size=20,
                   color=GREY_A),
-            label('asymptotically: \\ information cost $\\log_2(M/f_s)$; \\ finite-state increments vary', font_size=22,
+            label(r"each letter adds about $\log_2(M/f_s)$ bits", font_size=22,
                   color=YES),
             label(r"keep $x$ in a machine word by streaming out its low bytes; \ decode by running it backwards",
                   font_size=22, color=WHITE),
-            label('Duda (2009--2014): \\ state-based entropy coding; \\ speed depends on model and implementation',
+            label(r"Duda \ (2009--2014): \ one number holds the whole message",
                   font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.22).next_to(head, DOWN, buff=0.35)
         f, c, M = {"a": 3, "b": 1}, {"a": 0, "b": 3}, 4

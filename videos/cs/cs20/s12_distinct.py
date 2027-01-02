@@ -59,7 +59,7 @@ class Distinct(WatchScene):
                   font_size=21, color=WHITE),
             label(r"$\rho - 1$ zeros followed by 1 has probability $2^{-\rho}$ in the ideal model; \ scale: "
                   r"$2^\rho$ distinct items", font_size=21, color=WHITE),
-            label(r"finite hashes: \ store the maximum rank; \ collisions and saturation limit the range",
+            label(r"keep only the longest run of zeros seen so far",
                   font_size=21, color=YES),
             label(r"but one record is noisy: \ off by a factor of 2 or 4 is common", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.45)

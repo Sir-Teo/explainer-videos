@@ -864,6 +864,11 @@
   "two strings of coin tosses": "两串抛硬币的记录",
   "one real, one from a program": "一真，一出自程序",
   "you can't tell which": "你分不出来",
-  "then who needs the coin?": "那还需要硬币吗？"
+  "then who needs the coin?": "那还需要硬币吗？",
+  "everything it touches fits in the first cache": "它碰到的一切，都装得进第一级缓存",
+  "memory: \\ always small; \\ a perfect list: \\ 5 times in 20": "内存：永远很小；完美的名单：20 次里 5 次",
+  "keep only the longest run of zeros seen so far": "只记住到目前为止最长的一串零",
+  "every pair that shares a phrase, \\ checked the slow way": "每一对有共同短语的，都用慢办法查过",
+  "found: \\ $J\\ge0.2$: 3/7; \\ $J\\ge0.5$: 2/2; \\ $J\\ge0.8$: 1/1": "找到：$J\\ge0.2$：3/7；$J\\ge0.5$：2/2；$J\\ge0.8$：1/1"
  }
 }

@@ -417,6 +417,9 @@ class Overparam(WatchScene):
         ]
         col = stacked(rows_, whys, buff=0.3).next_to(g, RIGHT, buff=0.45).align_to(g, UP)
         fit_x(col)
+        col[1][1].shift(DOWN * 0.16)             # room for the fractions the traces turn into
+        col[2].shift(DOWN * 0.3)
+        col[2][1].shift(DOWN * 0.16)
         for k in (0, 1):
             done[k].move_to(rows_[k + 1], aligned_edge=LEFT)
         foot = wrapped_label(r"at $p = n$ the matrix $X$ is square and nearly singular: \ its smallest singular "
@@ -433,7 +436,8 @@ class Overparam(WatchScene):
             "formula's curves, drawn for a target of norm one, follow our measurements on both sides of the peak. "
             "Past it, the spare directions share the noise, and the smallest solution damps it."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(g), FadeIn(xl), Create(pole))
+            self.play(FadeIn(head), FadeIn(g), FadeIn(xl), FadeIn(leg[0]), Create(pole),
+                      LaggedStart(*[FadeIn(m, scale=2) for m in meas], lag_ratio=0.15), run_time=2)
             vo.wait_until("a")
             self.play(Write(col[0][0]), FadeIn(col[0][1]))
             vo.wait_until("b")
@@ -445,7 +449,7 @@ class Overparam(WatchScene):
             vo.wait_until("d")
             self.play(FadeIn(foot))
             vo.wait_until("e")
-            self.play(FadeIn(meas), FadeIn(leg))
+            self.play(FadeIn(leg[1]))
             self.play(Create(th_l), Create(th_r), run_time=2)
         self.wait(0.4)
         self.clear_scene()

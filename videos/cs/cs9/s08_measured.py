@@ -187,7 +187,7 @@ class Measured(WatchScene):
                         for p in b])
         vals = VGroup(*[label(f"{p['gbs']:.0f}", font_size=16, color=GREY_A).next_to(bar, UP, buff=0.05)
                         for p, bar in zip(b, bars)])
-        punch = label("logical read throughput; \\ separate pointer-chase timing does not count in-flight requests",
+        punch = label(r"reading in order: \ how much arrives every second",
                       font_size=24, color=HEAD).to_edge(DOWN, buff=0.25)
         with self.voiceover(
             "Now read in order instead of hopping about. This loop adds up an array again and again, and we keep "

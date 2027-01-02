@@ -53,10 +53,10 @@ class Benchmarking(WatchScene):
                     label(r"median of the later five", font_size=18, color=YES)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.08).next_to(ax, UP, buff=1.6).align_to(ax, LEFT)
         notes = VGroup(
-            label('first versus later median: matched summaries; causes are not isolated', font_size=21, color=NO),
-            label('all thirty processes retained; plot includes every current observation',
+            label(r"red: \ the first time in each run; \ green: \ the middle of the next five", font_size=21, color=NO),
+            label(r"thirty runs; \ every one is shown, \ the ugly ones too",
                   font_size=21, color=YES),
-            label('predefine the sample plan; interleave variants; report sampling uncertainty',
+            label(r"plan first; \ take turns; \ say how much the numbers spread",
                   font_size=21, color=WHITE),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.45)
         with self.voiceover(
@@ -108,7 +108,7 @@ class Benchmarking(WatchScene):
             label(r"benchmark libraries add a \texttt{DoNotOptimize} sink", font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).next_to(code_, DOWN, buff=0.3).align_to(code_, LEFT)
         notes = VGroup(
-            label('observed spread with shuffled PAD sizes; shared-host and ASLR effects remain', font_size=21, color=HEAD),
+            label(r"only the padding changed; \ look how far the times move", font_size=21, color=HEAD),
             label(r"Mytkowicz, \ Diwan, \ Hauswirth and Sweeney (2009): \ environment size and link order can flip "
                   r"a conclusion; \ Stabilizer (2013) randomizes layout", font_size=20, color=GREY_A),
             label(r"\textbf{dead code}: \ a benchmark whose result is unused may measure nothing at all", font_size=21,

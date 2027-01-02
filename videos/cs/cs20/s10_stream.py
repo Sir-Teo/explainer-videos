@@ -253,21 +253,19 @@ class Stream(WatchScene):
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            f"How large can the error be in the standard insertion-only Count-Min model? <bookmark mark='a'/> In one "
-            f'row, use a hash family with collision probability at most one over w for each pair. The expected excess'
-            f' for a fixed queried item is at most N over w. Markov bounds excess above e times that by one over e. '
-            f"<bookmark mark='b'/> With independently chosen row hashes, all rows must fail, so the probabilities "
-            f"multiply. <bookmark mark='c'/> Choose width at least e over epsilon and depth at least the natural log "
-            f'of one over delta. Each fixed item then has additive error at most epsilon N with probability at least '
-            f'one minus delta. This is not a simultaneous guarantee for every item without an additional union bound.'
-            f" <bookmark mark='d'/> The counter count depends on epsilon and delta; each counter still needs enough "
-            f"bits for N. <bookmark mark='e'/> The corpus experiment has a comparison level of "
-            f"{words(round(c['bound']))}"
-            f' and mean excess about '
-            f"{words(round(c['mean_err']))}"
-            f'. Its concrete polynomial and double hashes are an empirical implementation, not a proof that the '
-            f'independent-row theorem applies. The reported fraction across words is not a failure probability over '
-            f'independent hash choices.'
+            f"How wrong can the sketch be? <bookmark mark='a'/> Look at one row. Your word shares its "
+            f"counter with a few strangers. If the hash spreads things fairly, they add at most N "
+            f"over w on average. And an average puts a limit on bad luck: the chance of more than e "
+            f"times that is at most one in e. <bookmark mark='b'/> Now use several rows, each with "
+            f"its own hash. We take the smallest answer, so it's only bad if every row is unlucky at "
+            f"once. Those chances multiply. <bookmark mark='c'/> So choose how wrong you'll accept, "
+            f"epsilon, and how often, delta. The width is e over epsilon, and the depth is the "
+            f"natural log of one over delta. That's a promise about one word you ask for, not about "
+            f"all of them together. <bookmark mark='d'/> The table never grows with the number of "
+            f"different words. <bookmark mark='e'/> In our novels, the line to compare with is "
+            f"{words(round(c['bound']))}, and the average word is too high by about "
+            f"{words(round(c['mean_err']))}. Our hashes are simple, everyday ones, so that's a "
+            f"measurement and not a proof."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))

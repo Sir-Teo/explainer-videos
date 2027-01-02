@@ -60,7 +60,7 @@ class Sorting(WatchScene):
             flush(rf"{small['n']} keys: \ \texttt{{std::sort}} {small['std_sort']:.0f} ns a key, \ radix "
                   rf"{small['radix']:.0f}: \\ counting 256 buckets four times is overhead", font_size=20, color=NO),
             label(rf"crossover: \ about {d['crossover']} keys", font_size=20, color=HEAD),
-            label('three fixed repetitions; every batch checked; cache effects not isolated', font_size=20, color=YES),
+            label(r"three runs each; \ every result checked", font_size=20, color=YES),
             flush(r"in practice: \ hybrids. \ ska\_sort, \ vqsort \ (Google, 2021, SIMD), \\ IPS$^4$o \ (parallel, "
                   r"in place); \ Timsort for nearly sorted data", font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).to_edge(RIGHT, buff=0.3)

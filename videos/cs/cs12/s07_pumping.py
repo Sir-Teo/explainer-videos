@@ -122,7 +122,7 @@ class Pumping(WatchScene):
             label(r"the Myhill--Nerode view: \ $a$, $aa$, $aaa$, \dots \ are pairwise distinguishable \ "
                   r"($a^i b^i \in L$, \ $a^j b^i \notin L$): \ infinitely many states needed", font_size=21,
                   color=DATA),
-            label("finite automata handle token forms; unbounded nesting needs more memory", font_size=24,
+            label(r"no stack, \ no nesting: \ finite machines only read words", font_size=24,
                   color=HEAD),
             label(r"the fix: \ give the machine a stack \ (chapter 10)", font_size=22, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.5)

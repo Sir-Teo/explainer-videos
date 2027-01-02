@@ -105,7 +105,7 @@ class FmIndex(WatchScene):
         arrows = VGroup(*[Arrow(lane[i].get_right(),lane[i+1].get_left(),buff=0.1,color=GREY_B) for lane in (count,locate) for i in (0,1)])
         notes = VGroup(
             label(r"pattern search gives an interval; \ locating its rows adds output-dependent work",font_size=22,color=WHITE),
-            label(r"index build and input storage are separate costs; \ rank requests are not character comparisons",font_size=21,color=GREY_A),
+            label(r"a step here looks things up in a table; \ it isn't one letter compared",font_size=21,color=GREY_A),
         ).arrange(DOWN,buff=0.25).to_edge(DOWN,buff=0.6)
         with self.voiceover(
             "Counting and finding are two different jobs. <bookmark mark='a'/> Ask how often Queequeg occurs, and "

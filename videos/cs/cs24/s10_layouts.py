@@ -153,7 +153,7 @@ class Layouts(WatchScene):
                   color=YES),
             label('latency alone does not identify cache or branch misses', font_size=20,
                   color=GREY_A),
-            label('same lookup specification; different scalar, SIMD and memory work', font_size=20,
+            label(r"the same question, \ asked four ways", font_size=20,
                   color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.3)
         if side.width > 5.0:

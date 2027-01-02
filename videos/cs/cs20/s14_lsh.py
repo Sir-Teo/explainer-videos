@@ -185,9 +185,9 @@ class Lsh(WatchScene):
                          colors=[[YES if t["found"] else GREY_A, WHITE, GREY_B, YES if t["found"] else GREY_D]
                                  for t in d["truth"]]).next_to(stats, DOWN, buff=0.4)
         note_ = VGroup(
-            label(r"exact inventory: \ every posting list; \ all positive-intersection pairs; \ no shingle-ID collisions",
+            label(r"every pair that shares a phrase, \ checked the slow way",
                   font_size=19, color=GREY_A),
-            label(r"observed recall: \ $J\ge0.2$: 3/7; \ $J\ge0.5$: 2/2; \ $J\ge0.8$: 1/1", font_size=19, color=WHITE),
+            label(r"found: \ $J\ge0.2$: 3/7; \ $J\ge0.5$: 2/2; \ $J\ge0.8$: 1/1", font_size=19, color=WHITE),
             label(r"in practice: \ Google's near-duplicate crawler \ (SimHash), \ dedup of LLM training data "
                   r"(MinHash)", font_size=19, color=LAM),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)

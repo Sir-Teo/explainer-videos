@@ -116,7 +116,7 @@ class KleeMinty(WatchScene):
         tab.next_to(head, DOWN, buff=0.4).to_edge(LEFT, buff=0.6)
         side = VGroup(
             label(r"Dantzig: \ exactly $2^n - 1$, \ every time", font_size=22, color=NO),
-            flush("Bland's observed counts on this variant; \\\\ separate variants give exponential lower bounds", font_size=22, color=LAM),
+            flush(r"Bland's rule is quick on this one; \\ on others it is just as slow", font_size=22, color=LAM),
             flush(r"greatest improvement solves this cube in one pivot, \\ but Jeroslow (1973) built cubes that defeat it",
                   font_size=22, color=YES),
             flush(r"almost every rule proposed has its own bad cube; \\ Zadeh's rule fell in 2011 \ (Friedmann)",

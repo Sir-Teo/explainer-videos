@@ -131,7 +131,7 @@ class Precise(WatchScene):
         why = VGroup(
             label(r"the predicted \texttt{bnez} lets fetch read \texttt{load} again \ before the \texttt{sw} two "
                   r"instructions ahead has written it", font_size=22, color=GREY_A),
-            label('RISC-V \\texttt{fence.i}: same-hart fetch ordering; \\\\ other harts, migration and x86 need their specified protocols', font_size=22, color=HEAD),
+            label(r"on RISC-V: \ \texttt{fence.i}, \ after writing new code; \\ other chips have rules of their own", font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)
         with self.voiceover(
             

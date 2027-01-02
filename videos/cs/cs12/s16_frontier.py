@@ -115,7 +115,7 @@ class Frontier(WatchScene):
             label("Lee: $O(g n^{3-\\varepsilon})$ retrieval-efficient parser $\\Rightarrow$ subcubic Boolean matrix product",
                   font_size=20, color=GREY_A),
             label("Abboud--Backurs--Williams: conditional clique barriers; combinatorial and algebraic models differ", font_size=20, color=NO),
-            label("restricted grammars can be fast; general practical performance and model assumptions matter", font_size=21,
+            label(r"ordinary grammars are fast already; \ the general case is the hard one", font_size=21,
                   color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.35)
         if pts.width > 13.2:

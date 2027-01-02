@@ -128,7 +128,7 @@ class Approximation(WatchScene):
                                                                          [GREY_A, GREY_A, GREY_A]])
         tab.next_to(head, DOWN, buff=0.5).set_x(0)
         notes = VGroup(
-            label('finite ratios stay within 2; \\ tightness depends on the graph and actual tie policy', font_size=22, color=WHITE),
+            label(r"never worse than twice the best", font_size=22, color=WHITE),
             label(r"nothing better than $2 - \varepsilon$ is known; \ under the Unique Games Conjecture, \ nothing better "
                   r"exists \ (Khot and Regev, 2008)", font_size=22, color=NO),
             label(r"the LP's integrality gap is 2: \ on a complete graph, \ $\mathrm{LP} = n/2$ \ but \ "

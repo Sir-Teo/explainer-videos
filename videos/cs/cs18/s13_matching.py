@@ -148,7 +148,7 @@ class Matching(WatchScene):
                           r"worst case $n^2$"], rows, widths=[2.4, 4.0, 3.0, 2.6], row_h=0.5, font_size=20,
                          colors=[[WHITE, YES, HEAD, NO]] * len(rows)).next_to(head, DOWN, buff=0.6)
         pts = VGroup(
-            label("five independent seeds per size; \\ $nH_n$ is a scale reference, \\ not an exact finite expectation",
+            label(r"five tries at every size; \ the line is $nH_n$, \ for comparison",
                   font_size=21, color=GREY_A),
             label(rf"the \textbf{{assignment problem}}, \ with costs: \ the Hungarian algorithm \ (Kuhn, \ 1955), \ "
                   rf"$O(n^3)$: \\ {d['hungarian_n']} $\times$ {d['hungarian_n']} in "

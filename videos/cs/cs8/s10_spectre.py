@@ -163,7 +163,7 @@ class Spectre(WatchScene):
             bars.add(VGroup(lab, bar, s))
         bars.shift(RIGHT * 2.2)
         squash = DashedLine([x0 + 2.2 + 61 * cw, y0 + 0.4, 0], [x0 + 2.2 + 61 * cw, y0 - 2.3, 0], color=NO)
-        after = label("younger architectural results are squashed; \\\\ the transient access leaves a modeled cache effect",
+        after = label(r"the results are thrown away; \\ the footprint in the cache stays",
                       font_size=22, color=HEAD).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             
@@ -244,7 +244,7 @@ class Spectre(WatchScene):
                       mono("sub  t3, zero, t3  # all ones, or 0", 17, color=HEAD),
                       mono("and  a0, a0, t3    # x, or 0", 17, color=HEAD)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.08)
-        t1 = label("custom model timer barrier; follow ISA-specific rules on hardware", font_size=22, color=DATA)
+        t1 = label(r"our model's own barrier; \ real chips each have theirs", font_size=22, color=DATA)
         t2 = label("unsigned index mask; valid element zero and preserved dependency", font_size=22, color=YES)
         col1 = VGroup(t1, fence).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
         col2 = VGroup(t2, mask).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
@@ -257,7 +257,7 @@ class Spectre(WatchScene):
                   rf"{v['fence']['per_call']:.1f} cycles \ (barrier), \ {v['mask']['per_call']:.1f} \ (mask)",
                   font_size=24, color=HEAD),
         ).arrange(DOWN, buff=0.2).move_to(DOWN * 1.3)
-        why = label("finite gadget result; barrier and masking guarantees depend on the model", font_size=24,
+        why = label(r"it stops this attack; \ other attacks need other walls", font_size=24,
                     color=GREY_A).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             

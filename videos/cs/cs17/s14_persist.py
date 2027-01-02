@@ -155,7 +155,7 @@ class Persist(WatchScene):
         note_ = VGroup(
             label(rf"same checked values; \ open table load {100 * last['load']:.1f}\% at {words(last['capacity'])} slots",
                   font_size=20, color=HEAD),
-            label(r"minimum of three repeats; \ lookup + result-vector write; \ no hardware-counter causal claim",
+            label(r"the best of three runs, \ looking up and writing down",
                   font_size=19, color=GREY_B),
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.28)
         with self.voiceover(

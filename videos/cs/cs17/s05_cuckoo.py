@@ -60,7 +60,7 @@ class Cuckoo(WatchScene):
                   font_size=22, color=YES),
             label(r"insert $x$: \ put it in $T_1$; \ if that slot was taken, \ kick the old key to its other "
                   r"table, \ and repeat", font_size=21, color=GREY_A),
-            label(r"finite kick cutoff: \ rebuild safely; \ cutoff alone does not prove no placement exists", font_size=21,
+            label(r"too many kicks? \ stop, \ and rebuild the table", font_size=21,
                   color=NO),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)
         x = mono("X", 24, HEAD).next_to(t1[2], UP, buff=0.5)

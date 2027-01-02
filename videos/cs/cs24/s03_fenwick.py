@@ -163,7 +163,7 @@ class Fenwick(WatchScene):
         notes = VGroup(
             label('$n=2^{20}$; naive arrays: $2^{10}$ operations; trees: $2^{20}$ \\\\ first shared trace prefix; three process runs; minima', font_size=22,
                   color=WHITE),
-            label('per-operation minima for the stated trace lengths; full answer checks outside timers', font_size=22, color=YES),
+            label(r"best time for each operation; \ every answer checked", font_size=22, color=YES),
             label('linear updates or queries cost more here; workload lengths differ',
                   font_size=22, color=NO),
             label(r"in practice: \ order books, \ leaderboards, \ arithmetic coding's frequency tables \ (Fenwick's "

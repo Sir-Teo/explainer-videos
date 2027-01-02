@@ -268,6 +268,12 @@
   "more room, less washing": "地方大，洗得少",
   "how much room for how much time?": "多大地方换多少时间？",
   "can you promise no delay?": "能保证不耽误吗？",
-  "driving, or carrying?": "开车，还是搬运？"
+  "driving, or carrying?": "开车，还是搬运？",
+  "slots on the machine's stack": "机器栈上的格子",
+  "counted: \\ the copying itself": "数的是：复制本身",
+  "we checked every state of this small model; \\ a real collector needs a proof": "这个小模型的每个状态我们都查过；真的回收器需要证明",
+  "measured here; \\ short pauses are paid for with work in between": "在这里测得；停顿短，是靠中间多干活换来的",
+  "Watt \\ (2018): \\ the whole rule book, \\ checked by machine": "Watt（2018）：整本规则书，由机器检查",
+  "the same matching idea, \\ in every engine": "每个引擎里，都是同样的匹配思路"
  }
 }

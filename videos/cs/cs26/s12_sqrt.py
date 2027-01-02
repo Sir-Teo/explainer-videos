@@ -141,7 +141,7 @@ class Sqrt(WatchScene):
                          colors=[[WHITE, DATA, YES]] * len(rows))
         tab.next_to(head, DOWN, buff=0.45).set_x(0)
         notes = VGroup(
-            label('illustrative function values, not measured or guaranteed cell counts; deterministic multitape model', font_size=20, color=GREY_A),
+            label(r"example values, \ not measured", font_size=20, color=GREY_A),
             label('constructible $s\\ge n$: SPACE$(s)\\not\\subseteq$ TIME$(s^{2-\\varepsilon})$ for fixed $\\varepsilon>0$', font_size=22, color=HEAD),
             label('time-space separation under stated assumptions; P vs PSPACE and L vs P remain open',
                   font_size=22, color=NO),

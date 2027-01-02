@@ -205,6 +205,20 @@
   "where do you open it?": "从哪里翻开？",
   "you've learned where words are": "你知道词大概在哪",
   "a little off? turn a few pages": "差一点？翻几页",
-  "and if the guess is bad?": "要是猜得很糟呢？"
+  "and if the guess is bad?": "要是猜得很糟呢？",
+  "best time for each operation; \\ every answer checked": "每种操作的最好时间；每个答案都核对过",
+  "possible: \\ linear preparation, \\ constant questions; \\\\ built here: \\ the simpler table, \\ $O(n\\log n)$": "可以做到：线性的准备，常数的提问；这里造的是更简单的表，$O(n\\log n)$",
+  "it works because no number is negative; \\\\ otherwise a longer window could cost less": "它行得通，因为没有负数；否则更长的窗口反而可能更小",
+  "the same question, \\ asked four ways": "同一个问题，四种问法",
+  "three runs each; \\ every result checked": "每个跑三次；每个结果都核对过",
+  "red: \\ the first time in each run; \\ green: \\ the middle of the next five": "红：每次运行的第一次；绿：之后五次的中位数",
+  "only the padding changed; \\ look how far the times move": "只改了填充；看时间变了多少",
+  "thirty runs; \\ every one is shown, \\ the ugly ones too": "三十次运行；每一次都画出来，难看的也在",
+  "plan first; \\ take turns; \\ say how much the numbers spread": "先定计划；轮流测；说明数字有多分散",
+  "the same thirty novels, \\ the same table size": "同样的三十部小说，同样大小的表",
+  "rows 1--9: \\ estimates for Pebble; \\ last row: \\ timed on a real machine": "第 1--9 行：Pebble 的估计；最后一行：在真机器上计时",
+  "don't compare the two: \\ one is an estimate, \\ one is a clock": "别拿两者相比：一个是估计，一个是秒表",
+  "the same novels for everyone; \\ every count checked": "大家用同样的小说；每个计数都核对过",
+  "each program timed seven times": "每个程序计时七次"
  }
 }

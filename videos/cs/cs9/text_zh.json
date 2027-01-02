@@ -351,6 +351,15 @@
   "too late for this trip": "这一趟晚了",
   "better next time": "下次会更好",
   "can a cache learn from hindsight?": "缓存能从事后学习吗？",
-  "no need for the whole shelf": "用不着整个书架"
+  "no need for the whole shelf": "用不着整个书架",
+  "typical sizes; \\ yours will differ a little": "典型的大小；你的会略有不同",
+  "more places to sit, \\ but more places to search": "能坐的位置更多，要找的位置也更多",
+  "look here first, \\ then pay for the next trip": "先看这里，没有再付下一趟的钱",
+  "what each level adds to the wait; \\ example miss rates": "每一层让等待增加多少；示例落空率",
+  "reading in order: \\ how much arrives every second": "按顺序读：每秒到达多少",
+  "an open row is quick; \\\\ a new row means closing the old one first": "行开着就快；换一行，得先关掉旧的",
+  "\\textit{activate}: \\ sense and restore a row; \\ \\\\ $t_{RCD}=14$ ns here": "\\textit{激活}：感应并恢复一行；这里 $t_{RCD}=14$ ns",
+  "\\textit{read}: \\ select columns; \\ \\\\ $t_{CAS}=14$ ns here": "\\textit{读}：选出列；这里 $t_{CAS}=14$ ns",
+  "\\textit{precharge}: \\ prepare bitlines; \\ \\\\ $t_{RP}=14$ ns here": "\\textit{预充电}：准备位线；这里 $t_{RP}=14$ ns"
  }
 }

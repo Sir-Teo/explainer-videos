@@ -230,6 +230,8 @@
   "how fast is possible?": "最快能多快？",
   "possible: one runner will do": "做得到：一个人就够",
   "impossible: speak for everyone": "做不到：要替所有人说话",
-  "found, or proved impossible?": "找到，还是证明找不到？"
+  "found, or proved impossible?": "找到，还是证明找不到？",
+  "every answer checked; \\ timed on this machine": "每个答案都核对过；在这台机器上计时",
+  "counted: \\ boards tried, \\ finished or not": "数的是：试过的棋盘，不管有没有填完"
  }
 }

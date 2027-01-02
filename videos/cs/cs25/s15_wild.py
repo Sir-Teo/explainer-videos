@@ -79,7 +79,7 @@ class Wild(WatchScene):
         frames.arrange(RIGHT, buff=0.18).next_to(cards, DOWN, buff=0.3)
         fl = label(r"a glider: \ four generations later, \ the same shape, \ one cell down and right", font_size=17,
                    color=GREY_A).next_to(frames, DOWN, buff=0.1)
-        note_ = label('ideal unbounded resources; finite implementation limits change the decision problem', font_size=20, color=NO).to_edge(DOWN, buff=0.25)
+        note_ = label(r"with a limited memory, \ you could at least try everything", font_size=20, color=NO).to_edge(DOWN, buff=0.25)
         with self.voiceover(
             
             

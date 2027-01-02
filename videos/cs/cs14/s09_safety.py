@@ -118,7 +118,7 @@ class Safety(WatchScene):
             label(r"never stuck; \ type never changed", font_size=24, color=YES),
             label(rf"every one finished: \ at most {s['max_steps']} steps", font_size=22, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.5).shift(UP * 0.3)
-        note = label("finite regression samples support an implementation check; the theorem needs a proof", font_size=19,
+        note = label(r"tests can't show that it always holds; \ the theorem does", font_size=19,
                      color=GREY_B).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             "The proof is about the rules. Did we program them correctly? <bookmark mark='a'/> We made five "

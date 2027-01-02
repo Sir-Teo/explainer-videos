@@ -130,7 +130,7 @@ class Probing(WatchScene):
         key = VGroup(
             label(r"linear probing, \ insert: \ measured \ (dashed: \ Knuth)", font_size=19, color=NO),
             label(r"linear probing, \ successful find", font_size=19, color=YES),
-            label(r"double hashing: \ observed misses; \ not uniform permutations", font_size=19, color=LAM),
+            label(r"double hashing: \ measured; \ close to chance, \ not quite", font_size=19, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.5).shift(UP * 0.6)
         r5 = next(r for r in rows if r["alpha"] == 0.5)
         r8 = next(r for r in rows if r["alpha"] == 0.8)
@@ -175,10 +175,9 @@ class Probing(WatchScene):
         pts = VGroup(
             label(r"on a collision, \ the key farther from its home slot keeps the slot; \ the other moves on",
                   font_size=22, color=GREY_A),
-            label(r"identical keys/order/home hash: \ same displacement sum; \ observed spread differs",
+            label(r"same words, \ same total distance; \ only the sharing is fairer",
                   font_size=22, color=YES),
-            label(r"grouped-control-byte tables are a distinct design; \ vector widths depend on the implementation "
-                  r"and target hardware", font_size=20, color=GREY_B),
+            label(r"newer tables look at a whole group of cells at once", font_size=20, color=GREY_B),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.3)
         # keys 0..4 have shared homes [0,0,1,0,2].
         from explainer.cs.algo import ds as D

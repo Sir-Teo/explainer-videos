@@ -96,7 +96,15 @@ class Hook(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.6).shift(DOWN * 0.2)
         fit_right(notes)
         with self.voiceover(
-            "Here is the question in modern form. <bookmark mark='a'/> This planted three-colourable graph has sixty vertices and a hundred and twelve edges. Find a colouring with different colours at adjacent vertices. <bookmark mark='b'/> Checking a supplied valid colouring examines every edge. We measure that check repeatedly on this host. <bookmark mark='c'/> Multiplying its average duration by three to the sixtieth gives an exhaustive-enumeration scenario. It is neither a measured search nor a lower bound: a search can stop early and reject invalid candidates faster. <bookmark mark='d'/> Our clause-learning solver finds a colouring quickly for this instance, and every edge is checked. Whether every graph admits a polynomial-time decision algorithm remains open. This finite success does not answer P versus NP."
+            "Here's the question, as a puzzle. <bookmark mark='a'/> Sixty dots, joined by a hundred "
+            "and twelve lines. Colour them with three colours, so that no line joins two dots of the "
+            "same colour. We built this one so that we know it can be done. <bookmark mark='b'/> If "
+            "someone hands you a colouring, checking is easy: look at every line once. We timed "
+            "that. <bookmark mark='c'/> But finding one? Suppose you tried them all, three to the "
+            "sixtieth, at that speed. That's how long it would take. Nobody would really search like "
+            "that; you'd stop early and skip the hopeless ones. <bookmark mark='d'/> And a clever "
+            "solver does find a colouring, quickly, for this puzzle. So is there a quick way for "
+            "every puzzle of this kind? Nobody knows. One quick answer doesn't settle P versus NP."
         ) as vo:
             self.play(FadeIn(head), Create(g0[0]), FadeIn(g0[1]), run_time=2.0)
             self.play(FadeIn(notes[0]))

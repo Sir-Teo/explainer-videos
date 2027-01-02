@@ -92,7 +92,7 @@ class Data(WatchScene):
         lay = load("layout")
         a, b, n = lay["a"], lay["b"], lay["node"]
         head = label(r"Alignment and padding", font_size=34).to_edge(UP, buff=0.3)
-        rule = label("alignment follows the ABI; \\\\ access cost also depends on boundaries and hardware", font_size=21, color=GREY_A).next_to(head, DOWN, buff=0.25)
+        rule = label(r"each type starts at a multiple of its size; \\ crossing a line can cost extra", font_size=21, color=GREY_A).next_to(head, DOWN, buff=0.25)
 
         def strip(size, fields, title, src):
             cells = []
@@ -125,7 +125,16 @@ class Data(WatchScene):
         VGroup(sa, sb, sn).arrange(DOWN, buff=0.45, aligned_edge=LEFT).next_to(rule, DOWN, buff=0.4)
         cap = note(r"sizes and offsets compiled and measured on this machine \ (x86-64: \ 8-byte pointers)",
                    font_size=17).to_edge(DOWN, buff=0.3)
-        with self.voiceover(f"Alignment is part of a machine and language implementation's layout rules. <bookmark mark='a'/> Here a four-byte integer has four-byte alignment. This often makes access simpler and can avoid crossing a normally aligned cache line. Pebble requires aligned word accesses; x86 also supports many unaligned accesses. <bookmark mark='b'/> In this compiled structure, char, int, char occupy {a[0]} bytes: padding aligns the integer, then trailing padding aligns consecutive array elements. <bookmark mark='c'/> Reordering the integer first reduces the size to {b[0]}. This is a layout change, so an external binary format must agree. <bookmark mark='d'/> The two-pointer, two-integer node occupies {n[0]} bytes under this host ABI and sixteen on Pebble. Pointer width, alignment and ABI determine these sizes; they are not universal C constants.") as vo:
+        with self.voiceover(
+            f"Why are there holes in this structure? <bookmark mark='a'/> A four-byte number likes to "
+            f"start at a multiple of four. Then it never straddles two cache lines. Pebble insists on "
+            f"it; an x86 chip usually lets you off. <bookmark mark='b'/> So a char, an int and "
+            f"another char take {a[0]} bytes, not six. There is a gap before the int, and another at "
+            f"the end, so that the next one in an array starts well too. <bookmark mark='c'/> Put the "
+            f"int first, and it shrinks to {b[0]}. But be careful: if a file was written in the old "
+            f"order, you can no longer read it. <bookmark mark='d'/> Our tree node, with two pointers "
+            f"and two ints, takes {n[0]} bytes here and sixteen on Pebble, because Pebble's pointers "
+            f"are smaller. C doesn't fix these sizes. The machine and its conventions do.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(rule), FadeIn(sa), run_time=0.6)
             vo.wait_until('a')

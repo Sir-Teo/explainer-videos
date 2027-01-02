@@ -59,7 +59,7 @@ class Sat(WatchScene):
                          widths=[1.0, 2.0, 1.6, 2.0, 1.6], row_h=0.36, font_size=18, mono_cols=(),
                          colors=[[WHITE, GREY_A, NO, DATA, YES]] * len(rows))
         tab.next_to(steps, DOWN, buff=0.35).set_x(0)
-        tl = label('same 10 formulas per size; medians on this host; DPLL nodes differ from CDCL decisions + conflicts',
+        tl = label(r"ten formulas of each size; \ timed on this machine",
                    font_size=18, color=GREY_A).next_to(tab, DOWN, buff=0.12)
         with self.voiceover(
             
@@ -116,10 +116,10 @@ class Sat(WatchScene):
         x2 = label(r"clauses per variable, \ $m/n$", font_size=18, color=GREY_A).next_to(ax2, DOWN, buff=0.45)
         r150 = {r["ratio"]: r for r in d["by_n"]["150"]}
         notes = VGroup(
-            label('finite trials: 40 per point at $n=50,100$, 20 at $n=150$; Wilson intervals in notes',
+            label(r"dots: \ 40 random formulas each for $n=50,100$, \ 20 for $n=150$",
                   font_size=20, color=WHITE),
-            label('finite sample peak near predicted 4.27; not an exact limiting-threshold measurement', font_size=20, color=NO),
-            label('2026 preprints: threshold existence / computability; upper bound 4.268; dated claims in notes', font_size=20, color=HEAD),
+            label(r"hardest near 4.27, \ where the prediction puts it", font_size=20, color=NO),
+            label(r"new in 2026: \ the place exists, \ and is at most 4.268 \ (preprints)", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             
@@ -169,7 +169,7 @@ class Sat(WatchScene):
             label(rf"Heule, \ Kullmann and Marek \ (2016): \ possible up to 7,824, \ impossible at 7,825 \ "
                   rf"({words(f['pythagorean_7825_triples'])} triples); \ a 200-terabyte proof", font_size=21,
                   color=YES),
-            label('local models / one Schur RUP trace checked here; published huge refutations are separate evidence',
+            label(r"the small cases are ours; \ the giant proofs are theirs",
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.25).next_to(sl, DOWN, buff=0.4)
         with self.voiceover(

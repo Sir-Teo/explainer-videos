@@ -157,7 +157,7 @@ class Outro(WatchScene):
         names = VGroup(*[label(t, font_size=20, color=GREY_A).next_to(b, DOWN, buff=0.12) for t, b in
                          zip((r"L1", r"L2", r"L3", r"DRAM"), bars)])
         fig = VGroup(bars, names).move_to(DOWN * 0.2)
-        q = label("illustrative latency hierarchy; \\ core-cycle costs depend on the system", font_size=28,
+        q = label(r"typical waits; \ every machine is a little different", font_size=28,
                   color=HEAD).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             

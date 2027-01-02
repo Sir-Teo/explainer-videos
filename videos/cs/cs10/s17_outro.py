@@ -132,7 +132,10 @@ class Outro(WatchScene):
             r"victims by locality change?",
         ], font_size=22)
         with self.voiceover(
-            "The notes give six exercises and worked guidance. The fifth changes the Job from four large shards to sixty-four smaller pieces; compare both scheduling balance and the changed amount of dictionary work. The last is a research exercise on scheduler constants and locality."
+            "The notes have six exercises, with help where you need it. In the fifth, you cut the "
+            "Job into sixty-four small pieces instead of four big ones. Do the threads finish closer "
+            "together? And how much extra dictionary work do you pay for it? The last one is a small "
+            "research project: what does a scheduler itself cost?"
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)

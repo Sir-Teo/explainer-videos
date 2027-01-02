@@ -131,7 +131,7 @@ class Frontier(WatchScene):
                   color=HEAD),
             label('Liu--Pass (2020): OWFs $\\iff$ mild uniform-average hardness of exact $K^t$, suitable polynomial $t\\ge(1+\\epsilon)n$', font_size=22, color=YES),
             label('precise compression / time / error model matters; this equivalence does not establish public-key encryption', font_size=22, color=DATA),
-            label('meta-complexity links average-case hardness and cryptography; qualifications remain essential',
+            label(r"is it hard to tell what is hard? \ codes may depend on it",
                   font_size=22, color=LAM),
         ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
         with self.voiceover(

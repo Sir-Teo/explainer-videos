@@ -223,8 +223,7 @@ class Meta(WatchScene):
                     rf"{sci(m['two_years'], 1)} \ \text{{years}}", font_size=34, color=YES),
             label(r"hundreds of millions of times the age of the universe, \ for one cycle of latency", font_size=26,
                   color=HEAD),
-            note(r"single-bit control example; \ buses and pulses need appropriate protocols; \\ "
-                 r"illustrative constants, not an implemented path budget", font_size=22),
+            note(r"one wire at a time; \ a whole bus needs more care \\ example numbers", font_size=22),
         ).arrange(DOWN, buff=0.28).to_edge(DOWN, buff=0.45)
         with self.voiceover(
             

@@ -139,7 +139,7 @@ class Universal(WatchScene):
             label("the shared paragraph: \\ gate netlist and emulator agree on output and steps", font_size=24, color=YES),
             label(r"QEMU runs ARM programs on x86 this way; \ console emulators run old games on new phones",
                   font_size=22, color=GREY_A),
-            label("host-dependent measured rates; \\ hypothetical hardware bar is not a measurement",
+            label(r"first two bars: \ measured here; \ third bar: \ a guess",
                   font_size=22, color=GREY_B),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.4)
         with self.voiceover(

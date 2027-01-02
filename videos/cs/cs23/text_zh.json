@@ -208,6 +208,12 @@
   "on a diamond, just count": "在钻石上数一数",
   "in hundreds of dimensions, nobody knows": "几百维里没人知道",
   "the simplex method walks like this": "单纯形法就这样走",
-  "a ladybird that walks along edges": "沿着棱走的瓢虫"
+  "a ladybird that walks along edges": "沿着棱走的瓢虫",
+  "no edge goes uphill: \\\\ then this is the top": "没有一条边往上走：那这里就是最高点",
+  "Bland's rule is quick on this one; \\\\ on others it is just as slow": "Bland 规则在这个上很快；在别的上一样慢",
+  "our flat examples: \\\\ how much each cut takes away": "我们的平面例子：每一刀切掉多少",
+  "how much faster are solvers now? \\ it depends which problems you ask about": "求解器现在快了多少？要看你问的是哪些问题",
+  "never worse than twice the best": "绝不会比最好的差两倍以上",
+  "our own traces; \\ on others the order can change": "我们自己的记录；换别的，名次可能变"
  }
 }

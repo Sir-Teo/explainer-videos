@@ -253,6 +253,8 @@
   "the record keeps falling": "纪录不断被打破",
   "there is a limit, but where?": "有极限，可在哪里？",
   "sorting: limit found": "排序：极限找到了",
-  "hide another list this way?": "别的数列也能藏吗？"
+  "hide another list this way?": "别的数列也能藏吗？",
+  "$\\approx$: \\ rounded; \\ counting steps, \\ not seconds": "$\\approx$：取整；数的是步数，不是秒数",
+  "counting sort: \\ 16-bit numbers only": "计数排序：只用 16 位的数"
  }
 }

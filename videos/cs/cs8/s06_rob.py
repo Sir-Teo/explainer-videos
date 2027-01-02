@@ -70,7 +70,7 @@ class Rob(WatchScene):
                       label(r"in program order", font_size=22, color=YES).next_to(c, DOWN, buff=0.25))
         rule = VGroup(
             label(r"an instruction's result is \textit{speculative} \ until it commits:", font_size=26, color=GREY_A),
-            label("architectural effects retire oldest first; \\ cache effects are separate", font_size=26, color=HEAD),
+            label(r"results become official oldest first; \ the cache doesn't wait", font_size=26, color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             

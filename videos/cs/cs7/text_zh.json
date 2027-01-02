@@ -174,6 +174,10 @@
   "which one are you up against?": "对面是哪一种？",
   "look further back?": "再往回看远一点？",
   "done, and never begun": "做完的，没开始的",
-  "for years it worked": "好多年一直管用"
+  "for years it worked": "好多年一直管用",
+  "when the target buffer guesses right, \\ the jump costs nothing extra": "目标缓冲猜对了，跳转就不多花时间",
+  "on RISC-V: \\ \\texttt{fence.i}, \\ after writing new code; \\\\ other chips have rules of their own": "在 RISC-V 上：写入新代码后用 \\texttt{fence.i}；别的芯片有自己的规则",
+  "a pipeline finishes more per second; \\ each instruction takes as long as before": "流水线每秒完成得更多；每条指令花的时间不变",
+  "this perceptron stops improving; \\ making it bigger didn't help": "这个感知机不再进步；做大也没有用"
  }
 }

@@ -130,7 +130,7 @@ class History(WatchScene):
         spine = Arrow(rows[0].get_left() + LEFT * 0.35 + UP * 0.1, rows[-1].get_left() + LEFT * 0.35 + DOWN * 0.1,
                       buff=0, color=GREY_D, stroke_width=2, max_tip_length_to_length_ratio=0.04)
         spine.set_x(-5.55)
-        foot = label("reproducible compiler demonstrations; historical and research claims have cited sources",
+        foot = label(r"every stage has a chapter of its own",
                      font_size=24, color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             f"Follow the Job all the way through our own compiler. <bookmark mark='a'/> It goes in as "

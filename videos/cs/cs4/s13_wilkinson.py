@@ -47,17 +47,19 @@ class Wilkinson(WatchScene):
                                         "buys you almost nothing. The cure is a better formulation.")
         self.clear_scene()
         with self.voiceover(
-            "When a computed answer is wrong, there are two different suspects. <bookmark mark='a'/> The first is the "
-            "problem itself. Its condition number measures how much a small relative change in the input can change "
-            "the exact answer. Subtracting two nearly equal numbers is badly conditioned: a tiny change in either "
-            "changes the difference enormously. <bookmark mark='b'/> The second is the algorithm. A backward-stable "
-            "algorithm returns the exact answer to a slightly perturbed question, perturbed by about u. "
-            "<bookmark mark='c'/> Put together, the error of a stable algorithm is about the condition number times u. "
-            "For chapter eleven's function, the relative condition number is the absolute value of x cotangent of "
-            "x over two, minus two. Near zero it is about x squared over six, tending to zero. The problem is "
-            "well conditioned there; the naive formula is unstable. Rewriting it restores accuracy. But if the problem itself is ill conditioned, no algorithm can recover information already lost in the input. James Wilkinson found that out, painfully, in 1959."
+            "When a computed answer is wrong, there are two suspects. <bookmark mark='a'/> The first "
+            "is the problem itself. Some questions are touchy: change the input a hair, and the true "
+            "answer jumps. How touchy is a number, the condition number. Subtracting two nearly "
+            "equal numbers is a bad case. <bookmark mark='b'/> The second suspect is the method. A "
+            "good one, called backward stable, gives the exact answer to a question very slightly "
+            "different from yours, different by about u. <bookmark mark='c'/> Put the two together: "
+            "with a good method, the error is about the condition number times u. Chapter eleven's "
+            "function was an easy question, asked badly. Near zero it isn't touchy at all, so "
+            "writing it another way fixed it. But if the question itself is touchy, no method can "
+            "bring back what the input has already lost. James Wilkinson found that out, painfully, "
+            "in 1959."
         ) as vo:
-            B.storyboard(self, vo, ["a", "b", "c", "For chapter eleven's", "But if the problem"], [
+            B.storyboard(self, vo, ["a", "b", "c", "Chapter eleven's", "But if the question"], [
                 B.Panel(B.pair(B.say_(r"?", "#5AC8FA"), B.pic("seal"), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"two suspects"),
                 B.Panel(B.pair(B.pic("seal"), pix.math("a - b"), h=2.6, w=3.6, buff=0.7), r"one: the problem itself"),
                 B.Panel(B.pair(B.pic("two_docs"), pix.math(r"+\,u"), h=2.6, w=3.6, buff=0.7), r"two: the algorithm"),

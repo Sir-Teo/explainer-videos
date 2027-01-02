@@ -126,7 +126,7 @@ class Normalization(WatchScene):
                    label(r"\textsf{fix}: \ any recursion; \ programs may loop", font_size=19, color=GREY_A)).arrange(
                 DOWN, buff=0.12),
             VGroup(region(4.4, 0.6, r"Agda, \ Coq/Rocq, \ Lean", HEAD, font_size=20),
-                   label("total logical core; partial, unsafe and noncomputable facilities have separate rules", font_size=19,
+                   label(r"inside the logic everything ends; \ the rest is marked off", font_size=19,
                          color=GREY_A)).arrange(DOWN, buff=0.12),
         ).arrange(RIGHT, buff=0.8).next_to(fix, DOWN, buff=0.5)
         with self.voiceover(

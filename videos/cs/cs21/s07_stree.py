@@ -135,7 +135,7 @@ class SuffixTree(WatchScene):
                   font_size=22, color=YES),
             flush(r"active point + edge skipping + suffix links: \\ amortized $O(n)$ for fixed alphabet", font_size=22,
                   color=HEAD),
-            flush('linear-time theory assumes constant-time child lookup; \\ the diagram is a conceptual illustration', font_size=20,
+            flush(r"build it once, \ and every search takes only as long as the word", font_size=20,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         lines.width = min(lines.width, 6.0)
@@ -192,7 +192,7 @@ class SuffixTree(WatchScene):
             label(rf"in \textit{{Moby-Dick}}: \ {big(s['md_distinct_substrings'])}", font_size=20, color=GREY_A),
             flush(r"building it: \ Weiner (1973), \ McCreight (1976), \\ Ukkonen (1995, \ online); \ Farach (1997) "
                   r"for large alphabets", font_size=20, color=WHITE),
-            flush('pointer-rich trees can be large; \\\\ actual allocated bytes depend on the representation', font_size=22,
+            flush(r"all those arrows take room: \\ far more than the text itself", font_size=22,
                   color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26)
         rows.width = min(rows.width, 7.0)

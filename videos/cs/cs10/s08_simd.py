@@ -143,7 +143,7 @@ class Simd(WatchScene):
         why = VGroup(
             label(rf"{a / b:.1f} times faster, \ not 32", font_size=26, color=HEAD),
             flush(r"same-length entries are still \\ compared letter by letter", font_size=20, color=GREY_A),
-            flush(r"the lengths array uses cache capacity; \\ serving levels were not isolated", font_size=20, color=GREY_A),
+            flush(r"only the lengths are read: \ they sit close together", font_size=20, color=GREY_A),
             flush(r"the rest of the program \ (reading, \\ appending) \ is not vectorized: \\ Amdahl again",
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ch, RIGHT, buff=0.8)

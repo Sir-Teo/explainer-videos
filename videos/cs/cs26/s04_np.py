@@ -67,7 +67,7 @@ class Np(WatchScene):
             label(r"and $V$ runs in polynomial time", font_size=23, color=WHITE),
             label(r"3-colouring: \ $c$ = the colours; \ \ SAT: \ $c$ = the assignment; \ \ composite: \ $c$ = a "
                   r"factor", font_size=21, color=DATA),
-            label('NP does not require a uniform short-certificate system for no-instances; individual proofs may exist', font_size=21,
+            label(r"a yes has a short proof; \ a no may not", font_size=21,
                   color=NO),
         ).arrange(DOWN, buff=0.25).next_to(boxes, DOWN, buff=0.55)
         with self.voiceover(

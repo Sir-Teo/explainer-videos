@@ -150,7 +150,7 @@ class Theory(WatchScene):
             flush(r"double $s$: \ every new block \\ needs fresh memory", font_size=19, color=GREY_A),
             flush("first fit, simulated: \\\\ matches this reference trace", font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(ax, RIGHT, buff=0.7)
-        punch = label("$n =$ largest / smallest block; \\\\ this replay is not a proof against all allocators",
+        punch = label(r"$n =$ largest / smallest block; \\ one bad day, \ replayed",
                       font_size=21, color=YES).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             "But averages can't protect you from an enemy. <bookmark mark='a'/> In the 1970s John Robson asked "

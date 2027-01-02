@@ -193,6 +193,8 @@
   "is there a shorter path?": "有更短的路吗？",
   "you can't try them all": "没法全走一遍",
   "one wonder implies another": "一个奇迹带出另一个",
-  "how fast is the fastest?": "最快能多快？"
+  "how fast is the fastest?": "最快能多快？",
+  "no stack, \\ no nesting: \\ finite machines only read words": "没有栈，就没有嵌套：有限的机器只会认词",
+  "ordinary grammars are fast already; \\ the general case is the hard one": "普通的文法已经很快；难的是一般情形"
  }
 }

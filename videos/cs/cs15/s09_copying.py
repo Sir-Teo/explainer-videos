@@ -182,7 +182,7 @@ class Copying(WatchScene):
             MathTex(r"\text{work per word allocated} \;\approx\; \frac{L}{S - L}", font_size=32, color=HEAD),
             label(rf"measured: \ the Job, \ $L \approx$ {words(int(round(live, -2)))} words", font_size=20, color=YES),
             label("dashed estimate: each run's sampled mean $L$", font_size=19, color=HEAD),
-            label('excludes root scans and bookkeeping; finite runs have boundary effects', font_size=21, color=COST),
+            label(r"counted: \ the copying itself", font_size=21, color=COST),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(RIGHT, buff=0.35)
         if side.width > 5.4:
             side.scale_to_fit_width(5.4)

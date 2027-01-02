@@ -154,7 +154,14 @@ class Frontier(WatchScene):
         def domino(a, b):
             return VGroup(pix.box(rf"\texttt{{{a}}}", DATA, 56, w=1.5, h=1.15), pix.box(rf"\texttt{{{b}}}", LAM, 56, w=1.5, h=1.15)).arrange(DOWN, buff=0.05)
         with self.voiceover(
-            "Five open problems from this part. <bookmark mark='a'/> Hilbert's tenth over the rationals. <bookmark mark='b'/> Post's problem for three or four dominoes. <bookmark mark='c'/> Convincing natural intermediate computably enumerable degrees, with naturalness understood informally. <bookmark mark='d'/> The exact point where set theory loses track of the busy beaver. <bookmark mark='e'/> And whether the Collatz conjecture, if true, can be proved from the ordinary axioms of arithmetic. <bookmark mark='f'/> This part's research problem takes the second, for three dominoes."
+            "Five questions from this part that nobody can answer yet. <bookmark mark='a'/> "
+            "Hilbert's tenth again, but with fractions allowed. <bookmark mark='b'/> Post's "
+            "dominoes, with only three or four kinds. <bookmark mark='c'/> Is there a problem that "
+            "arises by itself, harder than anything a computer can settle, and yet easier than "
+            "halting? <bookmark mark='d'/> At which machine, exactly, does set theory lose track of "
+            "the busy beaver? <bookmark mark='e'/> And if the Collatz conjecture is true, can "
+            "ordinary arithmetic prove it? <bookmark mark='f'/> Our research problem takes the "
+            "second, with three dominoes."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"five open problems", HEAD),

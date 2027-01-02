@@ -220,6 +220,11 @@
   "a key can be copied": "钥匙可以照配",
   "one seat, one night, one stamp": "一个座位，一晚，一个印章",
   "change it, and it's void": "一改就作废",
-  "an address like a ticket": "像门票一样的地址"
+  "an address like a ticket": "像门票一样的地址",
+  "each type starts at a multiple of its size; \\\\ crossing a line can cost extra": "每种类型从自己大小的倍数开始；跨行可能要多花时间",
+  "a very big block comes straight from the system, \\ and goes straight back": "很大的块直接向系统要，也直接还回去",
+  "$n =$ largest / smallest block; \\\\ one bad day, \\ replayed": "$n =$ 最大块 / 最小块；重演一个糟糕的日子",
+  "one copy of the library for everybody; \\\\ fix it once, \\ and every new start is fixed": "所有人共用一份库；改一次，之后启动的都改好了",
+  "the system deals out new addresses at every start": "每次启动，系统都重新分配地址"
  }
 }

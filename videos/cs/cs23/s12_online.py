@@ -114,7 +114,7 @@ class Online(WatchScene):
                   r"holds $k$ of them", font_size=21, color=WHITE),
             label(r"Belady (1966): \ evict the line used \textbf{furthest in the future}: \ optimal, \ and impossible "
                   r"online", font_size=21, color=YES),
-            label('finite trace outcomes for these capacities and separate seeds; \\ no universal winner',
+            label(r"our own traces; \ on others the order can change",
                   font_size=21, color=DATA),
             label('marking: \\ expected $2H_k$ competitiveness for oblivious requests, \\ plus an initial additive term', font_size=21,
                   color=LAM),

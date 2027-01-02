@@ -270,6 +270,16 @@
   "failing proves nothing": "没成功说明不了什么",
   "rule out every boat": "把每只船都排除",
   "how much is ruled out?": "排除了多少？",
-  "or did you miss a trick?": "还是没想到窍门？"
+  "or did you miss a trick?": "还是没想到窍门？",
+  "a yes has a short proof; \\ a no may not": "“是”有短的证明；“不是”也许没有",
+  "example values, \\ not measured": "示例数值，不是测量",
+  "ten formulas of each size; \\ timed on this machine": "每种大小十个公式；在这台机器上计时",
+  "dots: \\ 40 random formulas each for $n=50,100$, \\ 20 for $n=150$": "每个点：$n=50,100$ 时 40 个随机公式，$n=150$ 时 20 个",
+  "hardest near 4.27, \\ where the prediction puts it": "在 4.27 附近最难，正是预测的位置",
+  "new in 2026: \\ the place exists, \\ and is at most 4.268 \\ (preprints)": "2026 年的新结果：这个位置存在，且不超过 4.268（预印本）",
+  "the small cases are ours; \\ the giant proofs are theirs": "小的是我们算的；巨大的证明是他们的",
+  "five worlds we might be living in; \\ nobody knows which": "我们可能生活在五个世界里；没有人知道是哪个",
+  "is it hard to tell what is hard? \\ codes may depend on it": "判断什么是难的，本身难吗？密码也许就靠它",
+  "running one machine inside another is this kind of proof": "在一台机器里运行另一台，就是这类证明"
  }
 }

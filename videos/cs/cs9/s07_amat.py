@@ -46,7 +46,7 @@ class Amat(WatchScene):
         f[4].set_color(NO)
         f[6].set_color(INF)
         ex = MathTex(r"= 4 + 0.05 \times 200 = 14 \text{ cycles}", font_size=42).next_to(f, DOWN, buff=0.5)
-        keys = label("serial lookup + additional miss penalty; \\ execution overlap is separate",
+        keys = label(r"look here first, \ then pay for the next trip",
                      font_size=26, color=HEAD).to_edge(DOWN, buff=0.7)
         with self.voiceover(
             "Here is that sum as a formula. Every access pays the time to look. A fraction m of them miss, and "
@@ -78,7 +78,7 @@ class Amat(WatchScene):
         amat = l1 + m1 * (l2 + m2 * (l3 + m3 * dram))
         ex = MathTex(rf"= {l1:.1f} + 0.1\,\big({l2:.1f} + 0.2\,\big({l3:.0f} + 0.3 \times {dram:.0f}\big)\big) "
                      rf"\approx {amat:.1f}\ \text{{ns}}", font_size=36).next_to(f, DOWN, buff=0.45)
-        cap = note("nonnegative increments from cumulative samples; \\ illustrative conditional miss rates", font_size=18).next_to(
+        cap = note(r"what each level adds to the wait; \ example miss rates", font_size=18).next_to(
             ex, DOWN, buff=0.2)
         punch = VGroup(
             label(rf"largest cumulative sample: \ {cumulative[-1] / l1:.0f} times first; \ modeled mean: \ {amat / l1:.1f} "

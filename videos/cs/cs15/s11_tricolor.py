@@ -137,7 +137,7 @@ class Concurrent(WatchScene):
             label('insertion: rescan registers before finishing',font_size=20,color=DATA),
             label('barrier modes allocate new objects black; root rules matter',font_size=20,color=LAM),
         ).arrange(DOWN,buff=.2).move_to(DOWN*1.6)
-        note=label('finite checks support this model; they are not a concurrency proof',font_size=20,color=HEAD).to_edge(DOWN,buff=.4)
+        note=label(r"we checked every state of this small model; \ a real collector needs a proof",font_size=20,color=HEAD).to_edge(DOWN,buff=.4)
         with self.voiceover(
             (
             
@@ -185,7 +185,7 @@ class Concurrent(WatchScene):
             label('Serial and Parallel pause; G1 also marks concurrently', font_size=21,
                   color=NO),
             label('ZGC: concurrent relocation; Go: concurrent, nonmoving, non-generational', font_size=21, color=YES),
-            label('single-host runs; heap policies differ; pauses exclude assists and concurrent work', font_size=21,
+            label(r"measured here; \ short pauses are paid for with work in between", font_size=21,
                   color=HEAD),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(

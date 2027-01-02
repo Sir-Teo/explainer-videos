@@ -214,7 +214,14 @@ class Consistency(WatchScene):
         note_ = note(r"how often depends on timing: \ the threads start each trial together, \ so their loads race "
                      r"their stores", font_size=16).next_to(punch, UP, buff=0.1)
         with self.voiceover(
-            f"We ran this test a million times with two worker threads. They are released each trial by an acquire-release handshake, without pinning them to particular cores. <bookmark mark='a'/> The shared x and y use separate relaxed atomic loads and stores: these are defined C operations, not volatile data races. Both reads were zero in {both:,} trials. The observed frequency depends on timing and scheduling; an allowed outcome need not appear in every run. <bookmark mark='b'/> The second run inserts x86 mfence after each worker's store. Under the stated ordinary-memory assumptions, that blocks this store-buffering outcome. The chart reports what was observed. A fence here orders these accesses; arbitrary fences do not automatically make a whole C or C++ program sequentially consistent."
+            f"We ran this test a million times, with two threads that start each round together. "
+            f"<bookmark mark='a'/> Each one writes its own variable, and then reads the other's. "
+            f"Could both of them read zero? It happened in {both:,} rounds. On another day, or "
+            f"another machine, the count would be different. It's allowed, but it isn't promised. "
+            f"<bookmark mark='b'/> Then we ran it again, with a fence after each write: nothing may "
+            f"pass until the write is out. On this kind of chip, that forbids the strange result, and "
+            f"the chart shows what we saw. But a fence only orders what stands on either side of it. "
+            f"Scatter a few through a program, and the rest can still surprise you."
         ) as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(t1), FadeIn(c1[0]), FadeIn(c1.names), *[GrowFromEdge(b, DOWN) for b in c1.bars], FadeIn(c1.vals), run_time=0.6)

@@ -78,7 +78,7 @@ class Simplex(WatchScene):
             flush(r"at each vertex, \ look along its edges: \\ is any of them uphill?", font_size=28, color=LAM),
             flush(rf"move along it to the next vertex: \\ profit {vals[0]:.0f} $\to$ {vals[1]:.1f} $\to$ {vals[2]:.0f}",
                   font_size=28, color=HEAD),
-            flush('nonnegative reduced costs certify optimality; \\\\ feasible incumbent alone is insufficient', font_size=28, color=YES),
+            flush(r"no edge goes uphill: \\ then this is the top", font_size=28, color=YES),
             label(rf"{s['dantzig']['pivots']} pivots, \ each a little Gaussian elimination", font_size=28, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.4)
         if side.width > 7.6:

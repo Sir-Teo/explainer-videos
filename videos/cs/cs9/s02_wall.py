@@ -144,7 +144,7 @@ class Wall(WatchScene):
         al = label(r"slower, \\ bigger, \\ cheaper", font_size=18, color=GREY_B).next_to(arrow, LEFT, buff=0.06)
         if al.get_left()[0] < -6.8:
             al.shift(RIGHT * (-6.8 - al.get_left()[0]))
-        cap = note("illustrative capacities and technologies; \\ costs vary", font_size=18).to_edge(DOWN, buff=0.2)
+        cap = note(r"typical sizes; \ yours will differ a little", font_size=18).to_edge(DOWN, buff=0.2)
         with self.voiceover(
             "No single memory is fast, big and cheap at once. So computers use several kinds, stacked up. "
             "<bookmark mark='a'/> At the top are a few registers, inside the core. Below them are the caches, "

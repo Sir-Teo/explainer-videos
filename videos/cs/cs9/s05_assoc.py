@@ -51,7 +51,7 @@ class Assoc(WatchScene):
         for g in (ga, gb, gc):
             g[1].next_to(g[0], DOWN, buff=0.3)
         row = VGroup(ga, gb, gc).arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to(UP * 0.2)
-        cost = label("more eligible ways; \\ mapping, replacement, latency and energy still matter", font_size=24,
+        cost = label(r"more places to sit, \ but more places to search", font_size=24,
                      color=HEAD).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             "The cure is to give each line a choice of places. Here are the same eight lines, arranged three "

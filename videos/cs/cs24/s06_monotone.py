@@ -123,7 +123,7 @@ class Monotone(WatchScene):
                   color=WHITE),
             label(rf"best here: \ ``{text[best[0]:best[1]]}'', \ {best[1] - best[0]} letters; \ $2n$ pointer moves at "
                   r"most, \ against $O(n^2)$ windows", font_size=21, color=YES),
-            label('budget-sum windows require nonnegative values; \\\\ other window problems need their own monotonicity invariant', font_size=21, color=GREY_A),
+            label(r"it works because no number is negative; \\ otherwise a longer window could cost less", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.22).next_to(cells, DOWN, buff=0.8)
         with self.voiceover(
             

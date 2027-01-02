@@ -216,6 +216,11 @@
   "this method also sorts": "这个方法还排了序",
   "and sorting costs time": "而排序要花时间",
   "could you skip the sorting?": "能不能不排序？",
-  "no quick way is known": "还没有快的办法"
+  "no quick way is known": "还没有快的办法",
+  "same answer, \\ different roads through the memory": "同样的答案，走过内存的路不同",
+  "one made-up city; \\\\ counted: \\ crossings searched, \\\\ not seconds": "一座编出来的城市；数的是搜过的路口，不是秒数",
+  "five tries at every size; \\ the line is $nH_n$, \\ for comparison": "每种大小试五次；那条线是 $nH_n$，用来对照",
+  "it needs a very special heap; \\ ours is an ordinary one": "它需要一种很特别的堆；我们的是普通的",
+  "this result is theory; \\ our own program uses Edmonds--Karp": "这个结果是理论；我们自己的程序用 Edmonds--Karp"
  }
 }

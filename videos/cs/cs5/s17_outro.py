@@ -42,12 +42,12 @@ class Outro(WatchScene):
             [ax3.c2p(a, b) for a, b in zip(dr["t"], dr["v_ref"])]))
         head = label(rf"Part {PART}: \ Memory and Time", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Feedback, and the SR latch that holds a bit. The latch as a dynamical "
-            "system, with two wells and a saddle, and metastability, whose idealized undecided probability has an "
-            "exponential tail with no fixed settling-time bound. Flip-flops, the clock, setup and hold, and the "
-            "synchronizer. Finite-state machines, and the Myhill-Nerode theorem that gives the smallest one. "
-            "Primitive-feedback LFSRs that visit every nonzero state from a nonzero seed, Pebble's register file, "
-            "and memory chips that must rewrite their bits to keep them."
+            "What we built in this part. A loop of two gates that remembers a bit. It can also hang "
+            "between yes and no, and nobody can promise when it will fall. So we gave it a clock, "
+            "rules about when the input must hold still, and two flip-flops in a row to catch "
+            "signals from outside. From memory we made machines with states, and found the smallest "
+            "one for a job. We built a register that runs through every pattern but zero, Pebble's "
+            "own registers, and memory chips that forget unless they're reminded."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -57,7 +57,7 @@ class Outro(WatchScene):
                 (pix.graph({0: (0, 0), 1: (1.9, 0), 2: (3.8, 0)}, [(0, 1), (1, 2)], directed=True, lit=(2,)), r"Myhill--Nerode", CODE),
                 (lf, r"LFSRs: \ period $2^n - 1$", DATA),
                 (dram, r"DRAM: \ refresh or forget", YES),
-            ], cols=3, vo=vo, marks=["Feedback and", "two wells", "metastability whose", "Finite-state machines", "Primitive-feedback", "and memory chips"])
+            ], cols=3, vo=vo, marks=["A loop of two", "It can also hang", "nobody can promise", "From memory we", "We built a register", "and memory chips"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

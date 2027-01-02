@@ -297,6 +297,12 @@
   "almost every seat is taken": "几乎座无虚席",
   "one try after another, in the dark": "在黑暗里一个一个试",
   "1985: no better way?": "1985年：没有更好的办法？",
-  "2025: there is": "2025年：有"
+  "2025: there is": "2025年：有",
+  "middle: \\ pure chance; \\ right: \\ our own hash, \\ counted": "中间：纯粹的随机；右边：我们自己的哈希，数出来的",
+  "same words, \\ same total distance; \\ only the sharing is fairer": "同样的词，同样的总路程；只是分得更公平",
+  "newer tables look at a whole group of cells at once": "更新的表一次看一整组格子",
+  "double hashing: \\ measured; \\ close to chance, \\ not quite": "双重哈希：实测；接近随机，但不完全是",
+  "too many kicks? \\ stop, \\ and rebuild the table": "踢得太多？停下，重建表",
+  "the best of three runs, \\ looking up and writing down": "三次中最好的一次，包括查找和写下"
  }
 }

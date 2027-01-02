@@ -234,6 +234,9 @@
   "how few turns?": "最少几下？",
   "always enough, sometimes needed": "永远够，有时必需",
   "the best there is": "已经是最好的",
-  "is this the best program?": "这是最好的程序吗？"
+  "is this the best program?": "这是最好的程序吗？",
+  "every stage has a chapter of its own": "每个阶段都有自己的一章",
+  "2. \\ try each one on a few test inputs; \\ drop those that fail": "2. 拿几个输入试每一个；扔掉不合格的",
+  "write down every equal form, \\ then pick the cheapest": "写下每一种等价的写法，再挑最便宜的"
  }
 }

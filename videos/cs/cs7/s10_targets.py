@@ -57,7 +57,7 @@ class Targets(WatchScene):
                   font_size=22, color=GREY_A),
             label(r"a hit, \ predicted taken: \ fetch from the target next cycle; \ a miss: \ \texttt{pc} $+ 4$",
                   font_size=22, color=GREY_A),
-            label('a warm, correct BTB hit removes the modeled jump redirect; misses still cost', font_size=22,
+            label(r"when the target buffer guesses right, \ the jump costs nothing extra", font_size=22,
                   color=YES),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(

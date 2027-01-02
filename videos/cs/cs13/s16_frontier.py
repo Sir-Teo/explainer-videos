@@ -75,7 +75,7 @@ class Frontier(WatchScene):
         head = label("Superoptimization: search candidates, then prove them", font_size=32).to_edge(UP, buff=0.3)
         steps = VGroup(
             label(r"1. \ enumerate Pebble sequences of length 1, 2, 3, ...", font_size=20, color=GREY_A),
-            flush("2. \\ filter on a fixed finite test set; observation pruning is incomplete", font_size=20,
+            flush(r"2. \ try each one on a few test inputs; \ drop those that fail", font_size=20,
                   color=GREY_A),
             label(r"3. \ prove the survivors with z3, \ for all $2^{32}$ inputs", font_size=20, color=GREY_A),
             label(r"Massalin, \ 1987: \ found tricks no human had", font_size=20, color=HEAD),
@@ -157,7 +157,7 @@ class Frontier(WatchScene):
         notes = VGroup(
             label(r"an \textbf{e-graph}: \ each dashed class holds expressions known to be equal", font_size=19,
                   color=GREY_A),
-            label("apply sound rules subject to resource limits; extract under a stated cost model",
+            label(r"write down every equal form, \ then pick the cheapest",
                   font_size=19, color=GREY_A),
             label("retained alternatives reduce commitment to an early rewrite order", font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.1).to_edge(DOWN, buff=0.2).to_edge(RIGHT, buff=0.3)

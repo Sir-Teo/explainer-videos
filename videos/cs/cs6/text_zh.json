@@ -187,6 +187,8 @@
   "nothing wrong here": "这里没有错",
   "perfect, or half asleep?": "没有错，还是没看？",
   "hide ten, and count": "藏十个，数一数",
-  "now hide some in a processor": "现在往处理器里藏"
+  "now hide some in a processor": "现在往处理器里藏",
+  "assume two 1 ns accesses: \\ $T=2.63$ ns, \\ $f\\approx380$ MHz \\\\ an estimate, \\ not a real chip": "假设两次 1 ns 的访问：$T=2.63$ ns，$f\\approx380$ MHz（估计，不是真的芯片）",
+  "first two bars: \\ measured here; \\ third bar: \\ a guess": "前两根：在这里测得；第三根：推测"
  }
 }

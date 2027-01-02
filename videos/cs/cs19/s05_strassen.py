@@ -172,7 +172,7 @@ class Strassen(WatchScene):
                          widths=[1.8, 3.8, 3.8], row_h=0.5, font_size=21,
                          colors=[[WHITE, YES, NO]] * len(rows)).next_to(head, DOWN, buff=0.5)
         pts = VGroup(
-            label('fixed inputs; every trial checked; actual BLAS backend and thread configuration recorded', font_size=20, color=GREY_A),
+            label(r"every answer checked; \ timed on this machine", font_size=20, color=GREY_A),
             label(rf"Strassen/reference disagreement: {d['err_strassen']:.2e}; NumPy/reference: {d['err_numpy']:.2e}", font_size=20, color=NO),
             label('extended-precision reference is approximate; disagreement is not certified true error', font_size=20,
                   color=HEAD),

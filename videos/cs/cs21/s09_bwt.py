@@ -181,7 +181,7 @@ class Bwt(WatchScene):
                     font_size=34, color=HEAD),
             label(rf"\textit{{Moby-Dick}}: \ $H_0 = {e['h0']:.2f}$, \ $H_1 = {e['h1']:.2f}$, \ $H_2 = {e['h2']:.2f}$ "
                   r"bits per character \ (chapter 11)", font_size=20, color=GREY_A),
-            label('context-aware coding needs overhead terms; \\ the transform alone saves no bytes', font_size=20,
+            label(r"the transform saves nothing by itself; \ it makes saving easy", font_size=20,
                   color=GREY_A),
         ).arrange(DOWN, buff=0.26)
         lines[:3].arrange(DOWN, buff=0.26).next_to(head, DOWN, buff=0.4)
