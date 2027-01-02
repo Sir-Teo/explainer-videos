@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, tag_box
@@ -88,11 +88,11 @@ class Boolean(WatchScene):
             "put a finger on each list, and always move the finger that is behind. <bookmark mark='c'/> One pass "
             "down the page, and you have them all. That is how a search for two words works."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("two_docs"), r"which names are on both?"),
-                B.Panel(picture("!shuffle"), r"no need to try every pair"),
-                B.Panel(picture("hand + hand"), r"one finger on each list"),
-                B.Panel(picture("seal"), r"one pass, and you're done"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("two_docs"), r"which names are on both?"),
+                SB.Panel(picture("!shuffle"), r"no need to try every pair"),
+                SB.Panel(picture("hand + hand"), r"one finger on each list"),
+                SB.Panel(picture("seal"), r"one pass, and you're done"),
             ])
         self.clear_scene()
 

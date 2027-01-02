@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (fit_right, BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, mono)
@@ -21,11 +21,11 @@ class Degrees(WatchScene):
             "programs, and these ones may ask the genie for help while they run. <bookmark mark='c'/> Will they "
             "ever stop? The genie looks at them, and shrugs. You need a better genie."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("crystal"), r"it knows what stops"),
-                B.Panel(picture("!hourglass"), r"no more waiting"),
-                B.Panel(picture("code_page > crystal"), r"programs that may ask"),
-                B.Panel(picture("crystal > crystal > ?"), r"you need a better genie"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("crystal"), r"it knows what stops"),
+                SB.Panel(picture("!hourglass"), r"no more waiting"),
+                SB.Panel(picture("code_page > crystal"), r"programs that may ask"),
+                SB.Panel(picture("crystal > crystal > ?"), r"you need a better genie"),
             ])
         self.clear_scene()
 

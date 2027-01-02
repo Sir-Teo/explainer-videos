@@ -50,7 +50,7 @@ class Distance(WatchScene):
                 B.Panel(B.row(B.say_(r"elephent","#FF7A7A",110),B.arrow(),B.pic("elephant",2.6),buff=0.7), r"you know what they meant"),
                 B.Panel(B.row(B.say_(r"bat","#5AC8FA",120),B.say_(r"or","#9CA3AF",80),B.say_(r"cat","#FFD166",120),buff=0.8), r"one letter apart"),
                 B.Panel(picture("envelope > ?"), r"nobody can tell"),
-                B.Panel(B.row(pix.dot("#5AC8FA") if hasattr(pix,"dot") else B.say_(r"$\bullet$","#5AC8FA",120),B.arrow(4.0),B.say_(r"$\bullet$","#FFD166",120),buff=0.5), r"how far is far enough?"),
+                B.Panel(B.row(B.say_(r"$\bullet$","#5AC8FA",120),B.arrow(4.0),B.say_(r"$\bullet$","#FFD166",120),buff=0.5), r"how far is far enough?"),
             ])
         self.clear_scene()
 

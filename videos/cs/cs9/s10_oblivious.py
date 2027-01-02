@@ -30,7 +30,7 @@ class Oblivious(WatchScene):
             B.storyboard(self, vo, "ab", [
                 B.Panel(picture("parcel > ?"), r"how big is the cupboard?"),
                 B.Panel(pix.nested(['#5AC8FA', '#4CD98A', '#FFD166'], 3.0, 4.2), r"boxes inside boxes"),
-                B.Panel(B.row(pix.nested(['#5AC8FA', '#4CD98A', '#FFD166'], 2.4, 3.4), B.arrow(), D.slab(1) if 0 else pix.box(r'any cupboard', '#4CD98A', 56), buff=0.6), r"some size always fits"),
+                B.Panel(B.row(pix.nested(['#5AC8FA', '#4CD98A', '#FFD166'], 2.4, 3.4), B.arrow(), pix.box(r'any cupboard', '#4CD98A', 56), buff=0.6), r"some size always fits"),
             ])
         self.clear_scene()
 

@@ -52,7 +52,7 @@ class Radiometry(WatchScene):
             "we have to say how much arrives, how much leaves, and which way."
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(Polygon([-1.2, -0.8, 0], [1.1, -0.9, 0], [1.4, 0.3, 0], [0.3, 1.0, 0], [-1.0, 0.6, 0], color='#3A4454', fill_opacity=1), B.say_(r'vs'), D.newspaper(2.4) if 0 else B.pic('two_docs', 2.4), buff=0.9), r"coal in the sun, or paper indoors?"),
+                B.Panel(B.row(Polygon([-1.2, -0.8, 0], [1.1, -0.9, 0], [1.4, 0.3, 0], [0.3, 1.0, 0], [-1.0, 0.6, 0], color='#3A4454', fill_opacity=1), B.say_(r'vs'), B.pic('two_docs', 2.4), buff=0.9), r"coal in the sun, or paper indoors?"),
                 B.Panel(picture("sun > crown"), r"the coal wins"),
                 B.Panel(picture("sun <> eye"), r"how much comes back?"),
                 B.Panel(picture("compass + gauge_face"), r"how much, and which way?"),

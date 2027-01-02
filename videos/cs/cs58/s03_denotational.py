@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, mono
@@ -35,11 +35,11 @@ class Denotational(WatchScene):
             "thinks they are three different numbers. They all name the same one. <bookmark mark='c'/> Could a "
             "program be like that? Forget how it gets there, and ask only which thing it names."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.say_(r'a dozen', '#FFD166', 90), B.say_(r'$3 \times 4$', '#5AC8FA', 90), B.say_(r'$24 / 2$', '#FF7A7A', 90), buff=1.0), r"three things to say"),
-                B.Panel(picture("calculator*3"), r"three different sums"),
-                B.Panel(B.row(B.say_(r'12', '#4CD98A', 220)), r"one number"),
-                B.Panel(picture("code_page > ?"), r"which thing does this name?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(SB.say_(r'a dozen', '#FFD166', 90), SB.say_(r'$3 \times 4$', '#5AC8FA', 90), SB.say_(r'$24 / 2$', '#FF7A7A', 90), buff=1.0), r"three things to say"),
+                SB.Panel(picture("calculator*3"), r"three different sums"),
+                SB.Panel(SB.row(SB.say_(r'12', '#4CD98A', 220)), r"one number"),
+                SB.Panel(picture("code_page > ?"), r"which thing does this name?"),
             ])
         self.clear_scene()
 

@@ -25,7 +25,7 @@ class Frontier(WatchScene):
             "internet had to answer that, and so they've strapped on both."
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.shield(2.4) if hasattr(D,"shield") else B.pic("shield_check",2.4),B.say_("+","#9CA3AF",100),B.pic("shield_check",2.4),buff=0.6), r"one, and one to spare"),
+                B.Panel(B.row(B.pic("shield_check",2.4),B.say_("+","#9CA3AF",100),B.pic("shield_check",2.4),buff=0.6), r"one, and one to spare"),
                 B.Panel(B.row(B.named(B.pic("shield_check",2.2),r"old",size=50),B.named(B.pic("light_bulb",2.0),r"new",size=50),buff=1.4), r"proven, or hardly tried"),
                 B.Panel(B.row(picture("person").scale_to_fit_height(2.0),B.say_("?","#FFD166",165),buff=0.8), r"which would you trust?"),
                 B.Panel(B.row(B.pic("world",2.4),B.pic("lock",1.8),B.pic("lock",1.8),buff=0.6), r"the internet wears both"),

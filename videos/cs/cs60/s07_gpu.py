@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
@@ -33,11 +33,11 @@ class Gpu(WatchScene):
             "<bookmark mark='c'/> So what kind of work would suit a boat with thousands of oars, and only a few "
             "people shouting?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.pic('megaphone', 1.9), B.people(8, h=1.3, cols=8), buff=0.6), r"one voice, eight rowers"),
-                B.Panel(B.row(B.pic('megaphone', 1.9), B.arrow(), B.say_(r'$\times 8$', '#4CD98A', 120), buff=0.7), r"one order, eight strokes"),
-                B.Panel(B.row(B.people(4, h=1.5, cols=4, color='#4CD98A'), B.people(4, h=1.5, cols=4, color='#39424E'), buff=0.4), r"half row, and half wait"),
-                B.Panel(B.row(B.pic('megaphone', 1.5), B.people(40, h=0.5, cols=10), B.say_(r'?'), buff=0.6), r"what work would suit it?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(SB.pic('megaphone', 1.9), SB.people(8, h=1.3, cols=8), buff=0.6), r"one voice, eight rowers"),
+                SB.Panel(SB.row(SB.pic('megaphone', 1.9), SB.arrow(), SB.say_(r'$\times 8$', '#4CD98A', 120), buff=0.7), r"one order, eight strokes"),
+                SB.Panel(SB.row(SB.people(4, h=1.5, cols=4, color='#4CD98A'), SB.people(4, h=1.5, cols=4, color='#39424E'), buff=0.4), r"half row, and half wait"),
+                SB.Panel(SB.row(SB.pic('megaphone', 1.5), SB.people(40, h=0.5, cols=10), SB.say_(r'?'), buff=0.6), r"what work would suit it?"),
             ])
         self.clear_scene()
 

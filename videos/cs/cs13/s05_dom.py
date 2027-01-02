@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, DEMO_POS_SMALL, FUNC, HEAD, NO, PART, YES, cfg_view, grid_table,
@@ -39,11 +39,11 @@ class Dominators(WatchScene):
             "missing them? <bookmark mark='b'/> On the bridge. Every road to your door goes over it. <bookmark "
             "mark='c'/> In a tangle of paths, which places can nobody avoid?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("car > maze > house"), r"many ways to get there"),
-                B.Panel(picture("compass > ?"), r"where can't you miss them?"),
-                B.Panel(picture("bridge"), r"every road crosses it"),
-                B.Panel(B.row(B.pic('two_paths', 2.6), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"what can nobody avoid?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("car > maze > house"), r"many ways to get there"),
+                SB.Panel(picture("compass > ?"), r"where can't you miss them?"),
+                SB.Panel(picture("bridge"), r"every road crosses it"),
+                SB.Panel(SB.row(SB.pic('two_paths', 2.6), SB.say_(r'?', '#FFFFFF', 150), buff=0.6), r"what can nobody avoid?"),
             ])
         self.clear_scene()
 

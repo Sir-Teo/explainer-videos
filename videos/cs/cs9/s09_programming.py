@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, fmt, grid_table,
@@ -28,10 +28,10 @@ class Programming(WatchScene):
             "across the shop. <bookmark mark='b'/> They come home with the same bags. Only one of them is worn "
             "out. A program can be either shopper, and its author decides which."
         ) as vo:
-            B.storyboard(self, vo, "ab", [
-                B.Panel(picture("cart > shelf"), r"along the shelves, once"),
-                B.Panel(picture("random_walk"), r"down the list, across the shop"),
-                B.Panel(picture("sack = sack"), r"same bags, different walk"),
+            SB.storyboard(self, vo, "ab", [
+                SB.Panel(picture("cart > shelf"), r"along the shelves, once"),
+                SB.Panel(picture("random_walk"), r"down the list, across the shop"),
+                SB.Panel(picture("sack = sack"), r"same bags, different walk"),
             ])
         self.clear_scene()
 

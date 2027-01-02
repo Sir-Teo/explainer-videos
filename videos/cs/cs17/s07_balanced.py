@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.industry import draw as D
 from explainer.cs import pics as pix
@@ -33,11 +33,11 @@ class Balanced(WatchScene):
             "mark='b'/> In the end it's one long line, and the last family hears at lunchtime. <bookmark "
             "mark='c'/> Can you straighten it out by moving only two or three names?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.phone(2.4), B.arrow(), pix.tree(('', ('', '', ''), ('', '', ''))), buff=0.6), r"two calls each, and all know"),
-                B.Panel(picture("p1 > p1 > p1 > ?"), r"newcomers go on the end"),
-                B.Panel(picture("house > house > house > clock"), r"one long line of calls"),
-                B.Panel(B.row(B.pic('hand', 2.4), B.arrow(), pix.tree(('', ('', '', ''), ('', '', '')), lit=('',)), buff=0.6), r"straighten it with a few moves"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(D.phone(2.4), SB.arrow(), pix.tree(('', ('', '', ''), ('', '', ''))), buff=0.6), r"two calls each, and all know"),
+                SB.Panel(picture("p1 > p1 > p1 > ?"), r"newcomers go on the end"),
+                SB.Panel(picture("house > house > house > clock"), r"one long line of calls"),
+                SB.Panel(SB.row(SB.pic('hand', 2.4), SB.arrow(), pix.tree(('', ('', '', ''), ('', '', '')), lit=('',)), buff=0.6), r"straighten it with a few moves"),
             ])
         self.clear_scene()
 

@@ -63,7 +63,7 @@ class Bsearch(WatchScene):
             "could?"
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.car(3.0) if 0 else B.pic('steps', 0.1) if 0 else B.say_(r'4 2 7 1 8', '#FFD166', 150)), r"right, every single day"),
+                B.Panel(B.row(B.say_(r'4 2 7 1 8', '#FFD166', 150)), r"right, every single day"),
                 B.Panel(picture("car > seal"), r"nothing wrong here"),
                 B.Panel(B.row(B.say_(r'9 9 9 9 9', '#FFD166', 100), B.arrow(), B.say_(r'0 0 0 0 0', '#FF7A7A', 100), buff=0.5), r"one more kilometre"),
                 B.Panel(picture("magnifier > ?"), r"what could have found it?"),

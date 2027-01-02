@@ -77,7 +77,7 @@ class Cryptanalysis(WatchScene):
             B.storyboard(self, vo, "abc", [
                 B.Panel(picture("dice"), r"is it fair?"),
                 B.Panel(picture("dice*6"), r"ten rolls say nothing"),
-                B.Panel(B.bars([0.5,0.5,0.49,0.5,0.51,0.64],["1","2","3","4","5","6"],"#5AC8FA") if 0 else B.VGroup(*[B.Rectangle(width=0.7,height=h,stroke_width=0).set_fill("#FFD166" if k==5 else "#5AC8FA",1) for k,h in enumerate((1.9,1.85,1.95,1.9,1.87,2.5))]).arrange(B.RIGHT,buff=0.25,aligned_edge=B.DOWN), r"six, a little too often"),
+                B.Panel(B.VGroup(*[B.Rectangle(width=0.7,height=h,stroke_width=0).set_fill("#FFD166" if k==5 else "#5AC8FA",1) for k,h in enumerate((1.9,1.85,1.95,1.9,1.87,2.5))]).arrange(B.RIGHT,buff=0.25,aligned_edge=B.DOWN), r"six, a little too often"),
                 B.Panel(picture("magnifier + hourglass"), r"look closely, then wait"),
             ])
         self.clear_scene()

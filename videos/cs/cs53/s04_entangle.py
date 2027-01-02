@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
@@ -98,11 +98,11 @@ class Entangle(WatchScene):
             "bits can look just like that pair. For nearly thirty years nobody knew how to tell the difference. "
             "Then came a test."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("parcel + world + parcel"), r"one glove in each box"),
-                B.Panel(picture("parcel > hand"), r"left here, so right there"),
-                B.Panel(picture("seal"), r"it was settled from the start"),
-                B.Panel(picture("qubit <> qubit"), r"but is it, with these?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("parcel + world + parcel"), r"one glove in each box"),
+                SB.Panel(picture("parcel > hand"), r"left here, so right there"),
+                SB.Panel(picture("seal"), r"it was settled from the start"),
+                SB.Panel(picture("qubit <> qubit"), r"but is it, with these?"),
             ])
         self.clear_scene()
 

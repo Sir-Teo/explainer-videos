@@ -29,7 +29,7 @@ class Sat(WatchScene):
             B.storyboard(self, vo, "abc", [
                 B.Panel(picture("maze > stop_sign"), r"stuck again"),
                 B.Panel(picture("person > light_bulb"), r"which choice did this?"),
-                B.Panel(B.row(D.chalkboard(3.0),B.crossed(D.door(2.4)) if hasattr(D,"door") else B.pic("door",2.4),buff=0.8), r"write it on the wall"),
+                B.Panel(B.row(D.chalkboard(3.0),B.pic("door",2.4),buff=0.8), r"write it on the wall"),
                 B.Panel(picture("!maze"), r"a whole wing skipped"),
             ])
         self.clear_scene()

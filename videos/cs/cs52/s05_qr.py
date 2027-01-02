@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load
@@ -44,11 +44,11 @@ class Qr(WatchScene):
             "are more answers than questions, no length fits them all. So which comes closest, and how do you "
             "find it safely?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.note_(r'5.02', '#FFD166', 84), B.note_(r'4.98', '#5AC8FA', 84), B.note_(r'5.01', '#4CD98A', 84), buff=0.6), r"one room, three lengths"),
-                B.Panel(picture("ruler + ruler + ruler"), r"nobody was careless"),
-                B.Panel(B.row(Rectangle(width=4.2, height=2.4, color='#FFD166', fill_color='#B4473A', fill_opacity=1, stroke_width=10)), r"but only one carpet"),
-                B.Panel(picture("target > ?"), r"which comes closest to all?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(SB.note_(r'5.02', '#FFD166', 84), SB.note_(r'4.98', '#5AC8FA', 84), SB.note_(r'5.01', '#4CD98A', 84), buff=0.6), r"one room, three lengths"),
+                SB.Panel(picture("ruler + ruler + ruler"), r"nobody was careless"),
+                SB.Panel(SB.row(Rectangle(width=4.2, height=2.4, color='#FFD166', fill_color='#B4473A', fill_opacity=1, stroke_width=10)), r"but only one carpet"),
+                SB.Panel(picture("target > ?"), r"which comes closest to all?"),
             ])
         self.clear_scene()
 

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import pics as pix
 from explainer.industry import draw as D
@@ -33,11 +33,11 @@ class Systolic(WatchScene):
             "rests. <bookmark mark='c'/> What if the people in the line could multiply, and the buckets were "
             "numbers?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.flame(2.2), B.arrow(3.0), D.drop(1.8), buff=0.5), r"a fire, and a far well"),
-                B.Panel(B.row(*[x for k in range(5) for x in (B.people(1, h=1.7), D.drop(0.7))][:-1], D.flame(1.8), buff=0.3), r"pass it along"),
-                B.Panel(B.row(D.drop(1.2), B.arrow(0.8), D.drop(1.2), B.arrow(0.8), D.drop(1.2), B.arrow(0.8), D.drop(1.2), buff=0.3), r"nobody walks, nothing rests"),
-                B.Panel(B.row(pix.box(r'7', '#5AC8FA', 50), B.arrow(0.7), pix.box(r'$\times$', '#FFD166', 60), B.arrow(0.7), pix.box(r'$\times$', '#FFD166', 60), B.arrow(0.7), pix.box(r'$\times$', '#FFD166', 60), buff=0.25), r"and if the buckets were numbers?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(D.flame(2.2), SB.arrow(3.0), D.drop(1.8), buff=0.5), r"a fire, and a far well"),
+                SB.Panel(SB.row(*[x for k in range(5) for x in (SB.people(1, h=1.7), D.drop(0.7))][:-1], D.flame(1.8), buff=0.3), r"pass it along"),
+                SB.Panel(SB.row(D.drop(1.2), SB.arrow(0.8), D.drop(1.2), SB.arrow(0.8), D.drop(1.2), SB.arrow(0.8), D.drop(1.2), buff=0.3), r"nobody walks, nothing rests"),
+                SB.Panel(SB.row(pix.box(r'7', '#5AC8FA', 50), SB.arrow(0.7), pix.box(r'$\times$', '#FFD166', 60), SB.arrow(0.7), pix.box(r'$\times$', '#FFD166', 60), SB.arrow(0.7), pix.box(r'$\times$', '#FFD166', 60), buff=0.25), r"and if the buckets were numbers?"),
             ])
         self.clear_scene()
 

@@ -25,7 +25,7 @@ class Quorums(WatchScene):
             "<bookmark mark='c'/> But what if the guest is in a hurry, and asks only one?"
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.pic('house', 2.0) if 0 else D.house(2.0), B.arrow(), B.people(3, '#4CD98A', 1.7, 3, [0, 1]), buff=0.8), r"two of three know"),
+                B.Panel(B.row(D.house(2.0), B.arrow(), B.people(3, '#4CD98A', 1.7, 3, [0, 1]), buff=0.8), r"two of three know"),
                 B.Panel(picture("p1 > p3"), r"a guest asks any two"),
                 B.Panel(B.row(B.people(3, '#4CD98A', 1.9, 3, [1]), buff=0), r"at least one has heard"),
                 B.Panel(picture("p1 > p1 > ?"), r"ask only one?"),

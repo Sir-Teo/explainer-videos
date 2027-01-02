@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (DATA, HEAD, KERN, LAM, NO, PART, WIN, YES, axes, box, grid_table, load, trace)
@@ -22,11 +22,11 @@ class Num(WatchScene):
             "how many lemons the town needs. Yet it comes out about right. <bookmark mark='c'/> Could a network "
             "share its links like that? Something would have to play the price."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("shop > coin*5"), r"sold out, so the price rises"),
-                B.Panel(picture("coin + handbag"), r"some people buy fewer"),
-                B.Panel(picture("p1*5 + scales"), r"nobody knows, yet it balances"),
-                B.Panel(picture("coin > server_rack"), r"what could be a link's price?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("shop > coin*5"), r"sold out, so the price rises"),
+                SB.Panel(picture("coin + handbag"), r"some people buy fewer"),
+                SB.Panel(picture("p1*5 + scales"), r"nobody knows, yet it balances"),
+                SB.Panel(picture("coin > server_rack"), r"what could be a link's price?"),
             ])
         self.clear_scene()
 

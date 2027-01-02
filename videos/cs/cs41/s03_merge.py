@@ -32,7 +32,7 @@ class Merge(WatchScene):
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(D.person(2.2, '#5AC8FA'), B.pic('two_docs', 2.2), D.person(2.2, '#FFD166'), buff=0.9), r"one story, two versions"),
-                B.Panel(B.row(B.pic('dog', 2.4), B.say_(r'or', '#9AA4B2', 90), D.tablet(0.1) if 0 else B.say_(r'cat?', '#FFD166', 150), buff=0.9), r"who changed it?"),
+                B.Panel(B.row(B.pic('dog', 2.4), B.say_(r'or', '#9AA4B2', 90), B.say_(r'cat?', '#FFD166', 150), buff=0.9), r"who changed it?"),
                 B.Panel(B.row(B.named(B.pic('dog', 2.3), r'the original', '#C9D1DC', 50), buff=0), r"the original says dog"),
                 B.Panel(B.row(B.pic('dog', 2.2), B.arrow(), B.say_(r'cat', '#4CD98A', 170), buff=0.9), r"only one side changed it"),
             ])

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
@@ -27,11 +27,11 @@ class Tpu(WatchScene):
             "laboratory balance would be slower, and far more expensive. <bookmark mark='c'/> Chips can count to "
             "the last grain too, and they pay for it every time. What if a job only needs the kitchen scales?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.sack(2.2), B.say_(r'200 g', '#FFD166', 110), buff=0.9), r"two hundred grams of flour"),
-                B.Panel(B.row(B.say_(r'199', '#4CD98A', 90), B.say_(r'200', '#4CD98A', 90), B.say_(r'201', '#4CD98A', 90), B.arrow(), D.cookie(0.9), buff=0.6), r"the biscuits never know"),
-                B.Panel(picture("scales > coins_up"), r"exactness costs"),
-                B.Panel(B.row(D.chip(2.2), B.say_(r'3.14159265', '#FF7A7A', 60), B.say_(r'or'), B.say_(r'3', '#4CD98A', 110), buff=0.5), r"how exact must it be?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(D.sack(2.2), SB.say_(r'200 g', '#FFD166', 110), buff=0.9), r"two hundred grams of flour"),
+                SB.Panel(SB.row(SB.say_(r'199', '#4CD98A', 90), SB.say_(r'200', '#4CD98A', 90), SB.say_(r'201', '#4CD98A', 90), SB.arrow(), D.cookie(0.9), buff=0.6), r"the biscuits never know"),
+                SB.Panel(picture("scales > coins_up"), r"exactness costs"),
+                SB.Panel(SB.row(D.chip(2.2), SB.say_(r'3.14159265', '#FF7A7A', 60), SB.say_(r'or'), SB.say_(r'3', '#4CD98A', 110), buff=0.5), r"how exact must it be?"),
             ])
         self.clear_scene()
 

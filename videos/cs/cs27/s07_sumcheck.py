@@ -34,7 +34,7 @@ class Sumcheck(WatchScene):
             B.storyboard(self, vo, "abc", [
                 B.Panel(picture("piggy > ?"), r"a million, in small gifts"),
                 B.Panel(picture("calendar + calendar = piggy"), r"two halves must add up"),
-                B.Panel(B.row(D.stack(1) if 0 else pix.cells(["1/2","1/4","1/8","1/16"],color="#5AC8FA",side=1.4,size=42),B.arrow(),D.invoice(2.4),buff=0.6), r"down to one receipt"),
+                B.Panel(B.row(pix.cells(["1/2","1/4","1/8","1/16"],color="#5AC8FA",side=1.4,size=42),B.arrow(),D.invoice(2.4),buff=0.6), r"down to one receipt"),
                 B.Panel(picture("mask > ?"), r"where could a lie hide?"),
             ])
         self.clear_scene()

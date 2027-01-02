@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from explainer.industry import draw as D
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.cs import pics as pix
 
 from explainer.boards import picture
@@ -27,11 +27,11 @@ class Duality(WatchScene):
             "mark='c'/> To find such cuts, geometry steps through a kind of mirror, where every dot turns into a "
             "line."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("burger > ?"), r"a very untidy sandwich"),
-                B.Panel(picture("p1 + snip + p1"), r"half of everything, in one cut?"),
-                B.Panel(picture("snip > burger > seal"), r"always possible"),
-                B.Panel(B.row(Dot(radius=0.28, color='#FFD166'), B.arrow(), Line([-1.8,-1.0,0],[1.8,1.0,0], color='#FFD166', stroke_width=8), buff=0.9), r"in the mirror, dots become lines"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("burger > ?"), r"a very untidy sandwich"),
+                SB.Panel(picture("p1 + snip + p1"), r"half of everything, in one cut?"),
+                SB.Panel(picture("snip > burger > seal"), r"always possible"),
+                SB.Panel(SB.row(Dot(radius=0.28, color='#FFD166'), SB.arrow(), Line([-1.8,-1.0,0],[1.8,1.0,0], color='#FFD166', stroke_width=8), buff=0.9), r"in the mirror, dots become lines"),
             ])
         self.clear_scene()
 
@@ -123,13 +123,13 @@ class Duality(WatchScene):
             "there's some evidence that there isn't one. <bookmark mark='e'/> Fences and overlapping cuts also "
             "turn into each other in this mirror, as long as you keep track of up and down."
         ) as vo:
-            B.storyboard(self, vo, "abcde", [
-                B.Panel(lines_(4), r"lines that cut up the plane", HEAD),
-                B.Panel(B.row(lines_(4), pix.math(r"\tbinom{4}{2} + 4 + 1 = 11", YES, 96), buff=0.8), r"count the pieces", WHITE),
-                B.Panel(lines_(5, new=True), r"a new line meets few edges: $O(n)$", LAM),
-                B.Panel(B.row(three(), B.arrow(), meet(), buff=0.8), r"three points in line: three lines that meet", YES),
-                B.Panel(B.row(pix.box(r"3SUM", NO, 66), B.arrow(), pix.math(r"n^{2}\,?", HEAD, 160), buff=0.8), r"beating $n^2$ would surprise us; no proof", NO),
-                B.Panel(B.row(pix.box(r"hull", DATA, 60), pix.box(r"half-planes", LAM, 60), pix.box(r"envelope", YES, 60), buff=0.7), r"one duality, three views", HEAD),
+            SB.storyboard(self, vo, "abcde", [
+                SB.Panel(lines_(4), r"lines that cut up the plane", HEAD),
+                SB.Panel(SB.row(lines_(4), pix.math(r"\tbinom{4}{2} + 4 + 1 = 11", YES, 96), buff=0.8), r"count the pieces", WHITE),
+                SB.Panel(lines_(5, new=True), r"a new line meets few edges: $O(n)$", LAM),
+                SB.Panel(SB.row(three(), SB.arrow(), meet(), buff=0.8), r"three points in line: three lines that meet", YES),
+                SB.Panel(SB.row(pix.box(r"3SUM", NO, 66), SB.arrow(), pix.math(r"n^{2}\,?", HEAD, 160), buff=0.8), r"beating $n^2$ would surprise us; no proof", NO),
+                SB.Panel(SB.row(pix.box(r"hull", DATA, 60), pix.box(r"half-planes", LAM, 60), pix.box(r"envelope", YES, 60), buff=0.7), r"one duality, three views", HEAD),
             ])
         self.clear_scene()
 

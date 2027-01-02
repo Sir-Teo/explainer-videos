@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from explainer.industry import draw as D
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.cs import pics as pix
 
 from explainer.boards import picture
@@ -37,11 +37,11 @@ class DiffieHellman(WatchScene):
             "takes for ever. <bookmark mark='c'/> So here's an odd question. Could two strangers use that to "
             "agree on a secret, in front of everybody?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("shop"), r"a hundred years, one secret mix"),
-                B.Panel(B.row(B.VGroup(*[B.Dot([0.33*(i%8)+0.1*((i*7)%3),0.33*(i//8)+0.1*((i*5)%3),0],radius=0.11,color=("#FF7A7A","#FFD166","#4ADE80","#B794F6")[(i*7+i//5)%4]) for i in range(48)]),picture("magnifier").scale_to_fit_height(2.2),buff=0.9), r"you cannot sort it back"),
-                B.Panel(picture("clock vs hourglass"), r"a minute, or for ever"),
-                B.Panel(B.row(B.people(2,"#5AC8FA",h=1.9),B.pic("eye",2.2),buff=0.9), r"a secret, in front of everybody"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("shop"), r"a hundred years, one secret mix"),
+                SB.Panel(SB.row(SB.VGroup(*[SB.Dot([0.33*(i%8)+0.1*((i*7)%3),0.33*(i//8)+0.1*((i*5)%3),0],radius=0.11,color=("#FF7A7A","#FFD166","#4ADE80","#B794F6")[(i*7+i//5)%4]) for i in range(48)]),picture("magnifier").scale_to_fit_height(2.2),buff=0.9), r"you cannot sort it back"),
+                SB.Panel(picture("clock vs hourglass"), r"a minute, or for ever"),
+                SB.Panel(SB.row(SB.people(2,"#5AC8FA",h=1.9),SB.pic("eye",2.2),buff=0.9), r"a secret, in front of everybody"),
             ])
         self.clear_scene()
 
@@ -106,13 +106,13 @@ class DiffieHellman(WatchScene):
             "number. In the whole ring that's false, so real systems use a carefully chosen part of it. <bookmark "
             "mark='e'/> Then you hash the result, and there's your key."
         ) as vo:
-            B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(paint(YES), label("+", font_size=100), paint(NO), label("=", font_size=100), paint("#8a6a3a"), buff=0.5), r"from mixing paint to mathematics", HEAD),
-                B.Panel(B.row(B.named(D.person(1.9, DATA), r"Alice", DATA, 48), pix.over(B.row(pix.math("g^a", DATA, 100), B.arrow(1.6, DATA), buff=0.3), B.row(B.arrow(1.6, LAM).rotate(PI), pix.math("g^b", LAM, 100), buff=0.3), buff=0.4), B.named(D.person(1.9, LAM), r"Bob", LAM, 48), buff=0.8), r"mixing is raising to a power, mod $p$", WHITE),
-                B.Panel(pix.math((("(g^b)^a", DATA), ("\\;=\\;", GREY_A), ("g^{ab}", YES), ("\\;=\\;", GREY_A), ("(g^a)^b", LAM)), 140), r"both reach the same number", YES),
-                B.Panel(B.row(pix.math(r"g,\; g^a,\; g^b", DATA, 110), VGroup(a := B.arrow(1.8), pix.cross(0.7).move_to(a)), pix.math(r"g^{ab}", HEAD, 130), buff=0.7), r"CDH: nobody can combine what was sent", HEAD),
-                B.Panel(B.row(pix.math(r"g^{ab}", YES, 150), label(r"$\stackrel{?}{\approx}$", font_size=140, color=HEAD), pix.math(r"g^{c}", GREY_B, 150), buff=0.8), r"DDH: it even looks random", DATA),
-                B.Panel(B.row(pix.math(r"g^{ab}", YES, 120), B.arrow(), B.pic("hash", 2.1), B.arrow(), B.pic("key", 1.9), buff=0.5), r"hash it, and use it as a key", GREY_A),
+            SB.storyboard(self, vo, "abcde", [
+                SB.Panel(SB.row(paint(YES), label("+", font_size=100), paint(NO), label("=", font_size=100), paint("#8a6a3a"), buff=0.5), r"from mixing paint to mathematics", HEAD),
+                SB.Panel(SB.row(SB.named(D.person(1.9, DATA), r"Alice", DATA, 48), pix.over(SB.row(pix.math("g^a", DATA, 100), SB.arrow(1.6, DATA), buff=0.3), SB.row(SB.arrow(1.6, LAM).rotate(PI), pix.math("g^b", LAM, 100), buff=0.3), buff=0.4), SB.named(D.person(1.9, LAM), r"Bob", LAM, 48), buff=0.8), r"mixing is raising to a power, mod $p$", WHITE),
+                SB.Panel(pix.math((("(g^b)^a", DATA), ("\\;=\\;", GREY_A), ("g^{ab}", YES), ("\\;=\\;", GREY_A), ("(g^a)^b", LAM)), 140), r"both reach the same number", YES),
+                SB.Panel(SB.row(pix.math(r"g,\; g^a,\; g^b", DATA, 110), VGroup(a := SB.arrow(1.8), pix.cross(0.7).move_to(a)), pix.math(r"g^{ab}", HEAD, 130), buff=0.7), r"CDH: nobody can combine what was sent", HEAD),
+                SB.Panel(SB.row(pix.math(r"g^{ab}", YES, 150), label(r"$\stackrel{?}{\approx}$", font_size=140, color=HEAD), pix.math(r"g^{c}", GREY_B, 150), buff=0.8), r"DDH: it even looks random", DATA),
+                SB.Panel(SB.row(pix.math(r"g^{ab}", YES, 120), SB.arrow(), SB.pic("hash", 2.1), SB.arrow(), SB.pic("key", 1.9), buff=0.5), r"hash it, and use it as a key", GREY_A),
             ])
         self.clear_scene()
 

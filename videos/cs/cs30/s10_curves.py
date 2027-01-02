@@ -34,7 +34,7 @@ class Curves(WatchScene):
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(D.pay_card(2.8), r"a chip with no battery"),
-                B.Panel(B.row(B.pic("chip_tiny",1.0) if 0 else B.say_("3072","#FF7A7A",170),buff=0.5), r"bits: too long for a chip"),
+                B.Panel(B.row(B.say_("3072","#FF7A7A",170),buff=0.5), r"bits: too long for a chip"),
                 B.Panel(B.row(B.say_("256","#4ADE80",170),B.pic("shield_check",2.2),buff=0.7), r"and just as safe"),
                 B.Panel(B.row(B.pic("ruler",1.1),B.plot((lambda x: 0.4+2.2*(x-0.15)*(x-0.5)*(x-0.9)*6,"#FFD166"),w=4.2,h=2.6),buff=0.7), r"a game with a curve"),
             ])

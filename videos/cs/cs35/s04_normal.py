@@ -30,7 +30,7 @@ class Normal(WatchScene):
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(picture("clipboard*3"), r"one number, three places"),
-                B.Panel(B.row(B.pic('clipboard', 2.2), pix.tick(1.0), B.pic('clipboard', 2.2), pix.tick(1.0), B.pic('clipboard', 2.2), pix.cross(1.0) if hasattr(pix, 'cross') else B.say_('?', '#FF7A7A', 130), buff=0.5), r"two changed, one forgotten"),
+                B.Panel(B.row(B.pic('clipboard', 2.2), pix.tick(1.0), B.pic('clipboard', 2.2), pix.tick(1.0), B.pic('clipboard', 2.2), pix.cross(1.0), buff=0.5), r"two changed, one forgotten"),
                 B.Panel(picture("car + phone > ?"), r"wrong number"),
                 B.Panel(B.row(B.say_('1', '#FFD166', 150), B.arrow(), B.say_('3', '#FF7A7A', 150), buff=0.9), r"one fact, written three times"),
             ])

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
@@ -21,11 +21,11 @@ class Online(WatchScene):
             "mark='b'/> If you wait, it may never come. <bookmark mark='c'/> You don't know, and you can't know. "
             "Is there still a rule you won't regret too badly?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("clock + bus"), r"the bus is late"),
-                B.Panel(picture("bus > p1"), r"set off, and here it comes"),
-                B.Panel(picture("p1 > hourglass"), r"wait, and it never does"),
-                B.Panel(picture("coin > ?"), r"is there a rule for this?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("clock + bus"), r"the bus is late"),
+                SB.Panel(picture("bus > p1"), r"set off, and here it comes"),
+                SB.Panel(picture("p1 > hourglass"), r"wait, and it never does"),
+                SB.Panel(picture("coin > ?"), r"is there a rule for this?"),
             ])
         self.clear_scene()
 

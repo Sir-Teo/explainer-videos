@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import tree
@@ -33,11 +33,11 @@ class IR(WatchScene):
             "small thing on each line. <bookmark mark='c'/> And now and then: if it's too thick, go back to step "
             "four."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("speech > ?"), r"do it the usual way"),
-                B.Panel(B.row(B.people(1, color='#4CD98A'), B.pic('bulb', 1.8), B.people(1), B.say_(r'?', '#FFFFFF', 130), buff=0.5), r"clear to one, not to the other"),
-                B.Panel(picture("clipboard"), r"one small thing on each line"),
-                B.Panel(B.row(B.say_(r'too thick?', '#FFD166', 90), B.arrow(), B.say_(r'back to 4', '#5AC8FA', 90), buff=0.5), r"and sometimes, go back"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("speech > ?"), r"do it the usual way"),
+                SB.Panel(SB.row(SB.people(1, color='#4CD98A'), SB.pic('bulb', 1.8), SB.people(1), SB.say_(r'?', '#FFFFFF', 130), buff=0.5), r"clear to one, not to the other"),
+                SB.Panel(picture("clipboard"), r"one small thing on each line"),
+                SB.Panel(SB.row(SB.say_(r'too thick?', '#FFD166', 90), SB.arrow(), SB.say_(r'back to 4', '#5AC8FA', 90), buff=0.5), r"and sometimes, go back"),
             ])
         self.clear_scene()
 

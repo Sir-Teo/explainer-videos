@@ -27,7 +27,7 @@ class Frontier(WatchScene):
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(B.pic('gift', 2.2), B.pic('quill', 2.4), buff=1.0), r"sign it in any order"),
-                B.Panel(B.row(D.hand(2.2) if hasattr(D, 'hand') else B.pic('hand', 2.2), B.pic('pie', 2.0), B.pic('hand', 2.2), buff=0.9), r"one slice, two hands"),
+                B.Panel(B.row(B.pic('hand', 2.2), B.pic('pie', 2.0), B.pic('hand', 2.2), buff=0.9), r"one slice, two hands"),
                 B.Panel(picture("speech > ?"), r"somebody has to ask"),
                 B.Panel(B.row(B.pic('two_paths', 2.6), buff=0), r"which jobs need waiting?"),
             ])

@@ -28,7 +28,7 @@ class Frontier(WatchScene):
             B.storyboard(self, vo, "abc", [
                 B.Panel(picture("p2 > calendar"), r"one plan, two people"),
                 B.Panel(B.row(B.crossed(B.say_(r'Sat', '#FF7A7A', 130)), B.arrow(), B.say_(r'Sun', '#4CD98A', 150), buff=0.8), r"the party moves to Sunday"),
-                B.Panel(B.row(B.pic('gift', 1.9) if 0 else B.pic('cart', 1.9), B.say_(r'cake: Sat', '#FFD166', 120), buff=0.8), r"fetch the cake on Saturday"),
+                B.Panel(B.row(D.cart(2.4), B.say_(r'cake: Sat', '#FFD166', 120), buff=0.8), r"fetch the cake on Saturday"),
                 B.Panel(B.row(B.named(pix.tick(1.3), r'every line', '#C9D1DC', 54), B.named(pix.cross(1.2), r'the plan', '#C9D1DC', 54), buff=1.8), r"merged correctly, and wrong"),
             ])
         self.clear_scene()

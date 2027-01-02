@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
@@ -21,11 +21,11 @@ class Splitting(WatchScene):
             "the first half, a thousand for the second, and it's open. Two thousand instead of a million. "
             "<bookmark mark='c'/> Most puzzles don't click. Can you still win by cutting one down the middle?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.pic('lock', 2.4), B.say_(r'1{,}000{,}000', '#FF7A7A', 110), buff=0.9), r"six wheels, a million codes"),
-                B.Panel(B.row(pix.cells(tuple('407'), color='#4CD98A', lit=(0,1,2), side=1.1, size=60), pix.cells(tuple('???'), color='#9AA4B2', side=1.1, size=60), buff=0.3), r"click! the first half is right"),
-                B.Panel(B.row(B.say_(r'1{,}000 + 1{,}000', '#4CD98A', 130)), r"two thousand tries"),
-                B.Panel(picture("snip > maze"), r"can you cut any puzzle in half?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(SB.pic('lock', 2.4), SB.say_(r'1{,}000{,}000', '#FF7A7A', 110), buff=0.9), r"six wheels, a million codes"),
+                SB.Panel(SB.row(pix.cells(tuple('407'), color='#4CD98A', lit=(0,1,2), side=1.1, size=60), pix.cells(tuple('???'), color='#9AA4B2', side=1.1, size=60), buff=0.3), r"click! the first half is right"),
+                SB.Panel(SB.row(SB.say_(r'1{,}000 + 1{,}000', '#4CD98A', 130)), r"two thousand tries"),
+                SB.Panel(picture("snip > maze"), r"can you cut any puzzle in half?"),
             ])
         self.clear_scene()
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from explainer.industry import draw as D
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.cs import pics as pix
 
 from explainer.boards import picture
@@ -42,11 +42,11 @@ class Freivalds(WatchScene):
             "together. <bookmark mark='b'/> If the total doesn't match the list, you've caught it. A single wrong "
             "box gets caught half the time. <bookmark mark='c'/> And if you do it ten times?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("parcel*12 > clipboard"), r"is every weight on the list right?"),
-                B.Panel(picture("coin > parcel*6 > scales"), r"weigh a random half, together"),
-                B.Panel(B.donut(50, '#4CD98A', r=1.5, says='1 in 2'), r"half the time, you catch it"),
-                B.Panel(picture("scales*10 > ?"), r"and after ten tries?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("parcel*12 > clipboard"), r"is every weight on the list right?"),
+                SB.Panel(picture("coin > parcel*6 > scales"), r"weigh a random half, together"),
+                SB.Panel(SB.donut(50, '#4CD98A', r=1.5, says='1 in 2'), r"half the time, you catch it"),
+                SB.Panel(picture("scales*10 > ?"), r"and after ten tries?"),
             ])
         self.clear_scene()
 
@@ -116,15 +116,15 @@ class Freivalds(WatchScene):
             'principle of deferred decisions, and we will use it again.'
         )
         ) as vo:
-            B.storyboard(self, vo, "abcdefg", [
-                B.Panel(B.row(pix.math(r"A(Br) \stackrel{?}{=} Cr", DATA, 150), pix.math("C", NO, 200), pix.cross(1.1), buff=0.8), r"suppose $C$ is wrong", HEAD),
-                B.Panel(B.row(pix.math(r"D = AB - C", NO, 130), pix.grid(["0000", "0010", "0000", "0000"], on=NO, side=0.7), buff=1.1), r"then the difference is not zero", NO),
-                B.Panel(B.row(pix.grid(["0010"], on=NO, side=1.0), pix.math(r"\cdot\, r \;=\; 0\,?", WHITE, 140), buff=0.5), r"passing needs this row to give zero", WHITE),
-                B.Panel(pix.math((("d_{ij}", NO), ("r_j", HEAD), ("\\;+\\;", GREY_A), ("s", LAM)), 220), r"one entry, and the sum of the others", LAM),
-                B.Panel(B.row(*[D.coin(0.6, GREY_B) for _ in range(3)], B.arrow(), D.coin(1.0, HEAD), buff=0.5), r"flip every other coin first: $s$ is fixed", GREY_A),
-                B.Panel(B.row(pix.box("$r_j = 0$", DATA, 64), pix.box("$r_j = 1$", DATA, 64), B.arrow(), label(r"at most one works", font_size=60, color=NO), buff=0.6), r"the last coin must hit one exact value", WHITE),
-                B.Panel(B.row(pix.math(r"\tfrac12", NO, 150), B.arrow(), pix.math(r"\tfrac14", HEAD, 150), B.arrow(), pix.math(r"2^{-k}", YES, 150), buff=0.6), r"a lie survives half the time; $k$ rounds, almost never", YES),
-                B.Panel(B.row(D.coin(0.9), B.pic("hourglass", 2.2), D.coin(0.9, GREY_C), buff=0.9), r"deferred decisions: reveal coins when it suits", HEAD),
+            SB.storyboard(self, vo, "abcdefg", [
+                SB.Panel(SB.row(pix.math(r"A(Br) \stackrel{?}{=} Cr", DATA, 150), pix.math("C", NO, 200), pix.cross(1.1), buff=0.8), r"suppose $C$ is wrong", HEAD),
+                SB.Panel(SB.row(pix.math(r"D = AB - C", NO, 130), pix.grid(["0000", "0010", "0000", "0000"], on=NO, side=0.7), buff=1.1), r"then the difference is not zero", NO),
+                SB.Panel(SB.row(pix.grid(["0010"], on=NO, side=1.0), pix.math(r"\cdot\, r \;=\; 0\,?", WHITE, 140), buff=0.5), r"passing needs this row to give zero", WHITE),
+                SB.Panel(pix.math((("d_{ij}", NO), ("r_j", HEAD), ("\\;+\\;", GREY_A), ("s", LAM)), 220), r"one entry, and the sum of the others", LAM),
+                SB.Panel(SB.row(*[D.coin(0.6, GREY_B) for _ in range(3)], SB.arrow(), D.coin(1.0, HEAD), buff=0.5), r"flip every other coin first: $s$ is fixed", GREY_A),
+                SB.Panel(SB.row(pix.box("$r_j = 0$", DATA, 64), pix.box("$r_j = 1$", DATA, 64), SB.arrow(), label(r"at most one works", font_size=60, color=NO), buff=0.6), r"the last coin must hit one exact value", WHITE),
+                SB.Panel(SB.row(pix.math(r"\tfrac12", NO, 150), SB.arrow(), pix.math(r"\tfrac14", HEAD, 150), SB.arrow(), pix.math(r"2^{-k}", YES, 150), buff=0.6), r"a lie survives half the time; $k$ rounds, almost never", YES),
+                SB.Panel(SB.row(D.coin(0.9), SB.pic("hourglass", 2.2), D.coin(0.9, GREY_C), buff=0.9), r"deferred decisions: reveal coins when it suits", HEAD),
             ])
         self.clear_scene()
 

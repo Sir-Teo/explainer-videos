@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from explainer.industry import draw as D
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.cs import pics as pix
 
 import random
@@ -27,11 +27,11 @@ class Lsh(WatchScene):
             "<bookmark mark='b'/> With a million, comparing each one with all the others would never end. "
             "<bookmark mark='c'/> The trick is to make copies fall into the same tray by themselves."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("two_docs > ?"), r"haven't I read this before?"),
-                B.Panel(picture("folder > magnifier"), r"thirty essays: go back and look"),
-                B.Panel(picture("folder*16 > hourglass"), r"a million: never finished"),
-                B.Panel(B.row(B.pic('two_docs', 2.6), B.arrow(), pix.cells(['','2',''], lit=(1,), side=1.3), buff=0.7), r"let copies find each other"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("two_docs > ?"), r"haven't I read this before?"),
+                SB.Panel(picture("folder > magnifier"), r"thirty essays: go back and look"),
+                SB.Panel(picture("folder*16 > hourglass"), r"a million: never finished"),
+                SB.Panel(SB.row(SB.pic('two_docs', 2.6), SB.arrow(), pix.cells(['','2',''], lit=(1,), side=1.3), buff=0.7), r"let copies find each other"),
             ])
         self.clear_scene()
 
@@ -61,12 +61,12 @@ class Lsh(WatchScene):
             ' forty words or more. Comparing every pair means almost six hundred million comparisons of sets.'
         )
         ) as vo:
-            B.storyboard(self, vo, "abcd", [
-                B.Panel(B.row(B.pic("two_docs", 3.0), buff=0), r"how alike are two paragraphs?", HEAD),
-                B.Panel(shingles(), r"shingles: every run of five words", WHITE),
-                B.Panel(venn(), r"alike: what they share, out of all they have", YES),
-                B.Panel(B.row(pix.over(B.row(label(r"a friend", font_size=60, color=DATA), label(r"to", font_size=76, color=NO), label(r"the throne", font_size=60, color=DATA), buff=0.25), B.row(label(r"a friend", font_size=60, color=LAM), label(r"of", font_size=76, color=NO), label(r"the throne", font_size=60, color=LAM), buff=0.25), buff=0.5), label(r"$J = \frac{4}{10}$", font_size=120, color=HEAD), buff=1.0), r"one changed word breaks every shingle it is in", HEAD),
-                B.Panel(B.row(B.named(B.say_("34,525", GREY_A, 110), r"paragraphs", GREY_A, 48), B.arrow(), B.named(B.say_(r"596 million", NO, 110), r"pairs", GREY_A, 48), buff=0.8), r"too many to compare one by one", NO),
+            SB.storyboard(self, vo, "abcd", [
+                SB.Panel(SB.row(SB.pic("two_docs", 3.0), buff=0), r"how alike are two paragraphs?", HEAD),
+                SB.Panel(shingles(), r"shingles: every run of five words", WHITE),
+                SB.Panel(venn(), r"alike: what they share, out of all they have", YES),
+                SB.Panel(SB.row(pix.over(SB.row(label(r"a friend", font_size=60, color=DATA), label(r"to", font_size=76, color=NO), label(r"the throne", font_size=60, color=DATA), buff=0.25), SB.row(label(r"a friend", font_size=60, color=LAM), label(r"of", font_size=76, color=NO), label(r"the throne", font_size=60, color=LAM), buff=0.25), buff=0.5), label(r"$J = \frac{4}{10}$", font_size=120, color=HEAD), buff=1.0), r"one changed word breaks every shingle it is in", HEAD),
+                SB.Panel(SB.row(SB.named(SB.say_("34,525", GREY_A, 110), r"paragraphs", GREY_A, 48), SB.arrow(), SB.named(SB.say_(r"596 million", NO, 110), r"pairs", GREY_A, 48), buff=0.8), r"too many to compare one by one", NO),
             ])
         self.clear_scene()
 

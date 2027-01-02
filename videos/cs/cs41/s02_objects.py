@@ -30,7 +30,7 @@ class Objects(WatchScene):
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(*[pix.box(x, c, 46, w=3.4, h=1.5) for x, c in (('final', '#5AC8FA'), ('final 2', '#FFD166'), ('really final', '#FF7A7A'))], buff=0.4), r"three names, one essay"),
                 B.Panel(picture("two_docs > ?"), r"which one did you hand in?"),
-                B.Panel(B.row(B.pic('two_docs', 2.0) if 0 else B.pic('code_page', 2.2), B.arrow(), B.pic('hash', 1.9), B.arrow(), pix.mono('9f3c1a', '#4CD98A', 76), buff=0.5), r"the name comes from what's inside"),
+                B.Panel(B.row(B.pic('code_page', 2.2), B.arrow(), B.pic('hash', 1.9), B.arrow(), pix.mono('9f3c1a', '#4CD98A', 76), buff=0.5), r"the name comes from what's inside"),
                 B.Panel(picture("seal"), r"same name, same file"),
             ])
         self.clear_scene()

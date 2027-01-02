@@ -24,7 +24,7 @@ class Frontier(WatchScene):
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(B.Circle(radius=1.2,stroke_width=0).stretch(0.76,0).set_fill("#F5E6CC",1),B.arrow(),B.pic("explosion",2.4),buff=0.6), r"easy to break"),
-                B.Panel(B.row(B.pic("teacup",2.2),B.arrow(),B.crossed(B.pic("teacup",2.2)),buff=0.5) if 0 else B.row(B.pic("explosion",2.0),B.arrow(),B.say_("?","#FFD166",180),buff=0.6), r"hard to put back"),
+                B.Panel(B.row(B.pic("explosion",2.0),B.arrow(),B.say_("?","#FFD166",180),buff=0.6), r"hard to put back"),
                 B.Panel(B.row(D.phone(2.8),B.Circle(radius=1.2,stroke_width=0).stretch(0.76,0).set_fill("#F5E6CC",1),buff=0.9), r"your secrets need such sums"),
                 B.Panel(B.row(B.Circle(radius=1.2,stroke_width=0).stretch(0.76,0).set_fill("#F5E6CC",1),B.say_("?","#FFD166",180),buff=0.8), r"nobody has proved one exists"),
             ])

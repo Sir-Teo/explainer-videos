@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import CODE, COST, CTRL, DATA, HEAD, HIST, NO, PART, YES, live_int, load
@@ -45,11 +45,11 @@ class Invariants(WatchScene):
             "covers one dark square and one light one. <bookmark mark='c'/> But the corners you cut off had the "
             "same colour. Thirty-two against thirty. It can never work."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(VGroup(*[Square(0.38, stroke_width=0, fill_color='#E9EDF3' if (r + c) % 2 == 0 else '#3A4D6B', fill_opacity=1).move_to([0.38 * c, -0.38 * r, 0]) for r in range(8) for c in range(8) if (r, c) not in ((0), (7, 7))]), r"two corners gone: 62 squares"),
-                B.Panel(B.row(B.pic('dominoes', 2.4), B.say_(r'$\times\ 31$', '#FFD166', 120), B.say_(r'?', WHITE, 150), buff=0.7), r"can 31 dominoes cover it?"),
-                B.Panel(VGroup(Square(0.9, stroke_width=0, fill_color='#E9EDF3', fill_opacity=1), Square(0.9, stroke_width=0, fill_color='#3A4D6B', fill_opacity=1)).arrange(RIGHT, buff=0).scale(1.5), r"always one dark, one light"),
-                B.Panel(B.row(B.say_(r'32', '#5AC8FA', 160), B.say_(r'$\neq$', WHITE, 110), B.say_(r'30', '#FF7A7A', 160), buff=0.8), r"so it can never work"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(VGroup(*[Square(0.38, stroke_width=0, fill_color='#E9EDF3' if (r + c) % 2 == 0 else '#3A4D6B', fill_opacity=1).move_to([0.38 * c, -0.38 * r, 0]) for r in range(8) for c in range(8) if (r, c) not in ((0), (7, 7))]), r"two corners gone: 62 squares"),
+                SB.Panel(SB.row(SB.pic('dominoes', 2.4), SB.say_(r'$\times\ 31$', '#FFD166', 120), SB.say_(r'?', WHITE, 150), buff=0.7), r"can 31 dominoes cover it?"),
+                SB.Panel(VGroup(Square(0.9, stroke_width=0, fill_color='#E9EDF3', fill_opacity=1), Square(0.9, stroke_width=0, fill_color='#3A4D6B', fill_opacity=1)).arrange(RIGHT, buff=0).scale(1.5), r"always one dark, one light"),
+                SB.Panel(SB.row(SB.say_(r'32', '#5AC8FA', 160), SB.say_(r'$\neq$', WHITE, 110), SB.say_(r'30', '#FF7A7A', 160), buff=0.8), r"so it can never work"),
             ])
         self.clear_scene()
 

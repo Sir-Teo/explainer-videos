@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
@@ -28,11 +28,11 @@ class Sketches(WatchScene):
             "Nobody can. But if the director is happy to be one per cent out, a surprisingly small memory will "
             "do."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.capitol(2.6), B.say_(r'48\,210', '#FFD166', 120), buff=1.0), r"one click for each visit"),
-                B.Panel(picture("p10 > ?"), r"how many different people?"),
-                B.Panel(picture("face*9 > brain"), r"remember every face?"),
-                B.Panel(B.row(B.say_(r'$\pm 1\%$', '#4CD98A', 130), D.chip(2.0), buff=1.0), r"nearly right needs very little"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(D.capitol(2.6), SB.say_(r'48\,210', '#FFD166', 120), buff=1.0), r"one click for each visit"),
+                SB.Panel(picture("p10 > ?"), r"how many different people?"),
+                SB.Panel(picture("face*9 > brain"), r"remember every face?"),
+                SB.Panel(SB.row(SB.say_(r'$\pm 1\%$', '#4CD98A', 130), D.chip(2.0), buff=1.0), r"nearly right needs very little"),
             ])
         self.clear_scene()
 

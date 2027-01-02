@@ -41,7 +41,7 @@ class Projection(WatchScene):
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(picture("eye > hand > moon"), r"a thumb covers the moon"),
-                B.Panel(B.row(B.pic('moon', 2.8) if 0 else D.moon(1.2), B.say_(r'3\,500 km', '#FFD166', 100), buff=0.9), r"near beats big"),
+                B.Panel(B.row(D.moon(1.2), B.say_(r'3\,500 km', '#FFD166', 100), buff=0.9), r"near beats big"),
                 B.Panel(picture("house = leaf"), r"a child draws them alike"),
                 B.Panel(picture("photo > ruler"), r"what is the picture's rule?"),
             ])

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from explainer.industry import draw as D
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.cs import pics as pix
 
 import numpy as np
@@ -38,11 +38,11 @@ class Blocks(WatchScene):
             "look at a price. <bookmark mark='c'/> A processor has to do that too, and a few other small jobs, "
             "billions of times a second."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.say_(r'7261', '#5AC8FA', 150), B.say_(r'?', WHITE, 110), B.say_(r'7259', '#FFD166', 150), buff=0.8), r"which is bigger?"),
-                B.Panel(B.row(B.say_(r'72', GREY_B, 150), B.say_(r'6', '#4CD98A', 190), B.say_(r'1', '#3A4454', 150), buff=0.15), r"you never read the last digit"),
-                B.Panel(B.row(B.say_(r'7.99', '#FFD166', 130), B.say_(r'or', WHITE, 80), B.say_(r'8.20', '#4CD98A', 130), buff=0.9), r"you do it with every price"),
-                B.Panel(picture("chip > gear*3"), r"a few small jobs, very fast"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(SB.say_(r'7261', '#5AC8FA', 150), SB.say_(r'?', WHITE, 110), SB.say_(r'7259', '#FFD166', 150), buff=0.8), r"which is bigger?"),
+                SB.Panel(SB.row(SB.say_(r'72', GREY_B, 150), SB.say_(r'6', '#4CD98A', 190), SB.say_(r'1', '#3A4454', 150), buff=0.15), r"you never read the last digit"),
+                SB.Panel(SB.row(SB.say_(r'7.99', '#FFD166', 130), SB.say_(r'or', WHITE, 80), SB.say_(r'8.20', '#4CD98A', 130), buff=0.9), r"you do it with every price"),
+                SB.Panel(picture("chip > gear*3"), r"a few small jobs, very fast"),
             ])
         self.clear_scene()
 
@@ -175,9 +175,9 @@ class Blocks(WatchScene):
             "five promised was possible: roughly twice the gates, and twice the depth. Pebble will be built from these "
             "blocks, and nothing else."
         ) as vo:
-            B.storyboard(self, vo, "ab", [
-                B.Panel(B.row(*[pix.box(rf"{r['name']}", CTRL, 44) for r in d['rows'][:3]], buff=0.4), r"what this chapter built", HEAD),
-                B.Panel(B.row(B.pic("clipboard", 2.4), B.named(B.say_(f"{max(r['vectors'] for r in d['rows']):,}".replace(",", "{,}"), YES, 150), r"inputs, all checked", GREY_A, 54), buff=1.0), r"tested on every input there is", YES),
-                B.Panel(B.bars([(sum(r['gates'] for r in d['rows']), str(sum(r['gates'] for r in d['rows'])), r"any gates", CTRL), (sum(r['nands'] for r in d['rows']), str(sum(r['nands'] for r in d['rows'])), r"NANDs only", COST)], 2.2, 2.0), r"every block together, both ways", COST),
+            SB.storyboard(self, vo, "ab", [
+                SB.Panel(SB.row(*[pix.box(rf"{r['name']}", CTRL, 44) for r in d['rows'][:3]], buff=0.4), r"what this chapter built", HEAD),
+                SB.Panel(SB.row(SB.pic("clipboard", 2.4), SB.named(SB.say_(f"{max(r['vectors'] for r in d['rows']):,}".replace(",", "{,}"), YES, 150), r"inputs, all checked", GREY_A, 54), buff=1.0), r"tested on every input there is", YES),
+                SB.Panel(SB.bars([(sum(r['gates'] for r in d['rows']), str(sum(r['gates'] for r in d['rows'])), r"any gates", CTRL), (sum(r['nands'] for r in d['rows']), str(sum(r['nands'] for r in d['rows'])), r"NANDs only", COST)], 2.2, 2.0), r"every block together, both ways", COST),
             ])
         self.clear_scene()

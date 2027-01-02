@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
@@ -61,11 +61,11 @@ class Roofline(WatchScene):
             "a fancy wall, where every brick must be carved. This time it's the mate who waits. <bookmark "
             "mark='c'/> One look at the work tells you who is holding it up. Can you do that for a program?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.people(1, h=2.0, color='#FFD166'), B.say_(r'500', '#FFD166', 90), B.people(1, h=2.0, color='#5AC8FA'), B.say_(r'300', '#5AC8FA', 90), buff=0.6), r"one lays, one carries"),
-                B.Panel(B.row(VGroup(*[Rectangle(width=0.95, height=0.42, color='#D9734E', fill_opacity=1, stroke_width=0).move_to([(c + 0.5 * (r % 2)) * 1.03, r * 0.5, 0]) for r in range(5) for c in range(4)]), B.say_(r'300', '#5AC8FA', 110), buff=0.9), r"the carrying decides"),
-                B.Panel(B.row(D.wrench(2.0), B.arrow(), B.pic('hourglass', 2.2), buff=0.6), r"fancy bricks: the carrier waits"),
-                B.Panel(picture("code_page > ?"), r"who is holding it up?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(SB.people(1, h=2.0, color='#FFD166'), SB.say_(r'500', '#FFD166', 90), SB.people(1, h=2.0, color='#5AC8FA'), SB.say_(r'300', '#5AC8FA', 90), buff=0.6), r"one lays, one carries"),
+                SB.Panel(SB.row(VGroup(*[Rectangle(width=0.95, height=0.42, color='#D9734E', fill_opacity=1, stroke_width=0).move_to([(c + 0.5 * (r % 2)) * 1.03, r * 0.5, 0]) for r in range(5) for c in range(4)]), SB.say_(r'300', '#5AC8FA', 110), buff=0.9), r"the carrying decides"),
+                SB.Panel(SB.row(D.wrench(2.0), SB.arrow(), SB.pic('hourglass', 2.2), buff=0.6), r"fancy bricks: the carrier waits"),
+                SB.Panel(picture("code_page > ?"), r"who is holding it up?"),
             ])
         self.clear_scene()
 

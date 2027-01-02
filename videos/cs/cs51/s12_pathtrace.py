@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block
@@ -45,11 +45,11 @@ class Pathtrace(WatchScene):
             "neighbours, and you could be badly wrong. <bookmark mark='c'/> Between a lamp and your eye, light "
             "can take endlessly many ways round a room. Could we ask a few, picked by chance?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("teacup > p40"), r"what did they all have?"),
-                B.Panel(picture("dice > p10/4"), r"ask a few, picked at random"),
-                B.Panel(picture("house + house"), r"not just the neighbours"),
-                B.Panel(picture("light_bulb > maze > eye"), r"endless ways for light to go"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("teacup > p40"), r"what did they all have?"),
+                SB.Panel(picture("dice > p10/4"), r"ask a few, picked at random"),
+                SB.Panel(picture("house + house"), r"not just the neighbours"),
+                SB.Panel(picture("light_bulb > maze > eye"), r"endless ways for light to go"),
             ])
         self.clear_scene()
 

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
@@ -30,11 +30,11 @@ class Frontier(WatchScene):
             "first, and careful only about what's left. The biggest computers in the world can work like that "
             "too."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("photo + ruler"), r"don't measure to a hair"),
-                B.Panel(picture("hand > photo"), r"nearly right, in ten seconds"),
-                B.Panel(picture("eye > hand > photo"), r"look, push, look again"),
-                B.Panel(picture("server_rack*9"), r"rough first, then careful"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("photo + ruler"), r"don't measure to a hair"),
+                SB.Panel(picture("hand > photo"), r"nearly right, in ten seconds"),
+                SB.Panel(picture("eye > hand > photo"), r"look, push, look again"),
+                SB.Panel(picture("server_rack*9"), r"rough first, then careful"),
             ])
         self.clear_scene()
 

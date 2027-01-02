@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, image, load
@@ -138,11 +138,11 @@ class Rays(WatchScene):
             "all the light that leaves a lamp, almost none ever finds your eye. <bookmark mark='c'/> Follow it "
             "backwards, from the eye, and every line counts. Euclid's way makes the better picture."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("eye > house"), r"lines out of the eye"),
-                B.Panel(picture("house > eye"), r"but light goes this way"),
-                B.Panel(picture("sun > ?"), r"and hardly any reaches you"),
-                B.Panel(picture("eye > sun"), r"so follow it backwards"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("eye > house"), r"lines out of the eye"),
+                SB.Panel(picture("house > eye"), r"but light goes this way"),
+                SB.Panel(picture("sun > ?"), r"and hardly any reaches you"),
+                SB.Panel(picture("eye > sun"), r"so follow it backwards"),
             ])
         self.clear_scene()
 

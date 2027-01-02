@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from explainer.industry import draw as D
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.cs import pics as pix
 
 from explainer.boards import picture
@@ -26,11 +26,11 @@ class Align(WatchScene):
             "<bookmark mark='b'/> You slide one story along the other, and leave a gap where something's missing. "
             "<bookmark mark='c'/> How would you teach that to a machine, and have it find the best fit?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("p1 + speech vs speech + p1"), r"the same story, told twice"),
-                B.Panel(picture("two_docs > links"), r"you can see what belongs together"),
-                B.Panel(VGroup(pix.cells(list('abcde'), side=0.95), pix.cells(['a','b','','d','e'], lit=(2,), side=0.95)).arrange(DOWN, buff=0.15), r"leave a gap where something's missing"),
-                B.Panel(picture("robot_head > ?"), r"can a machine find the best fit?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("p1 + speech vs speech + p1"), r"the same story, told twice"),
+                SB.Panel(picture("two_docs > links"), r"you can see what belongs together"),
+                SB.Panel(VGroup(pix.cells(list('abcde'), side=0.95), pix.cells(['a','b','','d','e'], lit=(2,), side=0.95)).arrange(DOWN, buff=0.15), r"leave a gap where something's missing"),
+                SB.Panel(picture("robot_head > ?"), r"can a machine find the best fit?"),
             ])
         self.clear_scene()
 
@@ -166,7 +166,7 @@ class Align(WatchScene):
     def affine(self):
         def three(lit=None):
             # the three tables of affine alignment
-            g = VGroup(*[B.named(pix.grid([[1 if k == lit else 0] * 5] * 4, on=c, side=0.42), t, c, 60) for k, (t, c) in enumerate((("$M$", LAM), ("$X$", DATA), ("$Y$", YES)))])
+            g = VGroup(*[SB.named(pix.grid([[1 if k == lit else 0] * 5] * 4, on=c, side=0.42), t, c, 60) for k, (t, c) in enumerate((("$M$", LAM), ("$X$", DATA), ("$Y$", YES)))])
             return g.arrange(RIGHT, buff=1.0)
         with self.voiceover(
             
@@ -179,14 +179,14 @@ class Align(WatchScene):
             "length times the other. The memory can be brought right down, with the trick of Hirschberg's from "
             "Part 19. Our own measurements here use simple gaps."
         ) as vo:
-            B.storyboard(self, vo, "abcdef", [
-                B.Panel(three(), r"three tables instead of one", HEAD),
-                B.Panel(pix.over(pix.mono("GATTACA", GREY_A, 90), pix.mono("GA---CA", YES, 90), pix.math(r"o + 3e", HEAD, 90), buff=0.35), r"a gap: pay to open it, little to extend it", WHITE),
-                B.Panel(B.row(pix.cells(("?", ""), colors=[NO, HEAD], side=1.5, size=80), pix.math(r"\text{in a gap already?}", NO, 70), buff=0.9), r"one table cannot tell", NO),
-                B.Panel(B.row(three(0), pix.over(pix.mono("A", LAM, 100), pix.mono("A", LAM, 100), buff=0.45), buff=1.0), r"$M$: ends with a pair of letters", LAM),
-                B.Panel(B.row(three(1), pix.over(pix.mono("A", DATA, 100), pix.mono("-", DATA, 100), buff=0.45), buff=1.0), r"$X$: ends in a gap in one string", DATA),
-                B.Panel(B.row(three(2), pix.over(pix.mono("-", YES, 100), pix.mono("A", YES, 100), buff=0.45), buff=1.0), r"$Y$: ends in a gap in the other", YES),
-                B.Panel(B.row(B.named(pix.math(r"n \cdot m", GREY_A, 130), r"time", GREY_A, 52), B.named(pix.math(r"n + m", HEAD, 130), r"memory", HEAD, 52), buff=1.6), r"Gotoh, with Hirschberg's trick", HEAD),
+            SB.storyboard(self, vo, "abcdef", [
+                SB.Panel(three(), r"three tables instead of one", HEAD),
+                SB.Panel(pix.over(pix.mono("GATTACA", GREY_A, 90), pix.mono("GA---CA", YES, 90), pix.math(r"o + 3e", HEAD, 90), buff=0.35), r"a gap: pay to open it, little to extend it", WHITE),
+                SB.Panel(SB.row(pix.cells(("?", ""), colors=[NO, HEAD], side=1.5, size=80), pix.math(r"\text{in a gap already?}", NO, 70), buff=0.9), r"one table cannot tell", NO),
+                SB.Panel(SB.row(three(0), pix.over(pix.mono("A", LAM, 100), pix.mono("A", LAM, 100), buff=0.45), buff=1.0), r"$M$: ends with a pair of letters", LAM),
+                SB.Panel(SB.row(three(1), pix.over(pix.mono("A", DATA, 100), pix.mono("-", DATA, 100), buff=0.45), buff=1.0), r"$X$: ends in a gap in one string", DATA),
+                SB.Panel(SB.row(three(2), pix.over(pix.mono("-", YES, 100), pix.mono("A", YES, 100), buff=0.45), buff=1.0), r"$Y$: ends in a gap in the other", YES),
+                SB.Panel(SB.row(SB.named(pix.math(r"n \cdot m", GREY_A, 130), r"time", GREY_A, 52), SB.named(pix.math(r"n + m", HEAD, 130), r"memory", HEAD, 52), buff=1.6), r"Gotoh, with Hirschberg's trick", HEAD),
             ])
         self.clear_scene()
 
@@ -201,13 +201,13 @@ class Align(WatchScene):
             "exists. Real data is often kinder. <bookmark mark='e'/> And if you know that the two differ in at "
             "most k places, you only need a narrow band of the table, and the answer is still exact."
         ) as vo:
-            B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(B.pic("helix", 2.6), pix.math(r"\leftrightarrow", GREY_A, 130), B.pic("helix", 2.6), buff=0.9), r"line up two whole genomes", HEAD),
-                B.Panel(pix.math(r"10^{19} \text{ cells}", NO, 170), r"the full table is out of reach", NO),
-                B.Panel(B.row(pix.cells([""] * 9, color=GREY_B, lit=(3, 4, 5), side=0.8), B.arrow(), pix.cells([""] * 9, colors=[GREY_C] + [YES] * 7 + [GREY_C], side=0.55), buff=0.5), r"find a short seed, then grow it", DATA),
-                B.Panel(B.row(D.book(1.9, LAM), D.magnifier(0.9), B.arrow(), pix.mono("GATTACA", LAM, 76), buff=0.6), r"an index finds the seeds", LAM),
-                B.Panel(B.row(pix.math(r"n^{2-\varepsilon}", GREY_B, 150), pix.cross(1.0), buff=0.8), r"exact, for every input: probably never faster", HEAD),
-                B.Panel(B.row(pix.grid([[1 if abs(i - j) <= 1 else 0 for j in range(8)] for i in range(8)], on=YES, side=0.4), pix.math(r"n\,(k+1)", YES, 130), buff=1.1), r"within distance $k$: only a band, and exact", YES),
+            SB.storyboard(self, vo, "abcde", [
+                SB.Panel(SB.row(SB.pic("helix", 2.6), pix.math(r"\leftrightarrow", GREY_A, 130), SB.pic("helix", 2.6), buff=0.9), r"line up two whole genomes", HEAD),
+                SB.Panel(pix.math(r"10^{19} \text{ cells}", NO, 170), r"the full table is out of reach", NO),
+                SB.Panel(SB.row(pix.cells([""] * 9, color=GREY_B, lit=(3, 4, 5), side=0.8), SB.arrow(), pix.cells([""] * 9, colors=[GREY_C] + [YES] * 7 + [GREY_C], side=0.55), buff=0.5), r"find a short seed, then grow it", DATA),
+                SB.Panel(SB.row(D.book(1.9, LAM), D.magnifier(0.9), SB.arrow(), pix.mono("GATTACA", LAM, 76), buff=0.6), r"an index finds the seeds", LAM),
+                SB.Panel(SB.row(pix.math(r"n^{2-\varepsilon}", GREY_B, 150), pix.cross(1.0), buff=0.8), r"exact, for every input: probably never faster", HEAD),
+                SB.Panel(SB.row(pix.grid([[1 if abs(i - j) <= 1 else 0 for j in range(8)] for i in range(8)], on=YES, side=0.4), pix.math(r"n\,(k+1)", YES, 130), buff=1.1), r"within distance $k$: only a band, and exact", YES),
             ])
         self.clear_scene()
 

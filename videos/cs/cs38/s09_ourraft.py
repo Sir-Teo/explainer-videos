@@ -29,7 +29,7 @@ class OurRaft(WatchScene):
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(picture("blueprint + car"), r"the drawings look right"),
-                B.Panel(B.row(D.car(1.9), B.arrow(), D.slab(2.2) if 0 else pix.box('', '#C9D1DC', 40, w=0.6, h=2.6), buff=0.5), r"somebody has to hit the wall"),
+                B.Panel(B.row(D.car(1.9), B.arrow(), pix.box('', '#C9D1DC', 40, w=0.6, h=2.6), buff=0.5), r"somebody has to hit the wall"),
                 B.Panel(picture("thermometer + car + ?"), r"and a skid on ice?"),
                 B.Panel(B.row(B.say_(r'1{,}000', '#FFD166', 150), B.pic('crash', 2.4), buff=0.9), r"a thousand crashes, on purpose"),
             ])

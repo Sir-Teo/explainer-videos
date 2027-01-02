@@ -32,7 +32,7 @@ class Delivery(WatchScene):
                 B.Panel(picture("wave > thermometer > ?"), r"how cold is the water?"),
                 B.Panel(picture("p1 > wave"), r"jump in, all at once"),
                 B.Panel(picture("steps"), r"or a toe, then a foot"),
-                B.Panel(B.row(D.crowd(2.2) if hasattr(D, 'crowd') and 0 else B.people(10, '#5AC8FA', 2.0, 5, [0]), B.say_(r'?', '#FFD166', 160), buff=0.9), r"how many should try it first?"),
+                B.Panel(B.row(B.people(10, '#5AC8FA', 2.0, 5, [0]), B.say_(r'?', '#FFD166', 160), buff=0.9), r"how many should try it first?"),
             ])
         self.clear_scene()
 

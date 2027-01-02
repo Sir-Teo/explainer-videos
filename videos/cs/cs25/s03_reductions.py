@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, mono)
@@ -20,11 +20,11 @@ class Reductions(WatchScene):
             "machine that runs for ever. <bookmark mark='b'/> And that can't exist. <bookmark mark='c'/> So you "
             "don't need to find the flaw in the pump. You already know there is one."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("p1 > water_pump"), r"a wonderful new pump"),
-                B.Panel(picture("water_pump + gear > repeat"), r"it would run for ever"),
-                B.Panel(picture("!repeat"), r"which can't exist"),
-                B.Panel(picture("!water_pump"), r"so neither can the pump"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("p1 > water_pump"), r"a wonderful new pump"),
+                SB.Panel(picture("water_pump + gear > repeat"), r"it would run for ever"),
+                SB.Panel(picture("!repeat"), r"which can't exist"),
+                SB.Panel(picture("!water_pump"), r"so neither can the pump"),
             ])
         self.clear_scene()
 

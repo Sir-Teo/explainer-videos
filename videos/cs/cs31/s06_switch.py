@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
@@ -34,11 +34,11 @@ class Switch(WatchScene):
             "<bookmark mark='b'/> An hour later you swap back, and every piece must be where it was. <bookmark "
             "mark='c'/> And while you swap, nobody does any work."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("puzzle"), r"half finished"),
-                B.Panel(B.row(B.pic('puzzle', 2.4), B.arrow(), D.book(2.2), buff=0.7), r"clear it, lay out the books"),
-                B.Panel(picture("puzzle = puzzle"), r"every piece back in place"),
-                B.Panel(picture("!gear + hourglass"), r"swapping isn't work"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("puzzle"), r"half finished"),
+                SB.Panel(SB.row(SB.pic('puzzle', 2.4), SB.arrow(), D.book(2.2), buff=0.7), r"clear it, lay out the books"),
+                SB.Panel(picture("puzzle = puzzle"), r"every piece back in place"),
+                SB.Panel(picture("!gear + hourglass"), r"swapping isn't work"),
             ])
         self.clear_scene()
 

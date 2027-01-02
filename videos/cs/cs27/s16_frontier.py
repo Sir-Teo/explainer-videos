@@ -27,7 +27,7 @@ class Frontier(WatchScene):
             "get them to prove?"
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.person(2.4),B.pic("separator",2.4) if 0 else pix.box("","#9CA3AF",10,w=0.25,h=2.8),D.person(2.4),buff=0.9), r"two witnesses, two rooms"),
+                B.Panel(B.row(D.person(2.4),pix.box("","#9CA3AF",10,w=0.25,h=2.8),D.person(2.4),buff=0.9), r"two witnesses, two rooms"),
                 B.Panel(picture("speech vs speech"), r"one slip gives them away"),
                 B.Panel(picture("person + qubit + person"), r"tied together by physics"),
                 B.Panel(picture("clipboard > ?"), r"how much can they prove?"),

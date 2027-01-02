@@ -31,7 +31,7 @@ class Builds(WatchScene):
             "how far back to go. How does a computer know, when the cake is a program with thousands of files?"
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.cylinder(2.0) if 0 else B.pic('pie', 2.3), D.flame(1.8), buff=0.7), r"the candles are wrong"),
+                B.Panel(B.row(B.pic('pie', 2.3), D.flame(1.8), buff=0.7), r"the candles are wrong"),
                 B.Panel(B.row(D.flame(1.9), B.arrow(), D.flame(1.9), buff=0.8), r"so change only the candles"),
                 B.Panel(picture("wheat > loaf > pie"), r"bad flour: start again"),
                 B.Panel(picture("clock > ?"), r"how far back must you go?"),

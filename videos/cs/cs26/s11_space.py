@@ -28,7 +28,7 @@ class Space(WatchScene):
             "room and plenty of time?"
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(pix.over(*[pix.cells(tuple(r),color="#5AC8FA",side=0.75,size=44) for r in ("XO ","OX "," X")],buff=0) if 0 else pix.grid([[1,0,0],[0,1,0],[0,0,1]],on="#FFD166",side=0.9),D.person(2.6),buff=0.9), r"``I can't lose''"),
+                B.Panel(B.row(pix.grid([[1,0,0],[0,1,0],[0,0,1]],on="#FFD166",side=0.9),D.person(2.6),buff=0.9), r"``I can't lose''"),
                 B.Panel(B.row(B.say_(r"my move","#4ADE80",64),B.arrow(),B.say_(r"any move","#FF7A7A",64),B.arrow(),B.say_(r"my move","#4ADE80",64),buff=0.5), r"an answer to everything"),
                 B.Panel(B.row(D.chalkboard(3.0),B.pic("repeat",2.0),buff=0.8), r"one board, used again"),
                 B.Panel(picture("chalkboard + hourglass"), r"little room, much time"),

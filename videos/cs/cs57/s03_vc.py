@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
@@ -73,11 +73,11 @@ class Vc(WatchScene):
             "Rules that could explain any result have learned nothing from this one. Can you measure how much "
             "they could explain?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("soccer_ball > speech"), r"he can explain every result"),
-                B.Panel(picture("trophy > megaphone"), r"they won: the crowd did it"),
-                B.Panel(picture("!trophy"), r"they lost: too much pressure"),
-                B.Panel(picture("ruler > speech"), r"how much could it explain?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("soccer_ball > speech"), r"he can explain every result"),
+                SB.Panel(picture("trophy > megaphone"), r"they won: the crowd did it"),
+                SB.Panel(picture("!trophy"), r"they lost: too much pressure"),
+                SB.Panel(picture("ruler > speech"), r"how much could it explain?"),
             ])
         self.clear_scene()
 

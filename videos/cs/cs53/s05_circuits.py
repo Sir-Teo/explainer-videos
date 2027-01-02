@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono
@@ -111,11 +111,11 @@ class Circuits(WatchScene):
             "quantum computer needs turns of every size, endlessly many. Nobody can build a button for each. "
             "<bookmark mark='c'/> So how many buttons are enough, to get as close as you like to all the rest?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("paint_can > leaf"), r"five tubs, any green"),
-                B.Panel(picture("target"), r"as close as you could wish"),
-                B.Panel(picture("compass > ?"), r"endlessly many turns"),
-                B.Panel(B.row(B.note_(r'H', '#FFD166', 120), B.note_(r'T', '#5AC8FA', 120), B.say_(r'?', '#FFFFFF', 150), buff=0.7), r"how many buttons will do?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("paint_can > leaf"), r"five tubs, any green"),
+                SB.Panel(picture("target"), r"as close as you could wish"),
+                SB.Panel(picture("compass > ?"), r"endlessly many turns"),
+                SB.Panel(SB.row(SB.note_(r'H', '#FFD166', 120), SB.note_(r'T', '#5AC8FA', 120), SB.say_(r'?', '#FFFFFF', 150), buff=0.7), r"how many buttons will do?"),
             ])
         self.clear_scene()
 

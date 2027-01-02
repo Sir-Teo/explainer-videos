@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
@@ -98,11 +98,11 @@ class Qubit(WatchScene):
             "it's half true. <bookmark mark='c'/> A coin has only its chances. A quantum bit also has a kind of "
             "direction, and two with the same chances can be as different as left and right."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.coin(1.0), B.pic('repeat', 2.4), buff=0.8), r"heads or tails? neither, yet"),
-                B.Panel(B.row(B.pic('hand', 2.6), D.coin(0.8), buff=0.5), r"slap it, and it's one"),
-                B.Panel(B.donut(0.5, '#FFD166', says=r'50\%'), r"half true"),
-                B.Panel(picture("compass"), r"it has a direction as well"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(D.coin(1.0), SB.pic('repeat', 2.4), buff=0.8), r"heads or tails? neither, yet"),
+                SB.Panel(SB.row(SB.pic('hand', 2.6), D.coin(0.8), buff=0.5), r"slap it, and it's one"),
+                SB.Panel(SB.donut(0.5, '#FFD166', says=r'50\%'), r"half true"),
+                SB.Panel(picture("compass"), r"it has a direction as well"),
             ])
         self.clear_scene()
 

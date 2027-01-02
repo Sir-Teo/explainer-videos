@@ -4,7 +4,7 @@ import math
 
 from explainer.ai.viz import grow_type
 from explainer.boards import picture
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -64,11 +64,11 @@ class Online(WatchScene):
             "year, how much worse have you done than if you'd known the best one from the start? Very little, it "
             "turns out, even if the weather is out to get you."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.people(5, h=1.5), B.pic('rain', 2.4), buff=0.9), r"five neighbours, five forecasts"),
-                B.Panel(picture("p5 > ?"), r"whom do you believe?"),
-                B.Panel(B.row(*[B.people(1, h=h, color=c) for h, c in ((1.0, '#8A94A6'), (2.6, '#FFD166'), (1.3, '#8A94A6'), (0.8, '#8A94A6'), (1.6, '#8A94A6'))], buff=0.3, edge=DOWN), r"wrong? trust them a little less"),
-                B.Panel(picture("calendar > umbrella"), r"how much have you lost?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(SB.people(5, h=1.5), SB.pic('rain', 2.4), buff=0.9), r"five neighbours, five forecasts"),
+                SB.Panel(picture("p5 > ?"), r"whom do you believe?"),
+                SB.Panel(SB.row(*[SB.people(1, h=h, color=c) for h, c in ((1.0, '#8A94A6'), (2.6, '#FFD166'), (1.3, '#8A94A6'), (0.8, '#8A94A6'), (1.6, '#8A94A6'))], buff=0.3, edge=DOWN), r"wrong? trust them a little less"),
+                SB.Panel(picture("calendar > umbrella"), r"how much have you lost?"),
             ])
         self.clear_scene()
 

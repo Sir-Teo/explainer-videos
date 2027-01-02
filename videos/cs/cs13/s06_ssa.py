@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
@@ -25,11 +25,11 @@ class SSA(WatchScene):
             "<bookmark mark='b'/> Which two? There were several. <bookmark mark='c'/> Better if nobody ever wiped "
             "anything: first score, second score, third score, each written once and left alone."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("scoreboard"), r"one word, many numbers"),
-                B.Panel(B.row(B.pic('eye', 2.2), B.arrow(), B.say_(r'score = 2', '#FFD166', 110), buff=0.5), r"it was two when I looked"),
-                B.Panel(B.row(B.crossed(B.say_(r'1', '#5AC8FA', 130)), B.crossed(B.say_(r'2', '#5AC8FA', 130)), B.say_(r'2', '#FFD166', 130), B.say_(r'?', '#FFFFFF', 130), buff=0.8), r"which one do you mean?"),
-                B.Panel(B.row(pix.mono('score1', '#5AC8FA', 66), pix.mono('score2', '#FFD166', 66), pix.mono('score3', '#4CD98A', 66), buff=0.7), r"write each one once"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("scoreboard"), r"one word, many numbers"),
+                SB.Panel(SB.row(SB.pic('eye', 2.2), SB.arrow(), SB.say_(r'score = 2', '#FFD166', 110), buff=0.5), r"it was two when I looked"),
+                SB.Panel(SB.row(SB.crossed(SB.say_(r'1', '#5AC8FA', 130)), SB.crossed(SB.say_(r'2', '#5AC8FA', 130)), SB.say_(r'2', '#FFD166', 130), SB.say_(r'?', '#FFFFFF', 130), buff=0.8), r"which one do you mean?"),
+                SB.Panel(SB.row(pix.mono('score1', '#5AC8FA', 66), pix.mono('score2', '#FFD166', 66), pix.mono('score3', '#4CD98A', 66), buff=0.7), r"write each one once"),
             ])
         self.clear_scene()
 

@@ -24,7 +24,7 @@ class Bounds(WatchScene):
             "trying to find that out for seventy years."
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.pic("sun",2.2) if 0 else D.sun(2.0),pix.grid([[1,0,1,0,1],[0,0,0,0,0],[1,0,1,0,1]],on="#FFD166",side=0.7),buff=0.9), r"space around every towel"),
+                B.Panel(B.row(D.sun(2.0),pix.grid([[1,0,1,0,1],[0,0,0,0,0],[1,0,1,0,1]],on="#FFD166",side=0.7),buff=0.9), r"space around every towel"),
                 B.Panel(B.row(pix.grid([[1,0,1,0,1],[0,0,0,0,0],[1,0,1,0,1]],on="#FFD166",side=0.6),B.arrow(),pix.grid([[1,0,0,0,1],[0,0,0,0,0],[0,0,1,0,0]],on="#FFD166",side=0.6),buff=0.6), r"more space, fewer towels"),
                 B.Panel(picture("ruler"), r"there is a limit"),
                 B.Panel(B.people(6,"#9CA3AF",h=1.3,cols=3), r"but how close can you get?"),

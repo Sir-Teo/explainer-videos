@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from explainer.industry import draw as D
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.cs import pics as pix
 
 import numpy as np
@@ -27,11 +27,11 @@ class Matroid(WatchScene):
             "another, you end up on a little bump, with the real summit somewhere in the fog. <bookmark "
             "mark='c'/> What is it about the first hill that makes it safe?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("cloud > steps"), r"always one step up"),
-                B.Panel(B.plot((lambda x: 0.1 + 3.2 * x * (1 - x), '#4CD98A')), r"here, up always means the top"),
-                B.Panel(picture("two_humps"), r"here, it may not"),
-                B.Panel(B.row(B.plot((lambda x: 0.1 + 3.2 * x * (1 - x), '#4CD98A'), w=3.6, h=2.2), B.say_(r'?', '#FFD166', 170), buff=0.8), r"what makes a hill safe?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("cloud > steps"), r"always one step up"),
+                SB.Panel(SB.plot((lambda x: 0.1 + 3.2 * x * (1 - x), '#4CD98A')), r"here, up always means the top"),
+                SB.Panel(picture("two_humps"), r"here, it may not"),
+                SB.Panel(SB.row(SB.plot((lambda x: 0.1 + 3.2 * x * (1 - x), '#4CD98A'), w=3.6, h=2.2), SB.say_(r'?', '#FFD166', 170), buff=0.8), r"what makes a hill safe?"),
             ])
         self.clear_scene()
 
@@ -107,14 +107,14 @@ class Matroid(WatchScene):
             "the same idea from light to heavy. We checked greedy against every possible answer on four hundred "
             "graphs."
         ) as vo:
-            B.storyboard(self, vo, "abcdef", [
-                B.Panel(B.row(pix.box(r"greedy works", YES, 64), pix.math(r"\iff", WHITE, 110), pix.box(r"matroid", HEAD, 64), buff=0.6), r"when is the greedy choice safe?", HEAD),
-                B.Panel(row_down((3.0, YES), (2.4, YES), (1.9, GREY_D), (1.3, YES), (0.7, GREY_D)), r"heaviest first; keep it if you still can", GREY_A),
-                B.Panel(B.row(pix.math(r"\text{for every weighting}", GREY_A, 80), pix.math(r"\iff", WHITE, 110), pix.box(r"matroid", HEAD, 76), buff=0.5), r"Rado, 1957; Edmonds, 1971", YES),
-                B.Panel(pix.over(pix.cells(("$g_1$", "$g_2$", "$g_3$", "$g_4$"), color=YES, side=1.25, size=60), pix.cells(("$o_1$", "$o_2$", "$o_3$", "$o_4$"), color=LAM, side=1.25, size=60), buff=0.35), r"greedy's choice, and the best, in order", GREY_A),
-                B.Panel(pix.over(pix.cells(("$g_1$", "$g_2$", "$g_3$", ""), color=YES, colors=[YES, YES, NO, GREY_D], side=1.25, size=60), pix.cells(("$o_1$", "$o_2$", "$o_3$", ""), colors=[LAM, LAM, HEAD, GREY_D], side=1.25, size=60), buff=0.35), r"suppose $o_3$ is heavier than $g_3$", GREY_A),
-                B.Panel(B.row(pix.math(r"x", HEAD, 170), B.arrow(), pix.cells(("$g_1$", "$g_2$", ""), color=YES, side=1.25, size=60), buff=0.7), r"something that heavy still fitted: greedy had it", HEAD),
-                B.Panel(B.row(pix.graph({"a": (-1.6, 1), "b": (0.2, 1.3), "c": (1.6, 0.2), "d": (0.2, -1.2), "e": (-1.6, -0.9)}, ["ab", "bc", "cd", "de", "ea", "bd", "ad"], hot=("ab", "bc", "bd", "de"), hue=LAM), B.named(B.say_(f"{d['forest_ok']}/{d['trials']}", LAM, 120), r"random graphs", GREY_A, 52), buff=1.2), r"forests: greedy was best every time", LAM),
+            SB.storyboard(self, vo, "abcdef", [
+                SB.Panel(SB.row(pix.box(r"greedy works", YES, 64), pix.math(r"\iff", WHITE, 110), pix.box(r"matroid", HEAD, 64), buff=0.6), r"when is the greedy choice safe?", HEAD),
+                SB.Panel(row_down((3.0, YES), (2.4, YES), (1.9, GREY_D), (1.3, YES), (0.7, GREY_D)), r"heaviest first; keep it if you still can", GREY_A),
+                SB.Panel(SB.row(pix.math(r"\text{for every weighting}", GREY_A, 80), pix.math(r"\iff", WHITE, 110), pix.box(r"matroid", HEAD, 76), buff=0.5), r"Rado, 1957; Edmonds, 1971", YES),
+                SB.Panel(pix.over(pix.cells(("$g_1$", "$g_2$", "$g_3$", "$g_4$"), color=YES, side=1.25, size=60), pix.cells(("$o_1$", "$o_2$", "$o_3$", "$o_4$"), color=LAM, side=1.25, size=60), buff=0.35), r"greedy's choice, and the best, in order", GREY_A),
+                SB.Panel(pix.over(pix.cells(("$g_1$", "$g_2$", "$g_3$", ""), color=YES, colors=[YES, YES, NO, GREY_D], side=1.25, size=60), pix.cells(("$o_1$", "$o_2$", "$o_3$", ""), colors=[LAM, LAM, HEAD, GREY_D], side=1.25, size=60), buff=0.35), r"suppose $o_3$ is heavier than $g_3$", GREY_A),
+                SB.Panel(SB.row(pix.math(r"x", HEAD, 170), SB.arrow(), pix.cells(("$g_1$", "$g_2$", ""), color=YES, side=1.25, size=60), buff=0.7), r"something that heavy still fitted: greedy had it", HEAD),
+                SB.Panel(SB.row(pix.graph({"a": (-1.6, 1), "b": (0.2, 1.3), "c": (1.6, 0.2), "d": (0.2, -1.2), "e": (-1.6, -0.9)}, ["ab", "bc", "cd", "de", "ea", "bd", "ad"], hot=("ab", "bc", "bd", "de"), hue=LAM), SB.named(SB.say_(f"{d['forest_ok']}/{d['trials']}", LAM, 120), r"random graphs", GREY_A, 52), buff=1.2), r"forests: greedy was best every time", LAM),
             ])
         self.clear_scene()
 

@@ -55,7 +55,7 @@ class Shortener(WatchScene):
             "the same."
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.padlock(2.4) if 0 else B.pic('lock', 2.6), B.say_(r'1\,000', '#FFD166', 130), buff=1.0), r"three wheels"),
+                B.Panel(B.row(B.pic('lock', 2.6), B.say_(r'1\,000', '#FFD166', 130), buff=1.0), r"three wheels"),
                 B.Panel(pix.cells(['x','7','Q','b','2','K']), r"six wheels: fifty billion"),
                 B.Panel(picture("world > ticket"), r"short, and the only one"),
                 B.Panel(picture("lock = lock"), r"two people, the same choice"),

@@ -26,7 +26,7 @@ class Generals(WatchScene):
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(picture("phone > ?"), r"are you still coming?"),
-                B.Panel(B.row(B.pic('battery', 1.9) if 0 else D.battery(1.6), D.car(1.5), B.crossed(B.pic('envelope', 1.8)), buff=1.0), r"flat, driving, or lost"),
+                B.Panel(B.row(D.battery(1.6), D.car(1.5), B.crossed(B.pic('envelope', 1.8)), buff=1.0), r"flat, driving, or lost"),
                 B.Panel(picture("phone = phone"), r"they all look like silence"),
                 B.Panel(picture("p1 > door"), r"go, or wait?"),
             ])

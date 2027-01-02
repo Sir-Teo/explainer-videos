@@ -111,7 +111,7 @@ class Modelcheck(WatchScene):
             "mark='c'/> Cross out the bad ones, draw lines between the rest, and the answer is a path."
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.pic('dog', 2.2), D.chicken() if 0 else B.pic('owl', 2.2) if 0 else D.sack(1.6), B.pic('river', 2.6), buff=0.8), r"one at a time, please"),
+                B.Panel(B.row(B.pic('dog', 2.2), D.sack(1.6), B.pic('river', 2.6), buff=0.8), r"one at a time, please"),
                 B.Panel(picture("brain + hourglass"), r"puzzle over it for an hour"),
                 B.Panel(pix.grid([[1, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 1]], side=0.7), r"sixteen ways to stand"),
                 B.Panel(picture("graph"), r"the answer is a path"),

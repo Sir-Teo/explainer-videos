@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, num)
@@ -24,11 +24,11 @@ class Phy(WatchScene):
             "or say everything twice. <bookmark mark='c'/> But is there a speed beyond which nothing helps? There "
             "is, and you can work it out in advance."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("speech + megaphone"), r"a phone number, at a party"),
-                B.Panel(B.row(B.say_('5', '#4CD98A', 170), B.arrow(), B.say_('9', '#FF7A7A', 170), buff=0.9), r"too fast, and it changes"),
-                B.Panel(picture("megaphone + repeat"), r"louder, or twice"),
-                B.Panel(picture("gauge_face > stop_sign"), r"is there a limit?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("speech + megaphone"), r"a phone number, at a party"),
+                SB.Panel(SB.row(SB.say_('5', '#4CD98A', 170), SB.arrow(), SB.say_('9', '#FF7A7A', 170), buff=0.9), r"too fast, and it changes"),
+                SB.Panel(picture("megaphone + repeat"), r"louder, or twice"),
+                SB.Panel(picture("gauge_face > stop_sign"), r"is there a limit?"),
             ])
         self.clear_scene()
 

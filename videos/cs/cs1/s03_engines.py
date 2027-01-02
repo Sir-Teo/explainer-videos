@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import pics as pix
 from explainer.industry import draw as D
@@ -33,11 +33,11 @@ class Engines(WatchScene):
             "they kept finding mistakes. <bookmark mark='c'/> Babbage said he wished the sums had been done by "
             "steam."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(D.sailboat(2.4), B.table_(), buff=1.1), r"steering by a book of numbers"),
-                B.Panel(picture("quill > press > crash"), r"one slip, and you hit the rocks"),
-                B.Panel(B.row(D.magnifier(2.4), B.table_(), pix.cross(1.0), buff=0.7), r"1821: mistake after mistake"),
-                B.Panel(B.row(D.locomotive(3.2), B.arrow(), B.table_(), buff=0.7), r"could steam do the sums?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(D.sailboat(2.4), SB.table_(), buff=1.1), r"steering by a book of numbers"),
+                SB.Panel(picture("quill > press > crash"), r"one slip, and you hit the rocks"),
+                SB.Panel(SB.row(D.magnifier(2.4), SB.table_(), pix.cross(1.0), buff=0.7), r"1821: mistake after mistake"),
+                SB.Panel(SB.row(D.locomotive(3.2), SB.arrow(), SB.table_(), buff=0.7), r"could steam do the sums?"),
             ])
         self.clear_scene()
 

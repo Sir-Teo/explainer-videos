@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
@@ -25,11 +25,11 @@ class Merge(WatchScene):
             "out. <bookmark mark='b'/> Then look again at the two in front. <bookmark mark='c'/> One question for "
             "each child, and it's done. But where do lines in order come from?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.pic('heights', 2.4), B.say_(r'+', '#FFFFFF', 120), B.pic('heights', 2.4), buff=0.6), r"two lines, each in order"),
-                B.Panel(B.row(D.person(1.7), B.say_(r'$<$', '#FFFFFF', 130), D.person(2.3), buff=0.6), r"only the two in front"),
-                B.Panel(picture("repeat"), r"and again"),
-                B.Panel(B.row(B.pic('heights', 2.4), B.arrow(), B.pic('heights', 2.4), B.say_(r'?', '#FFFFFF', 150), buff=0.5), r"where do sorted lines come from?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(SB.pic('heights', 2.4), SB.say_(r'+', '#FFFFFF', 120), SB.pic('heights', 2.4), buff=0.6), r"two lines, each in order"),
+                SB.Panel(SB.row(D.person(1.7), SB.say_(r'$<$', '#FFFFFF', 130), D.person(2.3), buff=0.6), r"only the two in front"),
+                SB.Panel(picture("repeat"), r"and again"),
+                SB.Panel(SB.row(SB.pic('heights', 2.4), SB.arrow(), SB.pic('heights', 2.4), SB.say_(r'?', '#FFFFFF', 150), buff=0.5), r"where do sorted lines come from?"),
             ])
         self.clear_scene()
 

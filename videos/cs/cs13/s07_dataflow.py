@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import itertools
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, DEMO_POS_SMALL, FUNC, HEAD, NO, PART, YES, cfg_view, grid_table,
@@ -28,11 +28,11 @@ class Dataflow(WatchScene):
             "<bookmark mark='b'/> If step nine needs the egg, hands off. If nobody needs it, the bowl is free. "
             "<bookmark mark='c'/> So you start at the last step of the recipe, and read it backwards."
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.pic('teacup', 2.6), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"can I wash this?"),
-                B.Panel(picture("eye > clipboard"), r"what comes next?"),
-                B.Panel(B.row(B.say_(r'needed later', '#FF7A7A', 90), B.say_(r'or', '#FFFFFF', 64), B.say_(r'free', '#4CD98A', 110), buff=0.6), r"still wanted, or free"),
-                B.Panel(B.row(B.say_(r'1', '#5AC8FA', 120), B.say_(r'$\leftarrow$', '#FFFFFF', 130), B.say_(r'2', '#5AC8FA', 120), B.say_(r'$\leftarrow$', '#FFFFFF', 130), B.say_(r'3', '#5AC8FA', 120), buff=0.5), r"read it backwards"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(SB.pic('teacup', 2.6), SB.say_(r'?', '#FFFFFF', 150), buff=0.6), r"can I wash this?"),
+                SB.Panel(picture("eye > clipboard"), r"what comes next?"),
+                SB.Panel(SB.row(SB.say_(r'needed later', '#FF7A7A', 90), SB.say_(r'or', '#FFFFFF', 64), SB.say_(r'free', '#4CD98A', 110), buff=0.6), r"still wanted, or free"),
+                SB.Panel(SB.row(SB.say_(r'1', '#5AC8FA', 120), SB.say_(r'$\leftarrow$', '#FFFFFF', 130), SB.say_(r'2', '#5AC8FA', 120), SB.say_(r'$\leftarrow$', '#FFFFFF', 130), SB.say_(r'3', '#5AC8FA', 120), buff=0.5), r"read it backwards"),
             ])
         self.clear_scene()
 

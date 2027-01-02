@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, module_box,
@@ -31,11 +31,11 @@ class Backpressure(WatchScene):
             "trying to help themselves, and together they're keeping it down. What should it have told you at one "
             "minute past nine?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("ticket + clock"), r"on sale at nine"),
-                B.Panel(picture("crowd > repeat"), r"everybody presses refresh"),
-                B.Panel(picture("repeat*5 > server_rack"), r"ten times the work"),
-                B.Panel(picture("server_rack > ?"), r"what should it have said?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("ticket + clock"), r"on sale at nine"),
+                SB.Panel(picture("crowd > repeat"), r"everybody presses refresh"),
+                SB.Panel(picture("repeat*5 > server_rack"), r"ten times the work"),
+                SB.Panel(picture("server_rack > ?"), r"what should it have said?"),
             ])
         self.clear_scene()
 

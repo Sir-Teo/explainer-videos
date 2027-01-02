@@ -7,7 +7,7 @@ import numpy as np
 
 from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load)
 
 
@@ -27,11 +27,11 @@ class Mac(WatchScene):
             "<bookmark mark='b'/> Nobody is in charge. <bookmark mark='c'/> Yet you sort it out, usually because "
             "one of you happens to wait a little longer. Could strangers on one wire do the same?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(picture("speech + speech"), r"both start, both stop"),
-                B.Panel(picture("speech + repeat"), r"and again, together"),
-                B.Panel(picture("!megaphone + p1*5"), r"nobody in charge"),
-                B.Panel(picture("p1 + hourglass"), r"one waits a little longer"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("speech + speech"), r"both start, both stop"),
+                SB.Panel(picture("speech + repeat"), r"and again, together"),
+                SB.Panel(picture("!megaphone + p1*5"), r"nobody in charge"),
+                SB.Panel(picture("p1 + hourglass"), r"one waits a little longer"),
             ])
         self.clear_scene()
 
@@ -78,7 +78,7 @@ class Mac(WatchScene):
             "<bookmark mark='d'/> If stations may start only at slot boundaries, the window halves, and the "
             "throughput doubles to one over e."
         ) as vo:
-            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.6), [None, "every station", "when you have"], [
+            SB.beside(self, vo, (-5.75, 5.75, -2.8, 2.6), [None, "every station", "when you have"], [
                 ("cell_tower > world", r"the islands of Hawaii, by radio"), ("cell_tower*4", r"many stations, one frequency"),
                 ("envelope > cell_tower", r"a frame? send it")], until="a")
             self.play(FadeIn(head), GrowArrow(axis), FadeIn(tl), LaggedStart(*[FadeIn(f) for f in frames], lag_ratio=0.12), run_time=2.0)

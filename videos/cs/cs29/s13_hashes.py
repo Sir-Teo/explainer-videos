@@ -29,7 +29,7 @@ class Hashes(WatchScene):
             "do with a pair?"
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(B.row(B.people(23,"#5AC8FA",h=0.62,cols=8),D.cake(1.7) if hasattr(D,"cake") else B.pic("calendar",1.9),buff=0.7), r"twenty-three is enough"),
+                B.Panel(B.row(B.people(23,"#5AC8FA",h=0.62,cols=8),B.pic("calendar",1.9),buff=0.7), r"twenty-three is enough"),
                 B.Panel(B.row(pix.ring(9,1.6,chords=[(i,j) for i in range(9) for j in range(i)]),B.say_("253","#FFD166",150),buff=0.9), r"so many pairs"),
                 B.Panel(B.row(picture("folder").scale_to_fit_height(2.3),B.arrow(),pix.cells(('9', 'f', '2', 'c'),color="#4ADE80",lit=(),hue="#FF7A7A",side=1.0,size=56),buff=0.5), r"a birthday for every file"),
                 B.Panel(picture("folder = folder"), r"when do two match?"),

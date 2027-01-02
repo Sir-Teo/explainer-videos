@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from explainer import storyboard as B
+from explainer import storyboard as SB
 from explainer.boards import picture
 from explainer.industry import draw as D
 from explainer.cs import pics as pix
@@ -24,11 +24,11 @@ class Confluence(WatchScene):
             "way, and get the same total. <bookmark mark='c'/> When a program is worked out step by step, and "
             "there are many steps to choose from, which kind of job is it?"
         ) as vo:
-            B.storyboard(self, vo, "abc", [
-                B.Panel(D.sneaker(3.0), r"shoes first, then socks?"),
-                B.Panel(B.row(B.people(1, color='#5AC8FA'), pix.over(*[pix.cells(('',), side=0.6) for _ in range(4)]), B.people(1, color='#FFD166'), buff=0.9), r"one from the top, one from below"),
-                B.Panel(B.row(B.say_(r'38', '#5AC8FA', 150), B.say_(r'='), B.say_(r'38', '#FFD166', 150), buff=0.6), r"the same total"),
-                B.Panel(picture("two_paths > ?"), r"does the order matter here?"),
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(D.sneaker(3.0), r"shoes first, then socks?"),
+                SB.Panel(SB.row(SB.people(1, color='#5AC8FA'), pix.over(*[pix.cells(('',), side=0.6) for _ in range(4)]), SB.people(1, color='#FFD166'), buff=0.9), r"one from the top, one from below"),
+                SB.Panel(SB.row(SB.say_(r'38', '#5AC8FA', 150), SB.say_(r'='), SB.say_(r'38', '#FFD166', 150), buff=0.6), r"the same total"),
+                SB.Panel(picture("two_paths > ?"), r"does the order matter here?"),
             ])
         self.clear_scene()
 
