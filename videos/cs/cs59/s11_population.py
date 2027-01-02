@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, bar_chart, load
 
@@ -69,11 +71,27 @@ def stacked(rows, whys, buff=0.22):
 class Population(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.rules()
         self.run()
         self.timing()
         self.power()
+
+    def way_in(self):
+        with self.voiceover(
+            "At a masked ball, about half the guests wear red and half wear blue. Which colour has more? "
+            "<bookmark mark='a'/> Nobody can count the room, and everybody has a terrible memory. <bookmark "
+            "mark='b'/> All they do is bump into each other, two at a time, and dance on. <bookmark mark='c'/> "
+            "Could every one of them still find out?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('mask', 2.0), B.people(6, h=1.0, cols=3, color='#FF7A7A'), B.say_(r'?'), B.people(6, h=1.0, cols=3, color='#5AC8FA'), buff=0.5), r"more red, or more blue?"),
+                B.Panel(picture("!clipboard"), r"nobody can count"),
+                B.Panel(B.row(B.people(1, h=2.2, color='#FF7A7A'), B.say_(r'+'), B.people(1, h=2.2, color='#5AC8FA'), buff=0.6), r"two at a time"),
+                B.Panel(B.row(B.people(8, h=1.0, cols=4), B.arrow(), B.pic('light_bulb', 2.0), buff=0.6), r"can everyone find out?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Population protocols", r"What can a crowd of anonymous, \ forgetful agents "

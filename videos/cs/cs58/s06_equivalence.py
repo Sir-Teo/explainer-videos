@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -79,12 +81,29 @@ def trace_tex(ts) -> str:
 class Equivalence(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.contexts()
         self.game()
         self.coinduction()
         self.vending()
         self.applicative()
         self.logical()
+
+    def way_in(self):
+        with self.voiceover(
+            "The king is ill, and an actor must take his place. <bookmark mark='a'/> A minister asks a question, "
+            "and the actor answers as the king would. That isn't enough. <bookmark mark='b'/> There will be "
+            "another question, and another. <bookmark mark='c'/> You can't rehearse every conversation. But you "
+            "can make sure of one exchange: whatever they ask now, answer well, and be just as safe for what "
+            "comes next."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("crown > mask"), r"an actor plays the king"),
+                B.Panel(picture("speech > crown"), r"one good answer"),
+                B.Panel(picture("speech*6 > crown"), r"and another, and another"),
+                B.Panel(B.row(B.pic('speech', 2.0), B.arrow(), B.pic('shield_check', 2.0), B.arrow(), B.pic('repeat', 2.0), buff=0.5), r"answer well, and stay safe"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"When are two programs the same?", r"Can we prove it without trying every context?", lit=(1981, 1990), extra=((1981, r"Park: \ bisimulation"),
@@ -287,14 +306,15 @@ class Equivalence(WatchScene):
         if lat.get_right()[0] > 6.85:
             lat.shift(LEFT * (lat.get_right()[0] - 6.85))
         with self.voiceover(
-            "The definition is David Park's, from nineteen eighty-one, refining Robin Milner's work on CCS. "
-            "<bookmark mark='a'/> A relation is a bisimulation if, whenever p is related to q, every move of p is "
-            "matched by a move of q with the same action, into related states, and the other way round. <bookmark "
-            "mark='b'/> Write F of R for the pairs whose moves match into R. <bookmark mark='c'/> Bisimilarity is "
-            "the union of all bisimulations, <bookmark mark='d'/> the greatest fixed point of F, by Knaster and "
-            "Tarski. <bookmark mark='e'/> Chapter three climbed to least fixed points from below; this one is "
-            "reached from above. <bookmark mark='f'/> Its proof principle is coinduction: exhibit one relation, "
-            "and check one step."
+            
+            "The definition is David Park's, from nineteen eighty-one, building on Robin Milner's work. <bookmark "
+            "mark='a'/> A relation is a bisimulation if, whenever p is related to q, every move of p is matched "
+            "by the same move of q, into related states, and the other way round. <bookmark mark='b'/> Write F of "
+            "R for the pairs whose moves match into R. <bookmark mark='c'/> Two machines are bisimilar if any "
+            "such relation links them. <bookmark mark='d'/> Gather them all up, and you get the greatest fixed "
+            "point of F. <bookmark mark='e'/> For recursion we climbed to the least fixed point from below. This "
+            "one is reached from above. <bookmark mark='f'/> That gives a way to prove things, called "
+            "coinduction: show one relation, and check one step."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

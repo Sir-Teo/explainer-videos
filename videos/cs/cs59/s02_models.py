@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, mono
 
@@ -25,11 +27,28 @@ def cross(at, color=NO, s=0.14):
 class Models(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.timing()
         self.media()
         self.faults()
         self.consensus()
         self.local()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your penfriend hasn't written for a month. Perhaps they're busy. Perhaps the letter is lying in a "
+            "ditch. <bookmark mark='a'/> If the post never failed, silence would tell you something. <bookmark "
+            "mark='b'/> It does fail, so silence tells you nothing. <bookmark mark='c'/> Before we ask what a "
+            "group of computers can do together, somebody has to say how bad the post is, and how bad the "
+            "friends."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope > ?"), r"no letter for a month"),
+                B.Panel(picture("calendar > envelope"), r"good post: silence means something"),
+                B.Panel(picture("hourglass > ?"), r"bad post: it means nothing"),
+                B.Panel(B.row(B.pic('envelope', 2.0), B.say_(r'?'), B.people(4, h=1.4, cols=2), B.say_(r'?'), buff=0.5), r"how bad is the post? the friends?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Models and faults", r"What exactly may a distributed system assume?", lit=(1982, 2000), extra=((1982, r"Lamport, \ Shostak and Pease: \ Byzantine generals"),
@@ -80,15 +99,15 @@ class Models(WatchScene):
                              r"bounds that hold only eventually, \ the world Raft lives in", 12.4, font_size=19,
                              color=GREY_A).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "A model fixes three things: how time behaves, how processes talk, and how they may fail. Start with "
-            "time. <bookmark mark='a'/> In a synchronous system the processes move in lockstep rounds. In each "
-            "round every process sends its messages, every message arrives before the round ends, and then each "
-            "process computes. So if an expected message does not arrive, its sender has certainly failed. "
-            "<bookmark mark='b'/> In an asynchronous system there is no bound on how long a message takes or how "
-            "fast a process runs. <bookmark mark='c'/> A message that has not arrived may still be on its way, so "
-            "no process can ever tell a slow neighbour from a dead one, which is the root of Part 38's FLP theorem. "
-            "<bookmark mark='d'/> Real networks sit in between: Dwork, Lynch and Stockmeyer's partial synchrony, "
-            "where bounds hold only eventually, is where Raft lives."
+            
+            "A model settles three things: time, talk and trouble. Start with time. <bookmark mark='a'/> In a "
+            "synchronous system everybody moves in step. In each round every process sends its messages, they all "
+            "arrive before the round ends, and then each one computes. So if a message you expected isn't there, "
+            "its sender has certainly failed. <bookmark mark='b'/> In an asynchronous system nobody knows how "
+            "long a message takes, or how fast a process runs. <bookmark mark='c'/> A missing message may still "
+            "be on its way, and you can never tell a slow neighbour from a dead one. <bookmark mark='d'/> Real "
+            "networks sit in between. Most of the time the post is good, and nobody can say when it will be bad. "
+            "That is called partial synchrony, and it is where Raft lives."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sync), FadeIn(bounds), FadeIn(rlab), FadeIn(tl[0]))
             vo.wait_until("a")
@@ -343,15 +362,14 @@ class Models(WatchScene):
                           r"coloured", 12.4, font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "One more pair of models measures something else: not fault tolerance, but distance. "
-            "<bookmark mark='a'/> In the LOCAL model the network itself is the input. There are no faults, every "
-            "node has a unique identifier, and in each synchronous round every node may send a message of any "
-            "size to each neighbour. The only cost is the number of rounds. <bookmark mark='b'/> In each round, "
-            "information moves one hop. <bookmark mark='c'/> The CONGEST model is the same, except that a message "
-            "may carry only about log n bits, a few identifiers, so bandwidth matters too. <bookmark mark='d'/> "
-            "In LOCAL, every problem can be solved in as many rounds as the network's diameter: gather the whole "
-            "graph and compute. The interesting question is what can be done in far fewer, and the next two "
-            "chapters answer it for colouring a ring. David Peleg's book of 2000 fixed these names."
+            
+            "One more pair of models measures something else: distance. <bookmark mark='a'/> In the LOCAL model "
+            "nothing fails. Every node has its own number, and in each round it may send a message of any size to "
+            "each neighbour. The only cost is the number of rounds. <bookmark mark='b'/> In each round, news "
+            "travels one hop. <bookmark mark='c'/> The CONGEST model is the same, except that a message may carry "
+            "only a few numbers, about log n bits. So bandwidth matters too. <bookmark mark='d'/> In LOCAL you "
+            "can always wait until the whole network has been gathered in one place, and then compute. That takes "
+            "as many rounds as the network is wide. The interesting question is what can be done in far fewer."
         ) as vo:
             self.play(FadeIn(head), Create(links), FadeIn(nodes), FadeIn(vlab))
             vo.wait_until("a")

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table
 
@@ -39,10 +41,27 @@ def vs(v, s, color=WHITE):
 class Shared(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.registers()
         self.snapshot()
         self.ladder()
         self.regproof()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's one slice of cake left, and a whiteboard on the fridge. <bookmark mark='a'/> Nobody has "
+            "written mine, so you write it. But your flatmate looked when you did, and is writing too. <bookmark "
+            "mark='b'/> Whatever system of notes you try, there's always an unlucky moment like that. <bookmark "
+            "mark='c'/> Now hang up a single key instead. Only one hand can take it. Why is a key so much "
+            "stronger than a note?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(VGroup(Polygon([-1.3, -0.7, 0], [1.3, -0.7, 0], [1.3, 0.5, 0], [-1.3, 0.1, 0], color='#E8C39E', fill_opacity=1, stroke_width=0), Line([-1.3, -0.25, 0], [1.3, -0.05, 0], color='#FF7A9A', stroke_width=12), Dot([0.6, 0.75, 0], radius=0.26, color='#FF5A6E')), B.people(1, h=2.0, color='#5AC8FA'), B.people(1, h=2.0, color='#FFD166'), buff=0.6), r"one slice, two flatmates"),
+                B.Panel(B.row(B.bubble(r'mine!', '#5AC8FA', 64), B.bubble(r'mine!', '#FFD166', 64), buff=0.9), r"both looked, both wrote"),
+                B.Panel(B.crossed(B.bubble(r'mine!', '#FFD166', 80)), r"notes always have an unlucky moment"),
+                B.Panel(picture("key > hand"), r"only one hand can take it"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Shared memory and the consensus hierarchy", r"Which shared objects let $n$ "
@@ -154,15 +173,16 @@ class Shared(WatchScene):
         def write2():
             self.play(Transform(regs[1], new2), Flash(regs[1], color=LAM), run_time=0.7)
         with self.voiceover(
+            
             "Reading many registers at once is harder than it looks. <bookmark mark='a'/> A snapshot object lets "
-            "each process update its own register, and scan all of them as if at one instant. Can we build it from "
-            "registers? <bookmark mark='b'/> Collect: read the registers one by one. <bookmark mark='c'/> Meanwhile "
-            "process two writes, and a second collect differs. <bookmark mark='d'/> Collect again. Two equal "
-            "collects in a row mean nothing changed in between, so that collect is a true snapshot. "
-            "<bookmark mark='e'/> But busy writers could make a scanner retry for ever. The fix, by Afek, Attiya, "
-            "Dolev, Gafni, Merritt and Shavit in 1993: every update first takes a scan and stores it beside its "
-            "value. A scanner that sees one process move twice borrows that process's scan, taken entirely during "
-            "its own. After at most n plus one collects someone has moved twice, so every scan is wait-free."
+            "each process update its own register, and scan all of them as if in one instant. Can we build it "
+            "from registers? <bookmark mark='b'/> Collect: read the registers one by one. <bookmark mark='c'/> "
+            "Meanwhile process two writes, and a second collect differs. <bookmark mark='d'/> Collect again. If "
+            "two collects in a row are equal, nothing changed in between, and you have a true snapshot. <bookmark "
+            "mark='e'/> But busy writers could make you retry for ever. In 1993 six researchers found the fix. "
+            "Every writer first takes a scan of its own, and leaves it beside its value. If you see one process "
+            "move twice, borrow its scan, which was taken entirely during yours. After at most n plus one "
+            "collects someone has moved twice, so nobody ever waits."
         ) as vo:
             self.play(FadeIn(head), FadeIn(regs), FadeIn(rn), FadeIn(wn))
             vo.wait_until("a")
@@ -279,15 +299,15 @@ class Shared(WatchScene):
         concl = label(r"registers: \ consensus number 1", font_size=22, color=HEAD).to_edge(DOWN, buff=0.3).set_x(
             -3.7)
         with self.voiceover(
-            "Why can registers not do it for even two processes? Part 33 sketched the argument; here are its "
-            "cases. <bookmark mark='a'/> Every run of a wait-free protocol is finite, so following bivalent "
-            "configurations we reach a critical one: bivalent, but p's next step makes it zero-valent and q's next "
-            "step makes it one-valent. <bookmark mark='b'/> If p's step is a read, it changes only p. After q's "
-            "step, the two configurations differ only inside p. A read by q is the same with roles swapped. "
-            "<bookmark mark='c'/> If they write different registers, the steps commute, and the order cannot "
-            "matter. <bookmark mark='d'/> If they write the same register, q's write hides p's. "
-            "<bookmark mark='e'/> Either way q, running alone, sees the same memory and its own same state. It must "
-            "decide, and decides alike, though one side was zero-valent and the other one-valent."
+            
+            "Why can't registers do it, even for two processes? It is the note on the fridge. <bookmark "
+            "mark='a'/> Every run must end, so there is a last undecided moment. If p moves next, the answer will "
+            "be zero. If q moves next, it will be one. <bookmark mark='b'/> Suppose p's step is a read. Reading "
+            "changes nothing that q can see. The same goes for a read by q, with the roles swapped. <bookmark "
+            "mark='c'/> Suppose they write different registers. Then the order can't matter. <bookmark mark='d'/> "
+            "Suppose they write the same one. Then q's write hides p's. <bookmark mark='e'/> In every case q, "
+            "running alone, sees the same memory whether p moved or not. It must decide, and it decides the same, "
+            "though one side was bound for zero and the other for one."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

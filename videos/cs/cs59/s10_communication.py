@@ -3,6 +3,9 @@ from __future__ import annotations
 import math
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, tag_box
 
@@ -58,12 +61,29 @@ def stacked(rows, whys, buff=0.22):
 class Communication(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.count()
         self.bound()
         self.proof()
         self.linear()
         self.worst()
         self.randomness()
+
+    def way_in(self):
+        with self.voiceover(
+            "Ten friends want to fix a date for dinner. <bookmark mark='a'/> If everybody rings everybody, that's "
+            "forty-five calls. With twenty friends it's a hundred and ninety. <bookmark mark='b'/> So let one "
+            "person ring the other nine, and it's done in nine calls. <bookmark mark='c'/> Lovely, unless that "
+            "one person gets it wrong, or tells some of you Friday and the rest Saturday. What does it cost to be "
+            "safe?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p10 > calendar"), r"ten friends, one date"),
+                B.Panel(B.row(B.say_(r'45', '#FFD166', 130), B.arrow(), B.say_(r'190', '#FF7A7A', 130), buff=0.7), r"everybody rings everybody"),
+                B.Panel(B.row(B.people(1, h=2.0, color='#4CD98A'), D.phone(1.7), B.arrow(), B.people(9, h=0.8, cols=3), buff=0.5), r"one person rings the rest"),
+                B.Panel(B.row(B.bubble(r'Friday', '#5AC8FA', 60), B.say_(r'?'), B.bubble(r'Saturday', '#FF7A7A', 60), buff=0.6), r"what if that one is wrong?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"The cost of agreement", r"How many messages must agreement cost?", lit=(1985, 1999, 2019), extra=((1985, r"Dolev and Reischuk: \ $\Omega(n^2)$"), (1999, r"PBFT"),
@@ -455,17 +475,17 @@ class Communication(WatchScene):
                           r"$f + 1$", 12.4, font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "The bound is for deterministic protocols. What does randomness buy? <bookmark mark='a'/> Choose a "
-            "small random committee, let it agree among itself, and have it tell everyone: c squared plus c times "
-            "n messages. <bookmark mark='b'/> If under a third of all processes are faulty, a random committee is "
-            "half faulty only with probability exponentially small in its size, <bookmark mark='c'/> so a "
-            "committee of logarithmic size will do, <bookmark mark='d'/> and the cost falls to about n log n. "
-            "<bookmark mark='e'/> The catch is an adaptive adversary, who corrupts the committee once it is "
-            "known. Algorand, by Jing Chen and Silvio Micali, lets members select themselves secretly and speak "
-            "only once. <bookmark mark='f'/> But against an adversary who can also erase messages already sent, "
-            "Abraham and colleagues showed that even randomized protocols need f squared. <bookmark mark='g'/> "
-            "Randomness also buys time: Pesech Feldman and Silvio Micali reached a constant expected number of "
-            "rounds."
+            
+            "That bound is for protocols that never toss a coin. What does chance buy? <bookmark mark='a'/> "
+            "Choose a small random committee, let it agree among itself, and have it tell everyone: c squared "
+            "plus c times n messages. <bookmark mark='b'/> If under a third of all processes are faulty, a random "
+            "committee is very unlikely to be half faulty, and the chance shrinks exponentially as it grows. "
+            "<bookmark mark='c'/> So a committee of logarithmic size will do, <bookmark mark='d'/> and the cost "
+            "falls to about n log n. <bookmark mark='e'/> The catch is an enemy who waits, sees who is on the "
+            "committee, and corrupts them. In Algorand, by Jing Chen and Silvio Micali, members are chosen in "
+            "secret and speak only once. <bookmark mark='f'/> But if the enemy can also erase messages already "
+            "sent, even randomized protocols need f squared. <bookmark mark='g'/> Chance also buys time: Pesech "
+            "Feldman and Micali needed only a constant number of rounds, on average."
         ) as vo:
             self.play(FadeIn(head), FadeIn(dots))
             vo.wait_until("a")

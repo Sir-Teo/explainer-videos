@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, module_box, tag_box
 
@@ -51,11 +54,28 @@ def pe_value(node, c):
 class Spatial(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.time_space()
         self.tokens()
         self.mapping()
         self.pipeline()
         self.fpga()
+
+    def way_in(self):
+        with self.voiceover(
+            "A paper plane takes eight folds. You could do all eight yourself, and look at the instructions "
+            "before each one. <bookmark mark='a'/> Or sit eight friends in a row, and give each of them one fold. "
+            "<bookmark mark='b'/> The first plane takes just as long. After that, a plane comes off the end at "
+            "every fold. <bookmark mark='c'/> And nobody needs the instructions any more. Could a program sit in "
+            "a row like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('clipboard', 2.2), B.people(1, h=2.0), VGroup(Polygon([-1, 0.1, 0], [1.1, 0.55, 0], [-0.35, -0.25, 0], color='#FFFFFF', fill_opacity=1, stroke_width=0), Polygon([-0.35, -0.25, 0], [1.1, 0.55, 0], [-0.15, -0.75, 0], color='#AAB6C6', fill_opacity=1, stroke_width=0)).scale(1.0), buff=0.6), r"eight folds, one person"),
+                B.Panel(B.people(8, h=1.5, cols=8, color='#5AC8FA'), r"or one fold each"),
+                B.Panel(B.row(B.people(5, h=1.1, cols=5, color='#5AC8FA'), B.arrow(), B.many(lambda k: VGroup(Polygon([-1, 0.1, 0], [1.1, 0.55, 0], [-0.35, -0.25, 0], color='#FFFFFF', fill_opacity=1, stroke_width=0), Polygon([-0.35, -0.25, 0], [1.1, 0.55, 0], [-0.15, -0.75, 0], color='#AAB6C6', fill_opacity=1, stroke_width=0)).scale(0.55), 3, 3), buff=0.5), r"a plane at every fold"),
+                B.Panel(picture("code_page > ?"), r"could a program do that?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Spatial machines: \ dataflow, \ CGRAs and FPGAs", r"What if the program were laid out in space, \ not in time?", lit=(1975, 1985, 2014), extra=((1975, r"Dennis and Misunas: \ a dataflow processor"),
@@ -243,14 +263,14 @@ class Spatial(WatchScene):
                           r"so one element only passes a value on", 12.0, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Between the processor and fixed hardware sits the coarse-grained reconfigurable array, or CGRA. "
-            "<bookmark mark='a'/> It is a grid of small processing elements, each a word-wide arithmetic unit, a "
-            "register and a switch, wired to its neighbours. A configuration tells each one what to do, once, before "
-            "the data starts. <bookmark mark='b'/> To run the loop, a compiler places each node of the graph on an "
-            "element. <bookmark mark='c'/> Then it routes each edge along the wires between neighbours. "
-            "<bookmark mark='d'/> There is a catch: the two paths into the adder must take the same number of "
-            "cycles, so one element does nothing but pass a value on. Placement and routing are hard search "
-            "problems."
+            
+            "Between a processor and fixed hardware there is something halfway, called a CGRA. <bookmark "
+            "mark='a'/> It is a grid of small units. Each can do arithmetic, hold a number, and pass it to a "
+            "neighbour. Each is told its job once, before the data starts. <bookmark mark='b'/> To run the loop, "
+            "a compiler gives each step of the calculation to one unit. <bookmark mark='c'/> Then it finds a path "
+            "between neighbours for every value that must travel. <bookmark mark='d'/> There is a catch. Two "
+            "numbers that meet must arrive at the same tick, so one unit here does nothing but hold a value back. "
+            "Finding a good layout is a hard search problem."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(n) for n in nodes.values()], Create(arrows), FadeIn(gl))
             vo.wait_until("a")
@@ -371,14 +391,15 @@ class Spatial(WatchScene):
                             r"same logic, \ and several times slower \ (Kuon and Rose, \ 2007)", 5.3, font_size=18,
                             color=NO).next_to(key, DOWN, buff=0.25).align_to(key, LEFT)
         with self.voiceover(
-            "The most flexible spatial machine is the FPGA. <bookmark mark='a'/> Its building block is Part 3's "
-            "lookup table: sixteen bits of memory and a selector. Four input bits choose one of the sixteen "
-            "entries, so the table computes any function of four inputs. Here, parity. <bookmark mark='b'/> Load "
-            "different bits, and the same table computes something else, say, whether at least two inputs are "
-            "set. <bookmark mark='c'/> An FPGA is a sea of these tables, each beside a flip-flop of Part 5, with "
-            "programmable wires between them, and columns of hard multipliers and memories. "
-            "<bookmark mark='d'/> The flexibility has a price. Ian Kuon and Jonathan Rose measured it in 2007: the "
-            "same logic took around thirty-five times the area of a custom chip, and ran several times slower."
+            
+            "The most flexible spatial machine is the FPGA. <bookmark mark='a'/> It is made of lookup tables: "
+            "sixteen bits of memory, and a selector. Four input bits pick one of the sixteen entries, so a table "
+            "can compute any function of four inputs. Here, parity. <bookmark mark='b'/> Load different bits, and "
+            "the same table computes something else, such as whether at least two inputs are on. <bookmark "
+            "mark='c'/> An FPGA is a sea of these tables, each beside a flip-flop, with wires you can program in "
+            "between, and columns of ready-made multipliers and memories. <bookmark mark='d'/> The freedom has a "
+            "price. In 2007 Ian Kuon and Jonathan Rose measured it. The same logic took around thirty-five times "
+            "the area of a custom chip, and ran several times slower."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

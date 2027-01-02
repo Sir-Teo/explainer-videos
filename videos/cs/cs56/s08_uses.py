@@ -3,6 +3,9 @@ from __future__ import annotations
 import math
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
 
@@ -76,11 +79,28 @@ def block(w, txt, col, h=0.42, size=17):
 class Uses(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.walk()
         self.hitting()
         self.savings()
         self.codes()
         self.decoding()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have to check a huge warehouse by opening boxes at random. <bookmark mark='a'/> To be fair, each "
+            "box should be a fresh random choice, and that means a long walk every time. <bookmark mark='b'/> You "
+            "could just open the next box along. That's quick, but neighbours are alike, and you might miss the "
+            "bad corner. <bookmark mark='c'/> What if the aisles were so well mixed that a short step was almost "
+            "as good as a long walk?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.warehouse(4.2), B.people(1, h=1.8, color='#FFD166'), buff=0.8), r"open boxes at random"),
+                B.Panel(picture("dice > sneaker > carton"), r"every time, a long walk"),
+                B.Panel(picture("carton*3"), r"next door: quick, but alike"),
+                B.Panel(picture("shuffle"), r"what if one step went anywhere?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Expanders at work", r"What can a graph that is impossible to cut do for us?", lit=(1981, 1996), extra=((1981, r"Tanner: \ codes on graphs"),

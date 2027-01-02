@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
 
@@ -66,12 +68,28 @@ def clouds(center, R=2.15, rc=0.42):
 class Zigzag(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.explicit()
         self.product()
         self.bound()
         self.measured()
         self.recursion()
         self.reingold()
+
+    def way_in(self):
+        with self.voiceover(
+            "You could plan a city by tossing coins for every street. It would work beautifully, and nobody could "
+            "ever find a house. <bookmark mark='a'/> The only map would be a list as big as the city. <bookmark "
+            "mark='b'/> In New York you need no list. You know that Forty-third Street comes after Forty-second. "
+            "<bookmark mark='c'/> A rule takes one line. Can a rule be as good as luck?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.coins(3, h=2.0), B.arrow(), B.city(4.6), buff=0.6), r"streets laid out by coin toss"),
+                B.Panel(picture("bookshelf > ?"), r"a map as big as the city"),
+                B.Panel(B.row(B.say_(r'42nd', '#5AC8FA', 110), B.arrow(), B.say_(r'43rd', '#4CD98A', 110), buff=0.7), r"a rule needs no list"),
+                B.Panel(picture("ruler vs dice"), r"can a rule match luck?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Explicit expanders: \ the zig-zag product", r"How do you build an expander you can describe in a few lines?", lit=(1973, 2005), extra=((1973, r"Margulis"),
@@ -121,13 +139,13 @@ class Zigzag(WatchScene):
         if hist.get_right()[0] > 6.85:
             hist.shift(LEFT * (hist.get_right()[0] - 6.85))
         with self.voiceover(
-            "Chapter five ended on a problem. <bookmark mark='a'/> Explicit means a short program that, given a "
-            "vertex as a string of bits and an edge label, returns the neighbour in time polynomial in the string's "
-            "length. <bookmark mark='b'/> The first family came from Grigory Margulis in 1973: the vertices are pairs"
-            " of numbers modulo m, and the neighbours come from a few fixed linear maps. <bookmark mark='c'/> His "
-            "proof gave no explicit constant; Ofer Gabber and Zvi Galil supplied one in 1981, and the Ramanujan "
-            "graphs of Lubotzky, Phillips and Sarnak rest on deep number theory. In 2000 Omer Reingold, Salil Vadhan "
-            "and Avi Wigderson found a construction with a proof a page long."
+            
+            "What would count as a rule? <bookmark mark='a'/> A short program. Give it a vertex, written as a "
+            "string of bits, and the label of an edge, and it returns the neighbour, in time polynomial in the "
+            "length of the string. That is what explicit means. <bookmark mark='b'/> The first family came from "
+            "Grigory Margulis in 1973. The vertices are pairs of numbers modulo m, and a few fixed linear maps "
+            "give the neighbours. <bookmark mark='c'/> Later families rest on deep number theory. Then in 2000 "
+            "Omer Reingold, Salil Vadhan and Avi Wigderson found a construction with a proof a page long."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -458,14 +476,16 @@ class Zigzag(WatchScene):
         hist = label(r"random walks: \ logarithmic memory, \ but coins \ (Aleliunas et al., \ 1979)",
                      font_size=18, color=GREY_B).next_to(mem, UP, buff=0.2)
         with self.voiceover(
-            "It paid off in 2005. <bookmark mark='a'/> In an undirected graph, is t reachable from s? Breadth-first "
-            "search remembers every vertex it has seen. A random walk needs only logarithmic memory, as Aleliunas and"
-            " coauthors showed in 1979, but it needs coins. <bookmark mark='b'/> Omer Reingold removed them: repeat a"
-            " round of zig-zag with a small fixed expander and a few squarings. <bookmark mark='c'/> Each round keeps"
-            " the degree constant and at least doubles the spectral gap, until it is a constant. A connected graph "
-            "starts with a gap of at least one over a polynomial in N, so logarithmically many rounds make every "
-            "component an expander, of diameter order log N. <bookmark mark='d'/> Then try every walk of that length "
-            "from s: a list of constant-size labels, in logarithmic memory. Symmetric logspace equals logspace."
+            
+            "It paid off in 2005, on a puzzle about mazes. <bookmark mark='a'/> Can you get from s to t? "
+            "Searching the usual way means remembering every place you've been. Wandering at random needs hardly "
+            "any memory, as was shown in 1979, but it needs coins. <bookmark mark='b'/> Omer Reingold removed the "
+            "coins. Take the maze and improve it in rounds: a zig-zag with a small fixed expander, then a few "
+            "squarings. <bookmark mark='c'/> Each round keeps the degree constant and at least doubles the "
+            "spectral gap, until the gap is a constant. The starting gap is at least one over a polynomial in N, "
+            "so about log N rounds turn every connected piece into an expander, where everything is about log N "
+            "steps away. <bookmark mark='d'/> Then try every walk of that length from s. Each is a short list of "
+            "labels, so the memory stays tiny. That is the theorem: symmetric logspace equals logspace."
         ) as vo:
             self.play(FadeIn(head), Create(g0[0]), FadeIn(g0[1]), FadeIn(sl), FadeIn(tl), FadeIn(cap0))
             vo.wait_until("a")

@@ -3,6 +3,9 @@ from __future__ import annotations
 import hashlib
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -48,11 +51,27 @@ def sha_prefix(s: str, n=10) -> str:
 class Auth(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.entropy()
         self.guessing()
         self.storage()
         self.passkeys()
         self.lowe()
+
+    def way_in(self):
+        with self.voiceover(
+            "The phone rings, from a number you don't know. It's me, says a voice. I've lost my phone, and I need "
+            "some money. <bookmark mark='a'/> Is it really your sister? <bookmark mark='b'/> You could ask for a "
+            "secret that only she knows. <bookmark mark='c'/> But if it isn't her, the liar will be ready for "
+            "that question next time. How can anyone prove who they are, without giving the proof away?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.desk_phone(2.6), B.bubble(r"it's me", size=60), buff=0.7), r"an unknown number"),
+                B.Panel(picture("p1 > ?"), r"is it really your sister?"),
+                B.Panel(B.row(B.people(1, h=2.4), B.bubble(r"our first cat's name?", size=50), buff=0.6), r"ask for a secret"),
+                B.Panel(picture("mask > house_key"), r"don't give the proof away"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Who are you? \ Authentication", r"How can a machine tell that it is really you?", lit=(1978, 1995, 2019), extra=((1978, r"Needham--Schroeder"), (1995, r"Lowe's attack"),
@@ -333,14 +352,16 @@ class Auth(WatchScene):
         fixm2.next_to(notes[2], DOWN, buff=0.15).align_to(notes[2], LEFT)
         fixm.move_to(fixm2, aligned_edge=LEFT)
         with self.voiceover(
-            "Across a network, logging in is a protocol. <bookmark mark='a'/> In 1978 Roger Needham and Michael "
-            "Schroeder proposed this one: Alice sends Bob a nonce and her name, sealed for Bob; he returns her nonce "
-            "with one of his own; she returns his. <bookmark mark='b'/> In 1995 Gavin Lowe ran it through a model "
-            "checker. Alice opens an honest session with the intruder, who re-seals her message for Bob. Bob's reply "
-            "is sealed for Alice, so the intruder forwards it unread, and Alice returns Bob's nonce, to the intruder. "
-            "<bookmark mark='c'/> Bob believes he is talking to Alice, and the intruder holds his secret. <bookmark "
-            "mark='d'/> Our checker from Part 54 finds the same attack among nineteen states. <bookmark mark='e'/> "
-            "Lowe's fix is a single name: Bob puts his own in the reply, and no attack remains."
+            
+            "Across a network, logging in is a conversation. <bookmark mark='a'/> Here is one from 1978, by Roger "
+            "Needham and Michael Schroeder. Alice picks a random number, and sends it with her name, sealed so "
+            "that only Bob can open it. Bob returns her number with one of his own. She returns his. <bookmark "
+            "mark='b'/> In 1995 Gavin Lowe ran it through a model checker. Suppose Alice talks honestly to an "
+            "intruder. The intruder seals her message again, this time for Bob. Bob's reply is sealed for Alice, "
+            "so the intruder passes it on unread, and Alice sends Bob's number back, to the intruder. <bookmark "
+            "mark='c'/> Bob believes he is talking to Alice, and the intruder holds his secret. <bookmark "
+            "mark='d'/> Our own checker finds the same attack among nineteen states. <bookmark mark='e'/> Lowe's "
+            "repair is one name. Bob puts his own in the reply, and no attack remains."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ln), FadeIn(key))
             vo.wait_until("a")

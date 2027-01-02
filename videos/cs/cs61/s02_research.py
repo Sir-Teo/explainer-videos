@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as SB
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, share_said
 
@@ -52,10 +54,27 @@ B = load("bias")
 class Research(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.question()
         self.evidence()
         self.shape()
         self.ours()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your horoscope says that something will surprise you this week. It's never wrong. <bookmark "
+            "mark='a'/> The bus timetable says twelve minutes past eight. It's wrong all the time. <bookmark "
+            "mark='b'/> And yet you throw away the horoscope and keep the timetable. <bookmark mark='c'/> The "
+            "timetable says something that could turn out to be false, and that is why it's some use. What would "
+            "a whole science look like, if it only ever asked questions like that?"
+        ) as vo:
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("crystal + star"), r"never wrong"),
+                SB.Panel(SB.row(SB.pic('bus', 2.0), SB.say_(r'8:12', '#FFD166', 120), buff=0.8), r"wrong all the time"),
+                SB.Panel(picture("!crystal + calendar"), r"which one do you keep?"),
+                SB.Panel(SB.row(SB.bubble(r'this could be false', '#4CD98A', 60)), r"that is why it's some use"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"What research is", r"What turns a question into a result?", lit=(1934, 1991), extra=((1934, r"Popper: \ falsifiability"), (1954, r"Journal of the ACM"),
@@ -95,16 +114,15 @@ class Research(WatchScene):
         pop = wrapped_label(r"Popper \ (1934): \ a claim is scientific if some observation could refute it", 12.4,
                             font_size=19, color=GREY_A).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Research begins with a question, but not just any question. <bookmark mark='a'/> Does the environment "
-            "affect speed? As asked, no experiment could ever say no. <bookmark mark='b'/> Sharpen it: which "
-            "variable, which program, which machine, and compared with what. Now the answer could come out either "
-            "way, and that is what makes it worth asking. <bookmark mark='c'/> A sharp question becomes a "
-            "hypothesis; the hypothesis makes a prediction; and a test checks the prediction. "
-            "<bookmark mark='d'/> If the test could have refuted it and did not, the hypothesis survives, for now. "
-            "If it is refuted, you have learned something, and you come back with a better one. In 1934 the "
-            "philosopher Karl Popper made this the mark of a scientific claim: that some observation could prove "
-            "it wrong. A question whose answer you already know is not research, and neither is a claim that no "
-            "result could ever contradict."
+            
+            "Research begins with a question that could go either way. <bookmark mark='a'/> Does the environment "
+            "affect speed? Asked like that, no experiment could ever say no. <bookmark mark='b'/> So sharpen it. "
+            "Which variable, which program, which machine, and compared with what? Now the answer might be yes or "
+            "no, and that is what makes it worth asking. <bookmark mark='c'/> A sharp question leads to a guess, "
+            "called a hypothesis. The guess predicts something, and a test checks the prediction. <bookmark "
+            "mark='d'/> If the test could have sunk the guess and didn't, it survives, for now. If it sinks, you "
+            "have learned something, and you come back with a better one. In 1934 the philosopher Karl Popper "
+            "made this the mark of a scientific claim: something you could see might prove it wrong."
         ) as vo:
             self.play(FadeIn(head), FadeIn(vague))
             vo.wait_until("a")
@@ -149,16 +167,15 @@ class Research(WatchScene):
                              r"works; \ what a paper claims decides which evidence it owes", 12.4, font_size=20,
                              color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Computer science answers questions with three kinds of evidence. <bookmark mark='a'/> The first is "
-            "proof: a chain of steps from accepted axioms, like Turing's proof in 1936 that no program decides "
-            "halting, from Part 25. A reader checks every step, or, since Part 54, a proof assistant does. "
-            "<bookmark mark='b'/> The second is experiment: a controlled comparison, repeated, like the "
-            "measurement-bias study at the heart of this part. It is checked when someone else runs it again and "
-            "gets the same answer. <bookmark mark='c'/> The third is construction: build the thing and show that "
-            "it works, like Dennis Ritchie and Ken Thompson's 1974 paper on Unix, the system behind Part 31. It "
-            "is checked when others use it and it holds up. <bookmark mark='d'/> Most papers mix the three: a "
-            "system built, measured, and a theorem about why it works. What a paper claims decides which evidence "
-            "it owes."
+            
+            "Computer science has three ways to answer a question. <bookmark mark='a'/> The first is proof: a "
+            "chain of steps from things everyone accepts. That is how Turing showed in 1936 that no program can "
+            "decide halting. A reader checks every step, or a proof assistant does. <bookmark mark='b'/> The "
+            "second is experiment: a fair comparison, repeated. It is checked when somebody else runs it again "
+            "and gets the same answer. <bookmark mark='c'/> The third is construction. Build the thing, and show "
+            "that it works, as Dennis Ritchie and Ken Thompson did with Unix. It is checked when other people use "
+            "it, and it holds up. <bookmark mark='d'/> Most papers mix the three. They build a system, measure "
+            "it, and prove something about why it works. What a paper claims decides which evidence it owes."
         ) as vo:
             self.play(FadeIn(head))
             for mk, col in zip("abc", cols):
@@ -202,16 +219,15 @@ class Research(WatchScene):
                              r"found", 4.2, font_size=18, color=HEAD)
         abst.next_to(VGroup(qs[0], side[0]), UP, buff=0.4).align_to(qs, LEFT)
         with self.voiceover(
-            "Results travel as papers, and papers have a shape. <bookmark mark='a'/> A title and authors; an "
-            "abstract; an introduction; background; the idea or design; the evaluation, or the proofs; related "
-            "work; a conclusion; and references. The order varies by field, but the parts recur. "
-            "<bookmark mark='b'/> The abstract tells the whole story in about four sentences: the context, the "
-            "problem, what we did, and what we found. <bookmark mark='c'/> Each remaining part answers one of the "
-            "three questions every reader, and every reviewer, asks. Does it matter? That is the introduction's "
-            "job: the problem, why it matters, and a list of contributions. <bookmark mark='d'/> Is it right? "
-            "That is the evaluation or the proofs, with their limits stated. <bookmark mark='e'/> Is it new? That "
-            "is related work: what was already known, and exactly what this paper adds. Chapter six reads papers "
-            "with these questions in mind."
+            
+            "Results travel as papers, and papers have a shape. <bookmark mark='a'/> A title, an abstract, an "
+            "introduction; then the idea, and the evaluation or the proofs; then related work, a conclusion and "
+            "references. The order varies, but the parts come back. <bookmark mark='b'/> The abstract tells the "
+            "whole story in about four sentences: the background, the problem, what we did, and what we found. "
+            "<bookmark mark='c'/> The other parts answer the three questions that every reader asks. Does it "
+            "matter? That is the introduction's job. <bookmark mark='d'/> Is it right? That is for the evaluation "
+            "or the proofs, which must also say how far they reach. <bookmark mark='e'/> Is it new? That is "
+            "related work: what was known already, and exactly what this paper adds."
         ) as vo:
             self.play(FadeIn(head), FadeIn(pg[0]))
             vo.wait_until("a")

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, mono
 
@@ -29,10 +31,26 @@ HISTORY = [
 class Threats(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.triad()
         self.model()
         self.principles()
         self.asymmetry()
+
+    def way_in(self):
+        with self.voiceover(
+            "Is your bicycle safe in the hallway? <bookmark mark='a'/> From the rain, yes. <bookmark mark='b'/> "
+            "From a thief with a bolt cutter, no. <bookmark mark='c'/> From a little brother who borrows it "
+            "without asking, certainly not. The question had no answer until you said who you were worried about. "
+            "Computers are no different."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house_key > ?"), r"is your bicycle safe?"),
+                B.Panel(picture("umbrella + rain"), r"from the rain: yes"),
+                B.Panel(picture("snip > lock"), r"from a thief: no"),
+                B.Panel(B.row(B.people(1, h=2.6), B.people(1, color='#FFD166', h=1.7), buff=0.8), r"from your brother: no chance"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Threat models and principles", r"What are we defending, \ and against whom?", lit=(1975, 2024), extra=((1975, r"Saltzer \& Schroeder"), (1988, r"the Morris worm"),
@@ -136,15 +154,15 @@ class Threats(WatchScene):
             cells.add(VGroup(box, t, b))
         cells.arrange_in_grid(rows=4, cols=2, buff=(0.3, 0.18), flow_order="dr").next_to(head, DOWN, buff=0.3)
         with self.voiceover(
-            "Fifty years ago Jerome Saltzer and Michael Schroeder distilled the whole subject into a handful of "
-            "design principles, and they have barely aged. <bookmark mark='a'/> Keep the mechanism small enough to "
-            "inspect. Deny by default, and grant access deliberately. Check every access, every time, with no fast "
-            "path that skips the check. <bookmark mark='b'/> Do not rest security on keeping the design secret, an "
-            "idea older than them, from Kerckhoffs in the nineteenth century: assume the enemy knows the system. "
-            "Require more than one key for the most dangerous actions. <bookmark mark='c'/> Give each part only the "
-            "privileges it needs; share as little machinery as possible between users; and, above all, make it "
-            "usable, because a control people cannot live with is a control they will switch off. They listed two "
-            "more: raise the attacker's work factor, and record compromises when you cannot prevent them."
+            
+            "In 1975 Jerome Saltzer and Michael Schroeder wrote down a few rules for building safe systems. They "
+            "have barely aged. <bookmark mark='a'/> Keep the mechanism small enough to read. Say no by default, "
+            "and give access on purpose. Check every time, with no shortcut around the check. <bookmark "
+            "mark='b'/> Don't rely on a secret design. Assume the enemy has the plans, as Kerckhoffs advised in "
+            "the nineteenth century. For the most dangerous actions, ask for two keys. <bookmark mark='c'/> Give "
+            "each part only the rights it needs, and let users share as little machinery as possible. And make it "
+            "easy to use, because people switch off what they can't live with. They added two more: make attacks "
+            "expensive, and keep a record of the break-ins you couldn't stop."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -175,13 +193,14 @@ class Threats(WatchScene):
                              r"\ and the assumption that you have already been breached", 12.6, font_size=20,
                              color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "There is a deep asymmetry underneath all of this. <bookmark mark='a'/> The attacker needs to find one "
-            "way in. The defender must hold every layer at once, from the hardware to the supply chain, and a single "
-            "weak one is enough. <bookmark mark='b'/> That is why the practical answers are modest. Defence in "
-            "depth: many imperfect walls, so that breaching one does not win the game. A trusted computing base kept "
-            "as small as you can bear, because everything in it is a thing that must be right. And the working "
-            "assumption of modern security, that you have already been breached, so you also plan to detect it and "
-            "recover. The rest of this part walks the layers, one at a time, and shows each one leaking."
+            
+            "The two sides are not evenly matched. <bookmark mark='a'/> The attacker needs one way in. The "
+            "defender has to hold every layer at once, from the hardware to the supply chain, and one weak layer "
+            "is enough. <bookmark mark='b'/> So the practical answers are modest. Build many imperfect walls, so "
+            "that losing one doesn't lose the game. That is defence in depth. Keep the trusted computing base as "
+            "small as you can, because everything in it must be right. And assume somebody is already inside, so "
+            "you also plan to notice them and recover. Now we walk the layers one at a time, and watch each one "
+            "leak."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

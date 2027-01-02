@@ -3,6 +3,9 @@ from __future__ import annotations
 import math
 import re
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, LogPlot, grid_table, load,
                                    module_box, mono)
@@ -39,6 +42,7 @@ def lines(texts, color, size=17):
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pipeline()
         self.clock()
         self.trace()
@@ -46,6 +50,22 @@ class Job(WatchScene):
         self.tablesize()
         self.lanes()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a turnstile at the gate of a football ground. Each time somebody pushes through, it adds "
+            "one. <bookmark mark='a'/> It can't think, and it has no list of things to do. <bookmark mark='b'/> "
+            "Yet fifty thousand people can stream in, and the count is never behind. <bookmark mark='c'/> All "
+            "through this series we've counted the words in books with a program. Could we build a turnstile for "
+            "words instead?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("stadium > barrier"), r"each push adds one"),
+                B.Panel(picture("!brain"), r"it knows nothing else"),
+                B.Panel(B.row(B.people(24, h=0.7, cols=8), B.arrow(), B.say_(r'50,000', '#4CD98A', 100), buff=0.6), r"and it is never behind"),
+                B.Panel(B.row(D.book(2.0), B.arrow(), B.pic('barrier', 2.2), B.say_(r'?'), buff=0.5), r"a turnstile for words?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"The Job in hardware", r"What if the Job were a circuit?", lit=(1978, 2014), extra=((1978, r"Kung and Leiserson: \ systolic arrays"),

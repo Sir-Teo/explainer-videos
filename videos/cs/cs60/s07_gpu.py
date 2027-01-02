@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 from videos.cs.cs60.common import LogPlot, commas, say_dec, say_int
@@ -16,11 +18,28 @@ V100_BW = 900e9
 class Gpu(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.simt()
         self.tensor()
         self.amortize()
         self.wall()
         self.tiles()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a rowing eight, one person gives the order, and eight oars go in together. <bookmark mark='a'/> "
+            "One voice, eight strokes. That's cheap. <bookmark mark='b'/> But suppose half the crew has to do "
+            "something different. Then the others must stop and wait, because there's still only one voice. "
+            "<bookmark mark='c'/> So what kind of work would suit a boat with thousands of oars, and only a few "
+            "people shouting?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('megaphone', 1.9), B.people(8, h=1.3, cols=8), buff=0.6), r"one voice, eight rowers"),
+                B.Panel(B.row(B.pic('megaphone', 1.9), B.arrow(), B.say_(r'$\times 8$', '#4CD98A', 120), buff=0.7), r"one order, eight strokes"),
+                B.Panel(B.row(B.people(4, h=1.5, cols=4, color='#4CD98A'), B.people(4, h=1.5, cols=4, color='#39424E'), buff=0.4), r"half row, and half wait"),
+                B.Panel(B.row(B.pic('megaphone', 1.5), B.people(40, h=0.5, cols=10), B.say_(r'?'), buff=0.6), r"what work would suit it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"GPUs revisited", r"How did a graphics chip become a matrix machine?", lit=(2006, 2017), extra=((2006, r"CUDA"), (2017, r"Volta: \ tensor cores")), part=PART, said="Chapter six. GPUs revisited.")
@@ -56,13 +75,15 @@ class Gpu(WatchScene):
             return [lanes[i].animate.set_fill(color if i in which else BG, opacity=0.45 if i in which else 1)
                     for i in range(32)]
         with self.voiceover(
-            "Part 10 met the graphics processor's bargain: thousands of simple lanes instead of a few clever cores. "
-            "<bookmark mark='a'/> Threads run in warps of thirty-two that share one instruction stream. "
-            "<bookmark mark='b'/> One instruction is fetched and decoded, and thirty-two lanes each do a "
-            "multiply-add: chapter one's overhead, shared thirty-two ways. <bookmark mark='c'/> The price is "
-            "divergence. When the lanes disagree at a branch, the warp runs both paths, with some lanes switched off. "
-            "<bookmark mark='d'/> A matrix product never diverges: every lane does the same multiply-add on "
-            "different numbers. So in 2017 NVIDIA added hardware that does nothing else."
+            
+            "A graphics processor makes the rowing boat's bargain: thousands of simple lanes instead of a few "
+            "clever cores. <bookmark mark='a'/> Threads run in groups of thirty-two, called warps, and a warp "
+            "shares one stream of instructions. <bookmark mark='b'/> One instruction is fetched and decoded, and "
+            "thirty-two lanes each do a multiply-add. The overhead is shared thirty-two ways. <bookmark "
+            "mark='c'/> The price is called divergence. When the lanes disagree at a branch, the warp must run "
+            "both paths, with some lanes switched off. <bookmark mark='d'/> A matrix product never diverges. "
+            "Every lane does the same thing to different numbers. So in 2017 NVIDIA added hardware that does "
+            "nothing else."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lanes), FadeIn(nums), FadeIn(wl), FadeIn(side[0]))
             vo.wait_until("a")

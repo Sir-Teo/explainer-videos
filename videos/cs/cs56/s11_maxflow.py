@@ -3,6 +3,9 @@ from __future__ import annotations
 from collections import deque
 
 from explainer.ai.viz import grow_type
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart
 
@@ -166,12 +169,29 @@ def bfs_tree(n, edges, root):
 class Maxflow(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.lemma()
         self.rounds()
         self.barrier()
         self.cycles()
         self.history()
+
+    def way_in(self):
+        with self.voiceover(
+            "A storm is coming, and a whole town has to drive out tonight. <bookmark mark='a'/> Everyone takes "
+            "the shortest road, and it jams. <bookmark mark='b'/> So the radio warns people off the worst road. "
+            "Some turn to the others, a new one fills up, and the radio speaks again. <bookmark mark='c'/> Nobody "
+            "plans the whole thing. Yet after enough warnings, the cars are spread almost perfectly. Electricity "
+            "can run the same evacuation."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("storm > house*3"), r"everyone must leave tonight"),
+                B.Panel(picture("car*6"), r"the shortest road jams"),
+                B.Panel(picture("microphone > speaker > car"), r"avoid the worst road"),
+                B.Panel(B.row(*[VGroup(*[D.car(1.5) for _ in range(3)]).arrange(DOWN, buff=0.25) for _ in range(4)], buff=0.5), r"and the traffic spreads out"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"From electrical flows to max-flow", r"Can current find the maximum flow?", lit=(2011, 2022), extra=((2011, r"Christiano et al.: \ electrical flows"),
@@ -206,13 +226,13 @@ class Maxflow(WatchScene):
                        color=GREY_A).next_to(g, DOWN, buff=0.45)
         ill = note(r"illustrative network; \ flows computed", font_size=16).to_corner(DR, buff=0.25)
         with self.voiceover(
-            "Part 18 met maximum flow: push as much as possible from s to t without exceeding any edge's capacity, "
-            "and it solved the problem with augmenting paths. <bookmark mark='a'/> Here is a network with "
-            "capacities from one to four; its maximum flow is four. <bookmark mark='b'/> Electrical flow is "
-            "tempting, because one Laplacian solve, in nearly linear time, routes the whole value at once, spread "
-            "over every path. Give each edge resistance one over its capacity squared, so wide edges conduct well. "
-            "<bookmark mark='c'/> But current knows nothing of capacities. The edge from s to a has capacity two "
-            "and is asked to carry almost three: congestion one point four one."
+            
+            "Maximum flow asks for as much as possible from s to t, without overfilling any edge. <bookmark "
+            "mark='a'/> Here is a network with capacities from one to four. Its maximum flow is four. <bookmark "
+            "mark='b'/> Electricity is tempting, because one fast Laplacian solve routes the whole amount at "
+            "once, over every path. Give each edge resistance one over its capacity squared, so wide edges "
+            "conduct well. <bookmark mark='c'/> But current knows nothing of limits. The edge from s to a has "
+            "capacity two, and it is asked to carry almost three: congestion one point four one."
         ) as vo:
             self.play(FadeIn(head), Create(g[0]), FadeIn(g[1]), FadeIn(names), FadeIn(a_l), FadeIn(right[0]),
                       FadeIn(right[1]))
@@ -412,15 +432,15 @@ class Maxflow(WatchScene):
                       color=GREY_A).next_to(g, UP, buff=0.12)
         ill = note(r"illustrative", font_size=16).to_corner(DR, buff=0.2)
         with self.voiceover(
-            "The other road from circuits to flows runs through interior-point methods, met in Part 23 with "
-            "Karmarkar. <bookmark mark='a'/> Maximum flow is a linear program. <bookmark mark='b'/> Replace the "
-            "hard capacity limits by a logarithmic barrier that rises to infinity at either limit. "
-            "<bookmark mark='c'/> Each Newton step minimizes a quadratic model, a linear term plus a weighted sum "
-            "of squares, under flow conservation. <bookmark mark='d'/> That is the energy of an electrical flow, "
-            "each edge's resistance the curvature of its barrier, which explodes as the edge fills. "
-            "<bookmark mark='e'/> So each step is one Laplacian solve, and current steers around full edges by "
-            "itself. About the square root of m steps gave exact flows in about m to the three halves; the next "
-            "decade went into cutting the steps."
+            
+            "A second road from circuits to flows starts inside the limits and stays there. <bookmark mark='a'/> "
+            "Maximum flow is a linear program. <bookmark mark='b'/> Replace each hard limit by a wall that rises "
+            "smoothly to infinity as you come near it. That is a logarithmic barrier. <bookmark mark='c'/> Each "
+            "step minimizes a simple model, a linear term plus a weighted sum of squares, while the flow stays "
+            "balanced. <bookmark mark='d'/> But that is the energy of an electrical flow. Each edge's resistance "
+            "is the curvature of its barrier, which explodes as the edge fills. <bookmark mark='e'/> So each step "
+            "is one Laplacian solve, and current steers around full edges by itself. About the square root of m "
+            "steps gave exact flows in about m to the three halves. The next decade went into cutting the steps."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -495,15 +515,16 @@ class Maxflow(WatchScene):
         if rgt.get_right()[0] > 6.85:
             rgt.shift(LEFT * (rgt.get_right()[0] - 6.85))
         with self.voiceover(
-            "In 2022 Li Chen, Rasmus Kyng, Yang Liu, Richard Peng, Maximilian Probst Gutenberg and Sushant "
-            "Sachdeva took the last step. <bookmark mark='a'/> An electrical step spreads a small change over "
-            "every path, and needs a fresh solve each time. <bookmark mark='b'/> They replaced it by its cousin "
-            "in another norm: the circulation with the best ratio of gain to length, and the best one is a single "
-            "cycle. <bookmark mark='c'/> Lay down a spanning tree: every edge outside it closes exactly one "
-            "cycle, <bookmark mark='d'/> and when the tree has low stretch, one of those cycles is within a "
-            "modest factor of the best. <bookmark mark='e'/> Their method takes m to the one plus little o of one "
-            "steps, and dynamic data structures keep the trees current, at m to the little o of one per step. "
-            "<bookmark mark='f'/> The result: exact maximum flow and minimum-cost flow on directed graphs, in "
+            
+            "In 2022 a team of six took the last step: Li Chen, Rasmus Kyng, Yang Liu, Richard Peng, Maximilian "
+            "Probst Gutenberg and Sushant Sachdeva. <bookmark mark='a'/> An electrical step spreads a small "
+            "change over every path, and each one needs a fresh solve. <bookmark mark='b'/> So they asked for "
+            "less. Find the loop that gains the most for its length, and push flow round that. The best answer is "
+            "always a single cycle. <bookmark mark='c'/> Lay down a spanning tree. Every edge outside it closes "
+            "exactly one cycle. <bookmark mark='d'/> And if the tree has low stretch, one of those cycles is "
+            "nearly as good as the best. <bookmark mark='e'/> The method takes m to the one plus little o of one "
+            "steps, and clever data structures keep the trees up to date at m to the little o of one per step. "
+            "<bookmark mark='f'/> The result: exact maximum flow, and minimum-cost flow, on directed graphs, in "
             "almost linear time."
         ) as vo:
             self.play(FadeIn(head), Create(g[0]), FadeIn(g[1]), FadeIn(names))
@@ -552,14 +573,14 @@ class Maxflow(WatchScene):
                           font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.5).move_to(RIGHT * 4.9 + DOWN * 0.1)
         with self.voiceover(
-            "Step back and look at the exponent. <bookmark mark='a'/> In 1972 Edmonds and Karp's augmenting paths "
-            "took n times m squared steps, cubic on sparse graphs. <bookmark mark='b'/> In 1998 Andrew Goldberg and "
-            "Satish Rao reached about m to the three halves. <bookmark mark='c'/> Electrical flows broke that "
-            "barrier in 2011 for approximate flows in undirected graphs, <bookmark mark='d'/> and in 2022 the "
-            "exponent reached one, for exact flows in directed graphs. <bookmark mark='e'/> The road ran from "
-            "Kirchhoff's equations, through fast Laplacian solvers, electrical flows and interior points, to cycles "
-            "on low-stretch trees. The algorithm is still far too intricate to run in practice, which the frontier "
-            "chapter lists among the open problems."
+            
+            "Step back and look at the exponent. <bookmark mark='a'/> In 1972 Edmonds and Karp's paths took n "
+            "times m squared steps, cubic on sparse graphs. <bookmark mark='b'/> In 1998 Goldberg and Rao reached "
+            "about m to the three halves. <bookmark mark='c'/> Electrical flows broke that barrier in 2011, for "
+            "approximate flows in undirected graphs, <bookmark mark='d'/> and in 2022 the exponent reached one, "
+            "for exact flows in directed graphs. <bookmark mark='e'/> The road ran from Kirchhoff's equations to "
+            "cycles on low-stretch trees. The algorithm is still far too intricate to run in practice. That part "
+            "is open."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cap), FadeIn(ch[0]))
             for k, mk in enumerate("abcd"):

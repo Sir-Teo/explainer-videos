@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load, module_box
 
@@ -44,11 +47,27 @@ def sig(x: float) -> str:
 class Roofline(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.derive()
         self.intensity()
         self.measure()
         self.plot()
         self.reading()
+
+    def way_in(self):
+        with self.voiceover(
+            "A bricklayer can lay five hundred bricks a day. Their mate can carry three hundred from the lorry. "
+            "<bookmark mark='a'/> So a faster bricklayer would change nothing. <bookmark mark='b'/> Now give them "
+            "a fancy wall, where every brick must be carved. This time it's the mate who waits. <bookmark "
+            "mark='c'/> One look at the work tells you who is holding it up. Can you do that for a program?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(1, h=2.0, color='#FFD166'), B.say_(r'500', '#FFD166', 90), B.people(1, h=2.0, color='#5AC8FA'), B.say_(r'300', '#5AC8FA', 90), buff=0.6), r"one lays, one carries"),
+                B.Panel(B.row(VGroup(*[Rectangle(width=0.95, height=0.42, color='#D9734E', fill_opacity=1, stroke_width=0).move_to([(c + 0.5 * (r % 2)) * 1.03, r * 0.5, 0]) for r in range(5) for c in range(4)]), B.say_(r'300', '#5AC8FA', 110), buff=0.9), r"the carrying decides"),
+                B.Panel(B.row(D.wrench(2.0), B.arrow(), B.pic('hourglass', 2.2), buff=0.6), r"fancy bricks: the carrier waits"),
+                B.Panel(picture("code_page > ?"), r"who is holding it up?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"The roofline model", r"How fast could this kernel possibly run here?", lit=(1995, 2009), extra=((1995, r"McCalpin: \ STREAM"),
@@ -92,14 +111,14 @@ class Roofline(WatchScene):
             allg.width = 13.2
         allg.set_x(0)
         with self.voiceover(
-            "Part 9 ended by naming the roofline model; now we derive it, as Samuel Williams, Andrew Waterman and David "
-            "Patterson did in 2009. <bookmark mark='a'/> A kernel does F floating-point operations and moves Q bytes "
-            "between memory and the processor. The processor can do at most P operations a second; memory can "
-            "deliver at most beta bytes a second. <bookmark mark='b'/> So the time is at least F over P, and at "
-            "least Q over beta. <bookmark mark='c'/> Divide the work by the time: the speed is at most the smaller "
-            "of P, and F over Q times beta. <bookmark mark='d'/> F over Q "
-            "is called the arithmetic intensity, I, the operations done for each byte moved. The bound is the "
-            "minimum of P and I times beta: a sloped roof for low intensity, a flat one for high."
+            
+            "This is the roofline model, from Samuel Williams, Andrew Waterman and David Patterson in 2009. "
+            "<bookmark mark='a'/> A piece of work does F operations, and moves Q bytes between memory and the "
+            "processor. The processor can do at most P operations a second. Memory can deliver at most beta bytes "
+            "a second. <bookmark mark='b'/> So the time is at least F over P, and at least Q over beta. <bookmark "
+            "mark='c'/> Divide the work by the time. The speed is at most the smaller of P, and F over Q times "
+            "beta. <bookmark mark='d'/> F over Q is called the intensity, I: how many operations you do for each "
+            "byte you move. Low intensity puts you under a sloped roof, and high intensity under a flat one."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

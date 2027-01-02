@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -16,7 +18,23 @@ def tile(title, body, col, w=4.2, h=2.7):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sky()
+
+    def way_in(self):
+        with self.voiceover(
+            "A child asks why the sky is blue. You answer. And why is that? <bookmark mark='a'/> You answer "
+            "again, more slowly. <bookmark mark='b'/> Four or five whys later, you reach something that nobody on "
+            "Earth can tell them. <bookmark mark='c'/> It doesn't take long, and it isn't a failure. Every "
+            "subject has an edge, and ours is closer than you'd think."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(1, color='#FFD166', h=1.8), B.bubble(r'why?', size=70), buff=0.6), r"why is the sky blue?"),
+                B.Panel(B.row(B.people(1, h=2.6), B.bubble(r'well, \ldots', size=70), buff=0.6), r"you answer again"),
+                B.Panel(B.row(*[B.say_(r'why?', c, 70) for c in ('#4CD98A', '#5AC8FA', '#FFD166', '#FF7A7A')], buff=0.6), r"four or five whys later"),
+                B.Panel(picture("world > ?"), r"nobody knows"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Frontier: \ the open problems of the series", r"What did we meet that nobody knows?", lit=(1971, 2024), extra=((1971, r"Cook: \ P versus NP"), (2024, r"BB(5) proved")), part=PART, said="Chapter fourteen, the frontier. What did this series meet that nobody knows?")

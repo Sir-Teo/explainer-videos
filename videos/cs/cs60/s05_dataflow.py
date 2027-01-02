@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -86,10 +89,27 @@ class WSView(VGroup):
 class Dataflow(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.stays()
         self.ws_run()
         self.derive()
         self.curves()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a gallery the paintings hang still, and the visitors walk past. At the airport you stand still, "
+            "and the suitcases come round to you. <bookmark mark='a'/> Something has to move. <bookmark "
+            "mark='b'/> The clever part is choosing what stays: whatever is heaviest, or wanted most often. "
+            "<bookmark mark='c'/> When three numbers have to meet to do one small sum, which should be the "
+            "painting?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('photo', 2.2), B.people(4, h=1.3, cols=4), B.arrow(), buff=0.5), r"paintings stay, people walk"),
+                B.Panel(picture("briefcase > p1"), r"here, the cases come to you"),
+                B.Panel(B.row(B.pic('weights', 2.2), B.pic('pin', 1.8), buff=0.9), r"let the heaviest thing stay"),
+                B.Panel(B.row(pix.box(r'2', '#FF7A7A', 60), pix.box(r'3', '#5AC8FA', 60), pix.box(r'6', '#4CD98A', 60), B.say_(r'?'), buff=0.6), r"which of three stays still?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Which number stays put", r"Should the grid hold the outputs, \ or the weights?", lit=(2016, 2017), extra=((2016, r"Chen, \ Emer and Sze: \ Eyeriss"),
@@ -126,14 +146,15 @@ class Dataflow(WatchScene):
                             r"Sze, \ 2016) \ mixes them \ (row-stationary) \ to cut the energy of moving data", 12.0,
                             font_size=20, color=KERN).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Every multiply-add in a neural network touches three numbers: a weight, an input, and the partial sum "
-            "they add to. <bookmark mark='a'/> The grid of chapter three kept each partial sum in its cell and moved "
-            "both inputs past it. That is output-stationary. <bookmark mark='b'/> But the weights could stay instead, "
-            "loaded once, while the inputs flow across and the partial sums flow down. That is weight-stationary, "
-            "and it is what Google's TPU does. <bookmark mark='c'/> Or the inputs could stay. <bookmark mark='d'/> "
-            "Whatever stays is fetched from memory once and reused from a register beside the multiplier, and a "
-            "read from DRAM costs thousands of times the energy of an eight-bit multiply. Yu-Hsin Chen, Joel Emer and Vivienne Sze's Eyeriss chip of 2016 mixed the choices to "
-            "minimize that movement. Let us watch the TPU's choice."
+            
+            "Every multiply-add in a neural network brings three numbers together: a weight, an input, and the "
+            "running sum they add to. <bookmark mark='a'/> Our first grid kept each sum in its cell, and moved "
+            "both inputs past it. That is called output-stationary. <bookmark mark='b'/> But the weights could "
+            "stay instead. Load them once, let the inputs flow across, and let the sums flow down. That is "
+            "weight-stationary, and it is what Google's TPU does. <bookmark mark='c'/> Or the inputs could stay. "
+            "<bookmark mark='d'/> Whatever stays is fetched from memory once, and then used again and again right "
+            "beside the multiplier. That matters, because one read from DRAM costs thousands of times the energy "
+            "of an eight-bit multiply. Let's watch the TPU's choice."
         ) as vo:
             self.play(FadeIn(head), FadeIn(key))
             for mk, c in zip("abc", cells):

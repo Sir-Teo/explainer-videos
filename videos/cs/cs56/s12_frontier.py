@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -18,9 +20,26 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.hdx()
         self.results()
         self.ramanujan()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a famous drawing of a staircase that climbs all the way round a tower and arrives back where "
+            "it began. <bookmark mark='a'/> Cover it with your hand and look at one corner. It's fine. So is the "
+            "next corner, and the next. <bookmark mark='b'/> Every small piece is right, and the whole is "
+            "impossible. <bookmark mark='c'/> So when can you check only the small pieces, and be sure of the "
+            "whole?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("steps > repeat"), r"up, up, up, and back again"),
+                B.Panel(picture("hand > steps"), r"one corner looks fine"),
+                B.Panel(picture("!castle"), r"the whole is impossible"),
+                B.Panel(picture("magnifier*3 > seal"), r"can small checks be enough?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Frontier: \ high-dimensional expanders", r"What happens when triangles, \ not just edges, \ must expand?", lit=(2015, 2022), extra=((2015, r"Marcus, \ Spielman and Srivastava"),
@@ -89,14 +108,16 @@ class Frontier(WatchScene):
         foot = wrapped_label(r"in each, \ expansion turns a local check into a global guarantee", 12.4, font_size=21,
                              color=WHITE).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "In a few years high-dimensional expanders have settled old questions. <bookmark mark='a'/> In 2019 Nima "
-            "Anari, Kuikui Liu, Shayan Oveis Gharan and Cynthia Vinzant proved that a simple random walk samples the "
-            "bases of any matroid quickly, settling a conjecture of Mihail and Vazirani, and spectral independence "
-            "then carried the method to models from statistical physics. <bookmark mark='b'/> In 2022 two groups "
-            "built locally testable codes with constant rate, distance and locality, and good quantum low-density "
-            "codes of the kind Part 53 needed. <bookmark mark='c'/> And Irit Dinur's proof of the PCP theorem, from "
-            "Part 27, already amplified gaps with expanders; higher-dimensional ones are a route to stronger "
-            "versions. <bookmark mark='d'/> In each case, expansion turns a local check into a global guarantee."
+            
+            
+            "In a few years, high-dimensional expanders have settled old questions. <bookmark mark='a'/> In 2019 "
+            "Nima Anari and three colleagues proved that a simple random walk quickly draws fair samples of the "
+            "bases of any matroid. The spanning trees of a graph are one example. The same ideas now reach models "
+            "from statistical physics. <bookmark mark='b'/> In 2022 two groups built codes that can be checked by "
+            "reading just a few symbols, however long the message, and good quantum codes appeared too. <bookmark "
+            "mark='c'/> Irit Dinur's proof of the PCP theorem had already used expanders to amplify gaps, and "
+            "higher-dimensional ones are a route to stronger versions. <bookmark mark='d'/> Each time, expansion "
+            "turns a local check into a global guarantee."
         ) as vo:
             self.play(FadeIn(head))
             for mk, t in zip("abc", tiles):
@@ -131,13 +152,13 @@ class Frontier(WatchScene):
                              r"Spielman and Srivastava \ (2015): \ bipartite Ramanujan graphs of every degree exist",
                              5.0, font_size=18, color=GREY_A).next_to(key, DOWN, buff=0.4).align_to(key, LEFT)
         with self.voiceover(
-            "How small can a regular graph's second eigenvalue be? <bookmark mark='a'/> Alon and Boppana showed it "
-            "cannot go below two times the square root of d minus one, in the limit. Graphs that reach the bound are "
-            "called Ramanujan graphs. <bookmark mark='b'/> Our random regular graphs from chapter five sit just "
-            "under the curve, and Joel Friedman proved in 2008 that random regular graphs come within any margin of "
-            "it. <bookmark mark='c'/> In 2015 Adam Marcus, Daniel Spielman and Nikhil Srivastava proved that "
-            "bipartite Ramanujan graphs exist for every degree, with a new method, interlacing families of "
-            "polynomials, that also solved the Kadison–Singer problem."
+            
+            "How small can a regular graph's second eigenvalue be? <bookmark mark='a'/> In the limit it can't go "
+            "below two times the square root of d minus one. Graphs that reach that bound are the Ramanujan "
+            "graphs. <bookmark mark='b'/> Our random graphs sat just under the curve, and Joel Friedman proved in "
+            "2008 that random regular graphs come within any margin of it. <bookmark mark='c'/> Do Ramanujan "
+            "graphs exist for every degree? In 2015 Adam Marcus, Daniel Spielman and Nikhil Srivastava proved "
+            "that bipartite ones do. Their new method also solved the Kadison–Singer problem."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl))
             vo.wait_until("a")

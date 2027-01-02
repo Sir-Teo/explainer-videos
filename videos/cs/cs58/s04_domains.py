@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -25,11 +26,28 @@ def strip(values, w=0.66, h=0.46, color=YES, fs=24):
 class Domains(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.order()
         self.cpo()
         self.continuity()
         self.kleene()
         self.chain()
+
+    def way_in(self):
+        with self.voiceover(
+            "Look up big in a bad dictionary, and it says large. Look up large, and it says big. <bookmark "
+            "mark='a'/> Now try this. An ancestor is a parent, or a parent of an ancestor. That goes in a circle "
+            "too, and yet it makes perfect sense. <bookmark mark='b'/> Start with your parents, then add theirs, "
+            "then theirs, and the circle fills in. <bookmark mark='c'/> What makes one circle empty, and the "
+            "other full?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'big', '#FF7A7A', 110), B.arrow(), B.say_(r'large', '#FF7A7A', 110), B.arrow(), B.say_(r'big', '#FF7A7A', 110), buff=0.5), r"round and round, and no meaning"),
+                B.Panel(picture("family"), r"a parent, or an ancestor's parent"),
+                B.Panel(B.row(B.people(1, h=1.4, color='#FFD166'), B.arrow(1.0), B.people(2, h=1.2), B.arrow(1.0), B.people(4, h=1.0, cols=2), B.arrow(1.0), B.people(8, h=0.75, cols=4), buff=0.35), r"and the circle fills in"),
+                B.Panel(picture("!repeat"), r"why does one work?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Domains and fixed points", r"Why does every recursive definition have a meaning?", lit=(1969, 1970), extra=((1969, r"Scott: \ a model of the untyped $\lambda$-calculus"),
@@ -209,15 +227,16 @@ class Domains(WatchScene):
         foot = note(r"Part 13's liveness analysis climbed the same way, \ in a finite lattice where the climb "
                     r"stops", font_size=18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
+            
             "Now the theorem, usually credited to Stephen Kleene. <bookmark mark='a'/> If D is a cpo and F is "
-            "continuous, then the limit of bottom, F of bottom, F of F of bottom, and so on, is the least fixed point"
-            " of F. <bookmark mark='b'/> First, a chain: bottom is below F of bottom, since bottom is below "
-            "everything; apply the monotone F n times. <bookmark mark='c'/> Second, a fixed point. Apply F to the "
-            "limit. By continuity, F passes inside. <bookmark mark='d'/> F of F to the n is F to the n plus one: "
-            "<bookmark mark='e'/> the same chain with bottom missing from the front, so the same limit. <bookmark "
-            "mark='f'/> Third, the least: by induction, every element of the chain is below any fixed point d, so "
-            "their least upper bound is too. <bookmark mark='g'/> It is the climb of Part 13's liveness analysis; "
-            "here it may go on forever, and continuity carries us to the limit."
+            "continuous, start at bottom and apply F again and again. The limit is the least fixed point of F. "
+            "<bookmark mark='b'/> First, this really is a chain. Bottom is below everything, so it is below F of "
+            "bottom. Apply the monotone F n times, and each step is below the next. <bookmark mark='c'/> Second, "
+            "the limit is a fixed point. Apply F to it. By continuity, F passes inside. <bookmark mark='d'/> F of "
+            "F to the n is F to the n plus one. <bookmark mark='e'/> That is the same chain with bottom missing "
+            "from the front, so the limit is the same. <bookmark mark='f'/> Third, it is the least. Every element "
+            "of the chain is below any fixed point d, by induction, so their least upper bound is too. <bookmark "
+            "mark='g'/> The climb may go on for ever, and continuity carries us to the top."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

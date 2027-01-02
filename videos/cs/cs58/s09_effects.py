@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono, tag_box
 
@@ -55,12 +58,28 @@ def pipe(names, gap=0.42, size=16, stub=0.3, color=GREY_A):
 class Effects(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.unit_bind()
         self.three()
         self.laws()
         self.kleisli()
         self.handlers()
+
+    def way_in(self):
+        with self.voiceover(
+            "Go to the shop, buy flour, bake a cake, and take it to your aunt. <bookmark mark='a'/> What if the "
+            "shop is closed? Then the rest of the plan is off. <bookmark mark='b'/> Nobody writes that in front "
+            "of every line. It's hidden in the words and then. <bookmark mark='c'/> Programs have plans like "
+            "that, full of things that may fail, or change, or branch. What does and then really mean?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.shop(2.4), B.arrow(0.8), D.sack(1.7), B.arrow(0.8), B.pic('gift', 1.8), B.arrow(0.8), D.house(1.9), buff=0.35), r"shop, flour, cake, aunt"),
+                B.Panel(picture("!shop"), r"closed: the plan is off"),
+                B.Panel(B.bubble(r'and then', '#FFD166', 90), r"where the ifs are hiding"),
+                B.Panel(picture("code_page > ?"), r"what does and then mean?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Effects and monads", r"How can a mathematical meaning describe a program that does "
@@ -502,15 +521,17 @@ class Effects(WatchScene):
                              color=WHITE).next_to(kn, DOWN, buff=0.2).align_to(hs, LEFT)
         ill = note(r"illustrative program", font_size=16).to_corner(DL, buff=0.2)
         with self.voiceover(
-            "Gordon Plotkin and John Power, in two thousand and one, started from the other end: an effect is given "
-            "by its operations. <bookmark mark='a'/> Here, choose, which returns a boolean, and fail, which never "
-            "returns. <bookmark mark='b'/> A program using them is a tree: a node per operation, a branch per "
-            "answer, values at the leaves. <bookmark mark='c'/> Matija Pretnar and Plotkin added handlers in two "
-            "thousand and nine. A handler says what each operation does, given the rest of the program as a "
-            "continuation, and running the program folds the tree. <bookmark mark='d'/> One handler collects every "
-            "result: six and four. <bookmark mark='e'/> Another backtracks: try true, and only if that fails, try "
-            "false. Same tree: six. <bookmark mark='f'/> The program never changed, only its handler. OCaml five "
-            "builds its effects this way; exceptions, generators and async code can all be written as handlers."
+            
+            "Gordon Plotkin and John Power started from the other end, in two thousand and one. An effect is "
+            "given by its operations. <bookmark mark='a'/> Here are two: choose, which returns a boolean, and "
+            "fail, which never returns. <bookmark mark='b'/> A program using them is a tree, with a node for each "
+            "operation, a branch for each answer, and values at the leaves. <bookmark mark='c'/> Handlers came in "
+            "two thousand and nine, from Plotkin and Matija Pretnar. A handler says what each operation does, and "
+            "it is given the rest of the program to use as it likes. <bookmark mark='d'/> One handler collects "
+            "every result: six and four. <bookmark mark='e'/> Another backtracks. It tries true, and only if that "
+            "fails does it try false. Same tree: six. <bookmark mark='f'/> The program never changed, only its "
+            "handler. OCaml five builds its effects this way. Exceptions, generators and async code can all be "
+            "written as handlers."
         ) as vo:
             self.play(FadeIn(head), FadeIn(prog), FadeIn(ill))
             vo.wait_until("a")

@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, module_box, mono
 
@@ -27,11 +30,27 @@ def box_num(v, color, size=0.62, fs=22, dim=False):
 class Sparsity(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.skip()
         self.formats()
         self.structured()
         self.rounding()
         self.approximate()
+
+    def way_in(self):
+        with self.voiceover(
+            "A shopkeeper counts the stock by walking past every shelf. None, none, three, none, none, none, two. "
+            "<bookmark mark='a'/> Most of the day goes on writing down nothing. <bookmark mark='b'/> So skip the "
+            "empty shelves! But then three is no use by itself. You have to write the shelf number too. <bookmark "
+            "mark='c'/> So leaving things out costs something. When is it worth it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[pix.box(t, c, 46) for t, c in ((r'0', '#55606E'), (r'0', '#55606E'), (r'3', '#4CD98A'), (r'0', '#55606E'), (r'0', '#55606E'), (r'0', '#55606E'), (r'2', '#4CD98A'))], buff=0.15), r"shelf after shelf"),
+                B.Panel(picture("clipboard > hourglass"), r"a day spent writing nothing"),
+                B.Panel(B.row(pix.box(r'3', '#4CD98A', 60), B.say_(r'at', '#FFFFFF', 60), pix.box(r'shelf 3', '#FFD166', 46), B.say_(r'2', '#0B1014', 10), pix.box(r'2', '#4CD98A', 60), B.say_(r'at', '#FFFFFF', 60), pix.box(r'shelf 7', '#FFD166', 46), buff=0.25), r"now say where, too"),
+                B.Panel(picture("scales > ?"), r"when is it worth it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Sparsity and approximation", r"What if most numbers are zero, \ or need not be "
@@ -141,13 +160,15 @@ class Sparsity(WatchScene):
                                                                                                  buff=0.3))
         ill = note(r"illustrative matrix", font_size=16).to_corner(DR, buff=0.2)
         with self.voiceover(
-            "To skip zeros, the hardware must not store them. <bookmark mark='a'/> The commonest format is "
-            "compressed sparse rows: the nonzero values, row by row; <bookmark mark='b'/> beside each, its "
-            "column; <bookmark mark='c'/> and where each row starts. <bookmark mark='d'/> But indices cost bytes "
-            "too. Here the dense matrix takes twenty-four bytes, the compressed one twenty-eight. "
-            "<bookmark mark='e'/> With z nonzeros, compression wins only if z times b plus c is less than m n b: "
-            "the density must be below b over b plus c. <bookmark mark='f'/> For eight-bit values and sixteen-bit"
-            " indices, below a third. And every lookup by column is a read from a scattered address."
+            
+            "To skip zeros, you must not store them. <bookmark mark='a'/> The commonest way is called compressed "
+            "sparse rows. Keep the nonzero values, row by row. <bookmark mark='b'/> Beside each, write its "
+            "column. <bookmark mark='c'/> And note where each row starts. <bookmark mark='d'/> But those notes "
+            "take bytes too. Here the dense matrix takes twenty-four bytes, and the compressed one twenty-eight. "
+            "<bookmark mark='e'/> With z nonzeros, it pays only if z times b plus c is less than m n b. So the "
+            "share of nonzeros must be below b over b plus c. <bookmark mark='f'/> For eight-bit values and "
+            "sixteen-bit column numbers, that is below a third. And every lookup by column jumps to a scattered "
+            "address."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells), FadeIn(cl), FadeIn(rl), FadeIn(ill))
             vo.wait_until("a")
@@ -300,14 +321,15 @@ class Sparsity(WatchScene):
         near = label(r"round to nearest: \ always $L$, \ off by $p\,\Delta$", font_size=18, color=NO)
         near.next_to(el, DOWN, buff=0.3).set_x(nl.get_x())
         with self.voiceover(
-            "Part 4 rounded to the nearest number. That is the best single answer, but it is biased. "
-            "<bookmark mark='a'/> Put x a fraction p of the way from one level, L, to the next, L plus delta. "
-            "Round to nearest always gives L, off by p delta. <bookmark mark='b'/> Stochastic rounding flips a "
-            "biased coin: up with probability p, down with probability one minus p. <bookmark mark='c'/> The "
-            "expected result is one minus p times L, plus p times L plus delta. <bookmark mark='d'/> Expand it: L"
-            " plus p delta. <bookmark mark='e'/> That is x: the rounding is exact on average. "
-            "<bookmark mark='f'/> The price is noise, a variance of p times one minus p times delta squared, at "
-            "most a quarter of delta squared."
+            
+            "Rounding to the nearest number gives the best single answer, but it always leans the same way. "
+            "<bookmark mark='a'/> Put x a fraction p of the way from one level, L, to the next, L plus delta. If "
+            "p is below a half, rounding gives L every time, and it is off by p delta every time. <bookmark "
+            "mark='b'/> Stochastic rounding flips a biased coin instead: up with probability p, down with "
+            "probability one minus p. <bookmark mark='c'/> On average you get one minus p times L, plus p times L "
+            "plus delta. <bookmark mark='d'/> Expand it: L plus p delta. <bookmark mark='e'/> That is x. On "
+            "average, the rounding is exact. <bookmark mark='f'/> The price is noise, a variance of p times one "
+            "minus p times delta squared, which is at most a quarter of delta squared."
         ) as vo:
             self.play(FadeIn(head), Create(nl), FadeIn(ends), FadeIn(el))
             vo.wait_until("a")

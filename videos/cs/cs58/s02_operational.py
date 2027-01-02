@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -71,12 +73,28 @@ def M(s, fs=28, color=WHITE):
 class Operational(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.language()
         self.rules()
         self.one_step()
         self.run()
         self.big_step()
         self.cek()
+
+    def way_in(self):
+        with self.voiceover(
+            "Knit two, purl two, turn, and repeat. <bookmark mark='a'/> Someone who has never seen a sock can "
+            "follow that pattern. They only need to know what comes next. <bookmark mark='b'/> An hour later "
+            "there is a sock on the needles. <bookmark mark='c'/> So one honest answer to what the pattern means "
+            "is this: do it, and see. But every stitch must be spelled out."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("repeat > hand"), r"knit two, purl two, repeat"),
+                B.Panel(B.row(*[B.say_(t, c, 90) for t, c in ((r'V', '#5AC8FA'), (r'V', '#5AC8FA'), (r'$-$', '#FFD166'), (r'$-$', '#FFD166'), (r'?', '#FF7A7A'))], buff=0.5), r"which stitch comes next?"),
+                B.Panel(B.row(VGroup(RoundedRectangle(width=1.1, height=2.4, corner_radius=0.3, color='#4CD98A', fill_opacity=1, stroke_width=0), RoundedRectangle(width=2.3, height=1.0, corner_radius=0.45, color='#4CD98A', fill_opacity=1, stroke_width=0).shift(RIGHT * 0.6 + DOWN * 0.9))), r"and there is a sock"),
+                B.Panel(picture("steps"), r"do it, and see"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Meaning as steps", r"What does a machine do with a program?", lit=(1981, 1987), extra=((1981, r"Plotkin: \ structural operational semantics"),
@@ -170,14 +188,15 @@ class Operational(WatchScene):
         foot = note(r"call by value, \ left to right; \ one more search rule steps the condition of an \ "
                     r"\textsf{if}", font_size=18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Gordon Plotkin's structural operational semantics, from his Aarhus lecture notes of nineteen eighty-one,"
-            " defines one step of computation by rules: above the line, what must hold; below it, what follows. "
-            "<bookmark mark='a'/> Search rules say where to look. To step an arithmetic term, step its left side; "
-            "once that is a value, step the right. That is call by value, left to right, made explicit. <bookmark "
-            "mark='b'/> Reduction rules say what to do when the search finds something ready. Two numbers become "
-            "their sum or product; a conditional on true becomes its first branch; a function applied to a value "
-            "becomes its body, with the value substituted for the parameter. <bookmark mark='c'/> And fix unrolls "
-            "itself: the body receives the value for x, and the whole function for f."
+            
+            "In nineteen eighty-one Gordon Plotkin wrote down a way to define one step of computation by rules. "
+            "Above the line, what must hold. Below it, what follows. <bookmark mark='a'/> Search rules say where "
+            "to look. To step a sum, step its left side; once that is a value, step the right. So the order is "
+            "left to right, and arguments are worked out before a function is called. <bookmark mark='b'/> "
+            "Reduction rules say what to do when something is ready. Two numbers become their sum. A conditional "
+            "on true becomes its first branch. A function applied to a value becomes its body, with the value put "
+            "in for the parameter. <bookmark mark='c'/> And fix unrolls itself: the body receives the value for "
+            "x, and the whole function for f."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -421,15 +440,15 @@ class Operational(WatchScene):
         if right.get_right()[0] > 6.85:
             right.shift(LEFT * (right.get_right()[0] - 6.85))
         with self.voiceover(
-            "Neither semantics is how a real interpreter runs. <bookmark mark='a'/> Matthias Felleisen and Daniel "
-            "Friedman's CEK machine, from nineteen eighty-six, keeps three registers: a control term, an environment "
-            "for the variables, and a continuation, a stack of frames saying what to do with the next value. "
-            "<bookmark mark='b'/> Here it runs a function applied to two. It remembers the argument in a frame, "
-            "evaluates the function to a closure, then the argument, binds x to two, and works through x plus one "
-            "with two more frames. <bookmark mark='c'/> Each transition does constant work, so it takes more of them:"
-            " about two hundred and ninety-four per program on average, against seventy-three small steps. But each "
-            "small step searches and copies the whole term. <bookmark mark='d'/> This is the interpreter loop of Part"
-            " 15, derived from the rules."
+            
+            "Real interpreters don't run either way. <bookmark mark='a'/> The CEK machine, from nineteen "
+            "eighty-six, keeps three things: the term it is working on, the values of the variables, and a stack "
+            "of notes saying what to do with the next value. <bookmark mark='b'/> Here it runs a function applied "
+            "to two. It puts the argument aside, and turns the function into a closure. It evaluates the "
+            "argument, binds x to two, and works through x plus one with two more notes. <bookmark mark='c'/> "
+            "Each move does a fixed amount of work, so there are more of them: about two hundred and ninety-four "
+            "per program on average, against seventy-three small steps. But each small step searches and copies "
+            "the whole term. <bookmark mark='d'/> This is an interpreter's main loop, derived from the rules."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

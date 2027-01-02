@@ -3,6 +3,9 @@ from __future__ import annotations
 import math
 
 from explainer.ai.viz import grow_type
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -86,12 +89,28 @@ def polyline(ax, xs, ys, color, width=2.5):
 class Boosting(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.weak()
         self.reweight()
         self.proof()
         self.game()
         self.margins()
         self.noise()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your quiz team isn't very bright. Each of them is right only a little more than half the time. "
+            "<bookmark mark='a'/> So you train them in turn. The second practises mostly what the first got "
+            "wrong. <bookmark mark='b'/> The third practises what both still get wrong. <bookmark mark='c'/> On "
+            "the night they vote, and the better ones count for more. How good can such a team become?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(3, h=2.0), B.say_(r'55\%', '#FFD166', 120), buff=1.0), r"each one: barely better than a guess"),
+                B.Panel(B.row(B.people(1, h=2.2), B.arrow(), pix.cross(0.9), B.arrow(), B.people(1, h=2.2, color='#4CD98A'), buff=0.5), r"practise what the first got wrong"),
+                B.Panel(B.row(B.people(2, h=2.0), B.arrow(), pix.cross(0.9), B.arrow(), B.people(1, h=2.2, color='#FFD166'), buff=0.5), r"then what both got wrong"),
+                B.Panel(picture("ballot > trophy"), r"and then they vote"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Boosting", r"Can many weak rules make a strong one?", lit=(1990, 1997, 2003), extra=((1990, r"Schapire: \ weak learning is strong"),
@@ -481,14 +500,14 @@ class Boosting(WatchScene):
         if side.get_right()[0] > 6.85:
             side.shift(LEFT * (side.get_right()[0] - 6.85))
         with self.voiceover(
-            "The same mechanism is boosting's weakness. <bookmark mark='a'/> Flip five per cent of the "
-            "labels. Every sensible rule gets a flipped point wrong, so its weight is multiplied up round "
-            "after round. <bookmark mark='b'/> By round twenty the twenty-three flipped points, under six "
-            "per cent of the data, hold eighteen per cent of the weight. <bookmark mark='c'/> Test error, "
-            "on equally noisy test labels, is lowest at round twenty-seven and then creeps up, as boosting "
-            "memorizes the mistakes. <bookmark mark='d'/> The remedies are to stop early or shrink each "
-            "vote; Jerome Friedman's gradient boosting of 2001 extended the idea to any loss. AdaBoost won "
-            "Freund and Schapire the Gödel Prize in 2003."     ) as vo:
+            
+            "This is also boosting's weakness. <bookmark mark='a'/> Flip five per cent of the labels. Every "
+            "sensible rule gets a flipped point wrong, so its weight is multiplied up, round after round. "
+            "<bookmark mark='b'/> By round twenty the twenty-three flipped points hold eighteen per cent of the "
+            "weight, though they are under six per cent of the data. <bookmark mark='c'/> Test error is lowest at "
+            "round twenty-seven, and then it creeps up, as boosting learns the mistakes by heart. <bookmark "
+            "mark='d'/> The cure is to stop early, or to shrink each vote. AdaBoost won Freund and Schapire the "
+            "Gödel Prize in 2003."     ) as vo:
             self.play(FadeIn(head), Create(ring.frame), Create(ring.circle), FadeIn(dots))
             vo.wait_until("a")
             self.play(Create(rings), FadeIn(rl))

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, mono
 
@@ -42,12 +44,29 @@ VEC = r"\mathsf{Vec}"
 class Dependent(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pi_sigma()
         self.vectors()
         self.props()
         self.by_computation()
         self.termination()
         self.kernel()
+
+    def way_in(self):
+        with self.voiceover(
+            "You order a curtain, and a curtain arrives. It's half a metre too short. <bookmark mark='a'/> The "
+            "shop did nothing wrong. You asked for a curtain, and it is one. <bookmark mark='b'/> What you should "
+            "have ordered was a curtain as long as this window. That description mentions a particular thing, "
+            "your window. <bookmark mark='c'/> Could a program's types do that, and refuse the wrong length "
+            "before anything is delivered?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(VGroup(Rectangle(width=2.0, height=3.0, color='#C9D3E0', stroke_width=5, fill_color='#22314A', fill_opacity=1), Rectangle(width=2.1, height=1.9, color='#FF7A7A', fill_opacity=0.9, stroke_width=0).shift(UP * 0.6))), r"a curtain, half a metre short"),
+                B.Panel(B.row(B.bubble(r'a curtain', '#FF7A7A', 64), B.arrow(), B.pic('seal', 2.2), buff=0.6), r"it is what you asked for"),
+                B.Panel(B.row(B.bubble(r'as long as my window', '#4CD98A', 56), B.pic('ruler', 2.6), buff=0.6), r"say how long"),
+                B.Panel(B.row(VGroup(Rectangle(width=2.0, height=3.0, color='#C9D3E0', stroke_width=5, fill_color='#22314A', fill_opacity=1), Rectangle(width=2.1, height=3.0, color='#4CD98A', fill_opacity=0.9, stroke_width=0))), r"can a type do this?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Dependent types", r"What if types could mention values, \ and proofs were programs?", lit=(1972, 1988), extra=((1972, r"Martin-L\"of: \ intuitionistic type theory"),
@@ -372,15 +391,17 @@ class Dependent(WatchScene):
                     r"1984): \ undecidable", font_size=19, color=HEAD)
         VGroup(thm, thl, ext).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Type checking must decide when two types are equal. <bookmark mark='a'/> Meeting a vector of length two "
-            "plus one where it expects length three, it normalizes both and compares. <bookmark mark='b'/> That "
-            "works only if normalizing always stops. Allow one looping definition, bad equals bad, and it has any "
-            "type, even falsehood: the logic would prove everything, and checking would run forever. <bookmark "
-            "mark='c'/> So proof assistants accept only functions they can see terminate, such as recursion on a "
-            "structurally smaller argument. <bookmark mark='d'/> That every well-typed term has a normal form is "
-            "proved with chapter five's method, Tait's, which Jean-Yves Girard extended to polymorphism in nineteen "
-            "seventy-two. <bookmark mark='e'/> Martin-L\u00f6f's nineteen eighty-four theory, with extensional equality, "
-            "makes type checking undecidable; the intensional version keeps it decidable."
+            
+            "The checker has to decide when two types are equal. <bookmark mark='a'/> It meets a vector of length "
+            "two plus one where it expects length three. So it computes both, and compares. <bookmark mark='b'/> "
+            "That works only if computing always stops. Allow one looping definition, bad equals bad, and it has "
+            "any type, even falsehood. The logic would prove everything, and checking would run for ever. "
+            "<bookmark mark='c'/> So proof assistants accept only functions they can see will stop, such as "
+            "recursion on a smaller and smaller argument. <bookmark mark='d'/> That every well-typed term comes "
+            "to an end is a theorem, proved with the ladder of relations we used for equivalence. Jean-Yves "
+            "Girard extended it to polymorphism in nineteen seventy-two. <bookmark mark='e'/> There is a choice "
+            "to make about equality. Martin-Löf's theory of nineteen eighty-four makes it so generous that type "
+            "checking becomes undecidable. The stricter, intensional version keeps it decidable."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -430,13 +451,14 @@ class Dependent(WatchScene):
                           r"checked proofs such as CompCert's", 12.4, font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(big, DOWN, buff=0.8).set_x(0)
         with self.voiceover(
-            "This is why a proof assistant can be trusted. <bookmark mark='a'/> Thierry Coquand and G\u00e9rard Huet's "
-            "calculus of constructions, of nineteen eighty-eight, became the core of the Coq proof assistant, later "
-            "extended with inductive types. <bookmark mark='b'/> Around the core sits a large, clever, untrusted "
-            "layer: tactics, automation, and an elaborator that fills in what the user leaves out. Its only output "
-            "is a proof term. <bookmark mark='c'/> The kernel, a small type checker, checks that term, and only the "
-            "kernel has to be right. <bookmark mark='d'/> It is the idea of Part 54's small trusted kernel again, and "
-            "a kernel like this one checks the proof of Part 54's verified compiler, CompCert."
+            
+            "This is why a proof assistant can be trusted. <bookmark mark='a'/> At its centre is a small logic. "
+            "For Coq it was Thierry Coquand and Gérard Huet's calculus of constructions, of nineteen "
+            "eighty-eight, later extended. <bookmark mark='b'/> Around it sits a large, clever layer that nobody "
+            "has to trust: tactics, automation, and a tool that fills in what you leave out. All it produces is a "
+            "proof term. <bookmark mark='c'/> The kernel, a small type checker, checks that term, and only the "
+            "kernel has to be right. <bookmark mark='d'/> A kernel like this one checks the proof of the verified "
+            "compiler CompCert."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

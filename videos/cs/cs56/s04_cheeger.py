@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -58,11 +61,28 @@ def cut_stats(A, S):
 class Cheeger(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.define()
         self.easy()
         self.shift()
         self.threshold()
         self.sweep()
+
+    def way_in(self):
+        with self.voiceover(
+            "Snow closes two roads. <bookmark mark='a'/> In one place, that cuts off a single farm. <bookmark "
+            "mark='b'/> In another, the same two roads were all that joined the north of the country to the "
+            "south. <bookmark mark='c'/> To find the weakest place on a map, count the roads and also what lies "
+            "beyond them. There are far too many places to check. Could one number warn you that a weak place "
+            "exists?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("cloud > toll_road"), r"snow closes two roads"),
+                B.Panel(B.row(D.house(2.2), B.crossed(B.arrow(1.6)), B.city(3.6), buff=0.5), r"one farm cut off"),
+                B.Panel(B.row(B.city(3.6, seed=2), B.crossed(B.arrow(1.6)), B.city(3.6), buff=0.5), r"or a country cut in two"),
+                B.Panel(picture("compass > magnifier"), r"where is the weakest place?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Cheeger's inequality", r"Does a small eigenvalue promise a cheap cut?", lit=(1970, 1985), extra=((1970, r"Cheeger: \ curved manifolds"),
@@ -104,15 +124,17 @@ class Cheeger(WatchScene):
         hist.align_to(defs, LEFT)
         ill = note(r"illustrative graph", font_size=16).next_to(t1, DOWN, buff=0.1)
         with self.voiceover(
-            "Chapter two cut graphs with an eigenvector; now we prove how well it cuts. <bookmark mark='a'/> The volume of a set of vertices is the sum of their degrees, "
-            "<bookmark mark='b'/> and the conductance of a cut is the number of edges it crosses, divided by the "
-            "volume of the smaller side. <bookmark mark='c'/> Cutting off three vertices crosses two edges, but "
-            "the side is small: conductance a quarter. <bookmark mark='d'/> Cutting between the clusters crosses "
-            "the same two edges with a far bigger side: one ninth. <bookmark mark='e'/> The conductance of the "
-            "graph is that of its best cut, and finding it is NP-hard. <bookmark mark='f'/> Cheeger's inequality "
-            "says lambda two of the normalized Laplacian pins it down from both sides: at least half of lambda "
-            "two, at most the square root of twice lambda two. Jeff Cheeger proved it for curved manifolds in "
-            "1970; the graph versions followed in the nineteen-eighties."
+            
+            "How good is a cut? It depends on what it costs and on how much it separates. <bookmark mark='a'/> "
+            "Measure a set of vertices by adding up their degrees. Call that its volume. <bookmark mark='b'/> "
+            "Then divide the number of edges cut by the volume of the smaller side. That is the cut's "
+            "conductance, and low is good. <bookmark mark='c'/> Here, cutting off three vertices takes two edges, "
+            "and the side is small. Conductance a quarter. <bookmark mark='d'/> Cutting between the clusters "
+            "takes the same two edges, and the side is far bigger. One ninth. <bookmark mark='e'/> A graph's "
+            "conductance is that of its best cut. Finding it is NP-hard. <bookmark mark='f'/> But lambda two of "
+            "the normalized Laplacian traps it from both sides: at least half of lambda two, at most the square "
+            "root of twice lambda two. That is Cheeger's inequality. Jeff Cheeger proved it for curved surfaces "
+            "and their cousins in 1970, and the graph versions came in the nineteen-eighties."
         ) as vo:
             self.play(FadeIn(head), Create(g[0]), FadeIn(g[1]))
             vo.wait_until("a")
@@ -237,14 +259,16 @@ class Cheeger(WatchScene):
         keep_pos = rp <= rm
         fade = [k for k, i in enumerate(order) if (ys[i] <= 0 if keep_pos else ys[i] >= 0)]
         with self.voiceover(
-            "The hard direction is the surprise: a small eigenvalue guarantees a cheap cut, and the proof finds it. "
-            "Start from the eigenvector, y, whose quotient is lambda two. <bookmark mark='a'/> Lay its entries on "
-            "a line. <bookmark mark='b'/> Find the point c where the volume on either side is at most half, and "
-            "shift everything by c. That leaves the numerator alone and only grows the denominator. "
-            "<bookmark mark='c'/> Now split the shifted vector into its positive and negative parts. "
-            "Across any edge, the two parts' squared differences add up to at most the original one, so one of the "
-            "parts has a quotient no bigger than lambda two. <bookmark mark='d'/> Call it z: never negative, "
-            "living on at most half the volume, with quotient at most lambda two."
+            
+            "Now the surprising direction. A small eigenvalue guarantees a cheap cut, and the proof finds it. "
+            "Start from the eigenvector, y. Its quotient is lambda two. <bookmark mark='a'/> Lay its entries "
+            "along a line. <bookmark mark='b'/> Find a point c with at most half the volume on either side, and "
+            "slide everything so that c sits at zero. The differences don't change, so neither does the top of "
+            "the quotient. The bottom can only grow. <bookmark mark='c'/> Now split the labelling into its "
+            "positive part and its negative part. Across any edge, their squared differences add up to at most "
+            "the original one. So one of the two has a quotient no bigger than lambda two. <bookmark mark='d'/> "
+            "Call it z. It is never negative, it covers at most half the volume, and its quotient is at most "
+            "lambda two."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

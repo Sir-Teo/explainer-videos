@@ -3,6 +3,9 @@ from __future__ import annotations
 import itertools
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, module_box
 
@@ -33,11 +36,28 @@ def arrow(a, b, color=GREY_B):
 class Limits(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.proper()
         self.crypto()
         self.sq()
         self.parity()
         self.landscape()
+
+    def way_in(self):
+        with self.voiceover(
+            "A wall has twenty switches, and three of them work one lamp. Flip any of the three, and the lamp "
+            "changes. <bookmark mark='a'/> You aren't allowed to touch them. You only get photographs. <bookmark "
+            "mark='b'/> Check any switch on its own, and it seems to have nothing to do with the lamp. <bookmark "
+            "mark='c'/> Yet a few dozen photographs hold the answer. The data is there. Finding it is the hard "
+            "part."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.many(lambda k: pix.switch(k % 3 == 0, 0.5), 20, 5), B.arrow(), B.pic('light_bulb', 2.6), buff=0.7), r"twenty switches, three of them matter"),
+                B.Panel(picture("photo*3"), r"only photographs"),
+                B.Panel(B.row(pix.switch(True, 1.6), B.say_(r'?'), B.pic('light_bulb', 2.6), buff=0.8), r"one switch tells you nothing"),
+                B.Panel(B.row(B.pic('photo', 2.6), B.arrow(), B.pic('hourglass', 2.6), buff=0.8), r"enough data, but how long to look?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"What cannot be learned", r"When is enough data not enough?", lit=(1988, 1994), extra=((1988, r"Pitt and Valiant: \ hardness of proper learning"),
@@ -157,15 +177,16 @@ class Limits(WatchScene):
             col, UP)
         fit_x(right)
         with self.voiceover(
-            "Michael Kearns and Leslie Valiant found such limits in cryptography; the journal version appeared "
-            "in 1994. <bookmark mark='a'/> Take a public-key cryptosystem. Anyone with the public key can "
-            "encrypt random bits, so anyone can make labelled examples: a ciphertext, and the bit inside it. "
-            "<bookmark mark='b'/> The target concept is the decryption function. <bookmark mark='c'/> If some "
-            "class of functions can compute decryption, a learner for that class, fed these examples, returns a "
-            "hypothesis that decrypts a fresh challenge better than chance. That breaks the cryptosystem. "
-            "<bookmark mark='d'/> So, if RSA or factoring is hard, no efficient algorithm learns small Boolean "
-            "formulas or finite automata, whatever it outputs. <bookmark mark='e'/> And if pseudorandom functions "
-            "exist, from Part 29, small circuits cannot be learned even by asking questions."
+            
+            "Some things can't be learned quickly because secrets exist. Michael Kearns and Leslie Valiant showed "
+            "it in work published in 1994. <bookmark mark='a'/> In public-key cryptography, anyone may lock a "
+            "message. So anyone can make as many examples as they like: a locked bit, and the bit inside. "
+            "<bookmark mark='b'/> Now treat unlocking as the thing to be learned. <bookmark mark='c'/> If a fast "
+            "learner could learn it from those examples, it would open fresh messages better than chance. That "
+            "breaks the code. <bookmark mark='d'/> So if RSA is hard to break, or factoring is hard, no efficient "
+            "algorithm learns small Boolean formulas or finite automata, whatever form its answer takes. "
+            "<bookmark mark='e'/> And if pseudorandom functions exist, small circuits can't be learned even by "
+            "asking questions."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -227,16 +248,18 @@ class Limits(WatchScene):
                               r"get it to within $\tau$; \ such learners tolerate noise, \ and gradient descent on an "
                               r"average loss is one", 12.0, font_size=19, color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Kearns also defined a gentler kind of learner. <bookmark mark='a'/> A statistical-query learner "
-            "never looks at single examples; it asks for the average of some function of an example and its "
-            "label, and gets it to within a tolerance tau. Such learners survive noisy labels, and gradient "
-            "descent on an average loss is one. <bookmark mark='b'/> Now let the label be the parity of an "
-            "unknown set of k bits. Different parities are orthogonal. <bookmark mark='c'/> Any query splits into"
-            " a part that ignores the label and a part that correlates with it, and only the second depends on "
-            "the set. <bookmark mark='d'/> By Bessel's inequality those correlations have squares summing to at "
-            "most one, so each query is informative about at most one over tau squared sets. "
-            "<bookmark mark='e'/> The rest look identical, so finding the set takes at least tau squared times n "
-            "choose k queries."
+            
+            
+            "Many learners in daily use share a weakness. <bookmark mark='a'/> They never look at one example at "
+            "a time. They ask for averages over the data, and get each one to within a tolerance tau. Kearns "
+            "called that statistical-query learning. It survives noisy labels, and gradient descent on an average "
+            "loss works this way. <bookmark mark='b'/> Now hide three switches among many, as in our puzzle: the "
+            "label is the parity of an unknown set of k bits. The possible answers are all unrelated to one "
+            "another. They are orthogonal. <bookmark mark='c'/> Any average has a part that ignores the lamp, and "
+            "a part that depends on it. Only the second can give the set away. <bookmark mark='d'/> And those "
+            "clues are limited. Their squares add up to at most one, so each question can tell you about at most "
+            "one over tau squared sets. <bookmark mark='e'/> All the others look the same. So it takes at least "
+            "tau squared times n choose k questions."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells), FadeIn(ct), FadeIn(ill))
             vo.wait_until("a")
@@ -307,16 +330,17 @@ class Limits(WatchScene):
                            r"predictor got 49\% right", 4.8, font_size=18, color=KERN).next_to(bars, DOWN, buff=0.6)
         p7.align_to(bars, LEFT)
         with self.voiceover(
-            "Here are sparse parities of three bits among n, from four hundred random examples. "
-            "<bookmark mark='a'/> No single bit correlates with the label beyond the sampling noise. "
-            "<bookmark mark='b'/> A search over sets of three bits must try up to n choose three of them, and "
-            "it did: fifteen hundred and eight of fifteen hundred and forty at n equal to twenty-two. "
-            "<bookmark mark='c'/> Yet parity is easy for algebra. Each example is a linear equation over the "
-            "field of two elements, and Gaussian elimination, from Part 52, done over that field, solves it from about two n examples "
-            "in under a millisecond. Parity is learnable, just not by statistics. <bookmark mark='d'/> Flip a "
-            "few labels and elimination breaks. Learning parity with noise is believed hard; the best known "
-            "algorithm, by Avrim Blum, Adam Kalai and Hal Wasserman, takes time two to the n over log n. "
-            "<bookmark mark='e'/> It is Part 7's parity branch again: no single history bit predicts it."
+            
+            "Here is that puzzle for real: three switches hidden among n, and four hundred random examples. "
+            "<bookmark mark='a'/> No single bit is linked to the label, beyond chance. <bookmark mark='b'/> "
+            "Searching sets of three means trying up to n choose three. At n equal to twenty-two it tried fifteen "
+            "hundred and eight of fifteen hundred and forty. <bookmark mark='c'/> Yet algebra finds it at once. "
+            "Each example is a linear equation in zeros and ones, and Gaussian elimination solves them, from "
+            "about two n examples, in under a millisecond. So parity can be learned, just not by statistics. "
+            "<bookmark mark='d'/> Flip a few labels, and elimination breaks. Learning parity with noise is "
+            "believed to be hard. The best known algorithm takes time two to the n over log n. <bookmark "
+            "mark='e'/> It is the trap that fools a processor's branch predictor too: no single bit of history "
+            "gives the answer away."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.cells[0][0]), *[FadeIn(c) for c in tab.cells[0][1:]], FadeIn(tab.rule))
             for r in range(1, len(rows_) + 1):

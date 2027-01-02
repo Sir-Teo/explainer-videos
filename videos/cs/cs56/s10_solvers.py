@@ -3,6 +3,8 @@ from __future__ import annotations
 import random
 from collections import deque
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, load
 
@@ -87,12 +89,29 @@ def tree_path(n, T, a, b):
 class Solvers(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.krylov()
         self.precondition()
         self.foster()
         self.sampling()
         self.resistances()
         self.trees()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're driving across a country, and your map shows every lane and every footpath. Planning takes "
+            "all night. <bookmark mark='a'/> So you throw most of it away. In a city with fifty parallel streets, "
+            "a few will do. <bookmark mark='b'/> But one line must stay: the only bridge over the gorge. "
+            "<bookmark mark='c'/> Keep the right lines, and the small map answers almost as well as the big one. "
+            "Which are the right ones?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('river', 2.8), B.arrow(), B.pic('hourglass', 2.6), buff=0.7), r"every lane, every footpath"),
+                B.Panel(B.row(VGroup(*[Line(LEFT * 1.8, RIGHT * 1.8, stroke_width=7, color='#4CD98A' if k % 4 == 1 else '#3A4454').shift(UP * 0.3 * k) for k in range(9)])), r"of many streets, a few will do"),
+                B.Panel(picture("bridge"), r"but never lose the bridge"),
+                B.Panel(B.row(B.pic('river', 1.6), B.say_(r'$\approx$'), B.pic('river', 3.2), buff=0.6), r"small map, nearly the same answers"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Laplacian solvers and sparsifiers", r"How fast can we solve $Lx = b$?", lit=(2004, 2008), extra=((2004, r"Spielman and Teng: \ nearly-linear solver"),
@@ -145,14 +164,15 @@ class Solvers(WatchScene):
             VGroup(steps, side).shift(LEFT * (side.get_right()[0] - 6.85))
         ill = note(r"illustrative path; \ iterates computed", font_size=16).to_corner(DR, buff=0.25)
         with self.voiceover(
-            "Everything that follows needs to solve L x equals b fast. Gaussian elimination costs cubic time and, "
-            "as Part 52 showed, fills a sparse matrix in. Conjugate gradients do better. "
-            "<bookmark mark='a'/> The k-th iterate is built from b, L b, L squared b and so on: k multiplications "
-            "by L. <bookmark mark='b'/> And L to the j times b is non-zero only within j hops. "
-            "<bookmark mark='c'/> Watch it on a path, with current in at one end and out at the other. The answer "
-            "is a straight ramp, but each iteration extends it by one vertex from each end. <bookmark mark='d'/> "
-            "In general the iterations grow like the square root of the condition number, the largest eigenvalue "
-            "over lambda two. Long, thin graphs are badly conditioned; expanders are not."
+            
+            "We need to solve L x equals b fast. Gaussian elimination takes cubic time, and it fills a sparse "
+            "matrix in. Conjugate gradients do better. <bookmark mark='a'/> The k-th guess is built from b, L b, "
+            "L squared b and so on, so it takes k multiplications by L. <bookmark mark='b'/> And each "
+            "multiplication reaches just one hop further. <bookmark mark='c'/> Watch it on a path, with current "
+            "in at one end and out at the other. The answer is a straight ramp, and each step builds it by one "
+            "vertex from each end. <bookmark mark='d'/> In general the number of steps grows like the square root "
+            "of the condition number, the largest eigenvalue over lambda two. Long, thin graphs are slow. "
+            "Expanders are not."
         ) as vo:
             self.play(FadeIn(head), Create(line), FadeIn(dots), FadeIn(cap), FadeIn(k_lab))
             vo.wait_until("a")
@@ -208,14 +228,16 @@ class Solvers(WatchScene):
         caveat = note(r"computed; \ $H$ applied through its pseudo-inverse, \ for illustration", font_size=16)
         caveat.to_corner(DR, buff=0.25)
         with self.voiceover(
-            "The cure for bad conditioning is preconditioning: solve with a nearby matrix that is easier, and let "
-            "conjugate gradients correct the difference. <bookmark mark='a'/> For Laplacians, the natural nearby "
-            "matrix is the Laplacian of a sparser graph H, whose quadratic form stays within one plus or minus "
-            "epsilon of G's <bookmark mark='b'/> for every vector x at once: every energy, and so every cut. "
-            "Spielman and Teng called such an H a spectral sparsifier. <bookmark mark='c'/> Then the preconditioned "
-            "system has all its eigenvalues near one. <bookmark mark='d'/> Our test graph has three hundred vertices "
-            "and thirteen thousand six hundred and fifty-seven edges. Its sparsifier keeps one thousand five "
-            "hundred and ninety-one, and conjugate gradients drop from sixty-seven iterations to fourteen."
+            
+            "The cure is to swap the hard system for an easier one that is close to it, and let conjugate "
+            "gradients correct the difference. That is called preconditioning. <bookmark mark='a'/> For a "
+            "Laplacian, the natural choice is the Laplacian of a thinner graph, H. Every energy in H must stay "
+            "within one plus or minus epsilon of the same energy in G, <bookmark mark='b'/> for every vector at "
+            "once, and so for every cut. Spielman and Teng called such an H a spectral sparsifier. <bookmark "
+            "mark='c'/> Then the new system has all its eigenvalues near one. <bookmark mark='d'/> Our test graph "
+            "has three hundred vertices and thirteen thousand six hundred and fifty-seven edges. Its sparsifier "
+            "keeps one thousand five hundred and ninety-one, and conjugate gradients drop from sixty-seven "
+            "iterations to fourteen."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

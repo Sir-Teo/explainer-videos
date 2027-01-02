@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -41,11 +43,27 @@ def two_clusters():
 class Laplacian(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.matrices()
         self.energy()
         self.zero()
         self.connectivity()
         self.spectrum()
+
+    def way_in(self):
+        with self.voiceover(
+            "A photographer lines up eight children for a school picture. <bookmark mark='a'/> Small ones first, "
+            "then taller and taller, and the line looks smooth. <bookmark mark='b'/> Now the same children run "
+            "about and line up anyhow. It looks jagged. <bookmark mark='c'/> You could measure that by adding up "
+            "the steps between neighbours. In a graph you can have many neighbours, and the same trick works."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(8, h=1.5, cols=8), buff=0.3), r"eight children, one photograph"),
+                B.Panel(B.row(*[B.people(1, h=x, color='#5AC8FA') for x in (1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6)], buff=0.15, edge=DOWN), r"small steps: smooth"),
+                B.Panel(B.row(*[B.people(1, h=x, color='#5AC8FA') for x in (2.4, 1.2, 2.2, 1.4, 2.6, 1.6, 2.0, 1.8)], buff=0.15, edge=DOWN), r"big steps: jagged"),
+                B.Panel(picture("graph > ruler"), r"how rough is a whole graph?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The Laplacian", r"Which matrix sees the shape of a graph?", lit=(1847, 1973), extra=((1847, r"Kirchhoff: \ circuits and spanning trees"),
@@ -211,15 +229,15 @@ class Laplacian(WatchScene):
             g, DOWN, buff=0.3)
         ill = note(r"illustrative graph; \ eigenvalues computed", font_size=16).to_corner(DR, buff=0.25)
         with self.voiceover(
-            "That energy is never negative, so every eigenvalue of the Laplacian is at least zero. "
-            "<bookmark mark='a'/> We number them from the smallest: lambda one, which is always zero, with the "
-            "all-ones vector, then lambda two, and up to lambda n. <bookmark mark='b'/> When is the energy exactly "
-            "zero? Only when no edge has a difference across it: when x is constant on every connected piece of "
-            "the graph. <bookmark mark='c'/> This graph has two pieces, and two independent ways to do that: light "
-            "up the left piece, <bookmark mark='d'/> or the right one. So zero is an eigenvalue twice. In general, "
-            "the number of zero eigenvalues is the number of components. <bookmark mark='e'/> Now add a single "
-            "bridge. The graph is connected, one zero eigenvalue rises, and it does not rise far: lambda two is "
-            "small, because one edge barely holds the halves together."
+            
+            "That energy is never negative, so no eigenvalue of the Laplacian is below zero. <bookmark mark='a'/> "
+            "Number them from the smallest. Lambda one is always zero, with the all-ones vector. Then comes "
+            "lambda two, and so on up. <bookmark mark='b'/> When is the energy exactly zero? When no edge has a "
+            "difference across it, so x is constant on every connected piece. <bookmark mark='c'/> This graph has "
+            "two pieces, so there are two ways to do it: light up the left one, <bookmark mark='d'/> or the right "
+            "one. Zero is an eigenvalue twice. In general, count the zeros and you have counted the pieces. "
+            "<bookmark mark='e'/> Now add one bridge. One of the zeros rises, but not far, because one edge "
+            "barely holds the halves together."
         ) as vo:
             self.play(FadeIn(head), Create(g[0]), FadeIn(g[1]), FadeIn(facts[0]))
             vo.wait_until("a")
@@ -283,14 +301,13 @@ class Laplacian(WatchScene):
                           r"complete it is at most the vertex connectivity", 6.0, font_size=21, color=GREY_A),
         ).arrange(RIGHT, buff=0.6, aligned_edge=UP).next_to(arr_l, DOWN, buff=0.5)
         with self.voiceover(
-            "So lambda two is zero exactly when the graph falls apart, and its size says how firmly the graph holds "
-            "together. <bookmark mark='a'/> Here are four graphs on eight vertices, from the sparsest connected one, "
-            "a path, through a cycle and a cube, to the complete graph. <bookmark mark='b'/> Their second "
-            "eigenvalues climb from about fifteen hundredths to eight. <bookmark mark='c'/> Miroslav Fiedler studied "
-            "this number in 1973 and named it the algebraic connectivity. Adding an edge can never lower it, which "
-            "the next chapter proves, and unless the graph is complete it is at most the vertex connectivity, the "
-            "fewest vertices whose removal disconnects the graph. It is a robust, continuous measure of something "
-            "the drawing only hints at."
+            
+            "So lambda two is zero exactly when the graph falls apart, and its size says how firmly it holds "
+            "together. <bookmark mark='a'/> Here are four graphs on eight vertices: a path, a cycle, a cube, and "
+            "the complete graph. <bookmark mark='b'/> Their second eigenvalues climb from about fifteen "
+            "hundredths to eight. <bookmark mark='c'/> Miroslav Fiedler studied this number in 1973, and called "
+            "it the algebraic connectivity. Adding an edge can never lower it. And unless the graph is complete, "
+            "it is at most the number of vertices you'd have to remove to break the graph apart."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

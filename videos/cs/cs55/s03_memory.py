@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer import storyboard as B
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
@@ -18,11 +20,28 @@ def cell(text, color, w=2.6, h=0.5):
 class Memory(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.smash()
         self.defences()
         self.aslr()
         self.rop()
         self.control()
+
+    def way_in(self):
+        with self.voiceover(
+            "A clerk copies names on to a card. Under the name, the same card says which office to send it to. "
+            "<bookmark mark='a'/> One day somebody gives a very long name. The clerk keeps copying, and runs over "
+            "the line below. <bookmark mark='b'/> The last words of that name were: room nine. <bookmark "
+            "mark='c'/> And off goes the card to room nine. Nobody had told the clerk to stop at the edge of the "
+            "box."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.over(pix.box(r'name', '#5AC8FA', 60, w=7), pix.box(r'send to: room 2', '#4CD98A', 60, w=7), buff=0.15), r"two lines on a card"),
+                B.Panel(pix.over(pix.box(r'a very long name', '#FF7A7A', 60, w=7), pix.box(r'that never stops', '#FF7A7A', 60, w=7), buff=0.15), r"it runs over the next line"),
+                B.Panel(pix.over(pix.box(r'a very long name', '#FF7A7A', 60, w=7), pix.box(r'send to: room 9', '#FF7A7A', 60, w=7), buff=0.15), r"the name ends: room nine"),
+                B.Panel(picture("envelope > door"), r"and the card obeys"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Memory corruption, and return-oriented programming", r"What happens when input is longer than its buffer?", lit=(1988, 2007), extra=((1988, r"the Morris worm"), (1996, r"Aleph One"), (2007, r"Shacham: \ ROP")), part=PART, said="Chapter two. Memory corruption, and return-oriented programming.")
@@ -50,15 +69,15 @@ class Memory(WatchScene):
                           r"theirs", 5.6, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.4, 0.1, 0])
         with self.voiceover(
-            "We begin where Part 11 left a loose thread. A function keeps its local variables on the stack: here a "
-            "sixty-four byte buffer, some saved registers, and, just above them, the address the function will "
-            "return to. <bookmark mark='a'/> Now copy input into the buffer with a routine that has no bound. This is "
-            "C's gets, so dangerous it was removed from the language in 2011. <bookmark mark='b'/> Give it more than "
-            "sixty-four bytes and it writes straight past the buffer, over the saved registers, and over the saved "
-            "return address. When the function returns, it jumps wherever those overwritten bytes point. "
-            "<bookmark mark='c'/> Point it back into the buffer, which now holds the attacker's own instructions, and "
-            "the program is theirs. This is the overflow the Morris worm used in 1988 and the article by Aleph One "
-            "explained in 1996."
+            
+            "When a function runs, it keeps its notes on the stack. Here is a buffer of sixty-four bytes, then "
+            "some saved registers, and just above them the address to go back to when it's done. <bookmark "
+            "mark='a'/> Now copy some input into the buffer, with a routine that never checks the length. C had "
+            "one called gets. It was so dangerous that it was removed from the language in 2011. <bookmark "
+            "mark='b'/> Give it more than sixty-four bytes, and it writes straight on, over the registers and "
+            "over the return address. When the function finishes, it jumps wherever those bytes say. <bookmark "
+            "mark='c'/> Point them back into the buffer, which now holds the attacker's own instructions, and the "
+            "program is theirs. The Morris worm did this in 1988."
         ) as vo:
             self.play(FadeIn(head), FadeIn(frame), FadeIn(fl), FadeIn(growl))
             vo.wait_until("a")
@@ -152,7 +171,7 @@ class Memory(WatchScene):
             "<bookmark mark='b'/> If the layout is re-randomised on every attempt, the number of tries to the first "
             "hit is a geometric random variable with mean one over p, which is two to the k. "
             "<bookmark mark='c'/> Here are the published entropies for typical layouts: a thirty-two bit system "
-            "gives only sixteen bits on one base, brute-forced in about sixty-five thousand tries, which Shacham and "
+            "gives only sixteen bits on one base, brute-forced in about sixty-five thousand tries if it changes every time, which Shacham and "
             "colleagues did in 2004; a sixty-four bit system gives nearer thirty. <bookmark mark='d'/> And a small "
             "runnable version on Pebble confirms the formula exactly: of sixty-four placements, one matches, a rate "
             "of one in sixty-four."

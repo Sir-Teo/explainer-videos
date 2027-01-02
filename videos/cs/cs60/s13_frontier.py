@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
@@ -22,8 +25,24 @@ def tile(title, body, col, w=4.2, h=3.4):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.decode()
         self.scale()
+
+    def way_in(self):
+        with self.voiceover(
+            "A night bus runs across town with one passenger on board. It burns nearly as much fuel as it would "
+            "with fifty. <bookmark mark='a'/> A chatbot is a bit like that. To write one word for you, the chip "
+            "reads through every number in the model. <bookmark mark='b'/> For the next word, it reads them all "
+            "again. <bookmark mark='c'/> What would you do with a bus like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('bus', 2.0), B.people(1, h=1.6, color='#FFD166'), buff=0.8), r"a whole bus, one passenger"),
+                B.Panel(B.row(D.bookshelf(3.0), B.arrow(), B.bubble(r'one word', '#4CD98A', 60), buff=0.6), r"read everything, write one word"),
+                B.Panel(picture("repeat > bookshelf"), r"and then all of it again"),
+                B.Panel(B.row(B.pic('bus', 1.8), B.people(20, h=0.8, cols=7), B.say_(r'?'), buff=0.6), r"what would you do?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Frontier: \ accelerators for language models", r"Why does generating one word at a time waste a chip?", lit=(2017, 2022), extra=((2017, r"Jouppi et al.: \ the TPU"),
@@ -112,15 +131,15 @@ class Frontier(WatchScene):
         foot = wrapped_label(r"the same fight as chapter eight: \ shorten the distance a byte must travel", 12.4,
                              font_size=21, color=WHITE).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "The largest models do not fit on one chip, and the frontier is in how chips are put together. "
-            "<bookmark mark='a'/> Cerebras made a single processor out of an entire silicon wafer, its memory spread "
-            "among hundreds of thousands of cores, with spare cores so that manufacturing defects can be routed "
-            "around. <bookmark mark='b'/> Most others went the opposite way: chiplets, several small dies in one "
-            "package, joined by short and dense wires, which yield better than one huge die and can mix "
-            "manufacturing processes. <bookmark mark='c'/> And memory is stacked into towers of DRAM dies right "
-            "beside the processor, wide and close, which is where an accelerator's bandwidth comes from. "
-            "<bookmark mark='d'/> All three are the fight of chapter eight, at a larger scale: shorten the distance "
-            "that every byte must travel."
+            
+            "The largest models don't fit on one chip, so the frontier is in how chips are put together. "
+            "<bookmark mark='a'/> Cerebras made a single processor out of an entire wafer of silicon. Its memory "
+            "is spread among hundreds of thousands of cores, with spares, so that the flaws can be routed around. "
+            "<bookmark mark='b'/> Most others went the opposite way, with chiplets: several small chips in one "
+            "package, joined by short, dense wires. Small ones are easier to make without flaws, and they can mix "
+            "manufacturing processes. <bookmark mark='c'/> And memory is stacked in towers right beside the "
+            "processor, which is where an accelerator's bandwidth comes from. <bookmark mark='d'/> It is all one "
+            "fight: shorten the distance that every byte must travel."
         ) as vo:
             self.play(FadeIn(head))
             for mk, t in zip("abc", tiles):

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, mono
 
@@ -19,11 +21,27 @@ def node(sym: str, color=GREY_B):
 class Denotational(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.denote()
         self.equations()
         self.compute()
         self.contexts()
         self.recursion()
+
+    def way_in(self):
+        with self.voiceover(
+            "A dozen. Three times four. Half of twenty-four. <bookmark mark='a'/> Those are three different "
+            "things to say, and if you work them out you do three different sums. <bookmark mark='b'/> Yet nobody "
+            "thinks they are three different numbers. They all name the same one. <bookmark mark='c'/> Could a "
+            "program be like that? Forget how it gets there, and ask only which thing it names."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'a dozen', '#FFD166', 90), B.say_(r'$3 \times 4$', '#5AC8FA', 90), B.say_(r'$24 / 2$', '#FF7A7A', 90), buff=1.0), r"three things to say"),
+                B.Panel(picture("calculator*3"), r"three different sums"),
+                B.Panel(B.row(B.say_(r'12', '#4CD98A', 220)), r"one number"),
+                B.Panel(picture("code_page > ?"), r"which thing does this name?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Meaning as mathematics", r"What object does a program stand for?", lit=(1971,), extra=((1971, r"Scott and Strachey: \ toward a mathematical semantics"),), part=PART, said="Chapter two. Meaning as mathematics. What object does a program stand for?")
@@ -118,16 +136,16 @@ class Denotational(WatchScene):
         vals[1].next_to(two, RIGHT, buff=0.12)
         ill = note(r"illustrative", font_size=16).next_to(env, DOWN, buff=0.12)
         with self.voiceover(
-            "There is one equation for each construct, and the environment, rho, supplies the values of the free "
-            "variables. <bookmark mark='a'/> A numeral means its number. A variable means what the environment says. "
-            "<bookmark mark='b'/> An arithmetic term means the operation applied to the meanings of its sides; a "
-            "conditional means one branch or the other, by the meaning of its condition. <bookmark mark='c'/> A "
-            "function means a mathematical function: given v, the meaning of its body with x bound to v. An "
-            "application means the function's meaning applied to the argument's. A term that never finishes means "
-            "bottom, the undefined element, and bottom spreads through every operation. <bookmark mark='d'/> Notice "
-            "that each right-hand side mentions only the meanings of the parts. This is compositionality: meaning is "
-            "assembled from the leaves up, with no machine and no order of steps. <bookmark mark='e'/> One construct "
-            "is missing, and it is the interesting one: fix."
+            
+            "There is one equation for each kind of term, and rho holds the values of the variables. <bookmark "
+            "mark='a'/> A numeral means its number. A variable means whatever rho says. <bookmark mark='b'/> A "
+            "sum means the sum of the meanings of its sides. A conditional means one branch or the other. "
+            "<bookmark mark='c'/> A function means a mathematical function: give it v, and you get the meaning of "
+            "its body with x bound to v. Applying it means what you'd expect. A term that never finishes means "
+            "bottom, the undefined element, and bottom spreads through every operation. <bookmark mark='d'/> "
+            "Notice that each right-hand side mentions only the meanings of the parts. This is compositionality. "
+            "Meaning is built from the leaves up, with no machine and no order of steps. <bookmark mark='e'/> One "
+            "construct is missing, and it is the interesting one: fix."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -292,16 +310,17 @@ class Denotational(WatchScene):
         body = VGroup(der, ff, tab, notes, r2)
         body.shift(UP * ((head.get_bottom()[1] - 0.3 + -3.6) / 2 - body.get_y()))
         with self.voiceover(
-            "Recursion is where the mathematics has to work. <bookmark mark='a'/> The meaning of fix f x arrow e "
-            "should be a function g that satisfies its own definition: the map from v to the meaning of the body, "
-            "with f bound to g itself. <bookmark mark='b'/> Write the right-hand side as a functional F, which takes "
-            "a candidate h to an improved one. Then g equals F of g: a recursive function means a fixed point of F. "
-            "<bookmark mark='c'/> For factorial, F of h, at n, is one if n is zero, and n times h of n minus one "
-            "otherwise. <bookmark mark='d'/> But an equation can have several solutions. Both of these are fixed "
-            "points of factorial's F: they agree on the naturals, and on negative numbers one is undefined while the "
-            "other is zero. <bookmark mark='e'/> Which is the meaning? Run fact on minus one, and it calls itself on "
-            "minus two, minus three, forever. So the answer there is undefined: the least defined fixed point. Making"
-            " least precise, and proving that it always exists, is domain theory, the next chapter."
+            
+            "Recursion is where the mathematics has to work. <bookmark mark='a'/> The meaning of fix should be a "
+            "function g that satisfies its own definition: g appears on both sides. <bookmark mark='b'/> Write "
+            "the right-hand side as a machine F, which takes a guess h and returns a better one. Then g equals F "
+            "of g. Put g in, and g comes out. That is called a fixed point. <bookmark mark='c'/> For factorial, F "
+            "of h, at n, is one if n is zero, and n times h of n minus one otherwise. <bookmark mark='d'/> But an "
+            "equation can have several solutions. Both of these are fixed points. They agree on the naturals, and "
+            "on negative numbers one is undefined while the other is zero. <bookmark mark='e'/> Which one is the "
+            "meaning? Run fact on minus one, and it calls itself on minus two, minus three, for ever. So the "
+            "answer there is undefined, and we want the fixed point that is defined in the fewest places: the "
+            "least one. Does it always exist?"
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

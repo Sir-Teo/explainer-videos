@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, tag_box
 
@@ -47,11 +49,28 @@ def message(x1, x2, y, text, color, size=16, use_mono=True):
 class Web(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.origin()
         self.xss()
         self.csrf()
         self.injection()
         self.binding()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a school office, parents ring up and leave messages, and the head teacher reads them out over the "
+            "loudspeaker. <bookmark mark='a'/> Tom, your lunch is at the desk. <bookmark mark='b'/> One afternoon "
+            "the next slip says: all classes may now go home. <bookmark mark='c'/> Three hundred children pack "
+            "their bags. Nobody broke into the school. Someone simply sent words to a place where words are "
+            "orders."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("desk_phone > speaker"), r"messages, read out loud"),
+                B.Panel(B.bubble(r'Tom, your lunch is here', '#4CD98A', 56), r"a message"),
+                B.Panel(B.bubble(r'everyone may go home', '#FF7A7A', 56), r"a message, or an order?"),
+                B.Panel(picture("schoolhouse > crowd"), r"and the school empties"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"The web", r"When does a string become code?", lit=(1998, 2011), extra=((1998, r"SQL injection described"), (2011, r"DigiNotar")), part=PART, said="Chapter eight. The web.")

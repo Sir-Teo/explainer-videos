@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.ai.ai1.compute import BOOKS
 from videos.cs.cs60.compute import load as load60
@@ -151,9 +154,26 @@ TITLES = list(BOOKS.values())
 class Bridges(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shelf()
         self.towers()
         self.descent()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three neighbours dig three wells, each in their own garden. They use different spades, and hardly "
+            "ever talk. <bookmark mark='a'/> A long way down, one of them pours some red dye into the water, for "
+            "a joke. <bookmark mark='b'/> The next morning, all three buckets come up pink. <bookmark mark='c'/> "
+            "They had been digging down to the same water all along. This series has two neighbours. What happens "
+            "if you pour in some dye?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[VGroup(Rectangle(width=1.7, height=0.9, color='#8C94A0', fill_opacity=1, stroke_width=0).shift(DOWN * 0.7), Line([-0.7, -0.25, 0], [-0.7, 0.8, 0], color='#9A6B3F', stroke_width=9), Line([0.7, -0.25, 0], [0.7, 0.8, 0], color='#9A6B3F', stroke_width=9), Polygon([-1.1, 0.75, 0], [1.1, 0.75, 0], [0, 1.4, 0], color='#D9534E', fill_opacity=1, stroke_width=0), Line([0, 0.75, 0], [0, 0.15, 0], color='#E8EAED', stroke_width=4), Rectangle(width=0.36, height=0.34, color='#C9A26B', fill_opacity=1, stroke_width=0)) for _ in range(3)], buff=0.8), r"three gardens, three wells"),
+                B.Panel(B.row(D.drop(1.6, color='#FF5A6E'), B.arrow(), VGroup(Rectangle(width=1.7, height=0.9, color='#8C94A0', fill_opacity=1, stroke_width=0).shift(DOWN * 0.7), Line([-0.7, -0.25, 0], [-0.7, 0.8, 0], color='#9A6B3F', stroke_width=9), Line([0.7, -0.25, 0], [0.7, 0.8, 0], color='#9A6B3F', stroke_width=9), Polygon([-1.1, 0.75, 0], [1.1, 0.75, 0], [0, 1.4, 0], color='#D9534E', fill_opacity=1, stroke_width=0), Line([0, 0.75, 0], [0, 0.15, 0], color='#E8EAED', stroke_width=4), Rectangle(width=0.36, height=0.34, color='#C9A26B', fill_opacity=1, stroke_width=0)), buff=0.6), r"red dye in one"),
+                B.Panel(B.row(D.drop(1.8, color='#FF9AA8'), D.drop(1.8, color='#FF9AA8'), D.drop(1.8, color='#FF9AA8'), buff=0.9), r"pink water in all three"),
+                B.Panel(B.row(B.tower(w=1.1), B.tower(w=1.1), B.tower(w=1.1), B.say_(r'?'), buff=0.7), r"what do three series share?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Where the series meet", r"What does computer science share with learning, \ and with analysis?", lit=(1936, 1948), part=PART, said="Chapter ten. Where the series meet.")
@@ -237,16 +257,16 @@ class Bridges(WatchScene):
         tw = {k: series_tower(k) for k in TOWERS}
         caption = [None]
         with self.voiceover(
+            
             "Draw the three series as towers, one floor for each part: AI, Built on the left, this series in the "
-            "middle, Analysis, Built on the right. <bookmark mark='a'/> The first bridge is the one every model "
-            "crosses. Part 23 set gradient descent against Newton's method; AI, Built's Part 11 trains every network "
-            "with descendants of that step: momentum, Adam, and learning-rate schedules. <bookmark mark='b'/> Part "
-            "57 asked when learning is possible at all, with PAC bounds and the VC dimension; AI, Built's Part 8 asks "
-            "the same question of real models, with Rademacher complexity and double descent. <bookmark mark='c'/> "
-            "Part 60 built a systolic array and put it on the roofline; AI, Built's Part 17 puts GPUs on the same "
-            "roofline, and tiles matrix products to climb it. <bookmark mark='d'/> And Shannon's paper of 1948 sits "
-            "under both. Part 28 proved his channel theorem with typical sets; AI, Built's first part met the same "
-            "typical sets on the way to cross-entropy, the loss every language model is trained on."
+            "middle, Analysis, Built on the right. <bookmark mark='a'/> The first bridge is the one that every "
+            "model crosses. We set gradient descent against Newton's method in Part 23. AI, Built trains every "
+            "network with descendants of that step. <bookmark mark='b'/> In Part 57 we asked when learning is "
+            "possible at all. AI, Built's Part 8 asks the same of real models. <bookmark mark='c'/> In Part 60 we "
+            "built a systolic array and put it on the roofline. AI, Built's Part 17 puts GPUs on the same "
+            "roofline, and climbs it in the same way. <bookmark mark='d'/> And Shannon's paper of 1948 sits under "
+            "both. His typical sets prove the channel theorem in our Part 28. In AI, Built's first part they lead "
+            "to cross-entropy, the loss that every language model is trained on."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(t[1:]) for t in tw.values()],
                       *[LaggedStart(*[FadeIn(f) for f in t.floors], lag_ratio=0.02) for t in tw.values()],
@@ -256,15 +276,15 @@ class Bridges(WatchScene):
                 vo.wait_until(mk)
                 old = self.light(tw, spec, caption, old)
         with self.voiceover(
-            "On the other side stands analysis. <bookmark mark='a'/> The lowest bridge is the oldest. Turing's paper "
-            "of 1936 was called On Computable Numbers: a real number is computable if a machine can write out its "
-            "digits. Analysis, Built's first part builds the real numbers and proves, with Cantor's diagonal, that "
-            "they are uncountable. Machines can be listed, so almost every real number is one that no machine can "
-            "write. <bookmark mark='b'/> Part 19's fast Fourier transform, from Cooley and Tukey in 1965, computes "
-            "the Fourier transform of Analysis, Built's Part 9, taken on a finite cycle of points instead of the "
-            "whole line. <bookmark mark='c'/> And Part 52's iterations, Newton's method above all, converge for the "
-            "reasons Analysis, Built's Part 2 proves: Cauchy sequences, and Taylor's theorem with its remainder, "
-            "which also says how fast."
+            
+            "On the other side stands analysis. <bookmark mark='a'/> The lowest bridge is the oldest. Turing's "
+            "paper of 1936 was called On Computable Numbers. A real number is computable if a machine can write "
+            "out its digits. Analysis, Built begins by proving that the real numbers can't be put in a list. "
+            "Machines can be listed. So almost every real number is one that no machine can ever write. <bookmark "
+            "mark='b'/> The fast Fourier transform of Part 19 computes the transform of Analysis, Built's Part 9, "
+            "on a ring of points instead of the whole line. <bookmark mark='c'/> And Newton's method, in Part 52, "
+            "settles down for the reasons proved in Analysis, Built's Part 2: Cauchy sequences, and Taylor's "
+            "theorem with its remainder, which also says how fast."
         ) as vo:
             for mk, spec in zip("abc", AN_BRIDGES):
                 vo.wait_until(mk)
@@ -323,17 +343,17 @@ class Bridges(WatchScene):
                      w=4.6, h=1.0),
         ).arrange(DOWN, buff=0.22).move_to([3.9, -1.6, 0])
         with self.voiceover(
-            "Some ideas stand on all three towers at once. Take the step that trains every model. "
-            "<bookmark mark='a'/> Taylor's theorem, from Analysis, Built's Part 2: f at x plus h is f at x, plus the "
-            "slope times h, plus half the second derivative at some point in between, times h squared. "
-            "<bookmark mark='b'/> Now take Part 23's step: h is minus eta times the slope. The middle term becomes "
-            "minus eta times the slope squared. <bookmark mark='c'/> If the curvature is never more than L, the last "
-            "term is at most L over two, times eta squared, times the slope squared, so f falls by at least eta "
-            "times one minus L eta over two, times the slope squared. <bookmark mark='d'/> Choose eta equal to one "
-            "over L, and every step lowers f by at least the slope squared over two L. <bookmark mark='e'/> That "
-            "inequality is why a learning rate has a ceiling, an early lesson of AI, Built's Part 11: step further "
-            "than two over L, and the guarantee is gone. In many dimensions the slope becomes the gradient, the "
-            "derivative of Analysis, Built's Part 4."
+            
+            "Some ideas stand on all three towers at once. Take the step that trains every model. <bookmark "
+            "mark='a'/> Taylor's theorem says that f at x plus h is f at x, plus the slope times h, plus half the "
+            "second derivative at some point in between, times h squared. <bookmark mark='b'/> Now take a step "
+            "downhill: h is minus eta times the slope. The middle term becomes minus eta times the slope squared. "
+            "<bookmark mark='c'/> If the curvature is never more than L, the last term is at most L over two, "
+            "times eta squared, times the slope squared. So f falls by at least eta times one minus L eta over "
+            "two, times the slope squared. <bookmark mark='d'/> Choose eta equal to one over L, and every step "
+            "lowers f by at least the slope squared over two L. <bookmark mark='e'/> That is why a learning rate "
+            "has a ceiling. Step further than two over L, and the guarantee is gone. In many dimensions the slope "
+            "becomes the gradient, and the rest is the same."
         ) as vo:
             self.play(FadeIn(head), Create(ax), Create(curve), FadeIn(ill))
             vo.wait_until("a")

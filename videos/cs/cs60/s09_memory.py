@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, module_box
 from videos.cs.cs60.common import commas, say_int
@@ -13,11 +16,27 @@ N_ITEMS, ITEM_BYTES, BANKS, PARTIAL_BYTES = 2 ** 28, 4, 16, 8
 class Memory(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.byte()
         self.wires()
         self.stacked()
         self.pim()
         self.crossbar()
+
+    def way_in(self):
+        with self.voiceover(
+            "How many eggs go into your aunt's cake? It's in a book in her kitchen, across town. <bookmark "
+            "mark='a'/> You could drive over and fetch the book. <bookmark mark='b'/> You could ask her to move "
+            "in next door. <bookmark mark='c'/> Or you could ring her up, and ask her to look. Computers mostly "
+            "do the first, for every number they need. What would it take to do the others?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.2), B.say_(r'?'), buff=0.8), r"how many eggs?"),
+                B.Panel(B.row(D.house(1.7), B.arrow(1.3), D.car(1.1), B.arrow(1.3), D.house(1.7), buff=0.3), r"fetch the book"),
+                B.Panel(B.row(D.house(2.2), D.house(2.2), buff=0.2), r"move in next door"),
+                B.Panel(B.row(B.people(1, h=2.0), D.phone(1.9), B.arrow(), D.book(1.9), buff=0.5), r"or ask her to look"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Computing near memory", r"If moving data costs most, \ why not move the work?", lit=(2013, 2014, 2021), extra=((2013, r"HBM standardized"),
@@ -212,14 +231,14 @@ class Memory(WatchScene):
             ds = VGroup(*[Dot(lines[k % len(lines)].get_start(), radius=0.04, color=color) for k in range(n)])
             return ds, [MoveAlongPath(d, lines[k % len(lines)]) for k, d in enumerate(ds)]
         with self.voiceover(
-            "The first answer is to bring memory closer. <bookmark mark='a'/> A conventional DRAM module sits "
-            "centimetres from the processor, across the board, on a channel sixty-four data wires wide. "
-            "<bookmark mark='b'/> High Bandwidth Memory, standardized in 2013, stacks several DRAM dies on top of "
-            "one another, joins them with vertical wires through the silicon, and sets the stack beside the "
-            "processor on a slab of silicon, with one thousand and twenty-four data wires per stack, millimetres "
-            "long. <bookmark mark='c'/> Shorter wires cost less energy per bit, and many more of them run at once. "
-            "Chapter six's GPU gets its nine hundred gigabytes a second this way, and so do later TPUs. But the "
-            "data still has to make the trip."
+            
+            "The first answer is for memory to move in next door. <bookmark mark='a'/> An ordinary DRAM module "
+            "sits centimetres from the processor, across the board, on sixty-four data wires. <bookmark "
+            "mark='b'/> High Bandwidth Memory, standardized in 2013, stacks several memory chips on top of one "
+            "another, joined by wires that run straight up through the silicon. The stack sits right beside the "
+            "processor, with one thousand and twenty-four data wires, millimetres long. <bookmark mark='c'/> "
+            "Shorter wires cost less energy per bit, and many more of them run at once. That is how the GPU we "
+            "met gets its nine hundred gigabytes a second. But the data still has to make the trip."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tops), FadeIn(ill))
             vo.wait_until("a")

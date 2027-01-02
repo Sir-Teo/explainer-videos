@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -68,11 +70,28 @@ def three_clusters():
 class Fiedler(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rayleigh()
         self.minmax()
         self.relax()
         self.vector()
         self.planted()
+
+    def way_in(self):
+        with self.voiceover(
+            "Thirty children are going on a trip, in two buses of fifteen. Friends want to ride together. "
+            "<bookmark mark='a'/> How do you split the class and separate as few friends as possible? <bookmark "
+            "mark='b'/> There are more than seventy million ways. <bookmark mark='c'/> So cheat a little. Suppose "
+            "a child could sit partly on one bus and partly on the other. Strangely, that makes the question "
+            "easy."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(15, h=0.75, cols=5), B.people(15, h=0.75, cols=5, color='#FFD166'), buff=1.6), r"thirty children, two buses"),
+                B.Panel(picture("two_crowds > snip"), r"separate as few friends as you can"),
+                B.Panel(B.row(B.say_(r'77,558,760', '#FF7A7A', 130)), r"ways to split the class"),
+                B.Panel(B.row(B.pic('bus', 2.2), B.people(1, h=2.0, color='#FFD166'), B.pic('bus', 2.2), buff=0.5), r"what if you could sit in between?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Rayleigh quotients and the Fiedler vector", r"Why does an eigenvector know where to cut?", lit=(1905, 1973), extra=((1905, r"Fischer: \ the min-max principle"),
@@ -141,15 +160,16 @@ class Fiedler(WatchScene):
         bar_m = always_redraw(bars)
         ptr = always_redraw(pointer)
         with self.voiceover(
-            "Chapter one promised that adding an edge never lowers lambda two. The tool that proves it, and much "
-            "more, is the Rayleigh quotient: the energy of a labelling divided by its size. <bookmark mark='a'/> "
-            "Because L is symmetric, its eigenvectors can be chosen orthonormal, and any x is a combination of "
-            "them. <bookmark mark='b'/> In that basis the cross terms vanish: the energy is a sum of eigenvalues "
-            "times squared coefficients, and the size is the sum of the squared coefficients. "
-            "<bookmark mark='c'/> So the Rayleigh quotient is a weighted average of the eigenvalues, each weighted "
-            "by how much of x lies along its eigenvector. <bookmark mark='d'/> Move the weights and the average "
-            "moves, but it never leaves the range of the eigenvalues. <bookmark mark='e'/> Its smallest value, "
-            "zero, comes from putting all the weight on the first eigenvector, the constant one."
+            
+            "Adding an edge never lowers lambda two. To prove that, divide the energy of a labelling by its size. "
+            "That ratio is called the Rayleigh quotient. <bookmark mark='a'/> L is symmetric, so its eigenvectors "
+            "can be chosen at right angles to one another, and any labelling x is a mixture of them. <bookmark "
+            "mark='b'/> Written that way, the cross terms vanish. The energy is the eigenvalues times the squared "
+            "amounts of each, and the size is the sum of those squares. <bookmark mark='c'/> So the Rayleigh "
+            "quotient is an average of the eigenvalues, and each one counts by how much of x points its way. "
+            "<bookmark mark='d'/> Move the weights and the average moves, but it never leaves the range of the "
+            "eigenvalues. <bookmark mark='e'/> Its smallest value is zero, when all the weight is on the first "
+            "eigenvector, the constant one."
         ) as vo:
             self.play(FadeIn(head), Write(steps[0]), FadeIn(whys[0]))
             vo.wait_until("a")
@@ -199,16 +219,16 @@ class Fiedler(WatchScene):
                             r"rise", 5.4, font_size=20, color=HEAD).next_to(thm_g, DOWN, buff=0.35)
         cross = Cross(Dot(nl.n2p(0)), stroke_color=NO, stroke_width=4).scale(2.4).move_to(nl.n2p(0) + UP * 0.25)
         with self.voiceover(
-            "Now forbid the constant vector: allow only labellings orthogonal to the all-ones vector, whose values "
-            "sum to zero. <bookmark mark='a'/> Then the first weight is zero, "
-            "<bookmark mark='b'/> the average runs over lambda two and above, and it can never be smaller than "
-            "lambda two. <bookmark mark='c'/> Put all the weight on the second eigenvector and the average "
-            "reaches lambda two exactly. So lambda two is the smallest Rayleigh quotient among vectors orthogonal "
-            "to the constant. <bookmark mark='d'/> The general statement is the Courant–Fischer theorem: the k-th "
-            "eigenvalue is the best, over all k-dimensional subspaces, of the worst quotient inside. Ernst Fischer "
-            "proved it in 1905, and Richard Courant extended it in 1920. "
-            "<bookmark mark='e'/> And here is chapter one's promise. Adding an edge adds a square to the energy of "
-            "every vector, so every quotient rises, and with them every eigenvalue."
+            
+            "Now forbid the constant labelling. Allow only values that add up to zero. <bookmark mark='a'/> The "
+            "first weight is then zero. <bookmark mark='b'/> The average runs over lambda two and everything "
+            "above, so it can't be smaller than lambda two. <bookmark mark='c'/> Put all the weight on the second "
+            "eigenvector, and it reaches lambda two exactly. So lambda two is the smallest Rayleigh quotient of "
+            "any labelling that adds up to zero. <bookmark mark='d'/> The same idea gives every eigenvalue. In "
+            "each k-dimensional space of labellings, find the worst quotient, then choose the space whose worst "
+            "is smallest. That is the k-th eigenvalue, by the Courant–Fischer theorem. <bookmark mark='e'/> And "
+            "now the promise. A new edge adds a square to the energy of every labelling. No quotient can fall, so "
+            "no eigenvalue can fall."
         ) as vo:
             self.play(FadeIn(head), Write(steps[0]))
             vo.wait_until("a")
@@ -261,14 +281,15 @@ class Fiedler(WatchScene):
         check = label(rf"here: \ $\tfrac{{12}}{{4}} \times {lam2:.3f} = {n * lam2 / 4:.2f} \le 1$, \ the bridge",
                       font_size=20, color=GREY_A).to_edge(DOWN, buff=0.45).shift(RIGHT * 3.0)
         with self.voiceover(
-            "Why should an eigenvector know where to cut? Write a cut as a vector: minus one on one side, plus one "
-            "on the other. <bookmark mark='a'/> An edge inside a side contributes nothing to the energy; an edge "
-            "across the cut contributes four. So the energy is four times the number of edges cut. "
-            "<bookmark mark='b'/> Asking for the best cut into two equal halves, the minimum bisection, means "
-            "minimizing the energy over vectors of plus and minus ones that sum to zero. That problem is NP-hard. "
-            "<bookmark mark='c'/> So relax it: allow any real values with the same sum and the same length. The "
-            "minimum can only drop, <bookmark mark='d'/> and by Courant–Fischer the relaxed minimum is n over four "
-            "times lambda two: a lower bound on every bisection, and the vector that attains it is the second "
+            
+            "Why should an eigenvector know where to cut? Write a cut as a labelling: minus one on one side, plus "
+            "one on the other. <bookmark mark='a'/> An edge inside a side adds nothing to the energy. An edge "
+            "across the cut adds four. So the energy is four times the number of edges cut. <bookmark mark='b'/> "
+            "The best cut into two equal halves is the lowest energy among labellings of plus and minus ones that "
+            "add up to zero. Finding it is NP-hard. <bookmark mark='c'/> So relax. Allow any numbers at all, with "
+            "the same sum and the same length, like the child who sits between two buses. With more choices, the "
+            "minimum can only drop. <bookmark mark='d'/> And we know that minimum: n over four times lambda two. "
+            "No equal split can cut fewer edges than that, and the labelling that reaches it is the second "
             "eigenvector."
         ) as vo:
             self.play(FadeIn(head), Create(g[0]), FadeIn(g[1]), FadeIn(signs))

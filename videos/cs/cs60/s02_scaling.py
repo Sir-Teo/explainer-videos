@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.compute import load as load10
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, tag_box
@@ -23,11 +26,28 @@ def tile(title, body, col, chapter, w=6.3, h=2.45):
 class Scaling(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.trends()
         self.instruction()
         self.amortize()
         self.golden()
         self.amdahl()
+
+    def way_in(self):
+        with self.voiceover(
+            "You pay somebody to hang one picture. They drive across town, find the house and unpack the tools. "
+            "<bookmark mark='a'/> The hammering takes ten seconds. <bookmark mark='b'/> Nearly all your money "
+            "went on everything else. <bookmark mark='c'/> On one visit they could hang a thousand pictures, and "
+            "each would cost next to nothing. An ordinary processor hangs one picture per visit. How much is it "
+            "wasting?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.van(3.2), B.arrow(), D.house(2.2), buff=0.6), r"drive, find, unpack"),
+                B.Panel(B.row(B.pic('photo', 2.2), B.say_(r'10 seconds', '#4CD98A', 90), buff=0.8), r"the job itself"),
+                B.Panel(B.row(B.coins(9, h=1.8), B.arrow(), D.van(3.0), buff=0.6), r"your money went on the visit"),
+                B.Panel(B.row(D.van(2.6), B.arrow(), B.many(lambda k: B.pic('photo', 1.0), 12, 4), buff=0.6), r"one visit, many pictures"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The end of general-purpose scaling", r"Where did the free speedups go?", lit=(1974, 2018), extra=((1974, r"Dennard scaling"),
@@ -118,15 +138,15 @@ class Scaling(WatchScene):
         src = note(r"energies: \ Horowitz, \ ISSCC 2014, \ 45 nm, \ approximate", font_size=16).to_edge(DOWN,
                                                                                                     buff=0.2)
         with self.voiceover(
-            "Every instruction a general-purpose processor runs goes through the stages of Part 7's pipeline. "
-            "<bookmark mark='a'/> It is fetched from the instruction cache, decoded, its registers are read, "
-            "it is executed, and its result is written back. <bookmark mark='b'/> Only one of those stages is the "
-            "work we asked for. By Mark Horowitz's figures for a forty-five nanometre chip, a thirty-two-bit add "
-            "costs a tenth of a picojoule, and just reading sixty-four bits from a small eight-kilobyte memory, the "
-            "size of an instruction cache, costs ten. <bookmark mark='c'/> So write the useful share of the energy "
-            "as the operation over the whole. <bookmark mark='d'/> Throw away every overhead except the fetch: "
-            "the share can only grow. <bookmark mark='e'/> Put in the numbers: at most about one percent. "
-            "Ninety-nine parts in a hundred go on organizing the work, not doing it."
+            
+            "This is what one visit looks like on a chip. <bookmark mark='a'/> An instruction is fetched, "
+            "decoded, its numbers are read, the work is done, and the result is written back. <bookmark "
+            "mark='b'/> Only one of those stages is the work we asked for. On a forty-five nanometre chip, a "
+            "thirty-two-bit add costs a tenth of a picojoule. Just reading sixty-four bits from a small memory, "
+            "the size of an instruction cache, costs ten. <bookmark mark='c'/> So the useful share of the energy "
+            "is the operation over the whole. <bookmark mark='d'/> Be generous, and throw away every overhead "
+            "except the fetch. <bookmark mark='e'/> Put in the numbers: at most about one percent. Ninety-nine "
+            "parts in a hundred go on organizing the work, not doing it."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -219,15 +239,14 @@ class Scaling(WatchScene):
         src = note(r"Turing lecture, \ June 2018; \ \textit{Communications of the ACM}, \ February 2019", font_size=16)
         src.to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "In June 2018 John Hennessy and David Patterson gave their Turing Award lecture, later published as A New "
-            "Golden Age for Computer Architecture. Their argument was that with Dennard scaling gone and Moore's law "
-            "slowing, the remaining road to large gains is domain-specific architecture, for four reasons."
-            " <bookmark mark='a'/> First, it can use the kind of parallelism the domain really has: a grid "
-            "of cells in lockstep, with nothing to coordinate. <bookmark mark='b'/> Second, it can manage its own "
-            "memories, filling buffers on purpose instead of hoping a cache guesses right. <bookmark mark='c'/> "
-            "Third, it can use no more precision than the work needs. <bookmark mark='d'/> And fourth, its programs "
-            "come from domain-specific languages that make the parallelism plain. Each of these is a chapter of "
-            "this part."
+            
+            "In 2018 John Hennessy and David Patterson gave their Turing Award lecture, on a new golden age for "
+            "computer architecture. The free speedups were ending, they said. The road left was hardware built "
+            "for one kind of work, and it wins in four ways. <bookmark mark='a'/> It can run things side by side "
+            "in the way the work really allows: a grid of cells in step, with nothing to coordinate. <bookmark "
+            "mark='b'/> It can fill its memories on purpose, instead of hoping a cache guesses right. <bookmark "
+            "mark='c'/> It can use no more precision than the work needs. <bookmark mark='d'/> And its programs "
+            "come from languages made for the job, which make the parallel parts plain."
         ) as vo:
             self.play(FadeIn(head), FadeIn(src))
             for mk, t in zip("abcd", tiles):

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.compute import load as load36
 from videos.cs.cs37.compute import load as load37
@@ -50,10 +52,26 @@ def fmt_factor(v):
 class Networks(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.spoof()
         self.amplify()
         self.bgp()
         self.lesson()
+
+    def way_in(self):
+        with self.voiceover(
+            "Here is a cruel prank. Ring fifty pizza shops, and give them all your neighbour's address. <bookmark "
+            "mark='a'/> Your calls take a few minutes. <bookmark mark='b'/> Your neighbour gets a street full of "
+            "scooters, and a queue at the door that the postman can't get through. <bookmark mark='c'/> Nobody "
+            "checked who was really calling. The internet delivers on the same terms."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > restaurant"), r"fifty orders, one false address"),
+                B.Panel(picture("billing_clock"), r"a few minutes of work"),
+                B.Panel(picture("van*3 > house"), r"and a street full of deliveries"),
+                B.Panel(picture("p1 > mask"), r"who was really calling?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Networks under attack", r"What does the network believe, \ and who can lie to it?", lit=(2000, 2008, 2018), extra=((2000, r"BCP 38: \ ingress filtering"),

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -11,10 +12,26 @@ from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid
 class Safety(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.statistic()
         self.affine()
         self.borrow()
         self.proof()
+
+    def way_in(self):
+        with self.voiceover(
+            "How do you stop people being burned by a microwave oven? <bookmark mark='a'/> You could put up a "
+            "sign, and tell everyone to be careful. Careful people still forget. <bookmark mark='b'/> Or you "
+            "could build an oven that will not start while the door is open. <bookmark mark='c'/> Nobody has to "
+            "remember anything. What if the language wouldn't start with the door open?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("flame > hand"), r"how do you prevent this?"),
+                B.Panel(picture("megaphone > p10/3"), r"tell everyone to be careful"),
+                B.Panel(B.row(B.door(), B.arrow(), pix.switch(False, 2.2), buff=0.7), r"door open: it won't start"),
+                B.Panel(picture("code_page > lock"), r"could a language do that?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Memory safety", r"Can the language rule the bug out?", lit=(2015, 2018), extra=((2015, r"Rust 1.0"), (2018, r"RustBelt")), part=PART, said="Chapter three. Memory safety.")
@@ -97,15 +114,14 @@ class Safety(WatchScene):
         smnote = label(r"borrows return; \ a move is final", font_size=16, color=GREY_A).next_to(
             states["moved"], DOWN, buff=0.2)
         with self.voiceover(
-            "Rust's answer reaches back to Part 14 and the typed lambda calculus. <bookmark mark='a'/> In an "
-            "ordinary type system there is a rule called contraction: if a variable is in scope you may use it as "
-            "many times as you wish. <bookmark mark='b'/> Drop that rule and you get an affine type, where a value "
-            "may be used at most once. Rust builds its whole discipline on this: every value has exactly one owner, "
-            "and assigning it to someone else moves it, so the old name is no longer usable. "
-            "<bookmark mark='c'/> You can lend a value out instead of moving it. A shared borrow gives many readers "
-            "and no writer; a unique mutable borrow gives one writer and no one else. Every borrow ends, returning "
-            "the value to its owner; but a move is final, and using what you moved is a compile error, not a "
-            "crash."
+            
+            "Rust's answer starts with a small change to the rules of types. <bookmark mark='a'/> In most "
+            "languages, once you have a variable you can use it as often as you like. Logicians call that rule "
+            "contraction. <bookmark mark='b'/> Drop it, and a value may be used at most once. That is an affine "
+            "type, and Rust is built on it. Every value has exactly one owner. Assign it to someone else and it "
+            "moves, and the old name no longer works. <bookmark mark='c'/> You can also lend a value. Many "
+            "readers may borrow it at once, or a single writer, but never both. A loan always ends, and the value "
+            "goes back to its owner. A move is final. Use something you've moved, and the program won't compile."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -135,15 +151,14 @@ class Safety(WatchScene):
         chk = label(r"all ten verdicts match what Rust would say", font_size=19, color=HEAD).next_to(
             g, DOWN, buff=0.4)
         with self.voiceover(
-            "To see what the rule buys, we built a toy borrow checker and ran it on ten small programs. "
-            "<bookmark mark='a'/> It enforces four things, each the cause of a real class of bug. No use after a "
-            "move, which would be a dangling reference. No two mutable borrows at once, which would be a data race. "
-            "No shared and mutable borrow together, so no one reads a value while another is changing it. And no "
-            "reference outliving the value it points at, which is use-after-free by another name. "
-            "<bookmark mark='b'/> Each rejected program is rejected with a reason, at compile time, and each sound "
-            "one is accepted; moving a value and then using the destination is fine, lending it within its lifetime "
-            "is fine. <bookmark mark='c'/> This is the borrow checker in miniature: it turns the whole seventy per "
-            "cent into errors the compiler catches before the program ever runs."
+            
+            "To see what this buys, we built a toy borrow checker and ran it on ten small programs. <bookmark "
+            "mark='a'/> It enforces four rules, and each one blocks a real kind of bug. Don't use a value after "
+            "you've moved it. Don't let two writers borrow at once, or they race. Don't let anyone read while "
+            "another is writing. And never keep a reference longer than the thing it points at, which is the bug "
+            "called use-after-free. <bookmark mark='b'/> Every bad program is turned away with a reason, before "
+            "it runs. Every sound one gets through. <bookmark mark='c'/> That is the borrow checker in miniature. "
+            "Whole families of memory bugs become errors the compiler reports before anyone runs the program."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(VGroup(*g.cells[0])), FadeIn(g.rule))
@@ -160,17 +175,16 @@ class Safety(WatchScene):
 
     def proof(self):
         with self.voiceover(
-            "What exactly has been proved? <bookmark mark='a'/> A program the borrow checker accepts has, by "
-            "construction, no use-after-free, no double free, no data race and no dangling pointer. The absence is "
-            "guaranteed, not merely tested. <bookmark mark='b'/> But some things genuinely need raw pointers, so "
-            "Rust keeps an escape hatch, marked unsafe, and you use it to build the safe data structures everyone "
-            "else relies on. The danger is not removed; it is penned into small blocks a human can audit. "
-            "<bookmark mark='c'/> And here the series closes a loop. In 2018 the RustBelt project gave a "
-            "machine-checked proof that the type system stays sound even accounting for that unsafe code inside the "
-            "standard library, exactly the Part 54 idea of shrinking the trusted base and then verifying it. "
-            "<bookmark mark='d'/> It is not a cure-all. Logic errors remain, the unsafe core must still be right, and "
-            "the world's existing C and C plus plus will not rewrite itself, which is a problem we leave for the "
-            "frontier."
+            
+            "What exactly has been proved? <bookmark mark='a'/> If the borrow checker accepts your program, it "
+            "has no use-after-free, no double free, no data race and no dangling pointer. That is guaranteed by "
+            "the rules, and not just by testing. <bookmark mark='b'/> Some jobs really do need raw pointers, so "
+            "Rust keeps a way out, marked unsafe. The danger hasn't gone. It is penned into small blocks that a "
+            "person can check. <bookmark mark='c'/> In 2018 the RustBelt project went further, with a "
+            "machine-checked proof that the type system stays sound even with that unsafe code inside the "
+            "standard library. <bookmark mark='d'/> It doesn't cure everything. Logic errors remain, the unsafe "
+            "parts must still be right, and the world's old C and C plus plus won't rewrite itself. That last "
+            "problem is still open."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("seal", 2.4), pix.math("?", HEAD, 190), buff=0.8), r"what exactly has been proved?", HEAD),

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
 
@@ -37,12 +40,29 @@ def derive(self, rows, whys, marks, vo, run_time=1.3):
 class Parametricity(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.abstraction()
         self.relations()
         self.free_r()
         self.checked()
         self.sort()
         self.limits()
+
+    def way_in(self):
+        with self.voiceover(
+            "A courier carries locked boxes, and can't open any of them. <bookmark mark='a'/> They may shuffle "
+            "the boxes, lose some, or deliver one twice. <bookmark mark='b'/> They can't swap a cup for a plate, "
+            "because they don't know there is a cup. <bookmark mark='c'/> So you know something about every such "
+            "courier, without watching a single one. Paint the cups before the trip or after it: the result is "
+            "the same."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(1, h=2.2), D.carton(1.9), B.pic('lock', 1.8), buff=0.5), r"boxes you can't open"),
+                B.Panel(picture("carton*3 > shuffle"), r"shuffle, lose, repeat"),
+                B.Panel(picture("!teacup"), r"but never change what's inside"),
+                B.Panel(B.row(D.paint_can(1.6), B.arrow(0.9), B.pic('envelope', 1.5), B.say_(r'$=$'), B.pic('envelope', 1.5), B.arrow(0.9), D.paint_can(1.6), buff=0.35), r"paint before or after: no difference"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Theorems for free", r"What does a type promise about every program of that type?", lit=(1983, 1989), extra=((1983, r"Reynolds: \ types, \ abstraction and parametric polymorphism"),
@@ -348,14 +368,15 @@ class Parametricity(WatchScene):
         if side.get_bottom()[1] < -3.75:
             VGroup(lists, side).shift(UP * (-3.75 - side.get_bottom()[1]))
         with self.voiceover(
-            "Wadler's paper of nineteen eighty-nine turned this into a method: write down a type, and read off its "
+            
+            "In nineteen eighty-nine Philip Wadler turned this into a method: write down a type, and read off its "
             "theorem. Take sort, which is given a comparison. <bookmark mark='a'/> Its type says that related "
-            "comparisons give related sorts. <bookmark mark='b'/> With R the graph of f, the comparisons are related "
-            "when comparing x and y gives the same answer as comparing f of x and f of y. <bookmark mark='c'/> So "
-            "for an f that preserves and reflects the order, mapping and sorting commute. <bookmark mark='d'/> The "
-            "condition matters. Our test found this list for squaring, which is not monotone: minus fifteen is "
-            "below minus six, but its square is larger. <bookmark mark='e'/> Sort, then square, and the list is "
-            "out of order; square, then sort, and it is sorted. For two x plus one, the law held on every list."
+            "comparisons give related sorts. <bookmark mark='b'/> Here that means comparing x and y must give the "
+            "same answer as comparing f of x and f of y. <bookmark mark='c'/> So if f keeps the order, mapping "
+            "and sorting can be swapped. <bookmark mark='d'/> The condition matters. Our test found this list for "
+            "squaring: minus fifteen is below minus six, but its square is larger. <bookmark mark='e'/> Sort, "
+            "then square, and the list is out of order. Square, then sort, and it is sorted. For two x plus one, "
+            "the law held on every list."
         ) as vo:
             self.play(FadeIn(head))
             derive(self, rows, whys, "abc", vo)

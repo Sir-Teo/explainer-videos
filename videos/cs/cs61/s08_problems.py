@@ -4,6 +4,9 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.compute import load as load7
 from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
@@ -70,10 +73,27 @@ CPB17 = R17["cycles"] / (ROWS[6]["cycles"] / ROWS[6]["cycles_per_byte"])
 class Problems(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.hamming()
         self.polya()
         self.headroom()
         self.ideal()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's an old joke about a man who is hunting for his keys under a street lamp. <bookmark "
+            "mark='a'/> Did you drop them here? No, he says, over there in the dark. But here I can see. "
+            "<bookmark mark='b'/> We laugh, and yet he's half right. In the dark, he would find nothing. "
+            "<bookmark mark='c'/> A good problem lies where the keys are, and where you can bring a light. How do "
+            "people find one?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('light_bulb', 2.2), B.people(1, h=2.0), D.magnifier(0.8), buff=0.5), r"looking where the light is"),
+                B.Panel(B.row(D.house_key(2.4), B.say_(r'?'), buff=0.9), r"the keys are over there"),
+                B.Panel(picture("!eye"), r"but there he can't see"),
+                B.Panel(B.row(D.house_key(2.0), B.say_(r'+'), B.pic('light_bulb', 2.2), buff=0.6), r"you need both"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Finding problems", r"Which problem is worth your years?", lit=(1945, 1991), extra=((1945, r"P\'olya: \ \textit{How to Solve It}"), (1966, r"Belady: \ the ideal cache"),

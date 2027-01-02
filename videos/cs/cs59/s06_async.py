@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, code_block, load, tag_box
 
@@ -37,12 +39,28 @@ def ladder_rows(rows, whys, x_row, x_why, y_top, dy):
 class Async(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.start()
         self.critical()
         self.commute()
         self.endless()
         self.benor()
         self.rounds()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people meet in a narrow corridor. Both step left. Both say sorry, and step right. <bookmark "
+            "mark='a'/> Then left again. Neither has done anything wrong. <bookmark mark='b'/> Usually it ends "
+            "with a laugh, but nothing says that it must. They could go on for ever. <bookmark mark='c'/> "
+            "Computers can get stuck in the same dance. What would get them out?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(1, h=2.2, color='#5AC8FA'), B.arrow(0.9), B.arrow(0.9).rotate(PI), B.people(1, h=2.2, color='#FFD166'), buff=0.4), r"after you. No, after you."),
+                B.Panel(picture("p1 + p1 > repeat"), r"nobody is doing it wrong"),
+                B.Panel(picture("hourglass*4"), r"it need never end"),
+                B.Panel(picture("laptop*3 > ?"), r"what gets them out?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Asynchrony: \ FLP and randomness", r"What exactly does one crash break, \ and how "
@@ -229,14 +247,15 @@ class Async(WatchScene):
             w2, DOWN, buff=0.15)
         sep = DashedLine([0.15, 2.6, 0], [0.15, -3.3, 0], color=GREY_D, stroke_width=1.2, dash_length=0.08)
         with self.voiceover(
-            "Two cases destroy it. <bookmark mark='a'/> If e prime is a step of some process other than p, the two "
-            "steps commute: applying them in either order gives the same configuration. <bookmark mark='b'/> "
-            "Then D one is reachable from D zero, a one-valent configuration below a zero-valent one. Impossible. "
-            "<bookmark mark='c'/> If e prime is a step of p itself, let p fall silent. "
-            "A protocol that survives one crash must have a finite run from C zero, call it sigma, "
-            "in which p never moves and someone decides. <bookmark mark='d'/> Sigma involves no step of p, so it "
-            "commutes with both of p's steps. From its end A, one path reaches zero-valent, another one-valent. "
-            "<bookmark mark='e'/> So A is bivalent, yet a decision was made there. Contradiction either way."
+            
+            "Who takes that other step, e prime? <bookmark mark='a'/> Suppose it is somebody other than p. Then "
+            "the order doesn't matter: take the two steps either way, and you end in the same place. <bookmark "
+            "mark='b'/> So a configuration bound to decide one can be reached from a configuration bound to "
+            "decide zero. Impossible. <bookmark mark='c'/> Now suppose it is p itself. Let p fall silent. The "
+            "protocol survives one crash, so from C zero there must be a finite run, call it sigma, in which p "
+            "never moves and somebody decides. <bookmark mark='d'/> Sigma doesn't involve p, so it can be swapped "
+            "with either of p's steps. From its end, A, one path leads to zero and another to one. <bookmark "
+            "mark='e'/> So A is still undecided, yet a decision was made there. A contradiction either way."
         ) as vo:
             self.play(FadeIn(head), Create(sep))
             vo.wait_until("a")

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as SB
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono, module_box, ruled, share_said
 
@@ -51,11 +53,28 @@ NULL_ABOVE = float(np.mean(NULL >= B["env_spread"]))
 class Bias(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.stack()
         self.env_size()
         self.link_order()
         self.paper()
         self.verdict()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two friends compare bathroom scales. One of them has lost a kilo, and is delighted. <bookmark "
+            "mark='a'/> Nothing about them has changed. They only moved the scales off the tiles and onto the "
+            "carpet. <bookmark mark='b'/> They never thought of mentioning it, because who would? <bookmark "
+            "mark='c'/> Now time a program twice, on the same computer, with the same input. What could be the "
+            "carpet?"
+        ) as vo:
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(VGroup(RoundedRectangle(width=2.6, height=1.7, corner_radius=0.2, color='#C9D3E0', fill_opacity=1, stroke_width=0), Circle(radius=0.5, color='#0B1014', fill_opacity=1, stroke_width=0).shift(UP * 0.25), Line([0, 0.25, 0], [0.3, 0.55, 0], color='#FF5A6E', stroke_width=6)), SB.say_(r'$-1$ kg', '#4CD98A', 110), buff=0.8), r"a kilo lighter!"),
+                SB.Panel(SB.row(VGroup(Rectangle(width=4.2, height=0.45, color='#A8556B', fill_opacity=1, stroke_width=0), *[Line([-1.9 + 0.25 * k, 0.2, 0], [-1.9 + 0.25 * k, 0.5, 0], color='#C97B8F', stroke_width=5) for k in range(16)], RoundedRectangle(width=2.0, height=0.7, corner_radius=0.15, color='#C9D3E0', fill_opacity=1, stroke_width=0).shift(UP * 0.75))), r"the scales moved to the carpet"),
+                SB.Panel(picture("speech > ?"), r"nobody mentions it"),
+                SB.Panel(SB.row(SB.pic('code_page', 2.0), SB.pic('clock', 1.9), SB.say_(r'?'), buff=0.6), r"what is a program's carpet?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Measurement bias", r"Can a variable nobody reads change a program's speed?", lit=(2009, 2013), extra=((2009, r"Mytkowicz et al.: \ wrong data"),
@@ -120,17 +139,17 @@ class Bias(WatchScene):
         split = label(r"split across two lines", font_size=16, color=NO).next_to(cells, UP, buff=0.12).align_to(
             cells[2], LEFT)
         with self.voiceover(
-            "Why would a variable nobody reads matter? <bookmark mark='a'/> When Linux starts a program, it copies "
-            "the environment strings and the arguments to the very top of the new stack, then the pointers to "
-            "them, and only below those do the program's own frames begin. <bookmark mark='b'/> So every byte "
-            "added to the environment pushes every frame down. Write the address of a hot local variable as the "
-            "top, minus the environment, minus everything else. <bookmark mark='c'/> The calling convention keeps "
-            "the stack aligned to sixteen bytes, so the address moves in sixteen-byte steps. "
-            "<bookmark mark='d'/> Within a sixty-four-byte cache line, from Part 9, it can sit in four places, "
-            "<bookmark mark='e'/> and within a four-kilobyte page in two hundred and fifty-six. An object split "
-            "across two lines costs two accesses, and a load whose address matches an earlier store's in its low "
-            "twelve bits can be held up by the processor, which compares only those bits at first. Which case you "
-            "get depends on the environment."
+            
+            "Why would a variable that nobody reads matter? <bookmark mark='a'/> When Linux starts a program, it "
+            "puts the environment at the very top of the stack, and the program's own variables go underneath. "
+            "<bookmark mark='b'/> So every byte you add pushes everything else down. The address of a busy local "
+            "variable is the top, minus the environment, minus the rest. <bookmark mark='c'/> The stack is kept "
+            "in steps of sixteen bytes, so that address moves sixteen bytes at a time. <bookmark mark='d'/> "
+            "Inside a sixty-four-byte cache line, there are four places it can land. <bookmark mark='e'/> Inside "
+            "a four-kilobyte page, there are two hundred and fifty-six. Some are unlucky. A value split across "
+            "two lines takes two visits. And a load can be held up when its address looks like an earlier "
+            "store's, because at first the processor compares only the last twelve bits. Whether you are lucky "
+            "depends on the environment."
         ) as vo:
             self.play(FadeIn(head), FadeIn(small), FadeIn(top), GrowArrow(grow), FadeIn(grow_t))
             vo.wait_until("a")
@@ -314,16 +333,17 @@ class Bias(WatchScene):
                              r"and heap layout while the program runs", 6.2, font_size=18, color=WHITE).next_to(
             rems, DOWN, buff=0.45).align_to(rems, LEFT)
         with self.voiceover(
-            "This is what Todd Mytkowicz, Amer Diwan, Matthias Hauswirth and Peter Sweeney reported at ASPLOS in "
-            "2009, under the title Producing Wrong Data Without Doing Anything Obviously Wrong. "
-            "<bookmark mark='a'/> They found measurement bias on every processor and both compilers they tried, "
-            "and in most of the SPEC CPU2006 C programs. Changing the environment size or the link order could "
-            "change whether the compiler's O3 setting looked faster than O2. Of more than a hundred recent papers "
-            "they surveyed, none had adequately accounted for it. <bookmark mark='b'/> They proposed two remedies. "
-            "Setup randomization: measure under many randomly chosen setups, and report the distribution, not one "
-            "lucky point. <bookmark mark='c'/> And causal analysis: when you believe an effect has a cause, change "
-            "that cause alone, and check that the effect follows. <bookmark mark='d'/> In 2013 Charlie Curtsinger "
-            "and Emery Berger built Stabilizer, which keeps re-randomizing the layout while the program runs."
+            
+            "In 2009 Todd Mytkowicz and three colleagues published a paper called Producing Wrong Data Without "
+            "Doing Anything Obviously Wrong. <bookmark mark='a'/> They found this bias on every processor and "
+            "both compilers they tried, and in most of the standard C programs. The size of the environment, or "
+            "the order of linking, could decide whether a compiler's higher setting looked faster than its lower "
+            "one. They looked at more than a hundred recent papers. None had properly allowed for it. <bookmark "
+            "mark='b'/> They offered two remedies. The first is to measure under many random setups, and to "
+            "report them all, not one lucky point. <bookmark mark='c'/> The second: if you think you know the "
+            "cause, change that alone, and see whether the effect follows. <bookmark mark='d'/> In 2013 Charlie "
+            "Curtsinger and Emery Berger built Stabilizer, which keeps shuffling the layout while the program "
+            "runs."
         ) as vo:
             self.play(FadeIn(head), FadeIn(card))
             vo.wait_until("a")

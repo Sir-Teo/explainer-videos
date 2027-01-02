@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -41,12 +43,28 @@ def stacked(rows, whys, buff=0.22):
 class Local(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.view()
         self.trick()
         self.proper()
         self.shrink()
         self.ring()
         self.scale()
+
+    def way_in(self):
+        with self.voiceover(
+            "Everyone at a round table puts on a red, a green or a blue hat, and no two neighbours may match. "
+            "<bookmark mark='a'/> You can only whisper to the people beside you. <bookmark mark='b'/> One guest "
+            "could start, and the next could follow. With a million guests that takes all night. <bookmark "
+            "mark='c'/> Is there a way for everyone to choose at the same time, after just a few whispers?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(Circle(radius=1.15, color='#B58A5A', fill_opacity=0.8), *[Dot([1.65 * np.cos(k * TAU / 9), 1.65 * np.sin(k * TAU / 9), 0], radius=0.26, color=('#FF7A7A', '#4CD98A', '#5AC8FA')[k % 3]) for k in range(9)]), r"no two alike side by side"),
+                B.Panel(B.row(B.people(1, h=1.6, color='#FF7A7A'), B.pic('speech', 1.1), B.people(1, h=2.0, color='#FFD166'), B.pic('speech', 1.1), B.people(1, h=1.6, color='#4CD98A'), buff=0.4), r"only whispers, left and right"),
+                B.Panel(picture("p1 > p1 > p1 > hourglass"), r"one after another: all night"),
+                B.Panel(B.row(B.people(10, h=1.0, cols=5), B.say_(r'?'), buff=0.7), r"all at once?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Locality: \ colouring a ring", r"How far must a node look to choose its colour?", lit=(1986, 2000), extra=((1986, r"Cole and Vishkin: \ deterministic coin tossing"),

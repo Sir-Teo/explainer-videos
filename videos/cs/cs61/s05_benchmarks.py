@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as SB
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load
 
@@ -44,10 +47,27 @@ GAIN = SLOW["median"] / FAST["median"] - 1
 class Benchmarks(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.failures()
         self.goodhart()
         self.forking()
         self.reproduce()
+
+    def way_in(self):
+        with self.voiceover(
+            "Suppose a town is full of rats, and the mayor pays a coin for every tail. <bookmark mark='a'/> The "
+            "tails come in by the sackful. On paper, it's a triumph. <bookmark mark='b'/> Then somebody looks "
+            "behind a shed, and finds a man who is breeding rats. <bookmark mark='c'/> The mayor wanted fewer "
+            "rats, and paid for tails. Computers have their own tails: scores that stand for speed. Who is "
+            "breeding the rats?"
+        ) as vo:
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("rat > coin"), r"a coin for every tail"),
+                SB.Panel(SB.row(D.sack(2.0), D.sack(2.0), D.sack(2.0), SB.pic('growth_line', 2.2), buff=0.5), r"on paper, a triumph"),
+                SB.Panel(picture("rat*9"), r"someone is breeding them"),
+                SB.Panel(SB.row(D.chip(2.0), SB.arrow(), D.trophy(2.2), SB.say_(r'?'), buff=0.6), r"and computer scores?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Benchmarks and reproducibility", r"What does a benchmark score promise?", lit=(1975, 2016), extra=((1975, r"Goodhart's law"), (1988, r"SPEC founded"),
@@ -93,16 +113,16 @@ class Benchmarks(WatchScene):
         top = wrapped_label(r"a benchmark is a promise: \ its speed stands for the speed of the programs you care "
                             r"about", 12.4, font_size=21, color=WHITE).next_to(head, DOWN, buff=0.35)
         with self.voiceover(
-            "A benchmark is a promise: a program whose speed stands for the speed of the programs you care about. "
-            "<bookmark mark='a'/> Reinhold Weicker's Dhrystone, from "
-            "1984, was small and synthetic. It fitted in a cache, and much of its time went into a few string "
-            "operations that compilers and libraries could tune for it. <bookmark mark='b'/> The SPEC consortium, "
-            "founded in 1988 by computer makers, chose real programs instead, and replaces its suite every few "
-            "years. <bookmark mark='c'/> Yet its first suite included matrix300, a matrix multiplication. As "
-            "Hennessy and Patterson recount, compilers learned to transform it so thoroughly that it measured that "
-            "one trick, and it was dropped from the next suite. <bookmark mark='d'/> Later, libquantum, in the "
-            "2006 suite, became notorious for compiler speedups far beyond what other programs saw; it is not in "
-            "the 2017 suite. Each time, a score rose while the programs people ran did not."
+            
+            "A benchmark is a promise: one program whose speed stands for the speed of the programs you care "
+            "about. <bookmark mark='a'/> Dhrystone, from 1984, was small and made up. Much of its time went on a "
+            "few string operations, and compilers could be tuned for exactly those. <bookmark mark='b'/> So in "
+            "1988 computer makers founded SPEC. It used real programs, and it changes them every few years. "
+            "<bookmark mark='c'/> Yet its first set included one called matrix300, which multiplied matrices. "
+            "Compilers learned to transform it so well that it measured only that one trick, and it was dropped. "
+            "<bookmark mark='d'/> Later it was libquantum, where compilers found speedups far beyond what other "
+            "programs saw. That one is gone too. Each time the score rose, and the programs people really ran did "
+            "not get faster with it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(top), Create(axis), FadeIn(ticks))
             vo.wait_until("a")
@@ -154,16 +174,15 @@ class Benchmarks(WatchScene):
                               r"2015: \ Volkswagen diesels found detecting the emissions test", 12.4, font_size=19,
                               color=GREY_A).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Economists have a name for this. <bookmark mark='a'/> In 1975 Charles Goodhart observed that a "
-            "statistical regularity tends to collapse once it is used as a lever of control; the anthropologist "
-            "Marilyn Strathern later put it as: when a measure becomes a target, it ceases to be a good measure. "
-            "<bookmark mark='b'/> A benchmark begins as a measure of what we want: fast real programs. Make the "
-            "score a target, and effort flows into whatever raises it, including tuning for the benchmark itself. "
-            "<bookmark mark='c'/> The score keeps rising, and the real programs stop following it. "
-            "<bookmark mark='d'/> Sometimes it is deliberate. "
-            "In 2013 several phones were found raising their clock speeds when they recognized a benchmark app, "
-            "and in 2015 Volkswagen's diesel cars were found detecting the emissions test, and running cleaner "
-            "only then."
+            
+            "This trap has a name: Goodhart's law. <bookmark mark='a'/> It comes from an economist, Charles "
+            "Goodhart, in 1975. The version people quote is Marilyn Strathern's: when a measure becomes a target, "
+            "it ceases to be a good measure. <bookmark mark='b'/> A benchmark starts as a measure of what we "
+            "want, which is fast real programs. Make the score a target, and people work on whatever raises it, "
+            "including tricks that help only the benchmark. <bookmark mark='c'/> The score keeps rising, and the "
+            "real programs stop following it. <bookmark mark='d'/> Sometimes it's done on purpose. In 2013 "
+            "several phones were found speeding up when they recognized a benchmark app. In 2015 it was "
+            "Volkswagen's diesel cars, which could tell when they were being tested, and ran cleaner only then."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -300,16 +319,16 @@ class Benchmarks(WatchScene):
         pl = label(r"this series: \ every measured number on screen is recomputed by code anyone can run", font_size=19,
                    color=HEAD).next_to(pipe, DOWN, buff=0.18)
         with self.voiceover(
-            "The last defence is to let others check. <bookmark mark='a'/> The ACM distinguishes three levels. A "
-            "result is repeatable when the same team gets it again with the same setup; reproducible when another "
-            "team gets it using the authors' artifacts; and replicable when another team gets it with a setup of "
-            "its own. <bookmark mark='b'/> In 2016 Christian Collberg and Todd Proebsting reported trying to "
-            "obtain and build the code behind hundreds of systems papers; for many, they could not. "
-            "<bookmark mark='c'/> Since 2011, many conferences have run artifact evaluation: a committee runs the "
-            "authors' code and data, and papers earn badges for artifacts that are available, that work, and whose "
-            "results were reproduced. <bookmark mark='d'/> This series keeps the same rule. Every measured number "
-            "on screen is computed by code in the repository, cached, and recomputed by one command, so that "
-            "anyone can check it."
+            
+            "The last defence is to let others check. <bookmark mark='a'/> There are three levels. If the same "
+            "team gets the result again, it is repeatable. If another team gets it with the authors' own code and "
+            "data, it is reproducible. If another team gets it with a setup of its own, it is replicable. "
+            "<bookmark mark='b'/> In 2016 Christian Collberg and Todd Proebsting reported trying to get and build "
+            "the code behind hundreds of systems papers. For many, they couldn't. <bookmark mark='c'/> Since 2011 "
+            "many conferences have asked a committee to run the code. Papers earn badges when it can be had, when "
+            "it works, and when the results come out the same. <bookmark mark='d'/> This series keeps the same "
+            "rule. Every measured number on screen comes from code in the repository, and one command computes "
+            "them all again."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

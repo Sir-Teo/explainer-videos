@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.compute import load as load18
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
@@ -44,12 +46,29 @@ def masses(pts, p, color=HEAD, k=0.55):
 class Walks(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.walk()
         self.lazy()
         self.modes()
         self.bound()
         self.measured()
         self.pagerank()
+
+    def way_in(self):
+        with self.voiceover(
+            "A friend is wandering through a strange city, turning at random at every corner, and asks you to "
+            "guess where they are. <bookmark mark='a'/> After one minute it's easy. They are near the station, "
+            "where they began. <bookmark mark='b'/> After a whole day you have no idea. <bookmark mark='c'/> "
+            "Unless a river runs through the city, with only one bridge. Then you'd still bet on this side of the "
+            "water."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(1, h=2.2, color='#FFD166'), B.city(5.0), buff=0.7), r"turning at random"),
+                B.Panel(picture("clock + random_walk"), r"one minute: still near the start"),
+                B.Panel(picture("sun > moon > ?"), r"one day: anywhere"),
+                B.Panel(picture("bridge + river"), r"one bridge: still on this side"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Random walks and mixing", r"How fast does a random walk forget where it started?", lit=(1906, 1998), extra=((1906, r"Markov: \ chains"),
@@ -212,13 +231,14 @@ class Walks(WatchScene):
         ill = note(r"the lazy walk on the two-bridge graph; \ eigenvalues computed", font_size=16).to_edge(
             DOWN, buff=0.25)
         with self.voiceover(
-            "Here is why the gap sets the speed. <bookmark mark='a'/> Write the starting distribution in the "
-            "eigenvectors of the lazy walk. Each step multiplies the component along the i-th eigenvector by mu i. "
-            "The first component, with mu one equal to one, is the stationary distribution itself, and it stays. "
-            "<bookmark mark='b'/> Run the walk, and every other component decays geometrically. "
-            "<bookmark mark='c'/> The last to go is the second, which shrinks by only one minus half "
-            "the spectral gap per step. On this graph the two bridges make the gap small, so that one mode, the "
-            "imbalance between the two clusters, lingers long after the rest have gone."
+            
+            "Why does the gap set the speed? <bookmark mark='a'/> Write the starting position as a mixture of the "
+            "walk's eigenvectors. At every step, each part of the mixture is multiplied by its own number, mu i. "
+            "The first number is one, so the first part stays. It is the final resting distribution. <bookmark "
+            "mark='b'/> Every other part is multiplied by something smaller than one, so it dies away, step after "
+            "step. <bookmark mark='c'/> The last to go is the second. It loses only half the spectral gap at each "
+            "step. Here the two bridges make the gap small. So the imbalance between the two clusters is still "
+            "there long after everything else has faded."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rule), FadeIn(names), FadeIn(bar_m), FadeIn(ill))
             vo.wait_until("a")
@@ -397,14 +417,14 @@ class Walks(WatchScene):
                           r"$10^{-12}$", 4.9, font_size=19, color=DATA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(steps, DOWN, buff=0.4).align_to(steps, LEFT)
         with self.voiceover(
-            "PageRank, from Part 18, is a random walk with a restart. <bookmark mark='a'/> With probability "
-            "eighty-five hundredths the surfer follows a random link; otherwise it jumps to a page chosen "
-            "uniformly. <bookmark mark='b'/> The jump buys a spectral gap: Taher "
-            "Haveliwala and Sepandar Kamvar showed in 2003 that no other eigenvalue of this matrix is larger in "
-            "size than the damping factor. So power iteration's error shrinks by at least that factor every "
-            "step. <bookmark mark='c'/> On Part 18's random web of twenty thousand pages, the change per step fell "
-            "faster still, by about fifty-eight hundredths a step, reaching ten to the minus twelve in fifty-two "
-            "steps. Random links make a graph that mixes fast: the next chapter's expanders."
+            
+            "PageRank is a random walk that sometimes starts again. <bookmark mark='a'/> With probability "
+            "eighty-five hundredths the surfer follows a random link. Otherwise they jump to any page at all. "
+            "<bookmark mark='b'/> The jump buys a spectral gap. Haveliwala and Kamvar showed in 2003 that no "
+            "other eigenvalue is larger in size than the damping factor, point eight five. So the error shrinks "
+            "at least that fast. <bookmark mark='c'/> On our random web of twenty thousand pages it shrank faster "
+            "still, by about point five eight a step, and reached ten to the minus twelve in fifty-two steps. "
+            "Random links make a graph that mixes fast."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(yt), FadeIn(xt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

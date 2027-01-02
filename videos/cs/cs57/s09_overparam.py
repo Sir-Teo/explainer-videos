@@ -3,6 +3,9 @@ from __future__ import annotations
 import math
 
 from explainer.ai.viz import grow_type
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -52,11 +55,27 @@ def theory(p, n, D, noise):
 class Overparam(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.fit()
         self.random()
         self.minnorm()
         self.implicit()
         self.peak()
+
+    def way_in(self):
+        with self.voiceover(
+            "Put two dots on a sheet of paper, and ask ten people to join them. <bookmark mark='a'/> All ten draw "
+            "a straight line. <bookmark mark='b'/> They didn't have to. A curve that loops round the whole page "
+            "joins the dots just as perfectly. <bookmark mark='c'/> When a great many answers fit, something has "
+            "to choose among them, and the quiet habit of choosing a simple one may be the whole secret."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(VGroup(Dot([-2, -0.6, 0], radius=0.2, color='#FFD166'), Dot([2, 0.6, 0], radius=0.2, color='#FFD166'))), r"join the dots"),
+                B.Panel(B.row(VGroup(Line([-2, -0.6, 0], [2, 0.6, 0], color='#4CD98A', stroke_width=8), Dot([-2, -0.6, 0], radius=0.2, color='#FFD166'), Dot([2, 0.6, 0], radius=0.2, color='#FFD166'))), r"everyone draws this"),
+                B.Panel(B.row(VGroup(VMobject(color='#FF7A7A', stroke_width=8).set_points_smoothly([np.array([x, y, 0]) for x, y in ((-2, -0.6), (-3, 1.2), (-1, 1.5), (0.4, -1.6), (-1.6, -1.5), (0.6, 1.3), (3, 1.4), (3.2, -1.2), (1.2, -0.9), (2, 0.6))]), Dot([-2, -0.6, 0], radius=0.2, color='#FFD166'), Dot([2, 0.6, 0], radius=0.2, color='#FFD166'))), r"this joins them too"),
+                B.Panel(picture("options > ?"), r"what chooses among them?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"More parameters than data", r"Why does a model that can fit noise generalize?", lit=(2017, 2019), extra=((2017, r"Zhang et al.: \ random labels"),
@@ -108,15 +127,16 @@ class Overparam(WatchScene):
                    rf"{d['noise']:g}; \ median of 50 trials", font_size=16).to_edge(DOWN, buff=0.25)
         _ = zero
         with self.voiceover(
-            "Here is the experiment of the hook again, with both errors. Fifty noisy examples; a linear "
-            "model on the first p of two hundred Gaussian features, fitted by least squares, choosing the "
-            "smallest solution when there are many. <bookmark mark='a'/> The training error falls as p grows, "
-            "and from p equal to fifty on it is zero, up to the rounding of Part 4's floating point: the model "
-            "interpolates, noise and all. <bookmark mark='b'/> The test error rises to fifty-two at the "
-            "threshold, <bookmark mark='c'/> then falls, to point seven eight at two hundred parameters, "
-            "below the one point oh three of the smallest model. Mikhail Belkin, Daniel Hsu, Siyuan Ma and "
-            "Soumik Mandal named this double descent in 2019. In this simple setting there is no first valley at "
-            "all: a classical textbook would have stopped at the smallest model, and missed the better one beyond."
+            
+            "Here is the opening experiment again, with both errors. There are fifty noisy examples. The model "
+            "uses the first p of two hundred features, fitted by least squares, and when many solutions fit it "
+            "takes the smallest. <bookmark mark='a'/> The training error falls as p grows, and from fifty on it "
+            "is zero, apart from rounding. The model passes through every point, noise and all. <bookmark "
+            "mark='b'/> The test error climbs to fifty-two at that threshold, <bookmark mark='c'/> and then "
+            "falls, to point seven eight at two hundred parameters. The smallest model scored one point oh three. "
+            "This is called double descent. Mikhail Belkin and colleagues named it in 2019. Here there is no "
+            "first valley at all. A classical textbook would have stopped at the smallest model, and missed the "
+            "better one beyond."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), FadeIn(xl), FadeIn(cap), Create(thr), FadeIn(under), FadeIn(over))
             vo.wait_until("a")
@@ -329,15 +349,15 @@ class Overparam(WatchScene):
                              r"2018), \ chapter 3's margins again", col.width, font_size=18, color=LAM).next_to(
             col, DOWN, buff=0.35).align_to(col, LEFT)
         with self.voiceover(
-            "Nobody trains a network by calling the pseudo-inverse. But they do run gradient descent. "
-            "<bookmark mark='a'/> On the squared error, each step subtracts X transpose times the residual: a "
-            "combination of the rows. <bookmark mark='b'/> Start at zero, and you never leave the row space. "
-            "<bookmark mark='c'/> Watch: the yellow path runs straight along the example's direction and stops"
-            " on the line at the smallest solution. <bookmark mark='d'/> Started elsewhere, it lands somewhere"
-            " else on the line. So from zero, the limit fits the data and lies in the row space, and only one "
-            "solution does both. <bookmark mark='e'/> The algorithm chose the smallest norm by itself: an "
-            "implicit bias. For the logistic loss on separable data, gradient descent heads for the maximum "
-            "margin, chapter three's margins again."
+            
+            "Nobody trains a network by writing down that formula. They run gradient descent. <bookmark "
+            "mark='a'/> On the squared error, each step is a combination of the rows of X. <bookmark mark='b'/> "
+            "So if you start at zero, you never leave the space those rows span. <bookmark mark='c'/> Watch: the "
+            "yellow path runs straight along the example's direction, and stops at the smallest solution. "
+            "<bookmark mark='d'/> Start somewhere else, and it lands somewhere else on the line. From zero, the "
+            "end point fits the data and lies in the row space, and only one solution does both. <bookmark "
+            "mark='e'/> So the algorithm chose the smallest one by itself. That is called implicit bias. For the "
+            "logistic loss on separable data, gradient descent heads for the widest margin instead."
         ) as vo:
             self.play(FadeIn(head), Create(ax), Create(line), FadeIn(pt), FadeIn(ptl), FadeIn(ill))
             vo.wait_until("a")
@@ -403,15 +423,15 @@ class Overparam(WatchScene):
                              r"value is near zero, \ and Part 52's condition number amplifies the noise", col.width,
                              font_size=18, color=HEAD).next_to(col, DOWN, buff=0.35).align_to(col, LEFT)
         with self.voiceover(
+            
             "Why does the error explode at the threshold, and fall after it? <bookmark mark='a'/> The fitted "
-            "parameters miss the true ones by a bias and by the pseudo-inverse applied to the noise, where the "
-            "noise includes the features the model cannot see. <bookmark mark='b'/> With fewer parameters than"
-            " examples, the noise term's average is the noise variance times p over n minus p minus one: the mean of "
-            "an inverse Wishart matrix. <bookmark mark='c'/> With more, the same argument transposed gives n "
-            "over p minus n minus one. <bookmark mark='d'/> Both blow up as p approaches n, where X is square "
-            "and its smallest singular value is near zero: Part 52's ill-conditioning. <bookmark mark='e'/> "
-            "The formula's curves, drawn for a target of norm one, follow our measurements on both sides of the "
-            "peak. Past it, the spare directions share the noise, and the smallest solution damps it."
+            "parameters miss the true ones for two reasons: a bias, and the noise, which here includes the "
+            "features the model can't see. <bookmark mark='b'/> With fewer parameters than examples, the noise "
+            "term grows like p over n minus p minus one. <bookmark mark='c'/> With more, the roles swap: n over p "
+            "minus n minus one. <bookmark mark='d'/> Both blow up as p comes close to n. There the equations only "
+            "just have a solution, and a tiny nudge in the data swings it wildly. <bookmark mark='e'/> The "
+            "formula's curves, drawn for a target of norm one, follow our measurements on both sides of the peak. "
+            "Past it, the spare directions share the noise, and the smallest solution damps it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), FadeIn(xl), Create(pole))
             vo.wait_until("a")

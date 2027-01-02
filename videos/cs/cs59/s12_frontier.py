@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table
 
@@ -16,8 +19,24 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.classes()
         self.decomposition()
+
+    def way_in(self):
+        with self.voiceover(
+            "Some jobs a village can do in a minute. Everyone sweeps their own doorstep, and the street is clean. "
+            "<bookmark mark='a'/> For others, somebody has to walk to the far end and back. The bigger the "
+            "village, the longer it takes. <bookmark mark='b'/> You'd expect plenty of jobs in between. <bookmark "
+            "mark='c'/> In a village built as a ring, there are almost none. Where did they go?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[D.house(1.5) for _ in range(5)], buff=0.35), r"each doorstep: one minute"),
+                B.Panel(B.row(D.house(1.5), B.people(1, h=1.2), B.arrow(4.0), D.house(1.5), buff=0.35), r"there and back: a long walk"),
+                B.Panel(picture("clock > ? > hourglass"), r"what lies in between?"),
+                B.Panel(B.row(VGroup(*[D.house(0.9).move_to([2.2 * np.cos(k * TAU / 8), 1.25 * np.sin(k * TAU / 8), 0]) for k in range(8)]), B.say_(r'?'), buff=0.8), r"on a ring, almost nothing"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Frontier: \ the complexity of locality", r"Which local problems need how many rounds?", lit=(1995, 2020), extra=((1995, r"Naor and Stockmeyer: \ what can be computed locally?"),
@@ -76,13 +95,14 @@ class Frontier(WatchScene):
                              r"parallel and sublinear-time algorithms", 12.4, font_size=21, color=WHITE).to_edge(
             DOWN, buff=0.6)
         with self.voiceover(
-            "Three threads have moved fast. <bookmark mark='a'/> In 2020 Václav Rozhoň and Mohsen Ghaffari showed "
-            "how to split any network into clusters of small diameter deterministically in polylogarithmic rounds, "
-            "a question open for decades, and many deterministic algorithms followed from it. <bookmark mark='b'/> "
-            "In the CONGEST model each message is only logarithmically many bits, and shortest paths, cuts and "
-            "matchings get lower bounds from communication complexity. <bookmark mark='c'/> And how much randomness "
-            "helps locality is still being settled, problem by problem. <bookmark mark='d'/> The same ideas now run "
-            "inside ordinary algorithms, giving fast parallel and sublinear-time methods."
+            
+            "Three threads have moved fast. <bookmark mark='a'/> How do you split any network into small "
+            "clusters, quickly and without tossing coins? That was open for decades, until Václav Rozhoň and "
+            "Mohsen Ghaffari showed how in 2020. Many other algorithms followed from it. <bookmark mark='b'/> "
+            "When messages are small, as in CONGEST, shortest paths, cuts and matchings have lower bounds, and "
+            "they come from communication complexity. <bookmark mark='c'/> How much chance really helps is still "
+            "being settled, problem by problem. <bookmark mark='d'/> And the same ideas now run inside ordinary "
+            "algorithms, giving fast parallel and sublinear-time methods."
         ) as vo:
             self.play(FadeIn(head))
             for mk, t in zip("abc", tiles):

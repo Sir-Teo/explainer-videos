@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.compute import load as load2
 from videos.cs.cs54.compute import load as load54
@@ -73,12 +75,29 @@ while PATH7[-1] >= 7:
 class Proof(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.life()
         self.search()
         self.induction()
         self.euler()
         self.polya()
         self.trust()
+
+    def way_in(self):
+        with self.voiceover(
+            "Every swan you have ever seen is white. You've seen a hundred. Are all swans white? <bookmark "
+            "mark='a'/> You spend your life by lakes, and get to a million, and every one is white. <bookmark "
+            "mark='b'/> You still can't be sure. But one black swan, on one grey morning, would settle it in a "
+            "second. <bookmark mark='c'/> So counting can prove somebody wrong, and can never quite prove them "
+            "right. What can?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.many(lambda k: VGroup(Ellipse(width=1.5, height=0.8, color='#FFFFFF', fill_opacity=1, stroke_width=0), Line([0.6, 0.1, 0], [0.85, 0.95, 0], color='#FFFFFF', stroke_width=14), Dot([0.9, 0.98, 0], radius=0.17, color='#FFFFFF'), Polygon([1.02, 1.05, 0], [1.35, 0.9, 0], [1.02, 0.88, 0], color='#F2A65A', fill_opacity=1, stroke_width=0)), 6, 3)), r"all white, so far"),
+                B.Panel(B.row(B.say_(r'1,000,000', '#FFFFFF', 130)), r"a million white swans"),
+                B.Panel(B.row(B.many(lambda k: VGroup(Ellipse(width=1.5, height=0.8, color='#FFFFFF', fill_opacity=1, stroke_width=0), Line([0.6, 0.1, 0], [0.85, 0.95, 0], color='#FFFFFF', stroke_width=14), Dot([0.9, 0.98, 0], radius=0.17, color='#FFFFFF'), Polygon([1.02, 1.05, 0], [1.35, 0.9, 0], [1.02, 0.88, 0], color='#F2A65A', fill_opacity=1, stroke_width=0)), 4, 2), VGroup(Ellipse(width=1.5, height=0.8, color='#39424E', fill_opacity=1, stroke_width=0), Line([0.6, 0.1, 0], [0.85, 0.95, 0], color='#39424E', stroke_width=14), Dot([0.9, 0.98, 0], radius=0.17, color='#39424E'), Polygon([1.02, 1.05, 0], [1.35, 0.9, 0], [1.02, 0.88, 0], color='#F2A65A', fill_opacity=1, stroke_width=0)).scale(2), buff=0.9), r"one is enough"),
+                B.Panel(picture("magnifier > ?"), r"what would make us sure?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Proof as research", r"How does a conjecture become a theorem?", lit=(1958, 2014), extra=((1958, r"Haselgrove: \ P\'olya refuted"), (1966, r"Lander and Parkin"),

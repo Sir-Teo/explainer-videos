@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 
 from explainer.ai.viz import grow_type
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
 
@@ -56,12 +58,28 @@ ARM = [YES, DATA, LAM, KERN]
 class Bandits(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.ucb()
         self.ucb_proof()
         self.thompson()
         self.curves()
         self.lower()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a week by the sea, and four places to fish. On the first day you catch three fish off the "
+            "pier. <bookmark mark='a'/> Tomorrow, do you go back to the pier, or try the rocks? <bookmark "
+            "mark='b'/> If you always go back, you may never learn that the rocks are better. <bookmark "
+            "mark='c'/> If you keep trying new places, the week is gone. Every choice either earns or teaches."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("fish*3"), r"three fish, the first day"),
+                B.Panel(picture("sailboat > ?"), r"the same place, or a new one?"),
+                B.Panel(picture("repeat > !light_bulb"), r"always back: never learn"),
+                B.Panel(picture("shuffle > hourglass"), r"always new: the week is gone"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Bandits", r"How do you learn while you earn?", lit=(1933, 1952, 1985, 2002), extra=((1933, r"Thompson: \ sampling"), (1952, r"Robbins: \ the bandit problem"),

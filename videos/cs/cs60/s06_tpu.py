@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import (BG, DATA, FRACTION, HEAD, KERN, LAM, NO, PART, YES, LogPlot, commas, grid_table,
                                    load, module_box, say_dec, say_int)
@@ -9,12 +12,28 @@ from videos.cs.cs60.common import (BG, DATA, FRACTION, HEAD, KERN, LAM, NO, PART
 class Tpu(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.chip()
         self.peak()
         self.roofs()
         self.quantize()
         self.accumulate()
         self.errors()
+
+    def way_in(self):
+        with self.voiceover(
+            "A recipe asks for two hundred grams of flour. You don't weigh it to the last grain. <bookmark "
+            "mark='a'/> Two hundred and one will do, and the biscuits never know. <bookmark mark='b'/> A "
+            "laboratory balance would be slower, and far more expensive. <bookmark mark='c'/> Chips can count to "
+            "the last grain too, and they pay for it every time. What if a job only needs the kitchen scales?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.sack(2.2), B.say_(r'200 g', '#FFD166', 110), buff=0.9), r"two hundred grams of flour"),
+                B.Panel(B.row(B.say_(r'199', '#4CD98A', 90), B.say_(r'200', '#4CD98A', 90), B.say_(r'201', '#4CD98A', 90), B.arrow(), D.cookie(0.9), buff=0.6), r"the biscuits never know"),
+                B.Panel(picture("scales > coins_up"), r"exactness costs"),
+                B.Panel(B.row(D.chip(2.2), B.say_(r'3.14159265', '#FF7A7A', 60), B.say_(r'or'), B.say_(r'3', '#4CD98A', 110), buff=0.5), r"how exact must it be?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"The TPU, \ and fewer bits", r"What do the numbers in Google's TPU paper mean?", lit=(2015, 2017), extra=((2015, r"the TPU in Google's data centres"),
@@ -66,15 +85,15 @@ class Tpu(WatchScene):
             d = Dot(paths[k].get_start(), radius=0.07, color=color)
             return d
         with self.voiceover(
-            "Google put its Tensor Processing Unit into its data centres in 2015, and Norman Jouppi and colleagues "
-            "described it in 2017. <bookmark mark='a'/> It is a coprocessor on the PCI Express bus: the host sends "
-            "it instructions. "
-            "<bookmark mark='b'/> At its centre is the matrix unit, a grid of two hundred and fifty-six by two "
-            "hundred and fifty-six cells, each an eight-bit multiplier and an adder. <bookmark mark='c'/> Weights "
-            "come from eight gibibytes of off-chip DRAM, through a queue, and are loaded into the grid from the top, "
-            "where they stay. Activations stream in from the left, out of a twenty-four mebibyte buffer. "
-            "<bookmark mark='d'/> Thirty-two-bit sums leave from the bottom, pass through the nonlinearity, and "
-            "return to the buffer as the next layer's input."
+            
+            "Google put its Tensor Processing Unit to work in 2015, and described it in public in 2017. <bookmark "
+            "mark='a'/> It sits beside an ordinary computer, which sends it instructions. <bookmark mark='b'/> At "
+            "its centre is a grid of two hundred and fifty-six by two hundred and fifty-six cells, each an "
+            "eight-bit multiplier and an adder. <bookmark mark='c'/> The weights come from eight gibibytes of "
+            "DRAM off the chip. They are loaded into the grid from the top, and there they stay. The inputs "
+            "stream in from the left, out of a twenty-four mebibyte buffer. <bookmark mark='d'/> Thirty-two-bit "
+            "sums leave from the bottom, pass through a simple function, and go back to the buffer as the next "
+            "layer's input."
         ) as vo:
             self.play(FadeIn(head), FadeIn(src))
             vo.wait_until("a")

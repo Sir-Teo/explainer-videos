@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as SB
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono, ruled, share_said
 
@@ -59,11 +62,28 @@ M = load("means")
 class Writing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.argument()
         self.claims()
         self.figures()
         self.pipeline()
         self.labels()
+
+    def way_in(self):
+        with self.voiceover(
+            "A little girl runs in and says that a fox has stolen her shoe. Nobody believes her. <bookmark "
+            "mark='a'/> So she says it again, louder. That doesn't help. <bookmark mark='b'/> Then she takes her "
+            "father by the hand and shows him the footprints, and the tooth marks on the other shoe. <bookmark "
+            "mark='c'/> Now he's putting on his boots. What did she change? Every scientist who has found "
+            "something has to do the same."
+        ) as vo:
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(SB.people(1, h=1.5, color='#FFD166'), SB.bubble(r'a fox took my shoe!', '#FFD166', 54), buff=0.5), r"nobody believes her"),
+                SB.Panel(picture("megaphone"), r"louder doesn't help"),
+                SB.Panel(SB.row(SB.many(lambda k: VGroup(Ellipse(width=0.5, height=0.42, color='#C9A26B', fill_opacity=1, stroke_width=0), *[Dot([x, 0.42, 0], radius=0.11, color='#C9A26B') for x in (-0.24, 0, 0.24)]), 6, 6), D.sneaker(2.0), buff=0.7), r"footprints, and a chewed shoe"),
+                SB.Panel(SB.row(D.magnifier(0.8), SB.arrow(), SB.pic('seal', 2.2), buff=0.7), r"now he believes her"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Writing", r"How do you make a reader believe you, \ for the right reasons?", lit=(1958, 1983), extra=((1958, r"Toulmin: \ \textit{The Uses of Argument}"),
@@ -162,15 +182,15 @@ class Writing(WatchScene):
                             r"introduction say where each contribution is shown", 12.4, font_size=21,
                             color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "A paper makes many claims, and each one needs its own evidence. Here is a test you can run on any "
-            "draft, shown on chapter six's invented paper. <bookmark mark='a'/> First, list every claim the "
-            "introduction makes, including the ones in passing. <bookmark mark='b'/> Then find, for each claim, "
-            "the section, figure or theorem that supports it. Skim hashes each word once: that is the algorithm, "
-            "in section three. Two point one times faster: figure four, if it has intervals and names its "
-            "baseline. <bookmark mark='c'/> Little extra memory, and works for any language: nothing in the paper "
-            "supports either. <bookmark mark='d'/> Each such claim must be cut, or the evidence added. A reviewer "
-            "will run this test whether you do or not. A good introduction makes it easy, by saying where each "
-            "contribution is shown."
+            
+            "A paper makes many claims, and each one needs its own footprints. Here is a test for any draft, "
+            "tried on our invented paper. <bookmark mark='a'/> First, list every claim in the introduction, even "
+            "the ones made in passing. <bookmark mark='b'/> Then find the section, figure or theorem that "
+            "supports each. Skim hashes each word once: that is the algorithm, in section three. Two point one "
+            "times faster: figure four, if it has intervals and names its baseline. <bookmark mark='c'/> Little "
+            "extra memory, and works for any language: nothing in the paper supports either. <bookmark mark='d'/> "
+            "So cut them, or add the evidence. A reviewer will run this test whether you do or not. A good "
+            "introduction makes it easy, by saying where each thing is shown."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lt), FadeIn(rt), FadeIn(ill))
             vo.wait_until("a")

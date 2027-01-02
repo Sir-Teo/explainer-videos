@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
 
@@ -35,12 +37,29 @@ def arrow(a, b, color=GREY_B, width=2.4):
 class Ddc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.derive()
         self.clean()
         self.trojaned()
         self.repro()
         self.seed()
+
+    def way_in(self):
+        with self.voiceover(
+            "You sign a contract in a language you can't read, and you begin to wonder about your translator. Did "
+            "they add something? <bookmark mark='a'/> Staring at their translation won't tell you. <bookmark "
+            "mark='b'/> So you take the original to a second translator, someone who has never met the first. "
+            "<bookmark mark='c'/> If the two agree, good. To fool you now, both would have to lie in exactly the "
+            "same way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("lease > p1 > lease"), r"did the translator add something?"),
+                B.Panel(picture("!magnifier"), r"staring won't tell you"),
+                B.Panel(picture("lease > p2"), r"ask a second translator"),
+                B.Panel(picture("lease = lease"), r"both would have to lie alike"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Catching the trojan", r"How can you check a binary against its source?", lit=(2005, 2009, 2013), extra=((2005, r"Wheeler: \ DDC"), (2009, r"Wheeler's thesis"),
@@ -111,13 +130,15 @@ class Ddc(WatchScene):
         tl = label(r"equal: \ $A$ corresponds to its source. \ different: \ $A$ does not", font_size=20,
                    color=HEAD).next_to(box, DOWN, buff=0.2)
         with self.voiceover(
-            "The procedure has two stages. <bookmark mark='a'/> Stage one: compile the source c with the independent "
-            "compiler, giving a new compiler binary X. Its bytes will differ from A's, because different compilers "
-            "write different code. <bookmark mark='b'/> Stage two: compile c again, this time with X, giving Z. "
-            "<bookmark mark='c'/> Now suppose A really was compiled from c. Then X and A were built from the same "
-            "source and do the same thing, so they give the same output on the same input: Z equals A of c. "
-            "<bookmark mark='d'/> And a compiler compiling its own source reproduces itself, so A of c is A. "
-            "<bookmark mark='e'/> The test is to compare Z with A, bit for bit."
+            
+            "There are two stages. <bookmark mark='a'/> First, compile the source c with the independent "
+            "compiler. Out comes a new compiler, X. Its bytes won't match A's, because different compilers write "
+            "different code. <bookmark mark='b'/> Then compile c again, this time with X. Call the result Z. "
+            "<bookmark mark='c'/> Now suppose A is honest, and really was compiled from c. Then X and A come from "
+            "the same source, so they do the same thing. Given the same input, they must write the same bytes. So "
+            "Z is what A would make of c. <bookmark mark='d'/> And a compiler that compiles its own source gets "
+            "itself back. So what A makes of c is A. <bookmark mark='e'/> That gives us the test: compare Z with "
+            "A, bit for bit."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

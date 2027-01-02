@@ -21,6 +21,125 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "A night bus runs across town with one passenger on board. It burns nearly as much fuel as it would with fifty.":
+        "一辆夜班公交车穿过整座城，车上只有一个乘客。它烧的油和坐满五十人时差不多。<bookmark mark='a'/>聊天机器人有点像这样。为了给你写一个词，芯片得把模型里的每个数都读一遍。<bookmark mark='b'/>写下一个词，又要从头再读一遍。<bookmark mark='c'/>这样一辆公交车，你会怎么办？",
+    # ------------------------------------------------------------------ the opening
+    "There's a turnstile at the gate of a football ground. Each time somebody pushes through, it adds one.":
+        "足球场门口有一道旋转闸机。每推过去一个人，它就加一。<bookmark mark='a'/>它不会思考，也没有一张待办清单。<bookmark mark='b'/>可是五万人涌进来，计数也从不落后。<bookmark mark='c'/>这整个系列里，我们一直用程序来数一本书里的词。能不能改为造一台数词的闸机？",
+    # ------------------------------------------------------------------ the opening
+    "Nobody draws every brick of a tower. The architect draws one floor and writes, forty times.":
+        "没有人会把一座高楼的每块砖都画出来。建筑师画好一层，写上：重复四十次。<bookmark mark='a'/>后来有人说窗户要大一点，改一行，四十层就全改了。<bookmark mark='b'/>一块大芯片有几十亿个零件。如果每秒画一个，日夜不停，十亿个也要画三十多年。<bookmark mark='c'/>那么，怎样才能用几页纸写下一块芯片？",
+    # ------------------------------------------------------------------ the opening
+    "A shopkeeper counts the stock by walking past every shelf. None, none, three, none, none, none, two.":
+        "店主盘点存货，一个货架一个货架地走过去。没有，没有，三个，没有，没有，没有，两个。<bookmark mark='a'/>一天里大半的时间都在记“没有”。<bookmark mark='b'/>那就跳过空货架！可这样一来，光写一个“三”就没用了。你还得把货架号也写上。<bookmark mark='c'/>所以省略也是有代价的。什么时候才划算？",
+    # ------------------------------------------------------------------ the opening
+    "How many eggs go into your aunt's cake? It's in a book in her kitchen, across town.":
+        "姑姑的蛋糕要放几个鸡蛋？写在她厨房的一本书里，在城的另一头。<bookmark mark='a'/>你可以开车过去，把书取来。<bookmark mark='b'/>你可以请她搬到隔壁来住。<bookmark mark='c'/>或者干脆给她打个电话，请她看一眼。计算机大多用的是第一种办法，要一个数就跑一趟。要怎样才能用上另外两种？",
+    # ------------------------------------------------------------------ the opening
+    "A paper plane takes eight folds. You could do all eight yourself, and look at the instructions before each one.":
+        "折一架纸飞机要八步。你可以自己折完八步，每折一下之前都看一眼说明。<bookmark mark='a'/>也可以让八个朋友坐成一排，每人只管折一下。<bookmark mark='b'/>第一架花的时间一样长。从那以后，每折一下，队尾就出来一架。<bookmark mark='c'/>而且再也没有人需要看说明了。一个程序能不能也这样坐成一排？",
+    # ------------------------------------------------------------------ the opening
+    "In a rowing eight, one person gives the order, and eight oars go in together.":
+        "在八人赛艇上，一个人喊口令，八支桨一起入水。<bookmark mark='a'/>一个声音，八次划桨。这很划算。<bookmark mark='b'/>可要是一半队员得做别的动作呢？那另一半就得停下来等，因为发口令的还是只有一个人。<bookmark mark='c'/>那么，一条有几千支桨、却只有几个人喊口令的船，适合干什么样的活？",
+    # ------------------------------------------------------------------ the opening
+    "A recipe asks for two hundred grams of flour. You don't weigh it to the last grain.":
+        "菜谱上说要两百克面粉。你不会称到最后一粒。<bookmark mark='a'/>两百零一克也行，饼干根本不知道。<bookmark mark='b'/>实验室的天平更慢，也贵得多。<bookmark mark='c'/>芯片也可以算到最后一粒，而且每次都要为此付出代价。要是有一份活只需要厨房秤呢？",
+    # ------------------------------------------------------------------ the opening
+    "In a gallery the paintings hang still, and the visitors walk past. At the airport you stand still, and the suitcases come round to you.":
+        "在画廊里，画挂着不动，参观的人走过去。在机场，你站着不动，行李转到你面前。<bookmark mark='a'/>总得有东西动。<bookmark mark='b'/>聪明之处在于选什么留在原地：最重的，或者最常用到的那个。<bookmark mark='c'/>当三个数必须碰到一起才能算一道小小的算式时，哪一个该当那幅画？",
+    # ------------------------------------------------------------------ the opening
+    "A barn is on fire, and the well is a hundred metres away. If everyone runs there and back, most of the time goes on running.":
+        "谷仓着火了，水井在一百米外。要是每个人都提着桶来回跑，时间大半都花在跑路上。<bookmark mark='a'/>于是他们站成一排。每个人从一边的邻居手里接过桶，再递给下一个人。<bookmark mark='b'/>没有人走动，也没有一只桶停下来。<bookmark mark='c'/>要是队伍里的人会做乘法，桶里装的是数字呢？",
+    # ------------------------------------------------------------------ the opening
+    "A bricklayer can lay five hundred bricks a day. Their mate can carry three hundred from the lorry.":
+        "一个砌砖工一天能砌五百块砖。他的帮手一天能从卡车上搬三百块。<bookmark mark='a'/>所以换个更快的砌砖工也没有用。<bookmark mark='b'/>现在给他们一面讲究的墙，每块砖都得先雕花。这回轮到帮手坐下来等了。<bookmark mark='c'/>看一眼这活儿，你就知道是谁拖了后腿。对一个程序，能不能也这样看？",
+    # ------------------------------------------------------------------ the opening
+    "You pay somebody to hang one picture. They drive across town, find the house and unpack the tools.":
+        "你花钱请人来挂一幅画。他开车穿过整座城、找到你家、打开工具箱。<bookmark mark='a'/>真正敲钉子只要十秒钟。<bookmark mark='b'/>你的钱几乎全花在了别的事上。<bookmark mark='c'/>他一趟本可以挂一千幅，那样每一幅就几乎不花什么钱。普通的处理器，每上门一趟只挂一幅画。它浪费了多少？",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "The largest models don't fit on one chip, so the frontier is in how chips are put together.":
+        "最大的模型装不进一块芯片，所以前沿在于怎样把芯片组合起来。<bookmark mark='a'/>Cerebras 用一整片硅晶圆做成了一个处理器。它的存储器分散在几十万个核心之间，还有备用核心，好绕开瑕疵。<bookmark mark='b'/>其他大多数厂商走了相反的路，用芯粒（chiplet）：把几片小芯片放在一个封装里，用又短又密的导线连接。小芯片更容易做得没有瑕疵，还能混用不同的制造工艺。<bookmark mark='c'/>而存储器被堆成一座座塔，就放在处理器旁边，加速器的带宽就来自这里。<bookmark mark='d'/>这都是同一场战斗：缩短每个字节必须走的距离。",
+    # ------------------------------------------------------------------ the opening
+    "Rounding to the nearest number gives the best single answer, but it always leans the same way.":
+        "舍入到最近的数，能给出最好的单一答案，但它总是偏向同一边。<bookmark mark='a'/>设 x 位于从一个等级 L 到下一个等级 L 加 delta 的路程中、比例为 p 的地方。如果 p 小于二分之一，舍入每次都给出 L，也就每次都差 p 乘 delta。<bookmark mark='b'/>随机舍入改成抛一枚不均匀的硬币：以概率 p 向上，以概率1减 p 向下。<bookmark mark='c'/>平均下来，你得到（1减 p）乘 L，加上 p 乘（L 加 delta）。<bookmark mark='d'/>展开：L 加 p delta。<bookmark mark='e'/>这正是 x。平均来说，舍入是精确的。<bookmark mark='f'/>代价是噪声，方差为 p 乘（1减 p）乘 delta 平方，至多是 delta 平方的四分之一。",
+    # ------------------------------------------------------------------ the opening
+    "To skip zeros, you must not store them.":
+        "要跳过零，就不能存储它们。<bookmark mark='a'/>最常见的办法叫压缩稀疏行（CSR）。把非零值一行接一行地留下。<bookmark mark='b'/>在每个旁边写上它的列号。<bookmark mark='c'/>再记下每一行从哪里开始。<bookmark mark='d'/>但这些记录也要占字节。这里稠密矩阵占24个字节，压缩后的占28个。<bookmark mark='e'/>有 z 个非零元时，只有当 z 乘以 b 与 c 之和小于 m n b 时才划算。所以非零元的比例必须低于 b 除以 b 与 c 之和。<bookmark mark='f'/>对八位的值和十六位的列号，就是低于三分之一。而且每一次按列查找，都要跳到一个分散的地址。",
+    # ------------------------------------------------------------------ the opening
+    "The first answer is for memory to move in next door.":
+        "第一种回答，是让存储器搬到隔壁来住。<bookmark mark='a'/>普通的 DRAM 内存条离处理器几厘米，隔着电路板，用64根数据线相连。<bookmark mark='b'/>高带宽存储器（HBM）在2013年标准化，它把几片存储芯片一片叠一片，用笔直穿过硅片的导线连起来。这一叠就放在处理器旁边，有1024根数据线，长度只有几毫米。<bookmark mark='c'/>更短的导线每比特花的能量更少，而且同时工作的导线多得多。我们见过的那块 GPU，就是这样得到每秒900吉字节的。但数据仍然得走这一趟。",
+    # ------------------------------------------------------------------ the opening
+    "The most flexible spatial machine is the FPGA.":
+        "最灵活的空间计算机是 FPGA，即现场可编程门阵列。<bookmark mark='a'/>它由查找表组成：十六位存储器，加一个选择器。四个输入位从十六个条目中选出一个，所以一张表能计算四个输入的任何函数。这里是奇偶性。<bookmark mark='b'/>装入不同的位，同一张表就计算别的东西，比如是否至少有两个输入为1。<bookmark mark='c'/>FPGA 是这些查找表的海洋，每张表旁边有一个触发器，它们之间是可以编程的连线，还有一列列现成的乘法器和存储器。<bookmark mark='d'/>自由是有代价的。2007年，Ian Kuon 和 Jonathan Rose 测量了它。同样的逻辑占用的面积大约是定制芯片的35倍，速度还慢好几倍。",
+    # ------------------------------------------------------------------ the opening
+    "Between a processor and fixed hardware there is something halfway, called a CGRA.":
+        "在处理器和固定硬件之间，有一种折中的东西，叫 CGRA，也就是粗粒度可重构阵列。<bookmark mark='a'/>它是一个由小单元组成的网格。每个单元都能做算术、存住一个数，并把它传给邻居。每个单元的任务只在数据开始流动之前交代一次。<bookmark mark='b'/>为了运行这个循环，编译器把计算的每一步交给一个单元。<bookmark mark='c'/>然后为每个要走动的值，在邻居之间找一条路。<bookmark mark='d'/>有一个难处。要相遇的两个数必须在同一拍到达，所以这里有一个单元什么都不做，只是把一个值拖住一拍。找到一个好的布局，是个困难的搜索问题。",
+    # ------------------------------------------------------------------ the opening
+    "A graphics processor makes the rowing boat's bargain: thousands of simple lanes instead of a few clever cores.":
+        "图形处理器做的就是赛艇那样的交易：用成千上万条简单的通道，代替几个聪明的核心。<bookmark mark='a'/>线程以32个为一组运行，叫作线程束，一个线程束共用一条指令流。<bookmark mark='b'/>取一条指令、译码一次，32条通道各做一次乘加。开销由32份分摊。<bookmark mark='c'/>代价叫作分歧。当各条通道在一个分支处意见不一时，线程束必须两条路径都走，并关掉一部分通道。<bookmark mark='d'/>矩阵乘积从不分歧。每条通道都对不同的数做同样的事。所以在2017年，NVIDIA 加入了只做这件事的硬件。",
+    # ------------------------------------------------------------------ the opening
+    "Google put its Tensor Processing Unit to work in 2015, and described it in public in 2017.":
+        "谷歌的张量处理单元在2015年投入工作，2017年公开了它的样子。<bookmark mark='a'/>它待在一台普通计算机旁边，由那台计算机给它发送指令。<bookmark mark='b'/>它的中心是一个256乘256个单元的网格，每个单元是一个八位乘法器和一个加法器。<bookmark mark='c'/>权重来自8 GiB 的片外 DRAM。它们从顶部加载进网格，然后就留在那里。输入从左边流入，来自一个24 MiB 的缓冲区。<bookmark mark='d'/>三十二位的和从底部离开，经过一个简单的函数，再回到缓冲区，作为下一层的输入。",
+    # ------------------------------------------------------------------ the opening
+    "Every multiply-add in a neural network brings three numbers together: a weight, an input, and the running sum they add to.":
+        "神经网络里的每一次乘加，都要让三个数碰到一起：一个权重、一个输入，以及它们要加到的累加和。<bookmark mark='a'/>我们的第一个网格把每个和留在它的单元里，让两个输入从旁边流过。这叫输出驻留（output-stationary）。<bookmark mark='b'/>但也可以让权重留下。只加载一次，让输入横向流过，让和向下流动。这叫权重驻留（weight-stationary），谷歌的 TPU 就是这样做的。<bookmark mark='c'/>或者也可以让输入留下。<bookmark mark='d'/>留下来的那个数只从存储器取一次，然后就在乘法器旁边一遍遍地用。这很要紧，因为从 DRAM 读一次的能量，是一次八位乘法的几千倍。我们来看 TPU 的选择。",
+    # ------------------------------------------------------------------ the opening
+    "The trick is in the timing.":
+        "诀窍在于时序。<bookmark mark='a'/>A 的第 i 行晚 i 拍出发。所以数 A i k 在第 i 加 k 拍进来，再过 j 拍到达第 j 列。<bookmark mark='b'/>B 的第 j 列晚 j 拍出发。所以 B k j 在第 j 加 k 拍进来，再过 i 拍到达第 i 行。<bookmark mark='c'/>加起来，是同一拍。必须相乘的两个数总是在正确的单元、正确的时刻相遇。<bookmark mark='d'/>最后一对在第3N 减3拍相遇。从零开始数，一次矩阵乘积要3N 减2拍：对我们的四乘四网格是10拍。<bookmark mark='e'/>而且因为单元在第 i 加 j 拍开始工作，忙碌的单元组成一条条对角线，从左上角扫向右下角。",
+    # ------------------------------------------------------------------ the opening
+    "This is the roofline model, from Samuel Williams, Andrew Waterman and David Patterson in 2009.":
+        "这就是屋顶线模型，来自 Samuel Williams、Andrew Waterman 和 David Patterson，2009年。<bookmark mark='a'/>一份工作做 F 次运算，在存储器和处理器之间搬运 Q 个字节。处理器每秒至多做 P 次运算。存储器每秒至多送来 beta 个字节。<bookmark mark='b'/>所以时间至少是 F 除以 P，也至少是 Q 除以 beta。<bookmark mark='c'/>用工作量除以时间。速度至多是 P 与“F 除以 Q 再乘以 beta”两者中较小的那个。<bookmark mark='d'/>F 除以 Q 叫作强度，记作 I：每搬运一个字节，你做多少次运算。强度低，你就在一道倾斜的屋顶下；强度高，你就在一道平的屋顶下。",
+    # ------------------------------------------------------------------ the opening
+    "In 2018 John Hennessy and David Patterson gave their Turing Award lecture, on a new golden age for computer architecture. The free speedups were ending, they said. The road left was hardware built for one kind of work, and it wins in four ways.":
+        "2018年，John Hennessy 和 David Patterson 发表了他们的图灵奖演讲，讲的是计算机体系结构的新黄金时代。他们说，免费的加速正在结束。剩下的路，是为某一种工作而造的硬件，它赢在四个地方。<bookmark mark='a'/>它能按照工作真正允许的方式并行：一个步调一致的单元网格，没有任何需要协调的东西。<bookmark mark='b'/>它能有意地填充自己的存储器，而不是指望缓存猜对。<bookmark mark='c'/>它用的精度可以不超过工作所需。<bookmark mark='d'/>而且它的程序来自为这份工作而造的语言，让能并行的部分一目了然。",
+    # ------------------------------------------------------------------ the opening
+    "This is what one visit looks like on a chip.":
+        "在芯片上，上门一趟是这个样子。<bookmark mark='a'/>一条指令被取出、译码，读取它要用的数，把活干完，再把结果写回。<bookmark mark='b'/>这些步骤里只有一个是我们要它做的工作。在一块45纳米的芯片上，一次三十二位加法要0.1皮焦耳。而仅仅从一块指令缓存大小的小存储器里读出六十四位，就要10皮焦耳。<bookmark mark='c'/>所以能量中有用的份额，就是运算本身除以全部。<bookmark mark='d'/>大方一点，除了取指，把其他开销统统扔掉。<bookmark mark='e'/>代入数字：至多大约百分之一。一百份里有九十九份花在组织工作上，而不是做工作。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "You want to know how many eggs go into your aunt's cake. The answer is one word, in a book in her kitchen, across town.":
+        "你想知道姑姑的蛋糕要放几个鸡蛋。答案只有一个字，写在她厨房的一本书里，在城的另一头。<bookmark mark='a'/>你可以开车过去，把整本书取来，再开回家。<bookmark mark='b'/>你可以请她搬到隔壁来住。<bookmark mark='c'/>或者干脆给她打个电话，请她看一眼。计算机大多用的是第一种办法。要怎样才能用上另外两种？",
+    # ------------------------------------------------------------------ the opening
+    "Here are the instructions for a paper plane, in eight steps. You could do all eight yourself, and look at the page before every fold.":
+        "这是一架纸飞机的折法，一共八步。你可以自己折完八步，每折一下就看一眼说明。<bookmark mark='a'/>也可以让八个朋友坐成一排，每人只管折一下。<bookmark mark='b'/>第一架花的时间一样长。从那以后，每折一下，队尾就出来一架。<bookmark mark='c'/>而且再也没有人需要看说明了。一个程序能不能也这样坐成一排？",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "A barn is on fire, and the well is a hundred metres away. If everyone runs there and back with a bucket, most of the time goes on running.":
+        "谷仓着火了，水井在一百米外。要是每个人都提着桶来回跑，时间大半都花在跑路上。<bookmark mark='a'/>于是他们站成一排。每个人从一边的邻居手里接过桶，再递给下一个人。<bookmark mark='b'/>没有人走动，也没有一只桶停下来。<bookmark mark='c'/>要是队伍里的人会做乘法，桶里装的是数字呢？",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "You pay somebody to hang one picture. They take the booking, drive across town, find the house and unpack the tools.":
+        "你花钱请人来挂一幅画。他接单、开车穿过整座城、找到你家、打开工具箱。<bookmark mark='a'/>真正敲钉子只要十秒钟。<bookmark mark='b'/>你的钱几乎全花在了别的事上。<bookmark mark='c'/>要是他一趟就挂一千幅，每一幅就几乎不花什么钱。普通的处理器，每上门一趟只挂一幅画。它浪费了多少？",
+    # ------------------------------------------------------------------ the opening
     "In 2013 some engineers at Google did a small sum, and it frightened them.":
         "2013年，谷歌的几位工程师做了一道小算术，结果把他们吓了一跳。<bookmark mark='a'/>假设每个用谷歌的人每天对着手机说三分钟话。<bookmark mark='b'/>要听懂所有这些话，公司得把拥有的计算机增加一倍。每一栋楼，再来一遍。<bookmark mark='c'/>于是他们另想办法。他们造了一块几乎什么都不擅长的芯片。它跑不了你的浏览器，也跑不了游戏。<bookmark mark='d'/>它只做一种运算，一遍又一遍，十五个月就投入使用。为什么会做的事更少的芯片，反而快那么多？",
     # ------------------------------------------------------------------ s01_hook
@@ -107,11 +226,6 @@ ZH = {
         "另外两个寄存器把 a 和 b 保持一个时钟节拍，再传下去，a 向右，b 向下。<bookmark mark='b'/>用达达树乘法器和 Kogge-Stone 加法器，"
         "这个单元有{say_gates(tr['gates'])}个门，深度是{say_gates(tr['depth'])}。用普通的阵列乘法器和行波进位加法器，它更小，{say_gates(ar['gates'])}个门，"
         "但深度是{say_gates(ar['depth'])}。<bookmark mark='c'/>正如第7部分所示，深度决定时钟，所以我们用树。两种都在4096个随机输入上一个门一个门地核对过。",
-    "The trick is in the timing. <bookmark mark='a'/> Row i of A":
-        "诀窍在于时序。<bookmark mark='a'/>A 的第 i 行晚 i 个周期进入网格的左边缘，所以数 A i k 在第 i 加 k 个周期进入，再过 j 个周期到达第 j 列。"
-        "<bookmark mark='b'/>B 的第 j 列晚 j 个周期进入顶边，所以 B k j 在第 j 加 k 个周期进入，在第 i 加 j 加 k 个周期到达第 i 行。"
-        "<bookmark mark='c'/>是同一个周期：必须相乘的两个数总是在正确的单元、正确的时刻相遇。<bookmark mark='d'/>最后一个乘积的三个下标都是 N 减1，在第3N 减3个周期，"
-        "所以一次矩阵乘积要3N 减2个周期：对我们的四乘四网格是10个。<bookmark mark='e'/>而且因为单元在第 i 加 j 个周期开始工作，忙碌的单元组成一条条对角线，从左上角扫向右下角。",
     'f"Now watch it run, one clock tick at a time. Each':
         "现在看它运行，一次一个时钟节拍。每个单元显示它的累加和，以及它正在相乘的、来自 A 的蓝色数和来自 B 的紫色数。<bookmark mark='a'/>第一个周期只有角上的单元拿到一对数："
         "{say_gates(A[0][0])}乘{say_gates(B[0][0])}。第二个周期，它的两个邻居开始工作，而角上的单元再加上{say_gates(A[0][1])}乘{say_gates(B[1][0])}。"
@@ -225,11 +339,6 @@ ZH = {
         "现在让它运行。<bookmark mark='a'/>每个节拍进来一个新的 x，每个处理单元都把结果传下去。乘3的乘法器处理这个 x，而乘2的乘法器处理一个更早的 x，它被延迟单元拖后了一个周期。"
         "<bookmark mark='b'/>在第五个节拍，第一个输出到达存数单元，从那以后每个周期离开一个结果，而处理器每个结果要八条指令。<bookmark mark='c'/>这是一条流水线，第7部分的思想，"
         "只不过是用程序本身做成的。",
-    "The most flexible spatial machine is the FPGA. <bookmark":
-        "最灵活的空间计算机是 FPGA，即现场可编程门阵列。<bookmark mark='a'/>它的基本构件是第3部分的查找表：十六位存储器加一个选择器。四个输入位从十六个条目中选出一个，所以这张表能计算四个输入的任何函数。"
-        "这里是奇偶性。<bookmark mark='b'/>装入不同的位，同一张表就计算别的东西，比如是否至少有两个输入为1。<bookmark mark='c'/>FPGA 是这些查找表的海洋，"
-        "每张表旁边有一个第5部分的触发器，它们之间是可编程的连线，还有一列列固化的乘法器和存储器。<bookmark mark='d'/>灵活是有代价的。Ian Kuon 和 Jonathan Rose 在2007年测量过："
-        "同样的逻辑占用的面积大约是定制芯片的35倍，速度还慢好几倍。",
     "So spatial machines fill a spectrum. <bookmark mark='a'/> At":
         "所以空间计算机铺满了一条光谱。<bookmark mark='a'/>一端是 CPU，能运行任何程序，为每条指令付出代价；另一端是 TPU 这样的固定芯片，用最少的能量做一种工作。"
         "GPU、FPGA 和 CGRA 位于两者之间。<bookmark mark='b'/>2014年，微软在为必应（Bing）搜索结果排序的每台服务器里都放了一块 FPGA，把一个排序阶段的吞吐量提高了将近一倍。"
@@ -393,8 +502,7 @@ ZH = {
         "六道习题，完整的解答在这一部分的笔记里。随时可以在任何一道上暂停。第五道是一道动手题：给数词单元加上线性探测，让它不再因为冲突而丢词，并测量这在门数和时钟速度上的代价。最后一道标了星号，是一道研究题："
         "洪加威和孔祥重的卵石游戏，在一个由小存储器组成的网格上玩。",
     "Next time, Part 61, the last part of the series: doing":
-        "下一次，第61部分，也是这个系列的最后一部分：做研究。这个系列引用的每一个结果都是某个人做出来的。当一个没用到的环境变量的大小都能改变程序的速度时，你怎样测量才不会骗了自己？你怎样读一篇论文、找到一个问题，"
-        "并知道它什么时候算解决了？而我们遇到的那些开放问题，在一张地图上处在什么位置？",
+        "下一次，第61部分，也是这个系列的最后一部分：做研究。这个系列引用的每一个结果都是某个人做出来的。<bookmark mark='a'/>你怎样测量才不会骗了自己，<bookmark mark='b'/>当一个没用到的环境变量的大小都能改变程序的速度时？<bookmark mark='c'/>你怎样读一篇论文，<bookmark mark='d'/>找到一个问题，并知道它什么时候算解决了？<bookmark mark='e'/>而我们遇到的那些开放问题，在一张地图上处在什么位置？",
     "The books and papers this part follows are on screen and in":
         "这一部分所依据的书和论文都在屏幕上和笔记里。感谢观看。",
 }

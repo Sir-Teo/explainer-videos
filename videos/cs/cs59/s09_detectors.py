@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, code_block, load, tag_box
 
@@ -49,12 +52,28 @@ def stacked(rows, whys, buff=0.22):
 class Detectors(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.oracle()
         self.timeouts()
         self.classes()
         self.rotating()
         self.partition()
         self.omega()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your old neighbour opens the curtains at eight every morning. Today it's nine, and they're still "
+            "shut. <bookmark mark='a'/> You hurry over and knock. All is well; they slept in. Next time you'll "
+            "wait until ten. <bookmark mark='b'/> You may be wrong again, though less and less often. <bookmark "
+            "mark='c'/> Is a hunch like that good enough for a whole group to act on?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.house(2.4), B.pic('clock', 2.0), B.say_(r'?'), buff=0.6), r"nine o'clock, curtains shut"),
+                B.Panel(B.row(B.pic('hand', 1.8), B.arrow(), B.door(), B.arrow(), B.people(1, h=1.8, color='#4CD98A'), buff=0.5), r"they only slept in"),
+                B.Panel(VGroup(*[Rectangle(width=0.7, height=h, color='#FF7A7A', fill_opacity=1, stroke_width=0) for h in (2.8, 1.5, 0.8, 0.4, 0.2)]).arrange(RIGHT, buff=0.3, aligned_edge=DOWN), r"wrong less and less often"),
+                B.Panel(B.row(B.pic('light_bulb', 2.0), B.arrow(), B.people(5, h=1.3, cols=5), B.say_(r'?'), buff=0.5), r"is a hunch enough?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Failure detectors", r"How much must a process know about crashes to agree?", lit=(1996, 2004), extra=((1996, r"Chandra and Toueg; \ Chandra, \ Hadzilacos and Toueg"),
@@ -240,14 +259,15 @@ class Detectors(WatchScene):
                              r"$\Diamond\mathcal{S}$, \ the weakest of the four", 12.4, font_size=19,
                              color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Chandra and Toueg sorted detectors by two properties. <bookmark mark='a'/> Completeness: every "
-            "crashed process is eventually suspected for ever, by every correct process, or in the weak version "
-            "by some correct process. <bookmark mark='b'/> Accuracy: strongly, no process is suspected before it "
-            "crashes; weakly, some correct process is never suspected. <bookmark mark='c'/> And eventual "
-            "versions, which hold only after some unknown time. <bookmark mark='d'/> That makes eight classes. "
-            "<bookmark mark='e'/> But weak completeness becomes strong if every process forwards its suspicions "
-            "to everyone, so four remain. <bookmark mark='f'/> Our heartbeat detector is eventually perfect, and "
-            "the weakest, eventually strong, will turn out to be enough."
+            
+            "Chandra and Toueg sorted detectors by two questions. <bookmark mark='a'/> Completeness: does "
+            "everyone who crashes end up suspected for ever? By every correct process, or, in the weak version, "
+            "by at least one? <bookmark mark='b'/> Accuracy: is anyone suspected wrongly? Strong means never. "
+            "Weak means that at least one correct process is always left in peace. <bookmark mark='c'/> And all "
+            "this may hold from the start, or only eventually, after some unknown time. <bookmark mark='d'/> That "
+            "makes eight classes. <bookmark mark='e'/> But if everybody passes their suspicions on, weak "
+            "completeness becomes strong, so four remain. <bookmark mark='f'/> Our heartbeat detector is "
+            "eventually perfect. The weakest of the four, eventually strong, will turn out to be enough."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

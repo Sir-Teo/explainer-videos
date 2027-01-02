@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -46,11 +49,27 @@ def chip(text, color, size=18, w=None, h=0.5):
 class Access(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.matrix()
         self.slices()
         self.deputy()
         self.hru()
         self.undecidable()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're giving a party, and not everyone is invited. There are two ways to run the door. <bookmark "
+            "mark='a'/> You can keep a list. To uninvite someone, cross out a name. <bookmark mark='b'/> Or you "
+            "can hand out tickets. A guest can pass one to a friend, and you can't easily get it back. <bookmark "
+            "mark='c'/> Every computer has made this choice for every file it holds."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("balloon + door"), r"who may come in?"),
+                B.Panel(B.row(pix.over(B.say_(r'Ana', '#4CD98A', 70), B.crossed(B.say_(r'Ben', '#C9D3E0', 70)), B.say_(r'Cleo', '#4CD98A', 70), buff=0.3), B.door(), buff=1.4), r"a list: cross out a name"),
+                B.Panel(picture("ticket > p1 > p1"), r"a ticket: pass it on"),
+                B.Panel(picture("folder > ?"), r"list or ticket, for every file"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Access control", r"Who may do what, \ to which thing?", lit=(1971, 1976, 1988), extra=((1971, r"Lampson's matrix"), (1976, r"HRU"), (1988, r"the confused deputy")), part=PART, said="Chapter six. Access control.")

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -30,12 +32,29 @@ def f_example(a, b):
 class Linial(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.windows()
         self.base()
         self.speedup()
         self.example()
         self.tower()
         self.elimination()
+
+    def way_in(self):
+        with self.voiceover(
+            "A magician claims to name any card after seeing just three others. How could you prove it can't be "
+            "done? <bookmark mark='a'/> You say: then I can build a slightly worse trick with two. <bookmark "
+            "mark='b'/> And from that, a worse one with one, <bookmark mark='c'/> and at last a trick with no "
+            "cards at all. That is plain nonsense, so the first one was too. Could this work on a clever "
+            "algorithm?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(1, h=2.2, color='#B79BFF'), B.many(lambda k: RoundedRectangle(width=1.3, height=1.9, corner_radius=0.14, color='#FFFFFF', fill_opacity=1, stroke_width=0), 3, 3), B.say_(r'?'), buff=0.6), r"three cards, and he knows"),
+                B.Panel(B.row(B.many(lambda k: RoundedRectangle(width=1.3, height=1.9, corner_radius=0.14, color='#FFFFFF', fill_opacity=1, stroke_width=0), 3, 3), B.arrow(), B.many(lambda k: RoundedRectangle(width=1.3, height=1.9, corner_radius=0.14, color='#FFFFFF', fill_opacity=1, stroke_width=0), 2, 2), buff=0.5), r"then two would do"),
+                B.Panel(B.row(B.many(lambda k: RoundedRectangle(width=1.3, height=1.9, corner_radius=0.14, color='#FFFFFF', fill_opacity=1, stroke_width=0), 2, 2), B.arrow(), RoundedRectangle(width=1.3, height=1.9, corner_radius=0.14, color='#FFFFFF', fill_opacity=1, stroke_width=0), buff=0.5), r"then one"),
+                B.Panel(B.row(RoundedRectangle(width=1.3, height=1.9, corner_radius=0.14, color='#FFFFFF', fill_opacity=1, stroke_width=0), B.arrow(), B.crossed(B.people(1, h=2.2, color='#B79BFF')), buff=0.7), r"then none: nonsense"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Linial's lower bound", r"Could a ring be coloured in constant time?", lit=(1987, 2019), extra=((1987, r"Linial: \ global solutions from local data"),
@@ -77,14 +96,14 @@ class Linial(WatchScene):
         frame = SurroundingRectangle(box, color=HEAD, buff=0.2, corner_radius=0.1, stroke_width=1.8)
         VGroup(frame, box).move_to([4.6, -1.1, 0])
         with self.voiceover(
-            "Nathan Linial proved in 1987, in a paper published in full in 1992, that log star cannot be beaten. "
-            "<bookmark mark='a'/> On an oriented ring, after t rounds a node knows the two t plus one identifiers "
-            "centred on it, and nothing more. <bookmark mark='b'/> So any t-round algorithm is a function f from "
-            "such windows to colours, and its successor's colour is f of the same window shifted one place. "
-            "<bookmark mark='c'/> For a proper colouring, f must give every window and its shift different "
-            "colours, since any row of distinct identifiers appears on some ring. <bookmark mark='d'/> So f "
-            "properly colours a graph whose vertices are windows, the neighbourhood graph, which must therefore "
-            "have chromatic number at most three."
+            
+            "In 1987 Nathan Linial proved that log star cannot be beaten. <bookmark mark='a'/> On our ring, after "
+            "t rounds a node knows its own number and t more on each side: two t plus one in all. <bookmark "
+            "mark='b'/> So any t-round algorithm is just a rule f that turns such a window into a colour. Its "
+            "successor uses the same rule, on the window shifted one place. <bookmark mark='c'/> Neighbours must "
+            "differ. So f must give every window and its shift different colours, since any row of distinct "
+            "numbers turns up on some ring. <bookmark mark='d'/> In other words, f colours a graph whose vertices "
+            "are windows. If the algorithm works, three colours are enough for that graph."
         ) as vo:
             self.play(FadeIn(head), FadeIn(nodes), FadeIn(arrs), FadeIn(dots), FadeIn(ill))
             vo.wait_until("a")
@@ -179,15 +198,16 @@ class Linial(WatchScene):
         concl = label(r"$g$ takes subsets of $c$ colours as values: \ at most $2^c$ of them", font_size=21,
                       color=YES).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Here is the heart of the proof. <bookmark mark='a'/> If windows of length k can be properly coloured "
-            "with c colours, windows of length k minus one can be coloured with two to the c. <bookmark mark='b'/> "
-            "Colour each short window by a set: the colours f gives to all its increasing extensions by one more "
-            "identifier y. <bookmark mark='c'/> Suppose two neighbouring short windows got the same set. The first "
-            "set contains a, the colour of the first window extended by x k. <bookmark mark='d'/> So a is in the "
-            "second set too: some extension of the second window by a larger y also has colour a. <bookmark "
-            "mark='e'/> But those two long windows are neighbours in B k with the same colour, which is "
-            "impossible. So the set colouring is proper, <bookmark mark='f'/> and its values are subsets of c "
-            "colours: at most two to the c of them."
+            
+            "Here is the heart of the proof, the step down from one trick to the next. <bookmark mark='a'/> If "
+            "windows of length k can be coloured with c colours, then windows one shorter can be coloured with "
+            "two to the c. <bookmark mark='b'/> Give each short window a whole set: all the colours f uses when "
+            "you add one more, larger number at the end. <bookmark mark='c'/> Suppose two neighbouring short "
+            "windows got the same set. The first set contains a, the colour of the first window extended by x k. "
+            "<bookmark mark='d'/> So a is in the second set too: some extension of the second window also has "
+            "colour a. <bookmark mark='e'/> But those two long windows are neighbours with the same colour, which "
+            "f never allows. So the sets do work as a colouring. <bookmark mark='f'/> And there are at most two "
+            "to the c of them."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

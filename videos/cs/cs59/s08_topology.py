@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from itertools import combinations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -83,12 +85,29 @@ def vtx(pos, color, val=None, r=0.28, size=26):
 class Topology(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.complexes()
         self.protocol()
         self.subdivision()
         self.sperner()
         self.kset()
         self.theorem()
+
+    def way_in(self):
+        with self.voiceover(
+            "Stretch a rubber band between two nails. The left end must be red, and the right end must be blue. "
+            "<bookmark mark='a'/> Paint the rest red and blue however you like. <bookmark mark='b'/> Somewhere "
+            "along the band, red touches blue. There's no way round it, because the band has no gap. <bookmark "
+            "mark='c'/> And that is why some things can never be agreed on. What does a rubber band have to do "
+            "with computers?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(VGroup(Line([-3, 0, 0], [3, 0, 0], color='#8899AA', stroke_width=14), Dot([-3, 0, 0], radius=0.3, color='#FF5A6E'), Dot([3, 0, 0], radius=0.3, color='#4E8CFF'))), r"red at one end, blue at the other"),
+                B.Panel(B.row(VGroup(*[Line([-3 + k * 0.75, 0, 0], [-2.25 + k * 0.75, 0, 0], color=c, stroke_width=16) for k, c in enumerate(('#FF5A6E', '#FF5A6E', '#4E8CFF', '#FF5A6E', '#FF5A6E', '#4E8CFF', '#4E8CFF', '#4E8CFF'))], Dot([-3, 0, 0], radius=0.3, color='#FF5A6E'), Dot([3, 0, 0], radius=0.3, color='#4E8CFF'))), r"paint it as you like"),
+                B.Panel(B.row(VGroup(Line([-3, 0, 0], [0, 0, 0], color='#FF5A6E', stroke_width=26), Line([0, 0, 0], [3, 0, 0], color='#4E8CFF', stroke_width=26), Circle(radius=0.6, color='#FFD166', stroke_width=7))), r"somewhere they touch"),
+                B.Panel(picture("laptop*2 > ?"), r"and two computers?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Topology: \ why $k$-set agreement is impossible", r"What shape is the space of a "

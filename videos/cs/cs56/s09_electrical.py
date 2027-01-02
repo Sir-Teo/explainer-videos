@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -94,6 +96,7 @@ def flow_arrows(pts, edges, f, color=YES, k=7.0, off=0.17, length=0.42):
 class Electrical(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.kirchhoff()
         self.solve()
         self.resistance()
@@ -101,6 +104,21 @@ class Electrical(WatchScene):
         self.commute()
         self.measured()
         self.polya()
+
+    def way_in(self):
+        with self.voiceover(
+            "Drink a thick milkshake through a straw. It's hard work. <bookmark mark='a'/> Join two straws end to "
+            "end, and it's twice as hard. <bookmark mark='b'/> Put two straws in side by side, and it's half as "
+            "hard. <bookmark mark='c'/> Now somebody hands you a whole tangle of straws, joined in all "
+            "directions. How hard is that? The same sum works for electric wires."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(Line(DOWN * 1.3, UP * 1.3, color='#FFD166', stroke_width=26), B.say_(r'1', '#FFD166', 130), buff=1.0), r"one straw"),
+                B.Panel(B.row(VGroup(Line(DOWN * 1.6, ORIGIN + DOWN * 0.05, color='#FF7A7A', stroke_width=26), Line(UP * 0.05, UP * 1.6, color='#FFB27A', stroke_width=26)), B.say_(r'2', '#FF7A7A', 130), buff=1.0), r"end to end: twice as hard"),
+                B.Panel(B.row(VGroup(*[Line(DOWN * 1.3, UP * 1.3, color='#4CD98A', stroke_width=26).shift(RIGHT * 0.6 * k) for k in range(2)]), B.say_(r'$\frac{1}{2}$', '#4CD98A', 130), buff=1.0), r"side by side: half as hard"),
+                B.Panel(picture("graph > ?"), r"and a whole tangle?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Graphs as electrical networks", r"What does a graph do when current flows through it?", lit=(1847, 1989), extra=((1847, r"Kirchhoff: \ circuit laws"),

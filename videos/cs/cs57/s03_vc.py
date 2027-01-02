@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -55,12 +57,29 @@ def stacked(rows, whys, buff=0.2):
 class Vc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shatter()
         self.four()
         self.growth()
         self.sauer()
         self.bound()
         self.fundamental()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have an uncle who can explain every football result, as soon as the match is over. <bookmark "
+            "mark='a'/> The home team won? The crowd lifted them. <bookmark mark='b'/> The home team lost? The "
+            "pressure was too much. <bookmark mark='c'/> He's never wrong, and he has never told you anything. "
+            "Rules that could explain any result have learned nothing from this one. Can you measure how much "
+            "they could explain?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("soccer_ball > speech"), r"he can explain every result"),
+                B.Panel(picture("trophy > megaphone"), r"they won: the crowd did it"),
+                B.Panel(picture("!trophy"), r"they lost: too much pressure"),
+                B.Panel(picture("ruler > speech"), r"how much could it explain?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"VC dimension", r"How do you count an infinite class?", lit=(1971, 1989), extra=((1971, r"Vapnik and Chervonenkis: \ uniform convergence"),
@@ -381,16 +400,16 @@ class Vc(WatchScene):
                               rf"\ {ratio:.0f}$\times$ loose, \ knowing only $d$", 5.6, font_size=18,
                               color=WHITE).next_to(legend, DOWN, buff=0.2).align_to(ax, LEFT)
         with self.voiceover(
-            "The growth function can now replace the class size, through a ghost sample. "
-            "<bookmark mark='a'/> Draw m more points. If a consistent hypothesis has true error above "
-            "epsilon, with probability at least a half it errs on epsilon m over two ghost points. So the "
-            "bad event costs at most twice an event about two m points. <bookmark mark='b'/> On those, the "
-            "class has at most the growth function of two m behaviours, and a random swap between the "
-            "halves hides all k mistakes of one in the ghost half with probability at most two to the minus"
-            " k. <bookmark mark='c'/> Set this to delta and solve, <bookmark mark='d'/> and Sauer and "
-            "Shelah turn the growth function into d times a logarithm. <bookmark mark='e'/> For rectangles "
-            "d is four: the bound is valid, but an order of magnitude above our measurement. It knows only "
-            "the VC dimension."
+            
+            "Now the growth function can stand in for the size of the class. The trick is called a ghost sample. "
+            "<bookmark mark='a'/> Draw m more points that nobody will use. If a rule looks perfect on your sample "
+            "but is really bad, then at least half the time it makes epsilon m over two mistakes on the ghosts. "
+            "So we can talk about two m points and forget the rest of the world. <bookmark mark='b'/> On those "
+            "points the class behaves in only so many ways. And if you shuffle the two halves, the chance that "
+            "all k mistakes land among the ghosts is at most two to the minus k. <bookmark mark='c'/> Set the "
+            "total to delta and solve. <bookmark mark='d'/> The growth function becomes d times a logarithm. "
+            "<bookmark mark='e'/> For rectangles d is four. The bound holds, but it sits an order of magnitude "
+            "above our measurement, because it knows only the VC dimension."
         ) as vo:
             self.play(FadeIn(head), FadeIn(defs))
             vo.wait_until("a")
@@ -443,15 +462,16 @@ class Vc(WatchScene):
         seen = VGroup(*[dots[i].copy().set_color(lab_color(labs[i])) for i in range(0, n, 2)])
         qs = VGroup(*[label(r"?", font_size=20, color=HEAD).next_to(dots[i], UP, buff=0.06) for i in range(1, n, 2)])
         with self.voiceover(
-            "Together these give the fundamental theorem of PAC learning, made explicit by Blumer, "
-            "Ehrenfeucht, Haussler and Warmuth in 1989. <bookmark mark='a'/> For binary classification, "
-            "four things are equivalent: finite VC dimension, uniform convergence, learnability by any "
-            "sample-error minimizer, and agnostic learnability. <bookmark mark='b'/> The examples needed "
-            "are pinned down: about d over epsilon when a perfect hypothesis exists, d over epsilon squared"
-            " when none does. <bookmark mark='c'/> The converse is the no free lunch argument: if the class"
-            " shatters two m points, a learner that has seen m of them knows nothing about the rest. "
-            "<bookmark mark='d'/> Some target forces error at least an eighth with probability at least a "
-            "seventh. With infinite VC dimension, no amount of data is enough."
+            
+            "Put these together and you get the fundamental theorem of PAC learning. <bookmark mark='a'/> For "
+            "yes-or-no questions, four things are the same: the VC dimension is finite; the sample tells the "
+            "truth about every rule at once; picking the best rule on the sample works; and the class can be "
+            "learned even when no rule is perfect. <bookmark mark='b'/> We also know how many examples it takes: "
+            "about d over epsilon when a perfect rule exists, and d over epsilon squared when none does. "
+            "<bookmark mark='c'/> And why can't an infinite dimension be learned? Because there is no free lunch. "
+            "If the class shatters two m points and you have seen m of them, you know nothing about the rest. "
+            "<bookmark mark='d'/> Some target gives you an error of at least an eighth, with probability at least "
+            "a seventh. With infinite VC dimension, no amount of data is enough."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

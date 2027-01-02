@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, tag_box
 
@@ -30,11 +33,28 @@ def setlab(vals):
 class Sync(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.floodset()
         self.hidden()
         self.chain()
         self.hexagon()
         self.signatures()
+
+    def way_in(self):
+        with self.voiceover(
+            "Snow is coming, and the school will close. The head rings three parents, each of them rings three "
+            "more, and so on. <bookmark mark='a'/> But a phone can go flat in the middle of the list, and then "
+            "some have heard and some haven't. <bookmark mark='b'/> So everyone who knows rings round again. "
+            "<bookmark mark='c'/> How many rounds before you can be certain that everybody believes the same "
+            "thing?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > !schoolhouse"), r"school is closed tomorrow"),
+                B.Panel(B.row(D.phone(2.0), B.arrow(), B.people(3, h=1.3, cols=3, color='#4CD98A'), B.people(3, h=1.3, cols=3, color='#FF7A7A'), buff=0.5), r"some have heard, some haven't"),
+                B.Panel(picture("repeat > phone*4"), r"ring round again"),
+                B.Panel(picture("repeat*3 > ?"), r"how many rounds are enough?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Synchronous agreement and its bounds", r"How many rounds, \ and how many honest "
@@ -220,16 +240,16 @@ class Sync(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([4.15, -0.5, 0])
         src = note(r"Fischer and Lynch \ (1982); \ Dolev and Strong \ (1983)", font_size=16).to_edge(DOWN, buff=0.2)
         with self.voiceover(
-            "FloodSet needs f plus one rounds; could a cleverer algorithm need fewer? No, and the proof is a "
-            "chain. <bookmark mark='a'/> Suppose an algorithm always decides within f rounds. Line up runs from "
-            "one where every input is zero, which must decide zero, to one where every input is one. <bookmark "
-            "mark='b'/> Each run differs from the next so little that some correct process sees exactly the same "
-            "in both. <bookmark mark='c'/> That process decides the same in both, and agreement drags everyone "
-            "along, <bookmark mark='d'/> so the decision never changes along the chain: zero equals one. <bookmark "
-            "mark='e'/> The chain changes one input at a time, crashing that process first, and removes messages "
-            "one at a time. A last-round message changes only its receiver's view; an earlier one is removed by "
-            "first silencing its receiver in the next round, at the cost of another crash. One crash per round: f "
-            "crashes cover f rounds, never f plus one."
+            
+            "Could a cleverer algorithm do it in fewer rounds? No, and the proof is a chain. <bookmark mark='a'/> "
+            "Suppose an algorithm always decides within f rounds. Line up runs, from one where every input is "
+            "zero, which must decide zero, to one where every input is one. <bookmark mark='b'/> Each run differs "
+            "so little from the next that some correct process sees exactly the same in both. <bookmark "
+            "mark='c'/> So it decides the same in both, and agreement drags everyone along. <bookmark mark='d'/> "
+            "The decision never changes along the chain, and zero equals one. <bookmark mark='e'/> How do you "
+            "take such small steps? Change one input at a time, and remove one message at a time. Hiding an early "
+            "message costs an extra crash in every later round. One crash per round: f crashes cover f rounds, "
+            "never f plus one."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -294,16 +314,16 @@ class Sync(WatchScene):
         if src.width > 12.6:
             src.width = 12.6
         with self.voiceover(
-            "Now let processes lie. Pease, Shostak and Lamport proved in 1980 that Byzantine agreement needs more "
-            "than three f processes; the cleanest proof, by Fischer, Lynch and Merritt in 1986, is a hexagon. "
-            "<bookmark mark='a'/> Take any protocol for three processes, A, B and C, meant to survive one liar. "
-            "<bookmark mark='b'/> Wire six honest copies into a ring, the zero copies with input zero and the one "
-            "copies with input one, each treating its two ring neighbours as the other two. <bookmark mark='c'/> "
-            "Any two neighbours see exactly what they would in a three-process run where the third lies, playing a "
-            "different copy to each. So validity makes A zero and B zero decide zero and B one decide one, and "
-            "agreement makes every neighbouring pair match. <bookmark mark='d'/> Around the ring, zero equals one. "
-            "<bookmark mark='e'/> Our instrument ran a natural two-round majority protocol on the hexagon, and it "
-            "breaks where it must: C zero disagrees with A one, and C one with A zero."
+            
+            "Now let processes lie. With f liars, agreement needs more than three f processes. That was proved in "
+            "1980, and the neatest proof, from 1986, is a hexagon. <bookmark mark='a'/> Take any protocol for "
+            "three processes, A, B and C, that is meant to survive one liar. <bookmark mark='b'/> Wire six honest "
+            "copies into a ring: three with input zero, three with input one. Each thinks that its two neighbours "
+            "are the other two. <bookmark mark='c'/> Any two neighbours see just what they'd see if the third "
+            "were lying to both of them. So the protocol must hold for them. A zero and B zero decide zero, B one "
+            "decides one, and every neighbouring pair must match. <bookmark mark='d'/> Go round the ring, and "
+            "zero equals one. <bookmark mark='e'/> We ran a natural two-round majority protocol on the hexagon. "
+            "It breaks where it must: C zero disagrees with A one, and C one with A zero."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -358,16 +378,16 @@ class Sync(WatchScene):
                              r"in $f + 1$ rounds, \ and no algorithm does it in fewer; \ unforgeable signatures \ "
                              r"(Part 30) \ beat $n > 3f$", 12.4, font_size=19, color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "That bound assumes a liar can claim anything about what others said. Part 30's signatures take that "
-            "power away. "
-            "<bookmark mark='a'/> In Danny Dolev and Ray Strong's protocol of 1983 the sender signs its value. A "
-            "process that in round r receives a value carrying r distinct signatures, the sender's first, accepts "
-            "it, adds its signature and relays it. <bookmark mark='b'/> After f plus one rounds it decides the "
-            "value if it accepted exactly one, and a default otherwise. <bookmark mark='c'/> Why do correct "
-            "processes agree? A value a correct process accepts by round f is relayed, so everyone accepts it a "
-            "round later. A value first accepted in the last round carries f plus one signatures, so one signer "
-            "was correct and relayed it earlier. <bookmark mark='d'/> A sender who signs two values is exposed to "
-            "all. <bookmark mark='e'/> It works for any number of faulty processes, in f plus one rounds, the "
+            
+            "That bound assumes a liar can say anything about what others said. Signatures take that power away. "
+            "<bookmark mark='a'/> In a protocol from 1983, by Danny Dolev and Ray Strong, the sender signs its "
+            "value. In round r you accept a value only if it carries r different signatures, the sender's first. "
+            "Then you add yours and pass it on. <bookmark mark='b'/> After f plus one rounds, decide the value if "
+            "you accepted exactly one, and a default otherwise. <bookmark mark='c'/> Why does everyone agree? If "
+            "an honest process accepts a value early, it passes it on, and everyone has it a round later. If a "
+            "value turns up only in the last round, it carries f plus one signatures. One of them is honest, and "
+            "that signer had already passed it on. <bookmark mark='d'/> A sender who signs two values is exposed "
+            "to all. <bookmark mark='e'/> It works for any number of faulty processes, in f plus one rounds, the "
             "minimum."
         ) as vo:
             self.play(FadeIn(head))

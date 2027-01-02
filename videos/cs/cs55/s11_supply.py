@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, mono, tag_box
 
@@ -24,12 +26,29 @@ def arrow(a, b, color=GREY_B, width=2.4):
 class Supply(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tree()
         self.confusion()
         self.solarwinds()
         self.xz()
         self.slowdown()
         self.defences()
+
+    def way_in(self):
+        with self.voiceover(
+            "You make a cheese sandwich, all by yourself. <bookmark mark='a'/> Except that somebody baked the "
+            "bread, somebody grew the wheat, and somebody milked the cow. <bookmark mark='b'/> Behind them are "
+            "the makers of the yeast, the salt and the tractor. You've never met any of them. <bookmark "
+            "mark='c'/> You eat it anyway. A program is a sandwich too, and one of its strangers was not a "
+            "friend."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("loaf + cheese"), r"made all by yourself"),
+                B.Panel(picture("wheat + loaf + cow"), r"well, not quite"),
+                B.Panel(picture("salt + tractor + barrel"), r"strangers behind strangers"),
+                B.Panel(picture("p10/1"), r"one was not a friend"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Supply chains", r"Who else wrote the code you run?", lit=(2020, 2021, 2024), extra=((2020, r"SolarWinds"), (2021, r"dependency confusion"), (2024, r"xz-utils")), part=PART, layers=("practice", "apps"), said="Chapter ten. Supply chains.")
@@ -276,12 +295,13 @@ class Supply(WatchScene):
                           r"defence", 12.4, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(el, DOWN, buff=0.45).set_x(0)
         with self.voiceover(
-            "It was found by accident. <bookmark mark='a'/> On the twenty-ninth of March 2024, Andres Freund, a "
-            "PostgreSQL developer benchmarking on Debian's unstable branch, noticed the SSH server using unexpected "
-            "processor time, logins about half a second slower, and a memory checker complaining. <bookmark mark='b'/> He traced it to the compression library and reported it "
-            "publicly. <bookmark mark='c'/> The stable releases of the major distributions had not yet shipped it. "
-            "Two years of patient preparation were undone by half a second, noticed by one engineer: Chapter "
-            "four's side channel, working for once for the defence."
+            
+            "It was found by accident. <bookmark mark='a'/> On the twenty-ninth of March 2024, Andres Freund "
+            "reported what he had traced: logins about half a second slower, a server using too much processor "
+            "time, and a memory checker complaining. <bookmark mark='b'/> They all led to the compression "
+            "library. <bookmark mark='c'/> The stable releases of the big distributions hadn't shipped it yet. "
+            "Two years of patient preparation, undone by half a second. For once, a side channel worked for the "
+            "defence."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bl), GrowFromEdge(before, LEFT), FadeIn(sch))
             vo.wait_until("a")

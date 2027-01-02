@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
@@ -16,8 +19,25 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.real()
         self.hott()
+
+    def way_in(self):
+        with self.voiceover(
+            "Halfway through a board game, two friends start to argue. Something has happened that the rule book "
+            "doesn't mention. <bookmark mark='a'/> They read the page aloud, twice, and each hears something "
+            "different. <bookmark mark='b'/> Most programming languages have a rule book like that, written in "
+            "ordinary sentences. <bookmark mark='c'/> What would it take to write one that a machine can check, "
+            "with nothing left to argue about?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('dice', 2.4), D.book(2.2), buff=1.0), r"the rules don't say"),
+                B.Panel(B.row(B.people(1, h=2.0, color='#5AC8FA'), B.bubble(r'yes!', '#5AC8FA', 56), B.bubble(r'no!', '#FFD166', 56), B.people(1, h=2.0, color='#FFD166'), buff=0.4), r"one page, two readings"),
+                B.Panel(picture("bookshelf > code_page"), r"a language has a rule book too"),
+                B.Panel(picture("robot_head > seal"), r"could a machine check it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Frontier: \ semantics of real languages", r"Can a whole real language be given a meaning a machine can check?", lit=(2009, 2017), extra=((2009, r"Leroy: \ CompCert"), (2017, r"WebAssembly's formal semantics")), part=PART, said="Chapter eleven, the frontier. Can a whole real language be given a meaning that a "

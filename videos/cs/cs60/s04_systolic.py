@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, SystolicView, grid_table, load,
                                    module_box)
@@ -14,11 +18,28 @@ def int_matrix(M, color=WHITE, font_size=34, h_buff=1.0):
 class Systolic(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.product()
         self.cell()
         self.timing()
         self.wave()
         self.verify()
+
+    def way_in(self):
+        with self.voiceover(
+            "A barn is on fire, and the well is a hundred metres away. If everyone runs there and back, most of "
+            "the time goes on running. <bookmark mark='a'/> So they stand in a line. Each person takes a bucket "
+            "from one neighbour and hands it to the next. <bookmark mark='b'/> Nobody walks, and no bucket ever "
+            "rests. <bookmark mark='c'/> What if the people in the line could multiply, and the buckets were "
+            "numbers?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.flame(2.2), B.arrow(3.0), D.drop(1.8), buff=0.5), r"a fire, and a far well"),
+                B.Panel(B.row(*[x for k in range(5) for x in (B.people(1, h=1.7), D.drop(0.7))][:-1], D.flame(1.8), buff=0.3), r"pass it along"),
+                B.Panel(B.row(D.drop(1.2), B.arrow(0.8), D.drop(1.2), B.arrow(0.8), D.drop(1.2), B.arrow(0.8), D.drop(1.2), buff=0.3), r"nobody walks, nothing rests"),
+                B.Panel(B.row(pix.box(r'7', '#5AC8FA', 50), B.arrow(0.7), pix.box(r'$\times$', '#FFD166', 60), B.arrow(0.7), pix.box(r'$\times$', '#FFD166', 60), B.arrow(0.7), pix.box(r'$\times$', '#FFD166', 60), buff=0.25), r"and if the buckets were numbers?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"A systolic array", r"Can a grid of simple cells multiply matrices with no program?", lit=(1978, 1982), extra=((1978, r"Kung and Leiserson: \ systolic arrays"),
@@ -175,13 +196,14 @@ class Systolic(WatchScene):
         why = label(r"the work at cycle $t$ lies on the cells with $i + j \le t$: \ a diagonal wavefront", font_size=20,
                     color=HEAD).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "The trick is in the timing. <bookmark mark='a'/> Row i of A enters the grid's left edge i cycles late, "
-            "so the number A i k enters at cycle i plus k, and after j more cycles it reaches column j. "
-            "<bookmark mark='b'/> Column j of B enters the top j cycles late, so B k j enters at j plus k, and "
-            "reaches row i at i plus j plus k. <bookmark mark='c'/> The same cycle: the two numbers "
-            "that must be multiplied always meet, in the right cell, at the right moment. <bookmark mark='d'/> The last product has all three indices at N minus one, at cycle "
-            "three N minus three, so a product takes three N minus two cycles: ten for our four by four grid. "
-            "<bookmark mark='e'/> And since a cell starts work at cycle i plus j, the busy cells form diagonals that "
+            
+            "The trick is in the timing. <bookmark mark='a'/> Row i of A starts i ticks late. So the number A i k "
+            "comes in at tick i plus k, and reaches column j after j more. <bookmark mark='b'/> Column j of B "
+            "starts j ticks late. So B k j comes in at j plus k, and reaches row i after i more. <bookmark "
+            "mark='c'/> Add them up, and it's the same tick. Two numbers that must be multiplied always meet, in "
+            "the right cell, at the right moment. <bookmark mark='d'/> The last pair meets at tick three N minus "
+            "three. Counting from zero, a product takes three N minus two ticks: ten for our four by four grid. "
+            "<bookmark mark='e'/> And since a cell starts at tick i plus j, the busy cells form diagonals that "
             "sweep from the top left corner to the bottom right."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sq), FadeIn(gl))

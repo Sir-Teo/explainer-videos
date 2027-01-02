@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, mono
 
@@ -13,10 +14,26 @@ from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, mono
 class Hardware(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rowhammer()
         self.spectre()
         self.channel()
         self.lesson()
+
+    def way_in(self):
+        with self.voiceover(
+            "In old films, the burglar never breaks the safe. <bookmark mark='a'/> They press a stethoscope to "
+            "the steel and turn the dial, slowly, listening for a click. <bookmark mark='b'/> The lock keeps its "
+            "promise: it opens only for the right number. But the metal talks. <bookmark mark='c'/> A chip is a "
+            "physical thing too. It warms up, and it takes time. What does it say about you?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("safe"), r"nobody breaks it open"),
+                B.Panel(picture("stethoscope > safe"), r"listen for a click"),
+                B.Panel(picture("lock + speaker"), r"it keeps its promise, and talks"),
+                B.Panel(B.row(D.chip(2.2), B.arrow(), B.pic('ear', 2.6), buff=0.7), r"what does a chip give away?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"When the hardware leaks", r"Can a layer below you betray you?", lit=(2014, 2018), extra=((1996, r"Kocher: \ timing"), (2014, r"Rowhammer"), (2018, r"Spectre, Meltdown")), part=PART, said="Chapter four. When the hardware leaks.")
@@ -53,16 +70,16 @@ class Hardware(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([3.9, -0.2, 0])
         weak = [2, 6, 10]
         with self.voiceover(
-            "Start at the bottom of the tower, with the memory itself, and recall Part 5. "
-            "<bookmark mark='a'/> Pick two rows of DRAM and open them alternately, over and over, as fast as the "
-            "machine allows. <bookmark mark='b'/> Each activation disturbs the row physically between them and drains "
-            "a little charge from its cells, cells a program is never touching at all. <bookmark mark='c'/> In 2014 "
-            "Yoongu Kim and colleagues measured this: of a hundred and twenty-nine DDR3 modules, a hundred and ten "
-            "flipped bits, some after only about a hundred and thirty-nine thousand activations, well inside one "
-            "sixty-four millisecond refresh period. A reliability margin had quietly become a security boundary. "
-            "<bookmark mark='d'/> The defences, refreshing more often, counting activations, error-correcting codes, "
-            "each helped and each was later worked around: in 2020 new access patterns flipped bits on DDR4 that had "
-            "them all."
+            
+            "Start at the bottom, with the memory itself. Each bit is a tiny charge in a cell, and the cells sit "
+            "in rows. <bookmark mark='a'/> Pick two rows and open them in turn, over and over, as fast as the "
+            "machine allows. <bookmark mark='b'/> Each opening disturbs the row between them, and a little charge "
+            "drains from cells that your program never touched. <bookmark mark='c'/> In 2014 Yoongu Kim and "
+            "colleagues tested a hundred and twenty-nine memory modules. A hundred and ten of them flipped bits, "
+            "some after only about a hundred and thirty-nine thousand openings, which fits inside one sixty-four "
+            "millisecond refresh. <bookmark mark='d'/> Each defence has helped: refresh more often, count the "
+            "openings, add error-correcting codes. And each was later worked around. In 2020, new patterns "
+            "flipped bits on DDR4 memory."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g, lag_ratio=0.01), FadeIn(tags))
             vo.wait_until("a")
@@ -103,15 +120,15 @@ class Hardware(WatchScene):
                           color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Now climb one layer, to the processor, and recall Part 8. <bookmark mark='a'/> To stay fast, the core "
-            "guesses which way a branch will go and runs ahead before the guess is checked. Here it guesses that an "
-            "index is in bounds and speculatively reads past the end of an array, then uses that secret byte to "
-            "touch one line of a probe array. <bookmark mark='b'/> When the guess turns out wrong, the processor "
-            "rolls the work back: architecturally, those instructions never happened. But the cache line it touched "
-            "is still warm, and that it cannot undo. <bookmark mark='c'/> So the attacker times a read of every "
-            "line; the one that is fast names the secret byte. That timing trick is Flush and Reload, from Yarom and "
-            "Falkner in 2014, and it is how Spectre and Meltdown, disclosed in 2018, read memory across a boundary "
-            "that every bounds check and every privilege bit said was closed."
+            
+            "Climb one layer, to the processor. It is always in a hurry, so it guesses. <bookmark mark='a'/> When "
+            "it meets a test, it guesses the answer and runs ahead before the check is done. Here it guesses that "
+            "an index is in bounds. It reads past the end of an array, and uses that secret byte to touch one "
+            "line of another array. <bookmark mark='b'/> The guess was wrong, so the processor takes the work "
+            "back. Officially, it never happened. But the line it touched is still in the cache, and that isn't "
+            "taken back. <bookmark mark='c'/> So the attacker times a read of every line, and the fast one names "
+            "the secret byte. The timing trick is called Flush and Reload. With tricks like it, Spectre and "
+            "Meltdown, made public in 2018, read memory that every check said was closed."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code))
             vo.wait_until("a")
@@ -168,15 +185,14 @@ class Hardware(WatchScene):
 
     def lesson(self):
         with self.voiceover(
-            "Step back, because these share one shape, and it is the thread of the whole series. "
-            "<bookmark mark='a'/> Every layer makes a promise so the layer above need not look down. Memory holds "
-            "what you wrote. Rolled-back work leaves no trace. The answer is all you learn. "
-            "<bookmark mark='b'/> A side channel is the physics underneath, the charge, the timing, the shared cache, "
-            "showing through the promise. <bookmark mark='c'/> And the fixes are never free: a speculation barrier or "
-            "a faster refresh costs real performance, so the roofline of Part 9 moves the wrong way. "
-            "<bookmark mark='d'/> The direction the field has taken is to stop pretending, and to write down a "
-            "contract between hardware and software that states exactly what the layer below promises not to leak, "
-            "so the layer above can finally rely on it."
+            
+            "These attacks all have one shape. <bookmark mark='a'/> Every layer makes a promise, so that the "
+            "layer above needn't look down. Memory holds what you wrote. Work that was taken back leaves no "
+            "trace. <bookmark mark='b'/> A side channel is the physics underneath, the charge, the timing, the "
+            "shared cache, showing through the promise. <bookmark mark='c'/> And no fix is free. A barrier "
+            "against speculation, or a faster refresh, costs real speed. <bookmark mark='d'/> So hardware and "
+            "software people are learning to write a contract. It says exactly what the layer below may leak, so "
+            "the layer above can finally rely on it."
         ) as vo:
             B.storyboard(self, vo, ["Every layer makes", "b", "c", "d"], [
                 B.Panel(pix.over(*[pix.box(t, c, 36, 4.2, 0.7) for t, c in (("program", "#5AC8FA"), ("system", "#4CD98A"), ("chip", "#FF9F43"))], buff=0.12), r"one shape under them all"),

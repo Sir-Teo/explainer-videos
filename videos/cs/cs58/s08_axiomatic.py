@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer import storyboard as B
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
@@ -57,11 +58,27 @@ def stepwise(self, rows, whys, marks, vo, run_time=1.3):
 class Axiomatic(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.triples()
         self.machine()
         self.assign()
         self.loop()
         self.completeness()
+
+    def way_in(self):
+        with self.voiceover(
+            "My grandmother had a rule for mushrooms, and she followed it all her life. <bookmark mark='a'/> She "
+            "never got ill. Does that make the rule true? <bookmark mark='b'/> It tells you which mushrooms you "
+            "may call safe. Only the mushrooms themselves decide which ones are. <bookmark mark='c'/> The rules "
+            "for proving programs are marks on paper, too. What makes them more than an old habit?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(Ellipse(width=3.0, height=1.9, color='#E8554E', fill_opacity=0.95).shift(UP * 0.5), Rectangle(width=3.4, height=1.1, color='#0B1014', fill_opacity=1, stroke_width=0).shift(DOWN * 0.15), RoundedRectangle(width=0.8, height=1.5, corner_radius=0.2, color='#EFE6D2', fill_opacity=1).shift(DOWN * 0.3), *[Dot([x, y, 0], radius=0.14, color='#FFFFFF') for x, y in ((-0.7, 0.75), (0.1, 1.1), (0.8, 0.7))]), r"grandmother's rule"),
+                B.Panel(picture("calendar > seal"), r"it always worked. Is it true?"),
+                B.Panel(picture("clipboard vs leaf"), r"what you may say, and what is so"),
+                B.Panel(picture("code_page > seal > ?"), r"why believe the rules?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Hoare logic, \ proved sound", r"Why should we believe the rules?", lit=(1969, 1978), extra=((1969, r"Hoare: \ an axiomatic basis for computer programming"),
@@ -276,15 +293,15 @@ class Axiomatic(WatchScene):
             cases.shift(UP * (-3.75 - cases.get_bottom()[1]))
         ill = note(r"illustrative loop: \ factorial, \ as in chapter one", font_size=16).to_corner(DR, buff=0.15)
         with self.voiceover(
-            "The loop rule is the heart of the proof. Our outer hypothesis: the body, started with the invariant "
-            "and the test true, keeps the invariant. We must show the loop keeps it, and leaves with the test false."
-            " <bookmark mark='a'/> Take factorial as a loop, with invariant: x is not negative, and y times x "
-            "factorial is three factorial. <bookmark mark='b'/> Run it from x equals three. <bookmark mark='c'/> "
-            "Each pass of the body starts with the test true and the invariant holding, so the outer hypothesis "
-            "gives the invariant again. <bookmark mark='d'/> When the test fails, the loop stops, with the invariant "
-            "and not the test: y is six. <bookmark mark='e'/> The proof does the same by an inner induction, on the"
-            " derivation of the loop's run. If the loop stopped at once, the invariant still holds. Otherwise the "
-            "body keeps it, and the rest of the run has a shorter derivation."
+            
+            "The loop rule is the heart of the proof. Suppose the body, started with the invariant and the test "
+            "true, always keeps the invariant. We must show that the whole loop keeps it too, and leaves with the "
+            "test false. <bookmark mark='a'/> Take factorial as a loop. The invariant: x is not negative, and y "
+            "times x factorial is three factorial. <bookmark mark='b'/> Run it from x equals three. <bookmark "
+            "mark='c'/> Each pass starts with the test true and the invariant holding, so the invariant holds "
+            "again after it. <bookmark mark='d'/> When the test fails, the loop stops, and y is six. <bookmark "
+            "mark='e'/> The proof does the same, by induction on the run. If the loop stops at once, the "
+            "invariant still holds. Otherwise the body keeps it, and the rest of the run is shorter."
         ) as vo:
             self.play(FadeIn(head), FadeIn(goal))
             vo.wait_until("a")
@@ -348,15 +365,17 @@ class Axiomatic(WatchScene):
         foot = label(r"Part 54's tools generate the verification conditions; \ this chapter is why their rules are "
                      r"right", font_size=20, color=HEAD).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Now the converse. Cook's idea is to use the weakest liberal precondition: the states from which the "
-            "command either ends in Q, or runs forever. <bookmark mark='a'/> By induction on the command, the triple"
-            " with wlp in front is derivable. <bookmark mark='b'/> In the while case, the invariant nobody had to "
-            "invent is the loop's wlp itself, <bookmark mark='c'/> and both premises of the loop rule are true. "
-            "<bookmark mark='d'/> A true triple means P implies the wlp, <bookmark mark='e'/> so consequence "
-            "finishes the proof. <bookmark mark='f'/> Why only relative? A true triple with skip is just a true "
-            "statement of arithmetic, and by Gödel no proof system lists them all. So Cook assumes the true "
-            "assertions are given, and that assertions can express wlp. <bookmark mark='g'/> Part fifty-four's "
-            "tools discharge exactly those assertions; this chapter is why their rules are right."
+            
+            "Now the other way: is everything true also provable? Cook's idea is the weakest liberal "
+            "precondition. It is the set of states from which the command either ends in Q or runs for ever. "
+            "<bookmark mark='a'/> The triple with wlp in front can always be derived, by induction on the "
+            "command. <bookmark mark='b'/> For a loop, nobody has to invent the invariant. The loop's own wlp is "
+            "one, <bookmark mark='c'/> and both premises of the loop rule are true. <bookmark mark='d'/> A true "
+            "triple means P implies the wlp, <bookmark mark='e'/> so consequence finishes the proof. <bookmark "
+            "mark='f'/> Why only relative? A true triple with skip is just a true statement of arithmetic, and "
+            "Gödel showed that no proof system can list them all. So Cook takes the true assertions as given, and "
+            "assumes that assertions can express wlp. <bookmark mark='g'/> A program verifier's job is to settle "
+            "exactly those assertions."
         ) as vo:
             self.play(FadeIn(head))
             B.beside(self, vo, (-5.75, 5.75, -2.8, 2.4), [None], [("target or repeat", r"it ends in $Q$, or it runs forever")], until="a")

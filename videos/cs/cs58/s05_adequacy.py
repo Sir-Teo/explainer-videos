@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
 
@@ -36,11 +39,27 @@ def mini(values, w=0.42, h=0.34, fs=18):
 class Adequacy(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bridge()
         self.soundness()
         self.ladder()
         self.proof()
         self.full_abstraction()
+
+    def way_in(self):
+        with self.voiceover(
+            "A map and a pair of boots are two ways to know a mountain. <bookmark mark='a'/> Wherever you walk, "
+            "you should still be at a place the map shows. <bookmark mark='b'/> And if it promises a hut at the "
+            "end of the path, your boots must reach a hut. <bookmark mark='c'/> For programs we have both now: a "
+            "map drawn in mathematics, and boots that take one step at a time. Do they agree?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('river', 2.8), D.sneaker(2.6), buff=1.0), r"a map, and boots"),
+                B.Panel(picture("sneaker > river"), r"every step stays on the map"),
+                B.Panel(B.row(B.pic('river', 2.6), B.arrow(), D.house(2.4), buff=0.7), r"what it promises is really there"),
+                B.Panel(picture("river = sneaker"), r"do they agree?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Adequacy and full abstraction", r"Do the steps and the mathematics agree?", lit=(1977,), extra=((1977, r"Plotkin: \ LCF considered as a programming language"),), part=PART, said="Chapter four. Adequacy and full abstraction. Do the steps and the mathematics agree?")
@@ -128,15 +147,16 @@ class Adequacy(WatchScene):
         hard[1][2].set_color(NO)
         box = SurroundingRectangle(hard, buff=0.15, corner_radius=0.1, color=GREY_D, stroke_width=1.5)
         with self.voiceover(
-            "Soundness is the easy direction: show that one step preserves meaning, then count the steps. <bookmark "
-            "mark='a'/> Take the beta rule, a function applied to a value. <bookmark mark='b'/> By the equations, its"
-            " meaning is the map, applied to the value's meaning. <bookmark mark='c'/> Applying the map binds x to "
-            "that meaning. <bookmark mark='d'/> And by a substitution lemma, proved by induction on e, that is the "
-            "meaning of the body with the value substituted. <bookmark mark='e'/> The fix rule works the same way, "
-            "and it is exactly where we need fix to mean a fixed point. <bookmark mark='f'/> Adequacy is harder. Try "
-            "induction on the program. At an application, all we know is that the function's meaning is some "
-            "mathematical function, and a hypothesis about integers says nothing about the function program. We need "
-            "a statement about every type at once."
+            
+            "Soundness is the easy direction. Show that one step preserves meaning, and then any number of steps "
+            "does. <bookmark mark='a'/> Take a function applied to a value. <bookmark mark='b'/> By the "
+            "equations, its meaning is the function's map, applied to the value's meaning. <bookmark mark='c'/> "
+            "Applying the map binds x to that meaning. <bookmark mark='d'/> And that is the same as the meaning "
+            "of the body with the value substituted. That last move is a small lemma, proved by induction on e. "
+            "<bookmark mark='e'/> The fix rule works the same way, and it is exactly where we need fix to mean a "
+            "fixed point. <bookmark mark='f'/> Adequacy is harder. Try induction on the program. At an "
+            "application, all we know about the function is that its meaning is some mathematical function. That "
+            "tells us nothing about what the program does. We need a statement about every type at once."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -187,13 +207,15 @@ class Adequacy(WatchScene):
         src = note(r"simplified, \ after Winskel's textbook proof for an eager language", font_size=16).to_corner(
             DR, buff=0.3)
         with self.voiceover(
-            "That statement is a logical relation: one relation for each type, each built on smaller types, like the "
-            "rungs of a ladder. <bookmark mark='a'/> On the bottom rung, the integers: a meaning d is related to a "
-            "program e if d is bottom, or e evaluates to d. <bookmark mark='b'/> On the rung for functions from sigma"
-            " to tau, d is related to e if d is bottom, or e evaluates to a function value v, and whenever a meaning "
-            "a is related to an argument program, d of a is related to v applied to that program. <bookmark "
-            "mark='c'/> Related arguments go to related results. <bookmark mark='d'/> Each rung uses only smaller "
-            "types, so the definition is well founded; that is why the language must be typed."
+            
+            "That statement is a logical relation: one relation for each type, like the rungs of a ladder. "
+            "<bookmark mark='a'/> On the bottom rung, the integers, a meaning d matches a program e if d is "
+            "bottom, or e evaluates to d. <bookmark mark='b'/> On the rung for functions from sigma to tau, it is "
+            "about what they do. d matches e if d is bottom; or if e evaluates to a function v, and whenever a "
+            "meaning a matches an argument program, d of a matches v applied to that program. <bookmark "
+            "mark='c'/> Matching arguments go to matching results. <bookmark mark='d'/> Each rung uses only the "
+            "smaller types below it, so the definition never goes in a circle. That is why the language must have "
+            "types."
         ) as vo:
             self.play(FadeIn(head), Create(rail_l), Create(rail_r))
             vo.wait_until("a")
@@ -329,16 +351,17 @@ class Adequacy(WatchScene):
         foot = label(r"Plotkin: \ add parallel-or to PCF, \ and Scott's model becomes fully abstract", font_size=21,
                      color=YES).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Two programs are contextually equivalent when no context can tell them apart. <bookmark mark='a'/> If "
-            "two terms have the same meaning, then by compositionality every context gives them the same meaning, and"
-            " by adequacy the same behaviour. <bookmark mark='b'/> Full abstraction is the converse: equivalent "
-            "programs have equal meanings, so the model sees no distinction that programs cannot. Plotkin showed that"
-            " Scott's model of PCF is not fully abstract. <bookmark mark='c'/> The culprit is parallel-or: true if "
-            "either argument is true, even when the other runs forever. It is continuous, so it lives in the model, "
-            "but no PCF program computes it. A sequential program must look at one argument first, and if that one "
-            "loops, so does the program. <bookmark mark='d'/> So two tests that differ only on parallel-or are "
-            "equivalent in PCF, though their meanings differ. <bookmark mark='e'/> And adding parallel-or to the "
-            "language, Plotkin showed, makes the model fully abstract."
+            
+            "Two programs are contextually equivalent when nothing you plug them into can tell them apart. "
+            "<bookmark mark='a'/> If two terms have the same meaning, then they behave the same everywhere. "
+            "Compositionality and adequacy give us that. <bookmark mark='b'/> The converse is called full "
+            "abstraction: programs that behave the same everywhere have the same meaning. Plotkin showed that "
+            "Scott's model of PCF does not have it. <bookmark mark='c'/> The culprit is parallel-or. It is true "
+            "if either argument is true, even when the other runs for ever. It is continuous, so it lives in the "
+            "model, but no PCF program computes it. A sequential program must look at one argument first, and if "
+            "that one loops, so does the program. <bookmark mark='d'/> So two tests that differ only on "
+            "parallel-or are equivalent in PCF, though their meanings differ. <bookmark mark='e'/> Add "
+            "parallel-or to the language, Plotkin showed, and the model becomes fully abstract."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ce))
             vo.wait_until("a")

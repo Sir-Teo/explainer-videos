@@ -4,6 +4,7 @@ import math
 
 from explainer.ai.viz import grow_type
 from explainer.boards import picture
+from explainer import storyboard as B
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -47,12 +48,29 @@ def fit_x(g, lo=-6.85, hi=6.85):
 class Online(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.halving()
         self.weighted()
         self.hedge_proof()
         self.regret_curves()
         self.lower()
         self.ogd()
+
+    def way_in(self):
+        with self.voiceover(
+            "Every morning five neighbours tell you whether it will rain. One of them is usually right. You don't "
+            "know which. <bookmark mark='a'/> On the first day you can only guess whom to believe. <bookmark "
+            "mark='b'/> Every evening you trust those who were wrong a little less. <bookmark mark='c'/> After a "
+            "year, how much worse have you done than if you'd known the best one from the start? Very little, it "
+            "turns out, even if the weather is out to get you."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(5, h=1.5), B.pic('rain', 2.4), buff=0.9), r"five neighbours, five forecasts"),
+                B.Panel(picture("p5 > ?"), r"whom do you believe?"),
+                B.Panel(B.row(*[B.people(1, h=h, color=c) for h, c in ((1.0, '#8A94A6'), (2.6, '#FFD166'), (1.3, '#8A94A6'), (0.8, '#8A94A6'), (1.6, '#8A94A6'))], buff=0.3, edge=DOWN), r"wrong? trust them a little less"),
+                B.Panel(picture("calendar > umbrella"), r"how much have you lost?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Learning online", r"What if an adversary picks the examples?", lit=(1988, 1997), extra=((1988, r"Littlestone: \ mistake bounds"),
@@ -122,16 +140,17 @@ class Online(WatchScene):
                             r"is 1", 5.4, font_size=18, color=LAM).next_to(mlab, DOWN, buff=0.3).align_to(g, LEFT)
         fit_x(VGroup(g, mlab, lit))
         with self.voiceover(
-            "Now drop the distribution. An adversary picks each example, we predict its label, then see the truth, "
-            "and we count mistakes. <bookmark mark='a'/> Suppose one of N hypotheses is perfect. The halving "
-            "algorithm keeps those still consistent and predicts with their majority. A mistake means the majority "
-            "was wrong, so at least half are thrown away, <bookmark mark='b'/> and the true one never is. "
-            "<bookmark mark='c'/> So there are at most log two of N mistakes: for a thousand and twenty-four "
-            "thresholds, ten. <bookmark mark='d'/> On random examples it made two in two hundred rounds. "
-            "<bookmark mark='e'/> An adversary who asks about the middle of the survivors forces all ten. "
-            "<bookmark mark='f'/> Nick Littlestone showed in 1988 that the best mistake bound of a class is one "
-            "number, its Littlestone dimension. For thresholds on the whole line it is infinite, though their VC "
-            "dimension is one."
+            
+            "Now suppose somebody is trying to fool us. They pick each example, we predict its label, and then we "
+            "see the truth. We count our mistakes. <bookmark mark='a'/> Say one of N rules is perfect. Keep every "
+            "rule that has been right so far, and go with the majority. If we're wrong, the majority was wrong, "
+            "so at least half of them are thrown away, <bookmark mark='b'/> and the perfect one never is. "
+            "<bookmark mark='c'/> So we make at most log two of N mistakes. For a thousand and twenty-four rules, "
+            "that is ten. This is the halving algorithm. <bookmark mark='d'/> On random examples it made two "
+            "mistakes in two hundred rounds. <bookmark mark='e'/> An adversary who always asks about the middle "
+            "of the survivors forces all ten. <bookmark mark='f'/> In 1988 Nick Littlestone found the one number "
+            "that gives the best mistake bound for any class. For thresholds on the whole line that number is "
+            "infinite, though their VC dimension is one."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

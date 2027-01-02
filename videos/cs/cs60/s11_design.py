@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, module_box, tag_box,
                                    timeline_bar)
@@ -61,11 +64,28 @@ HLS_C = [
 class Design(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.flow()
         self.hls()
         self.explore()
         self.widths()
         self.codesign()
+
+    def way_in(self):
+        with self.voiceover(
+            "Nobody draws every brick of a tower. The architect draws one floor and writes, forty times. "
+            "<bookmark mark='a'/> Then somebody asks for bigger windows, and one line changes forty floors. "
+            "<bookmark mark='b'/> A big chip has billions of parts. Draw one every second, day and night, and a "
+            "billion would take you more than thirty years. <bookmark mark='c'/> So how do you write a chip down "
+            "in a few pages?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.blueprint(3.0), B.say_(r'$\times 40$', '#FFD166', 110), buff=0.8), r"one floor, forty times"),
+                B.Panel(B.row(B.tower(w=1.2), B.arrow(), B.tower(w=1.6), buff=0.9), r"one line changes them all"),
+                B.Panel(B.row(D.chip(2.2), B.say_(r'30 years', '#FF7A7A', 100), buff=0.9), r"one part a second"),
+                B.Panel(B.row(B.pic('code_page', 2.2), B.arrow(), D.chip(2.2), buff=0.7), r"a few pages, a whole chip"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"How hardware is designed", r"How does an idea become a circuit, \ and which "

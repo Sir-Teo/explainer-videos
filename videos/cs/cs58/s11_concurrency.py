@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
@@ -57,11 +60,28 @@ def rule(name, premise, concl, fs=30, color=WHITE):
 class Concurrency(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.syntax()
         self.rules()
         self.derivation()
         self.pi()
         self.deadlock()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're waiting for a friend to ring. Your friend is waiting for you to ring. <bookmark mark='a'/> "
+            "Your phone works. So does theirs. <bookmark mark='b'/> You are each doing something perfectly "
+            "sensible, and the two of you will sit there for ever. <bookmark mark='c'/> Look at either one alone, "
+            "and you would never see the problem. So what does a program mean, when half of its meaning is "
+            "somebody else?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(1, h=2.0, color='#5AC8FA'), D.phone(2.0), B.say_(r'?'), D.phone(2.0), B.people(1, h=2.0, color='#FFD166'), buff=0.6), r"each waits for the other"),
+                B.Panel(picture("phone + seal"), r"nothing is broken"),
+                B.Panel(picture("hourglass*3"), r"for ever"),
+                B.Panel(picture("p1 > ? > p1"), r"what do they mean together?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Processes and channels", r"What does a program mean when it talks to others?", lit=(1978, 1980, 1992), extra=((1978, r"Hoare: \ CSP"), (1980, r"Milner: \ CCS"),
@@ -114,15 +134,16 @@ class Concurrency(WatchScene):
         csp.next_to(resl, DOWN, buff=0.4).set_x(4.0)
         keep_in(csp)
         with self.voiceover(
-            "Chapter five compared machines; now we build them from parts. Robin Milner's Calculus of Communicating "
+            
+            "We have compared machines. Now we build them from parts. Robin Milner's Calculus of Communicating "
             "Systems, of nineteen eighty, has a tiny grammar. <bookmark mark='a'/> An action is a name a, its "
-            "complement a bar, or tau, a silent internal step. <bookmark mark='b'/> A process is zero, which does "
-            "nothing; an action followed by a process; a choice; two processes in parallel; a restriction, which "
-            "makes a name private; or a named process, which may call itself. <bookmark mark='c'/> A customer offers "
-            "a coin, then waits for tea. <bookmark mark='d'/> A machine accepts a coin, offers tea, and starts "
-            "again. <bookmark mark='e'/> Side by side, complementary ports join, and restriction hides both names "
-            "from everyone else. <bookmark mark='f'/> Tony Hoare's CSP, of nineteen seventy-eight, also built "
-            "programs from processes that exchange synchronous messages; Go's channels descend from it."
+            "partner a bar, or tau, a silent step inside. <bookmark mark='b'/> A process can do nothing; do an "
+            "action and carry on; choose; run beside another; keep a name private; or call itself by name. "
+            "<bookmark mark='c'/> A customer offers a coin, then waits for tea. <bookmark mark='d'/> A machine "
+            "accepts a coin, offers tea, and starts again. <bookmark mark='e'/> Side by side, matching ports "
+            "join, and restriction hides both names from everyone else. <bookmark mark='f'/> Tony Hoare's CSP, of "
+            "nineteen seventy-eight, also built programs from processes that exchange messages. Go's channels "
+            "descend from it."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -227,15 +248,16 @@ class Concurrency(WatchScene):
         cong = wrapped_label(r"strong bisimilarity is preserved by every CCS operator: \ equal parts can be swapped "
                              r"inside any system", 12.4, font_size=20, color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Let us derive the customer's first step. <bookmark mark='a'/> By the action rule, the customer, "
-            "unfolded, can do coin bar and become tea, then zero. <bookmark mark='b'/> The machine can do coin and "
-            "become tea bar, then V. <bookmark mark='c'/> The communication rule joins them: together they take a "
-            "tau step to the two remainders. <bookmark mark='d'/> Restriction lets tau through, so the closed system "
-            "moves. Every step of a system is a small proof like this one. <bookmark mark='e'/> The closed system "
-            "has just two tau steps, coin and then tea, after which nothing more can happen. <bookmark mark='f'/> "
-            "Chapter five's bisimulation applies, with tau steps treated as unobservable: Milner's weak "
-            "bisimulation. Seen from outside, this system is equivalent to zero. <bookmark mark='g'/> And strong "
-            "bisimilarity is preserved by every operator of CCS, so equal parts can be swapped inside any system."
+            
+            "Let us work out the customer's first step. <bookmark mark='a'/> By the action rule, the customer can "
+            "do coin bar, and becomes tea, then zero. <bookmark mark='b'/> The machine can do coin, and becomes "
+            "tea bar, then V. <bookmark mark='c'/> The communication rule joins them: one tau step, and both have "
+            "moved. <bookmark mark='d'/> Restriction lets tau through, so the closed system moves. Every step of "
+            "a system is a small proof like this one. <bookmark mark='e'/> The closed system has just two steps, "
+            "coin and then tea, and then nothing more can happen. <bookmark mark='f'/> Seen from outside, where "
+            "tau can't be observed, it is equivalent to zero. Milner called that weak bisimulation. <bookmark "
+            "mark='g'/> The strong kind is preserved by every operator of CCS, so equal parts can be swapped "
+            "inside any system."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -417,17 +439,17 @@ class Concurrency(WatchScene):
                              color=YES).next_to(dfn, DOWN, buff=0.3).align_to(defs, LEFT)
         ill = note(r"illustrative; \ states enumerated by hand", font_size=16).to_corner(DR, buff=0.2)
         with self.voiceover(
-            "Concurrency's classic failure is now a precise question. <bookmark mark='a'/> A lock, as in Part 33, is "
-            "a process that can be grabbed, then released, forever. <bookmark mark='b'/> Thread one grabs lock a, "
-            "then b, then releases both; thread two grabs b, then a. <bookmark mark='c'/> Draw each state of the "
-            "closed system as a point: how far thread one has got, across, and thread two, up. Every grab and "
-            "release is a tau step. <bookmark mark='d'/> Where both threads would hold one lock, there is no state. "
-            "<bookmark mark='e'/> Explore from the start: nineteen states are reachable. <bookmark mark='f'/> Two "
-            "have no move. One is the finish. The other is deadlock: each thread holds one lock and waits for the "
-            "other's. A deadlock is a reachable stuck state that is not finished, and finding one is a search, which "
-            "is what Part 54's model checker does. <bookmark mark='g'/> Session types go further: a channel's type "
-            "is its protocol, like Part 43's request and reply, and some type systems built on them rule out such "
-            "deadlocks before the program runs."
+            
+            "Concurrency's classic failure is now a precise question. <bookmark mark='a'/> A lock is a process "
+            "that can be grabbed, then released, for ever. <bookmark mark='b'/> Thread one grabs lock a, then b, "
+            "then releases both. Thread two grabs b, then a. <bookmark mark='c'/> Draw each state as a point: how "
+            "far thread one has got, across, and thread two, up. <bookmark mark='d'/> Where both threads would "
+            "hold one lock, there is no state. <bookmark mark='e'/> Explore from the start, and nineteen states "
+            "can be reached. <bookmark mark='f'/> Two have no way on. One is the finish. The other is deadlock: "
+            "each thread holds one lock and waits for the other's, like our two friends by their phones. So a "
+            "deadlock is a stuck state that you can reach and that isn't the finish, and finding one is a search. "
+            "<bookmark mark='g'/> Session types go further. A channel's type is its protocol, and some type "
+            "systems built on them rule out such deadlocks before the program runs."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ill))
             vo.wait_until("a")

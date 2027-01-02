@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, ruled
 
@@ -37,11 +40,28 @@ NARROW = T["narrowing"]
 class Rigor(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.runs()
         self.warmup()
         self.bootstrap()
         self.narrowing()
         self.means()
+
+    def way_in(self):
+        with self.voiceover(
+            "A boy says he can run to school in four minutes. Is it true? He has done it, once. <bookmark "
+            "mark='a'/> It was downhill, the lights were green, and a dog was after him. <bookmark mark='b'/> "
+            "Most mornings he takes six, and now and then nine. <bookmark mark='c'/> He isn't lying. He just told "
+            "you his best day. When an engineer gives you one number for how fast something is, which day are you "
+            "hearing about?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(1, h=1.9, color='#FFD166'), B.arrow(), D.schoolhouse(2.2), B.say_(r'4 min', '#4CD98A', 90), buff=0.5), r"he did it, once"),
+                B.Panel(B.row(B.pic('dog', 2.2), B.arrow(), B.people(1, h=1.9, color='#FFD166'), buff=0.6), r"with a dog after him"),
+                B.Panel(B.row(*[B.say_(t, c, 90) for t, c in ((r'6', '#C9D3E0'), (r'6', '#C9D3E0'), (r'7', '#C9D3E0'), (r'4', '#4CD98A'), (r'6', '#C9D3E0'), (r'9', '#FF7A7A'))], buff=0.6), r"and the other mornings?"),
+                B.Panel(B.row(D.chip(2.0), B.say_(r'one number', '#FFD166', 80), B.say_(r'?'), buff=0.6), r"which day is this?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Measuring rigorously", r"How many runs, \ and how sure can you be?", lit=(1979, 2007), extra=((1979, r"Efron: \ the bootstrap"),

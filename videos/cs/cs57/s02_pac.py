@@ -4,6 +4,8 @@ import math
 
 from explainer.ai.viz import grow_type
 from explainer.boards import picture
+from explainer import storyboard as B
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -47,12 +49,28 @@ def stacked(rows, whys, buff=0.2):
 class Pac(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.game()
         self.finite()
         self.agnostic()
         self.rectangles()
         self.curves()
         self.bridge()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're about to buy a crate of cherries, and the seller lets you taste ten. All ten are sweet. "
+            "<bookmark mark='a'/> Is every cherry in the crate sweet? You can't say. <bookmark mark='b'/> Are "
+            "most of them? Almost certainly. <bookmark mark='c'/> Two doubts are left. A few cherries may be bad, "
+            "and your ten may have been a fluke. How many must you taste to make both doubts small?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.many(lambda k: Dot(radius=0.42, color='#FF5A6E'), 10, 5), buff=0.5), r"ten cherries, all sweet"),
+                B.Panel(B.row(D.carton(2.6), B.arrow(), B.say_(r'all?', '#FF7A7A', 110), buff=0.7), r"every one in the crate?"),
+                B.Panel(B.row(D.carton(2.6), B.arrow(), B.say_(r'most', '#4CD98A', 110), buff=0.7), r"most of them, almost certainly"),
+                B.Panel(picture("dice > ?"), r"how many must you taste?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Probably approximately correct", r"How many examples are enough?", lit=(1984, 2010), extra=((1984, r"Valiant: \ \textit{A Theory of the Learnable}"),
@@ -93,16 +111,17 @@ class Pac(WatchScene):
                           r"\textbf{approximately} \ ($\epsilon$) \ \textbf{correct}", W, font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.36).move_to([3.45, -0.2, 0])
         with self.voiceover(
-            "In 1984 Leslie Valiant asked what it should mean for a machine to learn from examples. "
-            "<bookmark mark='a'/> Nature fixes a distribution over inputs, which the learner never sees, "
-            "and a target from a class the learner knows: here, a hidden rectangle. <bookmark mark='b'/> "
-            "The learner receives m examples, each drawn from the distribution with its label, and returns "
-            "a hypothesis: here, the tightest box around the positive points. <bookmark mark='c'/> Its "
-            "error is the probability of the region where hypothesis and target disagree, shaded red. "
-            "<bookmark mark='d'/> Valiant asked that, with probability at least one minus delta over the "
-            "sample, the error be at most epsilon, <bookmark mark='e'/> for every distribution and every "
-            "target, using examples and computation polynomial in one over epsilon and one over delta. "
-            "Probably, approximately, correct."
+            
+            
+            "In 1984 Leslie Valiant asked what it should mean for a machine to learn from examples. <bookmark "
+            "mark='a'/> Play it as a game. I draw a secret rectangle, and I pick points by some rule that you "
+            "never see. <bookmark mark='b'/> You get m of those points, each marked inside or outside, and you "
+            "hand back a guess. Here it is the tightest box around the inside points. <bookmark mark='c'/> Your "
+            "error is the chance that the next point falls where your box and mine disagree, shaded red. "
+            "<bookmark mark='d'/> Valiant asked for two things at once. The error should be at most epsilon, and "
+            "that should fail for at most a fraction delta of the samples you might have been given. <bookmark "
+            "mark='e'/> It must hold for every rule and every rectangle, and the examples and the work may grow "
+            "only polynomially as you ask for more. Probably, approximately, correct."
         ) as vo:
             self.play(FadeIn(head), Create(frame), FadeIn(dl))
             vo.wait_until("a")
@@ -263,16 +282,15 @@ class Pac(WatchScene):
                              r"$1/\epsilon$ has become $1/\epsilon^2$", 6.4, font_size=19, color=HEAD)
         cmp_.next_to(col, DOWN, buff=0.35).align_to(col, LEFT)
         with self.voiceover(
-            "Usually no hypothesis is perfect. The agnostic model asks only that the learner come within "
-            "epsilon of the best one in the class, and the natural learner minimizes its error on the "
-            "sample. <bookmark mark='a'/> For a fixed hypothesis, the sample error averages m independent "
-            "coin flips, and Hoeffding's inequality from Part 20 says it strays more than epsilon from the "
-            "truth with probability at most two e to the minus two m epsilon squared. <bookmark mark='b'/> "
-            "A union bound covers the whole class, <bookmark mark='c'/> and solving gives m of order the "
-            "log of the class size over epsilon squared. <bookmark mark='d'/> Then the best hypothesis on "
-            "the sample is within two epsilon of the best of all. <bookmark mark='e'/> Noise costs a "
-            "square: for the same thousand hypotheses, two thousand one hundred and twenty examples, more "
-            "than ten times as many."
+            
+            "Usually no rule is perfect. So ask for less: come within epsilon of the best rule in the class. The "
+            "natural way is to pick whichever does best on the sample. <bookmark mark='a'/> Take one rule. Its "
+            "error on the sample is the average of m coin flips, and Hoeffding's inequality says how rarely such "
+            "an average strays more than epsilon from the truth. <bookmark mark='b'/> Add that up over the whole "
+            "class, <bookmark mark='c'/> and solve. The examples you need grow like the log of the class size "
+            "over epsilon squared. <bookmark mark='d'/> Then the best on the sample is within two epsilon of the "
+            "best of all. <bookmark mark='e'/> The price of noise is that square. For the same thousand "
+            "hypotheses it takes two thousand one hundred and twenty examples, more than ten times as many."
         ) as vo:
             t50 = ties(s50)
             self.play(FadeIn(head), Create(ax), FadeIn(yt), FadeIn(xl), FadeIn(legend), FadeIn(ill),

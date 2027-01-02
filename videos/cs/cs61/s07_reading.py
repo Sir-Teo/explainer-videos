@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as SB
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -78,10 +81,27 @@ ENV_SPREAD = 100 * B["env_spread"]
 class Reading(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.passes()
         self.five_cs()
         self.unsaid()
         self.third()
+
+    def way_in(self):
+        with self.voiceover(
+            "A used car, says the advert. Runs beautifully, one careful owner, must be seen. <bookmark mark='a'/> "
+            "You read it twice, and then you begin to notice what isn't there. How old is it? How far has it "
+            "gone? Why are they selling it? <bookmark mark='b'/> Nothing in the advert is a lie. <bookmark "
+            "mark='c'/> A scientific paper is written by people with something to sell, too. How do you read one "
+            "the way you'd read that advert?"
+        ) as vo:
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(SB.row(D.car(3.2), D.price_tag(w=1.6), buff=0.7), r"runs beautifully!"),
+                SB.Panel(SB.row(SB.say_(r'age?', '#FF7A7A', 80), SB.say_(r'miles?', '#FFD166', 80), SB.say_(r'why?', '#5AC8FA', 80), buff=0.9), r"what the advert leaves out"),
+                SB.Panel(picture("newspaper + seal"), r"not one lie in it"),
+                SB.Panel(picture("newspaper + magnifier"), r"now read a paper that way"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Reading and reviewing", r"How do you read a paper, \ and judge one?", lit=(1990, 2007), extra=((1990, r"Smith: \ the task of the referee"),
@@ -122,15 +142,15 @@ class Reading(WatchScene):
                     anims.append(b[2].animate.set_color(WHITE))
             return anims
         with self.voiceover(
-            "In 2007 Srinivasan Keshav published a short note called How to Read a Paper. Its advice is to read "
-            "in three passes. <bookmark mark='a'/> The first takes five to ten minutes: the title, the abstract and "
-            "the introduction; the section headings, but not what is under them; the conclusion; and a glance at "
-            "the references. That is enough to decide whether to go on. <bookmark mark='b'/> The second pass takes "
-            "up to an hour. Read everything except the proofs and the fine details, and read the figures with "
-            "care: are the axes labelled, are there error bars, does each figure show what the text claims? Mark "
-            "the references you have not read. <bookmark mark='c'/> The third pass is for a paper you must "
-            "understand completely, or review. Keshav's instruction is to re-create the work: make the same "
-            "assumptions as the authors, rebuild it, and compare. For a beginner, that can take many hours."
+            
+            "In 2007 Srinivasan Keshav wrote a short note called How to Read a Paper. Read it three times, he "
+            "says. <bookmark mark='a'/> The first time takes five to ten minutes. Read the title, the abstract, "
+            "the introduction, the headings and the conclusion, and glance at the references. That's enough to "
+            "decide whether to go on. <bookmark mark='b'/> The second takes up to an hour. Read everything except "
+            "the proofs and the fine details, and look hard at the figures. Are the axes labelled? Are there "
+            "error bars? Does each one show what the text claims? <bookmark mark='c'/> The third is for a paper "
+            "that you must understand completely. Do the work again yourself: start from the authors' "
+            "assumptions, rebuild it, and compare. For a beginner, that can take many hours."
         ) as vo:
             self.play(FadeIn(head), FadeIn(pages))
             for mk, k in zip("abc", range(3)):

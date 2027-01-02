@@ -76,7 +76,7 @@ class Outro(WatchScene):
             (r"gossip", r"epidemic protocols spread state in $O(\log n)$ rounds"),
         ])
         with self.voiceover(
-            "In practice. State the fault model: which failures, and how many. For Byzantine faults no protocol can "
+            "In practice. State the fault model: which failures, and how many. Without signatures, no protocol can "
             "tolerate a third or more of the processes lying. Use partial synchrony: safety always, progress once "
             "the network settles. Use randomness to break symmetry where determinism cannot. And spread state by "
             "gossip, which reaches everyone in a logarithmic number of rounds."

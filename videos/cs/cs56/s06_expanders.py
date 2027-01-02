@@ -4,6 +4,8 @@ import itertools
 import math
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -61,11 +63,27 @@ def ring(n, radius):
 class Expanders(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.definitions()
         self.mixing()
         self.proof()
         self.alon()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "A hundred islands want to be joined by ferries, and each can afford only three routes. <bookmark "
+            "mark='a'/> Link each to its neighbours, and one bad storm splits the chain in two. <bookmark "
+            "mark='b'/> Link each to all the others, and everyone is ruined. <bookmark mark='c'/> Is there a plan "
+            "where no storm can cut off a large group without sinking a great many routes?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("sailboat*6"), r"three routes each"),
+                B.Panel(picture("storm > snip"), r"a chain breaks in the middle"),
+                B.Panel(picture("coins_up"), r"every route: far too dear"),
+                B.Panel(B.row(B.pic('graph', 3.0), B.pic('snip', 1.9), buff=0.9), r"few routes, and no cheap cut?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Expanders", r"Can a graph be sparse and yet impossible to cut?", lit=(1973, 1988), extra=((1973, r"Pinsker: \ random expanders"),
@@ -128,14 +146,16 @@ class Expanders(WatchScene):
         cut_anims = [ln.animate.set_stroke(HEAD if S[a] != S[b] else GREY_C, width=5 if S[a] != S[b] else 2)
                      for ln, (a, b) in zip(g[0], edges)]
         with self.voiceover(
-            "What makes a graph an expander? <bookmark mark='a'/> Take the Petersen graph, ten vertices of degree "
-            "three, and pick the outer five. <bookmark mark='b'/> Edge expansion counts the edges leaving a set, per "
-            "vertex: here five leave five, a ratio of one, and no set of at most half the vertices does better. "
-            "<bookmark mark='c'/> Vertex expansion counts the new neighbours a set reaches: all five inner ones. "
-            "<bookmark mark='d'/> Spectral expansion asks that every eigenvalue but the top one, d, be small in size:"
-            " here three, one and minus two, so lambda is two. <bookmark mark='e'/> Cheeger's inequality from chapter"
-            " three, rescaled for degree d, ties the first to the third: a wide gap below d means no cheap cut. Keep "
-            "that gap as the graphs grow, and they form a family of expanders."
+            
+            "An expander is a graph with few edges and no cheap cut. There are three ways to say that. <bookmark "
+            "mark='a'/> Take the Petersen graph: ten vertices, three edges each. Pick the outer five. <bookmark "
+            "mark='b'/> First, count the edges that leave the set. Five vertices, five edges out, a ratio of one. "
+            "No set of at most half the vertices has a lower one. That is edge expansion. <bookmark mark='c'/> Or "
+            "count the new neighbours the set can reach. All five inner ones. That is vertex expansion. <bookmark "
+            "mark='d'/> Or look at the eigenvalues. Ask that all but the top one be small in size. Here they are "
+            "three, one and minus two, so lambda is two. <bookmark mark='e'/> Cheeger's inequality ties the first "
+            "to the third: a wide gap means no cheap cut. Keep that gap while the graphs grow, and you have a "
+            "family of expanders."
         ) as vo:
             self.play(FadeIn(head), Create(g[0]), FadeIn(g[1]), FadeIn(ill))
             vo.wait_until("a")
@@ -330,14 +350,17 @@ class Expanders(WatchScene):
                   r"\ (Lubotzky, \ Phillips and Sarnak, \ 1988)", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "How small can lambda be? <bookmark mark='a'/> Compare any regular graph with the infinite tree of degree"
-            " d. <bookmark mark='b'/> The trace of A to the two k counts closed walks, and equals the sum of the "
-            "eigenvalues to that power: d to the two k from the top one, at most lambda to the two k from each other."
-            " <bookmark mark='c'/> But every vertex has at least the tree's closed walks: a Catalan number of shapes,"
-            " with at least d minus one choices per step out. <bookmark mark='d'/> Combine, <bookmark mark='e'/> take"
-            " k a small multiple of log n, and lambda can fall below twice the square root of d minus one by only a "
-            "vanishing amount. <bookmark mark='f'/> That is the Alon–Boppana bound. Graphs that meet it are Ramanujan"
-            " graphs; Lubotzky, Phillips and Sarnak built the first families in 1988."
+            
+            "How small can lambda be? <bookmark mark='a'/> Compare the graph with an endless tree where every "
+            "vertex has d edges. Count the walks that leave a vertex and come back. <bookmark mark='b'/> The "
+            "eigenvalues know how many there are: raise each to the power two k and add them up. The top one "
+            "gives d to the two k, and each of the others at most lambda to the two k. <bookmark mark='c'/> But "
+            "every vertex has at least as many such walks as the tree does. There is a Catalan number of shapes, "
+            "and at least d minus one choices for each step out. <bookmark mark='d'/> Put the two counts "
+            "together. <bookmark mark='e'/> With k a small multiple of log n, lambda can fall below twice the "
+            "square root of d minus one by only a vanishing amount. <bookmark mark='f'/> That is the Alon–Boppana "
+            "bound. Graphs that meet it are called Ramanujan graphs. Lubotzky, Phillips and Sarnak built the "
+            "first families in 1988."
         ) as vo:
             self.play(FadeIn(head), Create(g[0]), FadeIn(g[1]))
             vo.wait_until("a")

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -35,11 +37,28 @@ def comp_bound(k, m, delta):
 class Compression(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.occam()
         self.scheme()
         self.perceptron()
         self.mdl()
         self.summary()
+
+    def way_in(self):
+        with self.voiceover(
+            "Try to remember this number: one, two, four, eight, sixteen, thirty-two, sixty-four. <bookmark "
+            "mark='a'/> Digit by digit, it's a struggle. <bookmark mark='b'/> Then you see it. Each one is double "
+            "the last. Now there's almost nothing to remember. <bookmark mark='c'/> And something else has "
+            "happened. You know what comes next, though nobody told you. Saying it in fewer words, and being "
+            "right about the future, look like the same skill."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'1 \ 2 \ 4 \ 8 \ 16 \ 32 \ 64', '#5AC8FA', 90)), r"remember this"),
+                B.Panel(picture("brain > hourglass"), r"digit by digit: hard work"),
+                B.Panel(B.row(B.say_(r'$\times\, 2$', '#FFD166', 190)), r"double it, and that's all"),
+                B.Panel(B.row(B.say_(r'64', '#5AC8FA', 110), B.arrow(), B.say_(r'128', '#4CD98A', 150), buff=0.7), r"and you know what comes next"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Learning is compression", r"Does a short description generalize?", lit=(1978, 1986), extra=((1978, r"Rissanen: \ minimum description length"),
@@ -101,16 +120,16 @@ class Compression(WatchScene):
                              r"chapter 1's bound is the case where every description has $\log_2|\mathcal H|$ bits",
                              col.width, font_size=18, color=WHITE).next_to(col, DOWN, buff=0.35).align_to(col, LEFT)
         with self.voiceover(
-            "William of Ockham said not to multiply entities beyond necessity. Learning theory makes it a "
-            "theorem. <bookmark mark='a'/> Describe each hypothesis in a prefix-free code, like the leaves of "
-            "this tree. Kraft's inequality says two to the minus the lengths add up to at most one. "
-            "<bookmark mark='b'/> So share out the failure probability delta in those proportions: a short "
-            "hypothesis gets a large share. <bookmark mark='c'/> By chapter one's argument, a hypothesis with "
-            "error above epsilon survives m examples with probability e to the minus epsilon m; set that equal "
-            "to its share. <bookmark mark='d'/> Solve: its error is at most its length in bits, times log two, "
-            "plus log of one over delta, all over m. The union bound spends at most delta. Anselm Blumer, "
-            "Andrzej Ehrenfeucht, David Haussler and Manfred Warmuth called this Occam's razor, in 1987. Short descriptions generalize, not "
-            "because nature is simple, but because there are few of them."
+            
+            "Keep it simple, said William of Ockham, more or less. Learning theory turns that into a theorem. "
+            "<bookmark mark='a'/> Write every hypothesis in a code where no word begins another, like the leaves "
+            "of this tree. Then two to the minus the lengths add up to at most one. That is Kraft's inequality. "
+            "<bookmark mark='b'/> So share out the failure probability delta the same way. A short hypothesis "
+            "gets a large share. <bookmark mark='c'/> A hypothesis with error above epsilon survives m examples "
+            "with probability e to the minus epsilon m. Set that equal to its share, <bookmark mark='d'/> and "
+            "solve. The error is at most the length in bits times log two, plus log of one over delta, all over "
+            "m. This was named Occam's razor in 1987. Short descriptions generalize, and nature needn't be simple "
+            "for that. There just aren't many of them."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -350,17 +369,16 @@ class Compression(WatchScene):
                             r"pay in bits for every regularity they claim", 12.2, font_size=19,
                             color=LAM).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "There is a third way to say the same thing, as a message. <bookmark mark='a'/> The receiver has "
-            "the two hundred points and needs their labels. <bookmark mark='b'/> Sent one by one, that is two "
-            "hundred bits. <bookmark mark='c'/> Coded by their frequency, forty-one positives in two hundred, "
-            "about a hundred and forty-six. <bookmark mark='d'/> But send the four indices of the box's points, "
-            "about thirty-one bits, and the receiver rebuilds the box and every label follows. Feed those "
-            "thirty-one bits to Occam's bound and it says point one two one: the compression bound's answer, "
-            "seen as a message. "
-            "<bookmark mark='e'/> Jorma Rissanen's minimum description length principle, from 1978, chooses the"
-            " hypothesis that minimizes the bits to describe it plus the bits to describe its exceptions. "
-            "<bookmark mark='f'/> It is the bargain of Part 21's compressors: every regularity claimed must pay "
-            "for itself in bits."
+            
+            "There is a third way to say it: as a message. <bookmark mark='a'/> A friend has the two hundred "
+            "points and needs their labels. <bookmark mark='b'/> Sent one by one, that is two hundred bits. "
+            "<bookmark mark='c'/> Coded by how common they are, forty-one positives in two hundred, about a "
+            "hundred and forty-six. <bookmark mark='d'/> But send the numbers of the four box points, about "
+            "thirty-one bits, and your friend rebuilds the box and has every label. Occam's bound on those "
+            "thirty-one bits gives point one two one, close to the compression bound. <bookmark mark='e'/> In "
+            "1978 Jorma Rissanen made this a principle, minimum description length: choose the rule that takes "
+            "the fewest bits, counting both the rule and its exceptions. <bookmark mark='f'/> Every pattern you "
+            "claim has to pay for itself in bits."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

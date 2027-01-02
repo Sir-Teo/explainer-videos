@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -15,9 +16,26 @@ COLS = (NO, HEAD, YES, DATA, LAM, KERN)
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sky()
         self.small_cases()
         self.choose()
+
+    def way_in(self):
+        with self.voiceover(
+            "On an old map, the coast is drawn with care, every bay and every rock. And then it stops, and the "
+            "paper is blank. <bookmark mark='a'/> You might think that only a hero with a great ship could go on "
+            "from there. <bookmark mark='b'/> Mostly somebody rowed round the next headland, and drew one more "
+            "bay. <bookmark mark='c'/> This series has reached the edge of the map many times. Which bay would "
+            "you row to?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('river', 2.8), Rectangle(width=2.0, height=2.6, color='#55606E', stroke_width=4), buff=0.1), r"and then the map stops"),
+                B.Panel(picture("sailboat*3"), r"do you need a fleet?"),
+                B.Panel(picture("sailboat > pin"), r"one more bay"),
+                B.Panel(picture("star*9 > ?"), r"which one is yours?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Frontier: \ the open-problems map", r"What is still unknown, \ and where would you start?", lit=(1900, 2024), extra=((1900, r"Hilbert's twenty-three problems"), (2024, r"BB(5) settled")), part=PART, said="Chapter nine, the frontier. What is still unknown, and where would you start?")

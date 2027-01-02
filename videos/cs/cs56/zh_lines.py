@@ -20,6 +20,138 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "There's a famous drawing of a staircase that climbs all the way round a tower and arrives back where it began.":
+        "有一幅有名的画，画着一道楼梯，绕着塔一直往上爬，却又回到了出发的地方。<bookmark mark='a'/>用手遮住，只看一个角。没有问题。下一个角，再下一个角，也都没有问题。<bookmark mark='b'/>每一小块都对，整体却不可能存在。<bookmark mark='c'/>那么，什么时候只检查小块，就能对整体放心？",
+    # ------------------------------------------------------------------ the opening
+    "A storm is coming, and a whole town has to drive out tonight.":
+        "风暴要来了，整个镇子今晚都得开车离开。<bookmark mark='a'/>人人都走最短的那条路，路堵死了。<bookmark mark='b'/>于是广播提醒大家避开最堵的路。有些人改走别的路，新的一条又满了，广播再次响起。<bookmark mark='c'/>没有人统一规划。可提醒的次数够多之后，车流就分配得近乎完美。电流也能指挥同样的撤离。",
+    # ------------------------------------------------------------------ the opening
+    "You're driving across a country, and your map shows every lane and every footpath. Planning takes all night.":
+        "你要开车穿过一个国家，地图上画着每条小巷、每条步道。规划路线要花一整夜。<bookmark mark='a'/>于是你扔掉大部分。一座城市有五十条平行的街，留几条就够了。<bookmark mark='b'/>但有一条线必须留下：跨过峡谷的那座唯一的桥。<bookmark mark='c'/>留对了线，小地图答得几乎和大地图一样好。哪些才是对的线？",
+    # ------------------------------------------------------------------ the opening
+    "Drink a thick milkshake through a straw. It's hard work.":
+        "用吸管喝一杯很稠的奶昔，挺费劲。<bookmark mark='a'/>把两根吸管首尾接起来，费劲一倍。<bookmark mark='b'/>两根吸管并排插进去，就省一半的力。<bookmark mark='c'/>现在有人递给你一大团吸管，朝四面八方接在一起。这一团有多费劲？同一道算术，用在电线上也成立。",
+    # ------------------------------------------------------------------ the opening
+    "You have to check a huge warehouse by opening boxes at random.":
+        "你要检查一座巨大的仓库，办法是随机打开箱子。<bookmark mark='a'/>要想抽样公平，每个箱子都得重新随机挑，那就意味着每次都要走很远。<bookmark mark='b'/>你也可以就近打开旁边的箱子。这很快，可相邻的箱子都差不多，你可能会漏掉有问题的那个角落。<bookmark mark='c'/>要是过道搭得足够乱，走一小步几乎和走很远一样好呢？",
+    # ------------------------------------------------------------------ the opening
+    "You could plan a city by tossing coins for every street. It would work beautifully, and nobody could ever find a house.":
+        "你可以靠抛硬币来规划一座城市的每条街。效果会很好，只是谁也找不到房子。<bookmark mark='a'/>唯一的地图，是一份和城市一样大的清单。<bookmark mark='b'/>在纽约，你不需要清单。你知道四十二街后面就是四十三街。<bookmark mark='c'/>一条规则只有一行。规则能和运气一样好吗？",
+    # ------------------------------------------------------------------ the opening
+    "A hundred islands want to be joined by ferries, and each can afford only three routes.":
+        "一百座小岛想用渡轮连起来，而每座岛只负担得起三条航线。<bookmark mark='a'/>只连相邻的岛，一场大风暴就能把岛链断成两截。<bookmark mark='b'/>让每座岛连上所有别的岛，大家都得破产。<bookmark mark='c'/>有没有一种方案，让风暴想隔开一大群岛，就非得打断许许多多条航线不可？",
+    # ------------------------------------------------------------------ the opening
+    "A friend is wandering through a strange city, turning at random at every corner, and asks you to guess where they are.":
+        "一个朋友在陌生的城市里闲逛，每到一个路口就随便拐弯，还让你猜他在哪儿。<bookmark mark='a'/>才过一分钟，很好猜。他还在出发的车站附近。<bookmark mark='b'/>过了一整天，你就毫无头绪了。<bookmark mark='c'/>除非城里有一条河，而且只有一座桥。那你还是会押他在河的这一边。",
+    # ------------------------------------------------------------------ the opening
+    "Snow closes two roads. <bookmark mark='a'/> In one place, that cuts off a single farm. <bookmark mark='b'/> In another, the same two roads were all that joined the north of the country to the south. <bookmark mark='c'/> To find the weakest place on a map, count the roads and also what lies beyond them. There are far too many places to check. Could one number warn you that a weak place exists?":
+        "大雪封了两条路。<bookmark mark='a'/>在一个地方，这只是隔开了一户农家。<bookmark mark='b'/>在另一个地方，连接全国南北的，就只有这两条路。<bookmark mark='c'/>要在地图上找到最薄弱的地方，既要数路，也要看路那边有什么。要查的地方多得查不过来。有没有一个数字，能提醒你薄弱处的存在？",
+    # ------------------------------------------------------------------ the opening
+    "Thirty children are going on a trip, in two buses of fifteen. Friends want to ride together.":
+        "三十个孩子要去郊游，坐两辆车，每辆十五个。朋友都想坐在一起。<bookmark mark='a'/>怎样分，才能拆散最少的朋友？<bookmark mark='b'/>分法有七千多万种。<bookmark mark='c'/>那就稍微作个弊。假设一个孩子可以一部分坐这辆车，一部分坐那辆车。奇怪的是，这样一来问题就变容易了。",
+    # ------------------------------------------------------------------ the opening
+    "A photographer lines up eight children for a school picture.":
+        "摄影师让八个孩子排成一排拍合影。<bookmark mark='a'/>小个子在前，然后越来越高，队伍看起来很平滑。<bookmark mark='b'/>现在同样这些孩子跑了一圈，随便站成一排。队伍看起来参差不齐。<bookmark mark='c'/>这是可以量出来的：把相邻两人的高低差加起来就行。在图里，每个点可以有许多邻居，而同样的办法照样管用。",
+    # ------------------------------------------------------------------ the opening
+    "Maximum flow asks for as much as possible from s to t, without overfilling any edge.":
+        "最大流问的是：在不超过任何一条边容量的前提下，从 s 到 t 最多能送多少。<bookmark mark='a'/>这里是一个网络，容量从1到4。它的最大流是4。<bookmark mark='b'/>电流很诱人，因为一次快速的拉普拉斯求解，就能把全部流量一下子分摊到每条路径上送过去。给每条边的电阻设为容量的平方分之一，这样宽的边导电就好。<bookmark mark='c'/>但电流对限制一无所知。从 s 到 a 的那条边容量是2，却被要求承载将近3：拥塞是1.41。",
+    # ------------------------------------------------------------------ the opening
+    "We need to solve L x equals b fast. Gaussian elimination takes cubic time, and it fills a sparse matrix in. Conjugate gradients do better.":
+        "我们需要快速地解 L x 等于 b。高斯消元要花立方时间，还会把稀疏矩阵填满。共轭梯度法做得更好。<bookmark mark='a'/>第 k 次猜测由 b、L b、L 的平方乘 b 等等构成，所以要乘 k 次 L。<bookmark mark='b'/>而每乘一次，只能多到达一跳远的地方。<bookmark mark='c'/>在一条路径上看它，电流从一端流进，从另一端流出。答案是一条笔直的斜坡，每一步只能从两端各搭起一个顶点。<bookmark mark='d'/>一般地，步数像条件数的平方根那样增长，条件数就是最大特征值除以 λ2。又长又细的图很慢。扩展图则不然。",
+    # ------------------------------------------------------------------ the opening
+    "Step back and look at the exponent.":
+        "退后一步，看看指数。<bookmark mark='a'/>1972年，埃德蒙兹和卡普的路径要 n 乘 m 的平方步，在稀疏图上是立方。<bookmark mark='b'/>1998年，戈德堡和 Rao 达到了大约 m 的二分之三次方。<bookmark mark='c'/>电流在2011年打破了这道屏障，针对的是无向图上的近似流，<bookmark mark='d'/>2022年，对有向图上的精确流，指数降到了1。<bookmark mark='e'/>这条路从基尔霍夫的方程，一直走到低伸展度树上的圈。这个算法仍然复杂得远远无法在实践中运行。这一点还有待解决。",
+    # ------------------------------------------------------------------ the opening
+    "How small can a regular graph's second eigenvalue be?":
+        "一张正则图的第二特征值能有多小？<bookmark mark='a'/>在极限情况下，它不能低于 d 减1的平方根的两倍。达到这个界的图就是 Ramanujan 图。<bookmark mark='b'/>我们的随机图正好落在这条曲线下方，而 Joel Friedman 在2008年证明，随机正则图能以任意小的差距接近它。<bookmark mark='c'/>是不是每一种度都有 Ramanujan 图？2015年，Adam Marcus、Daniel Spielman 和 Nikhil Srivastava 证明，二分的那种都有。他们的新方法还解决了 Kadison–Singer 问题。",
+    # ------------------------------------------------------------------ the opening
+    "A second road from circuits to flows starts inside the limits and stays there.":
+        "从电路通往流的第二条路，从限制的内部出发，并且一直待在里面。<bookmark mark='a'/>最大流是一个线性规划。<bookmark mark='b'/>把每一条硬性的限制换成一堵墙，你越靠近，它就平滑地升向无穷大。这叫对数障碍函数。<bookmark mark='c'/>每一步都最小化一个简单的模型：一个线性项加上一个加权平方和，同时保持流量平衡。<bookmark mark='d'/>可这就是一个电流的能量。每条边的电阻就是它的障碍函数的曲率，边快满时，曲率会急剧增大。<bookmark mark='e'/>所以每一步就是一次拉普拉斯求解，电流会自己绕开已满的边。大约 m 的平方根步，就能在大约 m 的二分之三次方的时间内给出精确的流。接下来的十年，都花在减少步数上。",
+    # ------------------------------------------------------------------ the opening
+    "What would count as a rule?":
+        "怎样才算一条规则？<bookmark mark='a'/>一段短程序。给它一个用比特串写出的顶点和一条边的标号，它就返回那个邻居，所用时间是比特串长度的多项式。这就是“显式”的意思。<bookmark mark='b'/>第一族来自1973年的 Grigory Margulis。顶点是模 m 的数对，几个固定的线性映射给出邻居。<bookmark mark='c'/>后来的几族依赖于深刻的数论。然后在2000年，Omer Reingold、Salil Vadhan 和 Avi Wigderson 找到了一种构造，它的证明只有一页长。",
+    # ------------------------------------------------------------------ the opening
+    "PageRank is a random walk that sometimes starts again.":
+        "PageRank 是一个时不时重新开始的随机游走。<bookmark mark='a'/>冲浪者以0.85的概率跟随一个随机链接。否则就跳到任意一个网页。<bookmark mark='b'/>这一跳换来了一个谱隙。Haveliwala 和 Kamvar 在2003年证明，其他特征值的绝对值都不大于阻尼因子0.85。所以误差至少以这个速度缩小。<bookmark mark='c'/>在我们那张有两万个网页的随机网络上，它缩小得还要更快，每步大约乘以0.58，52步就达到10的负12次方。随机链接造出一张混合得很快的图。",
+    # ------------------------------------------------------------------ the opening
+    "So lambda two is zero exactly when the graph falls apart, and its size says how firmly it holds together.":
+        "所以 λ2 恰好在图散开时为零，而它的大小说明图连得有多牢。<bookmark mark='a'/>这里是四张8个顶点的图：路径、环、立方体和完全图。<bookmark mark='b'/>它们的第二特征值从大约0.15一路爬到8。<bookmark mark='c'/>Miroslav Fiedler 在1973年研究了这个数，把它叫作代数连通度。加一条边永远不会让它变小。而且只要图不是完全图，它就至多等于要拆散这张图必须拿掉的顶点数。",
+    # ------------------------------------------------------------------ the opening
+    "That energy is never negative, so no eigenvalue of the Laplacian is below zero.":
+        "这个能量从不为负，所以拉普拉斯矩阵没有低于零的特征值。<bookmark mark='a'/>从最小的开始编号。λ1 总是零，对应全1向量。然后是 λ2，一直往上。<bookmark mark='b'/>能量什么时候恰好为零？当没有哪条边两端有差，也就是 x 在每个连通的块上都是常数的时候。<bookmark mark='c'/>这张图有两块，所以有两种办法：点亮左边那块，<bookmark mark='d'/>或者右边那块。零是一个二重特征值。一般地，数一数有几个零，就知道有几块。<bookmark mark='e'/>现在加上一座桥。其中一个零升了起来，但升得不高，因为只有一条边勉强把两半连在一起。",
+    # ------------------------------------------------------------------ the opening
+    "In a few years, high-dimensional expanders have settled old questions.":
+        "短短几年间，高维扩展图就解决了一些老问题。<bookmark mark='a'/>2019年，Nima Anari 和三位同事证明，一个简单的随机游走就能快速而公平地对任何拟阵的基进行抽样。图的生成树就是一个例子。同样的思路，如今也用到了统计物理的模型上。<bookmark mark='b'/>2022年，两个小组造出了这样的编码：不管消息多长，只读几个符号就能检查。好的量子编码也出现了。<bookmark mark='c'/>Irit Dinur 对 PCP 定理的证明，早已用扩展图来放大间隙，而更高维的扩展图是通往更强版本的一条路。<bookmark mark='d'/>每一次，扩展都把一个局部的检查变成了一个全局的保证。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "In 2022 a team of six took the last step: Li Chen, Rasmus Kyng, Yang Liu, Richard Peng, Maximilian Probst Gutenberg and Sushant Sachdeva.":
+        "2022年，一个六人团队迈出了最后一步：Li Chen、Rasmus Kyng、Yang Liu、Richard Peng、Maximilian Probst Gutenberg 和 Sushant Sachdeva。<bookmark mark='a'/>一个电流步，把一个小改变分摊到每一条路径上，而每一步都要重新求解。<bookmark mark='b'/>所以他们要求得少一些。找出收益与长度之比最大的那个回路，沿着它推流。最好的答案总是单独一个圈。<bookmark mark='c'/>铺下一棵生成树。树外的每一条边，恰好闭合一个圈。<bookmark mark='d'/>如果这棵树的伸展度很低，这些圈中就有一个几乎和最好的一样好。<bookmark mark='e'/>这个方法需要 m 的1加小 o(1) 次方步，再用巧妙的数据结构让这些树保持最新，每一步花 m 的小 o(1) 次方。<bookmark mark='f'/>结果是：有向图上的精确最大流和最小费用流，在几乎线性的时间内求解。",
+    # ------------------------------------------------------------------ the opening
+    "The cure is to swap the hard system for an easier one that is close to it, and let conjugate gradients correct the difference. That is called preconditioning.":
+        "解药是：把难解的方程组换成一个相近而好解的，再让共轭梯度法修正两者的差别。这叫预条件。<bookmark mark='a'/>对拉普拉斯矩阵来说，自然的选择是一张更稀疏的图 H 的拉普拉斯矩阵。H 里的每一种能量，都要保持在 G 里同一种能量的1加减 ε 倍之内，<bookmark mark='b'/>而且对每个向量同时成立，因而对每个割也成立。Spielman 和滕尚华把这样的 H 叫作谱稀疏化子。<bookmark mark='c'/>于是新的方程组，所有特征值都接近1。<bookmark mark='d'/>我们的测试图有300个顶点和13657条边。它的稀疏化子保留1591条，共轭梯度法的迭代次数从67次降到14次。",
+    # ------------------------------------------------------------------ the opening
+    "It paid off in 2005, on a puzzle about mazes.":
+        "它在2005年得到了回报，解决的是一个关于迷宫的问题。<bookmark mark='a'/>从 s 能走到 t 吗？通常的搜索办法，要记住去过的每个地方。随机乱走几乎不需要记忆，这一点1979年就证明了，但它需要硬币。<bookmark mark='b'/>Omer Reingold 把硬币去掉了。拿着迷宫，一轮一轮地改进：先和一张固定的小扩展图做之字形乘积，再做几次平方。<bookmark mark='c'/>每一轮都让度保持为常数，并让谱隙至少翻倍，直到它成为一个常数。起初的谱隙至少是 N 的某个多项式分之一，所以大约 log N 轮，就能让每个连通的部分都变成扩展图，里面任何地方都只有大约 log N 步远。<bookmark mark='d'/>然后从 s 出发，试遍这个长度的每一条游走。每条只是一小串标号，所以用的内存始终很小。这就是那个定理：对称对数空间等于对数空间。",
+    # ------------------------------------------------------------------ the opening
+    "How small can lambda be? <bookmark mark='a'/> Compare the graph with an endless tree where every vertex has d edges. Count the walks that leave a vertex and come back. <bookmark mark='b'/> The eigenvalues know how many there are: raise each to the power two k and add them up. The top one gives d to the two k, and each of the others at most lambda to the two k. <bookmark mark='c'/> But every vertex has at least as many such walks as the tree does. There is a Catalan number of shapes, and at least d minus one choices for each step out. <bookmark mark='d'/> Put the two counts together. <bookmark mark='e'/> With k a small multiple of log n, lambda can fall below twice the square root of d minus one by only a vanishing amount. <bookmark mark='f'/> That is the Alon–Boppana bound. Graphs that meet it are called Ramanujan graphs. Lubotzky, Phillips and Sarnak built the first families in 1988.":
+        "λ 能有多小？<bookmark mark='a'/>把这张图和一棵无穷的树作比较，树上每个顶点都有 d 条边。数一数离开一个顶点又回来的游走。<bookmark mark='b'/>特征值知道有多少条：把每个特征值取2k次方，再加起来。最大的那个给出 d 的2k次方，其他每个至多给出 λ 的2k次方。<bookmark mark='c'/>但每个顶点的这种游走，至少和树上一样多。形状的个数是一个卡特兰数，而每向外走一步，至少有 d 减1种选择。<bookmark mark='d'/>把两种数法放在一起。<bookmark mark='e'/>取 k 为 log n 的一个小倍数，λ 就只能比 d 减1的平方根的两倍低一个趋于零的量。<bookmark mark='f'/>这就是 Alon–Boppana 界。达到它的图叫作 Ramanujan 图。Lubotzky、Phillips 和 Sarnak 在1988年造出了最早的几族。",
+    # ------------------------------------------------------------------ the opening
+    "An expander is a graph with few edges and no cheap cut. There are three ways to say that.":
+        "扩展图，就是边很少、却没有便宜的割的图。这句话有三种说法。<bookmark mark='a'/>取 Petersen 图：10个顶点，每个三条边。挑出外圈的五个。<bookmark mark='b'/>第一种，数离开这个集合的边。五个顶点，五条边出去，比值是1。在至多一半顶点的集合里，没有哪个的比值更低。这是边扩展。<bookmark mark='c'/>或者，数这个集合能到达的新邻居。内圈的全部五个。这是顶点扩展。<bookmark mark='d'/>或者，看特征值。要求除了最大的那个以外，绝对值都很小。这里是3、1和负2，所以 λ 是2。<bookmark mark='e'/>Cheeger 不等式把第一种和第三种联系起来：间隙宽，就没有便宜的割。让图越长越大而保持这个间隙，就得到一族扩展图。",
+    # ------------------------------------------------------------------ the opening
+    "Why does the gap set the speed?":
+        "为什么是谱隙决定速度？<bookmark mark='a'/>把起始位置写成游走的特征向量的混合。每走一步，混合中的每一部分都乘以自己的那个数，μi。第一个数是1，所以第一部分保持不变。它就是最终的平稳分布。<bookmark mark='b'/>其他每一部分都乘以一个小于1的数，所以一步一步地消失。<bookmark mark='c'/>最后消失的是第二部分。它每一步只损失谱隙的一半。在这里，两座桥让谱隙很小。所以其他一切都淡去很久之后，两个簇之间的不平衡还在。",
+    # ------------------------------------------------------------------ the opening
+    "Now the surprising direction. A small eigenvalue guarantees a cheap cut, and the proof finds it. Start from the eigenvector, y. Its quotient is lambda two.":
+        "现在是令人意外的那个方向。一个小的特征值，保证存在一个便宜的割，而且证明会把它找出来。从特征向量 y 开始。它的商是 λ2。<bookmark mark='a'/>把它的分量沿一条直线摆开。<bookmark mark='b'/>找一个点 c，两侧的体积都至多一半，再把一切平移，让 c 落在零上。差值没有变，所以商的分子也没有变。分母只会变大。<bookmark mark='c'/>现在把这个标注拆成正的部分和负的部分。穿过任何一条边，两部分差的平方加起来至多是原来的那个。所以两者之中，有一个的商不大于 λ2。<bookmark mark='d'/>把它叫作 z。它从不为负，只占至多一半的体积，商至多是 λ2。",
+    # ------------------------------------------------------------------ the opening
+    "How good is a cut? It depends on what it costs and on how much it separates.":
+        "一个割好不好？既看代价，也看它分开了多少东西。<bookmark mark='a'/>把一组顶点的度加起来，用来衡量它的大小，叫作体积。<bookmark mark='b'/>再用切断的边数，除以较小一侧的体积。这就是这个割的导率，越低越好。<bookmark mark='c'/>这里，切下三个顶点要切两条边，而这一侧很小。导率是四分之一。<bookmark mark='d'/>在两个簇之间切，也是两条边，一侧却大得多。九分之一。<bookmark mark='e'/>一张图的导率，就是它最佳割的导率。找到它是 NP 困难的。<bookmark mark='f'/>但归一化拉普拉斯矩阵的 λ2 从两边把它夹住：至少是 λ2 的一半，至多是 λ2 两倍的平方根。这就是 Cheeger 不等式。Jeff Cheeger 在1970年对弯曲的流形证明了它，图的版本出现在二十世纪八十年代。",
+    # ------------------------------------------------------------------ the opening
+    "Why should an eigenvector know where to cut? Write a cut as a labelling: minus one on one side, plus one on the other.":
+        "为什么一个特征向量会知道该在哪里切？把一个割写成一种标注：一边是负1，另一边是正1。<bookmark mark='a'/>同一边内部的边，对能量毫无贡献。穿过割的边贡献4。所以能量是被切断的边数的四倍。<bookmark mark='b'/>把图分成相等两半的最佳割，就是在和为零的正负1标注里，能量最低的那个。找到它是 NP 困难的。<bookmark mark='c'/>那就放松要求。允许任何数，只要和相同、长度相同，就像那个坐在两辆车之间的孩子。选择多了，最小值只会下降。<bookmark mark='d'/>而这个最小值我们知道：n 除以4，乘以 λ2。任何对半分，切断的边都不会比这更少，而达到它的标注，就是第二个特征向量。",
+    # ------------------------------------------------------------------ the opening
+    "Now forbid the constant labelling. Allow only values that add up to zero.":
+        "现在禁止常数标注。只允许加起来等于零的那些值。<bookmark mark='a'/>于是第一个权重就是零。<bookmark mark='b'/>平均只在 λ2 和它上面的特征值之间进行，所以不可能比 λ2 小。<bookmark mark='c'/>把全部权重放在第二个特征向量上，就恰好达到 λ2。所以，在加起来为零的标注里，λ2 是最小的瑞利商。<bookmark mark='d'/>同样的想法给出每一个特征值。在每个 k 维的标注空间里，找出最差的那个商，再选最差值最小的那个空间。这就是第 k 个特征值，也就是 Courant–Fischer 定理。<bookmark mark='e'/>现在兑现承诺。一条新边，给每种标注的能量加上一个平方。没有哪个商会下降，所以没有哪个特征值会下降。",
+    # ------------------------------------------------------------------ the opening
+    "Adding an edge never lowers lambda two. To prove that, divide the energy of a labelling by its size. That ratio is called the Rayleigh quotient.":
+        "加一条边，永远不会让 λ2 变小。要证明这一点，就拿一种标注的能量除以它的大小。这个比值叫作瑞利商。<bookmark mark='a'/>L 是对称的，所以它的特征向量可以取成两两垂直，而任何标注 x 都是它们的混合。<bookmark mark='b'/>这样一写，交叉项就消失了。能量是各个特征值乘以各自分量的平方，大小是这些平方之和。<bookmark mark='c'/>所以瑞利商是特征值的一个平均，每个特征值算多少，看 x 有多少指向它的方向。<bookmark mark='d'/>移动权重，平均值就跟着动，但它永远不会跑出特征值的范围。<bookmark mark='e'/>它的最小值是零，这时全部权重都在第一个特征向量，也就是常数向量上。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Snow closes two roads. <bookmark mark='a'/> In one place, that cuts off a single farm. <bookmark mark='b'/> In another, the same two roads were all that joined the north of the country to the south. <bookmark mark='c'/> To find the weakest place on a map, you have to count the roads and also what lies beyond them. There are far too many places to check. Could one number warn you that a weak place exists?":
+        "大雪封了两条路。<bookmark mark='a'/>在一个地方，这只是隔开了一户农家。<bookmark mark='b'/>在另一个地方，连接全国南北的，就只有这两条路。<bookmark mark='c'/>要在地图上找到最薄弱的地方，既要数路，也要看路那边有什么。要查的地方多得查不过来。有没有一个数字，能提醒你薄弱处的存在？",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
     "Start a rumour in two towns of the same size.":
         "在两座一样大的镇子里各放出一个谣言。<bookmark mark='a'/>第一座镇子里，人们只跟隔壁邻居说话。谣言挨家挨户地爬，要好几周才传遍。<bookmark mark='b'/>第二座镇子里，每个人在镇上别处还有一个朋友。几步之后，人人都知道了。<bookmark mark='c'/>在地图上，你几乎分不出这两座镇子。<bookmark mark='d'/>但有一个数能告诉你哪座是哪座，而且不用真的放出谣言就能算出来。",
     # ------------------------------------------------------------------ s01_hook
@@ -351,11 +483,6 @@ ZH = {
         "流，而最好的那个是单独一个圈。<bookmark mark='c'/>铺下一棵生成树：树外的每一条边恰好闭合一个圈，<bookmark mark='d'/>而当这棵树的伸展度很低时，这些圈中有一个，与最好的那个"
         "相差在一个不大的因子之内。<bookmark mark='e'/>他们的方法需要 m 的1加小 o(1) 次方步，再用动态数据结构让这些树保持最新，每一步花 m 的小 o(1) 次方。"
         "<bookmark mark='f'/>结果是：有向图上的精确最大流和最小费用流，在几乎线性的时间内求解。",
-    "Step back and look at the exponent. <bookmark mark='a'/> In":
-        "退后一步，看看指数。<bookmark mark='a'/>1972年，埃德蒙兹和卡普的增广路径要 n 乘 m 的平方步，在稀疏图上是立方。<bookmark mark='b'/>1998年，安德鲁·戈德堡和 "
-        "Satish Rao 达到了大约 m 的二分之三次方。<bookmark mark='c'/>电流在2011年为无向图上的近似流打破了这道屏障，<bookmark mark='d'/>2022年，对有向图上的精"
-        "确流，指数降到了1。<bookmark mark='e'/>这条路从基尔霍夫的方程出发，经过快速拉普拉斯求解器、电流和内点法，走到了低伸展度树上的圈。这个算法仍然复杂得远远无法在实践中运行，前沿一章会把这一点列"
-        "入未解决的问题。",
     # ------------------------------------------------------------------ s12_frontier
     "Chapter eleven, the frontier. What happens when triangles,":
         "第十一章，前沿。当不只是边，连三角形也必须扩展时，会发生什么？",
@@ -369,11 +496,6 @@ ZH = {
         "t 证明，一个简单的随机游走能快速地对任何拟阵的基进行抽样，解决了 Mihail 和 Vazirani 的一个猜想，随后谱独立性又把这种方法带到了统计物理中的模型上。<bookmark mark='b'/>20"
         "22年，两个小组造出了具有常数码率、常数距离和常数局部性的局部可测试码，以及第53部分所需要的那种好的量子低密度码。<bookmark mark='c'/>而 Irit Dinur 对第27部分 PCP 定理的"
         "证明，早已用扩展图来放大间隙；更高维的扩展图是通往更强版本的一条路。<bookmark mark='d'/>在每一种情形里，扩展都把一个局部的检查变成了一个全局的保证。",
-    "How small can a regular graph's second eigenvalue be?":
-        "一张正则图的第二特征值能有多小？<bookmark mark='a'/>Alon 和 Boppana 证明，在极限情况下，它不能低于 d 减1的平方根的两倍。达到这个界的图叫作 Ramanujan 图。"
-        "<bookmark mark='b'/>我们第五章的随机正则图正好落在这条曲线下方，而 Joel Friedman 在2008年证明，随机正则图能以任意小的差距接近它。<bookmark mark='c'/>2"
-        "015年，Adam Marcus、Daniel Spielman 和 Nikhil Srivastava 证明，对每一种度，都存在二分的 Ramanujan 图，用的是一种新方法，多项式的交错族，它还解决了 K"
-        "adison–Singer 问题。",
     "Open problems. <bookmark mark='a'/> Simple explicit":
         "未解决的问题。<bookmark mark='a'/>对每一种度，都有简单的显式 Ramanujan 图。<bookmark mark='b'/>小集合几乎按完整的度增长的显式扩展图。"
         "<bookmark mark='c'/>把几乎线性时间的最大流从一个定理变成实用的软件。<bookmark mark='d'/>还有最稀疏割的最佳近似，Arora、Rao 和 Vazirani 那个平方根 lo"
@@ -393,7 +515,7 @@ ZH = {
         "六道习题，完整的解答在这一部分的笔记里。随时可以在任何一道上暂停。第五道是一道动手题：自己构造一个之字形乘积，并把它的第二特征值与 Reingold、Vadhan 和 Wigderson 的界作比较。最后一道标"
         "了星号，是一道研究题：判断小集合是否扩展，是不是困难的。",
     "Next time, Part 57: learning theory. When can a machine":
-        "下一次，第57部分：学习理论。机器什么时候能从样例中学习，它需要多少样例，而当经典理论说庞大的神经网络不应该泛化时，它们为什么还能泛化？",
+        "下一次，第57部分：学习理论。机器什么时候能从样例中学习，<bookmark mark='a'/>它需要多少样例，<bookmark mark='b'/>庞大的神经网络究竟为什么能泛化，<bookmark mark='c'/>经典理论明明说它们不应该？",
     "The books and papers this part follows are on screen and in":
         "这一部分所依据的书和论文都在屏幕上和笔记里。感谢观看。",
 }

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, mono
 
@@ -27,10 +30,26 @@ def side_notes(items, width=3.3, size=19, buff=0.3):
 class Isolation(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pages()
         self.ladder()
         self.sandbox()
         self.enclaves()
+
+    def way_in(self):
+        with self.voiceover(
+            "Where would you sleep among strangers? <bookmark mark='a'/> In a tent, you hear everything. "
+            "<bookmark mark='b'/> A hotel room has a proper wall, but the front desk holds a key to every door. "
+            "<bookmark mark='c'/> A house of your own shares nothing with anyone, and it costs far more. Programs "
+            "from strangers sleep side by side on one machine every night. How thick should the wall be?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bed > ?"), r"sleeping among strangers"),
+                B.Panel(B.row(VGroup(Polygon([-1.9, 0, 0], [1.9, 0, 0], [0, 2.5, 0], color='#FFD166', fill_opacity=0.85), Polygon([-0.45, 0, 0], [0.45, 0, 0], [0, 1.6, 0], color='#0B1014', fill_opacity=0.9, stroke_width=0)), B.pic('ear', 2.2), buff=1.0), r"a tent: you hear everything"),
+                B.Panel(picture("hotel + house_key"), r"a hotel: one desk, every key"),
+                B.Panel(picture("house + coins_up"), r"a house: safer, and dearer"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Isolation", r"Can two programs share a machine, \ and nothing else?", lit=(1962, 2017, 2018), extra=((1962, r"Atlas: \ paging"), (2017, r"WebAssembly"),
@@ -268,15 +287,16 @@ class Isolation(WatchScene):
         lesson = wrapped_label(r"an enclave shares the core, \ the caches and the page tables with the adversary it "
                                r"excludes", 5.6, font_size=19, color=HEAD).move_to([3.6, -2.75, 0])
         with self.voiceover(
-            "Every wall so far trusts the kernel. An enclave turns that around. <bookmark mark='a'/> Intel's SGX, "
-            "from 2015, lets an application seal a region of memory that the processor encrypts and keeps even from "
-            "the operating system and the hypervisor, and it can attest to a remote party what code is inside. "
-            "<bookmark mark='b'/> But the operating system still manages the enclave's page tables. In 2015 Xu, Cui "
-            "and Peinado showed that it can unmap pages and watch which ones the enclave faults on; when a branch "
-            "depends on a secret, that sequence spells it out. <bookmark mark='c'/> In 2018 Foreshadow used "
-            "speculative execution to read enclave memory outright. <bookmark mark='d'/> An enclave still shares the "
-            "core, the caches and the page tables with the adversary it excludes. Isolation is only as good as what "
-            "is not shared."
+            
+            "Every wall so far trusts the kernel. An enclave is a room that even the kernel can't enter. "
+            "<bookmark mark='a'/> With Intel's SGX, from 2015, the processor encrypts a region of memory and "
+            "keeps it from the operating system and the hypervisor. It can also prove to someone far away which "
+            "code is inside. <bookmark mark='b'/> But the operating system still runs the page tables. In 2015 "
+            "Xu, Cui and Peinado had it take pages away and watch which ones the enclave asked for. If a branch "
+            "depends on a secret, that list of pages spells it out. <bookmark mark='c'/> In 2018 an attack called "
+            "Foreshadow used speculation to read the enclave's memory outright. <bookmark mark='d'/> The enclave "
+            "still shares the core, the caches and the page tables with the very system it locks out. Isolation "
+            "is only as good as what is not shared."
         ) as vo:
             self.play(FadeIn(head), FadeIn(layers))
             vo.wait_until("a")

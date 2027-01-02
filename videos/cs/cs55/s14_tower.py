@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.gates import gate
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
@@ -104,12 +106,29 @@ def trust_row(key, name, trusts, earned, width=8.0):
 class Tower(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rise()
         self.hardware()
         self.software()
         self.machines()
         self.evidence()
         self.lit()
+
+    def way_in(self):
+        with self.voiceover(
+            "You step into a lift on the ground floor of a tall building and press forty. <bookmark mark='a'/> "
+            "You didn't look at the cable. You don't know who made the brakes. <bookmark mark='b'/> You trust "
+            "them, because somebody pulled on that cable until it broke, and somebody signed a paper. <bookmark "
+            "mark='c'/> A computer is a much taller building. For each floor, what is the paper, and who signed "
+            "it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hand > elevator"), r"press forty"),
+                B.Panel(picture("elevator > ?"), r"you never saw the cable"),
+                B.Panel(picture("weights > seal"), r"someone tested it, and signed"),
+                B.Panel(B.row(B.tower(w=1.5), B.say_(r'?', '#FFD166', 190), buff=1.0), r"who signed for each floor?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"The tower, end to end", r"What does each layer trust, \ and why?", lit=(1937, 1984), part=PART, said="Chapter thirteen. The tower, end to end.")
@@ -137,14 +156,14 @@ class Tower(WatchScene):
         total = col[-1][0].get_y() - 1.6
         steps = [0.36 * total, 0.36 * total, 0.28 * total]
         with self.voiceover(
-            "Follow the Job one last time, from the bottom. <bookmark mark='a'/> A line of Python counts the words "
-            "of thirty novels, about twenty-five million bytes. Beneath it is a NAND gate made of two "
-            "switches, then an adder and a register, then Pebble, the computer of Part 6, made fast by pipelines, "
-            "caches and cores. <bookmark mark='b'/> On it run machine code, a compiler, a runtime, a hash table, "
-            "and PebbleOS with its traps and pages, a file system and a database. <bookmark mark='c'/> Above them, "
-            "packets and TCP, Raft and MapReduce, and services on a cluster in the cloud, and at the very top the "
-            "Job. Every one of these was built in this series, from the one below it, and each one trusts the one "
-            "below to keep its promise."
+            
+            "Follow the Job one last time, from the bottom up. <bookmark mark='a'/> One line of Python counts the "
+            "words of thirty novels. Underneath it are switches, then gates, an adder and a register, and then "
+            "our computer, Pebble, made fast by pipelines, caches and cores. <bookmark mark='b'/> On it run "
+            "machine code, a compiler, a hash table, an operating system with its traps and pages, and a "
+            "database. <bookmark mark='c'/> Above them come packets and protocols, Raft and MapReduce, and "
+            "services in the cloud, and at the very top, the Job. We built every one of these from the one below "
+            "it, and each trusts the one below to keep its promise."
         ) as vo:
             self.add(mask, head)
             self.play(FadeIn(climb))

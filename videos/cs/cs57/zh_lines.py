@@ -19,6 +19,112 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "Why does the error explode at the threshold, and fall after it?":
+        "为什么误差在阈值处爆炸，又在它之后下降？<bookmark mark='a'/>拟合出的参数偏离真实参数，有两个原因：一个是偏差，一个是噪声，而这里的噪声包括模型看不到的那些特征。<bookmark mark='b'/>参数少于样例时，噪声项像 p 除以 n 减 p 减1 那样增长。<bookmark mark='c'/>参数更多时，角色互换：n 除以 p 减 n 减1。<bookmark mark='d'/>当 p 接近 n 时，两者都会爆炸。在那里，方程组只是勉强有解，数据稍稍一动，解就会剧烈摇摆。<bookmark mark='e'/>对一个范数为1的目标画出的公式曲线，在峰的两侧都与我们的测量吻合。越过峰之后，多余的方向分担了噪声，而最小的解把它压了下去。",
+    # ------------------------------------------------------------------ the opening
+    "This is also boosting's weakness.":
+        "这也是提升法的弱点。<bookmark mark='a'/>把百分之5的标签翻转。每一条合理的规则都会把某个翻转过的点判错，所以它的权重一轮又一轮地被乘大。<bookmark mark='b'/>到第20轮，那23个被翻转的点握有百分之18的权重，尽管它们占数据不到百分之6。<bookmark mark='c'/>测试误差在第27轮最低，然后慢慢爬升，因为提升法把这些错误背了下来。<bookmark mark='d'/>补救的办法是提前停止，或者缩小每一票。AdaBoost 让 Freund 和 Schapire 获得了2003年的哥德尔奖。",
+    # ------------------------------------------------------------------ the opening
+    "Chat means cat. Chien means dog. Oiseau means bird. What does poisson mean?":
+        "chat 是猫，chien 是狗，oiseau 是鸟。那 poisson 是什么？<bookmark mark='a'/>如果你猜是鱼，那你从三个例子里就学会了题目在问什么。<bookmark mark='b'/>语言模型也做得到。没有人重新训练它，它里面连一个数字都没有变。<bookmark mark='c'/>它是在读你的问题时学会的。这什么时候管用，什么时候会失灵，现在还没有人能说准。",
+    # ------------------------------------------------------------------ the opening
+    "Try to remember this number: one, two, four, eight, sixteen, thirty-two, sixty-four.":
+        "试着记住这串数：一、二、四、八、十六、三十二、六十四。<bookmark mark='a'/>一个数字一个数字地背，很吃力。<bookmark mark='b'/>然后你看出来了。每个都是前一个的两倍。现在几乎没什么要记的了。<bookmark mark='c'/>而且还发生了另一件事。你知道下一个是什么，虽然没人告诉你。用更少的话说清楚，和对未来说得准，看起来像是同一种本事。",
+    # ------------------------------------------------------------------ the opening
+    "Put two dots on a sheet of paper, and ask ten people to join them.":
+        "在一张纸上点两个点，请十个人把它们连起来。<bookmark mark='a'/>十个人都画了直线。<bookmark mark='b'/>他们并不是非这样不可。一条绕遍整张纸的曲线，同样完美地连上了两个点。<bookmark mark='c'/>当有很多很多答案都合适的时候，总得有什么来做选择，而悄悄选一个简单答案的这种习惯，也许就是全部的秘密。",
+    # ------------------------------------------------------------------ the opening
+    "A wall has twenty switches, and three of them work one lamp. Flip any of the three, and the lamp changes.":
+        "墙上有二十个开关，其中三个控制同一盏灯。拨动这三个里的任何一个，灯就会变。<bookmark mark='a'/>你不许碰它们。你只拿到一些照片。<bookmark mark='b'/>单看任何一个开关，它都好像和灯毫无关系。<bookmark mark='c'/>可是几十张照片里就有答案。数据是够的，难的是把它找出来。",
+    # ------------------------------------------------------------------ the opening
+    "You have a week by the sea, and four places to fish. On the first day you catch three fish off the pier.":
+        "你在海边度假一周，有四个地方可以钓鱼。第一天，你在码头钓到三条。<bookmark mark='a'/>明天，你是回码头，还是去礁石那边试试？<bookmark mark='b'/>如果你总是回去，也许永远不会知道礁石那边更好。<bookmark mark='c'/>如果你不停地换地方，一周就过完了。每次选择，要么是在赚，要么是在学。",
+    # ------------------------------------------------------------------ the opening
+    "Every morning five neighbours tell you whether it will rain. One of them is usually right. You don't know which.":
+        "每天早上，五个邻居都会告诉你今天下不下雨。其中有一个通常说得对。你不知道是哪一个。<bookmark mark='a'/>第一天，你只能瞎猜该信谁。<bookmark mark='b'/>每天晚上，你对说错的人少信一点。<bookmark mark='c'/>一年下来，比起一开始就知道谁最准，你会差多少？结果是差得很少，哪怕老天存心跟你作对。",
+    # ------------------------------------------------------------------ the opening
+    "Your quiz team isn't very bright. Each of them is right only a little more than half the time.":
+        "你的知识竞赛队不太聪明。每个人答对的时候，只比一半多一点。<bookmark mark='a'/>于是你一个一个地训练。第二个人主要练第一个人答错的题。<bookmark mark='b'/>第三个人练前两个人还在答错的题。<bookmark mark='c'/>比赛那晚你让他们投票，强一点的人票更重。这样一支队伍能变得多强？",
+    # ------------------------------------------------------------------ the opening
+    "Two villages want a border between them.":
+        "两个村子要在中间划一条界线。<bookmark mark='a'/>如果中间是一片宽阔的山谷，你可以半睡半醒地拿根粗蜡笔去画。<bookmark mark='b'/>如果房子几乎挨着，线就得从缝里挤过去，稍微一滑，就会把谁家划错村。<bookmark mark='c'/>有多少房子几乎无所谓。要紧的是山谷有多宽。",
+    # ------------------------------------------------------------------ the opening
+    "You have an uncle who can explain every football result, as soon as the match is over.":
+        "你有个舅舅，比赛一结束，什么足球比分他都能解释。<bookmark mark='a'/>主队赢了？观众给了他们力量。<bookmark mark='b'/>主队输了？压力太大了。<bookmark mark='c'/>他从来不会错，也从来没告诉过你任何东西。什么结果都能解释的规则，从这一个结果里什么也没学到。它们到底能解释多少，能不能量出来？",
+    # ------------------------------------------------------------------ the opening
+    "You're about to buy a crate of cherries, and the seller lets you taste ten. All ten are sweet.":
+        "你正要买一箱樱桃，卖家让你尝十颗。十颗全是甜的。<bookmark mark='a'/>箱子里每一颗都甜吗？这话你不能说。<bookmark mark='b'/>大部分都甜吗？几乎可以肯定。<bookmark mark='c'/>还剩两个疑问。可能有几颗是坏的，也可能你这十颗只是碰巧。要尝多少颗，才能让这两个疑问都变小？",
+    # ------------------------------------------------------------------ the opening
+    "Nobody trains a network by writing down that formula. They run gradient descent.":
+        "没有人靠写下那个公式来训练网络。他们运行梯度下降。<bookmark mark='a'/>在平方误差上，每一步都是 X 各行的一个组合。<bookmark mark='b'/>所以如果从零出发，你就永远不会离开这些行张成的空间。<bookmark mark='c'/>看：黄色路径笔直地沿着样例的方向前进，停在最小的那个解处。<bookmark mark='d'/>从别处出发，它就落在直线上的别处。从零出发，终点既拟合数据，又位于行空间中，而只有一个解同时做到这两点。<bookmark mark='e'/>所以算法自己选中了最小的那个。这叫隐式偏好。对可分数据上的逻辑损失，梯度下降走向的则是最宽的间隔。",
+    # ------------------------------------------------------------------ the opening
+    "There is a third way to say it: as a message.":
+        "还有第三种说法：把它当作一条消息。<bookmark mark='a'/>朋友手里有这200个点，需要它们的标签。<bookmark mark='b'/>一个一个地发，就是200比特。<bookmark mark='c'/>按出现的频率编码，200个中有41个正例，大约146比特。<bookmark mark='d'/>但只要发送方框那4个点的编号，大约31比特，朋友就能重建方框，得到每一个标签。奥卡姆的界用在这31比特上，给出0.121，和压缩界很接近。<bookmark mark='e'/>1978年，Jorma Rissanen 把它变成了一条原则，叫最小描述长度：选总比特数最少的规则，规则本身和它的例外都要算。<bookmark mark='f'/>你声称的每一条规律，都必须用比特为自己买单。",
+    # ------------------------------------------------------------------ the opening
+    "Here is that puzzle for real: three switches hidden among n, and four hundred random examples.":
+        "这就是那个谜题的真实版本：n 个开关里藏着三个，有400个随机样例。<bookmark mark='a'/>没有哪个单独的比特和标签有超出偶然的联系。<bookmark mark='b'/>搜索三个一组的集合，至多要试 n 选3个。在 n 等于22时，1540个中试了1508个。<bookmark mark='c'/>可代数一下子就找到了。每个样例都是一个只有0和1的线性方程，高斯消元用大约2 n 个样例，不到1毫秒就能解出来。所以奇偶性是可以学的，只是不能靠统计。<bookmark mark='d'/>翻转几个标签，消元就失效了。带噪声的奇偶学习被认为是困难的。已知最好的算法需要2的 n 除以 log n 次方的时间。<bookmark mark='e'/>骗过处理器分支预测器的，也是这个陷阱：没有哪个单独的历史比特会泄露答案。",
+    # ------------------------------------------------------------------ the opening
+    "For straight-line classifiers the calculation takes five lines.":
+        "对直线分类器，这个计算只要五行。<bookmark mark='a'/>问：长度至多为 lambda 的权重，能和抛硬币的结果吻合得多好？<bookmark mark='b'/>最好的吻合，是 lambda 乘以带符号的点之和的长度。<bookmark mark='c'/>把平均移进平方根里，Jensen 不等式允许这样做。<bookmark mark='d'/>把平方展开。交叉项消失，因为各枚硬币互相独立。<bookmark mark='e'/>剩下的是 lambda R 除以根号 m。维数从未出现。<bookmark mark='f'/>2002年，Koltchinskii 和 Panchenko 把它变成了一个间隔界：真实误差至多是间隔小于 rho 的样本点所占的比例，加上一个 R 除以 rho、再除以根号 m 的项。<bookmark mark='g'/>R 除以 rho 的平方扮演了维数的角色。它恰好就是 Novikoff 的那个量。<bookmark mark='h'/>1995年的支持向量机，让这个间隔尽可能大。后来发现，提升法也是如此。",
+    # ------------------------------------------------------------------ the opening
+    "Many learners in daily use share a weakness.":
+        "许多日常使用的学习器都有同一个弱点。<bookmark mark='a'/>它们从不一次看一个样例。它们要的是数据上的平均值，每个都准确到容差 tau 以内。Kearns 把这叫作统计查询学习。它经得起带噪声的标签，而在平均损失上做梯度下降就是这样工作的。<bookmark mark='b'/>现在像刚才的谜题那样，在许多开关里藏起三个：标签是一个未知的 k 比特集合的奇偶性。各种可能的答案彼此毫无关系。它们是正交的。<bookmark mark='c'/>任何一个平均值，都有一部分不管灯，一部分和灯有关。只有后者会泄露那个集合。<bookmark mark='d'/>而这些线索是有限的。它们的平方加起来至多是1，所以每个问题至多能告诉你 tau 平方分之一个集合的情况。<bookmark mark='e'/>其余的看起来都一样。所以至少要问 tau 平方乘以 n 选 k 个问题。",
+    # ------------------------------------------------------------------ the opening
+    "In 1984 Leslie Valiant asked what it should mean for a machine to learn from examples.":
+        "1984年，Leslie Valiant 问：一台机器从样例中学习，应该意味着什么？<bookmark mark='a'/>把它当作一个游戏。我画一个秘密的矩形，再按某种你永远看不到的规则挑点。<bookmark mark='b'/>你得到其中的 m 个点，每个都标明在里面还是外面，然后你交回一个猜测。这里就是围住里面那些点的最紧的方框。<bookmark mark='c'/>你的误差，是下一个点落在你我方框不一致之处的概率，用红色标出。<bookmark mark='d'/>Valiant 同时要求两件事。误差至多是 epsilon，而在你可能拿到的各种样本里，做不到这一点的至多占 delta。<bookmark mark='e'/>而且对每一种规则、每一个矩形都要成立，要求提高时，样例数和计算量都只能按多项式增长。概率地、近似地、正确。",
+    # ------------------------------------------------------------------ the opening
+    "Keep it simple, said William of Ockham, more or less. Learning theory turns that into a theorem.":
+        "奥卡姆的威廉大意是说：越简单越好。学习理论把它变成了一个定理。<bookmark mark='a'/>用一种编码写下每个假设，没有哪个码字是另一个的开头，就像这棵树的叶子。那么2的负码长次方加起来至多是1。这就是 Kraft 不等式。<bookmark mark='b'/>所以按同样的比例分配失败概率 delta。短的假设分到大的一份。<bookmark mark='c'/>误差超过 epsilon 的假设，在 m 个样例上存活的概率是 e 的负 epsilon m 次方。令它等于这个假设的那一份，<bookmark mark='d'/>再求解。误差至多是以比特计的长度乘以 log 2，加上 delta 分之一的对数，全部除以 m。1987年，它得名奥卡姆剃刀。短的描述能够泛化，而这并不要求大自然是简单的。只是短的描述本来就不多。",
+    # ------------------------------------------------------------------ the opening
+    "Here is the opening experiment again, with both errors. There are fifty noisy examples. The model uses the first p of two hundred features, fitted by least squares, and when many solutions fit it takes the smallest.":
+        "这又是开场的那个实验，这次两种误差都画了出来。有50个带噪声的样例。模型用的是200个特征中的前 p 个，用最小二乘拟合，有许多解都合适时就取最小的那个。<bookmark mark='a'/>训练误差随 p 增大而下降，从50开始就是零，只差舍入误差。模型穿过了每一个点，连噪声一起。<bookmark mark='b'/>测试误差在那个阈值处爬到52，<bookmark mark='c'/>然后下降，在200个参数时降到0.78。最小的模型是1.03。这叫双下降。Mikhail Belkin 和同事在2019年给它起了这个名字。这里根本没有第一个谷。一本经典教科书会停在最小的模型上，错过远处那个更好的。",
+    # ------------------------------------------------------------------ the opening
+    "Most learners we actually use have a weakness.":
+        "我们实际使用的大多数学习器都有一个弱点。<bookmark mark='a'/>它们从不一次看一个样例。它们要的是数据上的平均值，每个都准确到容差 tau 以内。Kearns 把这叫作统计查询学习。它经得起带噪声的标签，而在平均损失上做梯度下降就是这样工作的。<bookmark mark='b'/>现在像刚才的谜题那样，在许多开关里藏起三个：标签是一个未知的 k 比特集合的奇偶性。各种可能的答案彼此毫无关系。它们是正交的。<bookmark mark='c'/>任何一个平均值，都有一部分不管灯，一部分和灯有关。只有后者会泄露那个集合。<bookmark mark='d'/>而这些线索是有限的。它们的平方加起来至多是1，所以每个问题至多能告诉你 tau 平方分之一个集合的情况。<bookmark mark='e'/>其余的看起来都一样。所以至少要问 tau 平方乘以 n 选 k 个问题。",
+    # ------------------------------------------------------------------ the opening
+    "Some things can't be learned quickly because secrets exist. Michael Kearns and Leslie Valiant showed it in work published in 1994.":
+        "有些东西之所以不能很快学会，是因为世上有秘密。Michael Kearns 和 Leslie Valiant 在1994年发表的论文里证明了这一点。<bookmark mark='a'/>在公钥密码里，谁都可以锁上一条消息。所以谁都能随意制作样例：一个锁上的比特，和里面的那个比特。<bookmark mark='b'/>现在把“开锁”当作要学的东西。<bookmark mark='c'/>如果一个快速的学习器能从这些样例里学会它，它打开新消息的本事就比瞎猜好。这就攻破了密码。<bookmark mark='d'/>所以，如果 RSA 难以攻破，或者因数分解是困难的，就没有高效的算法能学会小的布尔公式或有限自动机，无论它的答案是什么形式。<bookmark mark='e'/>而如果伪随机函数存在，小电路即使通过提问也学不会。",
+    # ------------------------------------------------------------------ the opening
+    "Now suppose somebody is trying to fool us. They pick each example, we predict its label, and then we see the truth. We count our mistakes.":
+        "现在假设有人存心要骗我们。他挑每个样例，我们预测标签，然后看到真相。我们数自己错了几次。<bookmark mark='a'/>假设 N 条规则里有一条是完美的。留下到目前为止一直对的所有规则，听多数的。如果我们错了，就是多数错了，所以至少有一半被扔掉，<bookmark mark='b'/>而完美的那条永远不会被扔掉。<bookmark mark='c'/>所以我们至多犯以2为底 N 的对数那么多次错。对1024条规则，就是10次。这叫减半算法。<bookmark mark='d'/>在随机样例上，它在200轮里犯了2次错。<bookmark mark='e'/>一个总是问幸存者中间位置的对手，能逼出全部10次。<bookmark mark='f'/>1988年，Nick Littlestone 找到了一个数，它给出任何一个类最好的错误界。对整条直线上的阈值，这个数是无限的，尽管它们的 VC 维是1。",
+    # ------------------------------------------------------------------ the opening
+    "Here is another way to measure what a class can explain: see how well it explains nonsense. It is called Rademacher complexity.":
+        "还有一种办法来衡量一个类能解释多少：看它能把胡说八道解释得多好。这叫 Rademacher 复杂度。<bookmark mark='a'/>用抛硬币给每个样本点一个标签。找出吻合得最好的规则，再对许多次抛掷取平均。<bookmark mark='b'/>对直线上的阈值，最好的那个也只能抓住一部分噪声。<bookmark mark='c'/>一个能打散这些点的类，每次抛掷都能完美匹配。它什么都能解释，所以对真实数据拟合得好，什么也证明不了。<bookmark mark='d'/>2002年的定理说：以1减 delta 的概率，每条规则的真实误差，至多是它在样本上的误差，加上2倍的这个复杂度，再加上一个根号 m 分之一量级的项。<bookmark mark='e'/>这个复杂度从不超过增长函数所允许的大小，所以 VC 界随之而来。有了间隔，它可以小得多。",
+    # ------------------------------------------------------------------ the opening
+    "Put these together and you get the fundamental theorem of PAC learning.":
+        "把这些合起来，就是 PAC 学习的基本定理。<bookmark mark='a'/>对“是或否”的问题，四件事是一回事：VC 维有限；样本对每一条规则同时说了真话；挑样本上最好的规则行得通；即使没有完美的规则，这个类也能学会。<bookmark mark='b'/>我们还知道需要多少样例：有完美规则时，大约是 d 除以 epsilon；没有时，是 d 除以 epsilon 的平方。<bookmark mark='c'/>为什么维数无限就学不会？因为没有免费的午餐。如果这个类能打散2 m 个点，而你见过其中 m 个，那么对其余的点你一无所知。<bookmark mark='d'/>某个目标会让你的误差至少是八分之一，概率至少是七分之一。VC 维无限时，多少数据都不够。",
+    # ------------------------------------------------------------------ the opening
+    "Now the growth function can stand in for the size of the class. The trick is called a ghost sample.":
+        "现在增长函数可以代替类的大小了。这个花招叫作影子样本。<bookmark mark='a'/>再抽 m 个谁也不会用的点。如果一条规则在你的样本上看似完美，其实很差，那么至少有一半的时候，它会在影子点上犯 epsilon m 除以2个错。所以我们只谈这2 m 个点，忘掉外面的世界。<bookmark mark='b'/>在这些点上，这个类只有那么多种行为。而如果你把两半随机交换，k 个错误全都落在影子里的概率，至多是2的负 k 次方。<bookmark mark='c'/>令总和等于 delta 并求解。<bookmark mark='d'/>增长函数就变成 d 乘以一个对数。<bookmark mark='e'/>对矩形，d 是4。这个界成立，但比我们的测量高出一个数量级，因为它只知道 VC 维。",
+    # ------------------------------------------------------------------ the opening
+    "Usually no rule is perfect. So ask for less: come within epsilon of the best rule in the class. The natural way is to pick whichever does best on the sample.":
+        "通常没有哪条规则是完美的。那就少要一点：和类中最好的规则相差在 epsilon 以内。自然的办法，是选在样本上表现最好的那条。<bookmark mark='a'/>取一条规则。它在样本上的误差，是 m 次抛硬币的平均，而霍夫丁不等式告诉我们，这样的平均偏离真实值超过 epsilon 有多罕见。<bookmark mark='b'/>对整个类加起来，<bookmark mark='c'/>再求解。需要的样例数，像类大小的对数除以 epsilon 的平方那样增长。<bookmark mark='d'/>于是样本上最好的那条，与所有规则中最好的相差在2 epsilon 以内。<bookmark mark='e'/>噪声的代价就是这个平方。对同样的1000个假设，需要2120个样例，是原来的十倍多。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Here is a puzzle that feels unfair. A wall has twenty switches, and three of them work one lamp. Flip any of the three, and the lamp changes.":
+        "有一个让人觉得不公平的谜题。墙上有二十个开关，其中三个控制同一盏灯。拨动这三个里的任何一个，灯就会变。<bookmark mark='a'/>你不许碰它们。你只拿到一些照片：开关朝上朝下，灯亮或不亮。<bookmark mark='b'/>单看任何一个开关，它都好像和灯毫无关系。<bookmark mark='c'/>可是几十张照片里就有答案。所以，难的不是数据。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "You enter a quiz with a team that isn't very bright. Each of them is right only a little more than half the time.":
+        "你带着一支不太聪明的队伍去参加知识竞赛。每个人答对的时候，只比一半多一点。<bookmark mark='a'/>于是你一个一个地训练。第二个人主要练第一个人答错的题。<bookmark mark='b'/>第三个人练前两个人还在答错的题。<bookmark mark='c'/>比赛那晚你让他们投票，强一点的人票更重。这样一支队伍能变得多强？",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
     "Imagine a student who learns the answers to last year's exam by heart, every one of them, misprints included.":
         "想象一个学生，把去年考试的答案全背下来，一个不落，连印错的也背。<bookmark mark='a'/>今年的题目不一样。你会料到这个学生考不及格。<bookmark mark='b'/>很久以来，用模型拟合数据的人学到的是同一条教训。如果你的模型大到能记住一切，它就什么也没学会。<bookmark mark='c'/>今天的大型AI模型，可供记忆的空间远远超出这条规则允许的范围。按老教训，它们应该毫无用处。<bookmark mark='d'/>那么是教训错了吗？这里有一个最小的实验，能看出究竟发生了什么。",
     # ------------------------------------------------------------------ s01_hook
@@ -335,7 +441,7 @@ ZH = {
         "六道习题，完整的解答在这一部分的笔记里。随时可以在任何一道上暂停。第五道是一道动手题：实现两个老虎机算法，并把它们的遗憾与 Lai–Robbins 速率作比较。最后一道标了星号，是一道研究题：是否每个 VC 维"
         "为 d 的类，都能被压缩成与 d 成正比个数的点。",
     "Next time, Part 58: semantics. What does a program mean?":
-        "下一次，第58部分：语义。一个程序意味着什么？三个答案：机器所走的步骤，程序所指称的数学对象，以及它所遵守的定律，还有一个能免费写出代码性质的定理。",
+        "下一次，第58部分：语义。一个程序意味着什么？三个答案：<bookmark mark='a'/>机器所走的步骤，<bookmark mark='b'/>程序所指称的数学对象，<bookmark mark='c'/>以及它所遵守的定律，<bookmark mark='d'/>还有一个能免费写出代码性质的定理。",
     "The books and papers this part follows are on screen and in":
         "这一部分所依据的书和论文都在屏幕上和笔记里。感谢观看。",
 }

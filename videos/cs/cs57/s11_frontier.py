@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -20,9 +21,26 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.compression()
         self.incontext()
         self.open()
+
+    def way_in(self):
+        with self.voiceover(
+            "Chat means cat. Chien means dog. Oiseau means bird. What does poisson mean? <bookmark mark='a'/> If "
+            "you guessed fish, you learned from three examples what was being asked. <bookmark mark='b'/> A "
+            "language model can do that too. Nobody retrains it, and not one number inside it changes. <bookmark "
+            "mark='c'/> It learned something while reading your question. Nobody can yet say exactly when that "
+            "works, or when it will fail."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'poisson', '#FFD166', 120), B.arrow(), B.say_(r'?', '#FFD166', 150), buff=0.7), r"chat: cat, chien: dog, oiseau: bird"),
+                B.Panel(picture("fish > light_bulb"), r"three examples were enough"),
+                B.Panel(picture("speech > robot_head"), r"nothing inside it changes"),
+                B.Panel(picture("robot_head > ?"), r"when does it work?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Frontier: \ compression schemes and in-context learning", r"Is learning exactly compression?", lit=(1986, 2016), extra=((1986, r"Littlestone and Warmuth: \ sample compression"),

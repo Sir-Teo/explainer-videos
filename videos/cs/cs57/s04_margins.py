@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs57.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, code_block, load
 
@@ -48,11 +51,27 @@ def perceptron_path(X, y, cap=40):
 class Margins(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.perceptron()
         self.proof()
         self.dims()
         self.rademacher()
         self.linear()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two villages want a border between them. <bookmark mark='a'/> If there is a wide valley in the "
+            "middle, you can draw it with a thick crayon, half asleep. <bookmark mark='b'/> If the houses nearly "
+            "touch, the line must squeeze between them, and one small slip puts somebody in the wrong village. "
+            "<bookmark mark='c'/> The number of houses hardly matters. What matters is the width of the valley."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house*4 vs house*4"), r"draw a border"),
+                B.Panel(B.row(B.many(lambda k: D.house(0.9), 4, 2), Line(DOWN * 1.5, UP * 1.5, color='#FFD166', stroke_width=22).rotate(0.2), B.many(lambda k: D.house(0.9), 4, 2), buff=1.3), r"wide valley: any line will do"),
+                B.Panel(B.row(B.many(lambda k: D.house(0.9), 4, 2), Line(DOWN * 1.5, UP * 1.5, color='#FF7A7A', stroke_width=5), B.many(lambda k: D.house(0.9), 4, 2), buff=0.1), r"no room: one slip is a mistake"),
+                B.Panel(picture("ruler"), r"what matters is the width"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Margins and Rademacher complexity", r"Why does the margin matter more than the dimension?", lit=(1958, 1962), extra=((1958, r"Rosenblatt's perceptron"), (1962, r"Novikoff's mistake bound")), part=PART, said="Chapter three. Margins and Rademacher complexity.")
@@ -310,17 +329,16 @@ class Margins(WatchScene):
         if side.get_right()[0] > 6.85:
             side.shift(LEFT * (side.get_right()[0] - 6.85))
         with self.voiceover(
-            "Margins need a complexity measure that is not a count. Rademacher complexity asks how well the"
-            " class can fit pure noise. <bookmark mark='a'/> Flip a fair coin for each sample point to get "
-            "random labels, find the hypothesis that agrees with them best, and average that agreement over"
-            " the coins. <bookmark mark='b'/> For thresholds on a line, the best threshold catches only "
-            "part of each draw's noise. <bookmark mark='c'/> A class that shatters the sample matches every"
-            " draw perfectly; it can explain anything, so its fit to real data proves nothing. "
-            "<bookmark mark='d'/> The theorem, in the form of Peter Bartlett and Shahar Mendelson in 2002: "
-            "with probability one minus delta, every hypothesis's true error is at most its sample error, "
-            "plus twice the Rademacher complexity, plus a term of order one over root m. "
-            "<bookmark mark='e'/> Massart's lemma bounds the complexity by the growth function, so the VC "
-            "bounds follow; with margins it can be far smaller."
+            
+            "Here is another way to measure what a class can explain: see how well it explains nonsense. It is "
+            "called Rademacher complexity. <bookmark mark='a'/> Give every sample point a label by tossing a "
+            "coin. Find the rule that agrees best, and average that agreement over many tosses. <bookmark "
+            "mark='b'/> For thresholds on a line, even the best one catches only part of the noise. <bookmark "
+            "mark='c'/> A class that shatters the points matches every toss perfectly. It can explain anything, "
+            "so a good fit to real data proves nothing. <bookmark mark='d'/> The theorem, from 2002: with "
+            "probability one minus delta, every rule's true error is at most its error on the sample, plus twice "
+            "this complexity, plus a term of order one over root m. <bookmark mark='e'/> The complexity is never "
+            "bigger than the growth function allows, so the VC bounds follow. With margins it can be far smaller."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -379,18 +397,17 @@ class Margins(WatchScene):
         if side.get_right()[0] > 6.85:
             side.shift(LEFT * (side.get_right()[0] - 6.85))
         with self.voiceover(
-            "For linear classifiers with bounded weights, the Rademacher complexity takes five lines. "
-            "<bookmark mark='a'/> The supremum over weights of length at most lambda, of w dotted with the "
-            "sum of signed points, <bookmark mark='b'/> is lambda times the length of that sum, by Cauchy "
-            "and Schwarz. <bookmark mark='c'/> Jensen's inequality moves the expectation inside a square "
-            "root. <bookmark mark='d'/> Expanding the square, the cross terms vanish, because independent "
-            "signs are uncorrelated, <bookmark mark='e'/> and what remains is lambda R over root m. The "
-            "dimension never appears. <bookmark mark='f'/> Vladimir Koltchinskii and Dmitry Panchenko made "
-            "this a margin bound in 2002: true error is at most the fraction of sample points with margin "
-            "below rho, plus a term in R over rho, over root m. <bookmark mark='g'/> R over rho, squared, "
-            "plays the part of a dimension: exactly Novikoff's quantity. <bookmark mark='h'/> Support "
-            "vector machines, from Corinna Cortes and Vapnik in 1995, maximize that margin directly. "
-            "Boosting, as we will see next, does too."
+            
+            "For straight-line classifiers the calculation takes five lines. <bookmark mark='a'/> Ask how well "
+            "any set of weights of length at most lambda can agree with the coin tosses. <bookmark mark='b'/> The "
+            "best agreement is lambda times the length of the sum of signed points. <bookmark mark='c'/> Move the "
+            "average inside a square root, which Jensen's inequality allows. <bookmark mark='d'/> Expand the "
+            "square. The cross terms vanish, because the coins are independent. <bookmark mark='e'/> What is left "
+            "is lambda R over root m. The dimension never appears. <bookmark mark='f'/> In 2002 Koltchinskii and "
+            "Panchenko made this a margin bound: true error is at most the share of sample points with margin "
+            "below rho, plus a term in R over rho, over root m. <bookmark mark='g'/> R over rho, squared, plays "
+            "the part of a dimension. It is exactly Novikoff's quantity. <bookmark mark='h'/> Support vector "
+            "machines, from 1995, make that margin as large as possible. Boosting turns out to do so too."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

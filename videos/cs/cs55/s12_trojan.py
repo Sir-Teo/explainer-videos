@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.trust.trojan import CLEAN_COMPILER, CLEAN_LOGIN
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, mono
@@ -48,12 +50,28 @@ def yes_no(v):
 class Trojan(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.toy()
         self.login()
         self.compiler()
         self.quine()
         self.loop()
         self.moral()
+
+    def way_in(self):
+        with self.voiceover(
+            "A factory has one machine that makes locks. Every lock it makes also opens with a secret second key. "
+            "<bookmark mark='a'/> You check the drawings for the lock. They're honest. <bookmark mark='b'/> So "
+            "you order a new machine, and the drawings for that are honest too. <bookmark mark='c'/> But the old "
+            "machine has to build it, and it slips the secret into the new one. Where do you look now?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("gear > lock*3"), r"every lock has a second key"),
+                B.Panel(picture("blueprint > lock"), r"the drawings are honest"),
+                B.Panel(picture("blueprint > gear"), r"so are the machine's"),
+                B.Panel(picture("gear > gear > lock"), r"the old one builds the new one"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Reflections on trusting trust", r"Can you trust a program you compiled yourself?", lit=(1974, 1984), extra=((1974, r"Karger and Schell: \ Multics review"),
@@ -343,14 +361,13 @@ class Trojan(WatchScene):
         low = label(r"any program that handles programs; \ the lower it is, \ the harder to see", font_size=19,
                     color=GREY_A).next_to(chain, DOWN, buff=0.25)
         with self.voiceover(
-            "That is the whole attack. <bookmark mark='a'/> Search every source file for the magic password and "
-            "you will not find it. <bookmark mark='b'/> Yet the compiler you run carries the trojan, and the login "
+            
+            "That is the whole attack. <bookmark mark='a'/> Search every source file for the magic password, and "
+            "you won't find it. <bookmark mark='b'/> Yet the compiler you run carries the trojan, and the login "
             "you run lets in the magic word. <bookmark mark='c'/> Thompson's moral was blunt: no amount of "
-            "source-level verification or scrutiny will protect you from using untrusted code. "
-            "<bookmark mark='d'/> And he noted that he could have picked on any program that handles programs, an "
-            "assembler, a loader, even hardware microcode, and that the lower the level, the harder such a bug is "
-            "to detect. He credited the idea to an Air Force review of Multics in the 1970s. It looks hopeless. "
-            "The next chapter shows that it is not."
+            "source-level verification or scrutiny will protect you from using untrusted code. <bookmark "
+            "mark='d'/> Any program that handles programs would do, he said, even hardware microcode, and the "
+            "lower the level, the harder the bug is to find. It looks hopeless. It isn't."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
