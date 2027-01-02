@@ -50,6 +50,11 @@
   "What makes a claim credible?": "是什么让结论可信？",
   "Evidence matched to it, and others able to check": "与之相称的证据，以及他人能够检验",
   "What labels does every number here wear?": "这里的每个数字都带着什么标签？",
-  "Computed, measured, published, illustrative": "计算的、测量的、已发表的、示意的"
+  "Computed, measured, published, illustrative": "计算的、测量的、已发表的、示意的",
+  "can your name slow a program down?": "你的名字能让程序变慢吗？",
+  "every program is handed your name": "每个程序都会拿到你的名字",
+  "a longer name pushes the rest along": "名字变长，后面的都跟着挪",
+  "and that can decide who wins": "而这可能决定谁赢",
+  "what did they measure?": "他们量到了什么？"
  }
 }

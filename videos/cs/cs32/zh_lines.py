@@ -23,6 +23,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Two people live at number twelve, High Street. They are both at home, and they have never met.":
+        "有两个人都住在高街十二号。他们都在家，却从没见过面。<bookmark mark='a'/>这不奇怪。同一个地址，在两座不同的镇子里。<bookmark mark='b'/>你计算机上的每个程序都是这样生活的。每一个都以为整块内存归自己所有，门牌号都从同一处开始。<bookmark mark='c'/>它用的地址没有一个是真的。有个东西在翻译每一个地址，每秒几十亿次，从不弄混。我们来当场抓住它。",
     # ------------------------------------------------------------------ Hook
     "Two copies of the same program run on our machine.":
         "同一个程序的两个副本在我们的机器上运行。<bookmark mark='a'/>每个副本都把自己的进程号存到同一个地址：十六进制的四零五零零四。"

@@ -52,6 +52,10 @@
   "What makes fork cheap?": "是什么让 fork 便宜？",
   "Copy-on-write pages": "写时复制的页",
   "Why did x86 need new hardware for VMs?": "x86 为什么需要新硬件来跑虚拟机？",
-  "Sensitive instructions that didn't trap": "有不会陷入的敏感指令"
+  "Sensitive instructions that didn't trap": "有不会陷入的敏感指令",
+  "both are number twelve, High Street": "都是高街十二号",
+  "the same address, in two towns": "同一个地址，两座镇子",
+  "each thinks it lives alone": "每一个都以为只有自己",
+  "who translates the address?": "谁在翻译地址？"
  }
 }

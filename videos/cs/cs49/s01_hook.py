@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 from explainer.industry import draw as D
@@ -18,42 +19,27 @@ def tile(title, idea, part, col, w=3.1, h=1.55):
 
 class Hook(WatchScene):
     def construct(self):
-        self.eight()
+        self.photo()
         self.method()
         self.title(PART)
 
-    def eight(self):
-        head = label(r"Eight systems, \ eight hard ideas", font_size=36).to_edge(UP, buff=0.3)
-        specs = [(r"URL shortener", r"an ID space, \ and Zipf reads", r"Parts 17, 48", HEAD),
-                 (r"news feed", r"fan-out on write or read", r"Parts 18, 47", DATA),
-                 (r"chat", r"ordering per conversation", r"Parts 30, 38", YES),
-                 (r"web crawler", r"politeness and dedup", r"Parts 20, 47", LAM),
-                 (r"ride-hailing", r"matching as assignment", r"Parts 18, 48", KERN),
-                 (r"video platform", r"bitrate as control", r"Parts 37, 45", NO),
-                 (r"payment ledger", r"$\sum = 0$, \ exactly once", r"Parts 39, 43", HEAD),
-                 (r"collaborative editor", r"convergence", r"Part 39", DATA)]
-        tiles = VGroup(*[tile(*s) for s in specs]).arrange_in_grid(rows=2, cols=4, buff=(0.25, 0.3))
-        tiles.next_to(head, DOWN, buff=0.5)
-        foot = wrapped_label(r"each designed from the napkin up, \ each turning on one idea the series has already "
-                             r"built, \ each stress-tested in simulation", 12.4, font_size=21, color=WHITE).to_edge(
-            DOWN, buff=0.5)
+    def photo(self):
         with self.voiceover(
-            "Tap a short link. One address, out of billions, has to come back before you notice the wait. "
-            "<bookmark mark='a'/> This part designs eight systems like that one, the kind almost everyone uses. A URL "
-            "shortener, a news feed, a chat service and a web crawler. <bookmark mark='b'/> A ride-hailing dispatcher, a video "
-            "platform, a payment ledger and a collaborative editor. <bookmark mark='c'/> Each one turns on a single "
-            "hard idea, and every one of those ideas is something this series has already built: the birthday bound, "
-            "fan-out, logical clocks, Bloom filters, the assignment problem, control loops, idempotency and CRDTs. "
-            "Each design starts on a napkin and ends in a simulation."
+            "Someone with a hundred million followers posts one photo. <bookmark mark='a'/> You could copy it "
+            "into a hundred million feeds straight away. That's a lot of work for one photo. <bookmark mark='b'/> "
+            "Or you could do nothing, and go and look for it each time somebody opens the app. Then every one of "
+            "them waits. <bookmark mark='c'/> So which would you choose? Questions like this one are behind the "
+            "apps you use every day: the short link, the taxi, the video, the message that must not be lost. "
+            "<bookmark mark='d'/> Each of them looks simple, and each has one part that is really hard. This film "
+            "finds that part, eight times."
         ) as vo:
-            B.meanwhile(self, vo, "a", B.pair(D.phone(), B.arrow(), B.pic("links"), B.arrow(), D.web_page(), h=2.6, w=2.6),
-                        r"one address, out of billions", HEAD, also=(FadeIn(head),))
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.1) for t in tiles[:4]], lag_ratio=0.3), run_time=2.5)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.1) for t in tiles[4:]], lag_ratio=0.3), run_time=2.5)
-            vo.wait_until("c")
-            self.play(FadeIn(foot))
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("photo > world"), r"one photo, a hundred million followers"),
+                B.Panel(picture("photo > phone*9"), r"copy it to everyone now?"),
+                B.Panel(picture("phone > hourglass"), r"or make everyone wait?"),
+                B.Panel(picture("car + browser + envelope"), r"simple, until millions use it"),
+                B.Panel(picture("magnifier > ?"), r"find the hard part"),
+            ])
         self.clear_scene()
 
     def method(self):

@@ -40,6 +40,11 @@
   "When is a Raft entry committed?": "一条 Raft 日志项什么时候算已提交？",
   "Stored on a majority by its own term's leader": "由它所属任期的领导者存到多数派上",
   "Why $3f + 1$ for Byzantine faults?": "为什么拜占庭故障需要 $3f + 1$？",
-  "Quorums of $2f + 1$ must share an honest member": "$2f + 1$ 的法定人数必须共享一个诚实的成员"
+  "Quorums of $2f + 1$ must share an honest member": "$2f + 1$ 的法定人数必须共享一个诚实的成员",
+  "five copies of your balance": "你的余额，五份",
+  "dead, or only slow?": "死了，还是只是慢？",
+  "each side thinks the other is gone": "两边都以为对方没了",
+  "spend the same money twice?": "同一笔钱花两次？",
+  "how can they agree?": "它们怎么达成一致？"
  }
 }

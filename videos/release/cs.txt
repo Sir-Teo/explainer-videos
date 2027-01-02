@@ -19,7 +19,7 @@
 18 | Seven Bridges, and Everything a Graph Can Tell You | SEVEN / BRIDGES | graph
 19 | A Student Proved a Genius Wrong in One Week | 7 DAYS | multiply_tree
 20 | Why Flipping Coins Makes Algorithms Better | FLIP / A COIN | coin
-21 | How Do You Search a Library in Microseconds? | FIND / QUEEQUEG | magnifier
+21 | Ctrl+F Doesn't Read Every Letter. How Is It Sure? | FIND / QUEEQUEG | magnifier
 22 | Why Geometry Breaks Computers | LEFT OR / RIGHT? | orient
 23 | How to Find the Best, and Prove It's the Best | PROVE / IT'S BEST | polytope
 24 | Same Big-O, So Why Is One So Much Faster? | SAME / BIG-O | bars_two
@@ -30,13 +30,13 @@
 29 | What Makes a Secret Code Unbreakable? | BREAK / THIS | lock
 30 | How Strangers Share a Secret in Public | EVERYONE / IS / LISTENING | key
 31 | How One Processor Runs a Thousand Programs | ONE CPU / 1,000 / PROGRAMS | slices
-32 | How Every Program Gets Its Own Memory | SAME / ADDRESS | pagetable
+32 | Two Programs, One Address, Two Different Answers | SAME / ADDRESS | pagetable
 33 | Why 1 + 1 = 1 When Two Threads Count | 1 + 1 = 1 | threads
 34 | How Data Survives a Power Cut | PULL / THE PLUG | power_cut
 35 | You Never Said How. How Does a Database Know? | ONE LINE / OF SQL | btree
 36 | How Does a Message Cross the Internet? | HOW DOES / IT GET / THERE? | hops
 37 | How the Internet Nearly Choked, and What Saved It | LOST. / SENT / AGAIN | envelope
-38 | How Computers Agree When Some Have Crashed | WHO / IS THE / LEADER? | raft
+38 | How Do Computers Agree When Some Have Crashed? | WHO / IS THE / LEADER? | raft
 39 | Which Copy of Your Page Is the Real One? | PICK / TWO? | ring
 40 | Why Big Software Breaks | THE / SOFTWARE / CRISIS | blocks_tower
 41 | How Git Actually Works | GIT IS / A GRAPH | commits
@@ -47,7 +47,7 @@
 46 | How Do You Count Something That Never Stops? | TOO LATE / AND TWICE | stream
 47 | How a Search Engine Finds Ten Pages Among Billions | 10 / AMONG / BILLIONS | results
 48 | System Design: How Many Computers Do You Need? | 1? 100? / 10,000? | napkin
-49 | System Design: Eight Apps Everyone Uses | EIGHT / APPS | phone
+49 | System Design: A Star Posts One Photo. What Breaks? | 100 / MILLION / FEEDS | phone
 50 | Why Sites Stay Down After the Fix | FIXED. / STILL / DOWN | outage
 51 | How Does a Computer Draw Light? | EVERY / RAY | render_sphere
 52 | The Stock Index That Lost Half Its Value to Rounding | 524 / OR 1098? | growth_line
@@ -59,4 +59,4 @@
 58 | Your Tests Pass. Is It Still the Same Program? | TIDIED / OR BROKEN? | two_docs
 59 | How Do You Agree When One of You Is Lying? | 3 LOSE / 4 WIN | mask
 60 | The Chip That Is Bad at Everything Except AI | ONE JOB, / FAST | wafer
-61 | Why You Can't Trust a Speed Test | FASTER / OR LUCKY? | clock
+61 | Can the Length of Your Name Slow a Program Down? | YOUR NAME / = SLOWER? | clock

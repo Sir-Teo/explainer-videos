@@ -1,13 +1,35 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono, words)
 
 
 class Hook(WatchScene):
     def construct(self):
+        self.found()
         self.three()
         self.title(PART)
+
+    def found(self):
+        with self.voiceover(
+            "You have found the one face hidden in a huge picture of a crowd. I've been looking for an hour, and "
+            "I don't believe you. <bookmark mark='a'/> If you point to it, you spoil my game. <bookmark "
+            "mark='b'/> So you take a sheet of cardboard much bigger than the picture, and cut a small hole in "
+            "it. You slide the picture about behind it, until the face looks out through the hole. <bookmark "
+            "mark='c'/> Now I know that you found it. And I have learned nothing at all about where it is. "
+            "<bookmark mark='d'/> So there is such a thing as a proof that gives nothing away. What else can a "
+            "proof do?"
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("p10/1"), r"one face, in a crowd"),
+                B.Panel(picture("magnifier > ?"), r"don't show me where"),
+                B.Panel(B.VGroup(B.Rectangle(width=6.4, height=3.6, fill_color='#B98B5A', fill_opacity=1, stroke_width=0), B.Circle(radius=0.62, fill_color='#10151C', fill_opacity=1, stroke_width=0), B.pic('face', 0.95)), r"a sheet of cardboard with a hole"),
+                B.Panel(picture("face + seal"), r"I believe you, and I know nothing"),
+                B.Panel(picture("lock > ?"), r"a proof that gives nothing away"),
+            ])
+        self.clear_scene()
 
     def pic_bits(self):
         sq = VGroup(*[Square(side_length=0.17, stroke_color=GREY_D, stroke_width=0.5,
@@ -81,4 +103,3 @@ class Hook(WatchScene):
             self.play(Write(moral))
         self.wait(0.3)
         self.clear_scene()
-

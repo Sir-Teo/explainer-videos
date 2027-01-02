@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import CODE, COST, DATA, HEAD, NO, PART, YES, fmt, load, mono
 
@@ -22,9 +24,27 @@ class Hook(WatchScene):
     """The cold open: the same loop over the same numbers, twelve times slower when they are shuffled."""
 
     def construct(self):
+        self.puzzled()
         self.race()
         self.why()
         self.title(PART)
+
+    def puzzled(self):
+        with self.voiceover(
+            "In June 2012 a puzzled programmer posted a question online. His program added up a list of numbers. "
+            "<bookmark mark='a'/> When he put the same numbers in a different order, it ran about six times as "
+            "fast. <bookmark mark='b'/> Nothing else had changed. It was the same program, on the same machine, "
+            "and the total was the same. <bookmark mark='c'/> It became one of the most popular questions ever "
+            "asked on that site, because the answer is hiding inside every computer you own. Let's try it "
+            "ourselves."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > browser > ?"), r"June 2012: a puzzled programmer"),
+                B.Panel(picture("shuffle"), r"the same numbers, in another order"),
+                B.Panel(B.row(B.say_(r'6$\times$', '#4CD98A', 210)), r"six times as fast"),
+                B.Panel(picture("chip > ?"), r"the answer is in here"),
+            ])
+        self.clear_scene()
 
     # ------------------------------------------------------------------
     def race(self):

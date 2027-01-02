@@ -36,5 +36,6 @@
  "Can a computer find the shortest program that computes a small function?": "计算机能找到计算一个小函数的最短程序吗？",
  "Yes, for very short ones, by searching; the cost explodes with the length.": "能，对非常短的程序，靠搜索；代价随长度爆炸式增长。",
  "Last checkpoint. What are a compiler's three parts? And how does Csmith find compiler bugs?": "最后一个检查点。编译器的三个部分是什么？Csmith怎样找到编译器的错误？",
- "Front end, middle end, back end. And it generates random well-defined programs and compares what different compilers make of them.": "前端、中端、后端。而它生成随机的、行为有定义的程序，比较不同的编译器把它们变成了什么。"
+ "Front end, middle end, back end. And it generates random well-defined programs and compares what different compilers make of them.": "前端、中端、后端。而它生成随机的、行为有定义的程序，比较不同的编译器把它们变成了什么。",
+ "In the nineteen fifties, people who wrote programs did it in the machine's own numbers, and they were proud of it. <bookmark mark='a'/> When a team at IBM said that a machine could write those numbers for them, most of them didn't believe it. A machine could never be as clever as a person who knew every trick. <bookmark mark='b'/> In 1957 the team delivered. You wrote a formula, and out came a program nearly as fast as an expert's. <bookmark mark='c'/> Almost everything you run today was written that way. So who would win now?": "二十世纪五十年代，写程序的人直接用机器自己的数字来写，而且引以为豪。<bookmark mark='a'/>当IBM的一个小组说，机器可以替他们写出这些数字时，多数人不信。机器永远不可能比懂得每个窍门的人更聪明。<bookmark mark='b'/>1957年，这个小组交出了成果。你写下一个公式，出来的程序几乎和专家写的一样快。<bookmark mark='c'/>今天你运行的几乎一切都是这样写出来的。那么现在比一比，谁会赢？"
 }

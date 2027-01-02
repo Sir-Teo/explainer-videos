@@ -2,15 +2,34 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, curve, load, log_axes, mono, words)
 
 
 class Hook(WatchScene):
     def construct(self):
+        self.hunt()
         self.race()
         self.chart()
         self.title(PART)
+
+    def hunt(self):
+        with self.voiceover(
+            "Here are two ways to read a list. <bookmark mark='a'/> In the first, the numbers stand side by side, "
+            "like books on a shelf. You run your finger along. <bookmark mark='b'/> In the second, it's a "
+            "treasure hunt. Each number comes with a note telling you where to find the next one, and that could "
+            "be anywhere in town. <bookmark mark='c'/> The two lists hold the same numbers, and a textbook will "
+            "tell you that they are equally fast. Let's time them."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clipboard = clipboard"), r"the same list, twice"),
+                B.Panel(picture("bookshelf"), r"side by side, like books"),
+                B.Panel(picture("pin > pin > pin"), r"a treasure hunt"),
+                B.Panel(picture("clock + clock"), r"which one is faster?"),
+            ])
+        self.clear_scene()
 
     def race(self):
         head = label(r"Two loops, \ both $O(n)$", font_size=36).to_edge(UP, buff=0.4)
@@ -103,4 +122,3 @@ class Hook(WatchScene):
                 self.play(FadeIn(n_))
         self.wait(0.3)
         self.clear_scene()
-

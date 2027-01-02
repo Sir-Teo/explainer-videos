@@ -1,13 +1,34 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
 
 class Hook(WatchScene):
     def construct(self):
+        self.name()
         self.same_program()
         self.title(PART)
+
+    def name(self):
+        with self.voiceover(
+            "Could the length of your name make a program run slower? <bookmark mark='a'/> It sounds silly. But "
+            "your computer hands your user name to every program you start, and the program has to put it "
+            "somewhere. <bookmark mark='b'/> A longer name takes a few more bytes, and everything after it moves "
+            "along. <bookmark mark='c'/> In 2009 researchers showed that a shift like that, in something the "
+            "program never looks at, can be enough to decide which of two versions wins a race. <bookmark "
+            "mark='d'/> So when somebody says their code is ten percent faster, what have they really measured?"
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("p1 > clock"), r"can your name slow a program down?"),
+                B.Panel(picture("passport > laptop"), r"every program is handed your name"),
+                B.Panel(picture("tape"), r"a longer name pushes the rest along"),
+                B.Panel(picture("trophy > ?"), r"and that can decide who wins"),
+                B.Panel(B.say_(r'10\% faster?', '#FFD166', 130), r"what did they measure?"),
+            ])
+        self.clear_scene()
 
     def same_program(self):
         b = load("bias")

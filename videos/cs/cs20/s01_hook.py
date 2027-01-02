@@ -4,14 +4,32 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, big, grid_table, load, mono, words)
 
 
 class Hook(WatchScene):
     def construct(self):
+        self.notes()
         self.kilobytes()
         self.title(PART)
+
+    def notes(self):
+        with self.voiceover(
+            "Somebody is going to read you thirty novels, one word at a time, and never repeat a word. At the end "
+            "they will ask for the twenty commonest words, and how often each one came. <bookmark mark='a'/> The "
+            "catch is that you may keep only a few pages of notes. There isn't room to write down every word you "
+            "hear, or even every different one. <bookmark mark='b'/> You have to start forgetting before you know "
+            "what matters. <bookmark mark='c'/> It sounds impossible. Big websites do something like it all day."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bookshelf > speech"), r"thirty novels, one word at a time"),
+                B.Panel(picture("napkin"), r"a few pages of notes, no more"),
+                B.Panel(picture("brain > ?"), r"what is safe to forget?"),
+                B.Panel(picture("stream"), r"websites do this all day"),
+            ])
+        self.clear_scene()
 
     def kilobytes(self):
         d = load("job")

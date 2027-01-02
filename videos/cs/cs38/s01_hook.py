@@ -4,15 +4,35 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, NO, PART, ROLEC, YES, load, role_strip)
 
 
 class Hook(WatchScene):
     def construct(self):
+        self.balance()
         self.storm()
         self.paradox()
         self.title(PART)
+
+    def balance(self):
+        with self.voiceover(
+            "Five computers each keep a copy of your bank balance. <bookmark mark='a'/> One of them stops "
+            "answering. Has it died, or is it only slow? You can't tell. <bookmark mark='b'/> Now the line "
+            "between them is cut, and there are two groups, each sure that the other one is gone. <bookmark "
+            "mark='c'/> If both of them let you take out your money, you can spend it twice. If neither does, you "
+            "can't spend it at all. <bookmark mark='d'/> So how do machines that can fail at any moment agree on "
+            "anything? Let's build five of them, and do our worst."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("server_rack*5"), r"five copies of your balance"),
+                B.Panel(picture("!server_rack or hourglass"), r"dead, or only slow?"),
+                B.Panel(picture("server_rack*2 > cable_cut > server_rack*3"), r"each side thinks the other is gone"),
+                B.Panel(picture("wallet + wallet"), r"spend the same money twice?"),
+                B.Panel(picture("server_rack*5 > ?"), r"how can they agree?"),
+            ])
+        self.clear_scene()
 
     def storm(self):
         h = load("hook")
@@ -90,4 +110,3 @@ class Hook(WatchScene):
                 B.Panel(B.row(pebbles("yyyyy").scale(0.8), label("?", font_size=170, color=HEAD), buff=0.6), r"so what did they give up?", YES),
             ])
         self.clear_scene()
-

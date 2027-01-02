@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono, words)
 from explainer.industry import draw as D
@@ -27,9 +28,26 @@ def sign_image(fl, ex=None, scale=4):
 
 class Hook(WatchScene):
     def construct(self):
+        self.dot()
         self.question()
         self.grid()
         self.title(PART)
+
+    def dot(self):
+        with self.voiceover(
+            "Draw a straight line, and put a dot beside it. Is the dot on the left or on the right? <bookmark "
+            "mark='a'/> A small child can tell you. <bookmark mark='b'/> Ask a computer, and it can answer left. "
+            "Ask the same question again, with the points named in another order, and it says right. Ask once "
+            "more, and it says the dot is on the line. <bookmark mark='c'/> Maps, games, and the robots that cut "
+            "metal all depend on this one question. What is going wrong?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.VGroup(B.Line([-3, -1.4, 0], [3, 1.4, 0], stroke_width=7, color='#5AC8FA'), B.Dot([0.4, 1.2, 0], radius=0.2, color='#FFD166')), r"left, or right?"),
+                B.Panel(picture("face"), r"easy, for a child"),
+                B.Panel(B.row(B.say_(r'left', '#4CD98A', 110), B.say_(r'right', '#5AC8FA', 110), B.say_(r'neither', '#FF7A7A', 110), buff=0.9), r"one question, three answers"),
+                B.Panel(picture("map_dots + controller + robot_arm"), r"they all depend on it"),
+            ])
+        self.clear_scene()
 
     def question(self):
         d = load("hook")
@@ -111,4 +129,3 @@ class Hook(WatchScene):
             self.play(FadeIn(img2), FadeIn(key[3:]))
         self.wait(0.3)
         self.clear_scene()
-

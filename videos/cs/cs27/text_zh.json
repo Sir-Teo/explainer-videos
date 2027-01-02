@@ -102,6 +102,11 @@
   "What does zero knowledge mean?": "零知识是什么意思？",
   "A simulator could produce the verifier's view alone": "一个模拟器自己就能产生验证者的视角",
   "What does SETH predict for orthogonal vectors?": "SETH 对正交向量预言了什么？",
-  "No $n^{2-\\epsilon}$ algorithm": "不存在 $n^{2-\\epsilon}$ 的算法"
+  "No $n^{2-\\epsilon}$ algorithm": "不存在 $n^{2-\\epsilon}$ 的算法",
+  "one face, in a crowd": "人群里的一张脸",
+  "don't show me where": "别告诉我在哪儿",
+  "a sheet of cardboard with a hole": "一块有洞的纸板",
+  "I believe you, and I know nothing": "我信了，却什么也不知道",
+  "a proof that gives nothing away": "什么都不泄露的证明"
  }
 }

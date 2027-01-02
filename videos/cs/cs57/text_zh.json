@@ -38,6 +38,11 @@
   "Why can't sparse parities be learned by statistical queries?": "为什么稀疏奇偶性不能用统计查询学习？",
   "No query correlates until the right set": "在找到正确的集合之前，没有查询会相关",
   "What is implicit regularization?": "什么是隐式正则化？",
-  "Gradient descent picks the minimum-norm fit": "梯度下降选出最小范数的拟合"
+  "Gradient descent picks the minimum-norm fit": "梯度下降选出最小范数的拟合",
+  "learn every old answer by heart": "把旧答案全背下来",
+  "new questions: surely they fail": "新题目：肯定不及格",
+  "the lesson everyone was taught": "人人都学过的教训",
+  "today's AI breaks that rule": "今天的AI打破了这条规则",
+  "is the lesson wrong?": "教训错了吗？"
  }
 }

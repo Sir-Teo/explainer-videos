@@ -156,6 +156,10 @@
   "Backward search: one rank step per character": "后向搜索：每个字符一步秩查询",
   "What does Myers' diff find?": "迈尔斯的 diff 找到什么？",
   "A shortest edit script": "一个最短的编辑脚本",
-  "where, in twenty-five megabytes?": "在25兆字节的哪里？"
+  "where, in twenty-five megabytes?": "在25兆字节的哪里？",
+  "one word, in a whole library": "整架书里的一个词",
+  "did it read every letter?": "它读了每个字母吗？",
+  "it skipped most of them": "它跳过了大部分",
+  "and there is a faster way still": "还有更快的办法"
  }
 }

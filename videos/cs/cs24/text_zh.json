@@ -141,6 +141,10 @@
   "Why can benchmarks mislead?": "基准测试为什么会误导人？",
   "Layout, alignment and noise shift the timings": "布局、对齐和噪声会移动计时",
   "What did the engineered Job keep the same?": "精心实现的任务保持了什么不变？",
-  "Its big-O": "它的大 O"
+  "Its big-O": "它的大 O",
+  "the same list, twice": "同一张清单，两份",
+  "side by side, like books": "并排，像书一样",
+  "a treasure hunt": "寻宝游戏",
+  "which one is faster?": "哪个更快？"
  }
 }

@@ -37,5 +37,6 @@
  "Two provers who share quantum entanglement but can't communicate. How much can a verifier check?": "两个共享量子纠缠、却不能通信的证明者。一个验证者能检验多少？",
  "Everything recursively enumerable, the halting problem included: MIP star equals RE.": "所有递归可枚举的东西，包括停机问题：MIP星等于RE。",
  "Last checkpoint. What does zero knowledge mean? And what does SETH predict for orthogonal vectors?": "最后一个检查点。零知识是什么意思？强指数时间假设对正交向量预言了什么？",
- "Whatever the verifier sees, it could have simulated alone. And no algorithm beats n squared by a polynomial factor.": "验证者看到的一切，它自己都能模拟出来。而没有任何算法能以多项式的因子胜过n平方。"
+ "Whatever the verifier sees, it could have simulated alone. And no algorithm beats n squared by a polynomial factor.": "验证者看到的一切，它自己都能模拟出来。而没有任何算法能以多项式的因子胜过n平方。",
+ "You have found the one face hidden in a huge picture of a crowd. I've been looking for an hour, and I don't believe you. <bookmark mark='a'/> If you point to it, you spoil my game. <bookmark mark='b'/> So you take a sheet of cardboard much bigger than the picture, and cut a small hole in it. You slide the picture about behind it, until the face looks out through the hole. <bookmark mark='c'/> Now I know that you found it. And I have learned nothing at all about where it is. <bookmark mark='d'/> So there is such a thing as a proof that gives nothing away. What else can a proof do?": "一张巨大的人群图里藏着一张脸，你找到了。我找了一个小时，我不信你。<bookmark mark='a'/>你要是指给我看，就毁了我的游戏。<bookmark mark='b'/>于是你拿一块比图大得多的纸板，剪一个小洞，把图在后面挪来挪去，直到那张脸从洞里露出来。<bookmark mark='c'/>现在我知道你真的找到了。而它在哪儿，我一点也没学到。<bookmark mark='d'/>原来有一种证明可以什么都不泄露。证明还能做到什么？"
 }

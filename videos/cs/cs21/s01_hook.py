@@ -4,14 +4,32 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, big, grid_table, load, mono, words)
 
 
 class Hook(WatchScene):
     def construct(self):
+        self.find()
         self.search()
         self.title(PART)
+
+    def find(self):
+        with self.voiceover(
+            "You press two keys, type a word, and your computer finds it in a whole library of books. It takes a "
+            "blink. <bookmark mark='a'/> Did it read every letter? <bookmark mark='b'/> It didn't. It skipped "
+            "most of them, and it can still promise that it missed nothing. <bookmark mark='c'/> And that is the "
+            "slow way. With a little work in advance, it can find the word by looking at hardly anything. How can "
+            "you be sure about pages you never read?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("magnifier > bookshelf"), r"one word, in a whole library"),
+                B.Panel(picture("eye > ?"), r"did it read every letter?"),
+                B.Panel(picture("!eye"), r"it skipped most of them"),
+                B.Panel(picture("bookshelf > folder"), r"and there is a faster way still"),
+            ])
+        self.clear_scene()
 
     def search(self):
         d = load("hook")

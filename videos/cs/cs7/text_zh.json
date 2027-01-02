@@ -116,6 +116,10 @@
   "A machine runs more MIPS. \\\\ Is it faster?": "一台机器的 MIPS 更高。\\\\ 它更快吗？",
   "Not necessarily: only time per program counts": "不一定：只有每个程序的时间才算数",
   "Why did the deep pipelines of 2004 lose?": "2004年的深流水线为什么输了？",
-  "Each wrong guess cost more than the clock saved": "每次猜错的代价超过了时钟省下的"
+  "Each wrong guess cost more than the clock saved": "每次猜错的代价超过了时钟省下的",
+  "June 2012: a puzzled programmer": "2012年6月：一位困惑的程序员",
+  "the same numbers, in another order": "同样的数，换个顺序",
+  "six times as fast": "快了六倍",
+  "the answer is in here": "答案在这里面"
  }
 }

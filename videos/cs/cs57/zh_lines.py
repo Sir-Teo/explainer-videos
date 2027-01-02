@@ -18,6 +18,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Imagine a student who learns the answers to last year's exam by heart, every one of them, misprints included.":
+        "想象一个学生，把去年考试的答案全背下来，一个不落，连印错的也背。<bookmark mark='a'/>今年的题目不一样。你会料到这个学生考不及格。<bookmark mark='b'/>很久以来，用模型拟合数据的人学到的是同一条教训。如果你的模型大到能记住一切，它就什么也没学会。<bookmark mark='c'/>今天的大型AI模型，可供记忆的空间远远超出这条规则允许的范围。按老教训，它们应该毫无用处。<bookmark mark='d'/>那么是教训错了吗？这里有一个最小的实验，能看出究竟发生了什么。",
     # ------------------------------------------------------------------ s01_hook
     'f"Here is a puzzle that learning theory had to face.':
         "这里有一个学习理论不得不面对的谜题。<bookmark mark='a'/>我们用一个使用 p 个特征的线性模型，去拟合50个带噪声的样例。特征很少时，模型太简单。随着 p 增大，在新数据上的误差上升，先是缓慢"

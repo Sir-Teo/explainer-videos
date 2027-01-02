@@ -4,14 +4,33 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load
 
 
 class Hook(WatchScene):
     def construct(self):
+        self.coders()
         self.race()
         self.title(PART)
+
+    def coders(self):
+        with self.voiceover(
+            "In the nineteen fifties, people who wrote programs did it in the machine's own numbers, and they "
+            "were proud of it. <bookmark mark='a'/> When a team at IBM said that a machine could write those "
+            "numbers for them, most of them didn't believe it. A machine could never be as clever as a person who "
+            "knew every trick. <bookmark mark='b'/> In 1957 the team delivered. You wrote a formula, and out came "
+            "a program nearly as fast as an expert's. <bookmark mark='c'/> Almost everything you run today was "
+            "written that way. So who would win now?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'01001101', '#4CD98A', 120)), r"programs, written in numbers"),
+                B.Panel(picture("robot_arm > code_page"), r"``a machine could never do it''"),
+                B.Panel(B.row(B.say_(r'$y = a x + b$', '#FFD166', 110), B.arrow(), D.chip(2.4), buff=0.7), r"1957: write a formula instead"),
+                B.Panel(picture("p1 vs laptop"), r"who would win now?"),
+            ])
+        self.clear_scene()
 
     def race(self):
         lp = load("loops")

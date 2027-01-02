@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, DATA, HEAD, PART, YES, hx, load, mono)
 
@@ -15,8 +17,26 @@ def proc_box(name, color, pos, lines):
 
 class Hook(WatchScene):
     def construct(self):
+        self.address()
         self.same()
         self.title(PART)
+
+    def address(self):
+        with self.voiceover(
+            "Two people live at number twelve, High Street. They are both at home, and they have never met. "
+            "<bookmark mark='a'/> There's no mystery. It is the same address, in two different towns. <bookmark "
+            "mark='b'/> Every program on your computer lives like that. Each one thinks it has the whole memory "
+            "to itself, starting from the same street numbers. <bookmark mark='c'/> None of the addresses it uses "
+            "is real. Something translates every single one, billions of times a second, and never mixes them up. "
+            "Let's catch it in the act."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house = house"), r"both are number twelve, High Street"),
+                B.Panel(picture("pin + pin"), r"the same address, in two towns"),
+                B.Panel(picture("browser + controller + calendar"), r"each thinks it lives alone"),
+                B.Panel(picture("code_page > ? > rack_row"), r"who translates the address?"),
+            ])
+        self.clear_scene()
 
     def same(self):
         d = load("sameva")
@@ -66,4 +86,3 @@ class Hook(WatchScene):
             self.play(FadeIn(lines))
         self.wait(0.3)
         self.clear_scene()
-

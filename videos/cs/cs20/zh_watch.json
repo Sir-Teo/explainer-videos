@@ -39,5 +39,6 @@
  "Can primality be decided deterministically in polynomial time?": "素性能在多项式时间内被确定性地判定吗？",
  "Yes, since 2002: Agrawal, Kayal and Saxena. Miller-Rabin is still what everyone runs.": "能，从2002年起：阿格拉瓦尔、卡亚尔和萨克塞纳。大家实际运行的仍然是米勒–拉宾。",
  "Last checkpoint. Why isn't Fermat's test enough? And what does MinHash agreement estimate?": "最后一个检查点。为什么费马测试不够？MinHash相同的频率估计的是什么？",
- "Carmichael numbers fool every coprime base. And the Jaccard similarity of two sets.": "卡迈克尔数能骗过每一个互素的底。而它估计的是两个集合的杰卡德相似度。"
+ "Carmichael numbers fool every coprime base. And the Jaccard similarity of two sets.": "卡迈克尔数能骗过每一个互素的底。而它估计的是两个集合的杰卡德相似度。",
+ "Somebody is going to read you thirty novels, one word at a time, and never repeat a word. At the end they will ask for the twenty commonest words, and how often each one came. <bookmark mark='a'/> The catch is that you may keep only a few pages of notes. There isn't room to write down every word you hear, or even every different one. <bookmark mark='b'/> You have to start forgetting before you know what matters. <bookmark mark='c'/> It sounds impossible. Big websites do something like it all day.": "有人要给你念三十部小说，一次一个词，绝不重复。念完之后，他会问最常见的二十个词，以及每个出现了几次。<bookmark mark='a'/>难处在于，你只能留几页笔记。写不下听到的每个词，连每个不同的词都写不下。<bookmark mark='b'/>你得在知道什么重要之前就开始忘。<bookmark mark='c'/>听起来不可能。可是大网站整天都在做类似的事。"
 }
