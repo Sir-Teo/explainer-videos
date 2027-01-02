@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load, seq_diagram)
 
@@ -11,11 +12,28 @@ from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, gr
 class Txn(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.two_pc()
         self.blocking()
         self.spanner()
         self.hlc()
         self.coordination()
+
+    def way_in(self):
+        with self.voiceover(
+            "At a wedding, two people are each asked a question. If both say yes, the registrar declares them "
+            "married. <bookmark mark='a'/> Now suppose both have said yes, and at that very moment the registrar "
+            "faints. <bookmark mark='b'/> Are they married? They can't say, and they can't just go home. "
+            "<bookmark mark='c'/> They stand there until the registrar wakes up. Computers that must agree on a "
+            "payment get stuck at the same altar."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.3, '#5AC8FA'), B.pic('heart', 1.5), D.person(2.3, '#FFD166'), buff=0.8), r"two questions, two answers"),
+                B.Panel(B.row(B.say_(r'yes', '#4CD98A', 130), B.say_(r'yes', '#4CD98A', 130), B.crossed(D.person(2.3)), buff=1.0), r"the registrar faints"),
+                B.Panel(picture("p1 + p1 = ?"), r"married, or not?"),
+                B.Panel(picture("p2 > hourglass"), r"nobody may leave"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Transactions across machines", r"How do machines commit together?", lit=(1978, 2012), extra=((1978, r"Gray: \ two-phase commit"),
@@ -130,15 +148,17 @@ class Txn(WatchScene):
                              r"\ 1 to 7 ms; \ waiting out the uncertainty makes timestamp order match real time: \ "
                              r"\textbf{external consistency}", 3.8, font_size=17, color=WHITE).move_to([4.8, -2.4, 0])
         with self.voiceover(
-            "Google's Spanner, in 2012, ran transactions across datacenters on several continents and made them "
-            "linearizable, using clocks. <bookmark mark='a'/> Its TrueTime interface does not return a time; it "
-            "returns an interval guaranteed to contain the true time, a few milliseconds wide, kept narrow by GPS "
-            "receivers and atomic clocks in every datacenter. <bookmark mark='b'/> To commit, a coordinator picks "
-            "as timestamp the latest possible current time, and then waits until the earliest possible current time "
-            "has passed it, about two epsilon, before releasing locks and reporting success. <bookmark mark='c'/> "
-            "After that wait, any transaction that starts later in real time is certain to get a larger timestamp, "
-            "so timestamp order is real-time order. The wait overlaps the Paxos round that replicates the commit, "
-            "so with an epsilon of one or four milliseconds it costs nothing; with seven it adds six."
+            
+            
+            "In 2012 Google's Spanner ran transactions across several continents as if there were a single copy. "
+            "It did it with clocks. <bookmark mark='a'/> Ask its clock the time, and it doesn't give you a time. "
+            "It gives you an interval, a few milliseconds wide, and promises that the true time is inside. "
+            "Satellite receivers and atomic clocks in every datacenter keep it narrow. <bookmark mark='b'/> To "
+            "commit, a transaction takes the latest time it could possibly be as its timestamp. Then it waits "
+            "until even the earliest possible time has passed that, before it reports success. <bookmark "
+            "mark='c'/> So any transaction that starts afterwards is sure to get a larger timestamp, and the "
+            "order of the timestamps is the real order. The wait happens while the commit is being copied anyway. "
+            "With an uncertainty of one or four milliseconds it costs nothing extra. With seven, it adds six."
         ) as vo:
             self.play(FadeIn(head), GrowArrow(axis), FadeIn(ticks))
             vo.wait_until("a")
@@ -197,17 +217,17 @@ class Txn(WatchScene):
                              r"that meets a value inside its clock uncertainty", 12.4, font_size=20,
                              color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Most of us do not have atomic clocks in every building. <bookmark mark='a'/> We ran four processes "
-            "whose clocks disagree by up to five milliseconds, sending each other messages that take up to three. "
-            "Stamped with their physical clocks, one message in five appears to arrive before it was sent. "
-            "Lamport's clock never gets causality wrong, but its numbers have nothing to do with time: after ten "
-            "seconds it reads six thousand. <bookmark mark='b'/> Sandeep Kulkarni and his colleagues combined the "
-            "two in 2014. A hybrid logical clock keeps the largest physical time it has heard of, from its own "
-            "clock or from any message, plus a small counter to break ties. <bookmark mark='c'/> It never gets "
-            "causality wrong, it never strays from true time by more than the clocks' own disagreement, and the "
-            "counter stayed below eight. CockroachDB and MongoDB stamp their transactions this way. Without "
-            "Spanner's guaranteed bound they cannot simply wait it out, so a read that meets a value within its "
-            "clock uncertainty restarts at a later timestamp instead."
+            
+            "Most of us don't have an atomic clock in every building. <bookmark mark='a'/> We ran four processes "
+            "whose clocks disagree by up to five milliseconds, with messages that take up to three. Going by "
+            "those clocks, one message in five seems to arrive before it was sent. Lamport's clock never makes "
+            "that mistake, but its numbers say nothing about the time: after ten seconds it reads six thousand. "
+            "<bookmark mark='b'/> In 2014 Sandeep Kulkarni and his colleagues combined the two, in a hybrid "
+            "logical clock. It keeps the latest time it has heard of, from its own clock or from any message, and "
+            "a small counter to break ties. <bookmark mark='c'/> It never gets cause and effect wrong, and it "
+            "never strays further from the true time than the clocks themselves. In our run the counter stayed "
+            "below eight. CockroachDB and MongoDB stamp their transactions this way. They can't wait out the "
+            "doubt as Spanner does, so a read that meets a value inside it starts again with a later timestamp."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

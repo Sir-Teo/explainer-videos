@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load, mono,
                                    tag_box)
@@ -48,11 +51,28 @@ def bitrow(bits: str, color, size=26, first=None):
 class Wire(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.doubles()
         self.varint()
         self.tags()
         self.zigzag()
         self.compare()
+
+    def way_in(self):
+        with self.voiceover(
+            "A telegram used to be charged by the word. So nobody wrote: I shall be arriving on the six o'clock "
+            "train on Saturday. <bookmark mark='a'/> They wrote: arriving Saturday six. <bookmark mark='b'/> "
+            "Merchants kept a code book, where one odd word stood for a whole sentence. <bookmark mark='c'/> It "
+            "was cheap, and it was nonsense without the same book. Computers strike that bargain millions of "
+            "times a second."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("quill > coin*6"), r"every word costs money"),
+                B.Panel(B.say_(r'arriving Saturday six', '#4CD98A', 96), r"say it in three words"),
+                B.Panel(B.row(D.book(2.4), B.arrow(), B.say_(r'one word', '#FFD166', 90), B.say_('=', '#9AA4B2', 90), picture('newspaper').scale_to_fit_height(2.0), buff=0.5), r"one word for a whole sentence"),
+                B.Panel(B.row(B.pic('envelope', 1.8), B.say_('?', '#FF7A7A', 170), buff=0.8), r"no book, no meaning"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Bytes on the wire", r"What does a message look like as bytes?", lit=(2006, 2008), extra=((2006, r"JSON: \ RFC 4627"),
@@ -104,14 +124,15 @@ class Wire(WatchScene):
                           color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Start with the most common format of all. JSON writes numbers as decimal text and says nothing "
-            "about precision, but JavaScript reads every number as a double, Part 4's sixty-four-bit float, with"
-            " fifty-three significant bits. <bookmark mark='a'/> Up to two to the fifty-three, every integer is "
-            "exact; above it, doubles are two apart. <bookmark mark='b'/> So two to the fifty-three plus one "
-            "arrives as two to the fifty-three: it lies halfway, and rounds to the even neighbour. <bookmark "
-            "mark='c'/> A nineteen-digit id is worse. Near a billion billion, doubles are two hundred and fifty-"
-            "six apart, and the last digits change. <bookmark mark='d'/> So APIs send large ids as strings, and "
-            "the JSON standard warns that larger integers may not survive."
+            
+            "Start with the most common format, JSON. It writes numbers as ordinary decimal digits, and doesn't "
+            "say how exact they must be. But JavaScript reads every number as a double, Part 4's sixty-four-bit "
+            "float, which has room for fifty-three significant bits. <bookmark mark='a'/> Up to two to the "
+            "fifty-three, every whole number fits. Above it, only every second one does. <bookmark mark='b'/> So "
+            "two to the fifty-three plus one comes out as two to the fifty-three. <bookmark mark='c'/> A "
+            "nineteen-digit id is worse. Up there doubles are two hundred and fifty-six apart, and the last "
+            "digits change. <bookmark mark='d'/> That's why APIs send long ids as text. The JSON standard itself "
+            "warns that large integers may not survive."
         ) as vo:
             self.play(FadeIn(head), Create(line), FadeIn(notes[0]))
             vo.wait_until("a")
@@ -246,14 +267,15 @@ class Wire(WatchScene):
         for r in range(1, len(rows) + 1):
             tab.cells[r][3].set_color(YES if by[keys[r - 1]][2] else NO)
         with self.voiceover(
-            "A message is a sequence of fields, and each field begins with a tag. <bookmark mark='a'/> The tag is "
-            "the field number shifted left by three bits, combined with a wire type: zero for a varint, one and "
-            "five for eight and four fixed bytes, two for anything with a length. <bookmark mark='b'/> So field "
-            "one holding a varint has the tag zero eight, and the message a equals a hundred and fifty is zero "
-            "eight, nine six, zero one. <bookmark mark='c'/> A string is wire type two: field two gives the tag one "
-            "two, then the length, seven, then the seven bytes of the word testing. <bookmark mark='d'/> Nested "
-            "messages and packed lists are length-delimited too. Our encoder reproduces every example in the "
-            "guide, byte for byte."
+            
+            "A message is a row of fields, and each one starts with a tag. <bookmark mark='a'/> The tag holds the "
+            "field's number, shifted left by three bits, and a wire type that says what comes next: zero for a "
+            "varint, one and five for eight and four fixed bytes, two for anything that gives its own length. "
+            "<bookmark mark='b'/> So field one with a varint starts zero eight, and the whole message a equals a "
+            "hundred and fifty is zero eight, nine six, zero one. <bookmark mark='c'/> The word testing in field "
+            "two is one two, then its length, seven, then seven letters. <bookmark mark='d'/> Nested messages and "
+            "packed lists give their length too. Our encoder matches every example in Google's guide, byte for "
+            "byte."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

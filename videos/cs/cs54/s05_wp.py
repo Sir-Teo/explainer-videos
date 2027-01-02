@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import re
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, code_block, grid_table, load,
                                    mono)
@@ -39,11 +41,28 @@ def short_name(name: str) -> str:
 class Wp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.definition()
         self.rules()
         self.vcgen()
         self.blast()
         self.table()
+
+    def way_in(self):
+        with self.voiceover(
+            "School starts at half past eight. The bus takes twenty minutes, the walk to the stop five, and "
+            "breakfast fifteen. When must you get up? <bookmark mark='a'/> Start at the school door, and take "
+            "things away. <bookmark mark='b'/> Ten past eight for the bus. Five past at the front door. Ten to "
+            "eight for breakfast. <bookmark mark='c'/> That's the latest time that still works. Begin at the "
+            "goal, and walk backwards."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bed > bus > schoolhouse"), r"when must you get up?"),
+                B.Panel(picture("schoolhouse > ?"), r"start at the school door"),
+                B.Panel(B.row(B.note_(r'8:10', '#FFD166', 84), B.note_(r'8:05', '#5AC8FA', 84), B.note_(r'7:50', '#4CD98A', 84), buff=0.6), r"take things away, one by one"),
+                B.Panel(picture("clock > seal"), r"the latest that still works"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Weakest preconditions, \ checked by SAT", r"Can a machine do the bookkeeping?", lit=(1975, 2008), extra=((1975, r"Dijkstra: \ guarded commands"),
@@ -140,13 +159,13 @@ class Wp(WatchScene):
             f.next_to(t, RIGHT, buff=0.35)
         start = code_block(listing_lines(g["listing"][:3]), size=17).to_corner(DR, buff=0.4)
         with self.voiceover(
-            "The rules become equations. <bookmark mark='a'/> Assignment is substitution. A sequence takes the "
-            "second statement first, then the first. A conditional splits on its test. An assertion adds a "
-            "conjunct, and havoc, an unknown value, means the condition must hold for every value. <bookmark "
-            "mark='b'/> Here is our tool on the start of Gauss's loop. The loop contributes its invariant. "
-            "<bookmark mark='c'/> Pushing it up through s gets zero writes zero for s; through i gets zero, zero "
-            "for i. <bookmark mark='d'/> What remains must follow from the precondition, n at least zero. That "
-            "implication is the first verification condition, and it is plainly true."
+            
+            "Each rule becomes a small calculation. <bookmark mark='a'/> For an assignment, substitute. For two "
+            "statements, do the second first. For an if, do both branches. An assertion adds one more demand, and "
+            "an unknown value means it has to hold for every value. <bookmark mark='b'/> Here's our tool at the "
+            "start of Gauss's loop, where the loop asks for its invariant. <bookmark mark='c'/> Go up past s gets "
+            "zero, and write zero for s. Go past i gets zero, and write zero for i. <bookmark mark='d'/> What's "
+            "left has to follow from n being at least zero, and it plainly does. That's the first condition done."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -268,14 +287,16 @@ class Wp(WatchScene):
                       rf"{sw['conflicts']:,} conflicts, \ {sw['seconds']:.2f} s: \ UNSAT, \ so valid for every 16-bit "
                       rf"$x$, $y$", font_size=21, color=YES).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "How does a SAT solver judge a statement about integers? <bookmark mark='a'/> A formula is valid "
-            "exactly when its negation has no satisfying assignment. So we negate it, and translate. <bookmark "
-            "mark='b'/> Each sixteen-bit integer becomes sixteen Boolean variables, and addition becomes a chain "
-            "of full adders passing carries along, the circuit of Part 4. <bookmark mark='c'/> Every gate becomes"
-            " a new variable and a few clauses; for an and gate, three. <bookmark mark='d'/> For the swap, the "
-            "result is four hundred and twenty-five variables and one thousand two hundred and thirty-nine "
-            "clauses. Our CDCL solver from Part 26 shows them unsatisfiable in a fraction of a second, so "
-            "the swap is right for every pair of sixteen-bit values."
+            
+            
+            "How can a SAT solver judge a claim about whole numbers? <bookmark mark='a'/> Turn it round. The "
+            "claim is always true exactly when its opposite never is. So look for a case where it fails. "
+            "<bookmark mark='b'/> Each number becomes sixteen yes-or-no variables. Adding becomes a chain of "
+            "little adders that pass the carry along. <bookmark mark='c'/> Every gate becomes one new variable "
+            "and a few clauses. An and gate takes three. <bookmark mark='d'/> The swap makes four hundred and "
+            "twenty-five variables and one thousand two hundred and thirty-nine clauses. In a fraction of a "
+            "second, our solver shows there's no such case. So the swap is right for every pair of sixteen-bit "
+            "values."
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes[0]), FadeIn(btxt[0]))
             vo.wait_until("a")

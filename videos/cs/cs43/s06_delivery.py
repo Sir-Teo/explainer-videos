@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import seq_diagram
 from videos.cs.cs43.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load, mono
@@ -37,12 +38,28 @@ def seq(events, font=17, **kw):
 class Delivery(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.promises()
         self.counts()
         self.explore()
         self.counterexample()
         self.theorem()
         self.keys()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two flatmates share a dog. One feeds it at seven. The other comes home at eight, and the dog swears "
+            "it has never been fed in its life. <bookmark mark='a'/> Feed it again, and you have a fat dog. "
+            "<bookmark mark='b'/> Leave it, and perhaps it really is hungry. <bookmark mark='c'/> Then somebody "
+            "hangs a note on the fridge: fed, Tuesday. That note is one of the best tricks in computing."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2, '#5AC8FA'), B.pic('dog', 1.8), D.person(2.2, '#FFD166'), buff=0.7), r"has anybody fed the dog?"),
+                B.Panel(B.row(B.pic('dog', 2.1), B.say_(r'2 dinners', '#FF7A7A', 90), buff=0.7), r"twice: a fat dog"),
+                B.Panel(picture("dog + ?"), r"never: a hungry one"),
+                B.Panel(B.row(pix.box('fed, Tuesday', '#4CD98A', 72, w=5.0, h=1.5), B.pic('seal', 1.7), buff=0.6), r"a note settles it"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"At most, \ at least, \ exactly once", r"How many times did that message happen?", lit=(1978, 2017), extra=((1978, r"Gray: \ the two generals"),
@@ -200,14 +217,15 @@ class Delivery(WatchScene):
         rx = label(r"each extra increment: \ " + r", \ ".join(rf"$\times {x:.0f}$" for x in ratios), font_size=19,
                    color=HEAD).next_to(cx, DOWN, buff=0.2)
         with self.voiceover(
-            "A simulation samples executions; a model checker visits all of them. <bookmark mark='a'/> Our model: two "
-            "increments, each sent up to three times until acknowledged, over a network that may drop any message "
-            "or acknowledgement, duplicate one, and deliver in any order. A breadth-first search visits every "
-            "reachable state. <bookmark mark='b'/> With deduplication there are four thousand three hundred and "
-            "nineteen, and in none does the counter exceed two; whenever both increments were acknowledged, it is "
-            "exactly two. <bookmark mark='c'/> Without deduplication there are nine thousand five hundred and "
-            "seventy-nine, and a violation six steps from the start. <bookmark mark='d'/> The catch is size: each "
-            "extra increment multiplies the states about twenty-fold."
+            
+            "A simulation tries some of the things that can happen. A model checker tries all of them. <bookmark "
+            "mark='a'/> Ours has two increments, each sent up to three times until it's acknowledged. The network "
+            "may drop anything, duplicate one message, and deliver in any order. <bookmark mark='b'/> With "
+            "deduplication there are four thousand three hundred and nineteen possible states. In none does the "
+            "counter go past two, and whenever both increments were acknowledged, it's exactly two. <bookmark "
+            "mark='c'/> Without it there are nine thousand five hundred and seventy-nine, and the count goes "
+            "wrong six steps from the start. <bookmark mark='d'/> The catch is size. Every extra increment "
+            "multiplies the states about twenty-fold."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -285,15 +303,15 @@ class Delivery(WatchScene):
 
     def theorem(self):
         with self.voiceover(
-            "A model checker covers one small case; a proof covers them all. <bookmark mark='a'/> Suppose the sender "
-            "resends each message until it is acknowledged, the receiver acknowledges every copy but applies each "
-            "identifier at most once, and the network is fair: a message sent infinitely often is eventually "
-            "delivered. Then every message is applied exactly once. <bookmark mark='b'/> Never twice: an "
-            "identifier is applied only if it is not yet in the receiver's set, and joins the set in the same "
-            "step. <bookmark mark='c'/> Never zero: an acknowledgement is sent only after a copy arrived, so an "
-            "acknowledged message was applied, and an unacknowledged one is resent until fairness delivers it. "
-            "<bookmark mark='d'/> And with fair acknowledgements, the sender stops. <bookmark mark='e'/> Our "
-            "bounded model checked the conditional form instead."
+            
+            "That covers one small case. A proof covers them all. <bookmark mark='a'/> Suppose the sender repeats "
+            "each message until it's acknowledged. The receiver acknowledges every copy, but acts on each "
+            "identifier only once. And the network is fair: keep sending, and sooner or later something gets "
+            "through. Then every message takes effect exactly once. <bookmark mark='b'/> Never twice, because the "
+            "identifier goes on the list in the same step as the change. <bookmark mark='c'/> Never zero times, "
+            "because there's no acknowledgement until a copy has arrived, and until then the sender keeps trying. "
+            "<bookmark mark='d'/> And since acknowledgements get through in the end too, the sender stops. "
+            "<bookmark mark='e'/> Our bounded model checked the conditional form instead."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.pair(D.book(1.8), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"a proof covers every case"),

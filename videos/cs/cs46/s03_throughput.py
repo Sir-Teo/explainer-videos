@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.compute import load as load34
 from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, module_box
@@ -22,11 +25,27 @@ def tex_time(s: float) -> str:
 class Throughput(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.budget()
         self.sequential()
         self.batching()
         self.zerocopy()
         self.pagecache()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a thousand letters to post, and the postbox is at the end of the road. <bookmark mark='a'/> "
+            "You could take them one at a time: a thousand walks. <bookmark mark='b'/> Or you could put them all "
+            "in one sack and walk once. The walk is exactly as long either way. <bookmark mark='c'/> A computer "
+            "with millions of messages to pass on every second has the same choice."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope*9"), r"a thousand letters"),
+                B.Panel(B.row(B.pic('envelope', 1.7), B.arrow(4.5), D.house(2.2), buff=0.5), r"a thousand walks"),
+                B.Panel(picture("sack > house"), r"or one walk, one sack"),
+                B.Panel(picture("envelope*9 > gauge_face"), r"how few trips can you make?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Moving a gigabyte a second", r"Why is a log on disk so fast?", lit=(2011, 2014), extra=((2011, r"Kafka: \ batches and \texttt{sendfile}"),
@@ -67,12 +86,13 @@ class Throughput(WatchScene):
                              r"system call of its own", 12.4, font_size=22, color=HEAD).to_edge(DOWN, buff=0.75)
         scale = note(r"log scale", font_size=16).next_to(axis, RIGHT, buff=0.15).shift(DOWN * 0.1)
         with self.voiceover(
-            "Why a gigabyte a second? <bookmark mark='a'/> It is roughly what a ten-gigabit network link carries. In "
-            "the Kafka paper's experiments a message was two hundred bytes, so a gigabyte a second means five million"
-            " messages, two hundred nanoseconds each. <bookmark mark='b'/> Set that budget beside Part 34's storage "
-            "model: one random read from flash costs four hundred budgets, and one from a spinning disk sixty-five "
-            "thousand. <bookmark mark='c'/> So no single message may wait for anything: not a seek, not a round trip,"
-            " not even a system call of its own. Everything that follows pays for many messages at once."
+            
+            "Why a gigabyte a second? <bookmark mark='a'/> It's roughly what a ten-gigabit network link carries. "
+            "In the Kafka paper a message was two hundred bytes, so that's five million messages a second, or two "
+            "hundred nanoseconds each. <bookmark mark='b'/> Against that budget, one random read from flash costs "
+            "four hundred messages' worth of time. From a spinning disk, sixty-five thousand. <bookmark "
+            "mark='c'/> So no message may wait for anything of its own: not a seek, not a round trip, not even a "
+            "system call."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -123,13 +143,13 @@ class Throughput(WatchScene):
                           rf"is about a seventh of the target", 12.4, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The first answer is Part 34's rule: write in long runs. <bookmark mark='a'/> A log does nothing else. "
-            "The producer only appends, and each consumer only reads forward from its offset, so the disk sees long "
-            "sequential runs, and the kernel's read-ahead fetches pages before anyone asks for them. "
-            "<bookmark mark='b'/> On Part 34's model disk that is a hundred and fifty megabytes a second, against a "
-            "third of one. <bookmark mark='c'/> There is no index to maintain either, so an append costs the same "
-            "with a week of data as with none. And partitions on different disks and brokers add their bandwidth "
-            "together: seven such disks make a gigabyte a second."
+            
+            "The first answer is to write in long runs. <bookmark mark='a'/> A log does nothing else. The "
+            "producer only adds to the end, and each reader only moves forward, so the kernel can fetch pages "
+            "before anyone asks for them. <bookmark mark='b'/> On our model disk that gives a hundred and fifty "
+            "megabytes a second. Jumping about gives a third of one. <bookmark mark='c'/> And with no index to "
+            "maintain, adding a record costs the same after a week as on the first day. Put partitions on "
+            "different disks, and the speeds add up. Seven such disks make a gigabyte a second."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells))
             vo.wait_until("a")
@@ -176,13 +196,13 @@ class Throughput(WatchScene):
                           r"compress far better together than apart", 6.0, font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([2.85, -1.45, 0])
         with self.voiceover(
-            "The second answer: never send one message alone. <bookmark mark='a'/> The producer collects messages for"
-            " a partition into a batch and sends the batch in one request. The broker appends it exactly as it "
-            "arrived, and consumers fetch it the same way. <bookmark mark='b'/> Every request has a fixed overhead, "
-            "and a batch divides it among all its messages. In the Kafka paper, one producer sent fifty thousand "
-            "messages a second one at a time, and four hundred thousand in batches of fifty. <bookmark mark='c'/> The"
-            " price is a few milliseconds of latency while a batch fills. And a batch compresses far better than "
-            "single messages, because neighbouring records repeat each other's fields."
+            
+            "The second answer: never send one message alone. <bookmark mark='a'/> The producer fills a batch for "
+            "each partition, and sends it in one request. The broker stores it exactly as it came, and readers "
+            "fetch it the same way. <bookmark mark='b'/> Every request has a fixed cost, and a batch shares it "
+            "out. In the Kafka paper, one producer sent fifty thousand messages a second one at a time, and four "
+            "hundred thousand in batches of fifty. <bookmark mark='c'/> The price is a few milliseconds while a "
+            "batch fills. And a batch compresses far better, because neighbouring records repeat each other."
         ) as vo:
             self.play(FadeIn(head), FadeIn(prod), Create(buf), FadeIn(buf_l), FadeIn(brok))
             vo.wait_until("a")
@@ -235,13 +255,14 @@ class Throughput(WatchScene):
                           r"\ (TLS) \ gives it up", 12.4, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The third answer is to stop touching the bytes. <bookmark mark='a'/> Served the obvious way, data is "
-            "copied from disk into the kernel's page cache, then into the program's buffer, back into the kernel's "
-            "socket buffer, and out to the network card: four copies and two system calls, as the Kafka paper counts "
-            "them. <bookmark mark='b'/> The sendfile call asks the kernel to pass the file's pages straight to a "
-            "socket, and the middle two copies, and one system call, disappear. <bookmark mark='c'/> This works only "
-            "because the broker never looks inside a message: the bytes on disk are the bytes the producer sent and "
-            "the consumer receives. Encrypting in the program, as TLS does, gives zero-copy up."
+            
+            "The third answer is to stop touching the bytes. <bookmark mark='a'/> The obvious way copies them "
+            "again and again: from disk into the kernel's page cache, into the program, back into the kernel, and "
+            "out to the network card. That's four copies and two system calls, as the Kafka paper counts them. "
+            "<bookmark mark='b'/> One call, sendfile, tells the kernel to pass the file straight to the network. "
+            "The two middle copies go, and so does one system call. <bookmark mark='c'/> It works only because "
+            "the broker never looks inside a message. What is on disk is exactly what was sent, and exactly what "
+            "will be read. If the program has to encrypt, as TLS does, zero-copy is lost."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(b) for b in boxes.values()], Create(sep), FadeIn(sides))
             vo.wait_until("a")
@@ -287,14 +308,15 @@ class Throughput(WatchScene):
                           r"\ by default the broker leaves flushing to the kernel", 12.4, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(disk, DOWN, buff=1.55).set_x(0)
         with self.voiceover(
-            "The last answer is to let the operating system do the caching. <bookmark mark='a'/> Kafka writes every "
-            "batch to the file system and keeps no cache of its own. The kernel's page cache holds the recent tail, "
-            "so a consumer that keeps up reads from memory, and the disk is never asked. <bookmark mark='b'/> A "
-            "consumer replaying yesterday reads from disk, but sequentially. There is no second copy in the program's"
-            " heap, no garbage collector sweeping millions of messages, and the cache stays warm when the broker "
-            "restarts. <bookmark mark='c'/> Durability comes from the replicas of chapter one, not from forcing each "
-            "write to disk. Together, these choices let Jay Kreps report in 2014 two million writes a second on three"
-            " ordinary machines."
+            
+            "The last answer is to let the operating system remember things. <bookmark mark='a'/> Kafka writes "
+            "every batch to a file, and keeps no cache of its own. The kernel already holds recent pages in "
+            "memory, so a reader that keeps up never troubles the disk. <bookmark mark='b'/> A reader going back "
+            "over yesterday does use the disk, but in one long run. Nothing is stored twice, there's no garbage "
+            "collector combing through millions of messages, and the cache is still warm when the broker "
+            "restarts. <bookmark mark='c'/> What keeps the data safe is the copies on other machines, not forcing "
+            "each write to disk. Put together, this let Jay Kreps report two million writes a second in 2014, on "
+            "three ordinary machines."
         ) as vo:
             self.play(FadeIn(head), FadeIn(disk), FadeIn(ldisk))
             vo.wait_until("a")

@@ -4,6 +4,9 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load
 
@@ -21,11 +24,27 @@ def view(p, az=0.0, el=15.0):
 class Transforms(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.linear()
         self.homogeneous()
         self.order()
         self.gimbal()
         self.quaternions()
+
+    def way_in(self):
+        with self.voiceover(
+            "You turn your head in a game, and the whole world swings round. <bookmark mark='a'/> That's millions "
+            "of points, and each has to be in its new place before you blink. <bookmark mark='b'/> You'd think it "
+            "takes millions of instructions. <bookmark mark='c'/> It takes sixteen numbers, the same for every "
+            "point. They can turn a thing, stretch it, and carry it across the room."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("eye > repeat"), r"turn your head: everything turns"),
+                B.Panel(picture("dots_motion"), r"millions of points move"),
+                B.Panel(picture("code_page*9 > ?"), r"a million instructions?"),
+                B.Panel(pix.grid([[1,0,0,1],[0,1,0,1],[0,0,1,1],[0,0,0,1]], side=0.75), r"just sixteen numbers"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Transforms and rotations", r"How does one matrix move a whole scene?", lit=(1827, 1843, 1985), extra=((1827, r"M\"obius: \ homogeneous coordinates"),
@@ -230,13 +249,13 @@ class Transforms(WatchScene):
                            r"direction of turning is simply missing", 6.0, font_size=19, color=GREY_A).next_to(
             form, DOWN, buff=0.3)
         with self.voiceover(
-            "Rotations in three dimensions are usually described by three angles: yaw, pitch and roll. "
-            "<bookmark mark='a'/> Watch the roll axis as the pitch rises. At ninety degrees it lies along the yaw "
-            "axis: yaw and roll now spin about the same line, and one way of turning is gone. This is gimbal lock. "
-            "<bookmark mark='b'/> Our transform module measures it: the singular values of the map from angle "
-            "rates to spin are one, and the square roots of one plus and one minus the sine of the pitch. "
-            "<bookmark mark='c'/> At eighty-nine degrees the smallest is about one hundredth; at ninety, zero, "
-            "and the rank falls to two."
+            
+            "A turn in space is usually given by three angles: yaw, pitch and roll. <bookmark mark='a'/> Watch "
+            "the roll axis as the nose comes up. At ninety degrees it lies along the yaw axis. Two of the three "
+            "turns are now the same turn, and one way of moving is gone. That's gimbal lock. <bookmark mark='b'/> "
+            "You can measure it. For small turns, three numbers say how freely the thing can spin: one, and the "
+            "square roots of one plus and one minus the sine of the pitch. <bookmark mark='c'/> At eighty-nine "
+            "degrees the smallest is about one hundredth. At ninety it's zero."
         ) as vo:
             self.play(FadeIn(head), FadeIn(eq), GrowArrow(yaw_ax), FadeIn(yl), FadeIn(side))
             self.add(roll_ax, rl, readout)

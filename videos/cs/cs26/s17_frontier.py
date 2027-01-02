@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, bar_chart, fit_right, grid_table,
                                    load)
@@ -12,10 +13,26 @@ from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, bar
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.formulas()
         self.lower()
         self.meta()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "You can fold a paper boat in ten folds. Could it be done in nine? You try all afternoon and fail, "
+            "<bookmark mark='a'/> but maybe you just missed the trick. <bookmark mark='b'/> To prove it, you'd "
+            "have to rule out every boat that anyone could ever fold. <bookmark mark='c'/> That's what it takes "
+            "to show that a job is hard. How much have we managed to rule out?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.sailboat(2.4),B.say_(r"10","#4ADE80",130),B.arrow(),B.say_(r"9?","#FF7A7A",130),buff=0.7), r"ten folds, or nine?"),
+                B.Panel(picture("person > ?"), r"or did you miss a trick?"),
+                B.Panel(B.row(*[B.crossed(D.sailboat(1.5)) for _ in range(5)],buff=0.4), r"rule out every boat"),
+                B.Panel(picture("barrier > ?"), r"how much is ruled out?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ complexity about complexity", r"How hard is it to tell how hard a "
@@ -46,7 +63,16 @@ class Frontier(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(ch, RIGHT, buff=0.7).align_to(ch, UP)
         fit_right(notes)
         with self.voiceover(
-            "Measure complexity itself on a finite example. <bookmark mark='a'/> Enumerate all two hundred and fifty-six three-input Boolean functions using binary AND-OR formulas. Count literal leaves, allow negations only on inputs, and do not provide free constants. <bookmark mark='b'/> We retain a minimum-size formula for every truth table and check all trees and the complete dynamic-programming closure. Majority needs five leaves; parity and its complement need ten, the maximum in this experiment. <bookmark mark='c'/> Khrapchenko's general quadratic lower bound for parity matches that value at three inputs only as a lower bound of nine, not an exact answer. <bookmark mark='d'/> Counting shows that almost all functions require exponentially large circuits, but a circuit is not a fan-out-one formula and the precise size measure matters. <bookmark mark='e'/> Proving superlinear general circuit lower bounds for suitable explicitly computable families remains difficult. Our finite enumeration is a complete small calculation, not a solution to that asymptotic question."
+            
+            
+            "For tiny jobs we can rule out everything. <bookmark mark='a'/> Take three inputs, each true or "
+            "false. There are two hundred and fifty-six possible tables of answers. For every one, we looked for "
+            "the smallest formula made of ands and ors. <bookmark mark='b'/> Does the majority say yes? That "
+            "takes five leaves. Is the number of yeses odd? That takes ten, and nothing is worse. <bookmark "
+            "mark='c'/> A famous general theorem promises at least nine for that one, so here it comes close. "
+            "<bookmark mark='d'/> For large inputs, counting shows that almost every table needs an enormous "
+            "circuit. <bookmark mark='e'/> But try to name one. For problems we can actually describe, nobody has "
+            "proved that they need more than a few times n gates."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -73,7 +99,13 @@ class Frontier(WatchScene):
             label('2016: particular occurrence-obstruction strategies ruled out; the broader GCT programme continues', font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.15).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Compare results only within their circuit models. <bookmark mark='a'/> Li and Yang's 2022 result supplies a dated example of a three point one n minus lower-order gate bound in the B-two basis, where every two-input Boolean gate is permitted. We are not presenting it as a verified current-record survey. Formula and constant-depth lower bounds use different restrictions and size conventions. <bookmark mark='b'/> A superpolynomial circuit lower bound for SAT would imply NP is not contained in P over poly, which is stronger than P differs from NP. Such a circuit bound is a sufficient route, not a necessary equivalence. <bookmark mark='c'/> Geometric complexity theory studies related algebraic lower bounds. The negative occurrence-obstruction results rule out a particular proposed strategy in specified settings, not the entire programme."
+            
+            "Here's the state of play. <bookmark mark='a'/> In 2022 Jiatu Li and Tianqi Yang proved that one "
+            "particular function needs about three point one n gates, when every two-input gate is allowed. We'd "
+            "like to see exponentials. Other kinds of circuit have their own records. <bookmark mark='b'/> To "
+            "separate P from NP this way, you'd have to show that SAT needs more than any polynomial. <bookmark "
+            "mark='c'/> One bold plan goes through the geometry and algebra of symmetry. In 2016 one version of "
+            "it was shown not to work. The rest of the plan goes on."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -103,7 +135,17 @@ class Frontier(WatchScene):
                   font_size=22, color=LAM),
         ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
-            "Meta-complexity asks how hard it is to recognize complexity. <bookmark mark='a'/> Minimum circuit size takes a FULL truth table and a size threshold. A candidate circuit can be checked on every input in time polynomial in that table length, so the decision problem is in NP. <bookmark mark='b'/> Standard deterministic NP-completeness remains a separate question. <bookmark mark='c'/> Hirahara's 2022 partial-truth-table result proves NP-hardness under RANDOMIZED polynomial-time reductions. It does not establish the unqualified deterministic completeness claim. <bookmark mark='d'/> Liu and Pass relate one-way functions to mild average-case hardness of exact time-bounded Kolmogorov complexity on uniformly random strings, for appropriate polynomial time bounds at least one plus epsilon times the string length. <bookmark mark='e'/> The time bound, uniform distribution and error requirement are essential; this is not an equivalence with public-key encryption. <bookmark mark='f'/> These results connect the difficulty of recognizing short descriptions to computational cryptography, while leaving the stated qualifications intact."
+            
+            
+            "Here's a question that looks at itself. How hard is it to tell how hard something is? <bookmark "
+            "mark='a'/> You get a full table of answers and a size. Is there a circuit that small? If somebody "
+            "shows you one, you can check it, so it's in NP. <bookmark mark='b'/> Is it NP-complete? That's been "
+            "open for decades. <bookmark mark='c'/> In 2022 Shuichi Hirahara came close: with some entries of the "
+            "table left blank, and with reductions that toss coins, it's NP-hard. <bookmark mark='d'/> And "
+            "there's a link to secrets. Yanyi Liu and Rafael Pass took another question: how short is the "
+            "shortest program that prints this string within a time limit? It's hard for random strings exactly "
+            "when some things are easy to do and hard to undo. <bookmark mark='e'/> The time limit matters there. "
+            "<bookmark mark='f'/> So recognizing simplicity and keeping secrets are close relatives."
         ) as vo:
             self.play(FadeIn(head))
             for mk, ln in zip("abcdef", lines):
@@ -126,7 +168,15 @@ class Frontier(WatchScene):
         def circuit():
             return pix.tree(("$\\vee$", ("$\\wedge$", "$x$", "$y$"), ("$\\wedge$", "$y$", "$z$")), dx=1.0, dy=1.05, color=LAM, r=0.4, size=46)
         with self.voiceover(
-            "Six directions remain. <bookmark mark='a'/> P versus NP, NP versus coNP, P versus PSPACE and L versus P. <bookmark mark='b'/> The deterministic many-one hardness of ordinary minimum circuit size. <bookmark mark='c'/> Classical polynomial-time algorithms for factoring search and graph isomorphism. <bookmark mark='d'/> Rigorous numerical characterization of the random three-SAT threshold, beyond the existence and computability reported in 2026 preprints, and distinguished from a finite fifty-percent crossing. <bookmark mark='e'/> Further time-space simulation improvements, with the model and quantifiers specified. <bookmark mark='f'/> General circuit lower bounds for suitable families in P or NP: improving a linear coefficient, such as five n, is different from proving a superlinear bound such as n log n. <bookmark mark='g'/> The starred exercise studies finite random-SAT samples with uncertainty. It does not ask you to claim an asymptotic theorem from a small fit."
+            
+            "So what's left to do? Plenty. <bookmark mark='a'/> P and NP. NP and coNP. P and polynomial memory. L "
+            "and P. Nobody can separate a single one of these pairs. <bookmark mark='b'/> Is finding the smallest "
+            "circuit NP-complete? <bookmark mark='c'/> Is there a fast method for factoring, or for telling "
+            "whether two networks are the same? <bookmark mark='d'/> Where exactly does random three-SAT fall off "
+            "the cliff? <bookmark mark='e'/> Could a long computation run in even less memory? <bookmark "
+            "mark='f'/> Can anyone prove that a problem in NP needs more than a fixed multiple of n gates? Going "
+            "from four n to five n would be news. N log n would be a revolution. <bookmark mark='g'/> And there's "
+            "one for you in the exercises, with random formulas and honest error bars."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"six directions", HEAD),

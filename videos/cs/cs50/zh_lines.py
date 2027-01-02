@@ -23,6 +23,198 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "It's seven in the morning. Are you awake? calls a voice up the stairs. Yes! comes the answer, clear and cheerful.":
+        "早上七点。有人朝楼上喊：醒了吗？醒了！回答又响亮又快活。<bookmark mark='a'/>说这话的人已经又睡着了。<bookmark mark='b'/>问题问了，答案也对，可没有人起床。<bookmark mark='c'/>当父母的都知道该怎么办。别问。听脚步声。",
+    # ------------------------------------------------------------------ the opening
+    "Before a new car goes on sale, its makers drive it into a wall. They do it again with a seat belt, and again with an airbag.":
+        "新车上市之前，厂家会让它撞墙。系上安全带再撞一次，装上气囊又撞一次。<bookmark mark='a'/>同样的车，同样的墙，同样的速度。<bookmark mark='b'/>变的只有保护措施，所以他们知道每一样值多少。<bookmark mark='c'/>我们有一个小服务，还有三种运行它的办法。墙来了。",
+    # ------------------------------------------------------------------ the opening
+    "One Tuesday morning the fire bell rings, and the whole school walks out into the yard. There's no fire.":
+        "一个星期二的早上，火警铃响了，全校走到操场上。并没有着火。<bookmark mark='a'/>但校长发现后门从春天起就一直锁着。<bookmark mark='b'/>大家都嫌麻烦，天还下着雨。<bookmark mark='c'/>可他们是在没人受伤的一天知道门的事的。你敢对一家公司的计算机也来这么一下吗？",
+    # ------------------------------------------------------------------ the opening
+    "A pan of oil catches fire on the stove. Nobody asks whose idea it was to make chips.":
+        "灶上的一锅油着火了。没人会问炸薯条是谁的主意。<bookmark mark='a'/>你关掉火，盖上锅盖。<bookmark mark='b'/>过后才是提问的时候。锅盖为什么在另一个房间？警报器为什么没响？<bookmark mark='c'/>如果你一上来就冲着做饭的人吼，下一次就没人会告诉你了。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody is crawling about under a street lamp at night, looking for their keys. Did you drop them here?":
+        "夜里，有人趴在路灯下找钥匙。是掉在这里的吗？<bookmark mark='a'/>不是，掉在那边，黑的地方。可这里亮一些。<bookmark mark='b'/>这是个老笑话，可人们就是这样找计算机变慢的原因的。<bookmark mark='c'/>一张老老实实的检查清单，比光线好更管用。",
+    # ------------------------------------------------------------------ the opening
+    "Where does your day go? You could write down everything, and do nothing else.":
+        "你的一天都去哪儿了？你可以把每件事都记下来，那就没空做别的了。<bookmark mark='a'/>或者，闹钟在不固定的时刻响，你只记下那一刻正在做的事。<bookmark mark='b'/>记了一百条，有四十条写着手机。所以一天里大约四成的时间花在了那里。<bookmark mark='c'/>你从来没掐过表。能不能也这样去问一个程序？",
+    # ------------------------------------------------------------------ the opening
+    "How long do people wait for the bus? Every time you catch it, you write down how long you stood there.":
+        "大家等公交要多久？每次坐车，你都记下自己站了多久。<bookmark mark='a'/>有一天，两个小时都没来车。你记了下来：一百次短的里面，有一次长的。<bookmark mark='b'/>可在那两个小时里，还有六十个人来到站台，也都在等。<bookmark mark='c'/>你的本子说公交没问题。它漏掉了谁？",
+    # ------------------------------------------------------------------ the opening
+    "Sunday lunch is an hour late, and everyone wants to know why.":
+        "周日的午饭晚了一个小时，大家都想知道为什么。<bookmark mark='a'/>沙拉用了十分钟，酱汁十五分钟，烤肉两个小时。<bookmark mark='b'/>有人保证下次切菜快一点。一点用也没有。沙拉早就好了，一直在等烤肉。<bookmark mark='c'/>很多事同时进行的时候，只有一部分会让你迟到。是哪些？",
+    # ------------------------------------------------------------------ the opening
+    "You can't swim, and you come to a river. A sign says: average depth, one metre.":
+        "你不会游泳，来到一条河边。牌子上写着：平均水深一米。<bookmark mark='a'/>你敢蹚过去吗？<bookmark mark='b'/>岸边的水只到脚踝。河中央有三米深。牌子上写的一点没错。<bookmark mark='c'/>大多数网站都有这样一块牌子，而有些访客，正站在河中央。",
+    # ------------------------------------------------------------------ the opening
+    "There's been a spare wheel in the boot of the car for nine years.":
+        "车的后备厢里有一个备胎，放了九年。<bookmark mark='a'/>一个下雨的夜晚，轮胎爆了，备胎拿出来一看，也是瘪的。<bookmark mark='b'/>或者备胎没问题，可有两个轮子压上了同一片碎玻璃。<bookmark mark='c'/>所以，备用的要几个，放在哪里，上次试用又是什么时候？",
+    # ------------------------------------------------------------------ the opening
+    "A small café has one cook, and fifty people come in for lunch. The waiter takes every order.":
+        "一家小咖啡馆只有一位厨师，午饭时来了五十个人。服务员把每一单都接了。<bookmark mark='a'/>一小时后，客人放弃离开，厨师还在给空椅子煎鸡蛋。<bookmark mark='b'/>隔壁的服务员对最后三十位说：抱歉，满了。<bookmark mark='c'/>二十个人好好吃了顿午饭。会说不，才能做成事。",
+    # ------------------------------------------------------------------ the opening
+    "Two people meet in a narrow corridor. Both step to the left. Both say sorry, and step to the right.":
+        "两个人在狭窄的走廊里迎面相遇。都往左让。都说对不起，又都往右让。<bookmark mark='a'/>再来一遍。<bookmark mark='b'/>客气没用，动作快也没用。他们太像了。<bookmark mark='c'/>直到其中一个碰巧多等了一会儿，事情才结束。现在，把一千台计算机放进那条走廊。",
+    # ------------------------------------------------------------------ the opening
+    "At eight o'clock two cars bump into each other on the motorway. By half past, both have been towed away.":
+        "早上八点，高速公路上两辆车撞了一下。八点半，两辆车都被拖走了。<bookmark mark='a'/>十点钟，你还堵在几公里长的车龙里，一动不动。<bookmark mark='b'/>等你终于到了那个地方，除了一点碎玻璃，什么也没有。<bookmark mark='c'/>起因早就消失了。那么，是什么让大家一直堵着？",
+    # ------------------------------------------------------------------ the opening
+    "A school lets you be late three times a term. Then there's a letter home.":
+        "学校允许你每学期迟到三次。再迟到就给家里寄信。<bookmark mark='a'/>有个学生为了保险，每天五点起床。<bookmark mark='b'/>另一个把三次机会留给了值得的早晨。<bookmark mark='c'/>还有一个，第一周就迟到了两次。还什么事都没发生，可该有人担心了。这到底算有多糟？",
+    # ------------------------------------------------------------------ the opening
+    "It takes four trains to reach your grandmother, each on time nine times in ten.":
+        "去外婆家要换四趟火车，每一趟十次里有九次准点。<bookmark mark='a'/>可四趟都顺利的机会大约只有三分之二。<bookmark mark='b'/>你上了两个闹钟。每个十天里有一天不响，两个都不响，一百天才有一次。<bookmark mark='c'/>链条每多一环就更弱，成对的却更强。那么，一个由五十个部件组成的网站呢？",
+    # ------------------------------------------------------------------ the opening
+    "In 2015 Marc Brooker compared ways to back off. We repeated his experiment with a hundred clients.":
+        "2015年，马克·布鲁克比较了几种退避方法。我们用一百个客户端重复了他的实验。<bookmark mark='a'/>不退避时有将近一百万次调用，而且永远做不完。普通的指数退避降到三千次以下，可还是永远做不完。<bookmark mark='b'/>现在加上偶然。完全抖动在上限以内随机等。等量抖动保留一半上限，其余随机。去相关抖动从上一次的等待往上长。三种都能完成，大约一千到一千八百次调用。<bookmark mark='c'/>它们之间差别很小，而且随负载变化。他的教训很简单：只退避不抖动才是错误，任何抖动都好得多。",
+    # ------------------------------------------------------------------ the opening
+    "This was given a name in 2021: a metastable failure.":
+        "2021年，它有了名字：亚稳态故障。<bookmark mark='a'/>低负载时，系统是稳定的。高负载时它就脆弱了。还能工作，但一个触发就可能让它掉进坏状态，<bookmark mark='b'/>而坏状态会自己维持下去。<bookmark mark='c'/>循环是这样的。队列很长，所以请求超时。客户端再试一次，于是活儿比服务器能干的还多，队列就一直长。<bookmark mark='d'/>服务器一刻不停地忙着，回答那些早已放弃的人。把触发拿走，什么也不会改变。只有减少负载才能打破循环。<bookmark mark='e'/>一年后，另一个团队在许多大型服务的事故报告里发现了这个模式。那么，怎样重试才不会喂养它？",
+    # ------------------------------------------------------------------ the opening
+    "It's seven in the morning. Are you awake? calls a voice up the stairs. Yes! comes the answer, clear and cheerful.":
+        "早上七点。有人朝楼上喊：醒了吗？醒了！回答又响亮又快活。<bookmark mark='a'/>说这话的人已经又睡着了。<bookmark mark='b'/>问题问了，答案也对，可没有人起床。<bookmark mark='c'/>当父母的都知道该怎么办。别问。听脚步声。",
+    # ------------------------------------------------------------------ the opening
+    "Before a new car goes on sale, its makers drive it into a wall. They do it again with a seat belt, and again with an airbag.":
+        "新车上市之前，厂家会让它撞墙。系上安全带再撞一次，装上气囊又撞一次。<bookmark mark='a'/>同样的车，同样的墙，同样的速度。<bookmark mark='b'/>变的只有保护措施，所以他们知道每一样值多少。<bookmark mark='c'/>我们有一个小服务，还有三种运行它的办法。墙来了。",
+    # ------------------------------------------------------------------ the opening
+    "One Tuesday morning the fire bell rings, and the whole school walks out into the yard. There's no fire.":
+        "一个星期二的早上，火警铃响了，全校走到操场上。并没有着火。<bookmark mark='a'/>但校长发现后门从春天起就一直锁着。<bookmark mark='b'/>大家都嫌麻烦，天还下着雨。<bookmark mark='c'/>可他们是在没人受伤的一天知道门的事的。你敢对一家公司的计算机也来这么一下吗？",
+    # ------------------------------------------------------------------ the opening
+    "A pan of oil catches fire on the stove. Nobody asks whose idea it was to make chips.":
+        "灶上的一锅油着火了。没人会问炸薯条是谁的主意。<bookmark mark='a'/>你关掉火，盖上锅盖。<bookmark mark='b'/>过后，坐在桌边，才是提问的时候。锅盖为什么在另一个房间？警报器为什么没响？<bookmark mark='c'/>如果你一上来就冲着做饭的人吼，下一次就没人会告诉你了。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody is crawling about under a street lamp at night, looking for their keys. Did you drop them here?":
+        "夜里，有人趴在路灯下找钥匙。是掉在这里的吗？<bookmark mark='a'/>不是，掉在那边，黑的地方。可这里亮一些。<bookmark mark='b'/>这是个老笑话，可人们就是这样找计算机变慢的原因的。打开自己唯一会用的工具。<bookmark mark='c'/>一张老老实实的检查清单，比光线好更管用。",
+    # ------------------------------------------------------------------ the opening
+    "Where does your day go? You could write down everything, and do nothing else.":
+        "你的一天都去哪儿了？你可以把每件事都记下来，那就没空做别的了。<bookmark mark='a'/>或者，闹钟在不固定的时刻响，你只记下那一刻正在做的事。<bookmark mark='b'/>记了一百条，有四十条写着手机。所以一天里大约四成的时间花在了那里。<bookmark mark='c'/>你从来没掐过表。能不能也这样去问一个程序？",
+    # ------------------------------------------------------------------ the opening
+    "How long do people wait for the bus? Every time you catch it, you write down how long you stood there.":
+        "大家等公交要多久？每次坐车，你都记下自己站了多久。<bookmark mark='a'/>有一天，两个小时都没来车。你记了下来：一百次短的里面，有一次长的。<bookmark mark='b'/>可在那两个小时里，还有六十个人来到站台，也都在等。<bookmark mark='c'/>你的本子说公交没问题。它漏掉了谁？",
+    # ------------------------------------------------------------------ the opening
+    "Sunday lunch is an hour late, and everyone wants to know why.":
+        "周日的午饭晚了一个小时，大家都想知道为什么。<bookmark mark='a'/>沙拉用了十分钟，酱汁十五分钟，烤肉两个小时。<bookmark mark='b'/>有人保证下次切菜快一点。一点用也没有。沙拉早就好了，一直在等烤肉。<bookmark mark='c'/>很多事同时进行的时候，只有一部分会让你迟到。是哪些？",
+    # ------------------------------------------------------------------ the opening
+    "You can't swim, and you come to a river. A sign says: average depth, one metre.":
+        "你不会游泳，来到一条河边。牌子上写着：平均水深一米。<bookmark mark='a'/>你敢蹚过去吗？<bookmark mark='b'/>岸边的水只到脚踝。河中央有三米深。牌子上写的一点没错。<bookmark mark='c'/>大多数网站都有这样一块牌子，而有些访客，正站在河中央。",
+    # ------------------------------------------------------------------ the opening
+    "There's been a spare wheel in the boot of the car for nine years.":
+        "车的后备厢里有一个备胎，放了九年。<bookmark mark='a'/>一个下雨的夜晚，轮胎爆了，备胎拿出来一看，也是瘪的。<bookmark mark='b'/>或者备胎没问题，可有两个轮子压上了同一片碎玻璃。<bookmark mark='c'/>所以，备用的要几个，放在哪里，上次试用又是什么时候？",
+    # ------------------------------------------------------------------ the opening
+    "A small café has one cook, and fifty people come in for lunch. The waiter takes every order.":
+        "一家小咖啡馆只有一位厨师，午饭时来了五十个人。服务员把每一单都接了。<bookmark mark='a'/>一小时后，客人放弃离开，厨师还在给空椅子煎鸡蛋。<bookmark mark='b'/>隔壁的服务员对最后三十位说：抱歉，满了。<bookmark mark='c'/>二十个人好好吃了顿午饭。会说不，才能做成事。",
+    # ------------------------------------------------------------------ the opening
+    "Two people meet in a narrow corridor. Both step to the left. Both say sorry, and step to the right.":
+        "两个人在狭窄的走廊里迎面相遇。都往左让。都说对不起，又都往右让。<bookmark mark='a'/>再来一遍。<bookmark mark='b'/>客气没用，动作快也没用。他们太像了。<bookmark mark='c'/>直到其中一个碰巧多等了一会儿，事情才结束。现在，把一千台计算机放进那条走廊。",
+    # ------------------------------------------------------------------ the opening
+    "At eight o'clock two cars bump into each other on the motorway. By half past, both have been towed away.":
+        "早上八点，高速公路上两辆车撞了一下。八点半，两辆车都被拖走了。<bookmark mark='a'/>十点钟，你还堵在几公里长的车龙里，一动不动。<bookmark mark='b'/>等你终于到了那个地方，除了一点碎玻璃，什么也没有。<bookmark mark='c'/>起因早就消失了。那么，是什么让大家一直堵着？",
+    # ------------------------------------------------------------------ the opening
+    "A school lets you be late three times a term. Then there's a letter home.":
+        "学校允许你每学期迟到三次。再迟到就给家里寄信。<bookmark mark='a'/>有个学生为了保险，每天五点起床。<bookmark mark='b'/>另一个把三次机会留给了值得的早晨。<bookmark mark='c'/>还有一个，第一周就迟到了两次。还什么事都没发生，可该有人担心了。这到底算有多糟？",
+    # ------------------------------------------------------------------ the opening
+    "It takes four trains to get to your grandmother's, each on time nine times out of ten.":
+        "去外婆家要换四趟火车，每一趟十次里有九次准点。<bookmark mark='a'/>可四趟都顺利的机会大约只有三分之二。<bookmark mark='b'/>你上了两个闹钟。每个十天里有一天不响，两个都不响，一百天才有一次。<bookmark mark='c'/>链条每多一环就更弱，成对的却更强。那么，一个由五十个部件组成的网站呢？",
+    # ------------------------------------------------------------------ the opening
+    "You may only do this to real users if the damage is kept small.":
+        "只有把损害控制得很小，才可以对真实用户这么做。<bookmark mark='a'/>把百分之一的用户送进实验，另外百分之一送进没有故障的对照组。其他人不受影响。<bookmark mark='b'/>现在让我们服务的三个副本崩溃一个，客户端用最简单的那种。实验组立刻丢掉三分之一的请求。<bookmark mark='c'/>事先写好的规则规定，只要实验组有一分钟没达到目标，就停止实验。虚线是它替他们省下的。<bookmark mark='d'/>它花掉的不到当月错误预算的万分之一。如果对所有人、持续我们接下来要试的整整一小时故障，同样的弱点要花掉百分之十三。假设错了，而我们很便宜地知道了。",
+    # ------------------------------------------------------------------ the opening
+    "How many servers will next year need? The mathematics of queues can answer.":
+        "明年需要多少台服务器？排队的数学能回答。<bookmark mark='a'/>每本书要花我们的服务八十毫秒。我们希望平均等待低于二十毫秒，而且最多五分之一的请求需要等。<bookmark mark='b'/>每秒十二本书，大约是一台服务器的工作量，却需要三台，只忙百分之三十二。每秒一千本，需要九十台，忙到百分之八十九。<bookmark mark='c'/>同样的等待，大池子可以跑得更满，因为它需要的余量只随负载的平方根增长：表格最上面多两台，最下面多十台。<bookmark mark='d'/>然后加上防故障的备用，再用开放式的测试检验这个计划。",
+    # ------------------------------------------------------------------ the opening
+    "Here is such a list. <bookmark mark='a'/> Brendan Gregg calls it the USE method. Take every resource: processors, memory, disks, network. Ask how busy it is, how much work is queued for it, and whether it has errors. Utilisation, saturation, errors. <bookmark mark='b'/> It finds what the eye misses. This disk is only sixty percent busy, yet requests queue for it in bursts. The queue was the clue. <bookmark mark='c'/> For a service, ask three other things: how many requests, how many errors, and how long they take, as a whole distribution. That's Tom Wilkie's RED method. <bookmark mark='d'/> Google has its own version, the four golden signals: latency, traffic, errors and saturation.":
+        "这就是这样一张清单。<bookmark mark='a'/>布伦丹·格雷格叫它 USE 方法。拿出每一种资源：处理器、内存、磁盘、网络。问它有多忙，有多少活儿在排队等它，有没有出错。使用率、饱和度、错误。<bookmark mark='b'/>它能找到眼睛漏掉的东西。这块磁盘只忙百分之六十，可请求一阵一阵地在排队。线索是队列。<bookmark mark='c'/>对一个服务，要问另外三样：多少请求，多少错误，花多长时间，而且要看整个分布。这是汤姆·威尔基的 RED 方法。<bookmark mark='d'/>谷歌有自己的版本，四个黄金信号：延迟、流量、错误和饱和度。",
+    # ------------------------------------------------------------------ the opening
+    "The deeper lesson is about who is sending.":
+        "更深的教训在于是谁在发请求。<bookmark mark='a'/>在封闭系统里，用户数是固定的。每人想一秒，发一个请求，然后等。服务器变慢时，他们就等着而不发，像我们的发生器那样，所以情况不会太糟。<bookmark mark='b'/>在开放系统里，不管发生什么，请求都不断地来。<bookmark mark='c'/>忙到百分之九十二时，封闭系统82毫秒回答，开放系统132毫秒。满载时，封闭系统平均半秒，开放系统的队列则无限增长。<bookmark mark='d'/>网站有许多互不相识的用户，接近开放系统。用封闭循环来测它，你量到的世界比它真正所处的要温和。",
+    # ------------------------------------------------------------------ the opening
+    "Tracing every request costs too much, so keep a sample.":
+        "追踪每个请求太贵，所以只留样本。<bookmark mark='a'/>可以在开头抛硬币，一百个留一个。所有服务都听同一次抛的结果。五万个模拟请求里，留下了533个，<bookmark mark='b'/>可失败的876个里只有四个，慢的四千三百个里只有五十四个。<bookmark mark='c'/>也可以在结束时再决定。留下每个错误，每个超过一百毫秒的，其余的一百个留一个。这样全都留住了，一共5584条追踪。<bookmark mark='d'/>代价是每个跨度都要在同一个地方存着，直到请求结束。",
+    # ------------------------------------------------------------------ the opening
+    "In 2010 Google described how it follows one request through many services. The system was called Dapper.":
+        "2010年，谷歌介绍了怎样跟着一个请求穿过许多服务。这个系统叫 Dapper。<bookmark mark='a'/>每一段工作是一个跨度。它有名字、开始、结束，还有三个标识。<bookmark mark='b'/>一个由整个请求共用。一个是跨度自己的。还有一个指出是哪个跨度引起了它，所以合在一起就是一棵树。<bookmark mark='c'/>标识放在请求头里一路同行。每个服务读到它，开始自己的跨度，再往下传。<bookmark mark='d'/>跨度各自上报，过后再拼起来。如今大多数人用一套叫 OpenTelemetry 的工具来做这件事。",
+    # ------------------------------------------------------------------ the opening
+    "In 2019 a team at Datadog published a histogram with a promise, called DDSketch.":
+        "2019年，Datadog 的一个团队发表了一种带承诺的直方图，叫 DDSketch。<bookmark mark='a'/>先选你要多准，叫做 alpha。每个桶都比上一个宽同样的倍数 gamma，等于一加 alpha 除以一减 alpha。<bookmark mark='b'/>要找某个百分位，就找到它所在的桶，用靠近桶中间的值来回答：2乘以 gamma 的i次方，除以 gamma 加一。<bookmark mark='c'/>这个回答除以真实值，总在一减 alpha 和一加 alpha 之间。<bookmark mark='d'/>所以误差是按比例的：二十毫秒中位数的百分之一，两秒尾巴的百分之一。<bookmark mark='e'/>我们的延迟填了332个桶，两个草图合并时只要把计数相加。",
+    # ------------------------------------------------------------------ the opening
+    "The biggest spare of all is a whole region: other buildings, other power, another network. Copies that share a cause fail together.":
+        "最大的备用，是整整一个区域：另外的楼、另外的电、另外的网络。共有一个原因的副本会一起坏。<bookmark mark='a'/>三个区域分担流量，各忙百分之六十。<bookmark mark='b'/>二号区域开始不对劲。错误在上升，没人知道为什么。<bookmark mark='c'/>先别调试，先清空。把它的流量送到另外两个，它们升到百分之九十，然后在没有用户等待的时候找毛病。<bookmark mark='d'/>这需要事先备好三样。其他区域有余地。数据已经在那里，因为还没复制过去的就丢了或者卡住了。还有练习。没人演练过的撤离只是希望，不是计划。",
+    # ------------------------------------------------------------------ the opening
+    "The server can defend itself too.":
+        "服务器也能保护自己。<bookmark mark='a'/>开始处理一个请求之前，它先看这个请求等了多久。超过半秒就丢掉，因为那个客户端马上要放弃了。说一声不，只花一次回答的五十分之一。<bookmark mark='b'/>出问题期间，它丢掉来不及服务的，其余的尽快回答，之后立刻恢复。<bookmark mark='c'/>这个想法来自路由器：判断一个队列，看里面的东西等了多久，而不是看它有多长。2015年，脸书介绍了自己这样做的服务器，队列变长时，它们先服务最新的。",
+    # ------------------------------------------------------------------ the opening
+    "One kind of retry makes things faster.":
+        "有一种重试能让事情更快。<bookmark mark='a'/>请求发到服务器A，它碰巧停顿了。<bookmark mark='b'/>如果等一小会儿还没回音，就给服务器B发一份副本。谁先回答就用谁的，另一个取消。这叫对冲请求。<bookmark mark='c'/>在我们的模拟里，回答通常很快，但五十次里有一次碰上两百毫秒的停顿。所以第99百分位是两百毫秒。<bookmark mark='d'/>五十毫秒后对冲，降到53毫秒，请求多百分之二。二十毫秒后对冲，是25毫秒，多不到百分之四。再早的话，多出来的活儿就比尾巴缩得更快了。",
+    # ------------------------------------------------------------------ the opening
+    "In 2015 Marc Brooker compared ways to back off. We repeated his experiment with a hundred clients.":
+        "2015年，马克·布鲁克比较了几种退避方法。我们用一百个客户端重复了他的实验。<bookmark mark='a'/>不退避时有将近一百万次调用，而且永远做不完。普通的指数退避降到三千次以下，可还是永远做不完。<bookmark mark='b'/>现在加上偶然。可以在上限以内随机等，可以保留一半上限、其余随机，也可以从上一次的等待往上长。三种都能完成，大约一千到一千八百次调用。<bookmark mark='c'/>它们之间差别很小，而且随负载变化。他的教训很简单：只退避不抖动才是错误，任何抖动都好得多。",
+    # ------------------------------------------------------------------ the opening
+    "A request that never comes back is worse than one that fails.":
+        "一去不回的请求比失败的请求更糟。<bookmark mark='a'/>所以要设超时，比平时见过的最慢回答再长一点。还要把截止时间传下去，让后面的服务别再为已经放弃的人干活。<bookmark mark='b'/>失败的请求可以再试。但看看每一层都这么做会怎样。数据库挂了，三层中的每一层都试四次。<bookmark mark='c'/>手机上点一下，就变成对一个已经吃力的数据库的六十四次尝试。<bookmark mark='d'/>所以只在一层重试，而且只重试做两遍也安全的事。",
+    # ------------------------------------------------------------------ the opening
+    "This was given a name in 2021: a metastable failure.":
+        "2021年，它有了名字：亚稳态故障。<bookmark mark='a'/>低负载时，系统是稳定的。高负载时它还能工作，但推一把就可能掉进坏状态，<bookmark mark='b'/>而坏状态会自己维持下去。<bookmark mark='c'/>循环是这样的。队列很长，所以请求超时。客户端再试一次，于是活儿比服务器能干的还多，队列就一直长。<bookmark mark='d'/>服务器一刻不停地忙着，回答那些早已放弃的人。把那一推拿走，什么也不会改变。只有减少负载才能打破循环。<bookmark mark='e'/>一年后，另一个团队在许多大型服务的事故报告里发现了这个模式。那么，怎样重试才不会喂养它？",
+    # ------------------------------------------------------------------ the opening
+    "Failures come in kinds, and each kind contains the ones before it.":
+        "故障分好几种，每一种都包含前面的那些。<bookmark mark='a'/>最友善的是机器停了，而且大家都看得出来。这叫失效停止。<bookmark mark='b'/>普通的崩溃是一声不吭地停。遗漏故障丢掉一些消息，另一些又没丢。<bookmark mark='c'/>时序故障会回答，但太迟。<bookmark mark='d'/>任意故障则什么都可能做，甚至给出错误的答案。<bookmark mark='e'/>实践中最伤人的是灰色故障。它只坏一部分，时有时无，从不同的角度看还不一样。健康检查说一切正常，用户却在白等。",
+    # ------------------------------------------------------------------ the opening
+    "We tried five rules on this month. An incident deserves a page if it costs at least two percent of the budget.":
+        "我们在这个月上试了五条规则。一次事故至少花掉预算的百分之二，才值得呼叫。<bookmark mark='a'/>十分钟内错误超过目标就呼叫，你什么都能马上抓到。你也会被吵醒二十次，有些只是花掉半个百分点的小波动。<bookmark mark='b'/>用三十六小时的窗口，小波动就安静了。但它发现得慢，故障结束后还要再响一天半。<bookmark mark='c'/>只用一个快的燃烧率，会漏掉降级和泄漏。<bookmark mark='d'/>用两个燃烧率，最慢的只开工单，三个都能抓到。但呼叫会响六个小时。<bookmark mark='e'/>所以再加一个必须同意的短窗口，故障结束半小时后警报就停了。工作手册推荐的正是最后这条。",
+    # ------------------------------------------------------------------ the opening
+    "When should somebody be woken up?":
+        "什么时候该把人叫醒？<bookmark mark='a'/>看预算花得有多快。用错误率除以目标允许的比率，叫做燃烧率。等于一，预算正好撑三十天。<bookmark mark='b'/>等于二，十五天。等于六，五天。等于14.4，两天多一点。<bookmark mark='c'/>现在反过来。如果想知道一个月的份额f在w小时的窗口里用掉了，界限就是f乘720再除以w。<bookmark mark='d'/>谷歌的工作手册选了三档。一小时用掉百分之二，是14.4，要叫醒人。六小时百分之五，是6，也要叫醒人。三天百分之十，是1，可以等到上班时间。",
+    # ------------------------------------------------------------------ the opening
+    "Three terms you'll hear everywhere.":
+        "有三个词到处都会听到。<bookmark mark='a'/>指标，SLI，是你测量的东西：在所有真实的请求里，有多少是好的，比如三百毫秒内给出正确回答。<bookmark mark='b'/>目标，SLO，是你给自己定的：这里是三十天内99.9%。要选用户察觉得到的东西。<bookmark mark='c'/>协议，SLA，是合同。违反了要退钱，所以它定得比目标宽松。<bookmark mark='d'/>我们合成的一个月是99.945%，达到了目标。而目标和完美之间的差距不是浪费，是用来做改动的空间。",
+    # ------------------------------------------------------------------ the opening
+    "It's seven in the morning. Are you awake? calls a voice up the stairs. Yes! comes the answer, clear and cheerful.":
+        "早上七点。有人朝楼上喊：醒了吗？醒了！回答又响亮又快活。<bookmark mark='a'/>说这话的人已经又睡着了。<bookmark mark='b'/>问题问了，答案也对，可没有人起床。<bookmark mark='c'/>当父母的都知道该怎么办。别问。听脚步声。",
+    # ------------------------------------------------------------------ the opening
+    "Before a new car goes on sale, its makers drive it into a wall. They do it again with a seat belt, and again with an airbag.":
+        "新车上市之前，厂家会让它撞墙。系上安全带再撞一次，装上气囊又撞一次。<bookmark mark='a'/>同样的车，同样的墙，同样的速度。<bookmark mark='b'/>变的只有保护措施，所以他们知道每一样值多少，又花多少。<bookmark mark='c'/>我们也有自己的一个小服务，还有三种保护它的办法。墙来了。",
+    # ------------------------------------------------------------------ the opening
+    "On an ordinary Tuesday morning the fire bell rings, and the whole school walks out into the yard. There's no fire.":
+        "一个普通的星期二早上，火警铃响了，全校走到操场上。并没有着火。<bookmark mark='a'/>校长拿着秒表站在那里，发现后门从春天起就一直锁着。<bookmark mark='b'/>大家都嫌麻烦，天还下着雨。<bookmark mark='c'/>可现在他们知道门的事了，而且是在没人受伤的一天知道的。你敢对一家公司的计算机也来这么一下吗？",
+    # ------------------------------------------------------------------ the opening
+    "A pan of oil catches fire on the stove. Nobody asks whose idea it was to make chips.":
+        "灶上的一锅油着火了。没人会问炸薯条是谁的主意。<bookmark mark='a'/>你关掉火，盖上锅盖。<bookmark mark='b'/>过后，坐在桌边，才是提问的时候。锅盖为什么在另一个房间？警报器为什么没响？<bookmark mark='c'/>如果你一上来就冲着做饭的人吼，有一件事可以肯定。下一次，没人会告诉你。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody is crawling about under a street lamp at night, looking for their keys. Did you drop them here?":
+        "夜里，有人趴在路灯下找钥匙。是掉在这里的吗？<bookmark mark='a'/>不是，掉在那边，黑的地方。可这里亮一些。<bookmark mark='b'/>这是个老笑话，可大多数人就是这样找计算机变慢的原因的。打开自己唯一会用的工具，盯着看。<bookmark mark='c'/>一张老老实实的检查清单，比光线好更管用。",
+    # ------------------------------------------------------------------ the opening
+    "Where does your day go? You could write down everything you do, but then you'd do nothing else.":
+        "你的一天都去哪儿了？你可以把做的每件事都记下来，可那样就没空做别的了。<bookmark mark='a'/>有个省事的办法。闹钟在不固定的时刻响，你只记下那一刻正在做的事。<bookmark mark='b'/>记了一百条，有四十条写着手机。所以一天里大约四成的时间花在了那里。<bookmark mark='c'/>你从来没掐过表。能不能也这样去问一个程序？",
+    # ------------------------------------------------------------------ the opening
+    "You want to know how long people wait for the bus. So every time you catch it, you write down how long you stood there.":
+        "你想知道大家等公交要多久。于是每次坐车，你都记下自己站了多久。<bookmark mark='a'/>有一天，两个小时都没来车。你记了下来：一百次短的里面，有一次长的。<bookmark mark='b'/>可在那两个小时里，还有六十个人来到站台，几乎每个人都等了很久。<bookmark mark='c'/>你的本子说公交没问题。它漏掉了谁？",
+    # ------------------------------------------------------------------ the opening
+    "Sunday lunch is an hour late, and everyone wants to know why.":
+        "周日的午饭晚了一个小时，大家都想知道为什么。<bookmark mark='a'/>沙拉用了十分钟，酱汁十五分钟，烤肉两个小时。<bookmark mark='b'/>有人保证下次切菜快一点。一点用也没有。沙拉早就好了，一直在等烤肉。<bookmark mark='c'/>很多事同时进行的时候，只有一部分会让你迟到。是哪些？",
+    # ------------------------------------------------------------------ the opening
+    "You can't swim, and you come to a river. A sign says: average depth, one metre.":
+        "你不会游泳，来到一条河边。牌子上写着：平均水深一米。<bookmark mark='a'/>你敢蹚过去吗？<bookmark mark='b'/>岸边的水只到脚踝。河中央有三米深。牌子上写的一点没错。<bookmark mark='c'/>大多数网站都有这样一块牌子，而有些访客，正站在河中央。",
+    # ------------------------------------------------------------------ the opening
+    "There's a spare wheel in the boot of the car. It's been there for nine years, and it makes everybody feel safe.":
+        "车的后备厢里有一个备胎。放了九年，让大家都很安心。<bookmark mark='a'/>一个下雨的夜晚，轮胎爆了，备胎拿出来一看，也是瘪的。<bookmark mark='b'/>或者备胎没问题，可有两个轮子压上了同一片碎玻璃。<bookmark mark='c'/>所以光有备用的还不够。要几个，放在哪里，上次试用又是什么时候？",
+    # ------------------------------------------------------------------ the opening
+    "A small café has one cook, and fifty people come in for lunch. The waiter takes every order.":
+        "一家小咖啡馆只有一位厨师，午饭时来了五十个人。服务员把每一单都接了。<bookmark mark='a'/>一小时后，客人放弃离开，厨师还在给空椅子煎鸡蛋。谁也没吃上。<bookmark mark='b'/>隔壁的服务员对最后三十位说：抱歉，满了。<bookmark mark='c'/>二十个人好好吃了顿午饭。会说不，才能做成事。",
+    # ------------------------------------------------------------------ the opening
+    "Two people meet in a narrow corridor. Both step to the left. Both say sorry, and step to the right.":
+        "两个人在狭窄的走廊里迎面相遇。都往左让。都说对不起，又都往右让。<bookmark mark='a'/>再来一遍。<bookmark mark='b'/>客气没用，动作快也没用。他们太像了。<bookmark mark='c'/>直到其中一个碰巧多等了一会儿，事情才结束。现在，把一千台计算机放进那条走廊。",
+    # ------------------------------------------------------------------ the opening
+    "At eight o'clock two cars bump into each other on the motorway. By half past, both have been towed away.":
+        "早上八点，高速公路上两辆车撞了一下。八点半，两辆车都被拖走了。<bookmark mark='a'/>十点钟，你还堵在几公里长的车龙里，一动不动。<bookmark mark='b'/>等你终于到了那个地方，什么也没有。空空的路面，一点碎玻璃。<bookmark mark='c'/>起因已经消失一个半小时了。那么，是什么让大家一直堵着？",
+    # ------------------------------------------------------------------ the opening
+    "A school lets you be late three times a term. The fourth time, there's a letter home.":
+        "学校允许你每学期迟到三次。到第四次，就给家里寄信。<bookmark mark='a'/>有个学生从不迟到，为了保险，每天五点起床。<bookmark mark='b'/>另一个把三次机会留给了值得的早晨。<bookmark mark='c'/>还有一个，第一周就迟到了两次。还什么事都没发生，可该有人担心了。这到底算有多糟？",
+    # ------------------------------------------------------------------ the opening
+    "It takes four trains to get to your grandmother's, and each is on time nine times out of ten.":
+        "去外婆家要换四趟火车，每一趟十次里有九次准点。<bookmark mark='a'/>你会觉得这趟旅程挺靠谱。可全程顺利的机会大约只有三分之二。<bookmark mark='b'/>前一天晚上，你上了两个闹钟。每个十天里有一天不响，两个都不响，一百天才有一次。<bookmark mark='c'/>链条每多一环就更弱，成对的却更强。那么，一个由五十个部件组成的网站呢？",
     # ------------------------------------------------------------------ s01_hook
     "Three post-mortems. <bookmark mark='a'/> In February 2017 an":
         "三份事后复盘。<bookmark mark='a'/>2017年2月，Amazon 的一名工程师运行了一条命令，要从它的存储服务 S3 的计费系统里撤下几台服务器。"
@@ -141,11 +333,7 @@ ZH = {
         "用一个令牌桶来记账，就像第48部分的限流器。<bookmark mark='c'/>发出的负载只能比需求高出百分之10，队列排空，服务器在触发因素出现19秒后再次开始回答。"
         "Google 的《站点可靠性工程》一书推荐的，也是这同样的百分之10。",
     "One kind of retry makes things faster. <bookmark mark='a'/>":
-        "有一种重试能让事情变快。<bookmark mark='a'/>一个请求发往服务器 A，而它恰好处在一次长时间的暂停中。<bookmark mark='b'/>"
-        "如果在一个很短的期限内还没有回答，就把同样的请求再发一份给服务器 B，采用先到的那个回答，并取消另一个。Jeffrey Dean 和 Luiz Barroso 在《规模下的尾延迟》（The Tail at Scale）中，"
-        "把这称为对冲请求：也就是第39部分的那个尾部。<bookmark mark='c'/>在我们的模拟中，回复通常很快，但每50个请求中有1个会碰上一次200毫秒的暂停。"
-        "不对冲时，第99百分位数是200毫秒。<bookmark mark='d'/>在50毫秒时对冲，把它降到53毫秒，代价是多出百分之2的请求；在20毫秒时对冲，降到25毫秒，"
-        "代价不到百分之4。对冲得再早，额外负载的增长就比尾部的缩短更快。",
+        "有一种重试，能让事情变快。<bookmark mark='a'/>一个请求发给服务器 A，它恰好停顿了。<bookmark mark='b'/>如果等了一小会儿还没有回音，就再发一份给服务器 B。谁先回答就用谁的，另一个取消。这叫对冲请求。<bookmark mark='c'/>在我们的模拟里，回答通常很快，但每五十个里有一个会碰上两百毫秒的停顿。所以第99百分位是两百毫秒。<bookmark mark='d'/>五十毫秒后对冲，它降到五十三，只多出百分之二的请求。二十毫秒后对冲，它降到二十五，多出不到百分之四。再早的话，多出来的工作就比尾部缩短得更快了。",
     # ------------------------------------------------------------------ s06_defences
     "Chapter five. Breakers, bulkheads, and the art of refusing":
         "第五章：断路器、舱壁，以及拒绝工作的艺术。",
@@ -159,10 +347,7 @@ ZH = {
         "现在给每个客户端一个断路器。触发因素开始2秒后，大多数调用都在失败，断路器断开，发出的负载几乎降到了零。<bookmark mark='c'/>服务器排空它的队列，"
         "试探调用成功，断路器闭合，而在触发因素结束时，服务器已经在以全速回答了。<bookmark mark='d'/>总共有9110个请求按时得到回答，而没有断路器时是2567个。",
     "The server can defend itself too. <bookmark mark='a'/>":
-        "服务器也能保护自己。<bookmark mark='a'/>在处理一个请求之前，它检查这个请求已经等了多久，如果超过半秒就丢弃它，因为它的客户端马上就要放弃了。"
-        "一次拒绝的代价，是一次回答的五十分之一。<bookmark mark='b'/>在整个触发期间，它削减掉那些无法按时处理的请求，以它降低了的容量回答其余的请求，"
-        "之后立刻恢复。<bookmark mark='c'/>这就是第37部分里 CoDel 的思想，从路由器搬到了服务上：根据一个队列里的请求已经等了多久来判断它，而不是根据它的长度。"
-        "Ben Maurer 在2015年描述了 Facebook 的服务器这样做，在队列很长时切换成后进先出，让最新的请求先得到处理。",
+        "服务器也能保护自己。<bookmark mark='a'/>开始处理一个请求之前，它先看这个请求等了多久。超过半秒就扔掉，因为那个客户端马上就要放弃了。说一声不，只花一次回答的五十分之一。<bookmark mark='b'/>出问题的那段时间里，它扔掉来不及处理的，尽快回答其余的，然后马上恢复。<bookmark mark='c'/>这个想法来自路由器：判断一条队列，要看里面的东西等了多久，而不是看它有多长。2015年，Facebook 介绍了这样做的服务器，队列变长时，它们先处理最新来的。",
     "Put the six side by side. <bookmark mark='a'/> Users sent":
         "把这六种做法放在一起比较。<bookmark mark='a'/>用户在两分钟里每秒发送80个请求。立即重试，无论有没有退避，都只回答了其中略多于四分之一；重试预算在19秒后恢复，"
         "而完全不重试在11秒后恢复。<bookmark mark='b'/>负载削减和断路器从来没有卡住。<bookmark mark='c'/>有效的做法是降低负载，"

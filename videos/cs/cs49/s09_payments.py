@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, module_box, mono,
                                    tag_box)
@@ -15,11 +17,27 @@ def dollars(cents: int, sign=False) -> str:
 class Payments(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.entries()
         self.design()
         self.retries()
         self.states()
         self.reconcile()
+
+    def way_in(self):
+        with self.voiceover(
+            "You press Pay. The little wheel turns, and turns. Then: connection lost. <bookmark mark='a'/> Did it "
+            "go through? You have no idea. <bookmark mark='b'/> Press again, and you may pay twice. Close the "
+            "page, and perhaps you haven't paid at all. <bookmark mark='c'/> The shop's computer may never have "
+            "heard you, or it may have answered and been cut off. How can pressing twice be made safe?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > pay_card"), r"press Pay"),
+                B.Panel(B.row(B.crossed(B.pic('cloud', 2.8)), B.say_(r'?', '#FFD166', 190), buff=1.0), r"connection lost: did it work?"),
+                B.Panel(picture("pay_card + pay_card"), r"twice, or not at all"),
+                B.Panel(picture("hand > hand > lock"), r"make the second press harmless"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"A payment ledger", r"How is money never lost, \ and never taken twice?", lit=(1981, 2012), extra=((1981, r"Gray: \ the transaction concept"),

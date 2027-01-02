@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -14,10 +16,26 @@ def ms(s):
 class Karatsuba(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.story()
         self.trick()
         self.tree()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Four parcels are on the floor. You know what all four weigh together, and you've weighed the first "
+            "and the last. <bookmark mark='a'/> What do the two in the middle weigh together? <bookmark "
+            "mark='b'/> You don't have to lift them. Just subtract. <bookmark mark='c'/> That saves one weighing, "
+            "which doesn't sound like much. Now suppose that inside every parcel there are four more."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("parcel*4 > scales"), r"you know the total"),
+                B.Panel(picture("parcel + ? + parcel"), r"and the two in the middle?"),
+                B.Panel(picture("!scales"), r"no lifting, just subtract"),
+                B.Panel(picture("parcel > parcel*4 > parcel*16"), r"and inside each, four more"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Three products instead of four", r"Is multiplication really $n^2$?", lit=(1960,), extra=((1960, r"Karatsuba"), (1963, r"Toom")), part=PART, said="Chapter three. Three products instead of four.")
@@ -37,13 +55,14 @@ class Karatsuba(WatchScene):
                              for _ in range(64)]).arrange_in_grid(rows=8,cols=8,buff=.025).move_to([0,-2.25,0])
         grid_caption=label("8 by 8 candidate coefficient products",font_size=19,color=DATA).next_to(school_grid,DOWN,buff=.16)
         with self.voiceover(
-            "Karatsuba recalled a Moscow seminar in 1960, led by Andrey Kolmogorov. <bookmark mark='a'/> The "
-            "challenge was whether multiplying n-digit integers really required quadratic work. <bookmark mark='b'/> "
-            'The familiar school algorithm did; that did not establish a lower bound for every algorithm. <bookmark '
-            "mark='c'/> Anatoly Karatsuba found a decomposition using three half-size products rather than four. "
-            "<bookmark mark='d'/> The result appeared in a 1962 paper by Karatsuba and Yuri Ofman. <bookmark "
-            "mark='e'/> Its lasting lesson is mathematical: a better algebraic identity can change the exponent, not "
-            'merely tune a constant.'
+            
+            "Karatsuba later told the story himself. It was a seminar in Moscow in 1960, and Andrey Kolmogorov "
+            "was in charge. <bookmark mark='a'/> The question: do two n-digit numbers really need about n squared "
+            "steps? <bookmark mark='b'/> The school method does. But that says nothing about methods nobody has "
+            "thought of yet. <bookmark mark='c'/> Anatoly Karatsuba found a way to manage with three half-size "
+            "products where everyone used four. <bookmark mark='d'/> It appeared in 1962, in a paper by Karatsuba "
+            "and Yuri Ofman. <bookmark mark='e'/> And it does more than save a little time. It changes how fast "
+            "the work grows."
         ) as vo:
             self.play(FadeIn(head),FadeIn(school_grid),FadeIn(grid_caption))
             for mk, p in zip("abcde", pts):
@@ -76,14 +95,14 @@ class Karatsuba(WatchScene):
         for obj,xpos in zip(split,[-2.5,-1.2,1.2,2.5]):obj.move_to([xpos,-2.4,0])
         split.add(MathTex(r"\times",font_size=32,color=HEAD).move_to([0,-2.4,0]))
         with self.voiceover(
-            "Here is the trick. <bookmark mark='a'/> Split each number into a high half and a low half. <bookmark "
-            "mark='b'/> The product needs four half-size products: high times high, low times low, and the two "
-            "cross terms. <bookmark mark='c'/> But the two cross terms are only needed as a sum, and that sum is "
-            "the product of the two half-sums, minus the two products we already have. Three multiplications "
-            "instead of four, paid for with a few additions, which are cheap. <bookmark mark='d'/> For 1234 times "
-            "5678: twelve times fifty-six, thirty-four times seventy-eight, and forty-six times one hundred and "
-            "thirty-four, from which the middle term follows by subtraction. Three products give seven million "
-            "and six thousand, six hundred and fifty-two."
+            
+            "Here's the trick. <bookmark mark='a'/> Split each number into a high half and a low half. <bookmark "
+            "mark='b'/> The product needs four smaller ones: high times high, low times low, and the two crossed "
+            "ones. <bookmark mark='c'/> But you only need the crossed ones added together. Multiply the two sums, "
+            "take away the two products you already have, and there it is. Three multiplications, and a few cheap "
+            "additions. <bookmark mark='d'/> Take 1234 times 5678. That's twelve times fifty-six, thirty-four "
+            "times seventy-eight, and forty-six times one hundred and thirty-four. Subtract to get the middle "
+            "part. The answer is seven million and six thousand, six hundred and fifty-two."
         ) as vo:
             self.play(FadeIn(head),FadeIn(split))
             vo.wait_until("a")
@@ -120,13 +139,13 @@ class Karatsuba(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "The three-product decomposition recurses. <bookmark mark='a'/> One multiplication becomes three half-"
-            'size problems, then nine quarter-size problems and twenty-seven eighth-size problems. <bookmark '
-            "mark='b'/> For a power-of-two coefficient-array length, recursing to scalar leaves gives three to the "
-            'log-base-two n leaves. Additions cost linear work at each node, yielding the n-to-log-base-two-three '
-            'recurrence. Integer implementations also handle carries and the extra width of sums. <bookmark '
-            "mark='c'/> The rectangular school model has n squared products. Our measured school loop skips zero left"
-            ' digits, so the table distinguishes that model from its actual multiplication count.'
+            
+            "Now do the same inside each of the three. <bookmark mark='a'/> One multiplication becomes three of "
+            "half the size, then nine of a quarter, then twenty-seven of an eighth. <bookmark mark='b'/> Go all "
+            "the way down, and you've done three to the power log n small ones. That's n to the power one point "
+            "five eight, where school needs n squared. The additions along the way don't change that. Real "
+            "programs also have to handle the carries. <bookmark mark='c'/> On paper, school does n squared small "
+            "products. Our own school program skips zeros, so the table shows what it really did as well."
         ) as vo:
             self.play(FadeIn(head),FadeIn(levels))
             vo.wait_until("a")
@@ -162,15 +181,14 @@ class Karatsuba(WatchScene):
                   font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            'These runs use preconverted decimal digit arrays and return coefficient convolutions. <bookmark '
-            "mark='a'/> We carry and compare every timed result with Python's exact integer product after stopping "
-            "the timer. The counters record actual scalar products, including the school's skipped zero rows. "
-            "<bookmark mark='b'/> A cutoff of thirty-two reduces recursive overhead; the table shows the observed "
-            "crossover on this host rather than a hardware-independent threshold. <bookmark mark='c'/> CPython "
-            'similarly combines school multiplication and Karatsuba, but its machine-digit threshold is an '
-            "implementation choice, not thirty-two decimal digits. <bookmark mark='d'/> Toom-Cook uses evaluation and"
-            ' interpolation to reduce products further. The FFT takes that principle to many carefully chosen '
-            'evaluation points.'
+            
+            "Here are both methods against the clock. <bookmark mark='a'/> Every answer was compared with the "
+            "exact product, after the clock had stopped. The counts are the multiplications that were really "
+            "done. <bookmark mark='b'/> All that splitting has a cost of its own. So below thirty-two digits we "
+            "go back to school, and the table shows where Karatsuba pulls ahead on this machine. <bookmark "
+            "mark='c'/> Python itself does the same, with a threshold of its own. <bookmark mark='d'/> Toom and "
+            "Cook went further, and cut each number into three. The fast Fourier transform takes the same idea "
+            "all the way."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, p in zip("abcd", pts):

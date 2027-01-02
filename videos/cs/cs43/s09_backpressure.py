@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, module_box,
                                    trace)
@@ -14,11 +16,28 @@ def fmt_t(x):
 class Backpressure(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.hockey()
         self.bounded()
         self.storm()
         self.throttle()
         self.defences()
+
+    def way_in(self):
+        with self.voiceover(
+            "Tickets for the concert go on sale at nine. By one minute past, the page won't load. <bookmark "
+            "mark='a'/> So you press refresh. So does everyone else, every few seconds. <bookmark mark='b'/> Now "
+            "the site has ten times the requests, and it's slower than ever. <bookmark mark='c'/> Everybody's "
+            "trying to help themselves, and together they're keeping it down. What should it have told you at one "
+            "minute past nine?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("ticket + clock"), r"on sale at nine"),
+                B.Panel(picture("crowd > repeat"), r"everybody presses refresh"),
+                B.Panel(picture("repeat*5 > server_rack"), r"ten times the work"),
+                B.Panel(picture("server_rack > ?"), r"what should it have said?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Backpressure", r"What should a service do with more work than it can do?", lit=(2007, 2021), extra=((2007, r"Nygard: \ the circuit breaker"),
@@ -219,14 +238,14 @@ class Backpressure(WatchScene):
                           r"decide", 6.6, font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, DOWN, buff=0.45).align_to(tab, LEFT)
         with self.voiceover(
-            "gRPC's retry throttling gives each client a bucket of tokens. <bookmark mark='a'/> Each failure costs "
-            "a token, each success earns back a tenth of one, and when the bucket is less than half full, the "
-            "client stops retrying and reports the failure at once. <bookmark mark='b'/> In our outage the bucket "
-            "falls below half within the first second: only forty-nine failures are retried. The peak is a hundred "
-            "and thirty-nine, and the service is back to normal as soon as it returns. "
-            "<bookmark mark='c'/> The cost: nine hundred requests, every one that arrived during the "
-            "outage, got an error instead of an answer. Whether that is acceptable is a product decision; the "
-            "alternative was almost ninety more seconds of overload for everyone."
+            
+            "One such budget is built into gRPC. Each client has a bucket of tokens. <bookmark mark='a'/> A "
+            "failure costs one, and a success earns back a tenth. When the bucket is less than half full, the "
+            "client stops retrying, and says so at once. <bookmark mark='b'/> In our outage that happens within "
+            "the first second. Only forty-nine failures are retried, the peak is a hundred and thirty-nine, and "
+            "the service is back to normal as soon as it returns. <bookmark mark='c'/> The cost: all nine hundred "
+            "requests from the outage got an error and no answer. Is that acceptable? That's for the product's "
+            "makers to say. The alternative was almost ninety more seconds of overload for everyone."
         ) as vo:
             self.play(FadeIn(head), Create(bucket), FadeIn(level), Create(half), FadeIn(bl), FadeIn(ill))
             vo.wait_until("a")
@@ -279,15 +298,15 @@ class Backpressure(WatchScene):
         moral = wrapped_label(r"an infinite buffer turns overload into latency, \ latency into timeouts, \ and "
                               r"timeouts into retries", 12.4, font_size=22, color=HEAD).move_to([0, -2.85, 0])
         with self.voiceover(
-            "These are one family of defences. <bookmark mark='a'/> A circuit "
-            "breaker, described in Michael Nygard's book Release It! in 2007, watches calls to a dependency. "
-            "When failures pass a threshold it opens, and calls fail at once, unsent. After a cool-down "
-            "it lets a trial call through: success closes it, failure opens it again. <bookmark mark='b'/> Load "
-            "shedding refuses work at the door, the cheapest first. Admission control caps the requests in "
-            "flight, adapting the cap as TCP adapts its window. And deadlines, which chapter "
-            "nine sends down a call chain, let a service drop work whose caller has already given up. "
-            "<bookmark mark='c'/> An infinite buffer only turns overload into latency, "
-            "latency into timeouts, and timeouts into retries."
+            
+            "These belong to one family. <bookmark mark='a'/> Michael Nygard's book Release It!, in 2007, "
+            "described the circuit breaker. It watches the calls to another service. Too many failures, and it "
+            "opens: calls now fail at once, without being sent. After a while it lets one through. If that works "
+            "it closes, and if not it opens again. <bookmark mark='b'/> Load shedding turns work away at the "
+            "door, the cheapest first. Admission control limits how many requests are inside at once. And "
+            "deadlines, in the next chapter, let a service drop work nobody is waiting for any more. <bookmark "
+            "mark='c'/> An endless buffer only turns overload into waiting, waiting into timeouts, and timeouts "
+            "into retries."
         ) as vo:
             self.play(FadeIn(head), FadeIn(closed), FadeIn(opened), FadeIn(halfo), FadeIn(e1), FadeIn(e2),
                       FadeIn(e3), FadeIn(e4), FadeIn(token))

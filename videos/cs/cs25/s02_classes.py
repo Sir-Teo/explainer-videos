@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, mono)
 
@@ -7,8 +9,24 @@ from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, mono)
 class Classes(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.defs()
         self.map_()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're waiting at a country bus stop, and there's no timetable. <bookmark mark='a'/> If the bus "
+            "comes, you'll know for certain that there is one. <bookmark mark='b'/> But it's been an hour, and "
+            "the road is empty. Is there no bus, or is it just late? <bookmark mark='c'/> Waiting can only ever "
+            "tell you yes. Some questions about programs are exactly like that."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > clock"), r"a stop with no timetable"),
+                B.Panel(B.row(B.pic('bus', 3.2), B.say_(r'yes!', '#4CD98A', 130), buff=0.8), r"if it comes, you know"),
+                B.Panel(picture("!bus"), r"never, or only late?"),
+                B.Panel(picture("hourglass > ?"), r"waiting never says no"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Decidable and recognizable", r"What does it mean to half-solve a problem?", lit=(1936, 1944), extra=((1936, r"Turing; \ Church"), (1944, r"Post's r.e. sets")), part=PART, said="Chapter one. Decidable, and recognizable.")
@@ -33,7 +51,13 @@ class Classes(WatchScene):
             label(r"$K$ is not decidable: \ Part 1's diagonal argument", font_size=22, color=NO),
         ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.45)
         with self.voiceover(
-            "Part 1 proved that halting is undecidable. <bookmark mark='a'/> A decider always halts and answers membership correctly. <bookmark mark='b'/> A recognizer accepts every member and never accepts a nonmember. On a nonmember it may reject or run forever. <bookmark mark='c'/> Co-recognizable means that the complement has a recognizer. <bookmark mark='d'/> K contains machine descriptions whose machines halt on their own descriptions, whether accepting or rejecting. <bookmark mark='e'/> Simulate the machine; any halt confirms membership in K. <bookmark mark='f'/> But the diagonal argument proves no decider for K exists."
+            
+            "So there are better and worse answers. <bookmark mark='a'/> The best is a machine that always stops, "
+            "with the right answer: a decider. <bookmark mark='b'/> Weaker is the bus stop. Every yes is right, "
+            "but a no may take for ever. That's a recognizer. <bookmark mark='c'/> Or only the noes are certain. "
+            "<bookmark mark='d'/> The famous example is K, the machines that stop when fed their own description. "
+            "<bookmark mark='e'/> To confirm one, just run it. <bookmark mark='f'/> But no machine can decide K "
+            "in every case."
         ) as vo:
             self.play(FadeIn(head))
             for mk, r_ in zip("abcdef", rows):
@@ -67,7 +91,13 @@ class Classes(WatchScene):
         cor = label(r"so the complement of $K$ is \textbf{not} recognizable: \ otherwise $K$ would be decidable",
                     font_size=21, color=NO).next_to(thm, UP, buff=0.15)
         with self.voiceover(
-            "Draw the classes. <bookmark mark='a'/> Recognizable sets on the left, co-recognizable on the right. <bookmark mark='b'/> Their intersection is exactly the decidable sets. Dovetail recognizers for a language and its complement. Wait for one to ACCEPT, not merely halt. Exactly one accepts eventually, and neither gives a false acceptance. <bookmark mark='c'/> K is recognizable and undecidable, so its complement cannot be recognizable. <bookmark mark='d'/> TOT, the machines halting on every input, is neither recognizable nor co-recognizable. This forbids uniform recognizers for the two sides; it does not rule out finite proofs for particular machines."
+            
+            "Here they are as a map. <bookmark mark='a'/> On the left, questions where a yes can be confirmed. On "
+            "the right, those where a no can. <bookmark mark='b'/> Where they overlap, you can confirm both, and "
+            "that makes the question decidable. Run both machines in turn, and one of them must say yes. "
+            "<bookmark mark='c'/> The halting set K is on the left only. Its opposite, never halting, can't be "
+            "confirmed by any machine. <bookmark mark='d'/> And some questions are outside both. Does this "
+            "program stop on every input? Neither answer can always be confirmed."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

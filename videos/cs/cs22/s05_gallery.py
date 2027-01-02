@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, load, mono, words)
 
@@ -13,9 +14,25 @@ THREE = [DATA, YES, HEAD]
 class Gallery(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.comb()
         self.fisk()
         self.cost()
+
+    def way_in(self):
+        with self.voiceover(
+            "The museum closes for the night. Each guard gets a chair. They can turn round, but they may not get "
+            "up. <bookmark mark='a'/> And the building is full of corners that hide things. <bookmark mark='b'/> "
+            "How many guards do you need, so that no painting is out of sight? <bookmark mark='c'/> You'd like an "
+            "answer for any building at all, however crooked."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("capitol > lock"), r"closed for the night"),
+                B.Panel(picture("maze + eye"), r"corners hide things"),
+                B.Panel(picture("p1*5 > ?"), r"how many guards do you need?"),
+                B.Panel(picture("blueprint > ?"), r"one answer for every building?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Guarding an art gallery", r"How many guards does a polygon need?", lit=(1975, 1978), extra=((1975, r"Chv\'atal"), (1978, r"Fisk's proof")), part=PART, said="Chapter four. Guarding an art gallery.")
@@ -45,7 +62,13 @@ class Gallery(WatchScene):
             side.width = 5.4
             side.to_edge(RIGHT, buff=0.45)
         with self.voiceover(
-            "Klee's gallery is a simple polygon without holes. A point guard sees along every segment that stays inside it. <bookmark mark='a'/> Chvátal proved in 1975 that floor n over three guards always suffice, and some polygons require that many. <bookmark mark='b'/> This comb has seventeen walls and five separated teeth. No guard can see all the way into two tips, so it needs five guards, exactly the bound. The theorem concerns continuous point guards; camera direction, range and obstacles inside a room would define other problems."
+            
+            "Victor Klee asked this question in the nineteen-seventies. The museum has n straight walls, and no "
+            "columns inside. <bookmark mark='a'/> In 1975 Václav Chvátal proved that a third of n is always "
+            "enough, rounded down. And sometimes you do need that many. <bookmark mark='b'/> Here's why. This "
+            "comb has seventeen walls and five teeth, set apart. To see into the tip of a tooth, you have to "
+            "stand close to it. Nobody can see into two tips at once. So it takes five guards, and the rule says "
+            "five."
         ) as vo:
             self.play(FadeIn(head), Create(poly), FadeIn(side[0]))
             vo.wait_until("a")
@@ -98,15 +121,15 @@ class Gallery(WatchScene):
             side.width = 6.4
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "Steve Fisk found a proof in 1978 that fits on a postcard. <bookmark mark='a'/> First triangulate the "
-            "gallery with diagonals. That is always possible: Gary Meisters showed every polygon has an ear, three "
-            "consecutive corners whose triangle lies inside, and cutting ears one by one triangulates it. <bookmark "
-            "mark='b'/> The triangles, joined across diagonals, form a tree. Colour the corners of one triangle "
-            "blue, green and yellow; each neighbouring triangle shares two coloured corners, so its third has only "
-            "one colour left. Walking the tree colours every corner, and every triangle gets all three colours. "
-            "<bookmark mark='c'/> Some colour is used at most n over three times. <bookmark mark='d'/> Put a guard "
-            "on every corner of that colour. Each triangle has one, and a triangle is seen entirely from any of its "
-            "corners, so the whole gallery is watched."
+            
+            "In 1978 Steve Fisk found a proof that fits on a postcard. <bookmark mark='a'/> First cut the floor "
+            "into triangles, from corner to corner. That always works, because there's always an ear: a corner "
+            "that you can simply snip off. Snip until nothing is left. <bookmark mark='b'/> Now colour the "
+            "corners. Give one triangle blue, green and yellow. The triangle next to it shares two of them, so "
+            "its last corner has only one colour left. Go on like this, and every triangle gets all three. "
+            "<bookmark mark='c'/> One of the colours is used at most a third of the time. <bookmark mark='d'/> "
+            "Put a guard on every corner of that colour. Each triangle has one, and from a corner you can see the "
+            "whole triangle. So the whole museum is watched."
         ) as vo:
             self.play(FadeIn(head), Create(poly), FadeIn(vdots))
             vo.wait_until("a")
@@ -128,7 +151,17 @@ class Gallery(WatchScene):
 
     def cost(self):
         with self.voiceover(
-            "How fast can we triangulate a simple polygon without holes? <bookmark mark='a'/> Maintaining a set of valid ears gives a quadratic algorithm. Our short implementation repeatedly rescans candidates and containment points, and can take cubic time. The displayed count records candidate and containment tests, not every arithmetic operation. <bookmark mark='b'/> Splitting into monotone pieces, then using stacks, gives n log n time. <bookmark mark='c'/> Chazelle proved a linear-time bound in 1991. <bookmark mark='d'/> Our two hundred polygons, each with sixty vertices, all pass independent triangle, area and colouring checks. The smallest colour gives a valid guard set, usually smaller than the worst-case bound, without certifying a minimum. <bookmark mark='e'/> Finding a minimum continuous point-guard set is existential-real complete, hence NP-hard. This is a different task from Fisk's constructive guarantee. <bookmark mark='f'/> Coverage and triangulation motivate practical variants, whose geometric and visibility assumptions must be stated separately."
+            
+            
+            "How quickly can you cut a floor into triangles? <bookmark mark='a'/> Looking for ears takes about n "
+            "squared steps, if you do it carefully. Ours is simpler, and can be slower still. <bookmark "
+            "mark='b'/> First split it into pieces that never turn back, and you get n log n. <bookmark "
+            "mark='c'/> In 1991 Bernard Chazelle proved that time in proportion to n is enough. <bookmark "
+            "mark='d'/> We made two hundred floors, each with sixty corners, and checked every cut and every "
+            "colour. The rarest colour often gives fewer guards than the rule allows. It may still not be the "
+            "fewest possible. <bookmark mark='e'/> Finding the fewest is hard. It's at least as hard as the "
+            "famous NP-hard problems. <bookmark mark='f'/> And real museums have columns, cameras with a narrow "
+            "view, and much else that this leaves out."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.pair(B.pic("polytope"), B.pic("clock"), h=2.6, w=3.6, buff=0.7), r"how fast can we cut it up?"),

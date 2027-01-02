@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, sci)
 
@@ -7,9 +10,25 @@ from videos.cs.cs27.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_rig
 class Classes(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.kinds()
         self.amplify()
         self.adleman()
+
+    def way_in(self):
+        with self.voiceover(
+            "Does the soup need salt? You don't drink the whole pot to find out. One spoonful will do, if you've "
+            "stirred it. <bookmark mark='a'/> It might mislead you, so you take a few more. <bookmark mark='b'/> "
+            "A computer can work like that as well: toss a coin, look in a few places, and answer. <bookmark "
+            "mark='c'/> How often will it be wrong, and how sure can you make it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("teacup + salt > ?"), r"one spoonful will do"),
+                B.Panel(B.say_(r"salty? \ salty? \ fine","#4ADE80",84), r"a few more, to be sure"),
+                B.Panel(picture("coin > laptop"), r"a computer can gamble too"),
+                B.Panel(picture("laptop > gauge_face"), r"how sure can it get?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Randomized classes", r"What can an algorithm with coins decide?", lit=(1977, 1983), extra=((1977, r"Gill"), (1978, r"Adleman"), (1983, r"Sipser--G\'acs--Lautemann")), part=PART, said="Chapter one. Randomized classes.")
@@ -40,7 +59,15 @@ class Classes(WatchScene):
                   color=NO),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Randomized decision classes use probabilities over the algorithm’s own independent coins, for each fixed input. <bookmark mark='a'/> RP has polynomial worst-case running time, rejects every no-instance, and accepts each yes-instance with probability at least one half. Compositeness supplies an example. <bookmark mark='b'/> coRP reverses those roles: yes-instances always pass, and no-instances are rejected with probability at least one half. <bookmark mark='c'/> ZPP requires zero error and expected polynomial running time on every input. <bookmark mark='d'/> BPP has polynomial worst-case running time and error at most one third on every input. Identity testing is a one-sided example within BPP. <bookmark mark='e'/> P is contained in ZPP, which equals the intersection of RP and coRP; these classes lie within BPP and PSPACE. <bookmark mark='f'/> None of these definitions averages over an input distribution. An adversary may choose the input."
+            
+            "Let's sort the gamblers by the mistakes they can make. <bookmark mark='a'/> The first kind never "
+            "says yes when the answer is no. But it may miss a true yes, up to half the time. That's RP. "
+            "<bookmark mark='b'/> Its mirror image never misses a yes, and may be fooled by a no. <bookmark "
+            "mark='c'/> The third kind never makes a mistake at all, but sometimes it needs a long time. "
+            "<bookmark mark='d'/> The fourth kind can be wrong either way, as long as it's right two times in "
+            "three. That's BPP, the class people mean by fast with coins. <bookmark mark='e'/> Here's how they "
+            "nest. Plain P sits inside them all. <bookmark mark='f'/> And the luck is only in the coins. The "
+            "question itself may be as nasty as anyone likes."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             for mk, r in zip("abcd", tab.cells[1:]):
@@ -75,7 +102,13 @@ class Classes(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(tab, RIGHT, buff=0.8).align_to(tab, UP)
         fit_right(notes)
         with self.voiceover(
-            "Any fixed error bound below one half can be amplified. <bookmark mark='a'/> Run the algorithm independently an odd number of times and take the majority answer. <bookmark mark='b'/> We evaluate this expression numerically and check it against exact rational sums. <bookmark mark='c'/> Hoeffding’s inequality gives the simpler upper bound exponential in minus the number of runs divided by eighteen. <bookmark mark='d'/> Thus a linear number of independent repetitions in the desired error exponent suffices; independence and a constant gap below one half are essential."
+            
+            "So what if it's wrong one time in three? <bookmark mark='a'/> Ask it again and again, with fresh "
+            "coins each time, and go with the majority. <bookmark mark='b'/> These are the exact chances that the "
+            "majority is wrong. <bookmark mark='c'/> There's a simple rule that bounds them: the error is at most "
+            "e to the minus k over eighteen, for k runs. <bookmark mark='d'/> So every few dozen runs cut the "
+            "error by the same factor, and you can have it as small as you like. It only works if the runs are "
+            "independent, and if each one is clearly better than a guess."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -106,7 +139,14 @@ class Classes(WatchScene):
                   r"hierarchy of Part 26", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Amplification also gives a nonuniform simulation of BPP. <bookmark mark='a'/> Reduce each fixed input’s failure probability below one divided by two raised to the quantity n plus one, using polynomially many independent runs. <bookmark mark='b'/> A union bound over all two-to-the-n inputs of length n makes the probability that a coin string fails on any of them less than one half. <bookmark mark='c'/> Hence at least one fixed coin string works for every input of that length. This is an existence argument. <bookmark mark='d'/> Hardwire that polynomial-length string into a polynomial-size circuit or advice string. The argument does not give a uniform efficient procedure for finding it. <bookmark mark='e'/> This proves BPP is contained in P over poly. The Sipser–Gács–Lautemann theorem separately places BPP in the second level of the polynomial hierarchy and its dual."
+            
+            "Now a lovely argument by Leonard Adleman. It gets rid of the coins. <bookmark mark='a'/> Repeat "
+            "until the chance of failing on any one input is tiny, less than one in two to the n plus one. "
+            "<bookmark mark='b'/> There are two to the n inputs of length n. Add up all those tiny chances, and "
+            "the total is still less than a half. <bookmark mark='c'/> So some single list of coin tosses never "
+            "fails, whatever the input. It has to exist. <bookmark mark='d'/> Build that lucky list into the "
+            "program, one for each length. We don't know how to find it, but it's there. <bookmark mark='e'/> So "
+            "every problem you can solve fast with coins also has small circuits without any."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, ln in zip("abcde", lines):

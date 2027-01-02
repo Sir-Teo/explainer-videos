@@ -3,6 +3,8 @@ from __future__ import annotations
 import cmath as cm
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -96,10 +98,26 @@ def qft_circuit(n, x0, y0, dx=0.66, dy=0.62, box=0.5, size=22):
 class Qft(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.definition()
         self.product()
         self.count()
         self.catch()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody plays a chord, and a good musician names the notes: C, E and G. <bookmark mark='a'/> All "
+            "that reached their ear was one wobbling line. Computers pull such lines apart all day long. "
+            "<bookmark mark='b'/> The longer the recording, the longer it takes. <bookmark mark='c'/> A quantum "
+            "computer does it in almost no steps at all. But there's a catch: it may tell you only one note."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("speaker > ear"), r"which notes are these?"),
+                B.Panel(B.row(B.pic('wave', 2.8), B.arrow(), B.bars([(1, '', r'C', '#FFD166'), (1, '', r'E', '#5AC8FA'), (1, '', r'G', '#4CD98A')], height=2.2), buff=0.7), r"one line, pulled apart"),
+                B.Panel(picture("wave > hourglass"), r"longer takes longer"),
+                B.Panel(picture("qubit > ?"), r"fast, but only one note"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"The quantum Fourier transform", r"Can $2^n$ amplitudes be transformed with $n^2$ "
@@ -224,14 +242,14 @@ class Qft(WatchScene):
         ex = wrapped_label(r"$j = 5 = 101_2$, \ $n = 3$: \ each output qubit's phase, \ in turns; \ no "
                            r"entanglement at all", 4.6, font_size=19, color=WHITE).next_to(dials, LEFT, buff=0.6)
         with self.voiceover(
-            "Here is the fact that makes the quantum transform cheap. <bookmark mark='a'/> Write the output index k "
-            "in binary. The phase of each term splits into one factor per bit of k, <bookmark mark='b'/> and a sum "
-            "over all bit strings of a product is a product of sums. <bookmark mark='c'/> So the transform of a basis "
-            "state is a product of n single qubits, each an equal mix of zero and one with its own phase. "
-            "<bookmark mark='d'/> Whole turns do nothing, so the l-th qubit's phase only sees the last l bits of j, "
-            "read as a binary fraction. <bookmark mark='e'/> For j equals five on three qubits: half a turn, a "
-            "quarter turn, and five eighths. Nothing is entangled. Each output qubit needs only a Hadamard and a few "
-            "rotations."
+            
+            "Here's why it's so cheap. <bookmark mark='a'/> Write the output index k in binary, and each phase "
+            "splits into one factor for every bit of k. <bookmark mark='b'/> A sum over all bit strings of a "
+            "product is a product of sums. <bookmark mark='c'/> So a basis state turns into n separate qubits, "
+            "each an equal mix of zero and one with a phase of its own. <bookmark mark='d'/> Whole turns do "
+            "nothing. So the l-th qubit only feels the last l bits of j, read as a fraction of a turn. <bookmark "
+            "mark='e'/> For j equals five on three qubits that's half a turn, a quarter, and five eighths. "
+            "Nothing is entangled. Each one needs a Hadamard and a few small rotations."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

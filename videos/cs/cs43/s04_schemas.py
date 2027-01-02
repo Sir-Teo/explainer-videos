@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, mono,
                                    module_box, tag_box)
@@ -49,10 +51,26 @@ def field_row(text, color, w, size=17):
 class Schemas(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rolling()
         self.subtyping()
         self.cases()
         self.trap()
+
+    def way_in(self):
+        with self.voiceover(
+            "A school prints a new form, with an extra box for a phone number. <bookmark mark='a'/> But old forms "
+            "lie in every drawer, and they keep coming in with no box at all. <bookmark mark='b'/> And one office "
+            "still has the old instructions, so nobody there knows what the new box is for. <bookmark mark='c'/> "
+            "Old and new are mixed up for years. Which changes can you make without anybody getting stuck?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('clipboard', 2.3), B.say_('+ phone', '#4CD98A', 90), buff=0.6), r"the form gets a new box"),
+                B.Panel(picture("folder > clipboard*4"), r"old forms keep coming"),
+                B.Panel(picture("clipboard > person > ?"), r"an old reader, a new box"),
+                B.Panel(picture("two_docs + p2"), r"old and new, all mixed up"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Schemas that evolve", r"How can a format change while old code still reads it?", lit=(2009, 2016), extra=((2009, r"Avro"), (2016, r"proto3: \ no required fields")), part=PART, said="Chapter three. Schemas that evolve.")
@@ -82,12 +100,13 @@ class Schemas(WatchScene):
             rule(r"v1 code", DATA, r"v2 data", LAM, r"forward compatible:", HEAD, r"old code reads new data"),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(DOWN, buff=0.55)
         with self.voiceover(
-            "A schema is never changed everywhere at once. <bookmark mark='a'/> Servers are upgraded a few at a "
-            "time, in a rolling deploy, so for a while old and new code run side by side and send each other "
-            "messages. <bookmark mark='b'/> And data outlives code: a database or a log, which Part 46 takes up, "
-            "holds bytes written years ago. <bookmark mark='c'/> So a change must be backward compatible: new code "
-            "can read old data. <bookmark mark='d'/> And usually it must be forward compatible as well: old code, "
-            "not yet upgraded, can read what new code writes."
+            
+            "You can't change a schema everywhere at once. <bookmark mark='a'/> Servers are upgraded a few at a "
+            "time, in a rolling deploy, so for a while old code and new code send each other messages. <bookmark "
+            "mark='b'/> And data outlives code: a database may hold bytes written years ago. <bookmark mark='c'/> "
+            "So new code must be able to read old data. That's backward compatible. <bookmark mark='d'/> And old "
+            "code, not upgraded yet, should usually be able to read what new code writes. That's forward "
+            "compatible."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -193,13 +212,14 @@ class Schemas(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(tab, DOWN, buff=0.45).set_x(0)
         groups = [VGroup(*line) for line in tab.cells]
         with self.voiceover(
-            "Our checker applies that rule both ways to seven changes of a small schema: a required word, field "
-            "one, and an optional count, field two. <bookmark mark='a'/> Adding or removing an optional field is"
-            " safe both ways. <bookmark mark='b'/> Adding a required field breaks backward compatibility: old "
-            "data never contains it. Removing one breaks forward compatibility: old readers still demand it. "
-            "<bookmark mark='c'/> Changing a type breaks both. <bookmark mark='d'/> Widening a 32-bit integer to"
-            " 64 bits passes, since both are varints, though an old reader truncates values that no longer fit. "
-            "<bookmark mark='e'/> And renumbering a field passes, both ways. That verdict is wrong."
+            
+            "Our checker tries that rule both ways on seven changes to a small schema. It has a required word, "
+            "field one, and an optional count, field two. <bookmark mark='a'/> Add or remove an optional field, "
+            "and everybody's fine. <bookmark mark='b'/> Add a required field, and new code can't read old data, "
+            "which never had it. Remove one, and old readers still demand it. <bookmark mark='c'/> Change a type, "
+            "and it breaks both ways. <bookmark mark='d'/> Widening a 32-bit integer to 64 bits passes, since "
+            "both are varints, though an old reader will cut off a value that's too big. <bookmark mark='e'/> And "
+            "renumbering a field passes, both ways. That verdict is wrong."
         ) as vo:
             self.play(FadeIn(head), FadeIn(v1), FadeIn(groups[0]), FadeIn(tab.rule))
             vo.wait_until("a")

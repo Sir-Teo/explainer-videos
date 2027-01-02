@@ -20,6 +20,62 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "Next time, Part 39: Distributed systems, scale.":
+        "下一次，第39部分：分布式系统，规模。<bookmark mark='a'/>复制与法定人数，两阶段提交，以及它为什么可能永远阻塞；<bookmark mark='b'/>精确表述的 CAP 定理；<bookmark mark='c'/>还有用原子钟换取一致性的 Spanner。<bookmark mark='d'/>而那个作业将在十六台 Pebble 上运行，其中一台会在中途崩溃：账本第十五行。",
+    "Your car makes a strange noise. At the garage, of course, it purrs.":
+        "你的车有怪声。到了修车厂，它偏偏安静得很。<bookmark mark='a'/>师傅绕着街区开了十圈，什么也没听见。<bookmark mark='b'/>原来，要在寒冷的早晨、油箱加满、向左转弯，三样凑齐了，才会响。<bookmark mark='c'/>一群计算机里最糟的故障，就是这样藏着的。你要怎么才能把它们全找出来？",
+    "A website lets the public vote on a name for a ship.":
+        "一个网站让大家投票给一艘船起名。<bookmark mark='a'/>有个人开了一千个账号，赢了。<bookmark mark='b'/>在开放的互联网上，你看不见屏幕后面是谁。<bookmark mark='c'/>那就让每一票都要付出一小时的难题。这样一千票就要一千小时，不管你用什么名字。用这样的选票，能造出什么来？",
+    "You were ill, so you ask two classmates when the essay is due.":
+        "你生病了，于是问两个同学作文什么时候交。<bookmark mark='a'/>一个说星期二。另一个说星期四，还发誓老师就是这么说的。<bookmark mark='b'/>是哪个朋友在瞎编？<bookmark mark='c'/>还是老师对他们说了不同的话？你查不出来。要问多少个人，一个说谎的人才不再要紧？",
+    "You wouldn't trust a car because its drawings look right.":
+        "你不会因为图纸看着没问题就信任一辆车。<bookmark mark='a'/>总得有人开着它去撞墙。<bookmark mark='b'/>可撞一堵墙，说明不了它在冰上打滑会怎样。<bookmark mark='c'/>于是你用一千种方式去撞。还要撞一辆少了零件的车，好确认你的测试真能发现问题。我们的五台计算机，马上就要受到同样的对待。",
+    "Five people are on a phone call, and the one running it drops out.":
+        "五个人在开电话会议，主持的那个人忽然掉线了。<bookmark mark='a'/>有两个人同时开口。出于礼貌，又都停下。<bookmark mark='b'/>然后又在同一刻开口，又同时停下。<bookmark mark='c'/>最后，其中一个碰巧少等了一会儿，会就继续开下去了。需要选出新领导者的计算机，也会这样卡住。",
+    "A club has five members, who are rarely all in the room. Their rule is that nothing is decided unless three agree.":
+        "一个俱乐部有五名成员，很少能全都到场。他们的规矩是：至少三个人同意，才算决定。<bookmark mark='a'/>星期一，三个人定下了俱乐部的名字。<bookmark mark='b'/>星期二，来的是另外三个人。可总共只有五名成员，必定有人两次都在。<bookmark mark='c'/>而这个人可以说：等等，我们已经有名字了。",
+    "Three friends vote by post: the sea, or the mountains?":
+        "三个朋友通过邮寄投票：去海边，还是去山里？<bookmark mark='a'/>你寄出了自己的票，也收到了另外一封。现在是一比一。<bookmark mark='b'/>第三封迟迟不到。不等它就决定，收到了那封信的朋友可能会做出相反的决定。<bookmark mark='c'/>等它，它可能永远不来。总该有个聪明的规则能解开这个局吧？",
+    "You sit down to play cards with strangers.":
+        "你坐下来和几个陌生人打牌。<bookmark mark='a'/>发第一手牌之前，有几件事你想先弄清楚。会不会有人打到一半就走？<bookmark mark='b'/>一个人可以想多久，你才不再等他？<bookmark mark='c'/>会不会有人作弊？<bookmark mark='d'/>每个答案都会改变一场公平的牌局能保证什么。一群计算机也是这样。",
+    "Count everybody in a school, in the middle of break.":
+        "课间的时候，数一数学校里有多少人。<bookmark mark='a'/>你一间一间地数，数过的人又走进了下一间，你把他数了两遍。<bookmark mark='b'/>另一个人正在走廊里，根本没被数到。<bookmark mark='c'/>你可以让所有人站住别动。银行可不行。它得在钱还在流动的时候把钱数清楚。",
+    "Two people put their photos of one birthday party together.":
+        "两个人把同一场生日会的照片放到一起。<bookmark mark='a'/>按一台相机的时间，八点零一分蜡烛已经灭了。<bookmark mark='b'/>按另一台的时间，八点零三分蜡烛还亮着。<bookmark mark='c'/>所以有一只表错了。但这两张的先后你照样排得出来：蜡烛总是先燃着，后熄灭。计算机能不能也这样，干脆不看钟？",
+    "You text a friend: are you still coming? Nothing comes back.":
+        "你给朋友发消息：还来吗？没有回音。<bookmark mark='a'/>也许手机没电了。也许正在开车。也许回复了，可回复丢了。<bookmark mark='b'/>从你这边看，全都一模一样。<bookmark mark='c'/>可你还是得决定要不要出门。一台等着另一台计算机的计算机，整天就卡在这个处境里。",
+    "There are three ways to look for a fault like that, and people use all of them.":
+        "要找出这样的故障有三种办法，大家三种都用。<bookmark mark='a'/>检查模型。亚马逊的工程师用一种叫 TLA plus 的语言描述了 S3、DynamoDB 等系统，再让程序去搜可能发生的情形。它找到了评审和测试都漏掉的错误。其中一个需要三十五步，顺序分毫不差。<bookmark mark='b'/>测试真家伙。Kyle Kingsbury 的 Jepsen 在真实的数据库下面切断网络，再检查它们的回答。在一长串文档里保证过不会出错的系统中，它找到了丢失的写入和过时的读取。<bookmark mark='c'/>或者证明程序本身。2015年，Verdi 和 IronFleet 两个项目验证了能实际运行的 Raft 和 Paxos，每一行代码要配好几行证明。<bookmark mark='d'/>我们自己的测试说明了前两种为什么难。图8的错误在一千次随机风暴里只露面一次。忘记投票的错误从未出现，直到我们瞄准了下手，才在八十七次运行里暴露。",
+    "Lamport's clocks turn this into numbers.":
+        "Lamport 时钟把它变成数字。<bookmark mark='a'/>每个进程有一个计数器，每发生一个事件就加一。每条消息都带着发送方的计数，接收方跳到它后面：取两者中较大的，再加一。<bookmark mark='b'/>所以如果 a 先于 b 发生，a 的数字就更小。数字相同时按进程编号排，所有进程就得到同一个顺序，足够造出一把不需要中央服务器的锁。<bookmark mark='c'/>但反过来不成立。在两百次随机运行里，彼此没有先后的事件对，几乎每次也拿到了不同的数字，两万三千对里有一万九千对。数字小，不等于更早。",
+    "First, the obvious approach: set every clock from a good one, over the network.":
+        "先看最直接的办法：通过网络，用一个好钟去校准每个钟。<bookmark mark='a'/>客户端记下请求发出的时刻 t0。服务器记下请求到达的时刻 t1，和回复发出的时刻 t2。客户端再记下回复到达的时刻 t3。<bookmark mark='b'/>如果去程和回程一样久，这个平均值就是两个钟差多少，这个差就是往返时间。<bookmark mark='c'/>真实偏差是五秒、单程各四十毫秒时，答案分毫不差。但如果请求走了七十毫秒、回复只走十毫秒，就会偏三十毫秒，而客户端能测到的任何东西都看不出来。<bookmark mark='d'/>所以这样校准的钟，在互联网上能准到毫秒，在局域网上能准到微秒。很有用，但两件几乎同时的事谁先谁后，它说不出来。",
+    "A program on a single computer never has to think about three things.":
+        "单台计算机上的程序从来不用考虑三件事。<bookmark mark='a'/>部分失效：有些机器崩溃了，其余的还在跑，得决定没有它们该怎么办。<bookmark mark='b'/>没有共同的时钟：每台机器的钟都会漂移，一天差上几秒，所以两台机器连现在几点都说不到一块儿去。<bookmark mark='c'/>等待没有上限：一条消息要走多久都有可能。这叫异步。<bookmark mark='d'/>我们在这里造的每样东西，都是与这三个事实共处的办法；每条不可能性定理，都是把其中一个说精确了。",
+    "Protocols fast enough to use came much later.":
+        "快到能实际使用的协议，很久以后才出现。<bookmark mark='a'/>1999年，Miguel Castro 和 Barbara Liskov 的 PBFT 运行了一个能容忍说谎副本的文件系统，速度几乎和普通的一样。就是我们刚才走过的那个。如果主副本行为不端，就用视图更换把它换掉。但每个人都要和每个人通信，消息数按 n 的平方增长。<bookmark mark='b'/>在2019年的 HotStuff 里，大家都把票发给领导者，由它合成一个签名，所以消息数只按 n 增长。一百个副本时，OM 需要十的六十六次方条消息，PBFT 大约两万条，HotStuff 六百条。",
+    "How safe is a payment with z blocks on top of it?":
+        "上面压了 z 个区块的付款有多安全？<bookmark mark='a'/>攻击者偷偷挖一条不含这笔付款的链，然后赛跑着要超过去。如果他占算力的 q，每个新区块属于他的概率就是 q。每一步的赔率都对他不利，落后 k 个区块时，追上的概率是 q 比 p 的 k 次方。<bookmark mark='b'/>Nakamoto 的论文在这里用了近似。2014年，Meni Rosenfeld 算出了精确答案，我们模拟的二十万次赛跑也与之相符。面对百分之十的攻击者和六个区块，风险不是万分之二，而是万分之六。<bookmark mark='c'/>要把风险降到千分之一，对付百分之十的算力需要六个区块，百分之三十需要三十二个，百分之四十需要一百三十三个。你永远不能完全确定，但每多等一个区块，就安全得多。",
+    "The limit is exact. <bookmark mark='a'/> Why not three f generals with f traitors? Split them into three groups, and let one general stand in for each group. That would solve the case of three generals and one traitor, and we've just seen that nobody can. <bookmark mark='b'/> With three f plus one, our algorithm always works, though the number of messages grows as n to the power f plus one. <bookmark mark='c'/> Signatures change everything. A traitor can't forge what the commander signed, so agreement is possible with any number of traitors. <bookmark mark='d'/> When messages can take any time at all, three f plus one holds for every protocol. To survive one liar you need four machines. To survive two, seven.":
+        "这个界限是精确的。<bookmark mark='a'/>为什么三f个将军对付不了f个叛徒？把他们分成三组，每组由一位将军代表。那就等于解决了三个将军、一个叛徒的情形，而我们刚看到，没有人做得到。<bookmark mark='b'/>有三f加一个将军，我们的算法总能成功，只是消息数按 n 的 f 加一次方增长。<bookmark mark='c'/>签名改变了一切。叛徒伪造不了指挥官签过的东西，所以不管有多少叛徒，都能达成一致。<bookmark mark='d'/>如果消息要走多久都没有限制，三f加一对每一种协议都成立。要挺过一个说谎者，需要四台机器。挺过两个，需要七台。",
+    "When is an entry safe? <bookmark mark='a'/> When the leader that created it has stored it on a majority of servers. Then it counts as committed, and every server carries it out, in order. <bookmark mark='b'/> It has to survive a change of leader, and the voting rule sees to that. A server votes only for a candidate whose log is at least as up to date as its own. A winner needs a majority, the entry is on a majority, and so some voter has it. Then the winner has it too. <bookmark mark='c'/> There is one trap, Figure 8 in the paper. A leader mustn't commit an entry from an earlier term just by counting copies. It can be on a majority and still be overwritten later. The leader has to commit one of its own first, and the old ones follow. <bookmark mark='d'/> We planted exactly that bug in our Raft. In a thousand random storms it showed once: a later leader was missing a committed entry. The bug is real, and random testing barely finds it.":
+        "一条日志什么时候算安全？<bookmark mark='a'/>当创建它的领导者把它存到了多数服务器上。这时它就算已提交，每台服务器都按顺序执行它。<bookmark mark='b'/>它必须挺过领导者的更换，投票规则负责这件事。一台服务器只投给日志至少和自己一样新的候选者。获胜要多数票，这条日志又在多数服务器上，所以总有一个投票者有它。那么获胜者也有它。<bookmark mark='c'/>有一个陷阱，就是论文里的图8。领导者不能只靠数副本，就提交更早任期的日志。它可能已经在多数服务器上，后来仍被覆盖。领导者得先提交一条自己任期的，旧的才随之提交。<bookmark mark='d'/>我们在自己的 Raft 里故意埋下了这个错误。一千次随机风暴里，它只露出过一次：后来的一位领导者少了一条已提交的日志。错误是真的，而随机测试几乎找不到它。",
+    "In 1989 Leslie Lamport wrote Paxos up as the tale of a parliament on an imaginary Greek island. It baffled readers so well that the paper took nine years to appear. Here it is plainly. Some processes propose values, and five others, the acceptors, vote.":
+        "1989年，Leslie Lamport 把 Paxos 写成了一个虚构希腊小岛上的议会故事。读者被弄得一头雾水，论文过了九年才发表。这里直白地讲一遍。一些进程提出值，另外五个叫接受者，负责投票。<bookmark mark='a'/>第一阶段。提议者选一个比自己用过的都大的编号，请每个接受者做准备。<bookmark mark='b'/>没有承诺过更高编号的接受者，承诺忽略所有更低的。它还要报告自己上一次接受的提议，如果有的话。<bookmark mark='c'/>拿到多数派的承诺，第二阶段开始。只要有人报告过，提议者就必须提出其中编号最高的那个值。一个都没有报告，才能提自己的。<bookmark mark='d'/>接受者表示同意，除非它们后来又承诺了更高的编号。一旦多数派在同一个编号里接受了某个值，它就被选定了。",
+    "Here is Ben-Or's protocol at work.":
+        "来看 Ben-Or 的协议怎样工作。<bookmark mark='a'/>每个阶段，每个进程都说出自己手里的值。如果多数人说的一样，这个值就被提议。如果超过 f 个进程提议它，就做出决定。哪怕只看到一个提议，你也改用它。一个都没看到，就抛硬币。等到足够多的硬币碰巧一致，下一阶段就能决定。<bookmark mark='b'/>我们跑了两千次，五个进程，其中两个崩溃，延迟随机。平均用了四轮。四分之三的运行在五轮之内结束，最长的一次用了二十七轮。<bookmark mark='c'/>它从未出现分歧，也总能结束。但没有人能说出一个永远够用的轮数，正如 FLP 所说。",
+    "The proof has two steps. <bookmark mark='a'/> First: some starting point is undecided. Line up the inputs, from all zeros to all ones, changing one process at a time. The first must end in zero and the last in one, so somewhere two neighbours differ. But they differ in one process's input only. Crash that process at the very start, and nobody can tell the two apart. So at least one of them was undecided after all. We saw three of those in our table. <bookmark mark='b'/> Second: from an undecided point, whichever message is waiting, the opponent can deliver it and still be somewhere undecided. If not, there would be one critical step. But steps on different processes can be swapped without changing the result, and a step on one process can be hidden by crashing it. <bookmark mark='c'/> So start undecided, and keep delivering the oldest message. Every message arrives. Nobody is silenced. And nobody ever decides.":
+        "证明分两步。<bookmark mark='a'/>第一步：总有某个起点是未定的。把输入排成一列，从全零到全一，每次只改一个进程。第一个必定以零告终，最后一个必定以一告终，所以某处有两个相邻的不同。但它们只差一个进程的输入。让那个进程一开始就崩溃，就没有人能分清这两个。所以其中至少有一个其实是未定的。我们在表里见过三个。<bookmark mark='b'/>第二步：从一个未定的点出发，不管哪条消息在等着，对手都能把它送到，并且仍然停在某个未定的地方。否则就会有一个关键步骤。可是，不同进程上的步骤交换顺序，结果不变，而同一个进程上的步骤，让它崩溃就能掩盖。<bookmark mark='c'/>于是从未定出发，不断送出最早的那条消息。每条消息都会到达。没有人被封口。也没有人做出决定。",
+    "The proof rests on one idea.":
+        "证明只靠一个想法。<bookmark mark='a'/>把某一刻的一切冻结：每个进程知道什么，还有哪些消息在路上。这叫一个配置。<bookmark mark='b'/>从这里出发，也许每一种未来都以零告终。也许每一种未来都以一告终。也许两种都还有可能，这时的配置叫做双价的：还没有定下来。<bookmark mark='c'/>一个能用的协议，必定在某一步从未定变成已定。定理设想了一个对手，他只能控制消息到达的顺序，并且可以让一个进程崩溃。定理证明，这个对手总能躲开那一步。",
+    "Both halves can be proved.":
+        "两半都能证明。<bookmark mark='a'/>先看为什么 f 加一轮就够。最多崩溃 f 次，所以至少有一轮没有崩溃。在那干净的一轮里，每个人都听到了所有人的全部消息。从此所有集合都相同，大家选出同一个最小值。<bookmark mark='b'/>再看为什么 f 轮太少。每一轮都让一个进程在只告诉了另外一个进程之后崩溃。小心地安排，就得到一长串运行。一头是所有人都从零开始，另一头是所有人都从一开始，而每次运行在某个正确的进程看来都和相邻的那次一样。可是在这条链的某处，必有两个相邻的运行做出不同的决定。<bookmark mark='c'/>所以，即使有完美的时钟，挺过 f 次崩溃也要 f 加一轮。没有时钟，情况还要糟得多。",
+    "The second choice is how time behaves.":
+        "第二个选择是时间如何表现。<bookmark mark='a'/>在同步系统里，消息要走多久、机器能有多慢，都有已知的上限。所以少了一条消息，就说明有人崩溃了。在异步系统里没有任何上限，慢的机器和死的机器看起来一模一样。部分同步在两者之间：上限是有的，但你不知道是多少，或者要到某个未知的时刻之后才成立。那就是状态好的时候的互联网。<bookmark mark='b'/>实际上，时间问题归结为一个故障检测器：它会说，我觉得那台机器死了，而且它可能说错。Tushar Chandra 和 Sam Toueg 找到了仍能让共识成为可能的最弱的一种。它只需要做到：最终不再怀疑某一台正确的机器。",
+    "One counter wasn't enough, so keep several. Each process keeps a row of counters, one for every process: how many of their events it has heard about. That is a vector clock, from 1988.":
+        "一个计数器不够，那就多记几个。每个进程保存一排计数器，每个进程一个：它听说过对方的多少个事件。这叫向量时钟，出自1988年。<bookmark mark='a'/>每发生一个事件，进程就把自己那一格加一。消息到达时，它比较两排数字，每个位置都留下较大的那个。<bookmark mark='b'/>现在，a 先于 b 发生，当且仅当 a 的那一排没有一处比 b 的大，并且至少有一处更小。为什么？a 自己那一格记着 a 的进程走到了哪一步。只有某一串消息把这个数带了过去，b 的那一排才可能出现它。<bookmark mark='c'/>我们在两百次随机运行、四万两千对事件上检验过。每一次都对。",
+    "Here is the proof, and it's short.":
+        "证明在这里，而且很短。<bookmark mark='a'/>假设有一套规则真能保证：要么都进攻，要么都不进攻。<bookmark mark='b'/>在两人最终都进攻的所有情形里，挑出用信最少的一种。把这个数记作 k。<bookmark mark='c'/>现在丢掉最后一封信。寄信的人看到的和之前一模一样，所以他照样进攻。按照保证，收信的人也必须进攻。可这样只用了 k 减一封信，比最少的还少。<bookmark mark='d'/>唯一的出路是 k 等于零，而一封信都没有，哪位将军也不可能知道对方的计划。<bookmark mark='e'/>所以，没有哪封信能让事情变得确定。真实的系统，比如承载网页的 TCP，满足于“很可能”，剩下的交给超时。",
     "Five computers each keep a copy of your bank balance.":
         "五台计算机各存着一份你的银行余额。<bookmark mark='a'/>其中一台不回应了。它是死了，还是只是慢？你分不出来。<bookmark mark='b'/>现在它们之间的线路被切断，成了两组，各自都认定另一组已经没了。<bookmark mark='c'/>如果两边都让你取钱，你就能把钱花两次。如果两边都不让，你就一分也花不了。<bookmark mark='d'/>那么，随时可能坏掉的机器，怎么能就任何事达成一致？我们造五台，然后尽情折腾它们。",
     # ------------------------------------------------------------------ s01_hook
@@ -98,10 +154,7 @@ ZH = {
         "上保存的一切重新启动，这正是 Raft 所针对的模型。<bookmark mark='c'/>遗漏：它的一些消息消失了。<bookmark mark='d'/>还有拜占庭失效，以 Lamport 的将军们命名：机器可能做"
         "出任何事，包括对不同的听者说不同的谎。一个程序错误、内存里一个翻转的比特、一个怀有敌意的运维者，看起来都是这样。",
     "The second choice is how time behaves. <bookmark mark='a'/>":
-        "第二个选择是时间怎样表现。<bookmark mark='a'/>在同步系统里，一条消息要花多久、一台机器能有多慢，都有已知的上界，所以计算按轮推进，而一条消息缺席就证明发生了崩溃。在异步系统里根本没有上界，一台慢机器看"
-        "起来和一台死机器一模一样。介于两者之间的，是 Cynthia Dwork、Nancy Lynch 和 Larry Stockmeyer 提出的部分同步：上界存在但未知，或者只在某个未知时刻之后才成立。这就是状态好的时候的"
-        "互联网。<bookmark mark='b'/>Tushar Chandra 和 Sam Toueg 把时序包装成一个预言机，也就是故障检测器：它会怀疑机器，也可能怀疑错；他们还找到了使共识成为可能的最弱的那一个：它只需"
-        "要最终不再怀疑某一台正确的机器。",
+        "第二个选择，是时间怎样表现。<bookmark mark='a'/>在同步系统里，一条消息要多久、一台机器能有多慢，都有已知的上限。所以消息没到，就说明有机器崩溃了。在异步系统里没有上限，一台慢机器看起来和死机器一模一样。部分同步介于两者之间：上限是有的，但你不知道是多少，或者要到某个未知的时刻才开始成立。状态好的时候，互联网就是这样。<bookmark mark='b'/>在实践中，时间问题最后都落在故障检测器上：它会说，我觉得那台机器死了，而它可能说错。Tushar Chandra 和 Sam Toueg 找到了仍能让大家达成一致的最弱的检测器。它只需要做到一点：最终不再怀疑某一台正常的机器。",
     "Now the problem itself. Each process proposes a value, and":
         "现在来看问题本身。每个进程提议一个值，每个正确的进程最终都必须决定其中一个。<bookmark mark='a'/>一致性：没有两个正确的进程做出不同的决定。<bookmark mark='b'/>有效性：决定的值是某个"
         "提议之一，所以那个平凡的协议，总是决定零，就被排除了。<bookmark mark='c'/>终止性：每个正确的进程确实都会做出决定。<bookmark mark='d'/>对一个值解决了这个问题，你就能对一个序列解决它"
@@ -139,10 +192,7 @@ ZH = {
         "就能保持活性。<bookmark mark='c'/>或者加一个预言机：故障检测器，在实践中就是一个有时会出错的超时。<bookmark mark='d'/>谁也得不到的，是一个始终安全、又始终有活性"
         "的确定性协议。Paxos 和 Raft 做出了选择：安全性永远保证，活性只在网络良好时保证。这正是那五台 Pebble 所放弃的。",
     "Here is Ben-Or's protocol at work. <bookmark mark='a'/> In":
-        "这是 Ben-Or 的协议在运行。<bookmark mark='a'/>在每个阶段，每个进程报告自己的值。如果多数派报告了同一个值，进程就提议这个值；如果超过 f 个进程提议了同一个值，它就做出决定"
-        "；如果它看到了任何提议，就采纳那个值，否则就抛硬币。一旦足够多的硬币结果一致，下一个阶段就会做出决定。<bookmark mark='b'/>五个进程，其中两个崩溃，再加上随机延迟，我们把它运行了两千"
-        "次。平均来看，它在四轮内做出决定，四分之三的情况在五轮以内，最长的一次用了二十七轮。<bookmark mark='c'/>它从未出现分歧。它总会终止，最终总会，但没有任何一个轮数上限能在每次运行中都"
-        "成立，这恰恰是 FLP 所要求的。",
+        "来看 Ben-Or 的协议怎样运行。<bookmark mark='a'/>在每个阶段，每个进程都说出自己手里的值。如果多数进程说的一样，这个值就被提议。如果提议它的进程超过 f 个，就定下来。只要看到一个提议，你就改用它。一个提议都没看到，就抛硬币。等到碰巧有足够多的硬币一致，下一个阶段就能决定。<bookmark mark='b'/>我们把它运行了两千次：五个进程，其中两个崩溃，消息随机延迟。平均用了四轮，四分之三的运行在五轮以内结束，最长的一次用了二十七轮。<bookmark mark='c'/>它从来没有出现分歧，也每次都结束了。但没有人能说出一个永远够用的轮数，这正是 FLP 所说的。",
     # ------------------------------------------------------------------ s07_paxos
     "Chapter six. Paxos.":
         "第六章。Paxos。",

@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import random
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import proofs as PR
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono)
@@ -18,10 +19,26 @@ def term_tex(t):
 class Circuits(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.karp_lipton()
         self.restriction()
         self.measured()
         self.others()
+
+    def way_in(self):
+        with self.voiceover(
+            "The light on a staircase has two switches, and flipping either one changes it. <bookmark mark='a'/> "
+            "Now give it a hundred switches and keep the same rule. How much wiring does that take? <bookmark "
+            "mark='b'/> Somebody found out in an odd way: tape down most of the switches at random, and see "
+            "what's left. <bookmark mark='c'/> Shallow wiring falls apart, and the staircase light doesn't. Why?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.switch(True,1.3),B.arrow(),B.pic("light_bulb",2.6),B.arrow().rotate(PI),pix.switch(False,1.3),buff=0.5), r"either switch changes it"),
+                B.Panel(B.row(B.VGroup(*[pix.switch(k%3>0,0.5) for k in range(20)]).arrange_in_grid(4,5,buff=0.22),B.arrow(),B.pic("light_bulb",2.4),buff=0.5), r"a hundred switches, one light"),
+                B.Panel(B.row(B.VGroup(*[pix.switch(True,0.5) if k in (7,13) else B.crossed(pix.switch(False,0.5)) for k in range(20)]).arrange_in_grid(4,5,buff=0.22),B.arrow(),B.pic("light_bulb",2.4),buff=0.5), r"tape most of them down"),
+                B.Panel(picture("light_bulb > ?"), r"the light still obeys"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Circuit lower bounds", r"Which functions need big circuits?", lit=(1981, 2011), extra=((1986, r"H\aa stad's switching lemma"), (2011, r"Williams")), part=PART, said="Chapter three. Circuit lower bounds.")
@@ -35,7 +52,15 @@ class Circuits(WatchScene):
                 g.add(e, label(t, font_size=52, color=c).move_to(e.get_top() + DOWN * 0.42))
             return g
         with self.voiceover(
-            "Circuits give a sufficient route to separating P from NP. <bookmark mark='a'/> P over poly allows a nonuniform family, with one circuit per input length and a common polynomial size bound. <bookmark mark='b'/> Every P language and, by Adleman’s argument, every BPP language has such a family. <bookmark mark='c'/> Proving SAT has no polynomial-size circuit family would imply P differs from NP, and would establish the stronger statement that NP is not contained in P over poly. It is a sufficient route, not an equivalence. <bookmark mark='d'/> Karp and Lipton showed that if NP were contained in P over poly, the polynomial hierarchy would collapse to its second level. <bookmark mark='e'/> These implications explain the interest in circuit lower bounds while retaining the natural-proof and other barriers discussed in Part 26. <bookmark mark='f'/>"
+            
+            "Why study circuits at all? <bookmark mark='a'/> Here you may use a different circuit for each input "
+            "length, as long as they don't grow too fast. Call that class P over poly. <bookmark mark='b'/> "
+            "Everything in P has such circuits, and so does everything you can do with coins. <bookmark "
+            "mark='c'/> So if you could prove that SAT has no small circuits, P and NP would be different. "
+            "<bookmark mark='d'/> And if SAT did have them, it would be very strange. Karp and Lipton showed that "
+            "the whole tower of classes would fall to its second floor. <bookmark mark='e'/> So proving that "
+            "circuits must be large is a good plan, though it has run into barriers. <bookmark mark='f'/> We'll "
+            "start with a simple kind of circuit, where it worked."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(B.pic("gate", 3.0), label("?", font_size=170, color=HEAD), buff=0.9), r"why study circuits?", HEAD),
@@ -86,12 +111,13 @@ class Circuits(WatchScene):
             if m.width > 13:
                 m.width = 13
         with self.voiceover(
-            "Johan Håstad's tool is the random restriction. <bookmark mark='a'/> Here is a formula in disjunctive "
-            "normal form: twenty terms, each the AND of three literals, OR-ed together, over fourteen variables. "
-            "<bookmark mark='b'/> Fix each variable to a random value, except that with probability p it stays "
-            "free. <bookmark mark='c'/> Most terms die: one false literal kills a term. If any term becomes true, "
-            "the whole formula is true. <bookmark mark='d'/> What survives is tiny. This restriction leaves a "
-            "function that a decision tree of depth two computes."
+            
+            "Taping down switches is called a random restriction. Johan Håstad made it a precise tool. <bookmark "
+            "mark='a'/> Here's a formula on fourteen switches. It has twenty little groups of three, and it's on "
+            "if any one group is fully right. <bookmark mark='b'/> Now fix each switch at random, and leave just "
+            "a few free. <bookmark mark='c'/> One wrong switch kills a group, so most of them die. And if any "
+            "group comes out fully right, the whole thing is simply on. <bookmark mark='d'/> Almost nothing "
+            "survives. Here you can work out the answer by looking at two switches at most."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -130,7 +156,15 @@ class Circuits(WatchScene):
             label(r"so constant-depth circuits for parity need $2^{n^{\Omega(1/d)}}$ gates", font_size=22, color=YES),
         ).arrange(DOWN, buff=0.2).next_to(tl, DOWN, buff=0.35)
         with self.voiceover(
-            "This experiment fixes one width-three DNF and samples restrictions independently. <bookmark mark='a'/> Each variable is left free with probability p; otherwise it is fixed to a fair Boolean value. <bookmark mark='b'/> The switching lemma bounds the probability of depth at least t by five p times the width, raised to t, in this standard formulation. The bound can be vacuous when it exceeds one. <bookmark mark='c'/> A shallow decision tree yields a small-width CNF, explaining the switch between OR-of-ANDs and AND-of-ORs. <bookmark mark='d'/> Iterating carefully chosen restrictions controls fixed-depth circuits. Parity on the remaining free variables still has decision-tree depth equal to their number; it becomes constant if none remain. <bookmark mark='e'/> Håstad’s lower-bound theorem, with fixed circuit depth and its quantitative parameters, is a separate asymptotic result."
+            
+            "We did that fifteen hundred times for each setting. <bookmark mark='a'/> Every switch stays free "
+            "with probability p. <bookmark mark='b'/> How many switches do you have to look at afterwards? "
+            "Håstad's switching lemma bounds the chance that it's t or more by five p times the group size, to "
+            "the power t. <bookmark mark='c'/> Now the clever part. What's left is so simple that you can rewrite "
+            "it the other way round, as an and of ors. <bookmark mark='d'/> So in a circuit with many layers, you "
+            "can melt two layers into one, and then do it again. The staircase light never gets simpler, though. "
+            "Every switch that's still free still matters. <bookmark mark='e'/> So shallow circuits for it must "
+            "be enormous."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -159,7 +193,13 @@ class Circuits(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Other circuit models require their own exact restrictions. <bookmark mark='a'/> Parity lower bounds hold for constant-depth AND, OR and NOT circuits; Razborov and Smolensky extend the method to modular gates over a fixed prime characteristic different from the target parity modulus. <bookmark mark='b'/> Monotone-clique lower bounds exclude negation and depend on the clique-size regime. They must not be transferred to unrestricted Boolean circuits. <bookmark mark='c'/> Williams proved that NEXP has no polynomial-size nonuniform ACC-zero circuit family, with fixed depth and fixed allowed modular gates. His algorithm-to-lower-bound connection is a theorem about those circuit classes, not a solution of P versus NP."
+            
+            "Other kinds of circuit have been beaten too. <bookmark mark='a'/> Razborov and Smolensky allowed "
+            "gates that count in threes, say. The staircase light still needs enormous circuits, as long as "
+            "they're shallow. <bookmark mark='b'/> Circuits with no not-gates can't find large groups of friends "
+            "cheaply. But ordinary circuits do have not-gates, so that tells us nothing about them. <bookmark "
+            "mark='c'/> In 2011 Ryan Williams beat a stronger shallow kind, by starting from a slightly faster "
+            "algorithm. His hard problem lies far above NP, though, so P versus NP stays open."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

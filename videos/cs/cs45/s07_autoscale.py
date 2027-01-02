@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, module_box,
                                    trace)
@@ -28,12 +31,28 @@ def setup(a):
 class Autoscale(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.loop()
         self.runs()
         self.stability()
         self.erlang()
         self.economy()
         self.predictive()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're in a strange hotel, and the shower is cold. You turn the tap. Nothing happens, so you turn it "
+            "further. <bookmark mark='a'/> Ten seconds later it's boiling. You jump, and turn it right back. "
+            "<bookmark mark='b'/> Ten seconds later it's ice. <bookmark mark='c'/> The tap is fine. The trouble "
+            "is those ten seconds. A machine that adds and removes computers stands in the same shower."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("tap > ?"), r"nothing happens, so turn it more"),
+                B.Panel(picture("thermometer + flame"), r"ten seconds later: boiling"),
+                B.Panel(B.row(pix.path([(-4, 0), (-3, 1.1), (-2, 0), (-1, -1.1), (0, 0), (1, 1.1), (2, 0), (3, -1.1), (4, 0)], '#5AC8FA', 10)), r"hot, cold, hot, cold"),
+                B.Panel(picture("hourglass > server_rack*3"), r"the trouble is the wait"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Autoscaling as control", r"How many servers does the load need, and how fast?", lit=(1868, 1917), extra=((1868, r"Maxwell: \ On Governors"),

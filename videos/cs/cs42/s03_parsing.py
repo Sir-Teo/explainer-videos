@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, module_box, mono, tag_box
 
@@ -88,11 +90,27 @@ def outline_tree(lines, x0, y0, step=0.4, hi=()):
 class Parsing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tokenizer()
         self.builder()
         self.implicit()
         self.misnested()
         self.grammar()
+
+    def way_in(self):
+        with self.voiceover(
+            "A letter comes from your grandfather. There are words missing, and one sentence stops in the middle. "
+            "<bookmark mark='a'/> You don't send it back. You work out what he meant. <bookmark mark='b'/> Most "
+            "programs that read code do send it back. <bookmark mark='c'/> A browser can't. It gets letters like "
+            "this all day long, and every browser has to read the same letter in the same way. How?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope"), r"words missing, half a sentence"),
+                B.Panel(picture("p1 > light_bulb"), r"you work out what was meant"),
+                B.Panel(picture("code_page > stop_sign"), r"most programs refuse"),
+                B.Panel(picture("browser = browser"), r"everyone must read it alike"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Parsing HTML", r"How do you parse a language in which nothing is an error?", lit=(1951, 2014), extra=((2014, r"HTML5: \ the parsing algorithm becomes a standard"),), part=PART, said="Chapter two. Parsing HTML.")
@@ -163,13 +181,14 @@ class Parsing(WatchScene):
                              font_size=19, color=HEAD).to_edge(DOWN, buff=0.25)
         span = spans(src, trace)
         with self.voiceover(
-            "An HTML parser has two stages. The first, the tokenizer, is a finite automaton like those of Part 12, "
-            "reading one character at a time. <bookmark mark='a'/> Here it reads a paragraph with a class, a word, "
-            "and a bold word that is never closed. In the data state, characters are text. A less-than sign moves it "
-            "to tag open, a letter to tag name, a space to the attributes, an equals sign to a value, and each "
-            "greater-than sign back to data, emitting a token. <bookmark mark='b'/> Out come five tokens. <bookmark "
-            "mark='c'/> Nothing here can fail: an unexpected character has a transition too, written down by the "
-            "standard, whose tokenizer has about eighty states."
+            
+            "Reading a page happens in two stages. The first is the tokenizer, and it takes one character at a "
+            "time. <bookmark mark='a'/> Here it reads a paragraph with a class, a word, and a bold word that is "
+            "never closed. It's always in one of a few states. Ordinary characters are text. A less-than sign "
+            "says that a tag is starting. Then come the tag's name, its attributes and their values, and the "
+            "greater-than sign ends it and hands over a token. <bookmark mark='b'/> Out come five tokens. "
+            "<bookmark mark='c'/> And nothing here can fail. For every state and every character, even one that "
+            "makes no sense there, the standard says what to do next. Its tokenizer has about eighty states."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tape), *[FadeIn(n) for n in nodes.values()], FadeIn(toks_t))
             self.play(Create(edges), FadeIn(stay), run_time=1.5)
@@ -251,13 +270,13 @@ class Parsing(WatchScene):
                             r"scripts read and change, \ and that style, \ layout and paint work from", 12.4,
                             font_size=19, color=WHITE).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The second stage, the tree builder, keeps a stack of open elements, the memory that Part 12 added to "
-            "automata to handle nesting. <bookmark mark='a'/> A start tag creates an element, attaches it to the "
-            "element on top of the stack, and pushes it; text is attached to the top. <bookmark mark='b'/> Then the "
-            "paragraph's end tag arrives while bold is still open. A grammar would reject the input here. The tree "
-            "builder pops bold too, closing it for the author, and then the paragraph. <bookmark mark='c'/> What "
-            "remains is the DOM, the document object model: a tree of node objects that scripts read and change, and "
-            "that everything else in this part works from."
+            
+            "The second stage is the tree builder. It keeps a stack of the elements that are still open. "
+            "<bookmark mark='a'/> A start tag makes a new element, hangs it under the one on top of the stack, "
+            "and goes on top itself. Text belongs to whatever is on top. <bookmark mark='b'/> Now the paragraph "
+            "ends, while bold is still open. Most parsers would give up here. This one closes the bold for the "
+            "author, and then the paragraph. <bookmark mark='c'/> What's left is the DOM, the document object "
+            "model: a tree that scripts can read and change, and that everything else in the browser works from."
         ) as vo:
             self.play(FadeIn(head), FadeIn(toks), FadeIn(toks_t), Create(floor), FadeIn(stack_t), FadeIn(stack_n),
                       FadeIn(dom[0]), FadeIn(dom_t))
@@ -353,12 +372,13 @@ class Parsing(WatchScene):
                               r"elements in general; \ ours is the simple case: \ close the \texttt{i}, \ then "
                               r"reopen a new one", 12.4, font_size=19, color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Misnested tags are harder. <bookmark mark='a'/> Here bold opens, then italic, but bold closes first. Our"
-            " tree builder closes the italic along with the bold, then opens a new italic element, so the last words "
-            "stay italic, as the author meant: a simplified case of the standard's adoption agency algorithm. "
-            "<bookmark mark='b'/> An end tag with nothing to match, like this stray span, is ignored. <bookmark "
-            "mark='c'/> And a less-than sign that does not begin a tag is a parse error with a defined outcome: it is"
-            " text. Every input gives a tree, and every browser that follows the standard gives the same one."
+            
+            "Tags that overlap are harder. <bookmark mark='a'/> Here bold opens, then italic, but bold closes "
+            "first. Our tree builder closes both, and then opens a new italic, so that the last words stay "
+            "italic, as the author meant. Real browsers do this with a fuller set of rules. <bookmark mark='b'/> "
+            "An end tag with nothing to close, like this stray span, is ignored. <bookmark mark='c'/> And a "
+            "less-than sign that doesn't begin a tag is simply text. Every input gives a tree, and every browser "
+            "that follows the standard gives the same one."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(r[0]) for r in rows])
             for mk, r in zip("abc", rows):
@@ -409,14 +429,15 @@ class Parsing(WatchScene):
         cap = wrapped_label(r"the error handling is part of the specification, \ so every browser builds the same tree "
                             r"from the same broken page", 12.4, font_size=20, color=WHITE).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "So why not write a grammar for HTML, and use the parsers of Parts 12 and 13? <bookmark mark='a'/> A "
-            "parser built from a grammar also answers yes or no: input outside the language is a syntax error, and a "
-            "compiler stops. A browser cannot stop. Real pages are full of errors, and a reader blames the browser "
-            "that shows nothing. <bookmark mark='b'/> So the standard defines HTML by its parsing algorithm: a "
-            "tokenizer of about eighty states, and a tree builder whose every step depends on its stack and on an "
-            "insertion mode, such as in body or in table. <bookmark mark='c'/> Nor is the input fixed. A script "
-            "running in the middle of parsing can call document dot write and insert new characters right after "
-            "itself, so the parser must pause, run the script, and carry on."
+            
+            "Programming languages have a grammar. So why doesn't HTML? <bookmark mark='a'/> A parser built from "
+            "a grammar says yes or no. If the input is wrong, it reports a syntax error and stops. A browser "
+            "can't stop. Real pages are full of mistakes, and if nothing appears, the reader blames the browser. "
+            "<bookmark mark='b'/> So the standard describes HTML by the steps for reading it: the tokenizer, and "
+            "a tree builder whose every move depends on its stack, and on a mode such as in body or in table. "
+            "<bookmark mark='c'/> And the input can change while it's being read. A script in the middle of the "
+            "page can write new characters right after itself. So the parser has to pause, run the script, and "
+            "carry on."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

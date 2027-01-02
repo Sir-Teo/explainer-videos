@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, load, mono, words)
 
@@ -13,10 +14,26 @@ from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class FftOne(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.two_ways()
         self.which_points()
         self.squaring()
         self.recursion()
+
+    def way_in(self):
+        with self.voiceover(
+            "Multiply these two Roman numerals. <bookmark mark='a'/> Nobody would. You'd write them as "
+            "forty-seven and twenty-three first, and then it's schoolwork. <bookmark mark='b'/> They're the same "
+            "numbers in other clothes. <bookmark mark='c'/> Is there an outfit in which multiplying costs almost "
+            "nothing? And how quickly can you change into it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'XLVII', '#5AC8FA', 120), B.say_(r'$\times$', '#FFFFFF', 120), B.say_(r'XXIII', '#FFD166', 120), buff=0.7), r"multiply these"),
+                B.Panel(B.row(B.say_(r'47', '#5AC8FA', 150), B.say_(r'$\times$', '#FFFFFF', 150), B.say_(r'23', '#FFD166', 150), buff=0.7), r"now it's schoolwork"),
+                B.Panel(B.row(D.tshirt(1.8), B.arrow(), D.jersey(1.8), buff=0.6), r"the same numbers in other clothes"),
+                B.Panel(picture("clock + tshirt > ?"), r"how fast can you change?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"The FFT, \ I: \ values instead of coefficients", r"Where should a polynomial be evaluated?", lit=(1965,), extra=((1805, r"Gauss, \ on the orbits of asteroids"), (1965, r"Cooley and Tukey")), part=PART, said="Chapter five. The fast Fourier transform, part one: values instead of coefficients.")
@@ -46,14 +63,14 @@ class FftOne(WatchScene):
                   color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ax, RIGHT, buff=0.7)
         with self.voiceover(
-            "Polynomial multiplication separates the algebra from carries. <bookmark mark='a'/> Two coefficient "
-            'arrays of length n have a rectangular school product with n squared scalar multiplications. <bookmark '
-            "mark='b'/> At each evaluation point, the product value is just the two factor values multiplied "
-            "together. <bookmark mark='c'/> Distinct points determine a polynomial up to its degree bound. A product "
-            'of two degree-below-n factors has degree at most two n minus two, so it needs at least two n minus one '
-            "values. <bookmark mark='d'/> Pad to a suitable transform length, evaluate both factors, multiply "
-            "pointwise and interpolate. <bookmark mark='e'/> Arbitrary evaluation can still cost quadratic work. The "
-            "FFT's gain comes from choosing points that share recursive calculations."
+            
+            "Take two polynomials and multiply them. <bookmark mark='a'/> Term by term, with n terms each, that's "
+            "n squared small products. <bookmark mark='b'/> But pick a point, and work out each polynomial there. "
+            "The product's value is just those two values multiplied. One multiplication per point. <bookmark "
+            "mark='c'/> And enough points fix a polynomial completely. The product needs at least two n minus one "
+            "of them. <bookmark mark='d'/> So here's a plan. Evaluate both at enough points, multiply point by "
+            "point, and turn the values back into coefficients. <bookmark mark='e'/> Done carelessly, the "
+            "evaluating costs n squared again. The trick is to choose points that can share their work."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -77,13 +94,13 @@ class FftOne(WatchScene):
             return VGroup(ax, c, *[DashedLine([x, 0, 0], [x, f(x), 0], color=HEAD, stroke_width=4) for x in (-2.2, 2.2)], *[Dot([x, f(x), 0], radius=0.15, color=HEAD) for x in (-2.2, 2.2)],
                           MathTex("-x", font_size=64, color=HEAD).move_to([-2.2, -0.45, 0]), MathTex("x", font_size=64, color=HEAD).move_to([2.2, -0.4, 0]))
         with self.voiceover(
-            "Split the coefficients by parity. <bookmark mark='a'/> The even and odd parts are polynomials in x "
-            "squared. <bookmark mark='b'/> Evaluate at opposite points, x and minus x. <bookmark mark='c'/> Both use "
-            "the same two half-polynomial values; only the sign of the odd contribution changes. <bookmark mark='d'/>"
-            " Each opposite pair therefore shares its recursive work. <bookmark mark='e'/> To keep halving, the "
-            "squared points must again form opposite pairs. <bookmark mark='f'/> A large set of distinct real points "
-            'cannot maintain this closure: real squares are nonnegative. Complex roots of unity supply the recursive '
-            'pairing we need.'
+            
+            "Separate the even powers from the odd ones. <bookmark mark='a'/> Each half is now a polynomial in x "
+            "squared. <bookmark mark='b'/> Now try two opposite points, x and minus x. <bookmark mark='c'/> Their "
+            "squares are the same. So both use the same two values, and only the sign of the odd part flips. "
+            "<bookmark mark='d'/> Two points for the work of one. <bookmark mark='e'/> To do it again, the "
+            "squares have to come in opposite pairs too. <bookmark mark='f'/> Ordinary numbers can't do that, "
+            "because a real square is never negative. We need numbers whose squares can be."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(pix.cells(("$a_0$", "$a_1$", "$a_2$", "$a_3$", "$a_4$", "$a_5$"), colors=[DATA, LAM] * 3, side=1.4, size=60), r"split the coefficients: even and odd", HEAD),
@@ -125,16 +142,15 @@ class FftOne(WatchScene):
         if side.width > 6.0:
             side.scale_to_fit_width(6.0).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
-            "Complex numbers can. <bookmark mark='a'/> Take the eight points equally spaced around the unit circle: "
-            "the eighth roots of unity, the numbers whose eighth power is one. <bookmark mark='b'/> They come in "
-            "opposite pairs: rotating by half a turn negates a point. <bookmark mark='c'/> Squaring a point on "
-            "the circle doubles its angle. Watch what happens to all eight: opposite points land together, and the "
-            "eight become the four fourth roots of unity. <bookmark mark='d'/> Those four are again two opposite "
-            "pairs. Square again: two points, plus one and minus one. Square once more, and everything lands on "
-            "one. At every level the points pair up, exactly as the recursion needs. <bookmark mark='e'/> So "
-            "evaluating at the n-th roots of unity takes two half-size evaluations plus linear work: n log n. That "
-            "evaluation is the discrete Fourier transform, and this way of computing it is the fast Fourier "
-            "transform."
+            
+            "Complex numbers can do it. <bookmark mark='a'/> Put eight points evenly round a circle. These are "
+            "the eighth roots of unity: raise any of them to the eighth power, and you get one. <bookmark "
+            "mark='b'/> They come in opposite pairs. <bookmark mark='c'/> Squaring a point doubles its angle. "
+            "Watch all eight. Opposite points land together, and eight become four. <bookmark mark='d'/> Those "
+            "four are two opposite pairs again. Square them, and you have two points, then just one. At every "
+            "level they pair up, exactly as we need. <bookmark mark='e'/> So each size costs two halves plus one "
+            "quick pass: n log n. Working out the values at these points is called the discrete Fourier "
+            "transform. Doing it this way is the fast Fourier transform."
         ) as vo:
             self.play(FadeIn(head), Create(circle), FadeIn(axes))
             vo.wait_until("a")
@@ -182,13 +198,13 @@ class FftOne(WatchScene):
         if pts.width > 4.9: pts.scale_to_fit_width(4.9)
         pts.move_to([3.95,0,0])
         with self.voiceover(
-            "The literal code uses a negative-angle forward root, matching NumPy's convention. <bookmark mark='a'/> "
-            'For a nonempty power-of-two length, recursively transform even and odd coefficients, then combine each '
-            'pair with one twiddle multiplication, an addition and a subtraction. Empty input returns empty; '
-            "unsupported lengths are rejected. <bookmark mark='b'/> The inverse uses the opposite sign and divides by"
-            " the transform length. <bookmark mark='c'/> With sufficient zero padding this computes a linear "
-            'convolution in n log n arithmetic operations. Floating-point rounding and integer bit complexity are '
-            'separate questions; a short arithmetic count is not an exactness proof.'
+            
+            "Here's the whole thing in code. <bookmark mark='a'/> Split into even and odd, transform each half, "
+            "then put the pairs back together: one multiplication, one addition, one subtraction. It works for "
+            "any length that's a power of two. <bookmark mark='b'/> The way back is the same program with the "
+            "opposite sign, and a division at the end. <bookmark mark='c'/> Pad the inputs with zeros, and you "
+            "can multiply two polynomials in n log n steps. The values are rounded, though. Whether the answer is "
+            "exact is another question, and we'll come to it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(prog))
             vo.wait_until("a")

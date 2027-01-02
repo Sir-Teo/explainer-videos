@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo.codes import capacity_bsc, polar_bhattacharyya
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load)
@@ -8,9 +12,26 @@ from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Polar(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.butterfly()
         self.fan()
         self.decoding()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a box of half-broken umbrellas. Take two of them. Move the good parts into one and the bad "
+            "parts into the other. <bookmark mark='a'/> Now one is better and one is worse. <bookmark mark='b'/> "
+            "Do it again and again with the whole box, and you end up with perfect umbrellas and a heap of scrap. "
+            "<bookmark mark='c'/> You haven't gained a single part, but you know which ones to trust. Would it "
+            "work with noisy telephone lines?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("umbrella + umbrella"), r"both half broken"),
+                B.Panel(B.row(D.umbrella(2.6),pix.tick(1.0),B.crossed(D.umbrella(2.0)),buff=0.7), r"one better, one worse"),
+                B.Panel(B.row(*[D.umbrella(1.5) for _ in range(3)],B.say_(r"and","#9CA3AF",70),*[B.crossed(D.umbrella(1.5)) for _ in range(3)],buff=0.35), r"perfect ones, and scrap"),
+                B.Panel(picture("desk_phone > ?"), r"noisy phone lines too?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Polar codes", r"Can a channel be split into perfect ones and useless ones?", lit=(2009, 2016), extra=((2009, r"Ar\i kan"), (2016, r"5G control channels")), part=PART, said="Chapter twelve. Polar codes.")
@@ -111,16 +132,15 @@ class Polar(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "In 2009 Erdal Arıkan found a code that provably reaches capacity, with a decoder as cheap as sorting. "
-            "<bookmark mark='a'/> Start with a channel that erases each bit half the time. <bookmark mark='b'/> Take "
-            "two uses of it and send u one exclusive-or u two, and u two. Decode u one first: it needs both outputs, "
-            "so it sees a worse channel, erased with probability two epsilon minus epsilon squared. Then decode u "
-            "two, already knowing u one: it gets two chances, so it sees a better channel, epsilon squared. "
-            "<bookmark mark='c'/> Do it again and again. With each doubling the channels spread apart: here are the "
-            "erasure probabilities of all of them, up to sixty-four. <bookmark mark='d'/> At a thousand and "
-            "twenty-four channels, a third are already nearly perfect and a third nearly useless, and the middle "
-            "keeps shrinking. <bookmark mark='e'/> The total capacity never changes, so the fraction that becomes "
-            "perfect tends to exactly the capacity. Send data on the good ones, and freeze the bad ones to zero."
+            
+            "In 2009 Erdal Arıkan found a way to do the umbrella trick with noisy lines. <bookmark mark='a'/> "
+            "Take a line that loses each bit half the time. <bookmark mark='b'/> Now use it twice. Send the first "
+            "bit mixed with the second, and then the second alone. The first bit needs both to arrive, so it's "
+            "worse off. But once you know it, the second has two chances, so it's better off. <bookmark "
+            "mark='c'/> Do that again and again. These are all the lines we get, up to sixty-four, and they drift "
+            "apart. <bookmark mark='d'/> With a thousand and twenty-four, a third are almost perfect and a third "
+            "almost useless. <bookmark mark='e'/> The total never changes. So the share that ends up perfect is "
+            "exactly Shannon's capacity. Put your data there, and send zeros on the rest."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")
@@ -160,16 +180,13 @@ class Polar(WatchScene):
                   color=DATA),
         ).arrange(DOWN, buff=0.25).next_to(tl, DOWN, buff=0.4)
         with self.voiceover(
-            "Decoding follows the construction. <bookmark mark='a'/> Decode the bits one at a time, each using the "
-            "decisions already made, in time N log N. <bookmark mark='b'/> We sent rate-one-half polar codes over "
-            "the binary symmetric channel, using a BEC-based reliability ordering and a min-sum approximation to "
-            "successive cancellation. Well below capacity, "
-            "the longer code makes fewer mistakes; as the channel "
-            "approaches capacity, both collapse. <bookmark mark='c'/> At practical lengths, plain successive "
-            "cancellation is not the best decoder. Ido Tal and Alexander Vardy keep a short list of candidate paths "
-            "and use a CRC, chapter eight's, to pick the right one. <bookmark mark='d'/> In 2016 the standards body "
-            "for 5G chose polar codes for the control channels and LDPC codes for data: ten years from Arıkan's "
-            "paper to billions of phones."
+            
+            "How do you read it back? <bookmark mark='a'/> One bit at a time, and each decision helps the next. "
+            "It's about as quick as sorting. <bookmark mark='b'/> When there's plenty of room below the limit, "
+            "the longer code does better. Near the limit, both fall over. <bookmark mark='c'/> For messages of a "
+            "practical size, this is a bit too trusting. So Tal and Vardy keep a few candidates alive, and let a "
+            "small checksum choose between them. <bookmark mark='d'/> In 2016 these codes were picked for the "
+            "control channels of 5G. From Arıkan's paper to billions of phones took about ten years."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(tl))
             for mk, ln in zip("abcd", lines):

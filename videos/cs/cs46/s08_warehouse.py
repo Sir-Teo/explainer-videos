@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load,
                                    module_box, mono)
@@ -24,10 +26,26 @@ def table_card(title, fields, color, w=2.4):
 class Warehouse(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lambda_kappa()
         self.oltp_olap()
         self.star()
         self.star_join()
+
+    def way_in(self):
+        with self.voiceover(
+            "It's the busiest hour in a shop. The cashier needs one price, now. <bookmark mark='a'/> The owner "
+            "asks the same till something else: in ten years, what has sold best in the rain? <bookmark "
+            "mark='b'/> The till starts going through ten years of receipts, and the queue stops moving. "
+            "<bookmark mark='c'/> Both are fair questions. Perhaps they shouldn't be put to the same machine."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("terminal > price_tag"), r"one price, now"),
+                B.Panel(picture("invoice*9 + umbrella"), r"ten years, all at once"),
+                B.Panel(picture("p10 > !terminal"), r"the queue stops"),
+                B.Panel(picture("terminal vs warehouse"), r"two questions, two machines"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"The warehouse", r"How should data be laid out to answer questions about all of it?", lit=(1993, 1996, 2014), extra=((1993, r"Codd: \ OLAP"),
@@ -70,14 +88,14 @@ class Warehouse(WatchScene):
                              r"superset of batch \ (Akidau, \ 2015)", 12.4, font_size=21,
                              color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "First, an argument about architecture. <bookmark mark='a'/> In 2011 Nathan Marz "
-            "proposed what became the Lambda architecture: recompute every answer from the whole log in a batch job, "
-            "and, because the batch is hours behind, run a stream job alongside for the recent part, merging the two "
-            "at query time. Every answer is written twice, in two systems that must agree. <bookmark mark='b'/> "
-            "In 2014 Jay Kreps asked why not once. In his Kappa architecture there is only the stream job. To change "
-            "it, start a second version reading the log from offset zero, let it catch up, and switch the readers "
-            "over. <bookmark mark='c'/> A batch is just a bounded stream: with event-time windows and replay, as "
-            "Tyler Akidau argued in 2015, streaming is a superset of batch."
+            
+            "First, an argument about how to build it. <bookmark mark='a'/> In 2011 Nathan Marz proposed what "
+            "became the Lambda architecture. A slow batch job recomputes every answer from the whole log. Because "
+            "it's hours behind, a fast stream job covers the recent part, and the two are merged when you ask. So "
+            "everything is written twice, in two systems that must agree. <bookmark mark='b'/> In 2014 Jay Kreps "
+            "asked: why not once? In his Kappa architecture there's only the stream job. To change it, start a "
+            "second version from offset zero, let it catch up, and switch the readers over. <bookmark mark='c'/> "
+            "After all, a batch is just a stream that ends."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -137,14 +155,15 @@ class Warehouse(WatchScene):
                           r"built for scans", 5.2, font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35).set_y(0.2)
         with self.voiceover(
-            "A warehouse exists because two kinds of question want different machines. <bookmark mark='a'/> An "
-            "operational database, built for online transaction processing, answers many small requests: fetch order "
-            "ten forty-two, change its quantity, commit, in milliseconds, touching a few rows found by key. <bookmark "
-            "mark='b'/> Analysis asks the opposite: total sales by product, over every order ever placed. Edgar Codd "
-            "named it online analytical processing in 1993. Each query reads a couple of columns of every row, and "
-            "writes nothing. <bookmark mark='c'/> On one database the long scans would starve the short transactions. "
-            "So the operational system keeps its rows together, in Part 35's B-trees, and a copy of its data, loaded "
-            "in batches or streamed from its change log, goes to a warehouse built for scans."
+            
+            "Two kinds of question want different machines. <bookmark mark='a'/> An operational database answers "
+            "many small requests. Fetch order ten forty-two, change its quantity, commit. That takes "
+            "milliseconds, and touches a few rows found by key. It's called online transaction processing. "
+            "<bookmark mark='b'/> Analysis is the opposite. What are the total sales by product, over every order "
+            "ever placed? Such a query reads a couple of columns of every row, and writes nothing. In 1993 Edgar "
+            "Codd named it online analytical processing. <bookmark mark='c'/> On one database, the long scans "
+            "would starve the short transactions. So the shop's database keeps its rows together, and a copy of "
+            "the data goes to a second system built for scans. That's the warehouse."
         ) as vo:
             self.play(FadeIn(head), FadeIn(title), FadeIn(illus), FadeIn(tab))
             vo.wait_until("a")
@@ -241,13 +260,13 @@ class Warehouse(WatchScene):
                           r"simpler star", 5.6, font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([3.95, -2.1, 0])
         with self.voiceover(
-            "A typical question joins the facts to two dimensions: sales by month and category, for one year. "
-            "<bookmark mark='a'/> The plan almost writes itself. Filter each small dimension and build a hash table "
-            "from what survives, Part 35's hash join. Then stream the huge fact table past those tables once, keep "
-            "the rows whose keys hit, and group them. Chapter 11 spreads exactly this over many machines. <bookmark "
-            "mark='b'/> A snowflake schema normalizes the dimensions further: the product table points to a category "
-            "table, which points to a department. Less repetition, more joins. <bookmark mark='c'/> But dimensions "
-            "are small, so the repetition rarely matters, and most warehouses keep the simpler star."
+            
+            "Take a typical question: sales by month and category, for one year. <bookmark mark='a'/> The plan "
+            "almost writes itself. Filter the small tables, and build a hash table from what's left of each. Then "
+            "run the huge fact table past them once, keep the rows that hit, and group them. <bookmark mark='b'/> "
+            "You can split the dimensions further, so the product table points to categories, and those to "
+            "departments. That's a snowflake schema: less repetition, more joins. <bookmark mark='c'/> But "
+            "dimensions are small, so the repetition rarely matters, and most warehouses keep the simpler star."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sql), FadeIn(illus), FadeIn(sales), FadeIn(date), FadeIn(wide),
                       Create(l_sd), Create(l_sw))

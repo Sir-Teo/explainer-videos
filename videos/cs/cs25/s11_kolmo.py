@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (fit_right, CTRL, DATA, HEAD, LAM, NO, PART, YES, bar_chart, grid_table, load, mono, words)
 
@@ -11,10 +12,27 @@ from videos.cs.cs25.common import (fit_right, CTRL, DATA, HEAD, LAM, NO, PART, Y
 class Kolmogorov(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.compress()
         self.invariance()
         self.counting()
         self.berry()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're on the phone, reading out a long code to a friend. If it goes one zero one zero one zero, you "
+            "say: one zero, fifty times. <bookmark mark='a'/> If it came from tossing a coin, there's no such "
+            "shortcut. You have to read every digit. <bookmark mark='b'/> Both codes are a hundred digits long, "
+            "and one of them is hardly anything at all. <bookmark mark='c'/> How much is really in a message, "
+            "once you've squeezed out everything you can?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.phone(2.4), B.say_(r'10 10 10 ...', '#4CD98A', 110), buff=0.9), r"ten, fifty times"),
+                B.Panel(B.row(D.coin(0.9), B.say_(r'1001110100...', '#FF7A7A', 110), buff=0.9), r"no shortcut here"),
+                B.Panel(picture("scales"), r"same length, not the same amount"),
+                B.Panel(B.row(D.carton(2.6), B.arrow(), D.carton(0.9), B.say_('?', '#FFD166', 150), buff=0.6), r"how small can it get?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Kolmogorov complexity", r"How much information is in a string?", lit=(1960, 1975), extra=((1965, r"Kolmogorov"), (1975, r"Chaitin's incompleteness")), part=PART, said="Chapter ten. Kolmogorov complexity.")
@@ -41,7 +59,15 @@ class Kolmogorov(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(ch, RIGHT, buff=0.6).align_to(ch, UP)
         fit_right(notes)
         with self.voiceover(
-            "Fix an optimal plain description machine U. <bookmark mark='a'/> Plain complexity C of x is the minimum number of program BITS needed to output x. Later we will distinguish optimal prefix-free complexity K. <bookmark mark='b'/> Each retained input here has one hundred thousand bytes. Random bytes grow slightly under these three compressors. <bookmark mark='c'/> English and decimal pi compress, partly because their byte encodings contain redundancy. Every compressed output is retained and decompressed to its full original input. <bookmark mark='d'/> Our finite pi printer also needs its requested length, caller, libraries and interpreter. An independent integer-interval Chudnovsky computation certifies all one hundred thousand digits, including the leading three. <bookmark mark='e'/> Eight times a compressed byte length, PLUS fixed decoding and framing costs, supplies a plain-complexity upper bound. It does not compute the shortest description."
+            
+            
+            "So measure a message by the shortest program that prints it. <bookmark mark='a'/> That length, in "
+            "bits, is called its Kolmogorov complexity. <bookmark mark='b'/> Here are six files of a hundred "
+            "thousand bytes, squeezed by ordinary zip programs. Random bytes don't shrink. They even grow a "
+            "little. <bookmark mark='c'/> English shrinks a lot. <bookmark mark='d'/> And the digits of pi? A zip "
+            "program sees almost nothing in them. But a short program can print them all, as long as you also "
+            "count the language it needs to run. <bookmark mark='e'/> So a zip file says: at most this big. It "
+            "never says: nothing smaller."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -56,7 +82,15 @@ class Kolmogorov(WatchScene):
 
     def invariance(self):
         with self.voiceover(
-            "The invariance theorem requires an OPTIMAL description system. <bookmark mark='a'/> An optimal U simulates every description machine V with a fixed additive program-length cost. <bookmark mark='b'/> The interpreter or compiler description is fixed for V. <bookmark mark='c'/> Combining it with a V description of x produces a U description only that constant longer, under the stipulated effective encoding. <bookmark mark='d'/> If both machines are optimal, the two inequalities bound their difference by a constant. <bookmark mark='e'/> The constant can matter for short strings; machine independence means only this additive equivalence. <bookmark mark='f'/> Arbitrary computational universality alone does not guarantee an additive length overhead, and an interpreter's raw source size omits its own runtime and encoding costs."
+            
+            
+            "But which language is the program written in? Wouldn't another one give another number? <bookmark "
+            "mark='a'/> Hardly. There's a best kind of language, one that can imitate any other at a fixed extra "
+            "cost. <bookmark mark='b'/> The cost is one interpreter, a program that runs the other language. "
+            "<bookmark mark='c'/> Put it in front of any program written there, and out comes the same message. "
+            "<bookmark mark='d'/> So two best languages never differ by more than a constant. <bookmark "
+            "mark='e'/> For a short message, that constant can still be bigger than everything else. <bookmark "
+            "mark='f'/> And being able to run any program isn't enough to be best."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(*[B.named(B.pic("code_page", 2.0), t, c, 52) for t, c in ((r"in one language", DATA), (r"in another", LAM))], pix.math("?", HEAD, 160), buff=1.1), r"does the language change the length?", HEAD),
@@ -97,7 +131,14 @@ class Kolmogorov(WatchScene):
             label('fixed deficit $c$: at least $1-2^{-c}$ have $C(x)\\ge n-c$; chosen-machine incompressibility', font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.28).next_to(row, DOWN, buff=0.45)
         with self.voiceover(
-            "Count descriptions. <bookmark mark='a'/> Fewer than two to the n programs have length strictly below n, so at least one n-bit string has plain complexity at least n. <bookmark mark='b'/> More generally, fewer than a two-to-the-minus-k fraction have C strictly below n minus k, for zero through n as the deficit range. <bookmark mark='c'/> Thus fewer than one in a thousand and twenty-four have C below n minus ten. Saying shortened BY ten would instead include equality and change the threshold. <bookmark mark='d'/> Incompressibility is relative to a fixed machine and deficit. At least one minus two to the minus c of n-bit strings have C at least n minus c. The exact threshold C at least n guarantees some strings, not an overwhelming fraction. An injective lossless compressor cannot shorten every input."
+            
+            
+            "How many messages can be squeezed? <bookmark mark='a'/> There are fewer than two to the n programs "
+            "shorter than n bits, and there are two to the n messages of n bits. So at least one message can't be "
+            "made any shorter. <bookmark mark='b'/> And for every bit you hope to save, the number of short "
+            "enough programs halves. <bookmark mark='c'/> So fewer than one message in a thousand and twenty-four "
+            "can be squeezed by more than ten bits. <bookmark mark='d'/> Almost every message is as good as "
+            "random, give or take a few bits. So no zip program can shrink everything."
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c) for c in cols], lag_ratio=0.15), run_time=1.2)
             for mk, ln in zip("abcd", lines):
@@ -132,7 +173,16 @@ class Kolmogorov(WatchScene):
             label('for $L>c_T$, $T$ proves $C(x)>L$ for no $x$; effectiveness and soundness are essential', font_size=22, color=YES),
         ).arrange(DOWN, buff=0.27).next_to(frame, DOWN, buff=0.45).set_x(0)
         with self.voiceover(
-            "Turn Berry's paradox into a program. <bookmark mark='a'/> The phrase names an object allegedly too complex for that phrase. <bookmark mark='b'/> If plain C were computable, search strings in shortlex order and output the first with C above L. Counting ensures one exists. <bookmark mark='c'/> Encoding L in this fixed plain program costs about log L plus a constant, less than L for large L. <bookmark mark='d'/> That contradicts the selected string's complexity, proving C uncomputable. <bookmark mark='e'/> For an EFFECTIVELY AXIOMATIZED SOUND theory T, enumerate proofs instead, seeking any assertion C of x exceeds L. <bookmark mark='f'/> Beyond a T-dependent constant none can appear. The effective hypothesis is essential. Incompressibility of most strings means a stated fixed deficit; it is not a claim that every sound theory lacks all proofs of randomness."
+            
+            "Think of the smallest number that can't be named in under sixty letters. <bookmark mark='a'/> I've "
+            "just named it, in under sixty letters. That's Berry's paradox. <bookmark mark='b'/> Now turn it into "
+            "a program. Go through all strings, the shortest first, and print the first one whose complexity is "
+            "more than L. <bookmark mark='c'/> The program itself is tiny. It needs only the number L, and a "
+            "fixed bit more. <bookmark mark='d'/> So a short program has printed what no short program can. So "
+            "nobody can compute complexity. <bookmark mark='e'/> Gregory Chaitin went further. Instead of "
+            "computing it, search for a proof that some string is complex. <bookmark mark='f'/> The same thing "
+            "happens. So beyond a certain limit, a sound system can't prove of any string that it's that complex, "
+            "though most of them are."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

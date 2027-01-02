@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, PROCC, YES, axes, box, grid_table, load,
                                    trace)
@@ -12,11 +13,27 @@ from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, PROCC, YES, 
 class OurRaft(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.invariants()
         self.upclose()
         self.campaign()
         self.rsm()
         self.reads()
+
+    def way_in(self):
+        with self.voiceover(
+            "You wouldn't trust a car because its drawings look right. <bookmark mark='a'/> Somebody has to drive "
+            "it into a wall. <bookmark mark='b'/> But one wall tells you little about a skid on ice. <bookmark "
+            "mark='c'/> So you crash it a thousand ways. You also crash a car with a part missing, to be sure "
+            "your test would notice. Our five computers are about to get the same treatment."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("blueprint + car"), r"the drawings look right"),
+                B.Panel(B.row(D.car(1.9), B.arrow(), D.slab(2.2) if 0 else pix.box('', '#C9D1DC', 40, w=0.6, h=2.6), buff=0.5), r"somebody has to hit the wall"),
+                B.Panel(picture("thermometer + car + ?"), r"and a skid on ice?"),
+                B.Panel(B.row(B.say_(r'1{,}000', '#FFD166', 150), B.pic('crash', 2.4), buff=0.9), r"a thousand crashes, on purpose"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Our Raft, \ attacked", r"How do you know a consensus implementation is right?", lit=(1990, 2014), extra=((1990, r"Schneider: \ state machine replication"),

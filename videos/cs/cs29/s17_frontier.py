@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (DATA, HEAD, LAM, NO, PART, YES, flow_box)
 
@@ -7,8 +10,25 @@ from videos.cs.cs29.common import (DATA, HEAD, LAM, NO, PART, YES, flow_box)
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.minicrypt()
         self.quantum()
+
+    def way_in(self):
+        with self.voiceover(
+            "Drop an egg and it breaks. That takes no skill at all. Now put it back together. <bookmark "
+            "mark='a'/> The whole world is full of things that are easy to do and hard to undo. <bookmark "
+            "mark='b'/> Every secret on your phone rests on a hope that arithmetic has eggs as well: sums that "
+            "anybody can do, and nobody can reverse. <bookmark mark='c'/> We think so. We use them every second. "
+            "But nobody has ever proved that a single one exists."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.Circle(radius=1.2,stroke_width=0).stretch(0.76,0).set_fill("#F5E6CC",1),B.arrow(),B.pic("explosion",2.4),buff=0.6), r"easy to break"),
+                B.Panel(B.row(B.pic("teacup",2.2),B.arrow(),B.crossed(B.pic("teacup",2.2)),buff=0.5) if 0 else B.row(B.pic("explosion",2.0),B.arrow(),B.say_("?","#FFD166",180),buff=0.6), r"hard to put back"),
+                B.Panel(B.row(D.phone(2.8),B.Circle(radius=1.2,stroke_width=0).stretch(0.76,0).set_fill("#F5E6CC",1),buff=0.9), r"your secrets need such sums"),
+                B.Panel(B.row(B.Circle(radius=1.2,stroke_width=0).stretch(0.76,0).set_fill("#F5E6CC",1),B.say_("?","#FFD166",180),buff=0.8), r"nobody has proved one exists"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ proofs, \ quanta and lightweight ciphers", r"What is still unknown about secrets?", lit=(1999, 2020, 2023), extra=((1999, r"H\aa stad et al.: \ PRGs from any OWF"), (2016, r"Simon's algorithm "
@@ -42,17 +62,16 @@ class Frontier(WatchScene):
                   r"alone", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.17).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The theory in this part has a remarkable shape. <bookmark mark='a'/> From any one-way function, a "
-            "function easy to compute and hard to invert, you can build pseudorandom generators, pseudorandom "
-            "functions and permutations, secure encryption and MACs, commitments, even digital signatures. And each "
-            "of these gives back a one-way function. Russell Impagliazzo called this world Minicrypt: all of "
-            "symmetric cryptography stands or falls with one assumption. <bookmark mark='b'/> But one-way functions "
-            "imply that P is not NP, so a proof that they exist would settle Part 26's question, and more. <bookmark "
-            "mark='c'/> In 2020 Yanyi Liu and Rafael Pass found an unexpected equivalent: one-way functions exist "
-            "exactly when a problem about the compressibility of strings, time-bounded Kolmogorov complexity, is "
-            "mildly hard on average. Cryptography and the theory of information turned out to be one question. "
-            "<bookmark mark='d'/> Meanwhile the ciphers we actually use are not built from one-way functions at all. "
-            "AES is conjectured to be a pseudorandom permutation, and the only evidence is that no one has broken it."
+            
+            "Suppose just one egg exists: one sum that's easy to do and hard to undo. <bookmark mark='a'/> Then "
+            "you can build everything in this film from it: fake coins, ciphers, seals, even signatures. And it "
+            "works backwards too, because each of those contains an egg. Russell Impagliazzo named that world "
+            "Minicrypt. <bookmark mark='b'/> But proving that one exists would also prove that P isn't NP. So "
+            "don't hold your breath. <bookmark mark='c'/> In 2020 Yanyi Liu and Rafael Pass found a surprise. "
+            "Eggs exist exactly if it's a little bit hard, on average, to say how far a string can be compressed "
+            "by a program that isn't allowed to take too long. <bookmark mark='d'/> And the ciphers you really "
+            "use aren't built like this at all. AES just mixes things up, and all we know is that nobody has "
+            "broken it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(owf))
             vo.wait_until("a")
@@ -88,18 +107,17 @@ class Frontier(WatchScene):
                   r"cost", font_size=22, color=LAM),
         ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
-            "Public-key cryptography falls to a large quantum computer, as Part 30 explains. Symmetric cryptography "
-            "fares better. <bookmark mark='a'/> Lov Grover's algorithm, which Part 53 builds, searches two to the k "
-            "keys in about two to the k over two quantum steps: a square root. <bookmark mark='b'/> But those steps "
-            "must run one after another. Spreading the search over many machines helps only by the square root of "
-            "their number, and each step needs error-corrected quantum hardware. <bookmark mark='c'/> So AES-128 is "
-            "still judged adequate by the standards bodies, and AES-256 is the conservative choice for secrets that "
-            "must last decades. <bookmark mark='d'/> A stranger threat came from Daniel Simon's algorithm, which "
-            "finds hidden periods. From 2010 on, researchers used it to break the three-round Feistel network, the "
-            "Even-Mansour cipher, CBC-MAC and GCM's authentication in polynomial time. <bookmark mark='e'/> The "
-            "catch: the attacker must be able to run the keyed cipher on a superposition of inputs, which a remote "
-            "server never allows. <bookmark mark='f'/> Which designs survive even that, and what a real quantum "
-            "attack would cost, are active questions."
+            
+            "What about quantum computers? A big one would break the codes in the next film. These ones hold up "
+            "better. <bookmark mark='a'/> Lov Grover's method searches all the keys in about the square root of "
+            "the time. <bookmark mark='b'/> But you can't share the work out. A thousand machines aren't a "
+            "thousand times faster, only about thirty. <bookmark mark='c'/> So AES with a short key is still "
+            "thought to be fine, and the long key is the careful choice for secrets that must last for decades. "
+            "<bookmark mark='d'/> A stranger idea, from Daniel Simon, finds hidden rhythms, and since 2010 people "
+            "have used it to break several designs, among them the seal inside GCM. <bookmark mark='e'/> But "
+            "there's a catch. The attacker needs your machine to run on many inputs at once, in a quantum "
+            "mixture, and a web server never does that. <bookmark mark='f'/> Which designs would survive even "
+            "then is still an open question."
         ) as vo:
             self.play(FadeIn(head))
             for mk, ln in zip("abcdef", lines):
@@ -107,5 +125,3 @@ class Frontier(WatchScene):
                 self.play(FadeIn(ln, shift=UP * 0.1))
         self.wait(0.3)
         self.clear_scene()
-
-

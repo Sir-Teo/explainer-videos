@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -10,9 +13,26 @@ COLS = [DATA, HEAD, YES, NO]
 class Sat(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cdcl()
         self.phase()
         self.famous()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're lost in a maze, and you hit a wall. A beginner steps back and tries the next turning. "
+            "<bookmark mark='a'/> An old hand stops and asks: which of my choices got me stuck? <bookmark "
+            "mark='b'/> Then she writes it on the wall. Never go left here after the red door. <bookmark "
+            "mark='c'/> From now on, a whole wing of the maze can be skipped. How far could that one habit take a "
+            "computer?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("maze > stop_sign"), r"stuck again"),
+                B.Panel(picture("person > light_bulb"), r"which choice did this?"),
+                B.Panel(B.row(D.chalkboard(3.0),B.crossed(D.door(2.4)) if hasattr(D,"door") else B.pic("door",2.4),buff=0.8), r"write it on the wall"),
+                B.Panel(picture("!maze"), r"a whole wing skipped"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"SAT in practice", r"Why do solvers for an NP-complete problem work so well?", lit=(1962, 2016), extra=((1962, r"DPLL"), (1996, r"CDCL"), (2016, r"Pythagorean triples")), part=PART, said="Chapter thirteen. SAT in practice.")
@@ -42,7 +62,17 @@ class Sat(WatchScene):
         tl = label('same 10 formulas per size; medians on this host; DPLL nodes differ from CDCL decisions + conflicts',
                    font_size=18, color=GREY_A).next_to(tab, DOWN, buff=0.12)
         with self.voiceover(
-            "Clause learning explains many practical SAT successes. <bookmark mark='a'/> Decide a variable value, using activity to guide choices. <bookmark mark='b'/> Unit propagation forces a literal when every other literal of its clause is false. Two watched literals avoid scanning every clause at every step. <bookmark mark='c'/> When a clause is falsified, follow the implication reasons. <bookmark mark='d'/> First-UIP analysis learns a clause implied by the original formula. <bookmark mark='e'/> Backjump to a level where that clause propagates, retaining the learned information. <bookmark mark='f'/> Our teaching solver also uses Luby restarts and saved phases. Exhausting a conflict budget returns unknown, never a refutation. <bookmark mark='g'/> The retained comparison uses the same formulas for DPLL and CDCL. Recursive DPLL nodes and CDCL decisions plus conflicts are DIFFERENT work units; host timings exclude the separate native reference checks. Resolved and budget-exhausted trials are reported explicitly."
+            
+            
+            "Here's how a modern SAT solver works. <bookmark mark='a'/> Pick a variable, and give it a value. "
+            "Variables from recent trouble go first. <bookmark mark='b'/> Follow what has to happen. If a rule "
+            "has only one way left to be true, take it. Each rule is watched from just two places, so most of "
+            "them are never looked at. <bookmark mark='c'/> Sooner or later some rule is broken. Trace back why. "
+            "<bookmark mark='d'/> Out of that comes a new rule: never make this combination again. It follows "
+            "from the old ones. <bookmark mark='e'/> Jump back to where the new rule bites, and go on. <bookmark "
+            "mark='f'/> Ours also starts afresh now and then. If it runs out of patience it says unknown, never "
+            "no. <bookmark mark='g'/> Here it is against the older method, on the same formulas. Compare the "
+            "shapes, not the numbers."
         ) as vo:
             self.play(FadeIn(head))
             for mk, st in zip("abcdef", steps):
@@ -92,7 +122,16 @@ class Sat(WatchScene):
             label('2026 preprints: threshold existence / computability; upper bound 4.268; dated claims in notes', font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Random SAT displays a striking finite-size pattern. <bookmark mark='a'/> For each plotted ratio and variable count, generate independent random clauses with three distinct variables and fair signs. We retain every formula, complete solver status and positive model, and cross-check resolved answers with a native solver. <bookmark mark='b'/> Our twenty or forty trials per point show a drop in satisfiability and a peak in median conflicts near the transition region. The notes give binomial uncertainty intervals. A coarse finite grid cannot locate an exact limiting threshold or establish a scaling exponent. The vertical line near four point two seven marks a prediction, not a theorem inferred from these plots. <bookmark mark='c'/> Friedgut proved sharp-threshold behaviour; Ding, Sly and Sun established the predicted limiting threshold for sufficiently large clause length. Those theorems and this small three-SAT experiment have different scopes. A dated update: 2026 preprints report existence and computability of the three-SAT limiting threshold, and an upper bound of four point two six eight. The notes identify these reported claims and the exact versions inspected; our finite plots establish none of them."
+            
+            
+            "What happens if you write the rules at random? <bookmark mark='a'/> Each rule names three variables, "
+            "with a coin toss for each sign. We made many formulas at each ratio of rules to variables, and "
+            "solved them. <bookmark mark='b'/> With few rules nearly every formula works. With many, nearly none "
+            "does. In between is a sudden drop, and right there the solver struggles most. The line at four point "
+            "two seven is a prediction, and our small samples can't pin down the exact place. <bookmark "
+            "mark='c'/> How much is proved? Ehud Friedgut showed that the drop really is sharp. Ding, Sly and Sun "
+            "found its exact place when the rules are long enough. For three variables a rule, new papers from "
+            "2026 report that the place exists, can be computed, and is at most four point two six eight."
         ) as vo:
             self.play(FadeIn(head), Create(ax), Create(ax2), FadeIn(xl), FadeIn(yl1), FadeIn(yl2), FadeIn(t1),
                       FadeIn(t2), FadeIn(x1), FadeIn(x2), FadeIn(leg))
@@ -134,7 +173,17 @@ class Sat(WatchScene):
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.25).next_to(sl, DOWN, buff=0.4)
         with self.voiceover(
-            "SAT solvers also support mathematical proofs. <bookmark mark='a'/> We find and check Schur colourings through thirteen in three colours and forty-four in four colours. For fourteen with three colours, a native solver supplies a refutation trace whose every retained addition is checked by independent unit propagation. Our budget-limited forty-five-in-four run remains unknown when exhausted. <bookmark mark='b'/> Heule's published result establishes the five-colour Schur boundary at a hundred and sixty, using a huge proof computation. We do not repeat that proof here. <bookmark mark='c'/> For Pythagorean triples, our local SAT models supply complete colourings up to the displayed finite sizes, and we check every integer triple. <bookmark mark='d'/> The separate 2016 result of Heule, Kullmann and Marek establishes the boundary at seven thousand eight hundred and twenty-four. We independently check the larger instance's triple encoding, not its two-hundred-terabyte refutation. <bookmark mark='e'/> Solving, retaining a proof, and checking that proof are separate operations. Each reported verification names the artifact and checker actually used."
+            
+            
+            "Solvers can do mathematics too. <bookmark mark='a'/> Colour the numbers from one upwards, so that no "
+            "x plus y equals z in a single colour. With three colours you can reach thirteen, and with four, "
+            "forty-four. That fourteen is impossible we proved and checked step by step. <bookmark mark='b'/> "
+            "With five colours the limit is a hundred and sixty. Marijn Heule settled that with an enormous "
+            "computation. <bookmark mark='c'/> Now forbid three squares in one colour, like three, four, five. We "
+            "found colourings up to the sizes shown. <bookmark mark='d'/> In 2016 Heule, Kullmann and Marek "
+            "proved that this works up to seven thousand eight hundred and twenty-four, and no further. Their "
+            "proof fills two hundred terabytes. <bookmark mark='e'/> Solving is one job, and checking the proof "
+            "is another."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

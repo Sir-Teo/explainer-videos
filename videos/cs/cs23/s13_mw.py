@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -7,9 +9,26 @@ from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Weights(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.experts()
         self.proof()
         self.games()
+
+    def way_in(self):
+        with self.voiceover(
+            "Every morning ten friends tell you whether it will rain. One of them is a bit better than the "
+            "others, but you don't know which. <bookmark mark='a'/> So at first you listen to all of them alike. "
+            "<bookmark mark='b'/> Whoever gets it wrong, you trust a little less. <bookmark mark='c'/> You never "
+            "find out who the best one is for certain. And still, you end up nearly as good as if you'd known "
+            "from the first day."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("speech*5 > umbrella"), r"will it rain?"),
+                B.Panel(B.bars([(2,'','','#5AC8FA')]*7,2.4,0.7,0.2), r"at first, trust them all alike"),
+                B.Panel(B.bars([(1.6,'','','#5AC8FA'),(0.7,'','','#FF7A7A'),(1.2,'','','#5AC8FA'),(2.4,'','','#4CD98A'),(0.5,'','','#FF7A7A'),(1.0,'','','#5AC8FA'),(0.8,'','','#FF7A7A')],2.4,0.7,0.2), r"wrong? Then a little less"),
+                B.Panel(picture("umbrella > seal"), r"nearly as good as the best"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Multiplicative weights", r"How do you learn from experts you can't trust?", lit=(1994, 2012), extra=((1994, r"Littlestone--Warmuth"), (2012, r"Arora--Hazan--Kale")), part=PART, said="Chapter twelve. Multiplicative weights.")
@@ -47,17 +66,16 @@ class Weights(WatchScene):
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             (
-            "Multiplicative weights turns past losses into a distribution over experts. <bookmark mark='a'/> "
-            "Each round our calculation assigns a probability to every expert before seeing that round's losses; "
-            "it accumulates the distribution's expected loss, without sampling a realized expert. <bookmark "
-            "mark='b'/> Multiply weights by the exponential of minus eta times loss, computed in stable log "
-            "space. <bookmark mark='c'/> These seeded binary losses give one expert error probability forty-five "
-            "percent and the rest fifty percent. Their finite histories are retained. <bookmark mark='d'/> "
-            'Expected-loss regret compares the algorithm with the best fixed expert in hindsight. <bookmark '
-            "mark='e'/> For losses in zero to one, the bound is log n over eta plus eta T over eight. Choosing "
-            "eta for each displayed horizon gives the square root of T log n over two. <bookmark mark='f'/> "
-            "Independent prefix-loss softmax calculations reproduce every row. A sampled expert's realized loss "
-            'would additionally require a probabilistic deviation statement.'
+            
+            "Back to the ten friends. In maths they're called experts. <bookmark mark='a'/> Each round, before "
+            "you know what happens, split your trust between them. We count how wrong that mixture is, on "
+            "average. <bookmark mark='b'/> Then look at who was wrong, and multiply their weight by something a "
+            "little below one. <bookmark mark='c'/> Here one of them is wrong forty-five per cent of the time, "
+            "and the others fifty. Watch the good one rise. <bookmark mark='d'/> What we measure is regret: how "
+            "much worse you did than if you'd followed the best one all along. <bookmark mark='e'/> And there's a "
+            "promise. After T rounds with n experts, the regret is at most the square root of T log n over two. "
+            "So per round, it shrinks towards nothing. <bookmark mark='f'/> We checked every number a second way. "
+            "If you pick one expert at random each time, and don't use the mixture, luck comes in as well."
         )
         ) as vo:
             self.play(FadeIn(head), Create(ax))
@@ -106,17 +124,16 @@ class Weights(WatchScene):
         tail = label(r"a \textbf{potential} argument: \ the weight can't fall fast unless we lose, \ and can't fall below "
                      r"the best expert's", font_size=21, color=GREY_A).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "The proof is four lines, and it is worth seeing once. <bookmark mark='a'/> Watch the total weight. It "
-            "starts at n, one per expert. <bookmark mark='b'/> At the end it is at least the weight of the best "
-            "expert alone, which has been multiplied by e to the minus eta once for each of its losses. <bookmark "
-            "mark='c'/> And in each round, when we follow an expert in proportion to the weights, the total weight "
-            "shrinks by a factor of about e to the minus eta times our expected loss that round, with a small "
-            "correction from Hoeffding's inequality. <bookmark mark='d'/> Chain the rounds together, and the two "
-            "facts squeeze: our loss cannot be much more than the best expert's, or the weight would have fallen "
-            "below the best expert's own. <bookmark mark='e'/> Take logarithms, choose eta to balance the two terms, "
-            "and the regret is the square root of T over two times log n. <bookmark mark='f'/> It is a potential "
-            "argument, like the amortized analyses of Parts 16 and 17, and the same pattern proves boosting and the minimax "
-            "theorem."
+            
+            "The proof is short, and lovely. <bookmark mark='a'/> Watch the total weight. At the start it's n, "
+            "one for each expert. <bookmark mark='b'/> At the end, it's at least what the best expert has left. "
+            "And the best one hasn't lost much. <bookmark mark='c'/> But every time you're wrong, the total "
+            "shrinks. The more of your trust went to people who were wrong, the more it shrinks. <bookmark "
+            "mark='d'/> Put the two together. If you'd been wrong much more often than the best expert, the total "
+            "would have to be less than that one weight alone. And that's impossible. <bookmark mark='e'/> Write "
+            "it down with logarithms, choose eta well, and out comes the square root of T over two times log n. "
+            "<bookmark mark='f'/> The same argument shows that weak guesses can be combined into strong ones, and "
+            "that certain games always have a fair value."
         ) as vo:
             self.play(FadeIn(head))
             for mk, r_, n_ in zip("abcde", rows, notes):
@@ -150,16 +167,15 @@ class Weights(WatchScene):
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
             (
-            "The same update supplies finite game certificates. <bookmark mark='a'/> Let the maximizing row "
-            'player use multiplicative weights and the column player choose a best response each round. '
-            "<bookmark mark='b'/> Average the actual row and column distributions. The smallest payoff against "
-            'the averaged row is a lower bound on the game value; the largest against the averaged column is an '
-            'upper bound. Both distributions are retained and checked. A separate exact rational equilibrium '
-            "certifies this game's value near zero point four eight four six. Finite gaps are not exact "
-            "convergence. <bookmark mark='c'/> Related weighting ideas power boosting, with its own assumptions "
-            "and update rules. <bookmark mark='d'/> Constraint weights also support approximate packing and flow "
-            "solvers with explicit width and accuracy parameters. <bookmark mark='e'/> Arora, Hazan and Kale "
-            'survey this shared potential-method pattern and its applications.'
+            
+            "The same trick solves games. <bookmark mark='a'/> Two players, and what one wins, the other loses. "
+            "One of them learns with weights. The other always gives the best reply. <bookmark mark='b'/> Average "
+            "what they did, and you get a floor and a ceiling for what the game is worth. Here the two close in "
+            "on about zero point four eight four six. We worked that value out exactly, in a different way. "
+            "<bookmark mark='c'/> Give weights to the training examples, and you get boosting, which builds one "
+            "good judge out of many poor ones. <bookmark mark='d'/> Give weights to limits, and you can solve "
+            "large linear programs roughly, but fast. <bookmark mark='e'/> Sanjeev Arora, Elad Hazan and Satyen "
+            "Kale collected all these uses in one survey."
         )
         ) as vo:
             self.play(FadeIn(head))

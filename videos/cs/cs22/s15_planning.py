@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import geometry as G
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, load, mono, words)
@@ -12,10 +13,26 @@ from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, lo
 class Planning(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cspace()
         self.collision()
         self.sampling()
         self.beyond()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people are carrying a sofa through a flat full of furniture. They turn, back up, and start to "
+            "argue. <bookmark mark='a'/> The sofa always catches somewhere. <bookmark mark='b'/> If it were only "
+            "a dot, a child could draw the way out with a pencil. <bookmark mark='c'/> So here's the question. "
+            "Can you turn a sofa into a dot?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(1.9), pix.box('sofa', color='#FF9F43', w=3.2, h=1.1, size=52), D.person(1.9), buff=0.25), r"a sofa, and too much furniture"),
+                B.Panel(picture("blueprint > crash"), r"it always catches somewhere"),
+                B.Panel(picture("maze + quill"), r"a dot would be easy"),
+                B.Panel(B.row(pix.box('sofa', color='#FF9F43', w=3.0, h=1.1, size=52), B.arrow(), Dot(radius=0.25, color='#FF9F43'), B.say_('?', '#FFD166', 130), buff=0.7), r"can a sofa become a dot?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Moving a robot", r"How does a robot find a way between obstacles?", lit=(1979, 1998), extra=((1979, r"Lozano-P\'erez and Wesley"), (1998, r"RRTs")), part=PART, said="Chapter fourteen. Moving a robot.")
@@ -65,7 +82,14 @@ class Planning(WatchScene):
             side.width = 4.4
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "Our triangular robot slides without turning. This model permits contact with obstacle boundaries and forbids interior overlap. <bookmark mark='a'/> Replace each convex obstacle by its Minkowski sum with the reflected robot. <bookmark mark='b'/> The triangle's reference point can then represent the entire translated robot. <bookmark mark='c'/> Its forbidden region is the interior of these configuration obstacles. The example uses disjoint convex obstacles. <bookmark mark='d'/> A shortest route can bend at their vertices, so join mutually visible vertices with collision-free segments. Overlapping obstacles would require the vertices of their union, including new boundary intersections, which this simple builder does not construct. <bookmark mark='e'/> Dijkstra finds the shortest path in this visibility graph. Every path edge is checked independently; the animated triangle follows the resulting route with boundary contact allowed."
+            
+            "You can. Here the sofa is a triangle that slides, and never turns. It may touch the furniture, but "
+            "not overlap it. <bookmark mark='a'/> Make every piece of furniture larger, by exactly the shape of "
+            "the sofa. <bookmark mark='b'/> Now shrink the sofa to a single dot. <bookmark mark='c'/> Wherever "
+            "the dot can go, the sofa can go. These grown pieces don't overlap, which keeps it simple. <bookmark "
+            "mark='d'/> The shortest way only ever bends at their corners. So join up all the corners that can "
+            "see each other. <bookmark mark='e'/> Then it's a route on a map, and Dijkstra's method finds the "
+            "shortest. We checked every step of it, and here's the triangle on its way."
         ) as vo:
             self.play(FadeIn(head), FadeIn(O), FadeIn(R), FadeIn(ref), FadeIn(gdot), FadeIn(side[0]))
             vo.wait_until("a")
@@ -116,7 +140,15 @@ class Planning(WatchScene):
             side.width = 4.4
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "Explicit visibility graphs become difficult in large configuration spaces. <bookmark mark='a'/> An RRT samples a point, finds the nearest tree node, and accepts a short collision-free step toward the sample. Our nearest-node search is a linear scan. <bookmark mark='b'/> This seeded tree reaches the goal after the displayed number of nodes. All parent edges, including branches off the final path, pass independent segment checks. <bookmark mark='c'/> Its path is longer than the visibility optimum in green. <bookmark mark='d'/> All twenty tested seeds find a path in this scene, with the displayed mean length ratio. RRT star has asymptotic optimality under its sampling, clearance and connection assumptions. <bookmark mark='e'/> Sampling avoids explicitly constructing every obstacle boundary, but still depends on the geometry of collision checking and the chosen configuration metric."
+            
+            "A robot arm with six joints has six dimensions. Nobody can draw all the walls in there. <bookmark "
+            "mark='a'/> So feel your way. Pick a random spot, go to the nearest place you've already reached, and "
+            "take a short step towards it, if nothing is in the way. <bookmark mark='b'/> This grows like a tree, "
+            "until it happens to reach the goal. Every branch here was checked. <bookmark mark='c'/> The way it "
+            "finds is longer than the best one, in green. <bookmark mark='d'/> It worked all twenty times we "
+            "tried. This shows how much longer the way was on average. A version called RRT star keeps improving, "
+            "and gets as close to the best as you like. <bookmark mark='e'/> You never have to draw the walls. "
+            "But you do have to check, at every step, that you're not hitting one."
         ) as vo:
             self.play(FadeIn(head), FadeIn(C), FadeIn(sd), FadeIn(gd))
             vo.wait_until("a")
@@ -144,7 +176,15 @@ class Planning(WatchScene):
             return VGroup(*[Rectangle(width=w, height=h, stroke_width=0, fill_color=NO, fill_opacity=0.6).move_to([x, y, 0]) for x, y, w, h in obs],
                           *[Line([*p[i], 0], [*p[j], 0], stroke_width=3, color=YES) for i, j in es], *[Dot([*q, 0], radius=0.07) for q in p])
         with self.voiceover(
-            "This panel considers broader motion-planning models. <bookmark mark='a'/> A planar rigid body that can translate and rotate has configuration coordinates x, y and theta. A robot arm adds joint coordinates. <bookmark mark='b'/> Reif's 1979 hardness result concerns general motion planning with multiple moving parts in the input; it does not make this fixed translating-triangle example PSPACE-hard. <bookmark mark='c'/> For semi-algebraic input descriptions, Canny's 1988 roadmap method has singly exponential dependence on configuration dimension, with further dependence on description size and polynomial degrees. This is a theoretical algorithm overview, beyond the simple planner we executed. <bookmark mark='d'/> Sampling planners choose a configuration metric, a sampling rule and a collision oracle. Their completeness or optimality guarantees require the corresponding clearance and connection assumptions. <bookmark mark='e'/> Collision predicates, simulation meshes and bounding-volume hierarchies connect these ideas to other applications; the later graphics part develops the ray-tracing example."
+            
+            "What if the sofa can turn? <bookmark mark='a'/> Then you need its angle as well as its place: three "
+            "numbers. An arm needs one more for every joint. <bookmark mark='b'/> In 1979 John Reif showed how "
+            "hard this can get when there are many moving parts. It doesn't make our sliding triangle hard. "
+            "<bookmark mark='c'/> In 1988 John Canny found a method that always works. Its time explodes with the "
+            "number of joints, and we haven't built it. <bookmark mark='d'/> In practice, people scatter random "
+            "positions and join them up. That needs a good idea of what near means, and some room to move. "
+            "<bookmark mark='e'/> And the same checks for collisions turn up in simulations and in computer "
+            "games."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(D.robot_arm(2.8), label("?", font_size=170, color=HEAD), buff=0.9), r"when the robot can turn", HEAD),
@@ -182,7 +222,13 @@ class Planning(WatchScene):
         ).arrange(DOWN,buff=.32).move_to(RIGHT*2.25+DOWN*.45)
         if notes.width>6.5:notes.width=6.5
         notes.set_x(2.75)
-        with self.voiceover("Collision checking must test a complete motion segment. <bookmark mark='a'/> Consider the diagonal from minus one hundred to one hundred against the unit square. Probes at one quarter, one half and three quarters all miss the strict interior: the middle probe lands exactly on a corner. <bookmark mark='b'/> Yet the segment crosses the obstacle between parameters one half and point five zero five. The enlarged view shows the two corner crossings and the interior between them. <bookmark mark='c'/> Our convex half-plane clipping checks the full parameter interval. This planner allows contact with obstacle boundaries; its path and tree edges are independently checked against exact rational interval calculations.") as vo:
+        with self.voiceover(
+            "Checking for a collision sounds easy. Look at a few points along the way, and see if any is inside "
+            "the wall. <bookmark mark='a'/> Here we look at a quarter, a half and three quarters. All three are "
+            "fine. The middle one just touches a corner. <bookmark mark='b'/> And yet the path goes straight "
+            "through the block, in a tiny stretch right after the middle. Zoom in, and you can see it. <bookmark "
+            "mark='c'/> So we check the whole path, and not just points on it. Touching is allowed here, and "
+            "going through isn't. Every path in this chapter was checked again with exact fractions.") as vo:
             self.play(FadeIn(head),Create(timeline),FadeIn(notes[:2]))
             vo.wait_until('a');self.play(FadeIn(probes),FadeIn(ticklabels),FadeIn(notes[3]))
             vo.wait_until('b');self.play(Create(box),Create(segment),Create(interior),FadeIn(entry),FadeIn(exit),FadeIn(zoom),Create(interval),FadeIn(notes[2]))

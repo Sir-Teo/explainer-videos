@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace)
 
@@ -9,11 +11,27 @@ from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, g
 class Tail(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.fanout()
         self.hedging()
         self.choices()
         self.queues()
         self.chain()
+
+    def way_in(self):
+        with self.voiceover(
+            "A hundred children are going on a trip, and the coach leaves when the last one is aboard. <bookmark "
+            "mark='a'/> Each of them is late only one day in a hundred. <bookmark mark='b'/> So how often does "
+            "the coach leave on time? <bookmark mark='c'/> It's late on almost two trips out of three, and no "
+            "child has done anything unusual. When you open a web page, you're on that coach."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p10 > bus"), r"wait for the last child"),
+                B.Panel(picture("calendar"), r"each late one day in 100"),
+                B.Panel(picture("bus > clock > ?"), r"does it leave on time?"),
+                B.Panel(B.row(B.say_(r'63\%', '#FF7A7A', 200), B.pic('bus', 2.2), buff=1.0), r"late, most of the time"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"The tail at scale", r"Why is a fast service slow?", lit=(2013, 2013), extra=((2013, r"Dean and Barroso: \ The Tail at Scale"),), part=PART, said="Chapter seven. The tail at scale.")
@@ -123,15 +141,16 @@ class Tail(WatchScene):
                           r"worst load from 5.5 to 3 \ (Azar, Broder, Karlin and Upfal, 1994; \ Mitzenmacher; \ "
                           r"Part 20's balls in bins)", 12.4, font_size=21, color=WHITE),
             wrapped_label(r"the jump is from one choice to two; \ more choices add little: \ load balancers "
-                          r"\ (NGINX, \ Envoy) \ ship it as the default", 12.4, font_size=21, color=YES),
+                          r"\ (NGINX, \ Envoy) \ have it built in", 12.4, font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
-            "Tails also come from uneven load, and one of the best results in randomized algorithms fixes that. "
-            "<bookmark mark='a'/> Send a thousand requests to a thousand servers at random, and the busiest server "
-            "gets about five and a half of them, as Part 20's balls-in-bins analysis predicts. Instead, sample two "
-            "servers and send each request to the less loaded one: the busiest gets three. Exponentially better, "
-            "for one extra probe. <bookmark mark='b'/> A third choice adds little. Load balancers like NGINX and Envoy "
-            "ship the power of two choices as their default."
+            
+            "Some requests are slow because the work is unevenly shared, and for that there's a lovely trick. "
+            "<bookmark mark='a'/> Send a thousand requests to a thousand servers at random, and the busiest "
+            "server gets about five and a half of them. Now look at two servers at random, and pick the less busy "
+            "one. The busiest gets three. That's exponentially better, for one extra look. <bookmark mark='b'/> A "
+            "third choice adds little. Load balancers like NGINX and Envoy have the power of two choices built "
+            "in."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             vo.wait_until("a")
@@ -219,17 +238,18 @@ class Tail(WatchScene):
                           font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Real requests pass through chains of services, and the tail travels with them. "
-            "<bookmark mark='a'/> Give each service a median of ten milliseconds and a ninety-ninth percentile of "
-            "sixty-five. Through three in a row, the end-to-end ninety-ninth percentile is a hundred and twenty "
-            "milliseconds, not the hundred and ninety-two you get by adding; through ten, two hundred and sixty-five, "
-            "not six hundred and fifty. Percentiles do not add, which makes naive latency budgets too generous for "
-            "chains and, as we saw, far too stingy for fan-outs. <bookmark mark='b'/> Retries multiply. If the "
-            "bottom service is down and each of three layers retries three times, every user request becomes sixty-"
-            "four attempts at the bottom, just when it can least afford them: the retry storm of the next chapter, "
-            "built in. <bookmark mark='c'/> The remedies are boring and effective: send the remaining deadline "
-            "with every call so that work nobody awaits is never started, retry at one layer only, and cap "
-            "retries at a tenth of requests, so that even four layers add less than half again."
+            
+            "Real requests pass through one service after another. <bookmark mark='a'/> Give each a typical time "
+            "of ten milliseconds, and let one request in a hundred take more than sixty-five. Put three in a row. "
+            "The slowest one percent now start at a hundred and twenty milliseconds, not the hundred and "
+            "ninety-two you'd get by adding. With ten in a row, two hundred and sixty-five, not six hundred and "
+            "fifty. It's rare to be unlucky everywhere at once, so these slow times don't simply add up. "
+            "<bookmark mark='b'/> But retries multiply. Suppose the bottom service is down, and each of three "
+            "layers above it retries three times. Then one click becomes sixty-four attempts at the bottom, just "
+            "when it can least afford them. <bookmark mark='c'/> The remedies are boring, and they work. Send the "
+            "deadline along with every call, so that nobody starts work that no one is waiting for. Retry at one "
+            "layer only. And cap retries at a tenth of requests, so that even four layers add less than half "
+            "again."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load)
 
@@ -13,9 +14,26 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, gri
 class Puzzles(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.keys()
         self.puzzles()
         self.secret_history()
+
+    def way_in(self):
+        with self.voiceover(
+            "You want to post a ring to a friend, but the postman steals anything that isn't locked. You can lock "
+            "the box. Your friend just hasn't got your key. <bookmark mark='a'/> So you send it locked. Your "
+            "friend can't open it, adds a second lock, and sends it back. <bookmark mark='b'/> You take yours "
+            "off, and post it once more. Now only your friend's lock is left. <bookmark mark='c'/> The ring "
+            "arrives, and no key ever went through the post. Can you do that with words?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.Circle(radius=0.85,stroke_width=18,color="#FFD166"),B.pic("mask",1.7),buff=0.9), r"the postman steals"),
+                B.Panel(B.row(picture("parcel").scale_to_fit_height(2.2),B.pic("lock",1.7),B.say_("+","#9CA3AF",100),B.pic("lock",1.7),buff=0.35), r"two locks on one box"),
+                B.Panel(B.row(picture("parcel").scale_to_fit_height(2.2),B.crossed(B.pic("lock",1.7)),B.pic("lock",1.7),buff=0.4), r"take yours off"),
+                B.Panel(B.row(B.Circle(radius=0.85,stroke_width=18,color="#FFD166"),pix.tick(1.1),B.crossed(B.pic("key",1.8)),buff=0.7), r"and no key was posted"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Key distribution and Merkle's puzzles", r"Can two strangers ever share a secret?", lit=(1974, 1976), extra=((1974, r"Merkle's puzzles"),), part=PART, said="Chapter one. Key distribution, and Merkle's puzzles.")
@@ -41,14 +59,14 @@ class Puzzles(WatchScene):
             flush(r"the internet: \ billions of strangers \\ who need a key \textbf{now}", font_size=22, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.0, 0.3, 0])
         with self.voiceover(
-            "Everything in Part 29 assumed that the two sides already shared a key. Where does it come from? "
-            "<bookmark mark='a'/> If every pair of people needs its own key, n people need n times n minus one over "
-            "two keys. Eight people need twenty-eight; a million need five hundred billion. <bookmark mark='b'/> For "
-            "most of history each key was carried by hand, by courier, before any message could be sent. Governments "
-            "ran fleets of couriers carrying key material. <bookmark mark='c'/> A trusted centre that shares a key "
-            "with everyone reduces the count, and Kerberos, in Part 55, works this way; but the centre can read "
-            "everything. <bookmark mark='d'/> On the internet, strangers meet billions of times a day, and need a "
-            "key immediately."
+            
+            
+            "All our ciphers need a key that both sides already have. So where does it come from? <bookmark "
+            "mark='a'/> If every two people need a key of their own, eight people need twenty-eight. A million "
+            "people need five hundred billion. <bookmark mark='b'/> For most of history somebody had to carry "
+            "each one by hand. <bookmark mark='c'/> You could have one trusted centre that shares a key with "
+            "everybody. That's far fewer keys, but the centre can read everything. <bookmark mark='d'/> And on "
+            "the internet strangers meet billions of times a day, and they need a key right now."
         ) as vo:
             self.play(FadeIn(head), FadeIn(dots))
             vo.wait_until("a")
@@ -86,20 +104,19 @@ class Puzzles(WatchScene):
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "In 1974 Ralph Merkle, an undergraduate at Berkeley, proposed a way out, in a course project his "
-            "professor didn't understand. <bookmark mark='a'/> Alice makes many puzzles. Each holds an identifying "
-            "number and a key, locked under a deliberately weak key that takes some effort to find. Each puzzle "
-            "uses a separate public salt in its hash checks and pad, preventing one weak-key lookup table from "
-            "unlocking all the puzzles. The identifying number stays encrypted. <bookmark "
-            "mark='b'/> Bob picks one puzzle at random, solves it, and announces its number in public. <bookmark "
-            "mark='c'/> Alice looks up which key that number belongs to. Now they share it. <bookmark mark='d'/> Eve "
-            "hears the number, but doesn't know which puzzle it came from, so she has to solve puzzles until she finds "
-            "it: about half of them in the simple independent brute-force model. <bookmark mark='e'/> We measured "
-            "Bob's search and successful agreement. Eve's table entries are modeled work, approximately n squared "
-            "over four; we did not time an optimal attacker. <bookmark mark='f'/> That gap is only quadratic: a "
-            "determined Eve with a big computer catches up. <bookmark mark='g'/> Barak and Mahmoody proved a "
-            "quadratic barrier for classical key agreement in the ideal random-oracle model. This model is the "
-            "scope of the theorem; it is not a claim about every possible concrete hash construction."
+            
+            
+            "The first idea came from a student. In 1974 Ralph Merkle handed in a plan for a course project at "
+            "Berkeley, and his professor didn't understand it. <bookmark mark='a'/> Alice makes lots of puzzles. "
+            "In each one she hides a number and a key, and it takes a bit of work to open. Each is locked in its "
+            "own way, so there's no short cut for all of them. <bookmark mark='b'/> Bob picks one at random, "
+            "opens it, and calls out its number. <bookmark mark='c'/> Alice looks up which key belongs to it. Now "
+            "they share a key. <bookmark mark='d'/> Eve heard the number too. But she doesn't know which puzzle "
+            "it came from, so she has to open about half of them. <bookmark mark='e'/> We measured Bob's work. "
+            "Eve's is worked out from a simple model, and it grows with the square. <bookmark mark='f'/> That's a "
+            "head start, but not a wall: a big enough computer catches up. <bookmark mark='g'/> Could a cleverer "
+            "plan do better? Boaz Barak and Mohammad Mahmoody proved that the answer is no, if all you have is an "
+            "ideal scrambler."
         ) as vo:
             self.play(FadeIn(head))
             for mk, st in zip("abcd", steps):
@@ -116,13 +133,15 @@ class Puzzles(WatchScene):
 
     def secret_history(self):
         with self.voiceover(
-            "The structure was found twice. <bookmark mark='a'/> At GCHQ, the British signals agency, James Ellis "
-            "argued in 1970 that encryption without a shared secret was possible. Clifford Cocks, a young "
-            "mathematician, found a way in 1973: essentially RSA. Malcolm Williamson found the Diffie-Hellman exchange "
-            "in 1974. All of it stayed classified. <bookmark mark='b'/> In public, Diffie and Hellman published in "
-            "1976, and Rivest, Shamir and Adleman at MIT found RSA in 1977. GCHQ told its story only in 1997. "
-            "<bookmark mark='c'/> The idea in both: a key you can publish to the world, which locks a secret that "
-            "only you can open. The next two chapters build the mathematics it needs."
+            
+            
+            "The answer was found twice. <bookmark mark='a'/> At GCHQ, the British signals agency, James Ellis "
+            "argued in 1970 that it must be possible to send secrets without sharing a key first. In 1973 a young "
+            "mathematician there, Clifford Cocks, found a way. A year later Malcolm Williamson found another. All "
+            "of it was locked away. <bookmark mark='b'/> Out in the open, Whitfield Diffie and Martin Hellman "
+            "published theirs in 1976, and Ron Rivest, Adi Shamir and Leonard Adleman found RSA in 1977. GCHQ "
+            "told its story only in 1997. <bookmark mark='c'/> The idea is the same: one key you give to the "
+            "whole world, and another that you keep."
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(B.pic("light_bulb", 2.4), B.pic("light_bulb", 2.4), buff=1.6), r"discovered twice", HEAD),

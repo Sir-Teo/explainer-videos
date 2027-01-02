@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load
 
@@ -13,8 +15,24 @@ def lamp(col, on=True, s=0.42):
 class Method(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.use_red()
         self.capacity()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody is crawling about under a street lamp at night, looking for their keys. Did you drop them "
+            "here? <bookmark mark='a'/> No, over there, in the dark. But the light's better here. <bookmark "
+            "mark='b'/> It's an old joke, and it's how people hunt for a slow spot in a computer. <bookmark "
+            "mark='c'/> A plain list of places to look works better than good light."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("light_bulb > house_key + ?"), r"looking under the lamp"),
+                B.Panel(picture("moon > house_key"), r"the keys are over there"),
+                B.Panel(picture("gauge_face + eye"), r"staring at the tool you know"),
+                B.Panel(picture("clipboard > seal"), r"a list beats good light"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Performance method and capacity", r"Where do you look first, \ and how much do you "
@@ -68,15 +86,15 @@ class Method(WatchScene):
         gold = wrapped_label(r"Google's \textbf{four golden signals}: \ latency, \ traffic, \ errors, \ saturation",
                              4.6, font_size=19, color=WHITE).next_to(red_k, DOWN, buff=0.3).align_to(red_k, LEFT)
         with self.voiceover(
-            "Faced with a slow system, the worst method is to look wherever you happen to know the tools. <bookmark "
-            "mark='a'/> Brendan Gregg's USE method is a checklist instead. For every resource, the processors, "
-            "memory, disks and network, check utilisation, the share of time it was busy; saturation, the work "
-            "queued that it cannot take yet; and errors. <bookmark mark='b'/> Going down the list finds what the "
-            "eye misses. Here the disk is only sixty percent busy, yet requests queue for it in bursts. Saturation, "
-            "not utilisation, was the clue. <bookmark mark='c'/> For services, Tom Wilkie's RED method asks for the "
-            "rate of requests, the errors, and the duration, as a distribution, as chapter seven insisted. "
-            "<bookmark mark='d'/> Google's site reliability book calls its version the four golden signals: "
-            "latency, traffic, errors and saturation."
+            
+            "Here is such a list. <bookmark mark='a'/> Brendan Gregg calls it the USE method. Take every "
+            "resource: processors, memory, disks, network. Ask how busy it is, how much work is queued for it, "
+            "and whether it has errors. Utilisation, saturation, errors. <bookmark mark='b'/> It finds what the "
+            "eye misses. This disk is only sixty percent busy, yet requests queue for it in bursts. The queue was "
+            "the clue. <bookmark mark='c'/> For a service, ask three other things: how many requests, how many "
+            "errors, and how long they take, as a whole distribution. That's Tom Wilkie's RED method. <bookmark "
+            "mark='d'/> Google has its own version, the four golden signals: latency, traffic, errors and "
+            "saturation."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ill))
             vo.wait_until("a")
@@ -133,15 +151,15 @@ class Method(WatchScene):
                           r"test \ (chapter 9)", 6.0, font_size=19, color=HEAD),
         ).arrange(RIGHT, buff=0.5, aligned_edge=UP).next_to(tab, DOWN, buff=0.7)
         with self.voiceover(
-            "Capacity planning asks how many servers next year's load will need, and queueing theory answers. "
-            "<bookmark mark='a'/> Each book takes the Job's service eighty milliseconds, and we want the mean wait "
-            "under twenty milliseconds, with at most one request in five waiting at all. <bookmark mark='b'/> At "
-            "twelve books a second, about one server's worth of work, Erlang's formula from Part 45 asks for three "
-            "servers, only thirty-two percent busy. At a thousand a second it asks for ninety, eighty-nine percent "
-            "busy. <bookmark mark='c'/> Bigger pools run hotter for the same wait, because the spare capacity they "
-            "need grows only like the square root of the load: two spare servers at the top of the table, ten at "
-            "the bottom. <bookmark mark='d'/> Then add chapter six's spares for failures, and check the plan with "
-            "an open-loop load test, or chapter nine's illusion will flatter it."
+            
+            "How many servers will next year need? The mathematics of queues can answer. <bookmark mark='a'/> "
+            "Each book takes our service eighty milliseconds. We want the average wait under twenty, and at most "
+            "one request in five waiting at all. <bookmark mark='b'/> At twelve books a second, about one "
+            "server's worth of work, you need three, only thirty-two percent busy. At a thousand a second you "
+            "need ninety, and they're eighty-nine percent busy. <bookmark mark='c'/> Big pools run hotter for the "
+            "same wait, because the spare room they need grows only like the square root of the load: two extra "
+            "servers at the top of the table, ten at the bottom. <bookmark mark='d'/> Then add spares for "
+            "failures, and check the plan with an open-loop test."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs48.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -31,9 +33,25 @@ def box(name, color, w=2.3, h=0.75, size=19):
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.design()
         self.load_test()
         self.cache()
+
+    def way_in(self):
+        with self.voiceover(
+            "Before a new bridge opens, engineers often park a row of loaded lorries on it, and measure how far "
+            "it sags. <bookmark mark='a'/> The drawings said it would hold. They check anyway, on a quiet "
+            "morning. <bookmark mark='b'/> We have a design on paper, and a napkin that says it'll hold. "
+            "<bookmark mark='c'/> Time to drive the lorries on."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("truck > span"), r"load it before it opens"),
+                B.Panel(picture("blueprint + ruler"), r"the drawing says yes: check"),
+                B.Panel(picture("napkin > ?"), r"our napkin says yes too"),
+                B.Panel(picture("truck*9 > server_rack"), r"now load our service"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"The Job as a service", r"Does the design survive its load?", lit=(1961, 2007), extra=((1961, r"Kleinrock: \ queueing networks"),

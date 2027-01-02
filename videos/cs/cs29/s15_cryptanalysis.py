@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (BG, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono)
 
@@ -59,9 +61,26 @@ def spn_diagram(dx=0.34, top=2.4, rh=1.25):
 class Cryptanalysis(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.trail()
         self.attack()
         self.mitm()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody gives you a die and swears it's fair. You roll it, and get a six. That tells you nothing. "
+            "<bookmark mark='a'/> Ten rolls, and you still can't say. <bookmark mark='b'/> But if you have the "
+            "patience for five thousand, and six keeps turning up a little too often, then you know. <bookmark "
+            "mark='c'/> The people who break ciphers work like that. They look for something that happens "
+            "slightly more often than it should, and then they wait."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("dice"), r"is it fair?"),
+                B.Panel(picture("dice*6"), r"ten rolls say nothing"),
+                B.Panel(B.bars([0.5,0.5,0.49,0.5,0.51,0.64],["1","2","3","4","5","6"],"#5AC8FA") if 0 else B.VGroup(*[B.Rectangle(width=0.7,height=h,stroke_width=0).set_fill("#FFD166" if k==5 else "#5AC8FA",1) for k,h in enumerate((1.9,1.85,1.95,1.9,1.87,2.5))]).arrange(B.RIGHT,buff=0.25,aligned_edge=B.DOWN), r"six, a little too often"),
+                B.Panel(picture("magnifier + hourglass"), r"look closely, then wait"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Cryptanalysis", r"How are real ciphers attacked?", lit=(1990, 1993), extra=((1990, r"Biham--Shamir: \ differential"), (1993, r"Matsui: \ linear")), part=PART, said="Chapter fourteen. Cryptanalysis.")
@@ -99,17 +118,16 @@ class Cryptanalysis(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).next_to(tab, DOWN, buff=0.35).align_to(tab, LEFT)
         fit_right(notes)
         with self.voiceover(
-            "How are ciphers like AES attacked, and how are they designed to resist? We use a teaching cipher by "
-            "Howard Heys, small enough to break. <bookmark mark='a'/> Sixteen bits, four rounds, each a key XOR, "
-            "four four-bit S-boxes, and a permutation of the wires. <bookmark mark='b'/> Eli Biham and Adi Shamir's "
-            "differential cryptanalysis, published in 1990, follows not values but differences: pairs of inputs "
-            "that differ by a fixed XOR. The key XOR leaves a difference unchanged. Only the S-boxes change it, and "
-            "not uniformly: this table counts, for each input difference, how often each output difference occurs. "
-            "Input difference B gives output difference two in eight of the sixteen cases. <bookmark mark='c'/> "
-            "Chain likely cells through three rounds, following the wires, and you have a trail: a difference that "
-            "survives with probability eight sixteenths, times six sixteenths, times six sixteenths squared. "
-            "<bookmark mark='d'/> Twenty-seven in a thousand and twenty-four. Of five thousand chosen pairs, about a "
-            "hundred and thirty should follow it all the way to the last round."
+            
+            "We'll look for that loaded die in a small cipher made for teaching, by Howard Heys. <bookmark "
+            "mark='a'/> Sixteen bits, four rounds: mix in a key, swap four bits at a time, and cross the wires. "
+            "<bookmark mark='b'/> In 1990 Eli Biham and Adi Shamir published the trick. Don't follow one message. "
+            "Follow the difference between two. Mixing in a key doesn't change a difference at all. Only the "
+            "swaps do, and they aren't fair. This table shows it: difference B turns into difference two in eight "
+            "cases out of sixteen. <bookmark mark='c'/> Now chain the likely ones together, through three rounds, "
+            "and multiply the chances. <bookmark mark='d'/> You get twenty-seven in a thousand and twenty-four. "
+            "That's small. But out of five thousand pairs, about a hundred and thirty should follow this trail to "
+            "the last round."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")
@@ -164,18 +182,17 @@ class Cryptanalysis(WatchScene):
                   r"$\le 2^{-150}$", font_size=20, color=YES),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Now the attack. We encrypt five thousand pairs of chosen plaintexts with that input difference, under "
-            "an unknown key. <bookmark mark='a'/> The trail predicts the difference just before the last S-boxes. "
-            "Guess the eight key bits that feed the two active S-boxes; undo those S-boxes on both ciphertexts; and "
-            "count how many pairs show the predicted difference. <bookmark mark='b'/> For the right guess, the "
-            "trail's pairs show up: a hundred and forty-six, against the hundred and thirty-two expected. Wrong "
-            "guesses see only chance: the best wrong one gets eighty. <bookmark mark='c'/> A third of a second, "
-            "and eight key bits are known; the rest of the key follows the same way. <bookmark mark='d'/> IBM's "
-            "designers knew this technique in 1974, as Don Coppersmith revealed twenty years later, and chose DES's "
-            "S-boxes to resist it. <bookmark mark='e'/> Mitsuru Matsui's linear cryptanalysis tracks biased XORs of "
-            "bits instead of differences, and broke DES with two to the forty-three known plaintexts. <bookmark "
-            "mark='f'/> AES was designed with proofs against both: its mixing guarantees at least twenty-five active "
-            "S-boxes in any four-round trail, so no trail is likelier than two to the minus one hundred and fifty."
+            
+            "Now we use it. We take five thousand pairs with that difference, and encrypt them under a key we "
+            "don't know. <bookmark mark='a'/> Guess eight bits of the key. Undo the last swap with your guess, "
+            "and count how many pairs show the difference we expect. <bookmark mark='b'/> With the right guess, "
+            "it's a hundred and forty-six. The best of the wrong ones gets eighty. <bookmark mark='c'/> A third "
+            "of a second, and you have eight bits. The rest go the same way. <bookmark mark='d'/> The designers "
+            "of DES at IBM knew about this in 1974, and protected it. They said so only twenty years later. "
+            "<bookmark mark='e'/> Mitsuru Matsui found a cousin of this attack that looks for lopsided sums of "
+            "bits, and broke DES with it. <bookmark mark='f'/> AES was designed with both in mind. Any trail "
+            "through four rounds has to get past at least twenty-five swaps, and its chance is no better than one "
+            "in two to the hundred and fifty."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(yt), FadeIn(xl))
             vo.wait_until("a")
@@ -224,16 +241,16 @@ class Cryptanalysis(WatchScene):
                   r"retired in 2023", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "One more attack, on a tempting idea. <bookmark mark='a'/> If one key is too short, encrypt twice with "
-            "two keys. With our toy cipher's sixteen-bit keys, does that make a thirty-two-bit key? <bookmark "
-            "mark='b'/> No. Given a plaintext and its ciphertext, encrypt the plaintext under every first key and "
-            "store the results. Then decrypt the ciphertext under every second key, and look each result up. Where "
-            "they match, the two halves meet in the middle. Whitfield Diffie and Martin Hellman pointed this out in "
-            "1977: a hundred and thirty-one thousand cipher calls instead of four billion. <bookmark mark='c'/> "
-            "With a second plaintext pair, two candidate key pairs survive: the true one, and one impostor that "
-            "happens to fit both. A third pair would settle it. <bookmark mark='d'/> So double DES is barely "
-            "stronger than DES, which is why the banks' long-lived workaround was triple DES, at about a hundred "
-            "and twelve bits of security, finally retired by the standards institute in 2023."
+            
+            "Here's a tempting idea. <bookmark mark='a'/> If your key is too short, why not encrypt twice, with "
+            "two keys? With our little cipher, would two keys of sixteen bits be as good as one of thirty-two? "
+            "<bookmark mark='b'/> No. Take one message and its ciphertext. Encrypt the message with every first "
+            "key, and write down the results. Then decrypt the ciphertext with every second key, and look for a "
+            "match in the middle. Whitfield Diffie and Martin Hellman pointed this out in 1977. It costs a "
+            "hundred and thirty-one thousand steps, and not four billion. <bookmark mark='c'/> With a second "
+            "message to check, two pairs of keys are left: the real one, and an impostor that happens to fit. A "
+            "third would settle it. <bookmark mark='d'/> So banks had to go to three rounds of DES. They kept it "
+            "for decades, until the standards institute finally retired it in 2023."
         ) as vo:
             self.play(FadeIn(head), FadeIn(p), FadeIn(e1), FadeIn(t1), FadeIn(e2), FadeIn(t2), FadeIn(c),
                       FadeIn(wires), FadeIn(mid))

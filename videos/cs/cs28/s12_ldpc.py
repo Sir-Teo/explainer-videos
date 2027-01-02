@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load)
 
@@ -14,10 +15,27 @@ TANNER = [(0, 0), (0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (1, 4), (1, 5), (2, 4)
 class Ldpc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tanner()
         self.rounds()
         self.waterfall()
         self.history()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody has spilled tea on your crossword. You can't quite read a letter in the word across. "
+            "<bookmark mark='a'/> But the word going down tells you it's an R. Now the word across makes sense, "
+            "and that settles two more letters. <bookmark mark='b'/> Every word helps its neighbours, round after "
+            "round, until the whole grid is clear. <bookmark mark='c'/> Could a damaged message clean itself up "
+            "like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("teacup",2.2),pix.cells(("T","?","E","E"),color="#5AC8FA",lit=(1,),hue="#FF7A7A",side=1.1,size=60),buff=0.9), r"one letter you cannot read"),
+                B.Panel(B.row(pix.cells(("R","I","V","E","R"),color="#4ADE80",lit=(0,),side=1.1,size=60),buff=0.5), r"another word tells you"),
+                B.Panel(picture("repeat"), r"each word helps the next"),
+                B.Panel(picture("envelope > mop_bucket > envelope"), r"can a message clean itself?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"LDPC codes and belief propagation", r"How did codes finally reach Shannon's limit?", lit=(1962, 2001), extra=((1962, r"Gallager"), (1993, r"turbo codes"),
@@ -46,14 +64,13 @@ class Ldpc(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(VGroup(var, chk), RIGHT, buff=0.6).align_to(chk, UP)
         fit_right(lines)
         with self.voiceover(
-            "In his 1960 thesis Robert Gallager proposed codes defined by sparse parity checks: each bit takes part "
-            "in only three checks, and each check involves only six bits. <bookmark mark='a'/> Draw the bits on one "
-            "side and the checks on the other, joined where a bit is in a check, as Michael Tanner did in 1981. "
-            "<bookmark mark='b'/> Decoding passes messages along these edges. Each bit tells its checks how likely "
-            "it is to be a one, from the channel and from the other checks. <bookmark mark='c'/> Each check replies "
-            "with what the bit must be, judging from the other bits it sees. <bookmark mark='d'/> Repeat until every "
-            "check is satisfied. This is belief propagation, the message passing of AI, Built's seventh part, and on "
-            "a sparse graph each round costs time proportional to the length."
+            
+            "Robert Gallager thought of the crossword in 1960, in his thesis. <bookmark mark='a'/> On one side "
+            "are the bits, and on the other the rules. Each rule is about only six bits, and each bit is in only "
+            "three rules. <bookmark mark='b'/> The bits start with what they heard, and say how sure they are. "
+            "<bookmark mark='c'/> Each rule looks at its other bits, and answers: then you should be a one. "
+            "<bookmark mark='d'/> They go back and forth until every rule is happy. It's called belief "
+            "propagation. Because each rule is so small, a round is quick, even for a very long message."
         ) as vo:
             self.play(FadeIn(head), FadeIn(var), FadeIn(chk), FadeIn(vl), FadeIn(cl), FadeIn(lines[0]))
             vo.wait_until("a")
@@ -162,18 +179,15 @@ class Ldpc(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "We built a design-rate-one-half code of length four thousand eight hundred, using bounded swaps to "
-            "remove four-cycles, and decoded a hundred noisy blocks at each noise level. The decoder stops when "
-            "all parity checks pass or its iteration budget runs out; a wrong codeword still counts as a failure. "
-            "<bookmark mark='a'/> At the lower sampled noise levels all hundred blocks came back perfectly. "
-            "At higher noise levels almost none do: the "
-            "waterfall. <bookmark mark='b'/> Tom Richardson and Rüdiger Urbanke's density evolution predicts where "
-            "the cliff falls for very long codes of this kind: about eight point four percent. Shannon's limit for this "
-            "rate is eleven. <bookmark mark='c'/> On the erasure channel the prediction is a one-line recursion, "
-            "and numerical iteration gives about point four two nine four, against a capacity of one half. <bookmark "
-            "mark='d'/> Giving different bits different numbers of checks closes most of the remaining gap. In 2001 "
-            "Sae-Young Chung, Forney, Richardson and Urbanke designed such a code within four thousandths of a "
-            "decibel of the Shannon limit."
+            
+            "We built one with four thousand eight hundred bits, half of them checks, and sent a hundred noisy "
+            "blocks at each level. <bookmark mark='a'/> With a little noise, all hundred came back. A bit more, "
+            "and suddenly almost none do. It's like walking off a waterfall. <bookmark mark='b'/> Richardson and "
+            "Urbanke worked out where the edge is for very long codes of this kind: about eight point four per "
+            "cent. The true limit is eleven. <bookmark mark='c'/> For lost bits the same sum fits on one line, "
+            "and it gives about forty-three per cent, where fifty is the best possible. <bookmark mark='d'/> To "
+            "get closer, let some bits sit in more rules than others. In 2001 a team designed a code that came "
+            "within a hair of Shannon's limit."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl), FadeIn(notes[0]))
             vo.wait_until("a")
@@ -193,16 +207,16 @@ class Ldpc(WatchScene):
             e = ["ax", "bx", "dx", "by", "cy", "ey", "cz", "dz", "fz"]
             return pix.graph(at, e, names={k: "$+$" if k in "xyz" else "" for k in at}, lit=tuple("xyz"), hot=hot, hue=HEAD, r=0.32)
         with self.voiceover(
-            "The history is strange. <bookmark mark='a'/> Gallager's codes needed more computation than the hardware "
-            "of the 1960s could give, and they were forgotten for thirty years. <bookmark mark='b'/> In 1993 Claude "
-            "Berrou, Alain Glavieux and Punya Thitimajshima presented turbo codes: two convolutional codes, one fed "
-            "a shuffled copy of the data, decoded by trading beliefs back and forth. <bookmark mark='c'/> They "
-            "claimed performance within a fraction of a decibel of Shannon's limit, and many listeners assumed a "
-            "mistake. There was none, and the decoder turned out to be belief propagation. <bookmark mark='d'/> In "
-            "1996 David MacKay and Radford Neal rediscovered Gallager's codes and found them just as good. "
-            "<bookmark mark='e'/> Today LDPC codes run Wi-Fi, satellite television, ten-gigabit Ethernet, 5G data "
-            "channels and the flash in solid-state drives. <bookmark mark='f'/> Turbo codes carried 3G and 4G, and "
-            "spacecraft data since 2000."
+            
+            "Its history is strange. <bookmark mark='a'/> In the 1960s no computer could run it, and it was "
+            "forgotten for thirty years. <bookmark mark='b'/> Then in 1993 three people in France, Berrou, "
+            "Glavieux and Thitimajshima, presented turbo codes. Two simple decoders pass their beliefs to each "
+            "other, over and over. <bookmark mark='c'/> They said they'd got almost to Shannon's limit, and many "
+            "people assumed they'd made a mistake. They hadn't. And it turned out to be Gallager's idea in "
+            "another form. <bookmark mark='d'/> In 1996 David MacKay and Radford Neal found the old codes again, "
+            "and they were just as good. <bookmark mark='e'/> Today they're in Wi-Fi, in satellite television, in "
+            "5G and in the drive inside your laptop. <bookmark mark='f'/> Turbo codes carried 3G and 4G, and they "
+            "still talk to spacecraft."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(tanner(), B.pic("hourglass", 2.2), buff=1.0), r"a strange history", HEAD),

@@ -57,7 +57,12 @@ class Outro(WatchScene):
             (r"recursion as a fixed point", [58]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 26 proves the time hierarchy theorem with the same diagonal, and asks the question this part cannot answer: not whether, but how fast. Part 54 checks proofs and specifications, using restrictions or incomplete proof search where general decision is impossible. Part 55 shows that safety in access control is undecidable, and builds Ken Thompson's trojan compiler on a quine. Part 57 turns Kolmogorov's idea into Occam's razor for learning, and Part 58 makes recursion a fixed point, the semantic cousin of Kleene's theorem."
+            
+            "Where this comes back. Next time, the same diagonal argument shows that more time lets you solve "
+            "more problems, and we ask how fast, no longer whether. Later, tools that check proofs and programs "
+            "live with these limits every day. A compiler with a hidden trojan is built on the self-printing "
+            "program. The shortest description returns as Occam's razor, for machines that learn. And recursion "
+            "itself turns out to be a fixed point."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -74,7 +79,11 @@ class Outro(WatchScene):
             (r"testing", 'unbounded domains cannot be exhausted; finite exhaustive model tests can prove absence'),
         ])
         with self.voiceover(
-            'In practice, specify the model and the exact question. Terminating exact analysis of a nontrivial extensional property over universal unbounded programs is impossible; practical tools use approximations or restrictions. Finite compiler limits are different from ideal universality. Testing an unbounded input domain cannot exhaust it. Exhaustive testing of a fully specified FINITE model, however, can establish absence of bugs within that model. Keep those scopes distinct.'
+            
+            
+            "In practice, when somebody promises a tool that finds every bug, with no false alarms, in any "
+            "program, you now know what to say. Real tools settle for less, and are honest about it. And if a "
+            "system is small and finite, you can check every case, and then you really do know."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -94,7 +103,11 @@ class Outro(WatchScene):
             '$\\bigstar$ \\textit{Research.} PCP with 3 dominoes: certify cases with word length $\\le3$; seek an explicit general shortest-match bound.',
         ], font_size=22)
         with self.voiceover(
-            'Six problems. The notes give worked solutions to the first five, including an executed Pebble program that prints its own source backwards. The starred task explores finite three-domino PCP instances with explicit certificates and cutoff statuses, then asks about a computable general bound. Finiteness alone guarantees that some bound exists for a fixed finite family; finding a useful explicit bound is a different task. The unrestricted three-domino decision problem remains the research lead.'
+            
+            
+            "There are six problems, and the notes work through the first five. One of them is a program that "
+            "prints its own source backwards. The starred one takes up boxes of three dominoes. Whether a program "
+            "can always tell is still an open question."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -102,7 +115,12 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            'Next time: this part asked what can be computed at all. <bookmark mark=\'a\'/> Part 26 asks what can be computed quickly. <bookmark mark=\'b\'/> In 1956 Gödel wrote to John von Neumann about the cost of finding proofs compared with checking them. <bookmark mark=\'c\'/> Cook and Levin later proved SAT complete for NP, and Karp linked twenty-one further problems by reductions. <bookmark mark=\'d\'/> The P versus NP question remains open after more than fifty years. Part 26, P versus NP.'
+            
+            "This time we asked what a computer can do at all. <bookmark mark='a'/> Next time: what can it do "
+            "quickly? <bookmark mark='b'/> In 1956 Gödel wrote to John von Neumann about that. Is finding a proof "
+            "really so much harder than checking one? <bookmark mark='c'/> Later one puzzle turned out to stand "
+            "for a whole class of them, and then twenty-one more joined it. <bookmark mark='d'/> The question is "
+            "still open after more than fifty years. It's called P versus NP."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.tick(1.1), pix.math(r"\text{or}", GREY_B, 70), pix.cross(1.0), buff=0.7), r"what can be computed at all?", GREY_A),

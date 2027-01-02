@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -29,11 +30,28 @@ KARP = [
 class Web(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.formula()
         self.independent()
         self.colouring()
         self.subset()
         self.karp()
+
+    def way_in(self):
+        with self.voiceover(
+            "An actor plays the king in the afternoon and the baker at night. <bookmark mark='a'/> Now take three "
+            "puzzles. Invite guests to a party, with no two enemies among them. <bookmark mark='b'/> Colour a map "
+            "with three crayons. <bookmark mark='c'/> Pick coins from a jar that add up to the exact price. "
+            "<bookmark mark='d'/> Could they be one puzzle, in three costumes?"
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic("crown",2.0),D.person(2.6),D.loaf(2.0),buff=0.8), r"one actor, two costumes"),
+                B.Panel(picture("family"), r"a party without enemies"),
+                B.Panel(B.row(pix.graph({"a":(-2,0),"b":(0,1.1),"c":(0,-1.1),"d":(2,0)},["ab","ac","bc","bd","cd"],names={k:"" for k in "abcd"},r=0.5,colors={"a":"#FF7A7A","b":"#4ADE80","c":"#5AC8FA","d":"#FF7A7A"}),buff=0.5), r"three crayons, one map"),
+                B.Panel(picture("coin + coin + coin = price_tag"), r"exactly the right money"),
+                B.Panel(picture("mask + mask + mask"), r"the same puzzle each time?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"The web of reductions", r"How do you prove the next problem NP-complete?", lit=(1972,), extra=((1972, r"Karp's 21 problems"),), part=PART, said="Chapter six. The web of reductions.")
@@ -242,7 +260,14 @@ class Web(WatchScene):
 
     def karp(self):
         with self.voiceover(
-            "In 1972 Richard Karp connected twenty-one classical problems by polynomial reductions. <bookmark mark='a'/> The grouped list includes satisfiability, zero-one integer programming, clique, cover and packing problems, Hamiltonian cycles, colouring, matching, knapsack and max cut. The indentation is a display grouping, not a reconstruction of the exact historical reduction tree. <bookmark mark='b'/> Garey and Johnson later collected hundreds more examples. <bookmark mark='c'/> For a new decision language, proving membership in NP and reducing a known NP-complete language to it adds another complete problem. A polynomial-time algorithm for any one of them would solve all NP languages."
+            
+            
+            "In 1972 Richard Karp linked twenty-one well-known problems with reductions like these. <bookmark "
+            "mark='a'/> The grouped list runs through logic and graphs, packing, covering, colouring and cutting. "
+            "They turned out to be one family. <bookmark mark='b'/> A few years later, Garey and Johnson filled a "
+            "book with hundreds more. <bookmark mark='c'/> To add a new one, show that its answers can be "
+            "checked, and reduce one of the old ones to it. A polynomial-time method for any one of them would "
+            "work for them all."
         ) as vo:
             B.storyboard(self, vo, ["The grouped list", "b", "c", "A polynomial-time"], [
                 B.Panel(B.row(B.named(B.pair(B.say_(r"21", "#5AC8FA")), r"problems", size=40), B.named(B.pair(B.say_(r"1972", "#5AC8FA")), r"Karp", size=40), buff=0.9), r"one paper"),

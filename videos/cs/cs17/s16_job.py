@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, big, code,
                                    grid_table, load, mono, words)
@@ -10,10 +12,27 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.program()
         self.counts()
         self.ledger()
         self.verdict()
+
+    def way_in(self):
+        with self.voiceover(
+            "Thirty novels are on the table, with one chore: how often does each word appear? <bookmark "
+            "mark='a'/> A patient clerk could look down a list for every single word. Or sort them all first, and "
+            "count afterwards. <bookmark mark='b'/> Now give the clerk a wall of numbered hooks, and a rule that "
+            "says which hook each word belongs on. <bookmark mark='c'/> Same books, same chore. How much sooner "
+            "can the clerk go home?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bookshelf > ?"), r"how often does each word appear?"),
+                B.Panel(picture("p1 > two_docs > hourglass"), r"down a list, every time"),
+                B.Panel(B.row(B.say_(r'whale', '#5AC8FA', 90), B.arrow(), B.say_(r'17', '#FFD166', 120), B.arrow(), B.pic('hash', 1.9), buff=0.6), r"a rule says which hook"),
+                B.Panel(picture("p1 > house"), r"how much sooner?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"The Job, \ hashed", r"How fast is constant time?", lit=(1953,), extra=((1953, r"Luhn's hash table"),), part=PART, said="Chapter fifteen. The Job, hashed.")
@@ -89,17 +108,15 @@ class Job(WatchScene):
                   color=GREY_B),
         ).arrange(DOWN, buff=0.18).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Separate observed events from predicted instructions. <bookmark mark='a'/> A native event "
-            "counter processes all thirty novels and reproduces the complete reference report. It records"
-            " the displayed word, comparison and slot counts. The sort and hash comparison counters "
-            "follow different control paths, so read their definitions. <bookmark mark='b'/> The low "
-            "average slot count reflects this fixed polynomial hash and this frequency-weighted access "
-            "stream, not a random-key guarantee at the final load. <bookmark mark='c'/> We compile one "
-            "explicitly corpus-sized image and use it for all forty-eight emulator passages and three "
-            "core samples. Thirty-six passages fit a least-squares instruction model; twelve are held "
-            "out. Their errors are displayed. Correlated features make coefficients nonunique, and "
-            "full-corpus features exceed the training range. Full-corpus instructions remain an "
-            "extrapolation, not an exact executed count."
+            
+            "How much work is left? <bookmark mark='a'/> We ran this method on all thirty novels, and its report "
+            "matches the original exactly. The table shows how many words were read and compared, and how many "
+            "slots were looked at. <bookmark mark='b'/> It looks at fewer slots per word than Knuth's formula "
+            "suggests. That's a fact about these books and this hash, and it isn't a promise for random keys. "
+            "<bookmark mark='c'/> The bottom row is an estimate. We ran thirty-six passages on our own machine, "
+            "fitted a formula for the number of instructions, and tested it on twelve more. The errors are on "
+            "screen. Then we stretched the formula to the whole corpus, which is much longer than any passage it "
+            "learned from."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -124,12 +141,12 @@ class Job(WatchScene):
                   rf"searching a list; \ {d['speedup_vs_row4']:.0f}$\times$ four cores", font_size=22, color=YES),
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The ledger adds a projected row. <bookmark mark='a'/> Its time combines native corpus "
-            "events, fitted instructions, three-passage core throughput and an partial cache "
-            "trace at the ledger clock. The number on screen is the scenario estimate; the full corpus "
-            "was not executed by the emulator or core. <bookmark mark='b'/> The displayed speed ratios "
-            "compare those ledger estimates under their stated assumptions. They illustrate the possible "
-            "benefit of changing the algorithm, with model uncertainty carried forward."
+            
+            "So here is the new row in the ledger. <bookmark mark='a'/> Its time is an estimate. It's pieced "
+            "together from the counts on all thirty novels, the fitted instructions, the speed of three passages "
+            "on our processor, and a partial trace of its caches. The full job was never run there. <bookmark "
+            "mark='b'/> These ratios compare it with the earlier rows, which are estimates too. They show what a "
+            "better algorithm could be worth, with the uncertainty that comes with that."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.axis), FadeIn(tab.rows[:-1]))
             vo.wait_until("a")
@@ -155,13 +172,12 @@ class Job(WatchScene):
             label(r"algorithm and hardware bars use different baselines; \ model uncertainty carries forward", font_size=21, color=YES),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Both hardware and algorithms change the cost of a task. <bookmark mark='a'/> The first bar "
-            "compares earlier hardware ledger rows on the same corpus. <bookmark mark='b'/> The second "
-            "compares the compiled list-based baseline with this projected hash-table row on one core. "
-            "They use different baselines, so do not multiply the bars as independent measured gains. "
-            "<bookmark mark='c'/> The educational result is the change in work: replacing repeated linear"
-            " search with a suitable dictionary can remove enormous lookup effort. The exact runtime "
-            "benefit still depends on inputs, hashing, implementation, and the machine model."
+            
+            "Which helped more, better machines or better ideas? <bookmark mark='a'/> The first bar is what "
+            "several generations of hardware gained on this job. <bookmark mark='b'/> The second is what two "
+            "better algorithms gained, on a single core. They start from different places, so don't multiply "
+            "them. <bookmark mark='c'/> The lesson is in the kind of work. Searching a list for every word is an "
+            "enormous amount of looking, and a dictionary makes nearly all of it disappear."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ch[0]), FadeIn(ch.names))
             vo.wait_until("a")

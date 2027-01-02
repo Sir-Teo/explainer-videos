@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load)
 
@@ -11,10 +12,26 @@ from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.capacity()
         self.local()
         self.good()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody finds a scratched disc with a thousand hours of music on it. You only want one song. "
+            "<bookmark mark='a'/> Do you have to repair the whole disc first? <bookmark mark='b'/> Perhaps you "
+            "could glance at two or three places, and have your answer. <bookmark mark='c'/> It sounds like "
+            "cheating. It's also where some of the newest ideas about damaged messages come from."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("disc > ear"), r"you only want one song"),
+                B.Panel(picture("disc + wrench"), r"repair all of it first?"),
+                B.Panel(picture("disc + eye"), r"or just glance at it?"),
+                B.Panel(picture("light_bulb > ?"), r"where new ideas come from"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Frontier: \ capacity and locality", r"What is still unknown about codes?", lit=(2008, 2023), extra=((2008, r"Guruswami--Rudra"), (2021, r"c$^3$-LTCs; \ good qLDPC"),
@@ -22,16 +39,15 @@ class Frontier(WatchScene):
 
     def capacity(self):
         with self.voiceover(
-            "Some of the newest results are about the oldest codes. <bookmark mark='a'/> Reed-Muller codes, from "
-            "1954, evaluate low-degree polynomials in many variables. <bookmark mark='b'/> Do they reach Shannon's "
-            "capacity? On erasure channels, Shrinivas Kudekar and coauthors proved yes in 2016, using only the "
-            "codes' symmetry. <bookmark mark='c'/> For every binary symmetric channel, Emmanuel Abbe and Colin "
-            "Sandon proved it in 2023, nearly seventy years after the codes were invented. <bookmark mark='d'/> "
-            "Another idea: when there are too many errors to decode uniquely, return a short list of candidates. "
-            "<bookmark mark='e'/> Madhu Sudan showed in 1997 that Reed-Solomon codes can be list-decoded well past "
-            "half their distance. <bookmark mark='f'/> And Venkatesan Guruswami and Atri Rudra found folded "
-            "Reed-Solomon codes that correct a fraction of errors approaching one minus the rate: the best "
-            "possible."
+            
+            "Some of the newest results are about the oldest codes. <bookmark mark='a'/> Reed-Muller codes go "
+            "back to 1954. They're polynomials again, this time in many variables. <bookmark mark='b'/> Do they "
+            "reach Shannon's limit? For lost bits, the answer came in 2016: yes, because of their symmetry. "
+            "<bookmark mark='c'/> For flipped bits, Emmanuel Abbe and Colin Sandon proved it in 2023, nearly "
+            "seventy years after the codes were invented. <bookmark mark='d'/> Here's another idea. When there's "
+            "too much damage for one answer, return a short list. <bookmark mark='e'/> Madhu Sudan showed in 1997 "
+            "that this works far beyond the usual limit. <bookmark mark='f'/> And Venkatesan Guruswami and Atri "
+            "Rudra pushed it as far as anything can go."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(D.book(2.0, GREY_B), B.arrow(), B.pic("seal", 2.4), buff=0.9), r"old codes, new theorems", HEAD),
@@ -70,15 +86,14 @@ class Frontier(WatchScene):
                   r"large gaps", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.22).next_to(tl, DOWN, buff=0.35)
         with self.voiceover(
-            "Sometimes you need one bit of a huge encoded file, not all of it. <bookmark mark='a'/> The Hadamard code "
-            "stores every parity of the message. To learn bit i, read the codeword at a random position a and at a "
-            "with bit i flipped; their exclusive or is the bit. <bookmark mark='b'/> Each of the two reads lands on a "
-            "uniformly random position, so if a fraction delta is corrupted, the answer is right with probability "
-            "at least one minus two delta. Our measurements sit just above that line, and a majority over fifteen "
-            "pairs is nearly always right. <bookmark mark='c'/> This is a locally decodable code, the cousin of "
-            "Part 27's linearity test. <bookmark mark='d'/> The price is length: two to the k positions for k bits. "
-            "Binary two-query codes require exponential length for constant noise and success guarantees. For three queries, the optimal length is still open, with large gaps "
-            "between the bounds."
+            
+            "Here's how to get one song off the scratched disc. <bookmark mark='a'/> Store the parity of every "
+            "possible selection of your bits. To learn bit number i, pick a random selection, and look up two "
+            "answers: with that bit, and without it. If they differ, the bit is a one. <bookmark mark='b'/> Each "
+            "answer on its own is at a random place. So if a small share is spoiled, you're nearly always right, "
+            "and you can ask fifteen times and take a vote. <bookmark mark='c'/> That's called a locally "
+            "decodable code. <bookmark mark='d'/> The price is enormous, though: the length doubles with every "
+            "bit. With two looks you can't avoid that. With three, nobody knows how short it can be."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(tl))
             for mk, ln in zip("abcd", lines):
@@ -89,15 +104,15 @@ class Frontier(WatchScene):
 
     def good(self):
         with self.voiceover(
-            "Two linked breakthroughs came in 2021. <bookmark mark='a'/> A locally testable code lets you check, by "
-            "reading a few random symbols, whether a word is a codeword or far from every codeword. <bookmark "
-            "mark='b'/> For decades nobody knew whether such codes could also have constant rate and constant "
-            "relative distance, the c-cubed codes. <bookmark mark='c'/> Irit Dinur, Shai Evra, Ron Livne, "
-            "Alexander Lubotzky and Shahar Mozes built them, and so, independently, did Pavel Panteleev and Gleb "
-            "Kalachev, using high-dimensional expanders. <bookmark mark='d'/> Panteleev and Kalachev's construction "
-            "also gave the first good quantum LDPC codes, answering a twenty-year-old question. <bookmark mark='e'/> "
-            "Quantum computers cannot work at all without error correction, as Part 53 shows. <bookmark mark='f'/> "
-            "And locally testable codes are what the PCP theorems of Part 27 are made of."
+            
+            "In 2021 two breakthroughs came at once. <bookmark mark='a'/> Suppose you only want to know whether a "
+            "disc is damaged, by looking at a few random places. <bookmark mark='b'/> For decades nobody knew "
+            "whether you could do that without paying for it, in length or in how much damage the code survives. "
+            "<bookmark mark='c'/> You can. Two teams found such codes independently, using networks where "
+            "everything is well connected to everything else. <bookmark mark='d'/> One of the constructions also "
+            "gave the first really good codes for quantum computers, an open question for twenty years. <bookmark "
+            "mark='e'/> Those machines can't work without error correction at all. <bookmark mark='f'/> And codes "
+            "you can test at a glance are what those proofs you can check at a glance are made of."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(B.pic("light_bulb", 2.4), pix.math("+", GREY_A, 130), B.pic("light_bulb", 2.4), buff=0.7), r"2021: two linked breakthroughs", HEAD),
@@ -116,14 +131,14 @@ class Frontier(WatchScene):
             lo, hi = (lambda x: 0.9 * (1 - x) ** 2.6), (lambda x: 0.9 * (1 - x) ** 1.3)
             return B.plot((lo, DATA), (hi, NO), w=5.4, h=3.0)
         with self.voiceover(
-            "Six open problems. <bookmark mark='a'/> Whether any long binary codes beat the random ones of Gilbert "
-            "and Varshamov. <bookmark mark='b'/> Where, between that bound and the linear-programming bound, the "
-            "truth lies. <bookmark mark='c'/> Whether any explicit construction even matches random codes. "
-            "<bookmark mark='d'/> How short a locally decodable code that reads three symbols can be. <bookmark "
-            "mark='e'/> How close to capacity fast decoders can get at short lengths, which matter for control "
-            "messages and the internet of things. <bookmark mark='f'/> And whether Reed-Muller codes reach capacity "
-            "with an efficient decoder, not just in principle. <bookmark mark='g'/> This part's research problem "
-            "takes a small, computable case of the fifth."
+            
+            "Here's what's still open. <bookmark mark='a'/> Can any long binary code beat picking at random? "
+            "<bookmark mark='b'/> Where exactly is the truth, in that gap on the beach? <bookmark mark='c'/> Can "
+            "we write down one code that's even as good as random? <bookmark mark='d'/> How short can a code be "
+            "if you may look at three places to recover a bit? <bookmark mark='e'/> How good can fast decoders "
+            "get for short messages, like the ones your phone sends all day? <bookmark mark='f'/> And is there a "
+            "quick way to decode Reed-Muller codes near the limit? <bookmark mark='g'/> This film's research "
+            "problem takes a small case of the fifth, and you can run it."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"six open problems", HEAD),

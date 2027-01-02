@@ -5,6 +5,8 @@ import random
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, tag_box
 
@@ -42,11 +44,27 @@ def _two_hump(shift, x_length=7.6, y_length=2.6, font=17):
 class Abtest(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rct()
         self.ztest()
         self.errors()
         self.size()
         self.power()
+
+    def way_in(self):
+        with self.voiceover(
+            "You buy new running shoes, and that evening you run your fastest mile ever. Good shoes! <bookmark "
+            "mark='a'/> But the wind was behind you, and you'd slept well. <bookmark mark='b'/> So you toss a "
+            "coin before every run: heads, the new ones, tails, the old. <bookmark mark='c'/> Do that often "
+            "enough, and wind and sleep fall on both sides alike. Now the shoes can speak for themselves."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("sneaker > clock"), r"new shoes, and a record"),
+                B.Panel(picture("cloud + bed + ?"), r"or was it the wind? the sleep?"),
+                B.Panel(picture("coin > sneaker or sneaker"), r"let a coin decide"),
+                B.Panel(picture("scales"), r"now it's a fair race"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"The A/B test", r"Did the change cause the difference?", lit=(1935, 2009), extra=((1935, r"Fisher: \ \textit{The Design of Experiments}"),
@@ -191,13 +209,13 @@ class Abtest(WatchScene):
                           r"$\delta = (1.96 + 0.84)\,\mathrm{SE}$", 4.4, font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([4.6, 0.3, 0])
         with self.voiceover(
-            "A test can be wrong in two ways. <bookmark mark='a'/> If the change did nothing, the estimated "
-            "difference scatters around zero, with a spread of one standard error. We declare a winner beyond one "
-            "point nine six of them, so we are fooled five per cent of the time: that is alpha. "
-            "<bookmark mark='b'/> If the change really helps by delta, the estimate scatters around delta instead, "
-            "and whenever it falls short of the line we miss a real effect: that is beta, and one minus beta is the "
-            "power. <bookmark mark='c'/> For eighty per cent power, delta must sit nought point eight four standard "
-            "errors beyond the line."
+            
+            "A test can go wrong in two ways. <bookmark mark='a'/> Say the change did nothing. The difference you "
+            "measure still scatters around zero, by about one standard error. We call a winner beyond one point "
+            "nine six of them, so five times in a hundred we're fooled. That's alpha. <bookmark mark='b'/> Or say "
+            "the change helps, by delta. Now the scatter is around delta, and whenever it lands short of the line "
+            "we miss something real. That's beta, and one minus beta is the power. <bookmark mark='c'/> For a "
+            "power of eighty per cent, delta has to sit nought point eight four standard errors beyond the line."
         ) as vo:
             self.play(FadeIn(head), Create(g.ax), FadeIn(xl))
             vo.wait_until("a")

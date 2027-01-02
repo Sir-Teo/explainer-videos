@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, code_block, load, mono, tag_box
 
@@ -35,11 +37,27 @@ def py(v) -> str:
 class Testing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.coverage()
         self.blind()
         self.mutation()
         self.properties()
         self.fuzzing()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody has read through your essay and found no mistakes. Is that good news? It depends on the "
+            "reader. <bookmark mark='a'/> So here's a trick. Put in ten mistakes on purpose, and ask them to read "
+            "it again. <bookmark mark='b'/> They find three. <bookmark mark='c'/> A test that passes is like a "
+            "reader who says: looks fine to me. How do you find out whether it was even awake?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("two_docs > seal"), r"no mistakes found"),
+                B.Panel(picture("quill > two_docs"), r"put in ten, on purpose"),
+                B.Panel(B.donut(0.3, '#FFD166', says=r'3 of 10'), r"three of them found"),
+                B.Panel(picture("clipboard + bed"), r"was the test even awake?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Testing as science", r"What does a passing test tell us?", lit=(1990, 2000), extra=((1990, r"Miller: \ random input to Unix utilities"),
@@ -185,14 +203,15 @@ class Testing(WatchScene):
                    ).to_edge(DOWN, buff=0.2)
         cite = note(r"DeMillo, \ Lipton and Sayward \ (1978)", font_size=17).next_to(og, DOWN, buff=0.08)
         with self.voiceover(
-            "Mutation testing, proposed by Richard DeMillo, Richard Lipton and Frederick Sayward in 1978, asks "
-            "whether the tests would notice a bug. <bookmark mark='a'/> Make small changes to the correct program: "
-            "each is a mutant. <bookmark mark='b'/> Stopping the scan one early survives the unit tests; it is the "
-            "very bug they missed. <bookmark mark='c'/> Less-or-equal survives too, but no test could kill it: "
-            "inserting before or after an equal element gives the same list. It is an equivalent mutant. <bookmark "
-            "mark='d'/> Greater-than is killed by two tests. <bookmark mark='e'/> Stepping by two survives. <bookmark"
-            " mark='f'/> The score is killed over non-equivalent mutants: one in three. The tests are weak, and now "
-            "we know where."
+            
+            "Would the tests notice a bug? Put some in and see. That's mutation testing, and it dates from 1978. "
+            "<bookmark mark='a'/> Make small changes to the correct program. Each one is a mutant. <bookmark "
+            "mark='b'/> Stop the scan one early, and the unit tests still pass. It's the very bug they missed. "
+            "<bookmark mark='c'/> Less-or-equal passes too, but no test could catch it, because the list comes "
+            "out the same either way. That's called an equivalent mutant. <bookmark mark='d'/> Greater-than is "
+            "caught by two tests. <bookmark mark='e'/> Stepping by two isn't caught. <bookmark mark='f'/> Count "
+            "the ones caught, out of those that could be: one in three. The tests are weak, and now we know "
+            "where."
         ) as vo:
             self.play(FadeIn(head), FadeIn(og), FadeIn(cite), FadeIn(ill))
             for k, mk in enumerate("abcde"):
@@ -294,13 +313,14 @@ class Testing(WatchScene):
         if notes.get_right()[0] > 6.85:
             notes.shift(LEFT * (notes.get_right()[0] - 6.85))
         with self.voiceover(
-            "In 1990 Barton Miller's students fed random characters to Unix utilities, and crashed or hung about a "
-            "quarter to a third of them. <bookmark mark='a'/> But pure random input rarely gets deep. To reach this "
-            "crash it must guess three bytes at once, about one chance in seventeen million. <bookmark mark='b'/> "
-            "Michał Zalewski's American Fuzzy Lop, in 2013, watches which branches each input takes. <bookmark "
-            "mark='c'/> An input that reaches a new branch is kept, and mutated further. The F is found, then the U, "
-            "then the Z, a few hundred tries each. <bookmark mark='d'/> Since 2016 Google's OSS-Fuzz has run such "
-            "fuzzers continuously on open-source projects."
+            
+            "In 1990 Barton Miller's students fed random characters to Unix programs, and crashed or hung about a "
+            "quarter to a third of them. <bookmark mark='a'/> But pure chance rarely gets deep. To reach this "
+            "crash it has to guess three bytes at once: about one chance in seventeen million. <bookmark "
+            "mark='b'/> In 2013 Michał Zalewski's American Fuzzy Lop watched which branches each input takes. "
+            "<bookmark mark='c'/> If an input gets somewhere new, keep it, and change it a little more. So it "
+            "finds the F, then the U, then the Z, in a few hundred tries each. <bookmark mark='d'/> Since 2016 "
+            "Google has run such fuzzers day and night on open-source projects."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code), FadeIn(ill))
             vo.wait_until("a")

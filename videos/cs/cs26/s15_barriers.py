@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right)
 
@@ -11,9 +12,25 @@ from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Barriers(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.relativize()
         self.natural()
         self.algebrize()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a heavy ring of keys and one locked door, and hours have gone by. <bookmark mark='a'/> A "
+            "locksmith takes a look and says: no key of this shape will ever open that door, and I can prove it. "
+            "<bookmark mark='b'/> That hurts, but it's useful. You can stop trying those keys. <bookmark "
+            "mark='c'/> People working on P and NP have had that visit three times. Which keys are left?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("key + key + key > lock"), r"hours of trying"),
+                B.Panel(picture("person > !key"), r"this shape never works"),
+                B.Panel(picture("!key > !key"), r"stop trying those"),
+                B.Panel(picture("key > ?"), r"which keys are left?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Why it is hard", r"Why haven't fifty years of attacks worked?", lit=(1975, 2008), extra=((1975, r"Baker--Gill--Solovay"), (1994, r"natural proofs"), (2008, r"algebrization")), part=PART, said="Chapter fourteen. Why it is hard.")
@@ -45,7 +62,15 @@ class Barriers(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.25).next_to(two, DOWN, buff=0.5)
         with self.voiceover(
-            "Some theorems constrain possible proof techniques. <bookmark mark='a'/> Baker, Gill and Solovay constructed an oracle relative to which P equals NP. A PSPACE-complete oracle makes both sides equal PSPACE. <bookmark mark='b'/> They also constructed an oracle relative to which P differs from NP. <bookmark mark='c'/> An argument that remains valid with every oracle cannot decide the unrelativized question, because it would give the same answer in these incompatible worlds. <bookmark mark='d'/> Many standard simulation and diagonal arguments relativize in this sense; this is not a claim about every possible use of those tools. <bookmark mark='e'/> Time hierarchy results survive relativization and separate appropriate time classes. They do not by themselves separate P from NP."
+            
+            "Here's the first visit from the locksmith. <bookmark mark='a'/> Give every machine the same magic "
+            "helper, an oracle. In 1975 Baker, Gill and Solovay found one that makes P equal to NP. <bookmark "
+            "mark='b'/> Then they found another that makes them different. <bookmark mark='c'/> So suppose your "
+            "proof would work just as well whatever helper the machines had. It would give the same answer in "
+            "both worlds, and the answers are different. So it can't work. <bookmark mark='d'/> Many of the usual "
+            "arguments, such as running one machine inside another, are of exactly that kind. <bookmark "
+            "mark='e'/> That includes the proof that more time gives more power. On its own it can't reach P and "
+            "NP."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -64,7 +89,16 @@ class Barriers(WatchScene):
             t = pix.tree(("$\\vee$", ("$\\wedge$", "$x$", "$y$"), ("$\\wedge$", "$y$", "$z$")), dx=1.15, dy=1.15, color=LAM, r=0.42, size=48)
             return t
         with self.voiceover(
-            "Circuit lower bounds face another barrier. <bookmark mark='a'/> A superpolynomial circuit lower bound for SAT would imply P differs from NP, and in fact the stronger statement that NP is not contained in P over poly. <bookmark mark='b'/> Strong results exist for restricted models, including parity against constant-depth AND-OR circuits and clique against monotone circuits. <bookmark mark='c'/> A natural property is constructive in polynomial time in the FULL truth-table length, holds for a sufficiently large fraction of truth tables, and is useful against the specified small circuits. All three conditions matter. <bookmark mark='d'/> Such a test can distinguish genuinely random functions from suitably secure pseudorandom functions. <bookmark mark='e'/> Under a sufficiently strong quantitative pseudorandomness assumption, Razborov and Rudich rule out natural properties proving the targeted general circuit bounds. Ordinary one-way-function existence alone is not the stated quantitative hypothesis. <bookmark mark='f'/> This is a conditional barrier to a class of circuit arguments, not a theorem excluding every proof of P differs from NP."
+            
+            
+            "The second visit was about circuits. <bookmark mark='a'/> The plan was good. Show that SAT needs "
+            "enormous circuits, and P and NP must be different. <bookmark mark='b'/> It had worked for weaker "
+            "kinds of circuit. <bookmark mark='c'/> But those proofs shared a shape. They found a property that's "
+            "quick to test on a function's full table, that plenty of functions have, and that no small circuit "
+            "has. Call that a natural proof. <bookmark mark='d'/> Such a test could tell truly random functions "
+            "from good imitations. <bookmark mark='e'/> And strong codes are built on imitations that no quick "
+            "test can tell apart. So Razborov and Rudich showed: if such strong codes exist, no natural proof can "
+            "do the job. <bookmark mark='f'/> That's an if, and it blocks only one kind of proof."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(B.pic("maze", 2.8), pix.math(r"2", NO, 200), buff=1.0), r"the second barrier", HEAD),
@@ -79,7 +113,14 @@ class Barriers(WatchScene):
 
     def algebrize(self):
         with self.voiceover(
-            "Arithmetization escapes some relativization limits. <bookmark mark='a'/> The interactive-proof results in Part 27 turn Boolean computations into low-degree polynomial questions. <bookmark mark='b'/> Aaronson and Wigderson formalized a stronger limitation called algebrization, showing that important algebraic techniques still do not settle P versus NP. <bookmark mark='c'/> A proposed argument must be assessed against the precise barrier it encounters. Calling a proof simultaneously nonrelativizing, nonnatural and nonalgebrizing is only shorthand, with the natural-proof claim conditional and circuit-specific. <bookmark mark='d'/> Williams's algorithm-to-lower-bound method proves that NEXP has no polynomial-size, nonuniform, constant-depth ACC-zero circuit family. The permitted gates and depth are part of the statement. <bookmark mark='e'/> These results supply new methods, without resolving the central P versus NP question."
+            
+            "By the third visit, people had new keys. <bookmark mark='a'/> One is to turn logic into ordinary "
+            "sums with polynomials. That got past the first barrier, and it gives the strange conversations of "
+            "the next film. <bookmark mark='b'/> But in 2008 Scott Aaronson and Avi Wigderson showed that this "
+            "kind of algebra isn't enough for P and NP either. <bookmark mark='c'/> So a new idea gets tested "
+            "against each barrier in turn. <bookmark mark='d'/> And one key did turn. Ryan Williams started from "
+            "an algorithm, and used it to prove that a very large class of problems has no small circuits of a "
+            "certain shallow kind. <bookmark mark='e'/> It isn't P versus NP, but there are still ways forward."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("maze", 2.8), pix.math(r"3", NO, 200), buff=1.0), r"the third barrier", HEAD),

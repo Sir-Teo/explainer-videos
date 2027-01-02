@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -11,10 +12,26 @@ from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.calm()
         self.causal()
         self.histories()
         self.open()
+
+    def way_in(self):
+        with self.voiceover(
+            "A birthday card goes round the office. Everybody signs it, in any order, and nobody has to wait. "
+            "<bookmark mark='a'/> Then there's the cake, and one slice is left. Two hands reach out at once. "
+            "<bookmark mark='b'/> Now somebody has to stop and ask. <bookmark mark='c'/> Some jobs need waiting, "
+            "and some don't. Can you tell which is which before you build anything?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('gift', 2.2), B.pic('quill', 2.4), buff=1.0), r"sign it in any order"),
+                B.Panel(B.row(D.hand(2.2) if hasattr(D, 'hand') else B.pic('hand', 2.2), B.pic('pie', 2.0), B.pic('hand', 2.2), buff=0.9), r"one slice, two hands"),
+                B.Panel(picture("speech > ?"), r"somebody has to ask"),
+                B.Panel(B.row(B.pic('two_paths', 2.6), buff=0), r"which jobs need waiting?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Frontier: \ how little coordination?", r"Which guarantees need machines to wait for "
@@ -49,16 +66,17 @@ class Frontier(WatchScene):
                              r"of an application: \ in TPC-C, \ most invariants need no coordination at all", 12.4,
                              font_size=21, color=LAM).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Every guarantee in this part costs coordination: replicas waiting for each other, across a datacenter "
-            "or an ocean. So which problems actually need it? <bookmark mark='a'/> Joseph Hellerstein conjectured "
-            "an answer in 2010, and Tom Ameloot and his colleagues proved it: a problem can be solved consistently "
-            "without coordination if and only if it is monotonic, meaning new information never retracts an "
-            "earlier conclusion. <bookmark mark='b'/> Counting likes and adding to a set are monotonic, and our "
-            "set replicas converged in all thousand runs. Removing from a plain set is not, and converged in only "
-            "fifteen. Unique usernames and non-negative balances are not monotonic either: some operations must wait. "
-            "<bookmark mark='c'/> Peter Bailis turned this into an engineering tool, invariant confluence: check "
-            "each invariant of an application separately. In the standard TPC-C benchmark, most of them need no "
-            "coordination at all, and a database that knows it can run them many times faster."
+            
+            "Waiting for each other is called coordination, and across an ocean it's expensive. So which problems "
+            "really need it? <bookmark mark='a'/> Joseph Hellerstein guessed the answer in 2010, and Tom Ameloot "
+            "and his colleagues proved it. A problem can be solved without waiting exactly when new information "
+            "never makes you take back something you've already concluded. That's called monotonic. <bookmark "
+            "mark='b'/> Counting likes is monotonic, and so is adding to a set. Our set replicas agreed in all "
+            "thousand runs. Removing from a plain set isn't, and they agreed in only fifteen. Unique usernames "
+            "aren't, and nor is a balance that mustn't go below zero. There, somebody has to wait. <bookmark "
+            "mark='c'/> Peter Bailis made a tool of the idea: check each rule of an application separately. In "
+            "the standard TPC-C benchmark, most rules need no coordination at all, and a database that knows it "
+            "can run many times faster."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -165,19 +183,18 @@ class Frontier(WatchScene):
                              r"Elle \ (Kingsbury and Alvaro, 2020)", 12.4, font_size=19,
                              color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "How would you know whether a database actually delivers what it promises? Watch only what clients "
-            "saw, and look for a contradiction. In general this is hard: deciding whether a history is "
-            "linearizable, or serializable, is NP-complete. <bookmark mark='a'/> Kyle Kingsbury and Peter Alvaro's "
-            "Elle, in 2020, makes it easy by choosing the test. Every transaction appends unique numbers to lists "
-            "and reads whole lists, so every read reveals exactly which writes came before it, and in what order. "
-            "<bookmark mark='b'/> From that, Elle draws an edge whenever one transaction must have come before "
-            "another. Here transaction three sixty appended three fifty to key four, and three sixty-two appended "
-            "three fifty-one right after it, so three sixty came first. But three sixty-two had read key four "
-            "without three fifty, so it came first. A cycle: no serial order explains what the clients saw. "
-            "<bookmark mark='c'/> We ran two thousand transactions on two stores. On a single serial copy, no "
-            "cycles. On a store that reads from a lagging replica, a hundred and forty-three of them, involving "
-            "eight hundred and thirty-five transactions. Elle has found anomalies like these in a long list of "
-            "production databases."
+            
+            "How would you catch a database that breaks its promises? Watch only what its users saw, and look for "
+            "a contradiction. In general that is NP-complete: no fast method is known. <bookmark mark='a'/> In "
+            "2020 Kyle Kingsbury and Peter Alvaro's Elle made it easy, by choosing the test. Every transaction "
+            "adds unique numbers to lists, and reads whole lists. So each read shows exactly which writes came "
+            "before it, and in what order. <bookmark mark='b'/> Then Elle draws an arrow whenever one transaction "
+            "must have come before another. Here, three sixty added three fifty to key four, and three sixty-two "
+            "added three fifty-one right after. So three sixty came first. But three sixty-two had read key four "
+            "without three fifty in it, so it came first. That's a circle, and no order explains it. <bookmark "
+            "mark='c'/> We ran two thousand transactions on two stores. With a single copy, no circles. With "
+            "reads from a copy that lags behind, a hundred and forty-three, involving eight hundred and "
+            "thirty-five transactions. Elle has caught a long list of real databases this way."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

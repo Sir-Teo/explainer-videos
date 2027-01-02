@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import re
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, tag_box
 
@@ -68,12 +71,28 @@ def tint(box, col):
 class Css(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.specificity()
         self.order()
         self.worked()
         self.render_tree()
         self.matching()
         self.buckets()
+
+    def way_in(self):
+        with self.voiceover(
+            "The school says: wear grey. <bookmark mark='a'/> Then a notice for your class says: wear blue today. "
+            "<bookmark mark='b'/> And on your desk there's a note with your own name on it. It says green. "
+            "<bookmark mark='c'/> You wear green, because that note is meant most exactly for you. But what if "
+            "two notes have your name on them? Every word on a web page has to settle an argument like that."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.schoolhouse(2.4), D.tshirt(2.0, '#9AA4B2'), buff=1.0), r"the school says grey"),
+                B.Panel(B.row(B.people(6, '#5AC8FA', 1.8, 3, None), D.tshirt(2.0, '#5AC8FA'), buff=1.0), r"your class says blue"),
+                B.Panel(B.row(D.person(2.3, '#4CD98A'), D.tshirt(2.0, '#4CD98A'), buff=1.0), r"a note with your name: green"),
+                B.Panel(picture("two_docs > ?"), r"and if two notes name you?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"The cascade", r"When several rules disagree, \ which one wins?", lit=(1994, 1996), extra=((1994, r"Lie proposes style sheets"), (1996, r"CSS level 1")), part=PART, said="Chapter three. The cascade.")
@@ -165,12 +184,14 @@ class Css(WatchScene):
                               r"boundaries to the key; \ the idea is unchanged", 12.4, font_size=19,
                               color=GREY_B).next_to(sort, DOWN, buff=0.3)
         with self.voiceover(
-            "Specificity is only part of the cascade's sort key. <bookmark mark='a'/> First comes origin and "
-            "importance: the browser's defaults, then the user's style sheet, then the author's, with important "
-            "declarations in reverse, so a user's important preferences beat the page. <bookmark mark='b'/> Then "
-            "specificity, with a style attribute beating every selector. <bookmark mark='c'/> Then order of "
-            "appearance. <bookmark mark='d'/> Sort every matching declaration by that key, and the last one wins. "
-            "Cascade layers, in browsers since 2022, add a step, but not a new idea."
+            
+            "That's only part of the argument. <bookmark mark='a'/> First comes who is speaking. The browser's "
+            "own defaults are weakest, then the user's wishes, then the page's author. For a rule marked "
+            "important the order is turned round, so what a user says is important beats the page. <bookmark "
+            "mark='b'/> Then comes how exactly the rule points at the element, and a style written on the element "
+            "itself beats every selector. <bookmark mark='c'/> Then which came later. <bookmark mark='d'/> Sort "
+            "all the rules that match by those three things, and the last one wins. That's the cascade. Layers, "
+            "in browsers since 2022, add a step, but not a new idea."
         ) as vo:
             self.play(FadeIn(head))
             for mk, s, c in zip("abc", slots, cols):
@@ -292,11 +313,13 @@ class Css(WatchScene):
             for s, t, o in e["matched"]:
                 srcs.append((o, k))
         with self.voiceover(
-            "The DOM says what the page contains, <bookmark mark='a'/> and the parsed style sheets form the CSS "
-            "object model, the CSSOM. <bookmark mark='b'/> Matching one against the other gives every element its "
-            "computed style, and the result is the render tree, which Chrome now calls the layout tree: one entry for"
-            " each element that will be drawn. <bookmark mark='c'/> An element with display none gets no entry, and a"
-            " pseudo-element such as before gets one that the DOM lacks. Layout works on this tree."
+            
+            "The DOM says what the page contains, <bookmark mark='a'/> and the style sheets, once they're read, "
+            "become a tree of their own, the CSSOM. <bookmark mark='b'/> Match one against the other, and every "
+            "element gets its final style. The result is the render tree, with one entry for everything that will "
+            "be drawn. <bookmark mark='c'/> An element that isn't displayed gets no entry. And some entries, such "
+            "as a decoration before a heading, were never in the DOM at all. This is the tree that layout works "
+            "on."
         ) as vo:
             self.play(FadeIn(head), FadeIn(dom_t), FadeIn(dom))
             vo.wait_until("a")

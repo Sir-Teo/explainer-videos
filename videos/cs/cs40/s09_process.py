@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -13,11 +14,27 @@ from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Process(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.review()
         self.methods()
         self.integration()
         self.wip()
         self.dora()
+
+    def way_in(self):
+        with self.voiceover(
+            "There are four jobs to do in the house. <bookmark mark='a'/> You start all four on Monday, so that "
+            "everything is moving. By Friday there are tools in every room, and nothing is finished. <bookmark "
+            "mark='b'/> Your neighbour has the same four jobs, and does one at a time. By Friday, three are done. "
+            "<bookmark mark='c'/> You were both busy all week. What did the neighbour know that you didn't?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("wrench > house"), r"four jobs in the house"),
+                B.Panel(B.row(*[pix.box('half', '#FF7A7A', 54, w=2.1, h=1.5) for _ in range(4)], buff=0.35), r"all started, none finished"),
+                B.Panel(B.row(*[pix.box('done', c, 54, w=2.1, h=1.5) for c in ('#4CD98A', '#4CD98A', '#4CD98A')], pix.box('', '#9AA4B2', 54, w=2.1, h=1.5), buff=0.35), r"one at a time: three done"),
+                B.Panel(picture("p1 vs p1"), r"both were busy all week"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Review and process", r"How does a team turn work into shipped software?", lit=(1970, 2018), extra=((1970, r"Royce: \ the waterfall, \ criticized"),
@@ -27,15 +44,14 @@ class Process(WatchScene):
 
     def review(self):
         with self.voiceover(
-            "Before a change is merged, someone else reads it. <bookmark mark='a'/> Michael Fagan's inspections at "
-            "IBM in the nineteen seventies were formal meetings that walked through code line by line, and they "
-            "caught many defects before testing. <bookmark mark='b'/> Modern review is lighter: a diff and a "
-            "conversation. When Alberto Bacchelli and Christian Bird studied it at Microsoft, developers said they "
-            "reviewed to find defects, but most comments were about understanding the change, alternatives and "
-            "style. The largest benefit was knowledge spreading through the team. <bookmark mark='c'/> Size "
-            "matters: reviewers do well on a few hundred lines at a time, read at a few hundred lines an hour, and "
-            "poorly beyond that. <bookmark mark='d'/> The mechanical part belongs to machines: formatters, linters, "
-            "type checkers and the static analyses of Part 54, run on every change."
+            
+            "Before a change goes in, someone else reads it. <bookmark mark='a'/> At IBM in the nineteen "
+            "seventies these were formal meetings that walked through the code line by line, and they caught many "
+            "defects before testing. <bookmark mark='b'/> Today it's a list of changes and a conversation. At "
+            "Microsoft, developers said they reviewed to find defects, but most comments were about understanding "
+            "the change. What spread through the team was knowledge. <bookmark mark='c'/> Size matters. Reviewers "
+            "do well on a few hundred lines at a time, and poorly beyond that. <bookmark mark='d'/> The "
+            "mechanical part, such as style and types, belongs to machines, on every change."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(D.person(2.4, DATA), pix.code("- x = 1", "+ x = 2", size=52, color=YES), D.person(2.4, YES), buff=0.8), r"someone else reads it first", HEAD),
@@ -70,15 +86,16 @@ class Process(WatchScene):
                           color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "How should the work itself be organized? <bookmark mark='a'/> The waterfall, one phase after another "
-            "from requirements to operation, is usually traced to Winston Royce's paper of 1970. But Royce drew it "
-            "in order to criticize it: he called it risky and an invitation to failure, because testing comes last, "
-            "when mistakes are most expensive to fix. <bookmark mark='b'/> The alternative that won is iterative: "
-            "short cycles, each ending in working software that people can use and react to. Scrum organizes the "
-            "cycles as sprints of a few weeks, each planned, demonstrated and reviewed; Kanban as a continuous flow "
-            "of items across a board; and the Agile Manifesto of 2001, written by seventeen practitioners at a ski "
-            "resort in Utah, gave the movement its name and its values: working software over documentation, and "
-            "responding to change over following a plan."
+            
+            "How should the work itself be organized? <bookmark mark='a'/> The waterfall goes through one phase "
+            "after another, from requirements to operation. It's usually traced to a paper by Winston Royce in "
+            "1970. But Royce drew it in order to criticize it. Testing comes last, when mistakes cost the most, "
+            "and he called that risky, and an invitation to failure. <bookmark mark='b'/> What won is going round "
+            "in short cycles, each ending in something that works, so that people can use it and react. Scrum "
+            "calls the cycles sprints, of a few weeks each. Kanban keeps a steady flow of cards across a board. "
+            "And in 2001 seventeen practitioners met at a ski resort in Utah and gave the movement its name, in "
+            "the Agile Manifesto: working software over documentation, and responding to change over following a "
+            "plan."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -206,15 +223,15 @@ class Process(WatchScene):
                           r"trunk-based development", 12.4, font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "How often should a developer's work be merged into everyone else's? <bookmark mark='a'/> We simulated "
-            "ten people editing four hundred files, a few of them hot, six edits a day each, each on a branch merged "
-            "back at a fixed interval. A conflict is two branches changing the same region of a file. "
-            "<bookmark mark='b'/> Merging every hour, almost nothing conflicts. Daily, a third of merges conflict, "
-            "lightly. Weekly, nearly every merge conflicts, with eleven clashes to resolve. And per week of work, "
-            "the conflicts keep growing as branches live longer: three a week for daily merges, fifteen for "
-            "two-week branches. <bookmark mark='c'/> That is the argument for continuous integration, Kent Beck's and "
-            "Martin Fowler's practice of merging to the main line at least daily, with tests run on every merge: "
-            "small, frequent merges are cheaper in total, not just individually."
+            
+            "How often should your work join everyone else's? <bookmark mark='a'/> We simulated ten people "
+            "editing four hundred files, a few of them very popular, with six edits a day each. Everyone works on "
+            "a branch, and merges it back at a fixed interval. If two branches change the same part of a file, "
+            "that's a conflict. <bookmark mark='b'/> Merge every hour, and almost nothing conflicts. Every day, a "
+            "third of merges do, lightly. Every week, nearly all of them, with eleven clashes to sort out. And "
+            "waiting doesn't save work: daily merging costs three conflicts a week, and two-week branches cost "
+            "fifteen. <bookmark mark='c'/> That's the case for continuous integration: merge to the main line at "
+            "least once a day, and run the tests on every merge."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             vo.wait_until("a")

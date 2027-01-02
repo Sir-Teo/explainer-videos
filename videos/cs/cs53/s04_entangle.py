@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -80,12 +82,29 @@ def amp_bars(amps, names, scale=1.9, width=0.62, gap=0.38, font_size=24, values=
 class Entangle(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rotations()
         self.tensor()
         self.bell()
         self.game()
         self.quantum()
         self.cloning()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody puts a pair of gloves into two boxes, and posts them to opposite ends of the world. "
+            "<bookmark mark='a'/> Yours is a left glove. At once you know the other is right. <bookmark "
+            "mark='b'/> Nothing strange in that. It was settled from the start. <bookmark mark='c'/> Two quantum "
+            "bits can look just like that pair. For nearly thirty years nobody knew how to tell the difference. "
+            "Then came a test."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("parcel + world + parcel"), r"one glove in each box"),
+                B.Panel(picture("parcel > hand"), r"left here, so right there"),
+                B.Panel(picture("seal"), r"it was settled from the start"),
+                B.Panel(picture("qubit <> qubit"), r"but is it, with these?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Gates, \ tensor products and entanglement", r"What can two qubits do that two bits cannot?", lit=(1935, 1964, 1982), extra=((1935, r"Einstein, \ Podolsky, \ Rosen"), (1964, r"Bell's inequality"),
@@ -341,13 +360,14 @@ class Entangle(WatchScene):
             w.next_to(r, DOWN, buff=0.08).align_to(r, LEFT)
         src = note(r"checked: \ our search over all 16 deterministic strategies", font_size=16).to_corner(DR, buff=0.3)
         with self.voiceover(
-            "Agreeing on random bits is easy: toss a coin in advance. This game needs more. <bookmark mark='a'/> A "
-            "referee sends Alice a random bit x and Bob a random bit y, and they cannot talk. They win if the XOR of "
-            "their answers equals x AND y: they must agree, unless both questions were one. <bookmark mark='b'/> A "
-            "classical strategy fixes an answer for each question. <bookmark mark='c'/> XOR the four conditions. On "
-            "the left each answer appears twice and cancels; on the right we get one. So at most three can hold. "
-            "<bookmark mark='d'/> No classical strategy wins more than three quarters of the time, and our search "
-            "through all sixteen confirms it."
+            
+            "Agreeing on random bits is easy. Toss a coin beforehand. This game needs more. <bookmark mark='a'/> "
+            "A referee sends Alice a random bit, x, and Bob another, y, and they can't talk. Each answers with a "
+            "bit. They have to agree, unless both questions were one. Then they have to differ. <bookmark "
+            "mark='b'/> Without quantum help, each simply fixes an answer for each question. <bookmark mark='c'/> "
+            "Add up all four conditions. On the left every answer appears twice, and cancels. On the right a one "
+            "is left over. So at most three can hold. <bookmark mark='d'/> Nobody wins more than three quarters "
+            "of the time this way, and our search through all sixteen strategies confirms it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ref), FadeIn(alice), FadeIn(bob))
             vo.wait_until("a")

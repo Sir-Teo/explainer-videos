@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -16,8 +18,24 @@ def ellipse_mob(c, P, T, color, width=2.0):
 class PolyTime(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ellipsoid()
         self.interior()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's treasure somewhere in the park. You point at a spot, and your friend only says: not there, "
+            "more that way. <bookmark mark='a'/> So half of the park is out. <bookmark mark='b'/> Point at the "
+            "middle of what's left, and another half goes. <bookmark mark='c'/> After a few rounds it's hardly "
+            "bigger than a picnic blanket. And you never had to walk along the fence."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("map_dots > ?"), r"where is the treasure?"),
+                B.Panel(B.row(Square(2.8, color='#8B95A5', stroke_width=4), B.arrow(), Rectangle(width=1.4, height=2.8, color='#4CD98A', fill_opacity=0.35, stroke_width=5), buff=0.9), r"half the park is out"),
+                B.Panel(B.row(Rectangle(width=1.4, height=2.8, color='#8B95A5', stroke_width=4), B.arrow(), Square(1.4, color='#4CD98A', fill_opacity=0.35, stroke_width=5), B.arrow(), Rectangle(width=0.7, height=1.4, color='#4CD98A', fill_opacity=0.35, stroke_width=5), buff=0.8), r"then another half, and another"),
+                B.Panel(picture("magnifier > coin"), r"soon there's nowhere to hide"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Polynomial time: \ ellipsoids and the central path", r"Can an LP be solved in "
@@ -66,16 +84,15 @@ class PolyTime(WatchScene):
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             (
-            "Khachiyan's 1979 result gives polynomial bit complexity for rational linear programming. <bookmark "
-            "mark='a'/> This illustration starts with a radius-six ball whose enclosure of the target region is "
-            "checked separately. <bookmark mark='b'/> If its centre violates a constraint, that constraint gives "
-            "a central separating cut containing the feasible region. <bookmark mark='c'/> Replace the retained "
-            "half with an enclosing ellipsoid and repeat. <bookmark mark='d'/> In exact arithmetic its volume "
-            'contracts by at least the displayed factor. A full complexity argument also needs input encoding '
-            'and radius or lower-dimensional feasibility treatment; small volume alone does not prove an '
-            "arbitrary region empty. <bookmark mark='e'/> Our floating run finds a feasible point after nine "
-            'cuts. Exhausting its numerical cut budget would mean no point found, not a general infeasibility '
-            'certificate.'
+            
+            "In 1979 Leonid Khachiyan showed that linear programs can always be solved in reasonable time. It's "
+            "the treasure hunt. <bookmark mark='a'/> Start with a circle that's sure to hold the region you're "
+            "looking for. <bookmark mark='b'/> Is its centre inside the region? If it isn't, one of the limits "
+            "tells you which half to throw away. <bookmark mark='c'/> Now draw the smallest ellipse round the "
+            "half that's left, and do it again. <bookmark mark='d'/> Each ellipse is smaller than the last, by at "
+            "least a fixed factor. A full proof also has to say when you may stop, and give up. <bookmark "
+            "mark='e'/> Here we hit the region after nine cuts. If we'd run out of cuts first, that alone "
+            "wouldn't prove the region is empty."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(region))
@@ -129,15 +146,13 @@ class PolyTime(WatchScene):
             notes.next_to(tab, RIGHT, buff=0.5).align_to(tab, UP)
         with self.voiceover(
             (
-            "How many cuts do these examples take? <bookmark mark='a'/> As this fixed two-dimensional region "
-            'becomes thinner, the recorded counts rise. This finite table is not a fitted universal iteration '
-            "law. <bookmark mark='b'/> Polynomial bit complexity for rational LP depends on dimension and "
-            'coefficient encoding; exact-arithmetic work and floating iteration counts are different '
-            "measurements. <bookmark mark='c'/> Ellipsoids are primarily a theoretical tool for LP rather than "
-            "the usual production solver. <bookmark mark='d'/> Their lasting result is the "
-            'separation-optimization equivalence for appropriately represented, bounded convex sets with the '
-            'required radius and accuracy information. Exponentially many constraints can be handled when a '
-            'polynomial-time separation oracle and these representation assumptions are available.'
+            
+            "How many cuts does it take? <bookmark mark='a'/> The thinner the region, the more cuts we needed. "
+            "<bookmark mark='b'/> In theory, the time depends on the number of dimensions, and on how many digits "
+            "the numbers have. <bookmark mark='c'/> In practice, hardly anyone solves linear programs this way. "
+            "It's too slow. <bookmark mark='d'/> But it left us something better. You don't need to have all the "
+            "limits written down. It's enough to have somebody who can point at one that's broken. So you can "
+            "handle a list of limits far too long to write out, as long as you can quickly find a broken one."
         )
         ) as vo:
             self.play(FadeIn(head2), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
@@ -196,17 +211,17 @@ class PolyTime(WatchScene):
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             (
-            "Karmarkar's 1984 breakthrough made interior-point methods central to practical optimization. This "
-            "illustration is a log-barrier Newton path follower. <bookmark mark='a'/> Begin strictly inside all "
-            "the inequalities. <bookmark mark='b'/> Minimize minus t times the objective minus the sum of log "
-            "slacks. The negative logarithms repel the boundary. <bookmark mark='c'/> Under the usual existence "
-            'and nondegeneracy conditions, central points approach an optimal face as t grows; this example has '
-            "the unique optimum two, three. <bookmark mark='d'/> The ideal central point has duality gap m over "
-            't. Our approximate Newton points instead carry independently checked rational gap upper bounds, '
-            "including stationarity residuals. <bookmark mark='e'/> The familiar square-root-m iteration theorem "
-            'requires a specified short-step method and centrality control. Our one hundred twenty-seven Newton '
-            "steps do not establish that theorem or a size-independent practical count. <bookmark mark='f'/> "
-            'Strict feasibility, line-search convergence and the cost of linear solves all matter.'
+            
+            
+            "In 1984 Narendra Karmarkar made another way practical: go straight through the middle. <bookmark "
+            "mark='a'/> Start inside, away from all the walls. <bookmark mark='b'/> The walls push you back, "
+            "harder and harder the closer you come. And the profit pulls you along. Find the point where the two "
+            "balance. <bookmark mark='c'/> Now slowly turn up the pull, and the balance point slides towards the "
+            "best corner. Here that's two, three. <bookmark mark='d'/> On the way, you always know how far you "
+            "can still be from the best. At every stop we work out a safe limit for that gap. <bookmark "
+            "mark='e'/> Ours took a hundred and twenty-seven small steps. There's a theorem that promises few "
+            "steps for large problems, but for a more careful version than ours. <bookmark mark='f'/> And each "
+            "step means solving a system of equations. That's where the time goes."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(region), GrowArrow(cvec))

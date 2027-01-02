@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -25,10 +28,26 @@ def first_queens(n):
 class Search(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.queens()
         self.counts()
         self.cover()
         self.sudoku()
+
+    def way_in(self):
+        with self.voiceover(
+            "You pencil a three into a Sudoku. Ten boxes later, there's a square where nothing fits. <bookmark "
+            "mark='a'/> So you rub out everything back to your last guess, and try another number. <bookmark "
+            "mark='b'/> You'd never dream of listing every possible grid. <bookmark mark='c'/> The skill is in "
+            "noticing early that a path is dead. How early can a machine notice?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(pix.cells(['5','3',''], lit=(2,), side=1.0), pix.cells(['6','',''], side=1.0), pix.cells(['','9','8'], side=1.0)).arrange(DOWN, buff=0.06), r"one guess, ten boxes ago"),
+                B.Panel(picture("maze > repeat"), r"back to the last guess"),
+                B.Panel(picture("!bookshelf"), r"nobody lists them all"),
+                B.Panel(picture("stop_sign > clock"), r"how soon do you see it's dead?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Backtracking and Dancing Links", r"How do you search a space too big to list?", lit=(2000,), extra=((1848, r"the eight queens"), (2000, r"Knuth: \ Dancing Links")), part=PART, said="Chapter fourteen. Backtracking and Dancing Links.")
@@ -106,13 +125,13 @@ class Search(WatchScene):
             label('partial nodes versus complete assignments; observed counts do not prove a growth law', font_size=21, color=NO),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "These counts enumerate all solutions, rather than stopping at the first. <bookmark mark='a'/> For eight "
-            'queens the search visits two thousand and fifty-seven partial-placement nodes, including the root. The '
-            'comparison n to the n counts complete row-by-row assignments, so the two columns count different '
-            "objects. <bookmark mark='b'/> Pruning removes invalid branches but does not prove a polynomial worst-"
-            'case algorithm. The table reports the actual node counts and elapsed times through fourteen queens, with'
-            ' solution totals checked against known values. A bitmask makes each safe-column operation cheap; it does'
-            ' not turn an exponential search tree into a linear one.'
+            
+            "Here the search keeps going until it has found every solution. <bookmark mark='a'/> For eight queens "
+            "it looks at two thousand and fifty-seven positions, counting the empty board. Placing one queen in "
+            "each row without checking would give almost seventeen million. <bookmark mark='b'/> So noticing "
+            "early saves an enormous amount. But the numbers still climb quickly, up to fourteen queens in this "
+            "table. Checking a column takes almost no time here. There are simply more and more positions to look "
+            "at."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             vo.wait_until("a")
@@ -146,15 +165,16 @@ class Search(WatchScene):
                       CurvedArrow(b.get_bottom(),a.get_bottom(),angle=-.55,color=LAM,stroke_width=2,tip_length=.13))
         unlink=MathTex(r"L[R[x]]\gets L[x],\quad R[L[x]]\gets R[x]",font_size=22,color=YES).move_to([3.15,-1.8,0])
         with self.voiceover(
-            "Exact cover chooses rows so every constraint column is covered exactly once. <bookmark mark='a'/> The "
-            "small binary matrix makes that condition visible. <bookmark mark='b'/> Sudoku has up to seven hundred "
-            'and twenty-nine candidate cell-digit rows and three hundred and twenty-four constraints, before givens '
-            "filter candidates. <bookmark mark='c'/> Algorithm X chooses a column with fewest remaining options, "
-            "tries a row and temporarily removes conflicts. <bookmark mark='d'/> Dancing Links unlinks a node by "
-            "reconnecting its neighbors while retaining its own links. <bookmark mark='e'/> Restore in reverse order,"
-            " and the original structure returns. <bookmark mark='f'/> Our solver now restores links even when a "
-            'solution limit stops search early, so the same object can be solved again. Its update counter includes '
-            'both cover and uncover pointer writes, excluding construction.'
+            
+            "Many puzzles are one puzzle underneath. Pick some rows, so that every column has exactly one mark. "
+            "<bookmark mark='a'/> In this small table, these two rows do it. <bookmark mark='b'/> A Sudoku is the "
+            "same thing, only bigger: up to seven hundred and twenty-nine rows, and three hundred and twenty-four "
+            "columns. <bookmark mark='c'/> Start with the column that has the fewest choices. Try one, and cross "
+            "out everything it rules out. <bookmark mark='d'/> Here's the lovely part. To remove an item from a "
+            "linked list, you join up its neighbours. But the item itself still remembers where it was. <bookmark "
+            "mark='e'/> So you can put it straight back. Undo everything in reverse order, and the table is as "
+            "good as new. <bookmark mark='f'/> That holds even if you stop early, so the same table can be used "
+            "again."
         ) as vo:
             self.play(FadeIn(head),FadeIn(tab),FadeIn(a),FadeIn(x),FadeIn(b),Create(links))
             vo.wait_until("a")
@@ -211,15 +231,15 @@ class Search(WatchScene):
                   font_size=19, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(tab, DOWN, buff=0.45).align_to(tab, LEFT)
         with self.voiceover(
-            "Here are three fixed Sudoku instances, including Inkala's 2012 puzzle with twenty-one givens. <bookmark "
-            "mark='a'/> The two solvers' node counts refer to their own search procedures. Naive search stops at its "
-            'first solution; Dancing Links searches until exhaustion or two solutions, allowing a uniqueness check. '
-            "Both outputs satisfy every given, row, column and box. <bookmark mark='b'/> Fewest-options branching is "
-            'a major part of the difference; the benchmark does not isolate it from representation and '
-            "implementation. <bookmark mark='c'/> A count of one after exhaustive termination certifies uniqueness; a"
-            ' count capped at two means at least two, not an exact total. Generalized Sudoku hardness does not '
-            "establish a worst-case bound from these three examples. <bookmark mark='d'/> Optimization search can add"
-            ' bounds to discard branches that cannot improve the incumbent, the subject of Part twenty-three.'
+            
+            "Here are three Sudokus. One is Arto Inkala's famous puzzle of 2012, with only twenty-one numbers "
+            "given. <bookmark mark='a'/> The table shows how many positions each solver looked at. The simple one "
+            "stops when it has an answer. Dancing Links goes on, to see if there's a second. <bookmark mark='b'/> "
+            "Most of the gain comes from always starting where there are fewest choices. <bookmark mark='c'/> If "
+            "it has looked everywhere and found one answer, that answer is the only one. Three puzzles don't tell "
+            "you how hard Sudoku can get, though. For larger grids, it's as hard as the hardest puzzles we know "
+            "how to check. <bookmark mark='d'/> And if you want the best answer, and not just any, you can also "
+            "skip every path that can't beat the one you have."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells), FadeIn(thick), FadeIn(given))
             self.play(LaggedStart(*[FadeIn(f) for f in filled], lag_ratio=0.03), run_time=2.5)

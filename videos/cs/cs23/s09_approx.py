@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -10,9 +13,25 @@ POS9 = [(-5.8, 1.4), (-4.6, 2.2), (-4.4, 0.8), (-3.2, 0.2), (-2.6, 1.6), (-1.8, 
 class Approximation(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.vertex_cover()
         self.measured()
         self.set_cover()
+
+    def way_in(self):
+        with self.voiceover(
+            "A town wants to put lamps at its crossings, so that every street has a light at one end at least. "
+            "<bookmark mark='a'/> Finding the fewest lamps could take longer than the town will stand. <bookmark "
+            "mark='b'/> But there's a simple rule, and it never needs more than twice as many. <bookmark "
+            "mark='c'/> How can anyone promise that, if nobody knows the smallest number?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.graph({'a':(-2,1),'b':(0,1),'c':(2,1),'d':(-2,-1),'e':(0,-1),'f':(2,-1)},['ab','bc','ad','be','cf','de','ef']), r"a light for every street"),
+                B.Panel(picture("light_bulb + ? > hourglass"), r"the fewest: too long to find"),
+                B.Panel(B.bars([(1.5,'?','the fewest','#8B95A5'),(3,'at most twice','our rule','#4CD98A')],2.6,1.6,1.1), r"a rule that never does worse"),
+                B.Panel(picture("seal > ?"), r"how can you promise that?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Approximation: \ covers", r"Can we be provably close when exact is hopeless?", lit=(1974, 1979), extra=((1974, r"Johnson's greedy bound"), (1979, r"Chv\'atal")), part=PART, said="Chapter eight. Approximation: covers.")
@@ -65,18 +84,18 @@ class Approximation(WatchScene):
             side.width = 6.8
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "When the exact answer is out of reach, ask for an answer provably close to it. <bookmark mark='a'/> A "
-            "vertex cover is a set of vertices touching every edge, and finding the smallest one is NP-hard. "
-            "<bookmark mark='b'/> Here is a two-line algorithm. Take any edge whose ends are both uncovered and add "
-            "both ends. Repeat until every edge is covered. <bookmark mark='c'/> The edges it took share no vertex, "
-            "and any cover at all must contain at least one end of each of them, so the optimum is at least half "
-            "of what we took. That is a factor two guarantee, proved without knowing the optimum. <bookmark mark='d'/> "
-            "Here it takes eight vertices, against an optimum of six. <bookmark mark='e'/> The second way uses the "
-            "linear program: give each vertex a fraction, require each edge's two fractions to sum to at least one, "
-            "and minimize the total. Then keep every vertex whose fraction is at least a half. <bookmark mark='f'/> "
-            "The relaxation's vertices only take the values zero, a half and one. Here it puts a half everywhere, "
-            "four and a half in all, a lower bound on the optimum, and rounding keeps all nine. Again at most twice "
-            "the linear program, so at most twice the optimum."
+            
+            "Here are the crossings and the streets. <bookmark mark='a'/> A set of corners that touches every "
+            "street is called a vertex cover. Finding the smallest is NP-hard. <bookmark mark='b'/> Here's the "
+            "simple rule. Find a street with no lamp at either end, and put a lamp at both. Repeat until every "
+            "street is lit. <bookmark mark='c'/> Why is that never more than double? The streets you picked don't "
+            "share a corner. And any solution at all, even the best, needs a lamp on each of them. You used two "
+            "for each. So you can't be worse than twice the best, and you never had to know what the best is. "
+            "<bookmark mark='d'/> Here we use eight lamps, and six would do. <bookmark mark='e'/> There's a "
+            "second way, with a linear program. Allow fractions of a lamp, as long as the two ends of each street "
+            "add up to one. Then keep every corner with at least a half. <bookmark mark='f'/> At the corners of "
+            "this program, only zero, a half and one turn up. Here it's a half everywhere: four and a half in "
+            "all. Rounding up keeps all nine, and that too is at most double."
         ) as vo:
             self.play(FadeIn(head), Create(lines), FadeIn(nodes))
             vo.wait_until("a")
@@ -117,14 +136,14 @@ class Approximation(WatchScene):
         ).arrange(DOWN, buff=0.3).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
             (
-            'We checked both methods on a hundred seeded sixteen-vertex graphs against exhaustive optima. '
-            "<bookmark mark='a'/> Their finite ratios stay within two. Tightness needs the right examples and "
-            "the actual tie policy; it does not follow from this table. <bookmark mark='b'/> Khot and Regev "
-            'show, assuming the Unique Games Conjecture, hardness for every fixed factor two minus epsilon. That '
-            "is a conditional asymptotic statement, not a limit measured by our sample. <bookmark mark='c'/> On "
-            'the complete graph the fractional cover value is n over two and the integer optimum n minus one. '
-            'Their ratio approaches two as n grows. This relaxation therefore cannot certify a uniformly smaller '
-            'factor on all graphs.'
+            
+            "How do the two do in practice? We tried a hundred graphs with sixteen corners each, and worked out "
+            "the true best by trying everything. <bookmark mark='a'/> Both stay within double, as promised. Some "
+            "graphs do come close to it. <bookmark mark='b'/> Can any fast method promise less than double? "
+            "Subhash Khot and Oded Regev showed that, if a famous guess called the Unique Games Conjecture is "
+            "right, none can. <bookmark mark='c'/> And the linear program has a limit of its own. If every corner "
+            "is joined to every other, it says n over two, and the truth is n minus one. That's nearly double. So "
+            "it can't be used to prove anything better."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
@@ -160,17 +179,16 @@ class Approximation(WatchScene):
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Set cover asks for the fewest sets covering every element. <bookmark mark='a'/> Greedy chooses a "
-            'set covering the most currently uncovered elements. Our domain rejects families that cannot cover '
-            "the universe. <bookmark mark='b'/> The classic guarantee is H n times optimum, with n the universe "
-            "size. <bookmark mark='c'/> Charge each newly covered element an equal share of its chosen set's "
-            'unit cost. Elements of any optimum set pay at most the harmonic sum, so all chosen costs total at '
-            "most H n times OPT. <bookmark mark='d'/> The retained doubling-column examples have optimum two; "
-            'their actual greedy choices and all sixty random instances are checked by an independent '
-            "subset-union dynamic program. <bookmark mark='e'/> Selected hardness results have distinct "
-            "premises: Feige's 1998 threshold uses a stronger complexity assumption, while Dinur and Steurer "
-            'establish fixed-epsilon logarithmic NP-hardness. Observed small average gaps do not weaken these '
-            'worst-case statements.'
+            
+            "Now choose the fewest sets that together cover everything. <bookmark mark='a'/> The obvious way is "
+            "greedy: always take the set that covers the most new things. <bookmark mark='b'/> It's never worse "
+            "than H n times the best. H n is one plus a half plus a third, and so on, up to n. It grows very "
+            "slowly. <bookmark mark='c'/> The proof shares out the bill. Each set costs one, and the things it "
+            "newly covers split that between them. Then no set in the best solution is ever billed more than H n "
+            "in all. <bookmark mark='d'/> Here's a trap. Two sets would do, and greedy is tempted by a larger one "
+            "every time. On sixty random examples it does much better. <bookmark mark='e'/> Could another fast "
+            "method promise clearly less? Uriel Feige, and later Irit Dinur and David Steurer, showed that none "
+            "can, unless P equals NP or something nearly as surprising is true."
         )
         ) as vo:
             self.play(FadeIn(head))

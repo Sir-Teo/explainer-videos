@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -10,9 +12,26 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Randomized(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.treap()
         self.skiplist()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "A slow train stops at every station. <bookmark mark='a'/> To go far, you take the express, get off "
+            "just before your stop, and change to the slow one. <bookmark mark='b'/> But somebody has to decide "
+            "where the express stops, and think again whenever a new station opens. <bookmark mark='c'/> Or you "
+            "could flip a coin at each station: heads, the express stops here. It sounds like no way to run a "
+            "railway."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("locomotive > pin*4"), r"the slow one stops everywhere"),
+                B.Panel(picture("locomotive > pin"), r"the express skips"),
+                B.Panel(picture("clipboard + pin*4 > ?"), r"who decides where it stops?"),
+                B.Panel(picture("coin"), r"heads, it stops here"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Treaps and skip lists", r"Can coin flips replace rebalancing rules?", lit=(1989,), extra=((1989, r"Seidel and Aragon: \ treaps"), (1990, r"Pugh: \ skip lists")), part=PART, said="Chapter seven. Treaps and skip lists.")
@@ -131,13 +150,11 @@ class Randomized(WatchScene):
                   font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.55)
         with self.voiceover(
-            "These seeded measurements illustrate randomized shapes. <bookmark mark='a'/> Treaps receive "
-            "sorted keys, but random priorities independent of the keys choose their shape. With distinct"
-            " priorities, the shape is the BST obtained by inserting in priority order. <bookmark "
-            "mark='b'/> Expected logarithmic behavior is over the internal randomness for fixed keys or a"
-            " suitable nonadaptive operation sequence. It does not make every realized tree shallow or "
-            "defeat every attacker who learns its randomness. The skip-list comparison counts, treap edge"
-            " depths and node-level heights are different counters, as labeled."
+            
+            "Do the coins really work? <bookmark mark='a'/> We fed the treap its keys in sorted order, the order "
+            "that ruins a plain tree. The random priorities undo it. <bookmark mark='b'/> The coins give a good "
+            "tree on average, and not every single time. Somebody who could see your coins could still pick keys "
+            "to slow you down."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             vo.wait_until("a")

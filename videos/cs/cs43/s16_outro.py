@@ -23,14 +23,13 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ APIs and Services", font_size=34).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Protocol Buffers' wire format from first principles, byte for byte "
-            "against the published examples, and schema evolution as a question about subtypes. Pagination with "
-            "offsets that repeats rows and pagination with cursors that never does. Exactly-once delivery, checked "
-            "in every execution of a model, as at-least-once delivery plus deduplication. Retry storms, and the "
-            "backoff and budgets that end them. Outboxes that turn lost events into duplicates we can remove, and "
-            "sagas that undo what they cannot finish. And tails that grow with fan-out. One idea runs through it: "
-            "a remote call can fail in ways a local one cannot, so every message must be safe to lose, and safe to "
-            "repeat."
+            
+            "What we built. Protocol Buffers' wire format, byte for byte, and schema evolution as a question "
+            "about types. Pages that repeat rows, and cursors that never do. Exactly-once delivery, checked in "
+            "every execution of a small model: send again, and remember what you've seen. Retry storms, and the "
+            "backoff and budgets that end them. Outboxes that lose nothing, sagas that undo what they can't "
+            "finish, and tails that grow with every service you ask. One idea runs through it: a message must be "
+            "safe to lose, and safe to repeat."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -59,10 +58,10 @@ class Outro(WatchScene):
             (r"incidents, \ SLOs and error budgets", [50]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 44 measures what a change does to the people who use it, with controlled "
-            "experiments. Part 45 runs services on rented machines that come and go. Part 46 turns the outbox into "
-            "a stream, with logs and change data capture. Parts 48 and 49 design whole systems from these blocks. "
-            "And Part 50 keeps them running, with service-level objectives and error budgets."
+            
+            "Where this comes back. Part 44 measures what a change does to the people who use it. Part 45 runs "
+            "services on rented machines that come and go. Part 46 turns the outbox into a stream. Parts 48 and "
+            "49 build whole systems from these blocks. And Part 50 keeps them running."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -78,12 +77,12 @@ class Outro(WatchScene):
             (r"trust", r"mTLS between services; \ pin the token algorithm; \ store times in UTC"),
         ])
         with self.voiceover(
-            "In practice. Change APIs only by adding, never reuse a field number, and page with cursors rather "
-            "than offsets. Put a deadline on every call and pass it down, and retry with backoff, jitter and a "
-            "budget. Give every write an idempotency key, and publish events through an outbox rather than two "
-            "separate writes. Build workflows as sagas whose compensations are themselves idempotent, and make sure "
-            "someone reads the dead-letter queue. Authenticate services to each other with mutual TLS, pin the "
-            "algorithm your tokens are verified with, and store times in UTC."
+            
+            "In practice. Change an API only by adding to it, never reuse a field number, and page with cursors. "
+            "Put a deadline on every call and pass it on, and retry with backoff, jitter and a budget. Give every "
+            "write an idempotency key, and publish events through an outbox. Make every compensation safe to "
+            "repeat, and have somebody read the dead-letter queue. Use mutual TLS between services, pin the "
+            "algorithm your tokens are checked with, and store times in UTC."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)

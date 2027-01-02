@@ -3,6 +3,7 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CODE, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, mono)
 
@@ -15,8 +16,24 @@ def tetromino(cells, color, s=0.28):
 class Everywhere(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.games()
         self.work()
+
+    def way_in(self):
+        with self.voiceover(
+            "It's Saturday morning, and the boot won't shut. Everything comes out again. <bookmark mark='a'/> At "
+            "a hospital, somebody has been moving nurses around a timetable since breakfast. <bookmark mark='b'/> "
+            "On a building site, one crane is wanted in three places at once. <bookmark mark='c'/> Three people, "
+            "three headaches. Could it really be the same headache?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car + parcel + carton"), r"the boot won't shut"),
+                B.Panel(picture("hospital + calendar"), r"nurses on a timetable"),
+                B.Panel(picture("tower_crane > ?"), r"one crane, three jobs"),
+                B.Panel(picture("person + person + person"), r"the same headache?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"NP-completeness everywhere", r"Where do NP-complete problems turn up?", lit=(1979, 2003), extra=((1979, r"Garey and Johnson"), (2003, r"Tetris")), part=PART, said="Chapter seven. NP-completeness everywhere.")
@@ -64,7 +81,14 @@ class Everywhere(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.18).next_to(cards, DOWN, buff=0.4)
         with self.voiceover(
-            "Hardness appears in many generalized decision problems. <bookmark mark='a'/> Offline Tetris asks whether a specified board and known piece sequence can achieve a stated objective, such as enough cleared rows, under the chosen move rules. <bookmark mark='b'/> Minesweeper consistency asks whether a finite clue layout has a compatible mine placement. <bookmark mark='c'/> Generalized Sudoku completion lets board dimensions grow; a fixed nine-by-nine puzzle is a finite case. <bookmark mark='d'/> The folding example concerns a specified lattice hydrophobic-polar model and energy threshold, not unrestricted physical protein behaviour. <bookmark mark='e'/> Each named decision variant has a polynomially checkable witness and an appropriate hardness reduction. <bookmark mark='f'/> Different rules or objectives may change the classification. Long two-player games introduce another set of questions, considered in the space chapter."
+            
+            "The same hardness turns up in games. <bookmark mark='a'/> Take Tetris, with every piece known in "
+            "advance. Can you clear a given number of rows? <bookmark mark='b'/> In Minesweeper, could any layout "
+            "of mines match these numbers? <bookmark mark='c'/> Take Sudoku, on boards as large as you like. A "
+            "single nine-by-nine puzzle is only one small case. <bookmark mark='d'/> Or a toy model of a folding "
+            "protein: can it reach a given energy? Real proteins are another story. <bookmark mark='e'/> In each "
+            "of these an answer is easy to check, and each one is NP-complete. <bookmark mark='f'/> Change the "
+            "rules, though, and the verdict may change. Games for two players can be harder still."
         ) as vo:
             self.play(FadeIn(head))
             for mk, c in zip("abcd", cards):
@@ -78,7 +102,16 @@ class Everywhere(WatchScene):
 
     def work(self):
         with self.voiceover(
-            "Engineers meet these problems in general-purpose forms. <bookmark mark='a'/> Scheduling models often lead to integer programming or constraint programming. <bookmark mark='b'/> In one-dimensional bin packing, first-fit decreasing has an eleven-ninths asymptotic guarantee with an additive constant; it is not a pure eleven-ninths bound for every small instance. <bookmark mark='c'/> Expressive dependency constraints can make package installation NP-complete. <bookmark mark='d'/> Actual package managers use different techniques, including SAT, incompatibility learning and backtracking; PubGrub is not the algorithm of every manager. <bookmark mark='e'/> Configuration and register allocation also produce hard general models. <bookmark mark='f'/> NP-completeness describes worst-case reductions. A polynomial-time algorithm for all instances would imply P equals NP; many real instances remain easy. <bookmark mark='g'/> Match the model to the task, then consider exact solvers, structure, approximation guarantees or explicitly limited heuristics."
+            
+            "At work these problems look quite ordinary. <bookmark mark='a'/> Who works which shift, and on which "
+            "machine? <bookmark mark='b'/> Packing boxes into vans. Put the biggest first, wherever it fits. "
+            "That's never much worse than eleven ninths of the best, plus a small constant. <bookmark mark='c'/> "
+            "Installing software, where this package needs that one and can't stand a third. <bookmark mark='d'/> "
+            "Package managers deal with it in different ways: some use a SAT solver, others learn from their "
+            "clashes or simply back up. <bookmark mark='e'/> A compiler fits variables into a handful of "
+            "registers. <bookmark mark='f'/> But NP-complete is about the worst case. Your own case may be easy. "
+            "<bookmark mark='g'/> So look for special structure first. Then try an exact solver, or a method with "
+            "a guaranteed margin."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.pair(B.pic("calendar"), D.gear(), h=2.6, w=3.6, buff=0.7), r"who works when?"),

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.compute import load as load41
 from videos.cs.cs45.compute import load as load45
@@ -40,10 +42,26 @@ def strip(cuts, unit, y, x0, colors, names=None, insert=0):
 class Blobs(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.split()
         self.durable()
         self.signed()
         self.edge()
+
+    def way_in(self):
+        with self.voiceover(
+            "An art museum keeps a card for every painting: its name, its painter, and its shelf. <bookmark "
+            "mark='a'/> Nobody glues the painting to the card. <bookmark mark='b'/> And when a scholar wants to "
+            "see it, the clerk doesn't carry it to their house. <bookmark mark='c'/> The clerk writes out a pass: "
+            "this door, this shelf, until five o'clock. Big things stay put, and small things point to them."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("photo > clipboard"), r"a small card for each painting"),
+                B.Panel(B.row(B.crossed(B.row(B.pic('photo', 2.4), B.pic('clipboard', 2.4), buff=0.1))), r"never glue them together"),
+                B.Panel(picture("!truck"), r"don't carry the painting about"),
+                B.Panel(picture("house_key + clock"), r"a pass, until five o'clock"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Blobs and the edge", r"Where do the big bytes live, \ and how do they travel?", lit=(2001, 2006), extra=((2001, r"LBFS: \ content-defined chunks"),
@@ -270,14 +288,15 @@ class Blobs(WatchScene):
             hdr, LEFT)
         foot = note(r"illustrative", font_size=16).to_edge(DOWN, buff=0.12)
         with self.voiceover(
-            "Downloads go through the content delivery network of Parts 42 and 45, and an edge cache is only as good "
-            "as its key. <bookmark mark='a'/> By default the key is the whole URL. Add a tracking parameter or a "
-            "signature, and three requests for the same book are three keys and three misses at the origin. <bookmark"
-            " mark='b'/> So normalise the key: drop parameters that do not change the bytes, and check signatures at "
-            "the edge but leave them out of the key. One miss, two hits. <bookmark mark='c'/> A Vary header adds "
-            "request headers to the key: by encoding, a few versions; by user agent, thousands. <bookmark mark='d'/> "
-            "Better, put the content hash in the URL. Those bytes never change, so the edge may keep them for a year,"
-            " and a new version is a new name."
+            
+            "Downloads go through caches near the reader, and an edge cache is only as good as its key. <bookmark "
+            "mark='a'/> By default the key is the whole URL. Add a tracking parameter or a signature, and three "
+            "requests for the same book look like three different things, and all three go back to the origin. "
+            "<bookmark mark='b'/> So tidy the key. Drop the parameters that don't change the bytes, and check "
+            "signatures without putting them in the key. One miss, two hits. <bookmark mark='c'/> A Vary header "
+            "adds more to the key. By encoding, that's a few versions. By user agent, thousands. <bookmark "
+            "mark='d'/> Better still, put the content's hash in the URL. Those bytes never change, so the edge "
+            "may keep them for a year, and a new version gets a new name."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rq), FadeIn(edge), FadeIn(origin), FadeIn(foot))
             vo.wait_until("a")

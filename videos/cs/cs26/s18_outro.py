@@ -23,7 +23,13 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ P versus NP", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            'This part built a map of computational complexity. Polynomial time under standard cost models; the correct time hierarchy and Savitch proof ideas; NP certificates; a bounded Cook-Levin encoding with complete traces; concrete reductions and mapped witnesses; coNP, prime certificates and quantifier alternation; games and space; the multitape square-root-space theorem; and a clause-learning SAT solver with finite random-instance measurements. The experiments verify finite implementations, while theorems keep their model assumptions. Barriers, hypothetical worlds and meta-complexity explain both progress and what remains unresolved.'
+            
+            "Here's what we've built. We started with what fast means, and with the correct proof that more time "
+            "gives more power. NP certificates made finding and checking exact. A bounded Cook-Levin table turned "
+            "a whole computation into one formula. Then concrete reductions dressed that formula up as a party, a "
+            "map and a pile of numbers. We looked at games, and at long runs in small memory. We built a "
+            "clause-learning solver. Barriers, hypothetical worlds and questions about difficulty itself explain "
+            "why P versus NP is still open."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -74,7 +80,12 @@ class Outro(WatchScene):
             (r"security", 'computational cryptography needs precise assumptions; information-theoretic ciphers differ'),
         ])
         with self.voiceover(
-            'In practice, first specify the exact decision or optimization problem and its encoding. General scheduling, packing and dependency models may be NP-hard, while structured instances can be easy. SAT, SMT, integer programming and constraint solvers are useful tools. Approximation guarantees depend on the objective: weak hardness alone does not promise an FPTAS. Verification often uses SAT internally. For computational cryptography, identify the precise hardness assumption; information-theoretic ciphers require a different analysis.'
+            
+            "If you meet one of these at work, write down exactly what you're asking first. Scheduling, packing "
+            "and dependency problems can be NP-hard, and yours may still be easy. Good solvers exist, and they're "
+            "free: SAT, integer programming, constraint solvers. Try one before you give up. If you settle for a "
+            "close answer, find out how close it's guaranteed to be. And if you're building on secrecy, know "
+            "which hard problem you're leaning on."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -97,7 +108,9 @@ class Outro(WatchScene):
             r"threshold.",
         ], font_size=22)
         with self.voiceover(
-            'Six exercises, with worked guidance in the notes. Pause on any of them. The Sudoku build exercise retains the full formula, solver model and independently checked grid. The starred exercise estimates finite-size crossings and widths with uncertainty.'
+            
+            "There are six exercises, with help in the notes. In one you build a Sudoku solver. In the starred "
+            "one you look for the cliff in random formulas yourself."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -105,7 +118,13 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            'Next, proofs that use randomness. <bookmark mark=\'a\'/> Zero-knowledge protocols can convince a verifier while revealing no additional knowledge under their precise definition and assumptions. <bookmark mark=\'b\'/> Interaction gives the class IP, equal to PSPACE. <bookmark mark=\'c\'/> The PCP theorem uses logarithmically many random bits and a constant number of proof queries: true statements have an accepting proof, while false statements are rejected with bounded probability for every purported proof. <bookmark mark=\'d\'/> Part 27 develops those definitions and their consequences for approximation.'
+            
+            "Next, proofs that use a little luck. <bookmark mark='a'/> You can convince somebody that you know a "
+            "secret, and tell them nothing else at all. <bookmark mark='b'/> And if you let the checker ask "
+            "questions, a short conversation can prove far more than a written proof. <bookmark mark='c'/> "
+            "Stranger still, a proof can be written so that reading a few random letters is enough to catch a "
+            "lie, most of the time. <bookmark mark='d'/> And from that comes a surprise about problems where "
+            "you'd settle for almost right. Sometimes even almost is too hard."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("dice", 2.4), D.book(1.9, HEAD), buff=1.1), r"next: proofs that use randomness", HEAD),

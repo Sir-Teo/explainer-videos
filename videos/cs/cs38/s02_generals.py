@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load, seq_diagram)
 
@@ -11,9 +12,25 @@ from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, gr
 class Generals(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.partial()
         self.generals()
         self.proof()
+
+    def way_in(self):
+        with self.voiceover(
+            "You text a friend: are you still coming? Nothing comes back. <bookmark mark='a'/> Perhaps the phone "
+            "is flat. Perhaps they're driving. Perhaps they answered, and it got lost. <bookmark mark='b'/> From "
+            "where you sit, all of those look the same. <bookmark mark='c'/> You still have to decide whether to "
+            "leave the house. A computer waiting for another computer is stuck in just that spot, all day long."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > ?"), r"are you still coming?"),
+                B.Panel(B.row(B.pic('battery', 1.9) if 0 else D.battery(1.6), D.car(1.5), B.crossed(B.pic('envelope', 1.8)), buff=1.0), r"flat, driving, or lost"),
+                B.Panel(picture("phone = phone"), r"they all look like silence"),
+                B.Panel(picture("p1 > door"), r"go, or wait?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Partial failure", r"Can two parties agree over a link that loses messages?", lit=(1975, 1978), extra=((1975, r"Akkoyunlu et al.: \ the problem"),
@@ -38,14 +55,14 @@ class Generals(WatchScene):
                              r"impossibility theorem is one of them, \ made precise", 12.4, font_size=22,
                              color=YES).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "A program on one computer never has to think about three things that every distributed program must. "
-            "<bookmark mark='a'/> Partial failure: some machines crash while the rest carry on, and the rest must "
-            "decide what to do without them. <bookmark mark='b'/> No global clock: every machine's clock drifts, "
-            "by tens of parts per million, seconds a day, so two machines cannot even agree what time it is. "
-            "<bookmark mark='c'/> And asynchrony: a message can take any time to arrive. Wait for a reply that "
-            "does not come, and you cannot tell whether the other machine is dead or merely slow. "
-            "<bookmark mark='d'/> Every protocol in this part is a way of living with these three facts, and every "
-            "impossibility theorem in it is one of them, stated precisely."
+            
+            "A program on a single computer never has to think about three things. <bookmark mark='a'/> Partial "
+            "failure: some machines crash while the rest carry on, and have to decide what to do without them. "
+            "<bookmark mark='b'/> No shared clock: every machine's clock drifts, by seconds a day, so two "
+            "machines can't even agree what time it is. <bookmark mark='c'/> And no limit on waiting: a message "
+            "can take any time to arrive. That's called asynchrony. <bookmark mark='d'/> Everything we build here "
+            "is a way of living with these three facts, and every impossibility theorem is one of them, stated "
+            "precisely."
         ) as vo:
             self.play(FadeIn(head))
             for mk, it in zip("abc", items):
@@ -115,15 +132,16 @@ class Generals(WatchScene):
                 g.add(VGroup(ar, pix.cross(0.7).move_to(ar)) if last else ar)
             return VGroup(a, b, g)
         with self.voiceover(
-            "The proof is an induction on messages. <bookmark mark='a'/> Suppose some protocol does guarantee "
-            "that both attack or neither does. <bookmark mark='b'/> Look at a run in which both attack, using as "
-            "few messages as possible: k of them. <bookmark mark='c'/> Now imagine the last message is lost. Its "
-            "sender sees exactly what it saw before, so it still attacks, and so, for the guarantee to hold, the "
-            "receiver must attack too. But that is a run with k minus one messages in which both attack: fewer "
-            "than the fewest. <bookmark mark='d'/> The only escape is k equal to zero, and with no messages "
-            "neither general can know the other's plan. <bookmark mark='e'/> No single message can be the one "
-            "that makes agreement certain. Real protocols, like TCP's handshake and its closing, settle for "
-            "likely, and use timeouts for the rest."
+            
+            "Here is the proof, and it's short. <bookmark mark='a'/> Suppose some set of rules does guarantee it: "
+            "both attack, or neither does. <bookmark mark='b'/> Of all the ways the two can end up attacking, "
+            "take the one that needs the fewest messages. Call that number k. <bookmark mark='c'/> Now lose the "
+            "last message. Its sender sees exactly what it saw before, so it still attacks. The guarantee then "
+            "says the receiver must attack too. But that makes k minus one messages, fewer than the fewest. "
+            "<bookmark mark='d'/> The only way out is k equal to zero, and with no messages at all, neither "
+            "general can know the other's plan. <bookmark mark='e'/> So no message can ever be the one that makes "
+            "it certain. Real systems, like the TCP that carries the web, settle for likely, and use timeouts for "
+            "the rest."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(D.castle(2.2, HEAD), B.pic("dice", 1.6), D.castle(2.2, DATA), buff=1.2), r"why no protocol can work", HEAD),

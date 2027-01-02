@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (fit_right, BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, wang, wang_grid,
                                    words)
@@ -8,9 +11,26 @@ from videos.cs.cs25.common import (fit_right, BG, CTRL, DATA, HEAD, LAM, NO, PAR
 class Tiles(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.wang_()
         self.computing()
         self.hat()
+
+    def way_in(self):
+        with self.voiceover(
+            "Wallpaper is printed with a roller. One turn makes a strip of flowers, and the next turn makes the "
+            "same flowers again. <bookmark mark='a'/> So a small roller can cover a whole house. <bookmark "
+            "mark='b'/> In 1961 the logician Hao Wang guessed that every set of tiles that can cover a floor can "
+            "do it like that, by repeating. <bookmark mark='c'/> He was wrong. There can be a computer hiding in "
+            "the floor."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("repeat"), r"the same flowers, every turn"),
+                B.Panel(picture("house"), r"a small roller, a whole house"),
+                B.Panel(picture("tiles > repeat"), r"can every floor repeat?"),
+                B.Panel(B.row(B.pic('tiles', 2.6), B.say_('='), D.chip(2.0), buff=0.6), r"a computer in the floor"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Tiling the plane", r"Can a finite set of tiles hide a computer?", lit=(1961, 2023), extra=((1961, r"Wang"), (1966, r"Berger"), (2023, r"the hat")), part=PART, said="Chapter six. Tiling the plane.")
@@ -38,7 +58,14 @@ class Tiles(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(tab, DOWN, buff=0.35).align_to(tab, LEFT)
         fit_right(notes)
         with self.voiceover(
-            "Wang tiles are oriented squares with colored edges. <bookmark mark='a'/> Copies cannot rotate, and adjacent edges must match. The plane problem asks for an infinite tiling. <bookmark mark='b'/> Our backtracker constructs all five displayed finite patches, retaining every grid and checking every edge independently. <bookmark mark='c'/> On the sixty-four tori up to eight by eight, sixty-two bounded searches finish with refutations and two hit the cap. Separately, complete closed-row graphs are acyclic at every width one through eight. Their checked topological certificates exclude tori of ANY height at these widths. <bookmark mark='d'/> These are finite-width results. Full-plane aperiodicity and minimality among Wang square sets come from Jeandel and Rao's theorem, including their five-color set T shown here."
+            
+            "These are Wang's tiles, squares with coloured edges. <bookmark mark='a'/> You may not turn them, and "
+            "edges that touch must match. Can they cover the whole plane? <bookmark mark='b'/> Our program fills "
+            "larger and larger squares with them, and it manages every one we tried. <bookmark mark='c'/> But do "
+            "they ever repeat? We looked for a block that could be stamped again and again. For any block up to "
+            "eight wide, however tall, we can prove there is none. <bookmark mark='d'/> That's as far as our "
+            "computer goes. The theorem that they never repeat is Jeandel and Rao's. And eleven is the fewest: no "
+            "smaller set of Wang tiles does this."
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[FadeIn(x) for x in tiles], lag_ratio=0.08))
             vo.wait_until("a")
@@ -79,7 +106,15 @@ class Tiles(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(grid, RIGHT, buff=0.6).align_to(grid, UP)
         fit_right(lines)
         with self.voiceover(
-            "A local computation tableau is the first idea, not the whole plane reduction. <bookmark mark='a'/> Rows encode tape configurations with a marked head and state. <bookmark mark='b'/> Local edge constraints enforce valid neighboring transitions. <bookmark mark='c'/> To obtain a full-plane equivalence with nonhalting, the reduction also needs hierarchical forcing of initialized computations on arbitrarily large scales. Without that mechanism, arbitrary rows could evade the intended start. <bookmark mark='d'/> Berger supplied this difficult aperiodic forcing in 1966; his construction used twenty thousand, four hundred and twenty-six tiles. <bookmark mark='e'/> Later constructions reduced the counts, under different square-tile or geometric-shape conventions. Jeandel and Rao's eleven-tile minimum concerns oriented Wang squares, not every possible tile shape."
+            
+            "How do you hide a computer in a floor? <bookmark mark='a'/> Let each row of tiles be a computer's "
+            "memory at one moment, and the row below it the next moment. <bookmark mark='b'/> The colours see to "
+            "it that each row really does follow from the one above. So if the machine stops, the floor can't go "
+            "on. <bookmark mark='c'/> There's a catch. A floor might never start the machine at all. So the tiles "
+            "must also force a start, again and again, at every size. <bookmark mark='d'/> In 1966 Robert Berger "
+            "found out how. He needed twenty thousand, four hundred and twenty-six different tiles, and they "
+            "never repeat. <bookmark mark='e'/> Others brought that down, step by step, to the eleven you've "
+            "seen."
         ) as vo:
             self.play(FadeIn(head), FadeIn(grid), FadeIn(gl))
             for mk, ln in zip("abcde", lines):

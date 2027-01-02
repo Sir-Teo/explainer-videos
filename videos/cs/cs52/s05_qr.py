@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load
 
@@ -28,10 +30,27 @@ def pattern(rows, size=26, color=WHITE):
 class Qr(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.normal()
         self.viaqr()
         self.mirrors()
         self.gramschmidt()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three friends measure the same room. Five metres two, says one. Four ninety-eight, says another. "
+            "Five metres one. <bookmark mark='a'/> They can't all be right, yet nobody was careless. Tape "
+            "measures sag. <bookmark mark='b'/> Yet you have to buy one carpet. <bookmark mark='c'/> When there "
+            "are more answers than questions, no length fits them all. So which comes closest, and how do you "
+            "find it safely?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.note_(r'5.02', '#FFD166', 84), B.note_(r'4.98', '#5AC8FA', 84), B.note_(r'5.01', '#4CD98A', 84), buff=0.6), r"one room, three lengths"),
+                B.Panel(picture("ruler + ruler + ruler"), r"nobody was careless"),
+                B.Panel(B.row(Rectangle(width=4.2, height=2.4, color='#FFD166', fill_color='#B4473A', fill_opacity=1, stroke_width=10)), r"but only one carpet"),
+                B.Panel(picture("target > ?"), r"which comes closest to all?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Least squares and QR", r"How do we fit more equations than unknowns, \ without squaring the trouble?", lit=(1805, 1958, 1965), extra=((1805, r"Legendre: \ least squares"),
@@ -74,13 +93,13 @@ class Qr(WatchScene):
         for w, r in zip(whys, rows):
             w.next_to(r, DOWN, buff=0.12).align_to(r, LEFT)
         with self.voiceover(
-            "Least squares, published by Adrien-Marie Legendre in 1805 and claimed by Gauss, fits a model with more "
-            "equations than unknowns. <bookmark mark='a'/> We want the x that brings A x as close as possible to "
-            "b. <bookmark mark='b'/> The closest A x is the foot of the perpendicular from b to the plane spanned "
-            "by A's columns, so the residual is orthogonal to every column: A transposed times the residual is "
-            "zero. <bookmark mark='c'/> Rearranged, these are the normal equations, a small square system. "
-            "<bookmark mark='d'/> But A transposed A has the squares of A's singular values, so its condition "
-            "number is kappa squared. A problem with kappa a million becomes one with kappa a trillion."
+            
+            "Least squares was published in 1805 by Adrien-Marie Legendre. Gauss said he'd had it first. "
+            "<bookmark mark='a'/> We want the x that brings A x as close as it can get to b. <bookmark mark='b'/> "
+            "Everything A x can reach is a plane. The closest point is straight below b, so what's left over, the "
+            "residual, is perpendicular to every column. <bookmark mark='c'/> Write that down, and you get a "
+            "small square system: the normal equations. <bookmark mark='d'/> But they contain A transposed A, and "
+            "that squares the condition number. A problem with kappa a million becomes one with kappa a trillion."
         ) as vo:
             self.play(FadeIn(head), FadeIn(plane), FadeIn(pl))
             vo.wait_until("a")
@@ -217,15 +236,15 @@ class Qr(WatchScene):
         steps.shift(LEFT * max(0, steps.get_right()[0] - 6.7))
         qn = label(r"$Q = H_1 H_2 \cdots$", font_size=19, color=GREY_A).next_to(steps, DOWN, buff=0.1)
         with self.voiceover(
-            "How do we find Q and R stably? Alston Householder's answer, in 1958, was mirrors. "
-            "<bookmark mark='a'/> Take the first column, x, here three and four. We want a reflection that lays "
-            "it on the first axis. Reflections keep lengths, so it must land at plus or minus five. "
-            "<bookmark mark='b'/> The mirror is perpendicular to v, which points along x plus five times e one. "
-            "Reflecting subtracts twice the component along v, <bookmark mark='c'/> and x lands exactly at minus "
-            "five, zero. Choosing the sign this way adds two positive numbers instead of subtracting nearly equal "
-            "ones: chapter one's cancellation, avoided. <bookmark mark='d'/> The same mirror carries the second "
-            "column to minus three, one, and the matrix is triangular. <bookmark mark='e'/> A bigger matrix needs "
-            "one mirror per column, each zeroing everything below the diagonal, and Q is their product."
+            
+            "How do we find Q and R safely? In 1958 Alston Householder's answer was mirrors. <bookmark mark='a'/> "
+            "Take the first column, here three and four. We want a mirror that lays it along the first axis. A "
+            "mirror keeps lengths, so it has to land at plus five or minus five. <bookmark mark='b'/> The vector "
+            "v points along x plus five times e one, and the mirror stands at right angles to it. Take away twice "
+            "the part along v, <bookmark mark='c'/> and x lands exactly on minus five, zero. Why minus? Because "
+            "then we add two numbers, instead of subtracting two that are nearly equal. <bookmark mark='d'/> The "
+            "same mirror carries the second column to minus three, one, and the matrix is triangular. <bookmark "
+            "mark='e'/> A bigger matrix needs one mirror for each column, and Q is their product."
         ) as vo:
             self.play(FadeIn(head), Create(axes_), FadeIn(e1))
             vo.wait_until("a")
@@ -294,14 +313,15 @@ class Qr(WatchScene):
         if keys.get_right()[0] > 6.85:
             keys.shift(LEFT * (keys.get_right()[0] - 6.85))
         with self.voiceover(
-            "The textbook way to get Q is Gram–Schmidt: take each column and subtract its components along the "
-            "columns before it. <bookmark mark='a'/> Classical Gram–Schmidt measures each component against the "
-            "original column. <bookmark mark='b'/> Modified Gram–Schmidt measures it against the column as "
-            "updated so far. In exact arithmetic they are the same algorithm. <bookmark mark='c'/> In floating "
-            "point, on Hilbert matrices, the classical version's Q is not orthogonal at all by size eight. "
-            "<bookmark mark='d'/> The modified one loses orthogonality in proportion to kappa, as Åke Björck "
-            "proved in 1967. <bookmark mark='e'/> Householder's mirrors stay orthogonal to machine precision at "
-            "every size, because every mirror is exactly orthogonal by construction."
+            
+            "The textbook way to get Q is called Gram–Schmidt. Take each column, and remove whatever it shares "
+            "with the columns before. <bookmark mark='a'/> The classical version measures that on the original "
+            "column. <bookmark mark='b'/> The modified version measures it on what's left so far. On paper the "
+            "two are the same. <bookmark mark='c'/> In a computer, on Hilbert's matrices, the classical Q isn't "
+            "orthogonal at all by size eight. <bookmark mark='d'/> The modified one goes wrong more slowly, in "
+            "proportion to kappa. Åke Björck proved that in 1967. <bookmark mark='e'/> Householder's mirrors stay "
+            "orthogonal to machine precision at every size, because each mirror is orthogonal by the way it's "
+            "built."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

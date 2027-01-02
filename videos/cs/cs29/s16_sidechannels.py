@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (BG, DATA, HEAD, LAM, NO, PART, YES, code, load, mono)
 
@@ -9,9 +12,26 @@ from videos.cs.cs29.common import (BG, DATA, HEAD, LAM, NO, PART, YES, code, loa
 class SideChannels(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.timing()
         self.caches()
         self.randomness()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a door with a keypad, and a code only the staff know. Ten buttons, and thousands of codes to "
+            "try. <bookmark mark='a'/> But look at the buttons. Four of them are shiny, and the rest are dusty. "
+            "<bookmark mark='b'/> You haven't worked out any mathematics, and you're down to a couple of dozen "
+            "guesses. <bookmark mark='c'/> The lock was perfectly good. Its buttons talked. Computers have shiny "
+            "buttons too."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("door",2.6),pix.grid([[0,0,0],[0,0,0],[0,0,0]],on="#FFD166",side=0.6),buff=0.8), r"thousands of codes to try"),
+                B.Panel(pix.grid([[0,1,0],[1,0,0],[0,1,1]],on="#FFD166",side=0.95), r"four shiny buttons"),
+                B.Panel(B.say_(r"$4 \times 3 \times 2 \times 1 = 24$","#4ADE80",120), r"only two dozen left"),
+                B.Panel(picture("laptop + eye"), r"computers leak as well"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Side channels and bad randomness", r"What leaks besides the ciphertext?", lit=(1996, 2008), extra=((1996, r"Kocher: \ timing attacks"), (1999, r"power analysis"),
@@ -59,16 +79,16 @@ class SideChannels(WatchScene):
                   r"\texttt{hmac.compare\_digest}", font_size=20, color=YES),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Everything so far attacked the mathematics. Real systems also leak through how long they take, how "
-            "much power they draw, what they leave in the cache. <bookmark mark='a'/> Here is the obvious way to "
-            "check a MAC tag: compare byte by byte, and stop at the first difference. <bookmark mark='b'/> We timed "
-            "it against guesses with more correct leading bytes. The measured times depend on this machine and "
-            "Python runtime. <bookmark mark='c'/> If an attacker can distinguish prefix lengths reliably, it can "
-            "guess one byte at a time: roughly sixteen times two hundred and fifty-six candidate guesses. Real "
-            "timing attacks generally require repeated measurements and statistical analysis, not one query per "
-            "guess. <bookmark mark='d'/> The second loop visits every pair of bytes, ORs the XORs, and decides at "
-            "the end. Kocher's 1996 work demonstrated timing attacks on RSA and Diffie-Hellman. "
-            "For tag comparisons use the standard hmac.compare_digest implementation."
+            
+            "Here's a shiny button in a computer: time. <bookmark mark='a'/> A server has to check a seal. The "
+            "obvious way is to go byte by byte, and stop at the first wrong one. <bookmark mark='b'/> So a guess "
+            "that starts correctly takes a little longer to be turned down. We measured it. Your numbers will "
+            "depend on your machine. <bookmark mark='c'/> If you can measure that well enough, you can find the "
+            "seal one byte at a time. That's sixteen times two hundred and fifty-six guesses, and no longer an "
+            "impossible number. In real life you'd have to repeat each one many times, and average. <bookmark "
+            "mark='d'/> The cure is the second loop. It always looks at every byte, and only then says yes or no. "
+            "In 1996 Paul Kocher showed that even the famous public-key systems could leak through time. So don't "
+            "write this yourself. Use the ready-made compare function."
         ) as vo:
             self.play(FadeIn(head), FadeIn(codes[0]))
             vo.wait_until("b")
@@ -97,7 +117,7 @@ class SideChannels(WatchScene):
         notes = VGroup(
             label(r"fast AES software looks up tables indexed by plaintext $\oplus$ key bytes", font_size=21,
                   color=WHITE),
-            label(r"another process on the same core times its own memory: \ the line AES touched is now cached",
+            label(r"another process on the same core times its own memory: \ where AES looked, \ it is now slow",
                   font_size=21, color=NO),
             label(r"which line \ = \ the top 4 bits of $p_0 \oplus k_0$: \ with known $p_0$, \ half of each key byte",
                   font_size=21, color=HEAD),
@@ -109,18 +129,17 @@ class SideChannels(WatchScene):
                   font_size=21, color=LAM),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Timing leaks through memory too. <bookmark mark='a'/> Fast software AES replaces the S-box and "
-            "MixColumns with lookups in four tables of a kilobyte each, indexed by bytes of the plaintext XORed "
-            "with the key. A kilobyte is sixteen cache lines, Part 9's unit. <bookmark mark='b'/> An attacker "
-            "running on the same machine fills the cache with its own data, lets AES run, then times its own "
-            "accesses: the line AES used is now slow for the attacker, because AES evicted it. <bookmark mark='c'/> "
-            "Which line was used reveals the top four bits of the plaintext byte XOR the key byte. With known "
-            "plaintexts, that is half of every key byte, and later rounds give the rest. <bookmark mark='d'/> Daniel "
-            "Bernstein, and then Dag Arne Osvik, Adi Shamir and Eran Tromer, recovered full AES keys this way across "
-            "process boundaries in 2005 and 2006, the same mechanism Spectre would exploit in 2018. <bookmark "
-            "mark='e'/> The fixes: hardware AES instructions, or bitsliced code that touches the same addresses "
-            "whatever the key. <bookmark mark='f'/> And power analysis reads keys from smart cards through their "
-            "power consumption, one trace at a time."
+            
+            "The next shiny button is memory. <bookmark mark='a'/> Fast AES programs look things up in tables, "
+            "and where they look depends on the key. The processor keeps recently used pieces of a table close at "
+            "hand, in its cache. <bookmark mark='b'/> An attacker's program on the same machine sets up the "
+            "cache, lets AES run, and then times its own memory. One piece behaves differently: the one AES used. "
+            "<bookmark mark='c'/> That gives away the top half of a key byte, if you know the message. Later "
+            "rounds give you the rest. <bookmark mark='d'/> In 2005 and 2006 Daniel Bernstein, and then Dag Arne "
+            "Osvik, Adi Shamir and Eran Tromer, got whole AES keys like this. The Spectre attack of 2018 reads "
+            "its secrets in the same way. <bookmark mark='e'/> So let the hardware do AES, or write code that "
+            "never looks anywhere that depends on the key. <bookmark mark='f'/> And with a smart card, you can "
+            "even read the key from how much power it draws."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines_), FadeIn(tl))
             vo.wait_until("a")
@@ -159,19 +178,18 @@ class SideChannels(WatchScene):
                   r"\texttt{getrandom()}", font_size=21, color=DATA),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The last failure is the most basic: the key was never random. <bookmark mark='a'/> In 2006 a Debian "
-            "maintainer, silencing a warning from a memory-checking tool, removed a line from OpenSSL that mixed "
-            "entropy into its random number generator. What remained was the process ID: at most thirty-two "
-            "thousand seven hundred and sixty-seven values. <bookmark mark='b'/> For two years, every SSH key and "
-            "certificate generated on Debian and Ubuntu came from a short list, and attackers simply generated the "
-            "whole list. <bookmark mark='c'/> Here is the same mistake in miniature: a hundred-and-twenty-eight-bit "
-            "AES key, seeded from a process ID. We tried every ID in turn, and found the key after twenty-three "
-            "thousand tries. The measured runtime is displayed. A hundred and twenty-eight bits of key, fifteen bits of randomness. "
-            "<bookmark mark='d'/> And randomness can be sabotaged deliberately. Dual EC DRBG, a generator "
-            "standardised in 2006, used two elliptic-curve constants of unexplained origin; whoever knew the "
-            "relation between them could predict its output. It was withdrawn in 2014. <bookmark mark='e'/> The "
-            "rule: take random numbers from the operating system's generator, which collects real entropy and runs "
-            "it through a cipher like ChaCha20, and nowhere else."
+            
+            "Sometimes the key was never secret at all. <bookmark mark='a'/> In 2006 somebody looking after "
+            "Debian Linux tidied away a warning. That removed the line that stirred randomness into the key "
+            "maker. All that was left was a number the system gives each running program: at most thirty-two "
+            "thousand seven hundred and sixty-seven choices. <bookmark mark='b'/> For two years, every key made "
+            "on Debian and Ubuntu came from a short list, and attackers simply made the list. <bookmark "
+            "mark='c'/> Here it is in miniature: a proper AES key, started from one of those numbers. We tried "
+            "them in turn, and had it after twenty-three thousand. The key looked like a hundred and twenty-eight "
+            "bits, and was worth fifteen. <bookmark mark='d'/> You can also do it on purpose. A standard "
+            "generator from 2006, called Dual EC, had two numbers in it that nobody explained. Whoever knew how "
+            "they were related could predict everything. It was withdrawn in 2014. <bookmark mark='e'/> So get "
+            "your random numbers from the operating system, and from nowhere else."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells), FadeIn(cap))
             vo.wait_until("a")

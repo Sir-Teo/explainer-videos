@@ -3,6 +3,7 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, code_block, load, trace)
 
@@ -12,9 +13,25 @@ RC = {"0.0": NO, "0.1": HEAD, "0.2": YES, "0.3": LAM}
 class Change(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.refactoring()
         self.debt()
         self.evidence()
+
+    def way_in(self):
+        with self.voiceover(
+            "Guests in ten minutes! You push everything into the cupboard and shut the door, and the room looks "
+            "perfect. <bookmark mark='a'/> It worked, so you do it again next week. <bookmark mark='b'/> Soon, "
+            "finding the scissors takes half an hour. <bookmark mark='c'/> You borrowed that time, and now you're "
+            "paying it back with interest. Programs have a cupboard like that too. When is it worth it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clock > door"), r"ten minutes! hide it all"),
+                B.Panel(picture("door > repeat"), r"it worked, so do it again"),
+                B.Panel(picture("snip > hourglass"), r"where are the scissors?"),
+                B.Panel(picture("coins_up"), r"borrowed time, with interest"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Changing code that works", r"How do you improve code without breaking it?", lit=(1992, 2016), extra=((1992, r"Opdyke: \ refactoring; \ Cunningham: \ technical debt"),
@@ -123,14 +140,14 @@ class Change(WatchScene):
                  say="A famous curve says a bug fixed in production costs a hundred times one fixed in design. How good is the evidence?",
                  reveal="Thin: a few old projects, often cited second-hand.")
         with self.voiceover(
-            "Much of what the field knows about change rests on surprisingly little. <bookmark mark='a'/> A famous "
-            "curve says a defect fixed in production costs a hundred times as much as one fixed in design. It goes "
-            "back to Barry Boehm's data from a few large projects of the nineteen seventies. "
-            "<bookmark mark='b'/> In 2016 Tim Menzies and colleagues looked at a hundred and seventy-one modern "
-            "projects and found no such effect: the effort to fix an issue did not grow with the phase in which it "
-            "was found. <bookmark mark='c'/> Laurent Bossavit traced several of the field's most quoted numbers back "
-            "to their sources and found very little underneath. <bookmark mark='d'/> The habit to keep is to ask for "
-            "the data behind any claim about how software is built, including the claims in this part."
+            
+            "How much of this do we really know? Less than you'd think. <bookmark mark='a'/> A famous curve says "
+            "that a defect fixed in production costs a hundred times as much as one fixed in design. It goes back "
+            "to a few large projects of the nineteen seventies. <bookmark mark='b'/> In 2016 Tim Menzies and his "
+            "colleagues looked at a hundred and seventy-one modern projects, and found no such effect. <bookmark "
+            "mark='c'/> Laurent Bossavit traced several of the field's most quoted numbers back to their sources, "
+            "and found very little underneath. <bookmark mark='d'/> So ask for the data behind any claim about "
+            "how software is built, including the claims in this film."
         ) as vo:
             B.storyboard(self, vo, ["a", "It goes back to", "b", "c", "d"], [
                 B.Panel(B.pair(B.say_(r"?", "#5AC8FA"), D.newspaper(2.4), h=2.6, w=3.6, buff=0.7), r"a very famous claim"),

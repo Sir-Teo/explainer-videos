@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, load,
                                    mono, words)
@@ -16,9 +17,25 @@ POS = {"lexer.c": (-5.6, 2.0), "parser.c": (-5.6, 0.8), "ast.h": (-5.6, -0.4), "
 class Topo(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.build()
         self.kahn()
         self.uses()
+
+    def way_in(self):
+        with self.voiceover(
+            "Socks go on before shoes, and a shirt before a jacket. Socks or shirt first? It doesn't matter. "
+            "<bookmark mark='a'/> Most jobs are like that: a few rules, and some freedom. <bookmark mark='b'/> "
+            "But sometimes the key to the box is locked inside the box, and then there's no order that works. "
+            "<bookmark mark='c'/> With ten thousand files to build, who finds the order, or spots the locked box?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("tshirt > sneaker > door"), r"some things must come first"),
+                B.Panel(picture("clipboard"), r"a few rules, plenty of freedom"),
+                B.Panel(picture("safe > house_key > safe"), r"the key is inside the box"),
+                B.Panel(picture("code_page*12 > ?"), r"ten thousand files, which first?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Topological sort", r"In what order can dependent tasks run?", lit=(1962,), extra=((1962, r"Kahn: \ topological sorting"), (1977, r"make")), part=PART, said="Chapter four. Topological sort.")

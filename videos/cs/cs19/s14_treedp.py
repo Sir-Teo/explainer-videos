@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.compute import load as load18
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
@@ -9,9 +12,25 @@ from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class TreeDp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tree()
         self.graphs()
         self.sequences()
+
+    def way_in(self):
+        with self.voiceover(
+            "How many people work for a huge company? The boss doesn't walk around counting. <bookmark mark='a'/> "
+            "Every manager asks the people just below them, who ask the people below them. <bookmark mark='b'/> "
+            "At the bottom somebody says: one. Then everyone adds up what they hear, and passes a single number "
+            "upwards. <bookmark mark='c'/> Which other questions could a whole company answer like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("office_tower > ?"), r"how many people work here?"),
+                B.Panel(picture("org_chart"), r"ask the people just below you"),
+                B.Panel(pix.tree(('7', ('3', '1', '1'), ('3', '1', '1'))), r"add up, and pass one number on"),
+                B.Panel(picture("org_chart > light_bulb"), r"what else can it answer?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Dynamic programming on trees, \ graphs and sequences", r"What are the subproblems of a tree?", lit=(1967,), extra=((1962, r"Held and Karp"), (1967, r"Viterbi")), part=PART, said="Chapter thirteen. Dynamic programming on trees, graphs and sequences.")
@@ -69,14 +88,15 @@ class TreeDp(WatchScene):
         evaluate(0)
         witness=MathTex(rf"\mathrm{{in}}(0)={take[0]},\quad\mathrm{{out}}(0)={skip[0]},\quad\max={max(take[0],skip[0])}",font_size=25,color=HEAD).to_edge(DOWN,buff=.35)
         with self.voiceover(
-            "A tree lets us combine independent subtrees. <bookmark mark='a'/> Each employee has a fun score, and a "
-            "direct boss and report cannot both attend. <bookmark mark='b'/> This maximum-weight independent-set "
-            "problem is hard on general graphs but has a simple tree recurrence. <bookmark mark='c'/> Store a take "
-            "value and a skip value for every subtree. <bookmark mark='d'/> Taking a vertex forces each child to "
-            'skip; skipping it lets each child choose its better state. An iterative postorder handles deep paths '
-            "without raising the process recursion limit. <bookmark mark='e'/> The highlighted small-tree selection "
-            'is checked by exhaustive search. The large-tree time covers the complete public iterative solver on two '
-            'hundred thousand vertices, checked against a separate array recurrence; input generation is excluded.'
+            
+            "In a tree, each branch can be solved by itself. <bookmark mark='a'/> Everyone at the company has a "
+            "fun score, and nobody may come together with their direct boss. <bookmark mark='b'/> On a general "
+            "network, this kind of question is hard. On a tree it's easy. <bookmark mark='c'/> Give every person "
+            "two numbers: the best total for their branch if they come, and the best if they stay at home. "
+            "<bookmark mark='d'/> If someone comes, the people right below them must stay at home. If not, each "
+            "of those can do whatever is better. <bookmark mark='e'/> The guest list shown was checked against "
+            "every possible one. And the same program handles two hundred thousand people in the time you see "
+            "here."
         ) as vo:
             self.play(FadeIn(head), Create(edges), *[FadeIn(nd) for nd in nodes.values()])
             for mk, s in zip("abcd", side[:4]):
@@ -107,13 +127,13 @@ class TreeDp(WatchScene):
                   color=LAM),
         ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.7)
         with self.voiceover(
-            "Several graph algorithms use staged dynamic programming. <bookmark mark='a'/> Bellman-Ford limits the "
-            'number of edges; Floyd-Warshall limits permitted intermediate vertices; Held-Karp records a visited '
-            "subset and endpoint; DAG longest paths use a topological dependency order. <bookmark mark='b'/> These "
-            "state spaces differ, so their costs differ even though all reuse smaller answers. <bookmark mark='c'/> "
-            "Held-Karp has exponentially many subsets. Part eighteen's small checked example makes a dramatic "
-            'improvement over tour enumeration without turning the problem polynomial. Its time is a measurement from'
-            ' that episode, not a new timing in this table.'
+            
+            "The route finders from last time were the same idea all along. <bookmark mark='a'/> Bellman-Ford "
+            "allows one more edge each round. Floyd-Warshall allows one more stop on the way. Held-Karp remembers "
+            "which cities you've seen, and where you are now. <bookmark mark='b'/> Only the small questions "
+            "differ, and so does the price. <bookmark mark='c'/> Held-Karp still has to remember every possible "
+            "set of cities, and there are exponentially many. That beats trying every tour by a huge margin, and "
+            "it's still far from cheap. The time shown was measured in that earlier part."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -154,14 +174,14 @@ class TreeDp(WatchScene):
         caption = label("Viterbi example: paths through successive hidden-state layers", font_size=17,
                         color=DATA).to_edge(DOWN, buff=.32)
         with self.voiceover(
-            "Sequence models offer further examples. <bookmark mark='a'/> Viterbi chooses a maximum-probability path "
-            'through a hidden-state trellis; it appears in communication decoding and speech models. <bookmark '
-            "mark='b'/> For a fixed context-free grammar in the required normal form, CYK combines substring and "
-            "grammar states; grammar size also matters when it is part of the input. <bookmark mark='c'/> Knuth "
-            'optimization, divide-and-conquer optimization and convex-hull methods accelerate particular recurrences '
-            'only when their structural hypotheses hold. They do not promise the same factor for every table. '
-            "<bookmark mark='d'/> Memory can sometimes be reduced too: Hirschberg's divide-and-conquer reconstruction"
-            ' recovers an alignment in linear auxiliary space while preserving quadratic time in the general case.'
+            
+            "It works along a line too. <bookmark mark='a'/> The Viterbi method finds the likeliest hidden story "
+            "behind what you heard, step by step. It's used in radio links and in speech recognition. <bookmark "
+            "mark='b'/> CYK works out how a sentence fits a grammar, starting with short pieces and joining them "
+            "up. <bookmark mark='c'/> Some problems have extra structure that lets you skip most of the work, as "
+            "Knuth's search trees did. You have to prove it's there first. <bookmark mark='d'/> And you can save "
+            "memory. Dan Hirschberg found a way to recover the whole list of edits while keeping only a row or "
+            "two of the table, in about the same time."
         ) as vo:
             self.play(FadeIn(head), FadeIn(trellis), FadeIn(caption))
             for mk, p in zip("abcd", pts):

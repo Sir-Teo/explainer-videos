@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, mono
 
@@ -60,10 +62,27 @@ def size_text(b: int) -> str:
 class Sparse(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.poisson()
         self.fill()
         self.orderings()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "There are fifty people at a party, and only the host knows everybody. <bookmark mark='a'/> If the "
+            "host goes home first, every guest has to be introduced to every other. That's more than a thousand "
+            "handshakes. <bookmark mark='b'/> If the host leaves last, nobody has to be introduced at all. "
+            "<bookmark mark='c'/> It's the same party and the same people. Only the order of leaving is "
+            "different."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > p40"), r"only the host knows everyone"),
+                B.Panel(picture("p20 <> p20"), r"host first: a thousand handshakes"),
+                B.Panel(picture("door > p1"), r"host last: none at all"),
+                B.Panel(picture("p10 = p10"), r"only the order is different"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Sparse matrices", r"How do we store and factor a matrix that is almost all zeros?", lit=(1957, 1961, 1973), extra=((1957, r"Markowitz: \ sparse pivoting"),
@@ -256,14 +275,14 @@ class Sparse(WatchScene):
                           color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([4.5, 0.1, 0])
         with self.voiceover(
-            "So the order of elimination is the whole game. <bookmark mark='a'/> Numbered row by row, the grid is "
-            "eliminated like a broom sweeping a floor, and the front of partly eliminated unknowns couples "
-            "everything behind it to everything ahead: a band of width m fills completely. <bookmark mark='b'/> "
-            "Minimum degree, a greedy rule that goes back to Harry Markowitz in 1957, always eliminates the unknown "
-            "with the fewest neighbours next. <bookmark mark='c'/> Nested dissection, Alan George's idea of 1973, "
-            "cuts the grid in two with a line of unknowns, numbers the line last, and does the same to each half. "
-            "<bookmark mark='d'/> On a two-dimensional grid its fill grows like n log n and its work like n to the "
-            "three halves, which is the best possible order of growth."
+            
+            "So the order is everything. <bookmark mark='a'/> Go row by row, like a broom across a floor, and the "
+            "front you're sweeping ties everything behind it to everything ahead. A whole band fills up. "
+            "<bookmark mark='b'/> Or be greedy, and always take the unknown with the fewest neighbours next. "
+            "That's minimum degree, and the idea goes back to Harry Markowitz in 1957. <bookmark mark='c'/> Or "
+            "cut the grid in two with a line of unknowns, leave that line for last, and do the same to each half. "
+            "That's nested dissection, by Alan George, from 1973. <bookmark mark='d'/> On a flat grid its fill "
+            "grows like n log n, and its work like n to the three halves. No order can grow more slowly."
         ) as vo:
             self.play(FadeIn(head), FadeIn(key))
             vo.wait_until("a")

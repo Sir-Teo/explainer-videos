@@ -23,13 +23,12 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Graphs", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "We built checked examples of Euler circuits, breadth-first layers and bipartiteness; "
-            "depth-first intervals and edge classes; topological orders, strong components and two-SAT. "
-            "We proved Dijkstra's nonnegative-weight invariant, explored negative edges and reweighting, "
-            "and compared actual route-search expansions on one synthetic city. Spanning-tree exchanges, "
-            "feasible flows and matching certificates show how a proof can accompany an answer. Subset "
-            "dynamic programming, damped PageRank and planar colouring illustrate different guarantees. "
-            ""
+            
+            "Look at what came from four dots and seven lines. Counting ways in and out told us when a walk is "
+            "possible. Going wide found the nearest, and going deep found the loops. Dijkstra got us across a "
+            "city, and a good guess got us there with less looking. We wired up the villages, and found the "
+            "narrowest line in a network. A wandering surfer ranked the web, and a sheet of paper limited the "
+            "colours on a map."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [

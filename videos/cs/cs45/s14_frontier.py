@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -18,8 +20,24 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.nines()
         self.isolation()
+
+    def way_in(self):
+        with self.voiceover(
+            "You must not miss this train. So you set two alarm clocks, because surely they won't both fail. "
+            "<bookmark mark='a'/> You plug them both in by the bed. In the night the power goes, and you wake at "
+            "ten. <bookmark mark='b'/> You'd worked out the chance of two clocks breaking. <bookmark mark='c'/> "
+            "But they shared a socket, and you'd left that out. So have some very large companies."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clock + clock > tram"), r"two alarms, to be safe"),
+                B.Panel(picture("power_cut > bed"), r"the power goes, and you sleep on"),
+                B.Panel(B.say_(r'small $\times$ small = tiny?', '#5AC8FA', 100), r"that was the sum you did"),
+                B.Panel(B.row(B.pic('clock', 1.6), B.pic('plug', 1.8), B.pic('clock', 1.6), buff=0.5), r"but they shared one plug"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Frontier: \ scheduling, \ isolation and energy", r"How close to optimal can a cloud run?", lit=(2015, 2020), extra=((2015, r"Borg described"), (2020, r"Firecracker")), part=PART, said="Chapter thirteen, the frontier. How close to optimal can a cloud run?")

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -7,9 +10,25 @@ from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Simd(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.scan()
         self.autovec()
         self.swiss()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have thirty-two biscuits to cut out of a sheet of dough. <bookmark mark='a'/> One cutter, one "
+            "press, one biscuit. That's thirty-two presses. <bookmark mark='b'/> Now fix thirty-two cutters to "
+            "one big frame. One press, and they're all done. <bookmark mark='c'/> There's a catch: every biscuit "
+            "gets the same shape. A processor owns a tool like that. What work fits it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(*[Circle(radius=0.34, stroke_color='#B97A3C', stroke_width=3).set_fill('#E3B778', 1) for _ in range(8)]).arrange(RIGHT, buff=0.15), r"thirty-two to cut"),
+                B.Panel(B.row(Circle(radius=0.9, stroke_color='#B97A3C', stroke_width=3).set_fill('#E3B778', 1), B.say_(r'$\times$ 32', '#FF7A7A', 130), buff=0.6), r"one press each"),
+                B.Panel(VGroup(*[Circle(radius=0.34, stroke_color='#B97A3C', stroke_width=3).set_fill('#E3B778', 1) for _ in range(32)]).arrange_in_grid(4, 8, buff=0.12), r"one press for all"),
+                B.Panel(D.chip(2.6), r"which work fits this tool?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Algorithm engineering II: \ SIMD and hashing", r"What if one instruction could "
@@ -50,14 +69,14 @@ class Simd(WatchScene):
                   r"way \ (Langdale and Lemire, 2019)", font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.2).next_to(sb, DOWN, buff=0.45)
         with self.voiceover(
-            "The isolated tokenizer finds ASCII words and lower-cases letters. <bookmark mark='a'/> On this "
-            'AVX2-capable host it loads thirty-two bytes, combines case bits, subtracts the code for a, and '
-            "compares the lanes. Several vector instructions implement that sequence. <bookmark mark='b'/> "
-            "Movemask gathers the lane results into an integer mask. <bookmark mark='c'/> A word begins where a "
-            'letter has a non-letter predecessor; the mask carries boundary state between vector blocks. '
-            "<bookmark mark='d'/> The table reports scalar and vector timings on the complete corpus. After each "
-            'trial, we check every transformed byte and every word-start mask, as well as total words and '
-            "letters. <bookmark mark='e'/> The simdjson work illustrates related classification techniques."
+            
+            "Where do the words begin? That's the question a word counter asks most. <bookmark mark='a'/> So load "
+            "thirty-two letters at once, turn capitals into small letters, and ask of all of them together: are "
+            "you between a and z? <bookmark mark='b'/> One more instruction gathers the thirty-two answers into "
+            "thirty-two bits. <bookmark mark='c'/> A word starts where there's a letter and the place before it "
+            "isn't one. That's a shift and an and. <bookmark mark='d'/> Here are the times for the whole shelf of "
+            "novels, one byte at a time, and thirty-two at a time. We checked every letter and every word start. "
+            "<bookmark mark='e'/> A program called simdjson reads web data with the same kind of trick."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells))
             vo.wait_until("a")
@@ -96,15 +115,15 @@ class Simd(WatchScene):
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Compilers can vectorize some loops automatically. <bookmark mark='a'/> We compile the same three "
-            'kernels at O one and at O three with the native ISA enabled. The table gives measured costs per '
-            "element, amortized over fixed loop counts; the disassembly is retained. <bookmark mark='b'/> "
-            'Restrict promises the relevant pointer regions do not overlap. It is a contract the caller must '
-            "obey, rather than a request that makes arbitrary aliasing safe. <bookmark mark='c'/> The prefix "
-            'kernel carries a dependency; an ordinary scalar loop is not the parallel scan shown earlier. Every '
-            "final array element and reduction is checked outside the timers. <bookmark mark='d'/> These builds "
-            'change several optimizations together. Inspect the actual assembly to identify vector instructions, '
-            'and avoid attributing the entire timing difference to vectorization alone.'
+            
+            "Often you don't have to do this by hand. The compiler will. <bookmark mark='a'/> Here are three "
+            "small loops, compiled first with little effort and then with a lot. In the first two, each step "
+            "stands alone, so the compiler packs many into one instruction. <bookmark mark='b'/> It needs to know "
+            "that the two arrays don't overlap. The word restrict is your promise that they don't. If you break "
+            "it, the program may simply be wrong. <bookmark mark='c'/> In the third loop, each step needs the "
+            "result of the one before, so they can't all go at once. <bookmark mark='d'/> The stronger setting "
+            "changes other things too, so don't credit the whole gain to vectors. If you want to be sure, read "
+            "the instructions it produced."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -163,16 +182,15 @@ class Simd(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.18).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            "Vector comparisons also help hash-table lookup. <bookmark mark='a'/> Our teaching Swiss-style table "
-            'stores sixteen control bytes per group, each carrying an empty marker or seven hash bits. <bookmark '
-            "mark='b'/> An SSE2 comparison filters candidate slots, followed by full key checks. Group probing "
-            "and collisions still require work. <bookmark mark='c'/> The two open-addressing tables use the same "
-            'requested capacity and occupancies. The standard unordered map chooses its own bucket count, which '
-            "is recorded separately. <bookmark mark='d'/> Read "
-            'insertion and lookup times for each workload. Every inserted-key count and every lookup is checked '
-            "against an independently sorted multiset after timing. <bookmark mark='e'/> Production Abseil and "
-            'other modern tables develop related ideas with additional policies and guarantees; this small '
-            'implementation does not reproduce every production design.'
+            
+            "The same tool speeds up a hash table. <bookmark mark='a'/> Beside each slot, keep one small byte: "
+            "either empty, or seven bits of the key's hash. Sixteen of them sit side by side. <bookmark "
+            "mark='b'/> One instruction compares all sixteen, and points at the few slots worth opening. Then you "
+            "check the full key. <bookmark mark='c'/> We raced three tables: the standard one, a simple open one, "
+            "and this one, which is called a Swiss table. <bookmark mark='d'/> Here are the times for finding and "
+            "adding, with the tables half full and nearly full. The standard table chooses its own size. "
+            "<bookmark mark='e'/> Ours is a small teaching copy. Google's version, Abseil, does far more, and the "
+            "hash tables in Rust are built on the same design."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

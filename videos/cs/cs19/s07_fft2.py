@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -20,23 +21,39 @@ def t(s):
 class FftTwo(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.history()
         self.butterflies()
         self.inverse()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Strike three keys on a piano at once. The microphone records a single wiggly line. <bookmark "
+            "mark='a'/> Your ear pulls it apart without any effort: three notes. <bookmark mark='b'/> A computer "
+            "has to work for it. Done directly, a second of sound means about two billion multiplications. "
+            "<bookmark mark='c'/> Yet a phone does it while you hum. How?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("microphone > wave"), r"three notes, one wiggly line"),
+                B.Panel(B.row(B.pic('ear', 2.4), B.arrow(), B.bars([(3,'','','#FFD166'),(2,'','','#4CD98A'),(2.5,'','','#5AC8FA')],2.4,0.5,0.9), buff=0.7), r"your ear hears all three"),
+                B.Panel(B.row(B.say_(r'$44{,}100^2$', '#FF7A7A', 80), B.arrow(), B.say_(r'1{,}944{,}810{,}000', '#FFD166', 80), buff=0.7), r"one second of sound"),
+                B.Panel(B.row(D.phone(2.6), B.arrow(), B.bars([(3,'','','#FFD166'),(2,'','','#4CD98A'),(2.5,'','','#5AC8FA')],2.4,0.5,0.9), buff=0.7), r"how does it do it so fast?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"The FFT, \ II: \ butterflies", r"What does the recursion look like unrolled?", lit=(1965,), extra=((1965, r"Cooley and Tukey"), (1984, r"Gauss's notes found")), part=PART, said="Chapter six. The fast Fourier transform, part two: butterflies.")
 
     def history(self):
         with self.voiceover(
-            "The FFT has a history of rediscovery. <bookmark mark='a'/> Gauss used an equivalent decomposition around"
-            " 1805 in trigonometric interpolation; his notes appeared posthumously. <bookmark mark='b'/> In the early"
-            ' nineteen-sixties John Tukey described the decomposition in a scientific-advisory setting. <bookmark '
-            "mark='c'/> Richard Garwin recognized its value for computing long Fourier transforms, including seismic "
-            "analysis. <bookmark mark='d'/> James Cooley implemented the method, and their 1965 paper made it widely "
-            "accessible. <bookmark mark='e'/> Heideman, Johnson and Burrus later documented Gauss's earlier work. The"
-            ' mathematics is the same recursive factorization, even when the application and implementation differ.'
+            
+            "This idea has been found more than once. <bookmark mark='a'/> Gauss used it around 1805, and it was "
+            "only printed after his death. <bookmark mark='b'/> In the early nineteen-sixties John Tukey "
+            "described it while advising the government on science. <bookmark mark='c'/> Richard Garwin saw at "
+            "once what it could do for long signals, such as the tremors in the ground. <bookmark mark='d'/> "
+            "James Cooley wrote the program, and the paper of 1965 made it famous. <bookmark mark='e'/> Only "
+            "later did Heideman, Johnson and Burrus trace it back to Gauss."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("wave", 2.4), B.arrow(), B.pic("spectrum", 2.4), buff=0.8), r"an idea found more than once", HEAD),
@@ -78,14 +95,14 @@ class FftTwo(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.4)
         butterfly=MathTex(r"u=3,\ wv=5\quad\longmapsto\quad(u+wv,u-wv)=(8,-2)",font_size=25,color=HEAD).to_edge(DOWN,buff=.35)
         with self.voiceover(
-            "Unrolling the recursion gives a butterfly network. <bookmark mark='a'/> Here the inputs use bit-reversed"
-            " order: binary zero-zero-one reverses to one-zero-zero. <bookmark mark='b'/> There are log-base-two n "
-            'stages, each with n over two butterflies. A butterfly forms the sum and difference of one value and a '
-            "twiddle-scaled partner. <bookmark mark='c'/> An iterative implementation can overwrite this array in "
-            'place with little auxiliary storage. Our simple recursive Python implementation instead allocates slices'
-            " and result arrays. <bookmark mark='d'/> "
-            'The staged communication pattern also suits parallel implementations, though layout and synchronization '
-            'costs still matter.'
+            
+            "Draw the whole recursion at once, and you get a network of butterflies. <bookmark mark='a'/> The "
+            "inputs are shuffled. Write each position in binary and read it backwards: zero-zero-one becomes "
+            "one-zero-zero. <bookmark mark='b'/> There are log n stages, with n over two butterflies in each. A "
+            "butterfly takes two values and gives back their sum and their difference, once one of them has been "
+            "turned. <bookmark mark='c'/> A careful program can do all this inside a single array. Ours is "
+            "simpler, and makes copies. <bookmark mark='d'/> The butterflies in a stage don't depend on each "
+            "other, so they can run side by side."
         ) as vo:
             self.play(FadeIn(head), FadeIn(nodes), FadeIn(inl), FadeIn(outl))
             vo.wait_until("a")
@@ -120,14 +137,14 @@ class FftTwo(WatchScene):
         out = label(r"so the inverse is the same FFT with $\omega^{-1}$, \ divided by $n$", font_size=23,
                     color=LAM).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "Why is the inverse so cheap? <bookmark mark='a'/> Write the transform as a matrix whose entries are "
-            "powers of omega. <bookmark mark='b'/> Multiply a row of it by a conjugated row. If the rows are the "
-            "same, every term is one and the sum is n. If not, the terms are the powers of some root of unity other "
-            "than one, spread evenly around the circle, and they cancel to zero. <bookmark mark='c'/> So the "
-            "matrix's inverse is its own conjugate divided by n, the rows are orthogonal, and transforming back is "
-            "the same fast algorithm with omega replaced by its inverse. <bookmark mark='d'/> This orthogonality of "
-            "characters is the algebraic heart of Fourier analysis, from Analysis, Built's ninth part to Part 53's "
-            "quantum computers."
+            
+            "How do you get back? It turns out to be just as cheap. <bookmark mark='a'/> Write the transform as a "
+            "table of powers of omega. <bookmark mark='b'/> Multiply one row by the mirror image of another. If "
+            "they're the same row, every term is one, and the sum is n. If not, the terms are spread evenly round "
+            "the circle, and they cancel to nothing. <bookmark mark='c'/> So to undo the table, use its mirror "
+            "image and divide by n. That's the same fast method, with omega turned the other way. <bookmark "
+            "mark='d'/> This cancelling is the heart of Fourier analysis, from pure mathematics to quantum "
+            "computers."
         ) as vo:
             self.play(FadeIn(head),FadeIn(eqs[0]))
             vo.wait_until("a")
@@ -161,13 +178,12 @@ class FftTwo(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "The operation counts and stopwatch measure different things. <bookmark mark='a'/> Direct DFT uses n "
-            'squared coefficient products; radix-two FFT uses n over two times log-base-two n butterflies. Every '
-            "complete timed output agrees with NumPy within the stated numerical tolerance. <bookmark mark='b'/> The "
-            'large NumPy transforms also pass inverse-reconstruction and Parseval checks outside the timer. The table'
-            " records the actual repeated timings on this host. <bookmark mark='c'/> Fourier transforms are central "
-            'tools in signal processing, imaging and communications. Their usefulness does not imply that every codec'
-            ' or device uses this particular implementation.'
+            
+            "How much does it save? <bookmark mark='a'/> The direct way needs n squared products. The fast one "
+            "needs n over two butterflies, log n times. All the results agree with NumPy's, up to a tiny "
+            "rounding. <bookmark mark='b'/> For the largest sizes we also went there and back, and recovered the "
+            "input. These are the times on this machine. <bookmark mark='c'/> Transforms like this are at work in "
+            "music, in medical scans and in radio. Not every device uses exactly this version."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, p in zip("abc", pts):

@@ -20,6 +20,75 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Next time, Part 41: version control, builds and dependencies.":
+        "下一次，第41部分：版本控制、构建与依赖。<bookmark mark='a'/>git 原来是一张由内容寻址的对象组成的默克尔图；<bookmark mark='b'/>合并是带着共同祖先的三方比较；<bookmark mark='c'/>构建系统是图上的增量计算；<bookmark mark='d'/>而挑选依赖的版本是 NP 完全的。",
+    "You try a new tool, and your work flies. You'd swear it made you twice as fast.":
+        "你试了一件新工具，干活飞快。你敢发誓，它让你快了一倍。<bookmark mark='a'/>可也许那活儿本来就简单。也许明天有人要花一整天去修你今天做的东西。<bookmark mark='b'/>一个朋友的说法正好相反。<bookmark mark='c'/>想弄清楚，光靠两个人和他们的感觉可不够。对会写代码的机器来说，也是一样。",
+    "A surgeon needs a licence. So does a pilot, and in many countries whoever rewires your house.":
+        "外科医生需要执照。飞行员也要，在许多国家，给你家重新布线的人也要。<bookmark mark='a'/>可是手术室里、驾驶舱里的程序呢？在大多数地方，写它的人不需要执照。<bookmark mark='b'/>而它可能造成的伤害同样真实。<bookmark mark='c'/>那么，写程序的人，对依赖这些程序的人负有什么责任？",
+    "You tell a friend you'll be there in twenty minutes.":
+        "你告诉朋友，二十分钟后到。<bookmark mark='a'/>要是一路绿灯，也许十五分钟就到了。<bookmark mark='b'/>可碰上修路，或者找不到钥匙，那就要一个小时。<bookmark mark='c'/>你可能迟到四十分钟，却绝不可能早到四十分钟。把二十个这样的承诺加在一起，就是一个软件项目。",
+    "One person picks the apples in an orchard in ten days. Ten people do it in one.":
+        "一个人摘完一座果园的苹果要十天。十个人一天就够了。<bookmark mark='a'/>现在让十个人在明天之前合写一篇短篇小说。<bookmark mark='b'/>每个人都得知道别人在写什么，否则主角第二页死了，第五页又来吃晚饭。<bookmark mark='c'/>一天就在讨论中过去了。程序更像果园，还是更像小说？",
+    "There are four jobs to do in the house.":
+        "家里有四件活要干。<bookmark mark='a'/>星期一你四件同时开工，好让每件事都有进展。到了星期五，每间屋里都是工具，一件也没干完。<bookmark mark='b'/>你的邻居有同样的四件活，一次只干一件。到星期五，三件干完了。<bookmark mark='c'/>你们俩整个星期都没闲着。邻居知道什么你不知道的事？",
+    "Guests in ten minutes! You push everything into the cupboard and shut the door, and the room looks perfect.":
+        "客人十分钟后就到！你把所有东西塞进柜子，关上门，房间看起来完美极了。<bookmark mark='a'/>这招管用，下周你又来一次。<bookmark mark='b'/>很快，找一把剪刀要半个小时。<bookmark mark='c'/>那些时间是你借来的，现在要连本带利地还。程序里也有这样一个柜子。什么时候这样做才划算？",
+    "A museum has a night guard, and a log that shows the guard walked past every door.":
+        "一座博物馆有位夜间保安，还有一份记录，显示保安走过了每一扇门。<bookmark mark='a'/>可他看了吗？记录说不出来。<bookmark mark='b'/>于是一天晚上，馆长故意留了一扇窗没关，什么也没说。<bookmark mark='c'/>如果早上的报告写着一切正常，你就对这位保安有了新的了解。你也可以用同样的办法来测试你的测试。",
+    "The smoke alarm goes off while you're making toast. You jump up, and there's no fire.":
+        "你在烤面包，烟雾报警器响了。你跳起来一看，并没有着火。<bookmark mark='a'/>星期二它又响了，星期四又响。到了第三周，没有人再站起来。<bookmark mark='b'/>有人把电池取了出来。<bookmark mark='c'/>后来有一天夜里，真的着火了。没事也乱叫的警报会教你不再理它，而测试也会这样。",
+    "A cook says to another: start with a roux. One word, and nobody has to explain about the flour and the butter.":
+        "一个厨师对另一个说：先做个油面酱。就一个词，谁也不必解释面粉和黄油的事。<bookmark mark='a'/>建筑工说拱，织毛衣的人说麻花针。<bookmark mark='b'/>每门手艺都会给反复出现的答案起名字。<bookmark mark='c'/>可是刚学会一个巧妙新词的新手，总想到处都用。这样的词什么时候有用，什么时候坏事？",
+    "You'd like to knock down one wall in an old house.":
+        "你想在一座老房子里拆掉一面墙。<bookmark mark='a'/>可墙里有根水管，给楼上的浴室供水。<bookmark mark='b'/>这面墙还撑着一部分屋顶。<bookmark mark='c'/>这些图纸上都没有。等你手里拿着锤子，才会发现。在一个大程序里，你怎么知道有什么靠着你正要改的东西？",
+    "You can plug in a lamp without knowing a thing about power stations.":
+        "你可以插上一盏台灯，而对发电厂一无所知。<bookmark mark='a'/>插座向你许下了一个承诺：永远是这个形状、这个电压。<bookmark mark='b'/>后来有人卖给你一个转接头。插上去严丝合缝，却给你的台灯送去了两倍的电压。<bookmark mark='c'/>形状对了，承诺却破了。怎样把承诺写下来，才能让机器抓住这种问题？",
+    "In one busy kitchen, every cook fetches their own ingredients. One night the store room is rearranged, and the next day nobody can find the salt.":
+        "在一间忙碌的厨房里，每个厨师都自己去拿食材。一天夜里，储藏室重新摆放了，第二天谁也找不到盐。<bookmark mark='a'/>隔壁有一个人专管储藏室，厨师们只管开口要。<bookmark mark='b'/>他们的架子也重新摆过，厨师们根本没察觉。<bookmark mark='c'/>差别在于有多少人知道盐放在哪儿。",
+    "Industry has picked up ideas from functional programming too.":
+        "业界也从函数式编程里学了一些想法。<bookmark mark='a'/>左边是一个订单，有两个标志和一个可有可无的运单号。这就允许八种组合，包括一个既已付款又已取消的订单。右边的类型恰好只有业务允许的四种形态。Yaron Minsky 的建议是让非法状态无法表示，于是一整类错误根本写不出来。<bookmark mark='b'/>Gary Bernhardt 把所有决定放进纯函数，很容易测试，再把输入、输出和时间留在外面薄薄的一层壳里。<bookmark mark='c'/>而一个永不改变的值，可以放心地在线程之间共享，也可以放心地缓存。",
+    "How often should your work join everyone else's?":
+        "你的工作该多久和大家的合到一起？<bookmark mark='a'/>我们模拟了十个人修改四百个文件，其中几个特别热门，每人每天改六次。每个人都在分支上工作，隔一段固定的时间合并回来。两个分支改了同一个文件的同一处，就是冲突。<bookmark mark='b'/>每小时合并一次，几乎没有冲突。每天一次，三分之一的合并有冲突，不严重。每周一次，几乎次次冲突，要理清十一处。而且等待并不省事：每天合并，一周有三次冲突，两周一次的分支则有十五次。<bookmark mark='c'/>这就是持续集成的理由：每天至少并入主线一次，每次合并都跑测试。",
+    "In 1994 four authors made a catalogue of design patterns: answers that keep coming back, each with a name.":
+        "1994年，四位作者编了一本设计模式的目录：反复出现的答案，每个都有名字。<bookmark mark='a'/>其中许多你已经见过。策略模式在同一个接口后面把一种算法换成另一种。观察者模式通知所有登记过的人：有变化了。访问者模式走遍一棵固定的类型树。适配器负责包装，装饰器负责扩展，工厂负责挑选。<bookmark mark='b'/>许多模式之所以存在，是因为1994年的语言缺了点什么。Peter Norvig 证明，在函数可以传来传去的语言里，二十三个里有十六个会变简单，或者消失。策略不过是你递过去的一个函数。",
+    "There's a darker side to this: knowledge lives in people.":
+        "这件事还有阴暗的一面：知识住在人身上。<bookmark mark='a'/>项目的卡车系数，是最少失去几个人就会让它停摆，因为没有别人看得懂他们的代码。<bookmark mark='b'/>在一百三十三个热门开源项目里，将近三分之二的卡车系数是一或二。<bookmark mark='c'/>评审把知识传开，好的文档和测试把它留住，轮流负责各个部分让它一直为大家共有。<bookmark mark='d'/>孤身一人的维护者也是安全隐患。2024年，人们在 xz 里发现了后门，大多数 Linux 系统都装着这个压缩库。它的作者孤军奋战、不堪重负，几年间被一个攻击者结交，对方最后成了共同维护者。",
+    "Uncertainty has a shape too, over the life of a project.":
+        "在一个项目的一生中，不确定性也有形状。<bookmark mark='a'/>它是一个锥。刚有想法时，真实的工作量可能是估计的四分之一，也可能是四倍。产品定义清楚之后，是一半到两倍。需求齐全时，在百分之五十以内，设计详细时，在百分之十以内。<bookmark mark='b'/>但光靠时间，它不会变窄。靠的是做决定。一个总在拖延决定的项目，不管跑多久，都停在宽的那一头。",
+    "Estimates go wrong in one direction, and a picture of a single task shows why.":
+        "估计总是朝同一个方向出错，看一看单个任务的图就明白了。<bookmark mark='a'/>它可能稍微提前完成，也可能晚很多。一种叫对数正态的形状很适合这样的时间。<bookmark mark='b'/>假设居中的那个值，也就是中位数，是五天。右边长长的尾巴把平均值拉到了六天。诚实的估计给你的是中位数，日程承受的却是平均值。<bookmark mark='c'/>而且人们想的是最好的情况，而不是上次这样的任务花了多久。Daniel Kahneman 和 Amos Tversky 把这叫做规划谬误。经验治不好它。",
+    "How much of this do we really know? Less than you'd think.":
+        "这些东西，我们真正知道多少？比你想的要少。<bookmark mark='a'/>有一条著名的曲线说，在生产环境里修一个缺陷的代价，是在设计时修的一百倍。它的源头是上世纪七十年代的几个大项目。<bookmark mark='b'/>2016年，Tim Menzies 和同事们查看了一百七十一个现代项目，没有发现这种效应。<bookmark mark='c'/>Laurent Bossavit 把这个领域引用最多的几个数字追到源头，发现底下几乎什么也没有。<bookmark mark='d'/>所以，凡是关于软件怎么造的说法，都要问问背后的数据，包括这部影片里的说法。",
+    "Before a change goes in, someone else reads it.":
+        "改动合并之前，要由另一个人读一遍。<bookmark mark='a'/>上世纪七十年代的 IBM，这是正式的会议，逐行走读代码，在测试之前就抓到了许多缺陷。<bookmark mark='b'/>如今它是一份改动清单加一场对话。在微软，开发者说自己评审是为了找缺陷，但大多数意见都是为了弄懂改动。在团队里传开的，是知识。<bookmark mark='c'/>大小很重要。一次看几百行，评审的人做得很好，再多就差了。<bookmark mark='d'/>机械的部分，比如风格和类型，交给机器，每次改动都查。",
+    "So here are some obligations beyond the code.":
+        "所以，在代码之外还有一些责任。<bookmark mark='a'/>隐私：只收集需要的数据，只用于那个目的，用完就删。2018年，欧盟把它写进了法律。<bookmark mark='b'/>无障碍：让软件配合读屏器能用，只用键盘能用，还有字幕。许多国家有这样的要求，而人人都受益。<bookmark mark='c'/>安全：上世纪八十年代，一台叫 Therac-25 的放射治疗机给病人造成了严重的过量照射。早先的型号有硬件来防止这种事。在这一台上，这件事交给了软件，而软件里有一个竞态条件。Nancy Leveson 的调查至今仍是必读。<bookmark mark='d'/>ACM 的《道德准则》要求计算机从业者避免伤害、诚实、尊重隐私，并彻底审视自己系统的风险。这些都不在工程之外。最安全的系统，出自那些假定自己的代码和所有代码一样含有错误的人。",
+    "This is about real people.":
+        "这关系到真实的人。<bookmark mark='a'/>从1999年起，一套叫 Horizon 的会计系统显示英国邮局的柜台少了钱。九百多名邮政分局长因盗窃和做假账被起诉，其中大多数是邮局自己提起的。法庭推定计算机是对的。<bookmark mark='b'/>2019年，高等法院的判决认定，Horizon 存在可能造成这类短款的错误和缺陷。此后，一些定罪被推翻，其中有些人那时已经去世。<bookmark mark='c'/>2018年和2019年，两架波音737 MAX 坠毁，三百四十六人丧生。飞行控制软件依据一个出了故障的传感器采取了行动，而飞行员对此被告知得太少。<bookmark mark='d'/>所以，要有证据，要如实面对风险，绝不要让一切都压在一个点上，不管那是一个传感器，还是一个推定。",
+    "Almost every program today is mostly other people's code, and that code comes with conditions.":
+        "今天几乎每个程序的大部分都是别人的代码，而那些代码是有条件的。<bookmark mark='a'/>有些许可证，比如 MIT 和 Apache，允许你使用、修改和出售，只要保留声明。另一些要求回报。用了 LGPL，你对这个库本身的改动必须保持开放。用了 Richard Stallman 的 GPL，只要你把基于这些代码的程序分发出去，就必须按同样的条款公开源代码。而 AGPL 说，哪怕别人只是通过互联网使用你的程序，也一样。<bookmark mark='b'/>这些是法律义务，构建过程可以替你检查。<bookmark mark='c'/>还有一件怪事。许多行业依赖的代码，往往由几个志愿者维护。2014年，在保护着大部分网络安全的那个库里发现心脏滴血漏洞时，照看它的只有寥寥几个人。",
+    "How should the work itself be organized?":
+        "工作本身该怎么组织？<bookmark mark='a'/>瀑布模型一个阶段接一个阶段，从需求一直到运行。人们通常把它追溯到 Winston Royce 1970年的一篇论文。可 Royce 画它是为了批评它。测试排在最后，那时犯错代价最大，他说这样做有风险，会招来失败。<bookmark mark='b'/>最后胜出的是短周期的循环，每一轮都以能用的东西收尾，让人们用一用，给出反应。Scrum 把这些周期叫做冲刺，每个几周。Kanban 让卡片在看板上平稳地流动。2001年，十七位从业者在犹他州的一个滑雪胜地碰面，用《敏捷宣言》给这场运动起了名字：可用的软件胜过文档，响应变化胜过遵循计划。",
+    "So how much testing is enough? There's a ladder.":
+        "那么测试多少才够？这里有一架梯子。<bookmark mark='a'/>拿一行含有三个条件的代码来说。只要它跑过就行，一个测试够了。要让判断两边都走到，要两个。要试遍条件的所有组合，要八个，一般来说是二的 n 次方。<bookmark mark='b'/>中间有个巧妙的办法，叫 MC/DC。对每个条件，你需要一对测试，其中只有这个条件变了，而判断也跟着变。这只要 n 加一个测试，这里是四个，却能说明每个条件都起作用。最关键的飞行软件必须通过它。<bookmark mark='c'/>覆盖率告诉你什么跑过了。变异告诉你什么被检查了。用前者去找没人测过的代码，用后者去找什么也没检查的测试。",
+    "That alarm has a name: a flaky test. It passes and fails on the very same code. The usual causes are dull: waiting a fixed time for something slow, depending on the order the tests run in, dates and times, and trusting the order of a collection that has none.":
+        "那个警报有个名字：不稳定的测试。同样的代码，它一会儿通过，一会儿失败。常见的原因都很平淡：给慢的事情等一段固定的时间，依赖测试运行的先后，日期和时间，还有指望一个本来无序的集合有顺序。<bookmark mark='a'/>我们在一百八十一个可靠的测试里埋进了八个，按随机顺序把它们一起跑了四百遍。其中一个是受害者：另一个测试弄脏了缓存。在整套里它有一多半的时候失败，单独跑从不失败。另一个需要别的测试先跑。它在整套里有一半时候失败，单独跑则必定失败。<bookmark mark='b'/>就因为这八个，五次运行里有四次以上是红的。把失败的重跑一遍，能掩盖一部分，也教会了所有人无视红色。<bookmark mark='c'/>2016年，John Micco 报告说，在谷歌，大约百分之一点五的测试运行是不稳定的，几乎每六个测试就有一个曾经不稳定过。",
+    "One tension runs through all of this. Philip Wadler named it the expression problem.":
+        "有一种拉扯贯穿了这一切。Philip Wadler 把它命名为表达式问题。<bookmark mark='a'/>想象一张表。行是数据的种类：数字、和、积。列是能对它们做的事：求值、打印、化简。每一格都是一段代码。<bookmark mark='b'/>面向对象的代码按行存放这张表，一行一个类。新增一种数据只要一个新类，但新增一种操作就得改每一个类。<bookmark mark='c'/>函数式代码按列存放。新增一种操作只要一个函数，但新增一种数据就得改每一个函数。<bookmark mark='d'/>能不能两样都要，既不动旧代码，也不失去编译器的检查？有一些不完全的答案。但先问问自己，你的程序会往哪个方向长。",
+    "Industry squeezed decades of advice into five letters.":
+        "业界把几十年的建议压缩成了五个字母。<bookmark mark='a'/>透过它所防止的错误，每一个都最容易看懂。S：一个类又排版报告，又查数据库，又发邮件，就有三个改动它的理由。O：到处问“这是哪种类型”的代码，每来一种新类型都得改。L 就是我们的正方形。I：别让每台打印机都承诺会发传真。D 则是刚才那些循环的解药。<bookmark mark='b'/>这些是经验之谈，不是定律。每一条都是从某一侧看到的 Parnas 的隐藏。每一条也都可能做过头，直到一层套一层，却什么也没藏住。",
+    "Robert Martin put a number on this.":
+        "Robert Martin 给它标上了数字。<bookmark mark='a'/>对每个模块，数一数有多少模块依赖它，它又依赖多少模块。用第二个数除以总数，就是它的不稳定度。如果人人都用一个模块，而它谁也不用，它的不稳定度就是零。改动它代价很大，所以它应该很少需要改。<bookmark mark='b'/>这是整个仓库。大多数模块是场景，得分为一：它们使用库，而没有谁使用它们，所以可以随便改。有几百个靠近零。<bookmark mark='c'/>那些是库的各个包，每个被几百个模块导入，而自己几乎什么也不导入。<bookmark mark='d'/>由此得出 Martin 的建议：去依赖那些比你更少变动的东西。",
+    "Bertrand Meyer turned the promise into a contract.":
+        "Bertrand Meyer 把承诺变成了契约。<bookmark mark='a'/>调用者先作出承诺：在这里，金额大于零，且不超过余额。这是前置条件。函数也回以承诺：余额恰好减少了这么多。这是后置条件。而不变式在每次操作之前和之后都成立。<bookmark mark='b'/>这能平息争论。前置条件不满足，错在调用者。后置条件不满足，错在函数。<bookmark mark='c'/>程序可以一边运行一边检查这一切。这要花时间，所以许多团队只在测试里检查，正式使用时关掉昂贵的那些。另一些团队一直开着，因为比起悄悄给出错误答案，他们宁可干脆地崩溃。",
+    "Barbara Liskov and Stephen Zilles gave Parnas' idea a form that a compiler can enforce.":
+        "Barbara Liskov 和 Stephen Zilles 给了 Parnas 的想法一种编译器能强制执行的形式。<bookmark mark='a'/>你只能通过操作来使用数据。怎么存放是私事。这就是抽象数据类型，这里用一个列表来存放一个整数集合。<bookmark mark='b'/>要知道它是对的，需要两样东西。第一，哪些列表是允许的：排好序，没有重复。这叫表示不变式。<bookmark mark='c'/>第二，一个允许的列表代表什么：其中那些数组成的集合。这叫抽象函数。<bookmark mark='d'/>每个操作都必须让列表保持合法，这样别的操作才能依赖它。想知道集合有多大，直接取列表的长度。这之所以可行，只因为没有重复。",
+    "In 1972 David Parnas answered with an experiment on paper, and we'll run it for real.":
+        "1972年，David Parnas 用一个纸上的实验作了回答，我们来真的跑一遍。<bookmark mark='a'/>这个程序制作索引。拿一份标题清单，把每个标题依次从它的每个词开始写一遍，再把全部结果排序。这样你就能查到任何一个词，并看到它的上下文。<bookmark mark='b'/>最容易想到的设计照着步骤来：一个模块管输入，一个管移位，一个管排序，一个管输出，大家共用同样的表。<bookmark mark='c'/>Parnas 的设计看起来几乎一样，但下刀的地方不同。一个模块掌管各行怎么存放，别人都不知道。另一个掌管移位后的行怎么表示。再一个掌管什么时候排序、怎么排。我们两种都写了，它们输出同样的三十一行。",
+    "Eighteen years after Garmisch, Brooks wrote an essay called No Silver Bullet. He split the difficulty of software in two.":
+        "加米施会议十八年后，Brooks 写了一篇文章，叫《没有银弹》。他把软件的难处分成两半。<bookmark mark='a'/>一半在问题本身：税法，网络协议，你要模拟的物理。没有工具能把它拿走。他称之为本质的。<bookmark mark='b'/>其余的来自我们怎么造：手工管理内存，等待缓慢的构建，理清乱成一团的代码。他称之为偶然的，更好的语言已经消除了其中很多。<bookmark mark='c'/>Brooks 认为，一旦偶然的部分变小，就没有哪一种技术能在十年之内让你快上十倍。<bookmark mark='d'/>剩下的是困难的问题，而对付它的主要工具是划分：分成能各自理解、各自建造、各自修改的部分。可是，沿着哪条线来分？",
     # ------------------------------------------------------------------ s01_hook
     "In October 1968, about fifty people met in the Bavarian town":
         "1968年10月，大约五十人聚集在巴伐利亚小镇加尔米施（Garmisch），参加一次 NATO 会议，会议的标题是有意挑衅的：<bookmark mark='a'/>“软件工程”。建造桥梁是工程；"
@@ -204,10 +273,7 @@ ZH = {
         "开发者说他们评审是为了发现缺陷，但大多数评论关注的是理解这项变更、替代方案和代码风格。最大的收益，是知识在团队中的传播。<bookmark mark='c'/>规模很重要：评审者一次看几百行代码时表现良好，"
         "阅读速度是每小时几百行；超出这个范围，效果就很差。<bookmark mark='d'/>机械性的部分应该交给机器：格式化工具、lint 工具、类型检查器，以及第54部分的静态分析，在每一次变更上运行。",
     "How should the work itself be organized? <bookmark":
-        "工作本身应该如何组织？<bookmark mark='a'/>瀑布模型，从需求到运维，一个阶段接着一个阶段，通常被追溯到 Winston Royce 一九七零年的论文。但 Royce 画出它，"
-        "恰恰是为了批评它：他说这种做法有风险，是在招致失败，因为测试排在最后，而那时错误的修复代价最高。<bookmark mark='b'/>最终胜出的替代方案是迭代式的：一个个短周期，每个周期结束时都产出可以工作的软件，"
-        "让人们能够使用并做出反应。Scrum 把这些周期组织成为期几周的冲刺，每个冲刺都要计划、演示和评审；Kanban 则把它组织成在看板上持续流动的一项项工作；而二零零一年的敏捷宣言，由十七位实践者在犹他州的一个滑雪胜地写成，"
-        "给了这场运动名字和价值观：可工作的软件高于文档，响应变化高于遵循计划。",
+        "工作本身该怎样组织？<bookmark mark='a'/>瀑布模型从需求到运维，一个阶段接一个阶段地走。人们通常把它追溯到 Winston Royce 1970年的论文。可是 Royce 画出它，是为了批评它。测试排在最后，而那时犯错的代价最高，他说这样有风险，是在招致失败。<bookmark mark='b'/>最后胜出的做法是短周期地循环，每个周期结束时都有能用的东西，让人们去用、去反馈。Scrum 把这些周期叫冲刺，每个几周。Kanban 让卡片在看板上稳定地流动。2001年，十七位从业者在犹他州的一个滑雪场碰面，用敏捷宣言给这场运动起了名字：可用的软件重于文档，响应变化重于遵循计划。",
     "Kanban's central rule is a limit on work in progress, and":
         "Kanban 的核心规则是限制在制品的数量，而第31部分的排队论解释了其中的原因。<bookmark mark='a'/>我们模拟了四个人，他们随机地接收新的工作项，平均每十天来八项，每项需要四天的工作量，"
         "而且同时处理多项时，每多一项都会损失一点专注力。没有限制时，每个人都把所有事情都开了头：最终有一千多项处于进行中，产出崩溃，一项工作要花上好几年。<bookmark mark='b'/>限制为八项时，"
@@ -315,7 +381,7 @@ ZH = {
     "它的五个环，以及它核心的稳定性。SOLID、设计模式和表达式问题。找出不稳定的测试并二分定位，一个让我们的汇编器以二十四种方式崩溃的模糊测试器，以及一个被覆盖率掩盖住的变异分数。证明了代码比文章更可预测。"
     "把技术债当作一个模型，以及很多民间说法所缺乏的证据。用于在制品的 Little 定律，康威定律，带着条件的布鲁克斯定律，以及带着长尾的估算。",
 "Where this comes back. Part 41 builds version control and":
-    "它们会在哪里再出现。第41部分搭建版本控制和构建系统，它们就是这一部分的依赖图，被做成了机器。第43部分设计服务之间的接口，以及服务背后的团队。第44部分持续地交付软件，并对它进行测量。第50部分处理故障事件，"
+    "它们会在哪里再出现。第41部分搭建版本控制和构建系统，它们就是这一部分的依赖图，被做成了机器，它还持续地交付软件。第43部分设计服务之间的接口，以及服务背后的团队。第50部分处理故障事件，"
     "而第54部分会在证明负担得起的地方，用证明取代测试。",
 "In practice. Before large changes, write a design document:":
     "在实践中。做大的修改之前，先写一份设计文档：问题、考虑过的方案，以及最终的决定；在写代码之前先评审它。说出每个模块隐藏的秘密，并让它的接口保持小巧。多写快速的测试，少写慢速的测试；修复不稳定的测试，而不是重试它们。"
@@ -323,9 +389,6 @@ ZH = {
 "Six problems, with full solutions in the part's notes. Pause":
     "六道习题，完整解答在这一部分的笔记里。任何一道都可以暂停来看。第五道是动手题：编写测试，杀死那十个存活的变异体，它们所在的代码行，我们的测试已经运行到了；然后测量新的分数。最后一道标着星号，是研究题："
     "为测试套件设计一个分数，用来预测它所接受的补丁是否真的正确。",
-"Next time, Part 41: version control, builds and dependencies.":
-    "下一次，第41部分：版本控制、构建与依赖。原来 Git 是一张由内容寻址对象组成的 Merkle 图；合并是一种借助共同祖先的三路比较；构建系统是在一张图上进行的增量计算；而为依赖选择版本，"
-    "是一个 NP 完全问题。",
 "The books and papers this part follows are on screen and in":
     "这一部分所依据的书和论文都在屏幕上和笔记里。感谢观看。",
 }

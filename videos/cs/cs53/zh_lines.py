@@ -21,6 +21,186 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Somebody takes your diary. It has a good lock, so they can't read a word.":
+        "有人拿走了你的日记。锁很牢，他一个字也读不到。<bookmark mark='a'/>他也不去试。他把日记放上架子，等着有人发明钥匙的那一天。<bookmark mark='b'/>可能要十年，也可能三十年。他有的是时间。<bookmark mark='c'/>如果到那时你写的东西还要紧，你现在就需要一把更好的锁。这就是还没造出来的机器带来的麻烦。",
+    # ------------------------------------------------------------------ the opening
+    "You shout across a noisy room: bread! To be safe, three times. Bread, bed, bread.":
+        "在吵闹的房间另一头，你喊：面包！为了保险，你喊了三遍。面包，钱包，面包。<bookmark mark='a'/>二比一，朋友买了面包。<bookmark mark='b'/>消息就是这样保护的：多说几遍。<bookmark mark='c'/>可这里有一条消息，谁也不能复制，而且一有人看它就会变。既不能重复，又不能检查，怎样保住它？",
+    # ------------------------------------------------------------------ the opening
+    "Your school needs a timetable with no clashes: every teacher, every room, every class. People have been fighting over it since August.":
+        "学校要排一张没有冲突的课表：每位老师，每间教室，每个班。大家从八月吵到现在。<bookmark mark='a'/>后来有人读到，量子计算机会同时试遍所有答案。那为什么不问问它？<bookmark mark='b'/>这是关于这种机器最出名的一句话，<bookmark mark='c'/>要是真的，这一章就会非常短。",
+    # ------------------------------------------------------------------ the opening
+    "In an old phone book, finding a name takes seconds. Now turn it round. You have a number. Whose is it?":
+        "在老式电话簿里找一个名字，几秒钟就够。现在反过来。你有一个号码，想知道是谁的。<bookmark mark='a'/>电话簿是按名字排的，你只能从头读起。<bookmark mark='b'/>一百万条，平均要读五十万条左右。<bookmark mark='c'/>量子计算机大约要八百步。为什么是八百，而不是一？",
+    # ------------------------------------------------------------------ the opening
+    "It's Monday. What day will it be in a hundred days?":
+        "今天星期一。一百天后是星期几？<bookmark mark='a'/>星期每七天重复一次，所以把七的倍数都扔掉。剩下两天，是星期三。<bookmark mark='b'/>知道了节奏，问题就容易了。<bookmark mark='c'/>守护你银行卡的那些数字也有节奏，谁找到它，谁就能打开锁。只是它太长了，谁也数不完。",
+    # ------------------------------------------------------------------ the opening
+    "Your watch runs a little fast. How much? After one day you can't see any difference.":
+        "你的手表走得有点快。快多少？过一天，你看不出任何差别。<bookmark mark='a'/>那就先别看。等上一百天，再和收音机对一对。<bookmark mark='b'/>快了五分钟。所以你的表每天快三秒。<bookmark mark='c'/>你量出了一个小得看不见的东西，办法是让它一点点攒起来。对原子里的一个角度，也能这样做吗？",
+    # ------------------------------------------------------------------ the opening
+    "Somebody plays a chord, and a good musician names the notes: C, E and G.":
+        "有人弹了个和弦，好的音乐家能说出是哪些音：C、E、G。<bookmark mark='a'/>传到耳朵里的只是一条抖动的线，计算机整天都在把这样的线拆开。<bookmark mark='b'/>录音越长，花的时间越多。<bookmark mark='c'/>量子计算机几乎不用几步就能做到。但有个麻烦：它只会告诉你一个音。",
+    # ------------------------------------------------------------------ the opening
+    "A friend writes down four noughts and ones, and you may ask only yes-or-no questions. How many?":
+        "朋友写下四个数字，每个是零或一，你只能问是非题。要问几个？<bookmark mark='a'/>每个回答告诉你一件事，而要弄清的有四件。<bookmark mark='b'/>所以不管你多聪明，都得问四个。<bookmark mark='c'/>量子计算机只要一个。也不是耍花招的问题。而这还只是小的那一个。",
+    # ------------------------------------------------------------------ the opening
+    "Put on a pair of noise-cancelling headphones, and the roar of the aeroplane sinks away.":
+        "戴上一副降噪耳机，飞机的轰鸣就沉了下去。<bookmark mark='a'/>诀窍是再加上一个声音。<bookmark mark='b'/>一个波往上，另一个就往下，合在一起几乎什么都不剩。<bookmark mark='c'/>概率做不到这一点。两个下雨的机会，加起来绝不会变成晴天。可如果概率来自波呢？",
+    # ------------------------------------------------------------------ the opening
+    "With tubs of red, yellow, blue, black and white, a painter can mix the green of a leaf.":
+        "有了红、黄、蓝、黑、白几桶颜料，画家就能调出树叶的绿。<bookmark mark='a'/>也许永远不会分毫不差，但想多接近就能多接近。<bookmark mark='b'/>量子计算机需要各种大小的转动，多得没有尽头。没人能给每一个都造一个按钮。<bookmark mark='c'/>那么要几个按钮，才能随你所愿地接近其他所有的？",
+    # ------------------------------------------------------------------ the opening
+    "Somebody puts a pair of gloves into two boxes, and posts them to opposite ends of the world.":
+        "有人把一双手套分装进两个盒子，寄到世界的两头。<bookmark mark='a'/>你打开自己的那个，是左手的。就在这一刻，你知道另一只是右手的。<bookmark mark='b'/>这没什么奇怪。手套从一开始就定好了。<bookmark mark='c'/>两个量子比特看起来可以跟这双手套一模一样。将近三十年里，没人知道怎样分辨。后来，有人想出了一个测试。",
+    # ------------------------------------------------------------------ the opening
+    "Spin a coin on the table. Is it heads or tails? Neither, yet.":
+        "在桌上转一枚硬币。是正面还是反面？现在都不是。<bookmark mark='a'/>一巴掌拍下去，它就成了其中一个。<bookmark mark='b'/>人们常说量子比特就是这样，这话对了一半。<bookmark mark='c'/>转动的硬币只有它的机会大小。量子比特还多一样东西，一种方向。两个机会完全相同的量子比特，仍可以像左和右那样不同。",
+    # ------------------------------------------------------------------ the opening
+    "I'm thinking of two numbers, and they add up to ten. Which two are they?":
+        "我心里想了两个数，加起来是十。是哪两个？<bookmark mark='a'/>你没法知道。四和六，还是九和一：相加的时候，这个信息就丢了，再也找不回来。<bookmark mark='b'/>你的笔记本电脑每秒钟要做几十亿次这样的事。<bookmark mark='c'/>它放在腿上还会发热。这两件事，会不会有点关系？",
+    # ------------------------------------------------------------------ the opening
+    "Somebody takes your diary. It has a good lock, so they can't read a word.":
+        "有人拿走了你的日记。锁很牢，他一个字也读不到。<bookmark mark='a'/>他也不去试。他把日记放上架子，等着有人发明钥匙的那一天。<bookmark mark='b'/>可能要十年，也可能三十年。他有的是时间。<bookmark mark='c'/>如果到那时你写的东西还要紧，你现在就需要一把更好的锁。这就是还没造出来的机器带来的麻烦。",
+    # ------------------------------------------------------------------ the opening
+    "You shout across a noisy room: bread! To be safe you shout it three times. Bread, bed, bread.":
+        "在吵闹的房间另一头，你喊：面包！为了保险，你喊了三遍。面包，钱包，面包。<bookmark mark='a'/>二比一，朋友买了面包。<bookmark mark='b'/>消息就是这样保护的：多说几遍。<bookmark mark='c'/>可这里有一条消息，谁也不能复制，而且一有人看它就会变。既不能重复，又不能检查，怎样保住它？",
+    # ------------------------------------------------------------------ the opening
+    "Your school needs a timetable with no clashes: every teacher, every room, every class. People have been fighting over it since August.":
+        "学校要排一张没有冲突的课表：每位老师，每间教室，每个班。大家从八月吵到现在。<bookmark mark='a'/>后来有人读到，量子计算机会同时试遍所有答案。那为什么不问问它？<bookmark mark='b'/>这是关于这种机器最出名的一句话，<bookmark mark='c'/>要是真的，这一章就会非常短。",
+    # ------------------------------------------------------------------ the opening
+    "In an old phone book, finding a name takes seconds. Now do it the other way round. You have a number, and you want to know whose it is.":
+        "在老式电话簿里找一个名字，几秒钟就够。现在反过来。你有一个号码，想知道是谁的。<bookmark mark='a'/>电话簿是按名字排的，你只能从头读起。<bookmark mark='b'/>一百万条，平均要读五十万条左右。<bookmark mark='c'/>量子计算机大约要八百步。为什么是八百，而不是一？",
+    # ------------------------------------------------------------------ the opening
+    "It's Monday. What day will it be in a hundred days? You don't count them off.":
+        "今天星期一。一百天后是星期几？你不会一天天去数。<bookmark mark='a'/>星期每七天重复一次，所以把七的倍数都扔掉。剩下两天，是星期三。<bookmark mark='b'/>知道了节奏，问题就容易了。<bookmark mark='c'/>守护你银行卡的那些数字也有节奏，谁找到它，谁就能打开锁。只是它太长了，谁也数不完。",
+    # ------------------------------------------------------------------ the opening
+    "Your watch runs a little fast. How much? After one day you can't see any difference.":
+        "你的手表走得有点快。快多少？过一天，你看不出任何差别。<bookmark mark='a'/>那就先别看。等上一百天，再和收音机对一对。<bookmark mark='b'/>快了五分钟。除以一百，你的表每天快三秒。<bookmark mark='c'/>你量出了一个小得看不见的东西，办法是让它一点点攒起来。对原子里的一个角度，也能这样做吗？",
+    # ------------------------------------------------------------------ the opening
+    "Somebody plays a chord, and a good musician names the notes: C, E and G.":
+        "有人弹了个和弦，好的音乐家能说出是哪些音：C、E、G。<bookmark mark='a'/>传到耳朵里的只是一条抖动的线，三个音混在一起。计算机整天都在把它们分开。<bookmark mark='b'/>录音越长，花的时间越多。<bookmark mark='c'/>量子计算机几乎不用几步就能做到。但有个麻烦：它只会告诉你一个音。",
+    # ------------------------------------------------------------------ the opening
+    "A friend writes down four digits, each a nought or a one, and you may ask only yes-or-no questions. How many do you need?":
+        "朋友写下四个数字，每个是零或一，你只能问是非题。要问几个？<bookmark mark='a'/>每个回答告诉你一件事，而要弄清的有四件。<bookmark mark='b'/>所以不管你多聪明，都得问四个。这谁都看得出来。<bookmark mark='c'/>量子计算机只要一个。也不是耍花招的问题。而这还只是小的那一个。",
+    # ------------------------------------------------------------------ the opening
+    "Put on a pair of noise-cancelling headphones, and the roar of the aeroplane sinks away.":
+        "戴上一副降噪耳机，飞机的轰鸣就沉了下去。<bookmark mark='a'/>它不只是挡住声音，而是再加上一个声音。<bookmark mark='b'/>一个波往上，另一个就往下，合在一起几乎什么都不剩。<bookmark mark='c'/>概率做不到这一点。两个下雨的机会，加起来绝不会变成晴天。可如果概率来自波呢？",
+    # ------------------------------------------------------------------ the opening
+    "With tubs of red, yellow, blue, black and white, a painter can mix the green of a leaf or the pink of an evening sky.":
+        "有了红、黄、蓝、黑、白几桶颜料，画家就能调出树叶的绿、傍晚天空的粉。<bookmark mark='a'/>也许永远不会分毫不差，但想多接近就能多接近。<bookmark mark='b'/>量子计算机可以做任意大小的转动，多得没有尽头。没人能给每一个都造一个按钮。<bookmark mark='c'/>那么要几个按钮，才能随你所愿地接近其他所有的？",
+    # ------------------------------------------------------------------ the opening
+    "Somebody puts a pair of gloves into two boxes, one in each, and posts them to opposite ends of the world.":
+        "有人把一双手套分装进两个盒子，寄到世界的两头。<bookmark mark='a'/>你打开自己的那个，是左手的。就在这一刻，你知道另一只是右手的。<bookmark mark='b'/>这没什么奇怪。手套从一开始就定好了。<bookmark mark='c'/>两个量子比特看起来可以跟这双手套一模一样。将近三十年里，没人知道怎样分辨。后来，有人想出了一个测试。",
+    # ------------------------------------------------------------------ the opening
+    "Spin a coin on the table. Is it heads or tails? Neither, yet.":
+        "在桌上转一枚硬币。是正面还是反面？现在都不是。<bookmark mark='a'/>一巴掌拍下去，它就成了其中一个。<bookmark mark='b'/>人们常说量子比特就是这样，这话对了一半。<bookmark mark='c'/>转动的硬币只有它的机会大小。量子比特还多一样东西，一种方向。两个机会完全相同的量子比特，仍可以像左和右那样不同。",
+    # ------------------------------------------------------------------ the opening
+    "I'm thinking of two numbers, and they add up to ten. Which two are they?":
+        "我心里想了两个数，加起来是十。是哪两个？<bookmark mark='a'/>你没法知道。四和六，还是九和一：相加的时候，这个信息就丢了，再也找不回来。<bookmark mark='b'/>你的笔记本电脑每秒钟要做几十亿次这样的事。<bookmark mark='c'/>它放在腿上还会发热。这两件事，会不会有点关系？",
+    # ------------------------------------------------------------------ the opening
+    "How far away is a machine that could do it?":
+        "能做到这一点的机器还有多远？<bookmark mark='a'/>估计值降得很快。2019年，人们认为破解一个2048位的 RSA 密钥需要两千万个有噪声的量子比特，大约八小时。2025年，克雷格·吉德尼把它降到一百万个以下，不到一周。<bookmark mark='b'/>两者都假设大约每一千步出一次错，并使用表面码。今天最大的机器有几百个，最多大约一千个量子比特。<bookmark mark='c'/>决定性的一步，是越大越好的纠错码。2024年谷歌的团队展示了一个：距离每增加一级，错误大约减半。我们的重复码在纸上好得多，但它只纠正比特翻转，而真正的码还得抓住相位翻转。",
+    # ------------------------------------------------------------------ the opening
+    "Quantum mechanics can protect secrets too.":
+        "量子力学也能保护秘密。<bookmark mark='a'/>在1984年的一个方法里，Alice 发送随机比特，每个用两种写法之一，随机选。Bob 也随机选一种读法。之后他们公开说出各自用了哪种，只留下一致的那些。<bookmark mark='b'/>没人偷听时，我们留下的比特完全吻合。<bookmark mark='c'/>间谍必须测量，而用错方法测量会扰动比特。留下的比特里有四分之一出错，Alice 和 Bob 就会发现。<bookmark mark='d'/>但紧迫的防御完全不需要量子硬件。2024年，美国标准机构 NIST 公布了取代 RSA 的新算法，它们依靠的问题，目前不知道 Shor 的方法能破解。更换已经开始，因为今天被复制的数据，以后可能会被打开。",
+    # ------------------------------------------------------------------ the opening
+    "The leading design today is the surface code. Alexei Kitaev had the idea in 1997, and many others developed it.":
+        "如今领先的设计是表面码。阿列克谢·基塔耶夫在1997年有了这个想法，许多人又发展了它。<bookmark mark='a'/>数据量子比特坐在网格的角上。每个面测量自己四周各角的奇偶。蓝色的面抓比特翻转，紫色的面抓相位翻转，谁都只需要和近邻打交道。<bookmark mark='b'/>一次比特翻转点亮旁边的蓝色面。<bookmark mark='c'/>一串翻转只点亮两端，所以解码器去找能解释这些亮灯的最短的链。<bookmark mark='d'/>只有横穿整个网格的链才看不见。距离为五时，那需要五个错误，而任意两个都能纠正。",
+    # ------------------------------------------------------------------ the opening
+    "If quantum computers are more powerful, an experiment should show it.":
+        "如果量子计算机更强大，就该有实验证明。<bookmark mark='a'/>2011年，两个小组找到了一个好任务：抽样。它对量子硬件来说很自然，对其他一切据信都很难。<bookmark mark='b'/>2019年，谷歌的团队用五十三个量子比特，大约两百秒做到了。他们估计超级计算机要一万年。<bookmark mark='c'/>IBM 回应说，更好地利用磁盘，大约两天半就行。<bookmark mark='d'/>2020年，中国的一个团队报告了用光实现的版本。<bookmark mark='e'/>到2022年，更好的方法已经在普通机器上模拟了2019年的任务。比赛还在继续。",
+    # ------------------------------------------------------------------ the opening
+    "So, the timetable. It's an NP-complete problem. Can a quantum computer solve those fast? Nobody knows, but the evidence says no.":
+        "那么，课表呢？那是个NP完全问题。量子计算机能快速解决这种问题吗？没人知道，但证据说不能。<bookmark mark='a'/>这是大多数研究者相信的图景，虽然都没有证明。因数分解既在BQP里也在NP里，人们不认为它是NP完全的。<bookmark mark='b'/>NP完全问题在外面。全部试一遍只能省下一个平方根：六万五千种赋值仍然要201轮 Grover。而当问题是个黑箱时，已经证明了NP不在BQP里。<bookmark mark='c'/>快速算法必须利用某种结构，就像 Shor 那样。<bookmark mark='d'/>BQP也可能伸到NP外面。2018年，拉兹和塔尔证明了可以，也是在黑箱的情形下。",
+    # ------------------------------------------------------------------ the opening
+    "What exactly can a quantum computer do quickly?":
+        "量子计算机到底能快速做什么？<bookmark mark='a'/>这类问题叫做BQP。对n位的输入，一个普通程序要在多项式时间内写出一个不太长的电路，最后测量一个量子比特。<bookmark mark='b'/>如果答案是是，它至少有三分之二的时候说是。如果是否，它最多有三分之一的时候说是。<bookmark mark='c'/>三分之一、三分之二不要紧。反复运行，取多数，误差就指数级下降。<bookmark mark='d'/>普通计算机靠抛硬币能快速做到的，也都在里面。托福利门负责逻辑，新量子比特上的阿达马门就是一枚公平的硬币。",
+    # ------------------------------------------------------------------ the opening
+    "Could a cleverer algorithm beat root N? No.":
+        "更聪明的算法能胜过根号N吗？不能。<bookmark mark='a'/>把每次运行和一次什么也不标记的运行相比。一次查询最多把两者推开：你此刻放在被标记项上的振幅的两倍。<bookmark mark='b'/>现在对所有N项加起来。这些振幅的平方总和是一，所以振幅总和最多是根号N。T次查询，把所有运行一共推开最多二T根号N。<bookmark mark='c'/>但要说出是哪一项，N次运行里的每一次都得和空白的那次隔开固定的距离。<bookmark mark='d'/>所以T至少是某个常数乘根号N。这是1997年证明的。<bookmark mark='e'/>逐个试n位密钥，从二的n次方降到二的二分之n次方。那仍然是指数级。",
+    # ------------------------------------------------------------------ the opening
+    "So how does a quantum computer find the rhythm?":
+        "那么量子计算机怎样找到节奏？<bookmark mark='a'/>乘以a再模N可以撤销，所以它是一个酉算子U。从一开始，它绕着一圈走：一、七、四、十三，再回来。<bookmark mark='b'/>把一个状态铺在这一圈上，每走一步让相位多转 s/r 圈。<bookmark mark='c'/>U把一切往前挪一步，这个扭转就提到了前面。所以它是特征向量，相位是 s/r。<bookmark mark='d'/>把r个全加起来，扭转处处抵消，只剩下一。所以普普通通的状态一，就是它们全体的等量混合。<bookmark mark='e'/>相位估计于是给出 s/r，s是随机的。几乎所有的工作，大约n立方个门，都花在这个乘法上。",
+    # ------------------------------------------------------------------ the opening
+    "Now run the Fourier transform backwards.":
+        "现在把傅里叶变换倒着做一遍。<bookmark mark='a'/>结果m的振幅是T个相位的平均，每一个都比前一个多转一点。<bookmark mark='b'/>把它们画成首尾相接的箭头。对最接近真相的那个m，它们转得很慢，几乎排成一线，伸得很远。再过去一个结果，它们就卷成一圈，大部分抵消了。<bookmark mark='c'/>这是个几何级数，所以和可以写出来。<bookmark mark='d'/>对最近的m，剩下的角度最多半步，这时它的概率至少是四除以 pi 平方：大约百分之四十。通常远不止，而如果 theta 正好合上，就是必然。",
+    # ------------------------------------------------------------------ the opening
+    "One qubit tells you only a bit or two about theta. So ask more of them.":
+        "一个量子比特只能告诉你 theta 的一两位。那就多问几个。<bookmark mark='a'/>第一个让U作用一次，下一个两次，然后四次，这样一直翻倍。<bookmark mark='b'/>每个得到那么多倍的 theta，整圈去掉。theta 是0.3时，就是十分之三、十分之六、十分之二、四、八，又是六。<bookmark mark='c'/>翻倍会移动二进制小数点，所以每个量子比特装着 theta 从更后一位开始的那些位。<bookmark mark='d'/>把它们乘起来，正好就是傅里叶变换里的那个乘积。如果 theta 是m除以二的t次方，这些量子比特装的就是m的傅里叶变换。",
+    # ------------------------------------------------------------------ the opening
+    "Here's why it's so cheap.":
+        "为什么这么便宜？<bookmark mark='a'/>把输出的编号k写成二进制，每个相位就分成一个个因子，k的每一位一个。<bookmark mark='b'/>对所有比特串求乘积的和，就是和的乘积。<bookmark mark='c'/>所以一个基态变成了n个各自独立的量子比特，每个都是零和一的等量混合，带着自己的相位。<bookmark mark='d'/>整圈什么也不改变。所以第l个量子比特只感受到j的最后l位，读成一圈的几分之几。<bookmark mark='e'/>三个量子比特上j等于五时，就是半圈、四分之一圈、八分之五圈。没有任何纠缠。每个只要一个阿达马门和几次小旋转。",
+    # ------------------------------------------------------------------ the opening
+    "Simon's circuit has two groups of qubits.":
+        "西蒙的电路有两组量子比特。<bookmark mark='a'/>把第一组铺开到每个输入，让一次查询把f(x)写进第二组。<bookmark mark='b'/>假设第二组现在读出某个值。恰好有两个输入给出这个值：某个x，以及加上s之后的x。所以第一组里只剩下这两个。<bookmark mark='c'/>再做一次阿达马。每个输出y有两条路可以到达，y点乘s为零时符号一致，为一时符号相反。<bookmark mark='d'/>所以凡是y点乘s等于一的，都抵消了。<bookmark mark='e'/>剩下的出现机会都相等。运行一次，就得到一个s必须满足的随机方程。",
+    # ------------------------------------------------------------------ the opening
+    "That's the recipe for everything to come.":
+        "这就是后面一切的配方。<bookmark mark='a'/>铺开到每个输入。把每个答案标在相位里。再把它们合起来，让错的互相抵消。<bookmark mark='b'/>人们说量子计算机同时试遍所有答案。可第二步之后马上去看，你得到的只是一个随机输入和它的值，和一次普通查询一样。好处全在第三步。<bookmark mark='c'/>而且这个例子要老实说清楚。它胜过的只是那些必须有把握的人。随机试k个输入，平衡函数骗过你的概率最多是二的一减k次方。试十个，几乎就不会错。要胜过随机本身，需要更难的问题，丹尼尔·西蒙找到了一个。",
+    # ------------------------------------------------------------------ the opening
+    "In 1992 Deutsch and Richard Jozsa did it with n bits. Somebody promises that the function is either constant, or zero on exactly half its inputs, which is called balanced.":
+        "1992年，多伊奇和理查德·乔萨把它做到了n个比特。有人保证，这个函数要么是常数，要么恰好在一半输入上为零，这叫平衡。<bookmark mark='a'/>四个量子比特上的阿达马门给出十六个相等的振幅。<bookmark mark='b'/>预言机给每个盖上符号，再用阿达马门把它们合起来。如果函数是常数，所有符号一致，一切都堆在零零零零上。<bookmark mark='c'/>如果是平衡的，符号在那里正好抵消，全都落到别处。<bookmark mark='d'/>为什么？落在全零上的是这些符号的平均。常数时是正一或负一，平衡时是零。<bookmark mark='e'/>所以查询一次就有定论。一个必须有把握的普通程序，可能要九次。",
+    # ------------------------------------------------------------------ the opening
+    "First we need the function as a gate.":
+        "首先要把函数做成一个门。<bookmark mark='a'/>预言机拿到x和y，x不动，f(x)是一就翻转y。所以它可以撤销，也能由任何普通电路搭出来。<bookmark mark='b'/>现在给第二根线送入减态。<bookmark mark='c'/>如果f(x)是零，什么也不翻。如果是一，减态的两半互换位置，那就是同一个状态前面多个负号。<bookmark mark='d'/>不管哪种，第二根线出来时和进去时一样，而符号落在了输入上。答案被踢回到相位里。对单个输入，没人看得见这个符号。但在叠加里，有的有，有的没有，于是它们发生干涉。",
+    # ------------------------------------------------------------------ the opening
+    "Every result here comes from a simulator of about a hundred lines.":
+        "这里的每个结果都来自一个大约一百行的模拟器。<bookmark mark='a'/>它把二的n次方个振幅全放在一个数组里。要施加一个门，它把数组看成一个立方体，每个量子比特一根轴，把这个门的轴移到最前面，乘上小矩阵，再移回去。<bookmark mark='b'/>单量子比特的门把振幅两两混合，每一对只在那个量子比特的那一位上不同。<bookmark mark='c'/>在第一个量子比特上，一对相隔四个。和快速傅里叶变换是同一个图样。<bookmark mark='d'/>而且每个门都要走遍所有振幅，每个十六字节，对每个却只做一点点事。所以处理器大部分时间在等内存。",
+    # ------------------------------------------------------------------ the opening
+    "Can two fixed buttons, H and T, get close to every turn?":
+        "两个固定的按钮，H和T，能接近每一种转动吗？<bookmark mark='a'/>按T、H、T、H的顺序按下去。<bookmark mark='b'/>HTH是绕x转八分之一圈，T是绕z转八分之一圈。<bookmark mark='c'/>合起来是一次转动，它的角度无论转多少圈都凑不成整圈。<bookmark mark='d'/>所以反复做，永远回不到起点。这些点填满一整个圆环，想多密就多密。H给出第二根轴，有了两根，就能接近任何转动。<bookmark mark='e'/>关键在T。只有H、S和CNOT，普通计算机也跟得上。这就是戈特斯曼–尼尔定理。",
+    # ------------------------------------------------------------------ the opening
+    "Agreeing on random bits is easy. Toss a coin beforehand. This game needs more.":
+        "在随机比特上达成一致很容易：事先抛个硬币就行。这个游戏要难一些。<bookmark mark='a'/>裁判给 Alice 一个随机比特x，给 Bob 另一个y，两人不能交谈。各自回答一个比特。他们必须一致，除非两个问题都是一，那时就必须不同。<bookmark mark='b'/>没有量子帮忙，每个人只能给每个问题定好一个答案。<bookmark mark='c'/>把四个条件加起来。左边每个答案出现两次，抵消了。右边剩下一个一。所以最多只能满足三个。<bookmark mark='d'/>这样玩，谁也赢不了超过四分之三，我们搜遍了十六种策略，证实了这一点。",
+    # ------------------------------------------------------------------ the opening
+    "How many numbers does a qubit need?":
+        "一个量子比特需要几个数？<bookmark mark='a'/>alpha 和 beta 是复数，所以是四个实数。它们遵守一条规则，剩下三个。<bookmark mark='b'/>把整个状态转过同一个相位，任何测量都看不出来。那就去掉它。要紧的是两个振幅之间的相位：phi。<bookmark mark='c'/>又因为大小的平方加起来是一，它们就是同一个角的余弦和正弦。我们叫它二分之 theta。<bookmark mark='d'/>两个角：球面上的一个点。<bookmark mark='e'/>加态和减态都是五五开。它们只差一个符号，问零还是一，是看不出来的。可它们是两个状态能有的最大不同。一个门就能把前者变成零，把后者变成一。",
+    # ------------------------------------------------------------------ the opening
+    "Now write such a gate as a matrix.":
+        "现在把这样的门写成矩阵。<bookmark mark='a'/>托福利门每行每列恰好有一个一。它只是把状态洗牌。<bookmark mark='b'/>非门是这类里最小的。<bookmark mark='c'/>洗牌正好就是由零和一组成的酉矩阵。允许任何酉矩阵，比如这一个，你仍然可以撤销它。但它不再是洗牌，而是旋转。<bookmark mark='d'/>这一步是在八十年代初迈出的。1980年，保罗·贝尼奥夫把图灵机描述成一个量子系统。1982年，费曼提议用量子部件造计算机。1985年，大卫·多伊奇定义了通用量子计算机。",
+    # ------------------------------------------------------------------ the opening
+    "In 1961 Rolf Landauer, at IBM, put a number on it.":
+        "1961年，IBM 的罗尔夫·兰道尔给它算出了一个数。<bookmark mark='a'/>擦除一个比特，让内存从两种可能的状态变成一种。<bookmark mark='b'/>所以它的熵下降了，降了玻尔兹曼常数乘以二的对数。<bookmark mark='c'/>但总量不能下降。至少这么多必须以热的形式跑到周围去：kT log 2。<bookmark mark='d'/>在室温，三百开尔文，<bookmark mark='e'/>这大约是三乘十的负二十一次方焦耳，也就是千分之十八电子伏。<bookmark mark='f'/>每秒擦除一百亿亿次，大约要三毫瓦。真正的晶体管花的多得多。2012年，里昂的一个团队用激光托住一颗玻璃珠，把它量了出来。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody takes your diary. It has a good lock, so they can't read a word.":
+        "有人拿走了你的日记。锁很牢，他一个字也读不到。<bookmark mark='a'/>他也不去试。他把日记放上架子，等着有人发明钥匙的那一天。<bookmark mark='b'/>可能要十年，也可能三十年。他有的是时间。<bookmark mark='c'/>如果到那时你写的东西还要紧，你现在就需要一把更好的锁。这就是还没造出来的机器带来的麻烦。",
+    # ------------------------------------------------------------------ the opening
+    "You shout across a noisy room: bread! To be safe you shout it three times. Bread, bed, bread.":
+        "在吵闹的房间另一头，你喊：面包！为了保险，你喊了三遍。面包，钱包，面包。<bookmark mark='a'/>二比一，朋友买了面包。<bookmark mark='b'/>消息就是这样保护的：多说几遍。<bookmark mark='c'/>可这里有一条消息，谁也不能复制，而且一有人看它就会变。既不能重复，又不能检查，怎样保住它？",
+    # ------------------------------------------------------------------ the opening
+    "Your school needs a timetable with no clashes: every teacher, every room, every class. People have been fighting over it since August.":
+        "学校要排一张没有冲突的课表：每位老师，每间教室，每个班。大家从八月吵到现在。<bookmark mark='a'/>后来有人读到，量子计算机会同时试遍所有答案。那为什么不问问它？<bookmark mark='b'/>这是关于这种机器最出名的一句话，<bookmark mark='c'/>要是真的，这一章就会非常短。",
+    # ------------------------------------------------------------------ the opening
+    "In an old phone book, finding a name takes seconds. Now do it the other way round. You have a number, and you want to know whose it is.":
+        "在老式电话簿里找一个名字，几秒钟就够。现在反过来。你有一个号码，想知道是谁的。<bookmark mark='a'/>电话簿按名字排，一点忙也帮不上。你只能从头读起。一百万条，平均要读五十万条左右。<bookmark mark='b'/>再聪明也没用。<bookmark mark='c'/>量子计算机大约要八百步。为什么是八百，而不是一？",
+    # ------------------------------------------------------------------ the opening
+    "It's Monday. What day will it be in a hundred days? You don't count them off.":
+        "今天星期一。一百天后是星期几？你不会一天天去数。<bookmark mark='a'/>星期每七天重复一次，所以把七的倍数都扔掉。剩下两天，是星期三。<bookmark mark='b'/>知道了节奏，问题就容易了。<bookmark mark='c'/>守护你银行卡的那些数字也有节奏，谁找到它，谁就能打开锁。只是它太长了，谁也数不完。",
+    # ------------------------------------------------------------------ the opening
+    "Your watch runs a little fast. How much? After one day you can't see any difference.":
+        "你的手表走得有点快。快多少？过一天，你看不出任何差别。<bookmark mark='a'/>那就先别看。等上一百天，再和收音机对一对。<bookmark mark='b'/>快了五分钟。除以一百，你的表每天快三秒。<bookmark mark='c'/>你量出了一个小得看不见的东西，办法是让它一点点攒起来。对原子里的一个角度，也能这样做吗？",
+    # ------------------------------------------------------------------ the opening
+    "Somebody plays a chord, and a good musician names the notes: C, E and G.":
+        "有人弹了个和弦，好的音乐家能说出是哪些音：C、E、G。<bookmark mark='a'/>传到耳朵里的只是一条抖动的线，三个音混在一起。把它们分开，是计算机能做的最有用的事之一。<bookmark mark='b'/>录音越长，花的时间越多。<bookmark mark='c'/>量子计算机几乎不用几步就能做到。但有个麻烦：它只会告诉你一个音。",
+    # ------------------------------------------------------------------ the opening
+    "A friend writes down four digits, each a nought or a one, and you may ask only yes-or-no questions. How many do you need?":
+        "朋友写下四个数字，每个是零或一，你只能问是非题。要问几个？<bookmark mark='a'/>每个回答告诉你一件事，而要弄清的有四件。<bookmark mark='b'/>所以不管你多聪明，都得问四个。这谁都看得出来。<bookmark mark='c'/>量子计算机只要一个。也不是耍花招的问题。而这还只是小的那一个。",
+    # ------------------------------------------------------------------ the opening
+    "Put on a pair of noise-cancelling headphones, and the roar of the aeroplane sinks away.":
+        "戴上一副降噪耳机，飞机的轰鸣就沉了下去。<bookmark mark='a'/>它不只是挡住声音，而是再加上一个声音。<bookmark mark='b'/>一个波往上，另一个就往下，合在一起几乎什么都不剩。<bookmark mark='c'/>概率做不到这一点。两个下雨的机会，加起来绝不会变成晴天。可如果概率来自波呢？",
+    # ------------------------------------------------------------------ the opening
+    "With tubs of red, yellow, blue, black and white, a painter can mix the green of a leaf or the pink of an evening sky.":
+        "有了红、黄、蓝、黑、白几桶颜料，画家就能调出树叶的绿、傍晚天空的粉。<bookmark mark='a'/>也许永远不会分毫不差，但想多接近就能多接近。<bookmark mark='b'/>量子计算机可以做任意大小的转动，多得没有尽头。没人能给每一个都造一个按钮。<bookmark mark='c'/>那么要几个按钮，才能随你所愿地接近其他所有的？",
+    # ------------------------------------------------------------------ the opening
+    "Somebody puts a pair of gloves into two boxes, one in each, and posts them to opposite ends of the world.":
+        "有人把一双手套分装进两个盒子，寄到世界的两头。<bookmark mark='a'/>你打开自己的那个，是左手的。就在这一刻，你知道另一只是右手的。<bookmark mark='b'/>这没什么奇怪。手套从一开始就定好了。<bookmark mark='c'/>两个量子比特看起来可以跟这双手套一模一样。将近三十年里，没人知道怎样分辨。后来，有人想出了一个测试。",
+    # ------------------------------------------------------------------ the opening
+    "Spin a coin on the table. Is it heads or tails? Neither, yet.":
+        "在桌上转一枚硬币。是正面还是反面？现在都不是。<bookmark mark='a'/>一巴掌拍下去，它就成了其中一个。<bookmark mark='b'/>人们常说量子比特就是这样，这话对了一半。<bookmark mark='c'/>转动的硬币只有它的机会大小。量子比特还多一样东西，一种方向。两个机会完全相同的量子比特，仍可以像左和右那样不同。",
+    # ------------------------------------------------------------------ the opening
+    "I'm thinking of two numbers, and they add up to ten. Which two are they?":
+        "我心里想了两个数，加起来是十。是哪两个？<bookmark mark='a'/>你没法知道。四和六，还是九和一：相加的时候，这个信息就丢了，再也找不回来。<bookmark mark='b'/>你的笔记本电脑每秒钟要做几十亿次这样的事。<bookmark mark='c'/>它放在腿上还会发热。这两件事，会不会有点关系？",
     # ------------------------------------------------------------------ s01_hook
     "In 1981 Richard Feynman gave a talk with a simple question:":
         "1981年，Richard Feynman 做了一次演讲，提出一个简单的问题：计算机能模拟物理吗？<bookmark mark='a'/>对经典物理，可以。但一个由量子粒子组成的系统，"
@@ -44,10 +224,7 @@ ZH = {
         "也就是不管它原来存的是什么都把它置为零，就抽出墙，把一个活塞推到中间，再把墙放回去。<bookmark mark='d'/>两种可能的状态变成了一种。物理学告诉我们，失去的不确定性不会凭空消失："
         "它最终以热的形式进入周围环境。",
     "In 1961 Rolf Landauer, at IBM, put a number on it. <bookmark":
-        "1961年，IBM 的罗尔夫·兰道尔给它定了一个数。<bookmark mark='a'/>擦除一个值未知的位，让存储器从两种可能的状态变成一种。<bookmark mark='b'/>它的熵减少了 Boltz"
-        "mann 常数乘以2的对数。<bookmark mark='c'/>热力学第二定律说，总熵不能减少，所以至少有这么多的熵必须由热带到周围环境中：至少是 k T 乘以2的对数。"
-        "<bookmark mark='d'/>在室温，也就是300开尔文下，<bookmark mark='e'/>每一位大约是3乘以10的负21次方焦耳，也就是千分之18电子伏特。"
-        "<bookmark mark='f'/>在这个极限下每秒擦除10亿亿次，大约要耗费3毫瓦。真实的晶体管每次开关耗费的远远超过这个数。2012年，里昂的一个团队用双势阱激光阱里的一颗玻璃珠测量到了它。",
+        "1961年，IBM 的罗尔夫·兰道尔给它算出了一个数。<bookmark mark='a'/>擦除一个位，让存储器从两种可能的状态变成一种。<bookmark mark='b'/>所以它的熵减少了，减少的是玻尔兹曼常数乘以2的对数。<bookmark mark='c'/>但总的熵不能减少。至少这么多，必须作为热散到周围去：k T 乘以2的对数。<bookmark mark='d'/>在室温，也就是三百开尔文下，<bookmark mark='e'/>这大约是3乘以10的负21次方焦耳，也就是千分之十八电子伏特。<bookmark mark='f'/>每秒擦除一百亿亿次，大约只要三毫瓦。真实的晶体管用得多得多。2012年，里昂的一个团队用激光托住的一颗玻璃珠测到了它。",
     "The way out is to compute without merging states. <bookmark":
         "出路是计算时不合并状态。<bookmark mark='a'/>托马索·托福利的门接受三位，只有在前两位都是一时才翻转第三位。<bookmark mark='b'/>它的表在八行中只动了两行，把它们交换："
         "它是一个置换，所以没有两个输入共享同一个输出，什么都没丢，连用两次就回到输入。<bookmark mark='c'/>爱德华·弗雷德金的门在第一位为一时交换第二位和第三位；它甚至保持一的个数不变，就像台球一样。"
@@ -71,10 +248,7 @@ ZH = {
         "<bookmark mark='c'/>转动箭头，概率就平滑地变化。<bookmark mark='d'/>但振幅也可以是负的，一般来说是复数。这根箭头给出的概率和第一根一样，却是一个不同的状态。概率只能相加；"
         "振幅却能相互抵消，而量子算法正是建立在这个差别之上。",
     "How many numbers does a qubit need? <bookmark mark='a'/>":
-        "一个量子比特需要多少个数？<bookmark mark='a'/>α 和 β 是复数，所以是四个实数，再加一个约束：剩下三个。<bookmark mark='b'/>把整个状态乘以一个相位，"
-        "任何测量都分辨不出差别，所以我们可以去掉这个整体相位。剩下的、有物理意义的，是两个振幅之间的相对相位 φ。<bookmark mark='c'/>又因为两者大小的平方之和为1，它们就是同一个角的余弦和正弦，"
-        "我们把这个角叫作 θ 除以2。<bookmark mark='d'/>两个角：球面上的一个点。<bookmark mark='e'/>在零对一的测量里，相对相位是看不见的。加态和减态都给出各一半的概率，"
-        "只差一个符号。然而两者的差别已经大到两个状态所能达到的极限：在下一章里，一个门会把前者变成零，把后者变成一。",
+        "一个量子比特需要几个数？<bookmark mark='a'/>α 和 β 是复数，所以是四个实数。它们要守一条规则，于是剩下三个。<bookmark mark='b'/>把整个状态转过同一个相位，任何测量都看不出来，所以可以去掉。要紧的是两个振幅之间的相位：φ。<bookmark mark='c'/>又因为大小的平方加起来是一，它们就是同一个角的余弦和正弦。我们把这个角叫作二分之 θ。<bookmark mark='d'/>两个角：球面上的一个点。<bookmark mark='e'/>加态和减态都给出一半对一半的机会。它们只差一个符号，问零还是一，是看不出来的。可是它们的差别，已经是两个状态能有的最大差别。有一个门，会把前者变成零，把后者变成一。",
     "Felix Bloch's sphere draws every state of one qubit as a":
         "Felix Bloch 的球面，把一个量子比特的每一个状态画成球上的一个点。<bookmark mark='a'/>θ 是纬度：零位于北极，一位于南极。<bookmark mark='b'/>把箭头向下倾到赤道"
         "，就到了加态，一个等权叠加。<bookmark mark='c'/>φ 是经度，也就是相对相位。沿赤道走一圈，会经过加 i 态、减态和减 i 态，它们的概率都是各一半。"
@@ -160,10 +334,7 @@ ZH = {
         "rd。振幅也沿着路径相乘、在路径之间相加，但它们带着符号。通向一的一条路径带上了一个负号。<bookmark mark='c'/>所以通向一的两条路径相互抵消，通向零的两条路径相互加强：结果是零，而且是确定的。"
         "<bookmark mark='d'/>代数用两行说的是同一件事。这种抵消就是干涉，而随机化算法的概率只能相加，做不到这一点。",
     "First we need the function as a gate. <bookmark mark='a'/>":
-        "首先，我们需要把函数做成一个门。<bookmark mark='a'/>谕示把 x 和 y 映到 x 和 y 异或 f(x)。它是可逆的，而第一章的计算、复制、反计算，能从任何经典电路把它搭出来，不留下垃圾。"
-        "<bookmark mark='b'/>现在把目标量子比特置为减态。<bookmark mark='c'/>如果 f(x) 是零，什么都不翻转。如果 f(x) 是一，减态的两项交换位置，"
-        "这就等于同一个状态乘以负1。<bookmark mark='d'/>无论哪种情况，目标出来时都没有改变，而输入带上了一个符号：负1的 f(x) 次方。答案被反冲到了相位里。在单个基态上，符号是看不见的，"
-        "但在叠加态里，它是一个相对符号，而相对符号会干涉。",
+        "首先，要把函数做成一个门。<bookmark mark='a'/>谕示接收 x 和 y，保留 x，如果 f(x) 是一，就翻转 y。所以它可以撤销，而且任何普通电路都能做成这样。<bookmark mark='b'/>现在把减态送进第二根线。<bookmark mark='c'/>如果 f(x) 是零，什么都不翻。如果是一，减态的两半交换位置，那还是同一个状态，只是前面多了一个负号。<bookmark mark='d'/>不管怎样，第二根线出来时和进去时一样，符号落在了输入上。答案被反冲进了相位。只有一个输入时，没人看得见这个符号。但在叠加态里，有的带着它，有的没有，于是它们会干涉。",
     "David Deutsch's problem of 1985 is the first in which":
         "David Deutsch 1985年的问题，是干涉获胜的第一个问题。<bookmark mark='a'/>一个函数把一位映到一位。它的两个值相等吗？在经典计算里，你必须求值两次。"
         "<bookmark mark='b'/>把输入量子比特置于等权叠加，把目标置于减态。<bookmark mark='c'/>一次查询就把两个答案同时反冲进相位。提出第一个符号，剩下的部分在两个值一致时是加号，"
@@ -315,11 +486,7 @@ ZH = {
         "步骤做相位估计，就能读出 θ，而 N 乘以正弦平方 θ，不必找到解就能数出解的个数。这就是量子计数，出自 Brassard、Høyer 和 Tapp 1998年的工作，它还能告诉我们该运行多少轮。"
         "<bookmark mark='d'/>没有什么要求必须用 Hadamard。把它们换成任何一个以概率 p 成功的算法，大约根号 p 分之一轮，就能取代 p 分之一次重复。",
     "Could a cleverer algorithm beat root N? No. <bookmark":
-        "更聪明的算法能胜过根号 N 吗？不能。<bookmark mark='a'/>把每次运行与一个什么都不标记的谕示的运行作比较。一次查询至多能把两者推开的距离，是算法在那一刻放在 w 上的振幅的两倍。"
-        "<bookmark mark='b'/>对 w 的全部 N 种选择求和。这些振幅的平方总和为1，所以它们的和至多是根号 N，而 T 次查询总共至多能把所有运行推开2T 根号 N。"
-        "<bookmark mark='c'/>但要说出 w，N 次运行中的每一次，最终都必须与什么都不标记的运行相距一个固定的距离。<bookmark mark='d'/>所以 T 至少是一个常数乘以根号 N，"
-        "这是贝内特、Bernstein、Brassard 和 Vazirani 在1997年证明的。<bookmark mark='e'/>对 n 位密钥的暴力搜索，只从2的 n 次方降到2的二分之 n 次方："
-        "仍然是指数级的。",
+        "更聪明的算法能胜过根号 N 吗？不能。<bookmark mark='a'/>把每次运行，和一次什么都没标记的运行作比较。一次查询能把两者推开的距离，最多是那一刻你放在被标记项上的振幅的两倍。<bookmark mark='b'/>现在对全部 N 项加起来。这些振幅的平方和是一，所以振幅之和最多是根号 N。T 次查询，最多把所有的运行推开 2T 乘根号 N。<bookmark mark='c'/>可是要说出是哪一项，N 次运行中的每一次，最后都得和空白的那次相隔一段固定的距离。<bookmark mark='d'/>所以 T 至少是某个常数乘根号 N。这是1997年证明的。<bookmark mark='e'/>试遍所有 n 位密钥，从2的 n 次方降到2的二分之 n 次方。仍然是指数级的。",
     # ------------------------------------------------------------------ s12_bqp
     "Chapter eleven. What quantum computers cannot do. Where does":
         "第十一章：量子计算机做不到的事。BQP 在各个复杂性类中处于什么位置？",

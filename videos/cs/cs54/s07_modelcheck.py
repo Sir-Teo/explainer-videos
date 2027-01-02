@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import re
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, code_block, grid_table, load,
                                    mono, tag_box)
@@ -91,12 +95,28 @@ def unroll(depth: int):
 class Modelcheck(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.kripke_()
         self.trees()
         self.fixpoints()
         self.peterson()
         self.fairness()
         self.explosion()
+
+    def way_in(self):
+        with self.voiceover(
+            "A farmer must ferry a fox, a goose and some corn across a river, one at a time. Left alone, fox eats "
+            "goose, or goose eats corn. <bookmark mark='a'/> You can puzzle for an hour. <bookmark mark='b'/> Or "
+            "you can write down every way they can stand on the two banks. There are only sixteen. <bookmark "
+            "mark='c'/> Cross out the bad ones, draw lines between the rest, and the answer is a path."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('dog', 2.2), D.chicken() if 0 else B.pic('owl', 2.2) if 0 else D.sack(1.6), B.pic('river', 2.6), buff=0.8), r"one at a time, please"),
+                B.Panel(picture("brain + hourglass"), r"puzzle over it for an hour"),
+                B.Panel(pix.grid([[1, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 1]], side=0.7), r"sixteen ways to stand"),
+                B.Panel(picture("graph"), r"the answer is a path"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Model checking", r"Can a machine explore every behaviour?", lit=(1977, 1981, 2007), extra=((1977, r"Pnueli: \ temporal logic"),
@@ -263,13 +283,15 @@ class Modelcheck(WatchScene):
                              r"subformula costs one pass over states and transitions \ (Clarke, \ Emerson and Sistla, \ "
                              r"1986): \ linear time", 12.4, font_size=19, color=HEAD).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "CTL is checked backwards, over sets of states. <bookmark mark='a'/> E F q holds now, or one step later. "
-            "<bookmark mark='b'/> That is an equation in an unknown set, and E F q is its least solution. <bookmark "
-            "mark='c'/> Iterate: start with the q states, add every state with a successor in the set, and repeat. "
-            "The set grows backwards along the transitions. <bookmark mark='d'/> After four rounds nothing changes, "
-            "and the dead end never joins. <bookmark mark='e'/> E G is a greatest fixpoint, the rest follow by "
-            "duality, and the whole check takes time linear in the structure, as Clarke, Emerson and Sistla showed in"
-            " 1986."
+            
+            
+            "You check this backwards, with whole sets of states. <bookmark mark='a'/> Can we reach q? Yes, if "
+            "we're there now, or one step takes us somewhere that can. <bookmark mark='b'/> That's an equation "
+            "for a set, and we want its smallest solution. <bookmark mark='c'/> So start where q is true. Add "
+            "every state that can step into the set, and repeat. It grows backwards along the arrows. <bookmark "
+            "mark='d'/> After four rounds nothing changes, and the dead end never joins. <bookmark mark='e'/> The "
+            "other questions work the same way, and the time grows only in step with the structure's size. "
+            "Clarke, Emerson and Sistla showed that in 1986."
         ) as vo:
             self.play(FadeIn(head), FadeIn(K))
             vo.wait_until("a")

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -13,10 +16,26 @@ def forest_node(k, col=DATA):
 class UnionFind(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.forest()
         self.compression()
         self.measured()
         self.ackermann()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a small village, you want to know whether two people are related. <bookmark mark='a'/> Ask each "
+            "of them: who is the head of your family? If they give the same name, the answer is yes. <bookmark "
+            "mark='b'/> Then a wedding joins two families, and one head now answers to the other. <bookmark "
+            "mark='c'/> After a thousand weddings, how many people must you ask to reach the top?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 + p1 > ?"), r"are these two one family?"),
+                B.Panel(picture("p2 > crown"), r"ask who heads the family"),
+                B.Panel(B.row(D.house(1.8), B.pic('heart', 1.5), D.house(1.8), buff=0.5), r"a wedding joins two families"),
+                B.Panel(picture("p1 > p1 > p1 > crown"), r"how long is the chain now?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Union--find", r"How slowly can a function grow?", lit=(1975,), extra=((1964, r"Galler and Fischer"), (1975, r"Tarjan: \ inverse Ackermann")), part=PART, said="Chapter eleven. Union–find.")
@@ -42,14 +61,14 @@ class UnionFind(WatchScene):
         newe = Arrow(nodes[5].get_center(), nodes[1].get_center(), buff=0.28, stroke_width=2.4, color=LAM,
                      max_tip_length_to_length_ratio=0.08)
         with self.voiceover(
-            "Disjoint-set union tracks which items belong together. <bookmark mark='a'/> Each set is a "
-            "parent-pointer tree, with the root as representative. <bookmark mark='b'/> Find follows "
-            "parents to the root. <bookmark mark='c'/> Union links two distinct roots. <bookmark "
-            "mark='d'/> Union by rank attaches the smaller rank under the larger and increments rank only"
-            " when equal ranks merge. Without compression rank equals height; after compression it is an "
-            "upper bound, not necessarily the current height. A rank-r root represents at least two to "
-            "the r elements. <bookmark mark='e'/> Applications include Kruskal's spanning trees and "
-            "equivalence classes; richer type unification needs additional structure."
+            
+            "Union-find keeps track of which things belong together. <bookmark mark='a'/> Each group is a tree, "
+            "and everyone points to their parent. The root speaks for the group. <bookmark mark='b'/> To find "
+            "your group, follow the pointers up. <bookmark mark='c'/> To join two groups, point one root at the "
+            "other. <bookmark mark='d'/> Which one? Give each root a rank, and put the lower under the higher. "
+            "Only when they're equal does the rank go up by one. A root of rank r then has at least two to the r "
+            "members, so ranks stay small. <bookmark mark='e'/> It's used for spanning trees, for connected "
+            "pixels, and for working out types."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(n) for n in nodes.values()], Create(edges))
             for mk, p in zip("abcde", pts):
@@ -85,11 +104,10 @@ class UnionFind(WatchScene):
             label(r"one upward edge from these nonroots, \ until a union moves the root", font_size=22, color=YES),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "Path compression makes an extra pass. <bookmark mark='a'/> After following parents to the "
-            "root, point every visited node directly at that root. <bookmark mark='b'/> While the root "
-            "stays the same, another find from those nonroot nodes traverses one edge. Later unions can "
-            "move the root and add work again. Compression helps a sequence of operations; it does not "
-            "promise every future find costs one step."
+            
+            "And there's one more trick. <bookmark mark='a'/> Once you've climbed to the root, go back and point "
+            "everyone you passed straight at it. <bookmark mark='b'/> The next time, each of them is one step "
+            "away, until their root joins another group. It's a little extra work now that saves a lot later."
         ) as vo:
             self.play(FadeIn(head), FadeIn(before), Create(eb))
             vo.wait_until("a")
@@ -117,13 +135,12 @@ class UnionFind(WatchScene):
                   r"\ (Fredman and Saks, \ 1989)", font_size=22, color=YES),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
-            "Here is one seeded sequence: forty thousand random unions, followed by forty thousand finds "
-            "on twenty thousand elements. <bookmark mark='a'/> The table counts upward parent edges "
-            "during those finds. It excludes the second compression pass, stores, and the earlier unions."
-            " Both heuristics dramatically reduce that particular counter. <bookmark mark='b'/> With "
-            "initialization and the usual operation-count conventions, union by rank plus compression has"
-            " an amortized inverse-Ackermann bound. Matching lower bounds are model-dependent sequence "
-            "results, not a claim that every individual operation must take that long on every input."
+            
+            "Here are forty thousand random unions on twenty thousand things, and then forty thousand finds. "
+            "<bookmark mark='a'/> The table counts the steps up to the root. Each trick helps, and both together "
+            "help the most. <bookmark mark='b'/> With both, the average cost is almost constant. In theory it "
+            "does grow, as slowly as the strange function we'll meet next, and no method in this style can avoid "
+            "that."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -151,16 +168,16 @@ class UnionFind(WatchScene):
         note_ = label(r"$\log^*$ counts how often you take $\lg$ to reach 1: \ the simpler $O(m \log^* n)$ bound "
                       r"\ (Hopcroft and Ullman, \ 1973)", font_size=19, color=GREY_B).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Ackermann growth gives a useful scale comparison. <bookmark mark='a'/> Use exactly the "
-            "displayed recurrence; different texts define variants. <bookmark mark='b'/> Its small values"
-            " already jump from three to five to thirteen to sixty-five thousand five hundred and "
-            "thirty-three. <bookmark mark='c'/> The next displayed value is two to sixty-five thousand "
-            "five hundred and thirty-six, minus three. <bookmark mark='d'/> Formal union-find bounds may use a two-parameter inverse "
-            "and setup terms; those conventions differ by small constants, not by practical growth. A "
-            "worst-case sequence lower bound does not make every operation superconstant. <bookmark "
-            "mark='e'/> The iterated logarithm is a simpler comparison: the table counts base-two "
-            "logarithms needed to reach one. Neither this tiny table nor a finite timing experiment "
-            "proves the asymptotic theorem."
+            
+            "The cost of union-find depends on a number that hardly grows at all. It comes from a function that "
+            "grows absurdly fast. <bookmark mark='a'/> This is Ackermann's function. Each row repeats the row "
+            "before it. <bookmark mark='b'/> Read off a few values: three, five, thirteen, and then sixty-five "
+            "thousand five hundred and thirty-three. <bookmark mark='c'/> The next one is two to the power of "
+            "sixty-five thousand five hundred and thirty-six, minus three. It wouldn't fit on a page. <bookmark "
+            "mark='d'/> Now ask the question backwards: how far along do you have to go to reach n? For any n you "
+            "could ever meet, at most four. In practice that's a constant, though in theory it isn't quite. "
+            "<bookmark mark='e'/> The table shows a simpler cousin, the iterated logarithm. It counts how many "
+            "times you can take the log before you're down to one, and it's nearly as slow."
         ) as vo:
             self.play(FadeIn(head))
             for mk, s in zip("abcd", defs):

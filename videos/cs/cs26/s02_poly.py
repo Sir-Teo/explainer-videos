@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, sci)
 
@@ -29,8 +30,24 @@ def dur(s):
 class Polynomial(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.table()
         self.robust()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three friends want a photo in every possible order. There are six orders, so it takes a minute. "
+            "<bookmark mark='a'/> Two more friends join in, and now it's a hundred and twenty photos. <bookmark "
+            "mark='b'/> With ten friends, at ten seconds a photo, you'd be there for more than a year, day and "
+            "night. <bookmark mark='c'/> Some jobs just explode when they grow. Which ones don't?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("person*3"), r"six ways to stand"),
+                B.Panel(picture("person*5"), r"120 photos"),
+                B.Panel(picture("person*10 > calendar"), r"over a year of photos"),
+                B.Panel(picture("explosion"), r"which jobs explode?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"What counts as efficient", r"Why polynomial time?", lit=(1965,), extra=((1965, r"Edmonds; \ Cobham"),), part=PART, said="Chapter one. What counts as efficient.")
@@ -53,13 +70,14 @@ class Polynomial(WatchScene):
             label('at fixed step cost: $1{,}000\\times$ speed gives $\\sqrt{1000}\\approx31.6\\times$ size for $n^2$; about 10 more for $2^n$', font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Suppose a computer takes a microsecond per step. <bookmark mark='a'/> An algorithm taking n squared "
-            "steps handles a hundred items in ten milliseconds. N cubed takes a second. <bookmark mark='b'/> Two to "
-            "the n is fine at twenty and hopeless at sixty: thirty-six thousand years. At a hundred, it is "
-            "four times ten to the sixteen years. And n factorial at sixty is beyond any number of universes. "
-            "<bookmark mark='c'/> The universe is fourteen billion years old. <bookmark mark='d'/> Faster hardware "
-            "does not rescue exponential algorithms. A computer a thousand times faster lets an n squared algorithm "
-            "handle inputs thirty-one times larger, but a two to the n algorithm only ten items more."
+            
+            "Say a computer takes a millionth of a second per step. <bookmark mark='a'/> If a job needs n squared "
+            "steps, a hundred items take ten milliseconds. With n cubed, it's a second. <bookmark mark='b'/> Two "
+            "to the n is fine for twenty items. For sixty it's thirty-six thousand years, and for a hundred it's "
+            "four times ten to the sixteen years. N factorial is worse still. <bookmark mark='c'/> The universe "
+            "is only fourteen billion years old. <bookmark mark='d'/> A faster computer doesn't help much. Make "
+            "it a thousand times faster, and n squared handles inputs thirty-one times larger. Two to the n gets "
+            "you ten more items."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -75,7 +93,15 @@ class Polynomial(WatchScene):
 
     def robust(self):
         with self.voiceover(
-            "Polynomial time is a useful mathematical boundary. <bookmark mark='a'/> Edmonds's 1965 matching work helped establish this viewpoint. <bookmark mark='b'/> Cobham studied its independence from standard machine details. <bookmark mark='c'/> Deterministic multitape Turing machines and appropriately costed RAM models simulate one another with polynomial overhead. Unbounded integer arithmetic at unit cost would require a different analysis. <bookmark mark='d'/> Polynomially many calls to polynomial-time subroutines still take polynomial time, including the cost of writing their inputs. <bookmark mark='e'/> The extended Church-Turing thesis is a broader physical claim, commonly phrased using efficient probabilistic classical simulation. Quantum computation challenges that claim; it is not a theorem equating every model with P. <bookmark mark='f'/> Asymptotic membership also does not promise practical speed: large exponents and constants matter."
+            
+            "A problem counts as efficiently solvable if the steps grow like n, or n squared, or n to some fixed "
+            "power. That's polynomial time, and the class is called P. <bookmark mark='a'/> Jack Edmonds argued "
+            "for it in 1965. <bookmark mark='b'/> Alan Cobham noticed that the exact machine hardly matters. "
+            "<bookmark mark='c'/> One kind of computer can imitate another, and the cost is a polynomial too, as "
+            "long as we charge fairly for big numbers. <bookmark mark='d'/> And if a fast program calls other "
+            "fast programs, the whole thing stays fast. <bookmark mark='e'/> Could anything in nature do better? "
+            "Quantum computers may. That's a question about physics. <bookmark mark='f'/> And polynomial doesn't "
+            "always mean practical. N to the hundred is hopeless."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.plot((lambda x: 0.03 + 0.55 * x ** 2, YES), (lambda x: min(1.0, 0.03 * 2 ** (7.2 * x)), NO), w=7, h=3.2), r"a line between feasible and not", HEAD),

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (DATA, HEAD, NO, PART, YES, bit_row, grid_table, load, mono)
 
@@ -7,9 +10,26 @@ from videos.cs.cs29.common import (DATA, HEAD, NO, PART, YES, bit_row, grid_tabl
 class Perfect(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pad()
         self.theorem()
         self.twotime()
+
+    def way_in(self):
+        with self.voiceover(
+            "I'm thinking of a number from nought to nine. I add a secret number, picked by a fair spinner, and "
+            "tell you only the last digit. It's seven. <bookmark mark='a'/> So what was I thinking of? It could "
+            "be three, if the spinner said four. It could be nine, if the spinner said eight. <bookmark "
+            "mark='b'/> Every number fits, and they all fit equally well. <bookmark mark='c'/> You can think "
+            "about it for a thousand years. But what does a secret like that cost?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_("?","#5AC8FA",150),B.say_("+","#9CA3AF",100),B.pic("lock",2.0),B.say_("=","#9CA3AF",100),B.say_("7","#FFD166",150),buff=0.5), r"all you hear is seven"),
+                B.Panel(B.say_(r"$3+4 \qquad 9+8$","#4ADE80",130), r"both end in seven"),
+                B.Panel(pix.cells(tuple("0123456789"),color="#5AC8FA",lit=tuple(range(10)),side=0.95,size=54), r"every number fits"),
+                B.Panel(picture("lock > coin*3"), r"what does it cost?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Perfect secrecy", r"Can a cipher be unbreakable?", lit=(1917, 1943, 1949), extra=((1917, r"Vernam's tape"), (1943, r"VENONA begins")), part=PART, said="Chapter four. Perfect secrecy.")
@@ -44,15 +64,16 @@ class Perfect(WatchScene):
                   color=DATA),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Is there a cipher no amount of cleverness can break? <bookmark mark='a'/> In 1917 Gilbert Vernam, at "
-            "AT and T, combined each bit of a teleprinter message with a bit of a random key tape: exclusive or. "
-            "Here is HI, sixteen bits, a key, and the ciphertext. Use the key once, and never again. <bookmark "
-            "mark='b'/> In 1949 Shannon made secrecy precise. A cipher is perfectly secret if seeing the ciphertext "
-            "does not change the probability of any message: what an attacker believes afterwards is what they "
-            "believed before. <bookmark mark='c'/> The pad meets it. For two bits, look at the table: each row, one "
-            "message, contains every ciphertext exactly once. So any ciphertext comes from any message under exactly "
-            "one key, and with a uniform key every ciphertext is equally likely whatever the message was. <bookmark "
-            "mark='d'/> Not hard to break: impossible. No computer, no amount of time, no quantum machine helps."
+            
+            "Here's that guessing game, done with bits. <bookmark mark='a'/> In 1917 Gilbert Vernam, at AT and T, "
+            "mixed every bit of a message with one bit from a random tape. Zero leaves it alone, one flips it. "
+            "This is HI, sixteen bits, then the key, and what you'd send. Use the key once, and never again. "
+            "<bookmark mark='b'/> In 1949 Shannon said exactly what perfect secrecy means. After seeing the "
+            "ciphertext, you know no more about the message than you did before. <bookmark mark='c'/> And this "
+            "does it. Look at the table for two bits. Every row, one message, contains every possible ciphertext "
+            "exactly once. So whatever you see, it could have come from any message, and equally easily. "
+            "<bookmark mark='d'/> It isn't hard to break. It's impossible. More time won't help, and nor will a "
+            "quantum computer."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rows[0]), FadeIn(tags[0]))
             vo.wait_until("a")
@@ -93,14 +114,14 @@ class Perfect(WatchScene):
             label(r"moving that key securely is the original problem again", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Shannon also proved the catch, and the proof is three lines. <bookmark mark='a'/> Take any ciphertext, "
-            "and decrypt it under every possible key. You get at most one message per key. <bookmark mark='b'/> If "
-            "there are fewer keys than messages, some message is missing from that list: given this ciphertext, its "
-            "probability is zero. <bookmark mark='c'/> But before the ciphertext arrived, it was possible. Seeing "
-            "the ciphertext changed what the attacker believes, so the cipher is not perfectly secret. <bookmark "
-            "mark='d'/> Perfect secrecy needs at least as many keys as messages, so a key as long as everything you "
-            "will ever send. <bookmark mark='e'/> And that key must reach the other side in secret. If you have a "
-            "secure way to send a key that long, you could have sent the message instead."
+            
+            "Then Shannon worked out the price, in three lines. <bookmark mark='a'/> Take a ciphertext, and "
+            "decrypt it with every possible key. Each key gives you at most one message. <bookmark mark='b'/> If "
+            "there are fewer keys than messages, some message never turns up. So it can't be that one. <bookmark "
+            "mark='c'/> But a moment ago it could have been. You've learned something, and the secret wasn't "
+            "perfect. <bookmark mark='d'/> So you need at least as many keys as messages. That means a key as "
+            "long as everything you'll ever send. <bookmark mark='e'/> And you have to get that key to your "
+            "friend in secret. If you can do that, why not send the message that way?"
         ) as vo:
             self.play(FadeIn(head), FadeIn(cnode), FadeIn(ctext), FadeIn(keys), FadeIn(msgs))
             vo.wait_until("a")
@@ -154,16 +175,16 @@ class Perfect(WatchScene):
                   font_size=21, color=NO),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "And the pad must be used once. <bookmark mark='a'/> Encrypt two messages with the same key, and an "
-            "eavesdropper who XORs the two ciphertexts gets the XOR of the two messages: the key cancels out. "
-            "<bookmark mark='b'/> That is not yet either message, but English is redundant. Guess a common word, "
-            "space T H E space, at some position in one message; XOR it in, and you read what the other message "
-            "says there. Slide it along. <bookmark mark='c'/> At three offsets the result is English: code, under, "
-            "and bridge. Each hit reveals a piece of both messages, and each piece suggests the next guess. "
-            "<bookmark mark='d'/> This happened. In 1942 a Soviet factory under wartime pressure printed some pad "
-            "pages twice. American codebreakers in the VENONA project noticed, and over the following decades read "
-            "parts of about three thousand messages, exposing atomic spies. <bookmark mark='e'/> The pad's perfection "
-            "has three conditions, and every one is fragile: random, secret, once."
+            
+            "And you really can use it only once. <bookmark mark='a'/> Hide two messages with the same key, and "
+            "mix the two results. The key cancels, and what's left is one message mixed with the other. <bookmark "
+            "mark='b'/> You can't read that yet. But guess a common word, like THE with a space on each side, and "
+            "slide it along. Where your guess is right, you can read the other message. <bookmark mark='c'/> In "
+            "three places we get English: code, under, and bridge. Every find gives you a bit more of both, and "
+            "the next guess is easier. <bookmark mark='d'/> It happened. In 1942 a Soviet factory in a hurry "
+            "printed some pages of key twice. American codebreakers noticed. Over decades, in a project called "
+            "VENONA, they read parts of about three thousand messages and exposed atomic spies. <bookmark "
+            "mark='e'/> So the key has to be random, secret, and used once. Slip on any of them, and you've lost."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rows), FadeIn(t1), FadeIn(t2))
             vo.wait_until("a")

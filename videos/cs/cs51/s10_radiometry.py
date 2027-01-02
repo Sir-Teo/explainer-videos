@@ -4,6 +4,9 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -34,11 +37,27 @@ def lobe_points(O, fn, scale, n=91):
 class Radiometry(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.solid_angle()
         self.radiance()
         self.brdf()
         self.microfacets()
         self.furnace()
+
+    def way_in(self):
+        with self.voiceover(
+            "Which is brighter: coal in the sun, or white paper in a dim room? <bookmark mark='a'/> Most people "
+            "say the paper. Measure it, and it's the coal, by a long way. <bookmark mark='b'/> Black and white "
+            "only tell you what share of the light comes back. <bookmark mark='c'/> To paint light with numbers, "
+            "we have to say how much arrives, how much leaves, and which way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(Polygon([-1.2, -0.8, 0], [1.1, -0.9, 0], [1.4, 0.3, 0], [0.3, 1.0, 0], [-1.0, 0.6, 0], color='#3A4454', fill_opacity=1), B.say_(r'vs'), D.newspaper(2.4) if 0 else B.pic('two_docs', 2.4), buff=0.9), r"coal in the sun, or paper indoors?"),
+                B.Panel(picture("sun > crown"), r"the coal wins"),
+                B.Panel(picture("sun <> eye"), r"how much comes back?"),
+                B.Panel(picture("compass + gauge_face"), r"how much, and which way?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Radiometry and BRDFs", r"How much light leaves a point, \ in one direction?", lit=(1977, 1982, 2007), extra=((1977, r"Nicodemus et al.: \ the BRDF"),
@@ -313,14 +332,15 @@ class Radiometry(WatchScene):
         blk.to_edge(RIGHT, buff=0.35).set_y(0.0)
         rr = label(r"rougher $\rightarrow$", font_size=19, color=HEAD).move_to([-4.0, 2.6, 0])
         with self.voiceover(
-            "Glossy surfaces are rough at a scale far below a pixel. <bookmark mark='a'/> In 1982 Robert Cook and "
-            "Kenneth Torrance modelled them as tiny mirrors, microfacets, tilted at random. <bookmark mark='b'/> A "
-            "facet sends light from one direction to the other only if its normal is the half vector between them. "
-            "<bookmark mark='c'/> So the BRDF is D, the density of facets facing the half vector; times G, the "
-            "fraction not hidden or shadowed by their neighbours; times F, the Fresnel reflectance of chapter seven;"
-            " over four cosines from the change of variables. <bookmark mark='d'/> The GGX distribution, brought to "
-            "graphics by Bruce Walter and colleagues in 2007, has one parameter, the roughness alpha. <bookmark "
-            "mark='e'/> Turn it up and the facets spread: the highlight widens and dims."
+            
+            "Shiny surfaces are rough too, at a scale far too small to see. <bookmark mark='a'/> In 1982 Cook and "
+            "Torrance treated them as thousands of tiny mirrors, tilted at random. They're called microfacets. "
+            "<bookmark mark='b'/> A tiny mirror sends light your way only if it faces exactly halfway between the "
+            "light and you. <bookmark mark='c'/> So multiply three things. D: how many face that way. G: how many "
+            "aren't hidden by their neighbours. F: how much a mirror like that reflects. Then divide by four "
+            "cosines. <bookmark mark='d'/> One popular choice for D is called GGX, and it has a single knob, the "
+            "roughness alpha. <bookmark mark='e'/> Turn it up and the mirrors spread, so the highlight grows "
+            "wider and dimmer."
         ) as vo:
             self.play(FadeIn(head), FadeIn(surf), FadeIn(ill))
             vo.wait_until("a")
@@ -396,15 +416,16 @@ class Radiometry(WatchScene):
                           r"facets more than once is left out of the model", 5.2, font_size=18, color=KERN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(tblk, DOWN, buff=0.35).align_to(tblk, LEFT)
         with self.voiceover(
-            "Every physical BRDF obeys two rules, and our instruments check both. <bookmark mark='a'/> Reciprocity: "
-            "swapping the two directions gives the same value. On ten thousand random pairs our four models agree to"
-            " rounding. <bookmark mark='b'/> Energy conservation: lit equally from every direction, in a white "
-            "furnace, a surface must return at most one. <bookmark mark='c'/> Lambert returns exactly one. "
-            "Normalized Phong returns one head-on, and less at grazing angles, where its lobe dips below the "
-            "horizon. <bookmark mark='d'/> The usual Blinn-Phong normalization is only approximate: at exponent ten "
-            "it creates energy, one point nought seven five. <bookmark mark='e'/> GGX keeps nearly everything when "
-            "smooth, but at roughness one it loses more than two thirds head-on, because the model leaves out light "
-            "that bounces between facets more than once."
+            
+            "Any real material obeys two rules, and we checked both. <bookmark mark='a'/> Swap the light and the "
+            "eye, and you must get the same value. On ten thousand random pairs, our four models agree to "
+            "rounding. <bookmark mark='b'/> And nothing may give back more light than it gets. Put it in a room "
+            "that glows equally everywhere, a white furnace, and it must return at most one. <bookmark mark='c'/> "
+            "A matte surface returns exactly one. Phong, done properly, returns one head-on, and less at a slant, "
+            "where its lobe dips below the horizon. <bookmark mark='d'/> Blinn's usual formula is only "
+            "approximate. At exponent ten it creates light: one point nought seven five. <bookmark mark='e'/> GGX "
+            "keeps nearly everything when smooth, but at full roughness it loses more than two thirds head-on, "
+            "because it forgets light that bounces between the tiny mirrors."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

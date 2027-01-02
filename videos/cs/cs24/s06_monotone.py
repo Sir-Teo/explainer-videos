@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, cells_row, load, mono)
 
@@ -7,9 +9,26 @@ from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, cells_r
 class Monotone(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.window()
         self.substring()
         self.stacks()
+
+    def way_in(self):
+        with self.voiceover(
+            "A coach always sends out the strongest player on the bench, and players leave as they grow too old. "
+            "<bookmark mark='a'/> Today a newcomer arrives who's younger and stronger than two of the others. "
+            "<bookmark mark='b'/> Those two can hand in their shirts. Whenever they might have been picked, the "
+            "newcomer will be there, and will be better. <bookmark mark='c'/> The coach can forget about them for "
+            "good."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("jersey + jersey + jersey"), r"the strongest one plays"),
+                B.Panel(picture("star > jersey"), r"younger, and stronger"),
+                B.Panel(picture("!jersey"), r"never picked again"),
+                B.Panel(picture("wheelie_bin"), r"safe to forget"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Two pointers and monotonic stacks", r"How can a nested loop run in linear time?", lit=(1977,), extra=((1977, r"Knuth--Morris--Pratt's amortization"),), part=PART, said="Chapter five. Two pointers, and monotonic stacks.")
@@ -47,14 +66,15 @@ class Monotone(WatchScene):
                   font_size=21, color=WHITE),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            'Slide a window of four along an array and report each maximum. Checking every element separately '
-            "costs n times k. <bookmark mark='a'/> Maintain a deque of indices with strictly decreasing values. "
-            'When a new value arrives, remove smaller or equal values from the back: the newer equal value '
-            "expires later. The diagram displays their values for readability. <bookmark mark='b'/> Remove an "
-            "expired index from the front; the surviving front supplies the maximum. <bookmark mark='c'/> Each "
-            "index enters once and leaves at most once, which proves linear total work. <bookmark mark='d'/> "
-            'This amortized argument counts all iterations of the inner loop across the complete input. It does '
-            'not assume the deque has constant length.'
+            
+            "A window four wide slides along a row of numbers, and at each stop we want the largest inside. "
+            "Looking at all four every time is n times k work. <bookmark mark='a'/> Instead, keep a short list of "
+            "candidates. When a new number arrives, cross off every smaller or equal one at the back of the list. "
+            "The newcomer beats them, and will stay longer. <bookmark mark='b'/> When the window moves past the "
+            "front candidate, drop it. Whoever is at the front now is the largest. <bookmark mark='c'/> Each "
+            "number joins the list once and leaves at most once, so the whole job is linear. <bookmark mark='d'/> "
+            "One step may cross off several numbers, but they can't be crossed off twice. That's the same "
+            "argument we'd use for any window whose two ends only move forward."
         ) as vo:
             self.play(FadeIn(head), FadeIn(row), FadeIn(dql), FadeIn(outl))
             self.play(Create(win), FadeIn(dq))
@@ -106,14 +126,13 @@ class Monotone(WatchScene):
             label('budget-sum windows require nonnegative values; \\\\ other window problems need their own monotonicity invariant', font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.22).next_to(cells, DOWN, buff=0.8)
         with self.voiceover(
-            "The window need not have a fixed width. <bookmark mark='a'/> Find the longest substring without "
-            'repeated letters. Move the right end forward; if its new letter is already present, move the left '
-            "end just beyond the previous occurrence, never backwards. <bookmark mark='b'/> A last-position "
-            "table makes the illustrated fixed-alphabet updates constant time. <bookmark mark='c'/> Both "
-            "endpoints advance at most n times, giving linear total work. <bookmark mark='d'/> Similar windows "
-            'solve other problems only when their feasibility has the required monotonicity. In particular, the '
-            'usual budget-sum window requires nonnegative values. Negative values can make extending a window '
-            'decrease its sum, invalidating that simple rule.'
+            
+            "The window can also stretch and shrink. <bookmark mark='a'/> What's the longest stretch of these "
+            "letters with no repeat? Move the right end forward. If the new letter is already inside, move the "
+            "left end to just after its last appearance. <bookmark mark='b'/> A small table remembers where each "
+            "letter was last seen. <bookmark mark='c'/> Neither end ever moves back, so the work is linear. "
+            "<bookmark mark='d'/> But take care. For a shopping budget, this works only if nothing has a negative "
+            "price. Otherwise a longer window could cost less, and the rule breaks."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells), Create(win))
             vo.wait_until("a")
@@ -158,15 +177,16 @@ class Monotone(WatchScene):
             side.width = 6.2
             side.to_edge(RIGHT, buff=0.35).shift(DOWN * 0.2)
         with self.voiceover(
-            "A stack can be monotone too. <bookmark mark='a'/> To find each next strictly greater value, keep "
-            'indices awaiting an answer and pop those with smaller values when a new element arrives. Equal '
-            "values may remain. <bookmark mark='b'/> Each index is pushed and popped at most once, proving "
-            "linear total work. <bookmark mark='c'/> The histogram routine uses a different, explicit tie rule: "
-            'it also pops equal heights. A pop identifies a candidate span, but an equal-height pop need not '
-            'find a strictly lower right boundary. The later representative can extend the same-height '
-            "rectangle. <bookmark mark='d'/> Enumerating every possible rectangle independently confirms the "
-            "illustrated maximum area, sixteen. <bookmark mark='e'/> The reusable idea is a monotone frontier "
-            'plus a precise invariant; equality rules depend on the question being answered.'
+            
+            "The same idea works with a stack. <bookmark mark='a'/> For each number, we want the next one that's "
+            "larger. Keep the numbers that are still waiting for an answer. When a larger one arrives, it answers "
+            "every smaller one on top, and they leave. <bookmark mark='b'/> Each number is pushed once and popped "
+            "at most once, so this is linear too. <bookmark mark='c'/> Now a harder question: the largest "
+            "rectangle that fits under these bars. A bar waits on the stack until a bar of the same height or "
+            "lower arrives, and then we know how far it could stretch. If the two are equally high, the later bar "
+            "carries on for both. <bookmark mark='d'/> Here the best rectangle has an area of sixteen, and trying "
+            "every rectangle agrees. <bookmark mark='e'/> What you keep is always a short, ordered list of those "
+            "who still matter. Only the rule for ties changes from one puzzle to the next."
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.06),
                       FadeIn(vals))

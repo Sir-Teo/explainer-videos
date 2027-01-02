@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, slots, words)
@@ -10,9 +14,25 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Cuckoo(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.kicks()
         self.threshold()
         self.perfect()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your keys live in one of two places: the bowl by the door, or your coat pocket. <bookmark mark='a'/> "
+            "However big the house is, you never look more than twice. <bookmark mark='b'/> Suppose everything "
+            "you own worked like that. When a place is taken, the old thing moves to its own other place, and may "
+            "push something else out. <bookmark mark='c'/> Does the pushing ever stop?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.house_key(2.2), B.arrow(), pix.cells(['1','2'], side=1.4), buff=0.7), r"two places, never a third"),
+                B.Panel(picture("eye + eye"), r"so two looks are enough"),
+                B.Panel(B.row(pix.cells(['A'], side=1.6), B.arrow(), pix.cells(['B'], side=1.6, lit=(0,)), B.arrow(), pix.cells(['C'], side=1.6), buff=0.4), r"each one pushes out another"),
+                B.Panel(picture("cycle3 > ?"), r"does it ever stop?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Cuckoo hashing and perfect hashing", r"Can every lookup take two probes?", lit=(2001,), extra=((1984, r"Fredman, Koml\'os and Szemer\'edi"),
@@ -99,16 +119,15 @@ class Cuckoo(WatchScene):
         if side.width > 5.6:
             side.scale_to_fit_width(5.6).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "The classical two-choice cuckoo threshold is a random-graph statement, not a finite kick "
-            "limit. <bookmark mark='a'/> Here we run forty seeded trials per load on two tables of two "
-            "thousand slots, stopping when an insertion exceeds five hundred kicks. The plotted fraction "
-            "is that experimental failure event. <bookmark mark='b'/> Model each slot as a vertex and "
-            "each key's two choices as an edge. A placement can orient each edge toward a distinct "
-            "occupied vertex. <bookmark mark='c'/> In the ideal independent-choice model, excess edges in"
-            " a component obstruct placement, and the asymptotic threshold is near one half of total "
-            "slots. <bookmark mark='d'/> Our cutoff can stop a long insertion without proving such an "
-            "obstruction. A production implementation needs a safe rebuild or stash; this experiment "
-            "stops immediately on failure."
+            
+            "How full can a cuckoo table get? <bookmark mark='a'/> We filled two tables of two thousand slots, "
+            "forty times at each load, and called it a failure when one insertion took more than five hundred "
+            "kicks. The line shows how often that happened. <bookmark mark='b'/> To see why, draw every slot as a "
+            "dot, and every key as a line joining its two places. Each key has to claim the dot at one end of its "
+            "line. <bookmark mark='c'/> If a cluster has more lines than dots, somebody is left without a place. "
+            "With random choices, such clusters appear when the tables are about half full. <bookmark mark='d'/> "
+            "Our five hundred kicks are only a cut-off, so now and then we may have given up when a place did "
+            "exist. A real table would rebuild, or keep a small overflow list."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")
@@ -145,20 +164,17 @@ class Cuckoo(WatchScene):
                   font_size=19, color=HEAD),
         ).arrange(DOWN, buff=0.18).move_to(DOWN * 2.7)
         with self.voiceover(
-            "A fixed key set permits a stronger lookup guarantee. <bookmark mark='a'/> FKS hashing "
-            "chooses functions during construction and retries until its tested conditions hold. The "
-            "abstract scheme has constant worst-case lookup with linear space under the stated word and "
-            "hashing model. <bookmark mark='b'/> First hash n keys into n buckets. In this six-key "
-            "example the bucket sizes are two, one, zero, three, zero, zero. <bookmark mark='c'/> "
-            "Allocate the square of each bucket's size for its secondary table: fourteen slots in this "
-            "particular outcome. <bookmark mark='d'/> Over the random first-level hash, universality "
-            "gives an upper bound below two n for the expected sum of squares. A single outcome can "
-            "exceed its expectation, so construction also retries a first level whose sum is too large. "
-            "<bookmark mark='e'/> A fresh universal secondary hash into b squared slots has collision "
-            "probability less than one half by a union bound. Retrying gives a collision-free mapping. "
-            "<bookmark mark='f'/> Our finite construction experiment checks these mappings and counts "
-            "slots and retries. It does not implement a stored dictionary query interface; the two-hash "
-            "lookup statement belongs to the complete FKS scheme."
+            
+            "If the keys never change, you can do better still, and have no collisions at all. <bookmark "
+            "mark='a'/> Fredman, Komlós and Szemerédi showed how in 1984. Every lookup takes a constant number of "
+            "steps, and the space stays in proportion to the keys. <bookmark mark='b'/> First hash the n keys "
+            "into n buckets. In this example six keys fall two, one, none, three, none and none. <bookmark "
+            "mark='c'/> Then give each bucket a little table of its own, with its size squared as the number of "
+            "slots. Here that makes fourteen. <bookmark mark='d'/> Squaring sounds wasteful. But with a random "
+            "first hash, the total is less than two n on average. If you're unlucky, pick another hash. <bookmark "
+            "mark='e'/> And when b keys go into b squared slots, a random hash has a better than even chance of "
+            "no collision. If there is one, try again. It's the birthday bound, and this time it's on our side. "
+            "<bookmark mark='f'/> We built these tables, checked that nothing collides, and counted the slots."
         ) as vo:
             self.play(FadeIn(head), FadeIn(example))
             for mk, s in zip("abcde", steps):

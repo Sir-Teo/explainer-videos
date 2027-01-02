@@ -23,14 +23,12 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Data Structures", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What this part connects. Birthday probabilities under independent uniform choices; universal"
-            " hashing for fixed keys independent of the chosen random function; collision resolution and "
-            "its load assumptions. Search trees preserve order, balanced trees control height, and "
-            "splaying uses a sequence potential rather than per-node depth halving. B-trees price block "
-            "transfers. Heap and union-find bounds require their operation models. Tries expose key "
-            "structure, and succinct theory distinguishes topology bits from navigation redundancy. "
-            "Finally, native event counts and sample-checked models project the Job's new ledger row. "
-            "Every number and bound carries its scope."
+            
+            "Look back at what we've built. Chance brings collisions much sooner than you'd expect. A random hash "
+            "keeps them rare, if the keys were chosen before the function. Search trees keep things in order, "
+            "balanced trees stay short, and splay trees learn what you use. B-trees save trips to the disk. Heaps "
+            "know who's next, and union-find knows who belongs together. Tries follow the letters. And the Job "
+            "has a new row in its ledger, estimated from counts of the real novels."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -82,13 +80,12 @@ class Outro(WatchScene):
             (r"interviews", r"recognize when heaps, \ tries or union--find fit the problem"),
         ])
         with self.voiceover(
-            "In practice, match the interface to the workload. Use an ordered map when ranges or "
-            "neighbors matter. For untrusted keys, check the actual hash and attack defenses rather than "
-            "assuming the library randomizes everything. Measure complete equivalent tasks, including the"
-            " memory and update costs that matter to your service. Databases also use log-structured, "
-            "inverted, spatial and other indexes besides B-trees and hashing. Query plans reveal which "
-            "access path is actually used. Heaps, tries and union-find are tools to recognize, not "
-            "universal answers."       ):
+            
+            "What should you take to work? If you need ranges or neighbours, use an ordered map. Otherwise, a "
+            "hash map. If strangers choose your keys, check that your library's hash has a secret. When speed "
+            "matters, time the whole task, and count memory too. In a database, ask for the query plan, and see "
+            "which index is really used. And when a problem needs the next smallest, a prefix, or who belongs "
+            "with whom, you'll recognise a heap, a trie, or union-find."       ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
         self.wait(0.3)
@@ -109,12 +106,10 @@ class Outro(WatchScene):
             r"search tree algorithm that is $o(\log \log n)$-competitive.",
         ], font_size=22)
         with self.voiceover(
-            "Six exercises appear in the notes: four proof exercises, a build sketch, and a research "
-            "prompt. Pause on any of them. The build exercise replaces the per-letter division using "
-            "explicitly defined wrapping arithmetic, then checks the complete output and measures core "
-            "samples. It is a proposal, not a completed benchmark. The final exercise asks about dynamic "
-            "optimality; its notes outline how to explore small sequences, not a solution to an open "
-            "problem."
+            
+            "There are six exercises in the notes. Pause on any of them. Four are proofs. One is a build: get rid "
+            "of the division for every letter in the Job, and see what it gains. The last is the open question "
+            "about splay trees. The notes suggest how to explore small cases, and nobody has the solution."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)

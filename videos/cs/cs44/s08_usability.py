@@ -7,6 +7,7 @@ import random
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, tag_box, trace
 
@@ -14,11 +15,27 @@ from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes
 class Usability(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.heuristics()
         self.thinkaloud()
         self.model()
         self.curves()
         self.caveats()
+
+    def way_in(self):
+        with self.voiceover(
+            "You've written a story, and you ask a friend to look for mistakes. They find a lot. <bookmark "
+            "mark='a'/> A second friend finds most of the same ones, and a few new. <bookmark mark='b'/> By the "
+            "fifth, you're hearing almost nothing you didn't know. <bookmark mark='c'/> So when do you stop "
+            "asking? It depends on the mistakes. Some jump out at everybody, and some hide from nearly everyone."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("quill > magnifier"), r"somebody else finds your mistakes"),
+                B.Panel(B.row(B.say_('12', '#5AC8FA', 150), B.arrow(), B.say_('+4', '#4CD98A', 150), buff=0.7), r"the second friend adds a few"),
+                B.Panel(B.people(5, '#5AC8FA', 1.9, 5, [4]), r"the fifth finds almost nothing"),
+                B.Panel(picture("bug + ?"), r"but what's still hiding?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Evaluating usability", r"How many people do you need to watch?", lit=(1990, 1993), extra=((1990, r"Nielsen and Molich: \ heuristic evaluation"),
@@ -243,14 +260,14 @@ class Usability(WatchScene):
         one = note(rf"one round of fifteen: \ {100 * u[15]['found']:.1f}\% of today's problems \ (model)",
                    font_size=17).next_to(nodes, DOWN, buff=0.85).set_x(centre[0])
         with self.voiceover(
-            "So the five-user rule needs care. <bookmark mark='a'/> L is an average over projects, and it varies "
-            "with the product, the task and the people. <bookmark mark='b'/> A problem that only one user in twenty "
-            "hits is found by five users less than a quarter of the time, however severe it is, which is why "
-            "rare but costly failures need other methods too: logs, support calls, and the experiments of the next "
-            "chapter. <bookmark mark='c'/> What the curve does support is iteration. One round of fifteen users "
-            "would find nearly everything in today's design, but most of it is found by the first five; fix that, "
-            "and the next five find the problems the old ones were hiding. Nielsen's own advice was three rounds of "
-            "five."
+            
+            "So be careful with the rule of five. <bookmark mark='a'/> L is an average over projects. It changes "
+            "with the product, the task and the people. <bookmark mark='b'/> If only one user in twenty hits a "
+            "problem, five users will find it less than a quarter of the time, however serious it is. For those "
+            "you need logs, support calls, and the experiments of the next chapter. <bookmark mark='c'/> What the "
+            "curve really tells you is to go round again. Fifteen users at once would find nearly everything in "
+            "today's design, but the first five find most of it. Fix that, and the next five find what it was "
+            "hiding. Nielsen himself advised three rounds of five."
         ) as vo:
             self.play(FadeIn(head), FadeIn(nodes), Create(arcs))
             vo.wait_until("a")

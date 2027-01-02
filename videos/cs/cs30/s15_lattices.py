@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono)
 
@@ -11,10 +12,27 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Lattices(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.basis()
         self.knapsack()
         self.lwe()
         self.mlkem()
+
+    def way_in(self):
+        with self.voiceover(
+            "A robot stands on a tiled floor. It knows only two moves. Both are giant leaps, and they point "
+            "almost the same way. You'd like it to go to the tile next door. <bookmark mark='a'/> It can. It "
+            "leaps out with one move and comes back with the other, over and over, and lands one step away. "
+            "<bookmark mark='b'/> But how many of each? On a floor you can work it out. <bookmark mark='c'/> Now "
+            "give it five hundred moves, in five hundred directions, and nobody on Earth knows a good way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("robot_head",2.2),B.VGroup(B.arrow(4.5,"#FF7A7A").rotate(0.35),B.arrow(4.0,"#FFD166").rotate(0.5)).arrange(B.DOWN,buff=-0.6),buff=0.6), r"it knows two giant leaps"),
+                B.Panel(B.row(B.VGroup(*[B.VGroup(B.arrow(3.2,"#FF7A7A"),B.arrow(2.9,"#FFD166").rotate(PI)).arrange(B.DOWN,buff=0.12) for _ in range(3)]).arrange(B.DOWN,buff=0.2),B.pic("robot_head",2.0),buff=0.7), r"out and back, out and back"),
+                B.Panel(pix.grid([[0,0,0,0,0],[0,1,1,0,0],[0,0,0,0,0]],on="#4ADE80",side=0.85), r"just one tile away"),
+                B.Panel(B.row(B.pic("robot_head",2.2),B.say_("500","#FF7A7A",150),B.say_("?","#FFD166",150),buff=0.6), r"five hundred directions"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Lattices", r"What problem might survive a quantum computer?", lit=(1982, 2005, 2024), extra=((1982, r"LLL"), (2005, r"Regev: \ LWE"), (2024, r"ML-KEM")), part=PART, said="Chapter fourteen. Lattices.")
@@ -51,15 +69,15 @@ class Lattices(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.2, 0.2, 0])
         fit_right(notes)
         with self.voiceover(
-            "A lattice is a regular grid of points in space: all whole-number combinations of a few basis vectors. "
-            "<bookmark mark='a'/> The same lattice has many bases. These two long, nearly parallel vectors, ninety, "
-            "one hundred and twenty-three and fifty-six, seventy-six, generate exactly the same points as these two "
-            "short ones. <bookmark mark='b'/> Gauss's reduction, subtracting multiples of one vector from the other, "
-            "finds the short basis in a few steps. <bookmark mark='c'/> In two dimensions that is easy. In hundreds of "
-            "dimensions, finding a short vector given a bad basis is believed to be hard, and unlike factoring, no "
-            "quantum algorithm is known to help. <bookmark mark='d'/> The LLL algorithm of Arjen Lenstra, Hendrik "
-            "Lenstra and László Lovász, from 1982, finds a fairly short vector in polynomial time: within an "
-            "exponential factor of the shortest. That factor is the gap cryptography lives in."
+            
+            "The robot's floor is called a lattice: every place you can get to with a few given moves. <bookmark "
+            "mark='a'/> These two long moves, nearly side by side, reach exactly the same places as these two "
+            "short ones. <bookmark mark='b'/> To get from the long ones to the short ones, take one away from the "
+            "other, again and again. Gauss knew that, and it takes a few steps. <bookmark mark='c'/> In two "
+            "dimensions it's easy. In hundreds, nobody knows how to find the short moves, and no quantum method "
+            "is known that would really help. <bookmark mark='d'/> In 1982 Arjen Lenstra, Hendrik Lenstra and "
+            "László Lovász found a fast way to get fairly short ones. Fairly short isn't the shortest, though, "
+            "and the gap between them is where we hide our secrets."
         ) as vo:
             self.play(FadeIn(head), FadeIn(pts), FadeIn(notes[0]))
             vo.wait_until("a")
@@ -79,15 +97,17 @@ class Lattices(WatchScene):
                  say="Merkle and Hellman proposed knapsack encryption in 1978. Did it survive?",
                  reveal="No. Shamir broke it in 1982, and lattice reduction breaks its variants.")
         with self.voiceover(
-            "LLL first appeared in cryptography as a weapon. <bookmark mark='a'/> In 1978 Merkle and Hellman proposed "
-            "encrypting a string of bits as the sum of a subset of public weights. <bookmark mark='b'/> Here are some "
-            "of the twenty weights of ours. <bookmark mark='c'/> The trapdoor was an easy, superincreasing sequence "
-            "disguised by modular multiplication. <bookmark mark='d'/> Shamir broke it in 1982, and Lagarias and "
-            "Odlyzko showed that for such knapsacks the secret bits form an unusually short vector in a lattice built "
-            "from the weights. <bookmark mark='e'/> Our LLL finds it, and all twenty bits. <bookmark mark='f'/> The "
-            "same tool finds ECDSA keys from biased nonces and breaks RSA with badly chosen small exponents. <bookmark "
-            "mark='g'/> So lattice-based schemes must choose parameters far beyond the reach of LLL and its stronger "
-            "successors."
+            
+            
+            "That method first came into our story as a burglar's tool. <bookmark mark='a'/> In 1978 Merkle and "
+            "Hellman had a fine idea. Take a list of public weights. Your message, in bits, says which ones to "
+            "put on the scales, and you send only the total. <bookmark mark='b'/> These are some of our twenty. "
+            "<bookmark mark='c'/> The owner can read it, because underneath it's an easy puzzle, shuffled to look "
+            "hard. <bookmark mark='d'/> Adi Shamir broke it in 1982. Later Jeffrey Lagarias and Andrew Odlyzko "
+            "showed that the hidden bits are a very short move in a certain lattice. <bookmark mark='e'/> So our "
+            "program looks for short moves, and out come all twenty bits. <bookmark mark='f'/> The same tool "
+            "finds keys from careless signatures, and breaks RSA when its numbers are badly chosen. <bookmark "
+            "mark='g'/> So stay far out of its reach."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.pair(D.gavel(), B.pic("lock"), h=2.6, w=3.6, buff=0.7), r"first, a way to break things"),
@@ -142,16 +162,16 @@ class Lattices(WatchScene):
                   r"means 1 \ (ours: \ 400 of 400)", font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The problem post-quantum encryption uses is Oded Regev's learning with errors, from 2005. <bookmark "
-            "mark='a'/> A secret vector s; a public random matrix A; and b, which is A times s plus a small random "
-            "error, everything modulo q. Without the error, Gaussian elimination would find s instantly. The small "
-            "noise makes it, as far as anyone knows, hard: it is a lattice problem in disguise. <bookmark mark='b'/> "
-            "Regev proved something unusual: breaking random instances is as hard as solving the worst-case lattice "
-            "problem, by a quantum reduction. Cryptography rarely has guarantees that strong. <bookmark mark='c'/> To "
-            "encrypt a bit, add up a random subset of the public samples and add the bit times half of q. Decryption "
-            "subtracts the secret's contribution and is left with the bit times q over two, plus a little accumulated "
-            "noise. Here are four hundred decryptions: zeros land near zero, ones near q over two, far from the "
-            "boundary. Every one decrypted correctly."
+            
+            "The lock people use now comes from Oded Regev, in 2005. <bookmark mark='a'/> Take a secret list of "
+            "numbers. Publish many sums made from it, and make every answer slightly wrong. If the answers were "
+            "exact, you'd find the secret at once, as you did at school. That bit of noise makes it, as far as "
+            "anyone knows, hopeless. Underneath, it's the robot again. <bookmark mark='b'/> And Regev proved "
+            "something rare. If you could break random locks of this kind, you could solve the very hardest "
+            "lattice puzzles, at least with a quantum computer. <bookmark mark='c'/> To send one bit, add up a "
+            "few of the public sums. For a one, add half a turn of the clock. The owner takes away the secret "
+            "part, and what's left is near nothing, or near half a turn. Here are four hundred of them. Every one "
+            "came out right."
         ) as vo:
             self.play(FadeIn(head), FadeIn(eq))
             vo.wait_until("a")
@@ -167,20 +187,18 @@ class Lattices(WatchScene):
         L = load("lattices")
         nbits = f"{L['kpke_trials'] * 256:,}".replace(",", "{,}")
         with self.voiceover(
-            "Plain LWE needs enormous keys, so the standard uses structure. <bookmark mark='a'/> ML-KEM, formerly called "
-            "Kyber, works with polynomials modulo x to the two hundred and fifty-six plus one, with coefficients "
-            "modulo three thousand three hundred and twenty-nine, arranged in small vectors and matrices. <bookmark "
-            "mark='b'/> Multiplying polynomials is done with the number-theoretic transform, Part 19's FFT over a "
-            "finite field: in our Python, about twelve times faster than schoolbook multiplication. <bookmark "
-            "mark='c'/> We implemented the arithmetic of the smallest parameter set, and encrypted a hundred random "
-            "messages of two hundred and fifty-six bits. Every bit decrypted correctly. <bookmark mark='d'/> Keys are "
-            "eight hundred bytes and ciphertexts seven hundred and sixty-eight: bigger than elliptic curves, small "
-            "enough for every TLS handshake. <bookmark mark='e'/> For signatures there is a lattice scheme, ML-DSA, "
-            "and a conservative one built only from hash functions, SLH-DSA. <bookmark mark='f'/> Its ancestor is "
-            "Leslie Lamport's one-time signature from 1979: publish hashes of two secrets for each bit of the message "
-            "hash, and sign by revealing one secret per bit. Big, and usable once. <bookmark mark='g'/> A Merkle tree "
-            "over many one-time keys turns it into a scheme for many signatures, whose security rests only on the "
-            "hash function."
+            
+            "Done like that, the keys would be enormous. So the standard adds some order. <bookmark mark='a'/> "
+            "ML-KEM does its sums with polynomials of two hundred and fifty-six terms, on a clock with three "
+            "thousand three hundred and twenty-nine hours. <bookmark mark='b'/> It multiplies them with a fast "
+            "transform, which in our Python is about twelve times quicker than doing it by hand. <bookmark "
+            "mark='c'/> We built the arithmetic, and sent a hundred random messages. Every bit arrived. <bookmark "
+            "mark='d'/> A key takes eight hundred bytes. That's bigger than on a curve, and it still fits into "
+            "that first hello. <bookmark mark='e'/> For signing there's another scheme on lattices, and a more "
+            "cautious one that uses nothing but hashes. <bookmark mark='f'/> That goes back to Leslie Lamport in "
+            "1979. Take two secrets for every bit, and publish their hashes. To sign, reveal one of each two. "
+            "It's bulky, and you can use it only once. <bookmark mark='g'/> But put many of them under a hash "
+            "tree, and you can sign again and again. All you have to trust is the hash."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.row(pix.grid(["1011010010"] * 1 + ["0110101101", "1101001011", "0010110110", "1001101001", "0101010110"], on=NO, side=0.42), B.arrow(), pix.cells([""] * 3, colors=[YES] * 3, side=0.7), buff=0.8), r"plain keys are huge: use structure", HEAD),

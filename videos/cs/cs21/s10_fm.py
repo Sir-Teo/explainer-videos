@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -7,10 +9,26 @@ from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class FmIndex(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.backward()
         self.query_work()
         self.wavelet()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "A suitcase is packed so tightly that you had to sit on it. And now you need to know how many socks "
+            "are inside. <bookmark mark='a'/> You'd have to open it, and then pack it all over again. <bookmark "
+            "mark='b'/> Files are like that too. To search one that's squeezed, you first have to unsqueeze it. "
+            "<bookmark mark='c'/> Or could you just ask the closed suitcase?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("briefcase + ?"), r"how many socks are in there?"),
+                B.Panel(picture("briefcase > tshirt*6"), r"open it, and it all comes out"),
+                B.Panel(picture("folder > parcel > folder"), r"squeezed files are the same"),
+                B.Panel(picture("speech > briefcase"), r"could you ask it while it's closed?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Searching compressed text: \ the FM-index", r"Can we search a text we never "
@@ -46,15 +64,14 @@ class FmIndex(WatchScene):
                     color=YES).next_to(steps, DOWN, buff=0.35).align_to(steps, LEFT)
         box = None
         with self.voiceover(
-            "Paolo Ferragina and Giovanni Manzini saw in 2000 that the transform is itself an index. <bookmark "
-            "mark='a'/> The sorted rows are the sorted suffixes of chapter seven, so all occurrences of a pattern "
-            "are a block of consecutive rows. Find the block by reading the pattern backwards. <bookmark mark='b'/> "
-            "Start with the last character, a: rows one to three begin with a. <bookmark mark='c'/> Which rows "
-            "begin with n a? They are where the LF mapping sends those a rows whose last character is n, and two "
-            "counts of n in the last column, before row one and before row four, say where they land: rows five and "
-            "six. <bookmark mark='d'/> Once more for a n a: rows two and three. <bookmark mark='e'/> Two "
-            "rows, two occurrences. Each character of the pattern costs two rank queries, whatever the length of "
-            "the text."
+            
+            "In 2000 Paolo Ferragina and Giovanni Manzini saw that the transform is an index too. <bookmark "
+            "mark='a'/> All the places where a word occurs are rows next to each other. You find them by reading "
+            "the word backwards. <bookmark mark='b'/> Start with its last letter, a. Rows one to three begin with "
+            "a. <bookmark mark='c'/> Which rows begin with n a? Count the n's in the last column above row one, "
+            "and above row four. That tells you: rows five and six. <bookmark mark='d'/> Once more, for a n a: "
+            "rows two and three. <bookmark mark='e'/> Two rows, so it occurs twice. Each letter takes two counts, "
+            "however long the text is."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rows))
             vo.wait_until("a")
@@ -90,7 +107,12 @@ class FmIndex(WatchScene):
             label(r"pattern search gives an interval; \ locating its rows adds output-dependent work",font_size=22,color=WHITE),
             label(r"index build and input storage are separate costs; \ rank requests are not character comparisons",font_size=21,color=GREY_A),
         ).arrange(DOWN,buff=0.25).to_edge(DOWN,buff=0.6)
-        with self.voiceover("The distinction is visible in the work itself. <bookmark mark='a'/> Counting Queequeg returns one suffix interval with two hundred and fifty-three rows. <bookmark mark='b'/> Locating asks which text position belongs to each selected row, so it follows LF links to stored samples. Here we locate only the first five rows, not all occurrences. <bookmark mark='c'/> The two lanes count their rank requests separately. <bookmark mark='d'/> Building the index and storing its input are separate costs, and one rank request is not one character comparison.") as vo:
+        with self.voiceover(
+            "Counting and finding are two different jobs. <bookmark mark='a'/> Ask how often Queequeg occurs, and "
+            "you get a block of two hundred and fifty-three rows. That's quick. <bookmark mark='b'/> Ask where, "
+            "and you have to trace each row back to its place in the text, one step at a time. Here we do that "
+            "for the first five rows only. <bookmark mark='c'/> The picture counts the work for both. <bookmark "
+            "mark='d'/> Building the index costs extra, and one step here does more than comparing one letter.") as vo:
             self.play(FadeIn(head),FadeIn(count[0]))
             vo.wait_until("a")
             self.play(FadeIn(count[1:]),Create(arrows[:2]))
@@ -137,14 +159,14 @@ class FmIndex(WatchScene):
             side.width = 6.2
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "Real FM-indexes answer rank queries without storing the transform as bytes. <bookmark mark='a'/> A "
-            "wavelet tree splits the alphabet in two and writes one bit per character: zero for the first half, one "
-            "for the second. <bookmark mark='b'/> Then it does the same, recursively, for the characters of each "
-            "half: log sigma levels of bit vectors. <bookmark mark='c'/> To count the n's before position i, ask "
-            "how many ones come before i at the top, follow that count into the right child, and ask again. "
-            "<bookmark mark='d'/> Guy Jacobson showed in 1989 how to answer a binary rank in constant time with only "
-            "a sliver of extra bits. <bookmark mark='e'/> Compress the bit vectors, or shape the tree like a Huffman "
-            "code, and the whole index takes about the compressed size of the text."
+            
+            "That needs fast counting, in a text that's squeezed. Here's how. <bookmark mark='a'/> Split the "
+            "alphabet in two. For each letter, write a zero if it's in the first half, and a one if it's in the "
+            "second. <bookmark mark='b'/> Then do the same inside each half, and again, until every letter stands "
+            "alone. <bookmark mark='c'/> To count the n's above a row, count the ones at the top, follow that "
+            "number down to the right, and count again. <bookmark mark='d'/> Counting ones can be instant. In "
+            "1989 Guy Jacobson showed how, with only a few extra bits. <bookmark mark='e'/> Squeeze those rows of "
+            "bits as well, and the whole index takes about as much room as the packed text."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -178,7 +200,14 @@ class FmIndex(WatchScene):
                   font_size=20, color=LAM),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Here is the teaching index on the whole corpus. <bookmark mark='a'/> Count timing is a single warm observation, with index construction excluded. Locating is separate: we check up to the first five matching rows and show mean time per returned location. A dash means no occurrence to locate. Samples are chosen by text offset divisible by thirty-two, so at most thirty-one LF steps reach one. <bookmark mark='b'/> The implementation stores plain BWT bytes, rank checkpoints and Python dictionaries. Its modeled storage excludes Python object overhead; it is larger than the text. <bookmark mark='c'/> Compressing the BWT is only one part of an index. The bzip2 size is a file-size reference, not the size of a fully functional FM-index: rank structures and locate samples still cost space. <bookmark mark='d'/> FM-indexes are used by DNA aligners such as BWA and Bowtie; production implementations add specialized layout and search strategies."
+            
+            "Here's our own index, on all thirty novels. <bookmark mark='a'/> These are the times for one count, "
+            "and for finding each of the first five places. A dash means that there was nothing to find. We noted "
+            "every thirty-second place in the text, so the trace is never longer than thirty-one steps. <bookmark "
+            "mark='b'/> Ours is built to be read, and it isn't small. It takes more room than the text does. "
+            "<bookmark mark='c'/> The bzip2 size is there to compare. A real index needs a bit more than that, "
+            "for the counting and the noted places. <bookmark mark='d'/> And real ones are at work every day. BWA "
+            "and Bowtie use them to find pieces of DNA in the human genome."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

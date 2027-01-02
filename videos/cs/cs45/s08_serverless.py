@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load,
                                    module_box, tag_box)
@@ -13,10 +15,26 @@ PER_SERVER_RPS = 200    # the model's assumption in explainer/cs/cloud/cost.serv
 class Serverless(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.bill()
         self.cold()
         self.concurrency()
+
+    def way_in(self):
+        with self.voiceover(
+            "You could buy a car. It stands outside all night, and you pay for it while you sleep. <bookmark "
+            "mark='a'/> Or you could take a taxi, and pay only for the ride. <bookmark mark='b'/> Twice a week, "
+            "the taxi wins. Twenty times a day, it doesn't. <bookmark mark='c'/> And sometimes you stand in the "
+            "rain for ten minutes before one comes. Rent a computer like that, and you get all three."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car + moon + coin"), r"you pay while it sleeps"),
+                B.Panel(picture("taxi > coin"), r"pay only for the ride"),
+                B.Panel(B.row(B.named(B.pic('taxi', 1.8), '2 a week', '#4CD98A', 46), B.named(picture('car').scale_to_fit_height(1.8), '20 a day', '#FFD166', 46), buff=1.4), r"it depends how often"),
+                B.Panel(picture("umbrella + hourglass"), r"and sometimes you wait"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Serverless", r"What if you rented only the milliseconds?", lit=(2014, 2020), extra=((2014, r"AWS Lambda"),
@@ -61,15 +79,15 @@ class Serverless(WatchScene):
                           color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "In 2014 Amazon launched Lambda, and with it a new contract. <bookmark mark='a'/> You do not rent a "
-            "machine at all. You upload a function and name the events that should run it: a web request, a file "
-            "arriving in storage, a message on a queue, a timer. <bookmark mark='b'/> For each event the platform "
-            "finds or starts an instance, runs the function, and bills the milliseconds it ran. "
-            "<bookmark mark='c'/> With no events there are no instances and no bill: it scales to zero. "
-            "<bookmark mark='d'/> The price of that freedom is statelessness. An instance may vanish at any "
-            "moment, so anything that must last goes to storage or a database, and functions talk to each other "
-            "through them. Jonas and colleagues at Berkeley, in 2019, predicted that this style would come to "
-            "dominate cloud computing, and catalogued these limits."
+            
+            "In 2014 Amazon launched Lambda, and a new kind of deal. <bookmark mark='a'/> You don't rent a "
+            "machine at all. You hand over a function, and say what should set it off: a web request, a new file, "
+            "a message on a queue, a timer. <bookmark mark='b'/> Each time, the platform finds or starts an "
+            "instance, runs your function, and charges for the milliseconds. <bookmark mark='c'/> When nothing "
+            "happens, nothing runs, and you pay nothing. It scales to zero. <bookmark mark='d'/> But an instance "
+            "may vanish at any moment. So whatever must last goes into storage, and that's also how functions "
+            "talk to each other. In 2019 Jonas and colleagues at Berkeley listed these limits, and predicted that "
+            "this style would come to dominate the cloud all the same."
         ) as vo:
             self.play(FadeIn(head), FadeIn(fn), FadeIn(fl))
             vo.wait_until("a")
@@ -223,16 +241,16 @@ class Serverless(WatchScene):
                           font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The catch is the first request. <bookmark mark='a'/> When an event arrives and no instance is warm, "
-            "the platform must start one: boot a micro-VM, as in chapter two, start the language runtime, and run "
-            "the function's own initialization, loading its libraries. That is a cold start, and it can take far "
-            "longer than the request itself. <bookmark mark='b'/> So platforms keep an instance alive for a while "
-            "after each request. With a short keep-alive, six of these twelve requests start cold. "
-            "<bookmark mark='c'/> With a longer one, only two do, but memory sits reserved and idle almost all "
-            "hour, and somebody pays for it. <bookmark mark='d'/> Shahrad and colleagues, studying Azure Functions "
-            "in 2020, found that invocation rates differ between applications by many orders of magnitude, so no "
-            "single timeout suits them all; their policy learns each application's typical idle times. Users "
-            "fight back, paying to keep instances warm, or restoring them from snapshots."
+            
+            "The catch is the first ride. <bookmark mark='a'/> If no instance is warm, the platform has to boot a "
+            "microVM, start the language runtime, and load your function's libraries. That's a cold start, and it "
+            "can take far longer than the request itself. <bookmark mark='b'/> So platforms keep an instance "
+            "alive for a while afterwards. Keep it a short time, and six of these twelve requests start cold. "
+            "<bookmark mark='c'/> Keep it longer, and only two do, but memory sits idle almost the whole hour, "
+            "and somebody pays for that. <bookmark mark='d'/> Shahrad and colleagues studied Azure Functions in "
+            "2020. Some applications are called vastly more often than others, so no single waiting time suits "
+            "them all, and their policy learns one for each. Or you can pay to keep instances warm, or restore "
+            "them from snapshots."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -305,16 +323,16 @@ class Serverless(WatchScene):
                           color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "How many instances does a function need? <bookmark mark='a'/> Part 31's law of John Little answers: "
-            "the number in flight is the arrival rate times the time each request spends. "
-            "<bookmark mark='b'/> At the break-even rate of about twenty-six requests a second, each lasting a "
-            "tenth of a second, that is between two and three instances on average, and more in a burst. "
-            "<bookmark mark='c'/> At a thousand requests a second it is a hundred. <bookmark mark='d'/> Platforms "
-            "cap this. Amazon's default is a thousand concurrent executions per account in each region, so a "
-            "hundred-millisecond function tops out near ten thousand requests a second, and requests beyond the cap "
-            "are throttled, refused for the caller to retry. An invocation runs fifteen minutes at most. "
-            "<bookmark mark='e'/> And the limit that bites first is often behind the function: a thousand "
-            "instances, each with its own connection, can swamp a database that expected a few dozen."
+            
+            "How many instances do you need? <bookmark mark='a'/> John Little's law, from Part 31, says: how "
+            "often requests arrive, times how long each one stays. <bookmark mark='b'/> At twenty-six requests a "
+            "second, each lasting a tenth of a second, that's between two and three on average, and more in a "
+            "burst. <bookmark mark='c'/> At a thousand a second it's a hundred. <bookmark mark='d'/> There's a "
+            "ceiling. Amazon's default is a thousand at once per account in each region, so a function like this "
+            "tops out near ten thousand requests a second, and the rest are turned away to try again. And no run "
+            "may last longer than fifteen minutes. <bookmark mark='e'/> But the first thing to break is often "
+            "behind the function: a thousand instances, each with its own connection, can swamp a database that "
+            "expected a few dozen."
         ) as vo:
             self.play(FadeIn(head), Create(ax[0]), FadeIn(ax[1:]))
             vo.wait_until("a")

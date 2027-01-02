@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono, tag_box)
 
@@ -34,11 +37,27 @@ def mb(x):
 class Columnar(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rows_columns()
         self.anatomy()
         self.encodings()
         self.sizes()
         self.pushdown()
+
+    def way_in(self):
+        with self.voiceover(
+            "Thirty classmates each fill in a form: name, birthday, address, shoe size. <bookmark mark='a'/> You "
+            "only want the average shoe size. So you turn over thirty sheets of paper, and read one number on "
+            "each. <bookmark mark='b'/> If somebody had copied all the shoe sizes onto a single strip, you'd be "
+            "done at a glance. <bookmark mark='c'/> The same facts, stored the other way round."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p10 > clipboard*9"), r"thirty forms"),
+                B.Panel(picture("clipboard*9 > sneaker"), r"one number from each page"),
+                B.Panel(pix.cells(['38','41','39','41','40']), r"every shoe size on one strip"),
+                B.Panel(pix.grid([[1,0,0,0],[1,0,0,0],[1,0,0,0],[1,0,0,0]], side=0.7), r"same facts, turned round"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Columnar files", r"How small can a table be, \ and how much of it can a query skip?", lit=(2005, 2013), extra=((2005, r"Stonebraker et al.: \ C-Store"),
@@ -78,13 +97,14 @@ class Columnar(WatchScene):
                              r"than a mixed row \ (C-Store, \ Stonebraker et al., \ 2005)", 12.4, font_size=20,
                              color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "A warehouse query reads a few columns of many rows, so store the table by column. <bookmark mark='a'/> A "
-            "small table of sales. <bookmark mark='b'/> Written row by row, as an operational database stores it, "
-            "each row's values sit together. <bookmark mark='c'/> Written column by column, each column's values sit "
-            "together instead. <bookmark mark='d'/> Now ask for the total amount. The row layout reads every byte of "
-            "every row; the column layout reads one contiguous run, a quarter of the file, read sequentially, as Part "
-            "34 showed disks prefer. <bookmark mark='e'/> And one column holds values of a single type, often "
-            "repeating, which compress far better than a mixed row. C-Store made this argument in 2005."
+            
+            "A warehouse query reads a few columns of many rows, so store the table by column. <bookmark "
+            "mark='a'/> Here is a small table of sales. <bookmark mark='b'/> An operational database writes it "
+            "row by row. <bookmark mark='c'/> We can write it column by column instead. <bookmark mark='d'/> Now "
+            "ask for the total amount. By rows, you read every byte of the table. By columns, you read one "
+            "unbroken run, a quarter of the file. <bookmark mark='e'/> And a column holds values of one kind, "
+            "often repeating, which compress far better than a mixed row. A system called C-Store made this "
+            "argument in 2005."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -131,14 +151,15 @@ class Columnar(WatchScene):
         read = wrapped_label(r"a reader fetches the footer first, \ then seeks to exactly the chunks a query needs",
                              12.4, font_size=21, color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Parquet, created at Twitter and Cloudera in 2013, is the columnar file most warehouses and data lakes "
-            "now share. <bookmark mark='a'/> A file begins and ends with four magic bytes, P A R one. In between, "
-            "rows are cut into row groups, large horizontal slices that can be read in parallel. <bookmark mark='b'/> "
-            "Within a row group, each column is one contiguous column chunk. <bookmark mark='c'/> A chunk is split "
-            "into pages, the unit of encoding and compression: often a dictionary page, then data pages, each holding "
-            "a small header, levels and values. <bookmark mark='d'/> The footer holds the schema and, for every "
-            "chunk, its place, its encodings and its statistics. A reader fetches the footer first, then seeks to "
-            "just the chunks it needs."
+            
+            "The columnar file that most warehouses and data lakes share is called Parquet. It came out in 2013. "
+            "<bookmark mark='a'/> The file begins and ends with the same four bytes, P A R one. In between, the "
+            "rows are cut into big horizontal slices called row groups, which can be read in parallel. <bookmark "
+            "mark='b'/> Inside a row group, each column sits in one piece, called a column chunk. <bookmark "
+            "mark='c'/> A chunk is split into pages. Often there's a dictionary page first, and then data pages, "
+            "each with a small header, levels and values. <bookmark mark='d'/> The footer holds the schema and, "
+            "for every chunk, where it is, how it's encoded, and its statistics. So a reader fetches the footer "
+            "first, and then only the chunks it needs."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -271,15 +292,15 @@ class Columnar(WatchScene):
                              rf"{round((ints['delta'] - 8) * 8 / (ints['values'] - 1))} bits", 12.4, font_size=20,
                              color=WHITE).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "What do these save on real text? <bookmark mark='a'/> We took three hundred thousand words of the novels "
-            "as one column. Plainly, with their lengths, it takes two point five eight megabytes. <bookmark "
-            "mark='b'/> There are thirty thousand five hundred and fifteen distinct words, so indices need fifteen "
-            "bits; with the dictionary page they come to zero point nine three megabytes, about a third. Gzip alone "
-            "does a little better, zero point eight. <bookmark mark='c'/> In reading order a word almost never "
-            "repeats eight times running, so run lengths add nothing. Sort the column, and they halve it, to zero "
-            "point four seven, under a fifth of plain. <bookmark mark='d'/> A hundred thousand timestamps shrink from "
-            "eight hundred kilobytes to a hundred and thirty-eight, eleven bits each. And both are undone by simple "
-            "arithmetic, far cheaper to decode than gzip."
+            
+            "What does this save on real text? <bookmark mark='a'/> We took three hundred thousand words of the "
+            "novels as one column. Stored plainly, it takes two point five eight megabytes. <bookmark mark='b'/> "
+            "There are thirty thousand five hundred and fifteen distinct words, so each index needs fifteen bits. "
+            "With the dictionary that comes to zero point nine three, about a third. Gzip alone gets to zero "
+            "point eight. <bookmark mark='c'/> In reading order, words almost never repeat eight times running, "
+            "so run lengths add nothing. Sort the column, and they halve it, to zero point four seven. <bookmark "
+            "mark='d'/> A hundred thousand timestamps shrink from eight hundred kilobytes to a hundred and "
+            "thirty-eight, eleven bits each. And decoding these is simple arithmetic, far cheaper than gzip."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -348,13 +369,13 @@ class Columnar(WatchScene):
                              r"footer's statistics, \ page indexes and Bloom filters all let a reader decide without "
                              r"reading", 12.4, font_size=20, color=WHITE).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Statistics give the largest saving of all: not reading. <bookmark mark='a'/> Here are a million rows in "
-            "ten row groups, and a query that wants x between four hundred and twenty thousand and four hundred and "
-            "thirty thousand. <bookmark mark='b'/> If the table is sorted by x, each group's minimum and maximum are "
-            "close together, and only one group overlaps the filter. The other nine are skipped unopened: the filter "
-            "has been pushed down into the scan. <bookmark mark='c'/> In random order, every group spans nearly "
-            "everything, and all ten must be read. <bookmark mark='d'/> So statistics pay only when data is sorted or "
-            "clustered by the columns people filter on, which is why table layout matters so much."
+            
+            "The largest saving of all is not reading. <bookmark mark='a'/> Here are a million rows in ten row "
+            "groups, and a query that wants x between four hundred and twenty thousand and four hundred and "
+            "thirty thousand. <bookmark mark='b'/> If the table is sorted by x, each group covers a narrow range, "
+            "and only one overlaps what we want. The other nine are skipped unopened. <bookmark mark='c'/> In "
+            "random order, every group spans nearly everything, and all ten must be read. <bookmark mark='d'/> So "
+            "this pays only when data is sorted or clustered by the columns people filter on."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

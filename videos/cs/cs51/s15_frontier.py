@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, image, load
 
@@ -16,8 +18,24 @@ def tile(title, body, col, w=4.2, h=3.4):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.realtime()
         self.neural()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a game, you run round a corner. The new picture has to be there in about sixteen thousandths of a "
+            "second. <bookmark mark='a'/> Our program took more than six seconds for one clean little picture. "
+            "<bookmark mark='b'/> If it drew your game, you'd turn the corner, and stand there, and wait. "
+            "<bookmark mark='c'/> That's hundreds of times too slow, so somebody has to cheat well."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("controller > clock"), r"a new picture in an instant"),
+                B.Panel(B.row(B.say_(r'0.016 s', '#4CD98A', 100), B.say_(r'vs'), B.say_(r'6 s', '#FF7A7A', 130), buff=0.8), r"what we need, what we have"),
+                B.Panel(picture("controller + hourglass"), r"turn the corner, and wait"),
+                B.Panel(picture("mask > tv"), r"somebody has to cheat well"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Frontier: \ real time, \ and neural rendering", r"Can a path tracer run at sixty frames a second?", lit=(2018, 2023), extra=((2018, r"ray-tracing hardware in consumer GPUs"),
@@ -79,14 +97,15 @@ class Frontier(WatchScene):
         foot = wrapped_label(r"both are the rendering of this part run in reverse: \ given pictures, \ find the scene "
                              r"\ (\textit{AI, Built} \ 22)", 12.4, font_size=21, color=WHITE).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "The newest idea turns rendering around. <bookmark mark='a'/> In 2020 Ben Mildenhall and colleagues "
-            "trained a small network that maps a point and a viewing direction to a colour and a density, and "
-            "rendered it by integrating along each ray, fitted to a few dozen photographs of a real scene. "
-            "<bookmark mark='b'/> In 2023 Bernhard Kerbl and colleagues replaced the network with millions of "
-            "small three-dimensional Gaussians, projected and blended by a rasterizer, which runs in real time. "
-            "<bookmark mark='c'/> What is lost is the physics: there are no explicit materials or lights, so these "
-            "scenes are hard to edit or relight. <bookmark mark='d'/> Both run this part backwards: given pictures, "
-            "find the scene, the inverse problem of AI, Built part twenty-two."
+            
+            "The newest idea turns everything round. <bookmark mark='a'/> In 2020 Ben Mildenhall and colleagues "
+            "took a few dozen photographs of a real scene, and trained a small network to say, for any point and "
+            "direction, what colour is there and how dense it is. Add that up along each ray, and you can see the "
+            "scene from places nobody stood. <bookmark mark='b'/> In 2023 another team replaced the network with "
+            "millions of small soft blobs, called Gaussians. A rasterizer draws them in real time. <bookmark "
+            "mark='c'/> What's lost is the physics. There are no separate materials or lights, so these scenes "
+            "are hard to edit or to light differently. <bookmark mark='d'/> Both run this part backwards: given "
+            "the pictures, find the scene."
         ) as vo:
             self.play(FadeIn(head))
             for mk, t in zip("abc", tiles):

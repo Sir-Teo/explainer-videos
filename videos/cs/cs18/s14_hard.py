@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -16,9 +17,25 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Hard(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.icosian()
         self.contrast()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "A street sweeper has to drive down every street once. A courier has to call at every house once, and "
+            "wants the shortest round. <bookmark mark='a'/> The two jobs sound nearly the same. <bookmark "
+            "mark='b'/> For the sweeper, you can work out a route as fast as you can read the map. <bookmark "
+            "mark='c'/> For the courier, nobody knows a method that's always quick. Why is one so much harder?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bin_lorry vs van"), r"every street, or every house?"),
+                B.Panel(B.row(D.bin_lorry(2.0), B.say_(r'='), D.van(2.0), B.say_(r'?', '#FFD166', 130), buff=0.6), r"they sound the same"),
+                B.Panel(picture("bin_lorry > seal"), r"this one is easy"),
+                B.Panel(picture("van > maze > ?"), r"no quick way is known"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Easy and hard", r"Why is visiting every vertex so much harder than every edge?", lit=(1857,), extra=((1857, r"Hamilton's icosian game"), (1962, r"Held and Karp")), part=PART, said="Chapter thirteen. Easy and hard.")
@@ -81,16 +98,13 @@ class Hard(WatchScene):
                  say="Every edge once, or every vertex once. Which question is easy?",
                  reveal="Every edge once: count degrees. Every vertex once is NP-complete.")
         with self.voiceover(
-            "Euler circuits and Hamiltonian cycles have different conditions. <bookmark mark='a'/> An "
-            "Euler circuit uses every edge once. Connected non-isolated vertices and even degrees give a "
-            "constructive test; our validated implementation takes expected order V plus E. <bookmark "
-            "mark='b'/> A Hamiltonian cycle visits every vertex once, and deciding existence is "
-            "NP-complete. Exponential algorithms do not all have base two: Bjorklund's randomized "
-            "undirected Hamiltonicity algorithm is a historical example below that base. <bookmark "
-            "mark='c'/> General weighted travelling salesman asks for the least-weight Hamiltonian cycle."
-            " We implement the classical Bellman-Held-Karp subset dynamic programme, with order two to "
-            "the n times n squared time. That is an algorithm we can measure, not a claim that no "
-            "refinements or special-case improvements exist."
+            
+            "So put the two side by side. <bookmark mark='a'/> Every edge once: check that each corner has an "
+            "even number of edges, and build the route as you go. Our program's time grows with the size of the "
+            "map, and no faster. <bookmark mark='b'/> Every corner once: this is NP-complete. No method is known "
+            "that's fast on every map, though some do better than trying everything. <bookmark mark='c'/> And the "
+            "shortest such round trip is the travelling salesman problem. The method we run is from 1962. It "
+            "works through every set of cities, and there are two to the n of those."
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(pix.ring(4, chords=[], hot=[(0, 1), (1, 2), (2, 3), (3, 0)]), r"every road, or every town?"),
@@ -127,16 +141,14 @@ class Hard(WatchScene):
                   r"and branch-and-bound \ (Part 23)", font_size=19, color=GREY_B),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The table reports complete runs on this host. <bookmark mark='a'/> Each Held-Karp time is "
-            "the minimum of three trials on a fixed Euclidean instance. Every returned value is checked "
-            "against an independent suffix recurrence, and the smaller cases also against all tours. "
-            "<bookmark mark='b'/> The fifty-city figure extrapolates the classical two-to-the-n times "
-            "n-squared model from one measured size. It is an illustration, not an execution or a "
-            "reliable wall-time prediction. The model also needs exponentially many states. <bookmark "
-            "mark='c'/> The Euler timing includes incidence validation, and each of the three returned "
-            "circuits is checked against all one hundred and eighty thousand edges. <bookmark mark='d'/> "
-            "Practical exact solvers exploit structure and bounds on many large instances. That success "
-            "is compatible with the absence of a known polynomial worst-case algorithm."
+            
+            "How bad does it get? <bookmark mark='a'/> Here are the travelling-salesman times on this machine. "
+            "Every answer was checked a second way. <bookmark mark='b'/> Add two cities, and it takes several "
+            "times as long. Stretch that to fifty cities, and you get this. It's only an illustration, and you'd "
+            "run out of memory long before. <bookmark mark='c'/> Meanwhile, the easy problem deals with a hundred "
+            "and eighty thousand edges in well under a minute. <bookmark mark='d'/> Even so, good programs solve "
+            "many large tours exactly, by being clever about what they can skip. They just can't promise to be "
+            "fast every time."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             vo.wait_until("a")

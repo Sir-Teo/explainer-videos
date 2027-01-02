@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 from statistics import NormalDist
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, trace
 
@@ -35,11 +37,28 @@ def _msprt_z(n, tau2, V=2 * 0.05 * 0.95, alpha=0.05):
 class Peeking(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.paths()
         self.climb()
         self.why()
         self.always_valid()
         self.trade()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your friend tosses a coin for the last slice of pie. You win. <bookmark mark='a'/> Best of three, "
+            "says your friend. You win again. Best of five, then. <bookmark mark='b'/> They'll go on until "
+            "they're in front, and then they'll stop, and call it fair. <bookmark mark='c'/> Every toss is "
+            "honest. It's the stopping that cheats. And people do it every morning, with no idea that they're "
+            "doing it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("coin > pie"), r"you win the toss"),
+                B.Panel(B.row(*[B.say_(t, c, 76) for t, c in (('best of 3?', '#5AC8FA'), ('5?', '#FFD166'), ('7?', '#FF7A7A'))], buff=0.7), r"one more, says your friend"),
+                B.Panel(picture("trophy > stop_sign"), r"stop the moment you're ahead"),
+                B.Panel(picture("sun > eye"), r"just checking, every morning"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Looking too often", r"Why does checking an experiment every day break it?", lit=(1970, 2017), extra=((1970, r"Robbins: \ mixture sequential tests"),
@@ -238,14 +257,15 @@ class Peeking(WatchScene):
                           r"Koomen, \ Pekelis and Walsh, \ 2017)", 4.3, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([4.6, -0.35, 0])
         with self.voiceover(
-            "The fix is a test built to be watched. <bookmark mark='a'/> Abraham Wald's sequential test compared "
-            "the likelihood of the data under an effect with its likelihood under none; Herbert Robbins, in 1970, "
-            "averaged that ratio over a range of plausible effects. <bookmark mark='b'/> Stop when it reaches one "
-            "over alpha, twenty. <bookmark mark='c'/> With no effect, the ratio is a fair bet: its expected value "
-            "stays one however long you play, and Ville's inequality says it ever reaches twenty with probability "
-            "at most one in twenty. <bookmark mark='d'/> In z units the boundary is no longer flat: it starts high "
-            "and comes down slowly. <bookmark mark='e'/> Ramesh Johari, Pete Koomen, Leonid Pekelis and David "
-            "Walsh turned this into always-valid p-values, safe to check every morning."
+            
+            "The cure is a test that's made to be watched. <bookmark mark='a'/> Abraham Wald compared how likely "
+            "the data would be with an effect, and with none. Herbert Robbins, in 1970, averaged that ratio over "
+            "a range of plausible effects. <bookmark mark='b'/> Stop when it reaches twenty, which is one over "
+            "alpha. <bookmark mark='c'/> Why is that safe? With no effect, the ratio is a fair bet. However long "
+            "you play, you expect to have what you began with, and Ville's inequality says you'll ever reach "
+            "twenty at most one time in twenty. <bookmark mark='d'/> Drawn in z units, the line you have to cross "
+            "starts high and comes slowly down. <bookmark mark='e'/> Ramesh Johari, Pete Koomen, Leonid Pekelis "
+            "and David Walsh turned this into always-valid p-values, which you may look at every morning."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), Create(band), FadeIn(bl), FadeIn(curves))
             vo.wait_until("a")

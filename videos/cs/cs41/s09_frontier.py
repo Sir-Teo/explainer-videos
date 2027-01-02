@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block)
 
@@ -11,10 +12,26 @@ from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_bl
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.structured()
         self.correct()
         self.agents()
         self.open()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people are fixing the plan for the same party. <bookmark mark='a'/> One moves it from Saturday "
+            "to Sunday. <bookmark mark='b'/> The other, who hasn't seen that, adds a line further down: collect "
+            "the cake on Saturday. <bookmark mark='c'/> The two changes are on different lines, so nothing "
+            "clashes, and both go in. The cake arrives a day too early. Could a machine ever notice?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p2 > calendar"), r"one plan, two people"),
+                B.Panel(B.row(B.crossed(B.say_(r'Sat', '#FF7A7A', 130)), B.arrow(), B.say_(r'Sun', '#4CD98A', 150), buff=0.8), r"the party moves to Sunday"),
+                B.Panel(B.row(B.pic('gift', 1.9) if 0 else B.pic('cart', 1.9), B.say_(r'cake: Sat', '#FFD166', 120), buff=0.8), r"fetch the cake on Saturday"),
+                B.Panel(B.row(B.named(pix.tick(1.3), r'every line', '#C9D1DC', 54), B.named(pix.cross(1.2), r'the plan', '#C9D1DC', 54), buff=1.8), r"merged correctly, and wrong"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Frontier: \ merging and building, \ correctly", r"Can tools understand what they "
@@ -47,14 +64,15 @@ class Frontier(WatchScene):
                           color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(cols, DOWN, buff=0.45)
         with self.voiceover(
-            "Merging by lines is the frontier's first target. <bookmark mark='a'/> Two branches each add an import, "
-            "one in the middle of the list and one at the end. A line-based merge may report a conflict, although "
-            "the meaning is simply a set of imports. <bookmark mark='b'/> Worse, it silently accepts edits that clash "
-            "in meaning: one branch renames a function, another adds a call to its old name, and the merged "
-            "program no longer runs. <bookmark mark='c'/> Structured merge parses each version and merges syntax "
-            "trees, as Sven Apel and colleagues proposed in 2011 and newer tools such as Spork and Mergiraf do. "
-            "<bookmark mark='d'/> The open problem is the deeper one: a merge that is semantically safe, whose "
-            "result does what both changes intended, checked by tests, types or proofs."
+            
+            "Git merges line by line, and lines know nothing about meaning. <bookmark mark='a'/> Two people each "
+            "add an import, one in the middle of the list and one at the end. A line-based merge may call that a "
+            "conflict, although it's only a list of things to load. <bookmark mark='b'/> The opposite is worse. "
+            "One person renames a function, and another adds a call to its old name. That merges without a "
+            "murmur, and the program no longer runs. <bookmark mark='c'/> A structured merge reads each version "
+            "as code, and merges the structure. Sven Apel and his colleagues proposed it in 2011, and newer tools "
+            "such as Mergiraf do it for many languages. <bookmark mark='d'/> The deeper problem is still open: a "
+            "merge that is sure to do what both people meant."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

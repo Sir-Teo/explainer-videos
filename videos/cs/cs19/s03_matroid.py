@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, load,
                                    mono, words)
@@ -14,9 +15,25 @@ from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Matroid(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.axioms()
         self.theorem()
         self.matching()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're on a hillside in thick fog, and you want to reach the top. So you always step uphill. "
+            "<bookmark mark='a'/> On one hill, that takes you to the summit every time. <bookmark mark='b'/> On "
+            "another, you end up on a little bump, with the real summit somewhere in the fog. <bookmark "
+            "mark='c'/> What is it about the first hill that makes it safe?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("cloud > steps"), r"always one step up"),
+                B.Panel(B.plot((lambda x: 0.1 + 3.2 * x * (1 - x), '#4CD98A')), r"here, up always means the top"),
+                B.Panel(picture("two_humps"), r"here, it may not"),
+                B.Panel(B.row(B.plot((lambda x: 0.1 + 3.2 * x * (1 - x), '#4CD98A'), w=3.6, h=2.2), B.say_(r'?', '#FFD166', 170), buff=0.8), r"what makes a hill safe?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"When greedy is right: \ matroids", r"What structure makes greedy optimal?", lit=(1971,), extra=((1935, r"Whitney: \ matroids"), (1971, r"Edmonds: \ the greedy "
@@ -45,15 +62,16 @@ class Matroid(WatchScene):
         A = [(0, 1), (3, 4)]
         B = [(0, 3), (1, 2), (2, 4)]
         with self.voiceover(
-            "In 1935 Hassler Whitney noticed that independence behaves the same way in very different places. "
-            "<bookmark mark='a'/> Take a ground set and call some of its subsets independent, with three rules. The "
-            "empty set is independent. <bookmark mark='b'/> Any subset of an independent set is independent. "
-            "<bookmark mark='c'/> And the exchange rule: if one independent set is smaller than another, it can "
-            "always borrow some element of the larger one and stay independent. <bookmark mark='d'/> Linearly "
-            "independent vectors obey these rules; that is where the name matroid comes from. <bookmark mark='e'/> "
-            "So do the edge sets without cycles in a graph. Here the two blue edges form a forest, the three green "
-            "edges a larger one, and the blue set can take a green edge without closing a cycle. <bookmark "
-            "mark='f'/> And trivially, all sets of at most k elements."
+            
+            "In 1935 Hassler Whitney noticed the same pattern in very different places. <bookmark mark='a'/> Take "
+            "a set of things, and call some of its groups independent. Three rules must hold. The empty group is "
+            "independent. <bookmark mark='b'/> Take something away from an independent group, and it stays "
+            "independent. <bookmark mark='c'/> And the exchange rule: if one independent group is smaller than "
+            "another, it can always borrow something from the larger one and still be independent. <bookmark "
+            "mark='d'/> Independent vectors obey these rules. That's where the name matroid comes from. <bookmark "
+            "mark='e'/> So do edges in a graph, as long as they close no cycle. Here the two blue edges can take "
+            "a green one without closing a loop. <bookmark mark='f'/> And so, trivially, do all groups of at most "
+            "k things."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             for mk, a in zip("abc", ax[:2]):
@@ -77,16 +95,17 @@ class Matroid(WatchScene):
         def row_down(*bars):
             return VGroup(*[Rectangle(width=0.95, height=h, stroke_width=0, fill_color=c, fill_opacity=0.9) for h, c in bars]).arrange(RIGHT, buff=0.2, aligned_edge=DOWN)
         with self.voiceover(
-            "The greedy theorem needs its weight convention. <bookmark mark='a'/> For nonnegative weights, consider "
-            'elements from heaviest to lightest and keep each if independence is preserved. For arbitrary signed '
-            "weights, discard negative elements when the goal is any independent set. <bookmark mark='b'/> Among "
-            'finite hereditary independence systems, greedy is optimal for every nonnegative weighting exactly when '
-            "the system is a matroid. <bookmark mark='c'/> Compare greedy's and an optimum's elements in descending "
-            "order. <bookmark mark='d'/> Exchange says that an allegedly heavier next optimum element would have had "
-            "an eligible predecessor at least that heavy. <bookmark mark='e'/> Greedy would already have taken it, a "
-            "contradiction. <bookmark mark='f'/> On forests, descending order gives a maximum-weight forest. "
-            "Kruskal's minimum spanning tree uses ascending order. Our four hundred nonnegative test graphs are "
-            'checked by exhaustive enumeration.'
+            
+            "Now give everything a weight, and look for the heaviest independent group. <bookmark mark='a'/> "
+            "Greedy goes from heavy to light, and keeps each one that fits. That's for weights of zero or more. "
+            "If some are negative, leave those out. <bookmark mark='b'/> The theorem: greedy is right for every "
+            "choice of such weights exactly when the structure is a matroid. <bookmark mark='c'/> To see why, put "
+            "greedy's picks and a best answer side by side, heaviest first. <bookmark mark='d'/> Suppose the best "
+            "answer pulls ahead at some point. The exchange rule says something at least that heavy was still "
+            "free for greedy. <bookmark mark='e'/> But greedy would already have taken it. So that never happens. "
+            "<bookmark mark='f'/> On the edges of a graph this gives the heaviest forest. Kruskal's method runs "
+            "the same idea from light to heavy. We checked greedy against every possible answer on four hundred "
+            "graphs."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(pix.box(r"greedy works", YES, 64), pix.math(r"\iff", WHITE, 110), pix.box(r"matroid", HEAD, 64), buff=0.6), r"when is the greedy choice safe?", HEAD),
@@ -122,14 +141,16 @@ class Matroid(WatchScene):
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
-            "Matchings show why the exchange axiom matters. <bookmark mark='a'/> Greedy takes the middle edge of "
-            "weight three and blocks both neighbors. <bookmark mark='b'/> The two outer edges total four. The smaller"
-            ' matching containing the middle edge cannot borrow either edge from the larger matching. <bookmark '
-            "mark='c'/> The random-instance success rate and worst ratio shown here describe these four hundred "
-            "nonnegative graphs, not a universal distribution. <bookmark mark='d'/> For nonnegative edge weights, "
-            'greedy always gets at least half the optimum: charge each rejected optimum edge to a greedy edge at '
-            "least as heavy; at most two charges meet one chosen edge. <bookmark mark='e'/> Exact cardinality and "
-            'weighted matching need further algorithms.'
+            
+            
+            "Now pair people up, so that nobody is in two pairs. <bookmark mark='a'/> Greedy takes the middle "
+            "edge, worth three, and that blocks both neighbours. <bookmark mark='b'/> The two outer edges are "
+            "worth four together. And the middle edge can't borrow either of them, so the exchange rule fails. "
+            "<bookmark mark='c'/> On these four hundred random graphs, this is how often greedy was right, and "
+            "how bad its worst case was. <bookmark mark='d'/> It never gets less than half of the best. Each edge "
+            "it missed was blocked by one at least as heavy, and one edge can only block two. <bookmark "
+            "mark='e'/> To get the very best pairing every time, you need a method that can change its mind about "
+            "earlier choices."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")

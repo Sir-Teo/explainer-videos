@@ -4,6 +4,9 @@ import itertools
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, bit_row, fit_right, grid_table, mono)
 
@@ -31,9 +34,25 @@ def tesseract_points(center, s=1.3):
 class Distance(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.metric()
         self.cube()
         self.rule()
+
+    def way_in(self):
+        with self.voiceover(
+            "You get a message that says: I saw an elephent. One letter is wrong, and you don't even slow down, "
+            "because no other word is close. <bookmark mark='a'/> Now try: I saw a bat. Or was it a cat? "
+            "<bookmark mark='b'/> One wrong letter, and it's a different animal, and nobody can tell. <bookmark "
+            "mark='c'/> So words that stand far apart look after themselves. How far apart do they have to be?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r"elephent","#FF7A7A",110),B.arrow(),B.pic("elephant",2.6),buff=0.7), r"you know what they meant"),
+                B.Panel(B.row(B.say_(r"bat","#5AC8FA",120),B.say_(r"or","#9CA3AF",80),B.say_(r"cat","#FFD166",120),buff=0.8), r"one letter apart"),
+                B.Panel(picture("envelope > ?"), r"nobody can tell"),
+                B.Panel(B.row(pix.dot("#5AC8FA") if hasattr(pix,"dot") else B.say_(r"$\bullet$","#5AC8FA",120),B.arrow(4.0),B.say_(r"$\bullet$","#FFD166",120),buff=0.5), r"how far is far enough?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Hamming distance", r"What makes a set of words a good code?", lit=(1950, 1950), extra=((1950, r"Hamming: \ distance, \ spheres"),), part=PART, said="Chapter two. Hamming distance.")
@@ -150,13 +169,13 @@ class Distance(WatchScene):
                   font_size=22, color=DATA),
         ).arrange(DOWN, buff=0.25).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "The smallest distance between two codewords decides what a code can do. <bookmark mark='a'/> With "
-            "distance d, up to d minus one flips can never turn one codeword into another, so they are always "
-            "detected. And up to half of d minus one can be corrected, because the balls of that radius around "
-            "codewords do not overlap. <bookmark mark='b'/> You can also trade: correct a few errors and still "
-            "detect more. <bookmark mark='c'/> Erasures are cheaper than errors. If you know which positions are "
-            "missing, any d minus one of them can be filled in, because only one codeword agrees with what is left. "
-            "Chapter seven's QR code will use exactly this."
+            
+            "The smallest distance between two codewords decides everything. Call it d. <bookmark mark='a'/> "
+            "Fewer than d flips can't turn one codeword into another, so you'll always notice them. And if fewer "
+            "than half of d are flipped, the nearest codeword is still the right one. <bookmark mark='b'/> You "
+            "can also mix the two: repair a few flips, and still notice more. <bookmark mark='c'/> It's easier "
+            "when you know which places are missing. Then you can fill in up to d minus one of them, because only "
+            "one codeword fits what's left. That's how a torn QR code gets read."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, ln in zip("abc", lines):

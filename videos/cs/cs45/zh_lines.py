@@ -22,6 +22,70 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "Next time, Part 46: logs, streams and warehouses.":
+        "下一次，第46部分：日志、流与数据仓库。<bookmark mark='a'/>每家公司的数据最终都会进入一份只追加的日志和一个按列存储的仓库，<bookmark mark='b'/>中间有流处理器在不停地算出答案，<bookmark mark='c'/>难的是时间：<bookmark mark='d'/>事件会迟到、乱序，还会来不止一次。<bookmark mark='e'/>Job 变成了一份实时的前二十名，数据来自小说的词流。",
+    "You must not miss this train. So you set two alarm clocks, because surely they won't both fail.":
+        "这趟火车绝不能误。于是你定了两个闹钟，总不至于两个都坏。<bookmark mark='a'/>你把它们都插在床边。夜里停电了，你醒来已经十点。<bookmark mark='b'/>两个闹钟同时坏掉的机会，你是算过的。<bookmark mark='c'/>可它们共用一个插座，这一点你没算进去。一些非常大的公司也漏掉过。",
+    "A single bus ticket costs four pounds, and a pass for the month costs eighty.":
+        "一张单程公交票四镑，一张月票八十镑。<bookmark mark='a'/>哪个便宜？要看你多久坐一次。二十趟，正好打平。<bookmark mark='b'/>还有第三种票。它很便宜，可司机随时可能在哪一站请你下车。<bookmark mark='c'/>要是不赶时间，你也许会买。计算机正是按这三种方式卖的。",
+    "The walls of your flat are thin. When the neighbour plays the drums, you can't work.":
+        "你家公寓的墙很薄。邻居打鼓时，你就没法干活。<bookmark mark='a'/>邻居出门了，你也知道。你从没监视过谁，只是没法不听见。<bookmark mark='b'/>而整栋楼停电时，你们俩一起摸黑。<bookmark mark='c'/>云里的程序也有这样的邻居，而且看不见他们是谁。",
+    "Backstage there's a table for the props, with the outline of each one drawn on it. The cup goes here, the crown there.":
+        "后台有一张放道具的桌子，每件道具的轮廓都画在桌面上。杯子放这儿，王冠放那儿。<bookmark mark='a'/>每次开演前都有人来看一眼。空着的轮廓说明少了东西。<bookmark mark='b'/>没有轮廓的东西，就不该在那里。<bookmark mark='c'/>要是能给满满一栋楼的计算机也画上这样的轮廓呢？",
+    "Two companies share one tower, and each has a room five. A letter comes for room five. Which one?":
+        "两家公司合用一座大楼，各有一间五号房。来了一封寄给五号房的信。是哪一间？<bookmark mark='a'/>门房把它装进一个更大的信封，在上面写好公司和楼层。<bookmark mark='b'/>到了楼上，有人拆掉外面那层，信原样送到。<bookmark mark='c'/>两家公司谁也不会知道，对方也有一间五号房。",
+    "You have one photo of your great-grandmother, and you never want to lose it. So you make a copy, and keep both in the same drawer.":
+        "你有一张曾祖母的照片，永远也不想弄丢。于是你复印了一张，把两张放进同一个抽屉。<bookmark mark='a'/>然后着火了。<bookmark mark='b'/>下一回，一张给姐姐，一张给住在海边的朋友。现在得三座房子在同一个星期里烧掉才行。<bookmark mark='c'/>这有多不可能？替全世界保管照片的人，需要一个数字。",
+    "You could buy a car. It stands outside all night, and you pay for it while you sleep.":
+        "你可以买辆车。它整夜停在门外，你睡着的时候也在为它花钱。<bookmark mark='a'/>也可以坐出租车，只付这一程的钱。<bookmark mark='b'/>一周两次，出租车胜出。一天二十次，就不行了。<bookmark mark='c'/>而有时候，你得在雨里站十分钟才等到一辆。这样租一台计算机，这三样你全都会碰上。",
+    "You're in a strange hotel, and the shower is cold. You turn the tap. Nothing happens, so you turn it further.":
+        "你住在一家陌生的旅馆，淋浴是冷的。你拧了拧龙头，没动静，于是再拧大一点。<bookmark mark='a'/>十秒后，水烫得要命。你跳开，一把拧回去。<bookmark mark='b'/>十秒后，又成了冰水。<bookmark mark='c'/>龙头没问题。麻烦就在那十秒。一台负责增减计算机的机器，也站在同样的淋浴下面。",
+    "Six bags, one car, and the last one won't go in.":
+        "六个包，一辆车，最后一个怎么也塞不进去。<bookmark mark='a'/>于是你全拿出来，先放最大的。然后是帐篷。再把鞋子塞进缝里。<bookmark mark='b'/>同样的包，同样的车，这回关上了。<bookmark mark='c'/>有家公司正在用几千辆车做这件事，每多开一辆都得付钱。",
+    "You don't tell your heating when to switch on. You set it to twenty degrees, and go out.":
+        "你不会告诉暖气几点该开。你把它调到二十度，就出门了。<bookmark mark='a'/>有人忘了关窗，它就开了。太阳出来，它又停了。<bookmark mark='b'/>它不知道什么窗户和太阳。它只知道二十度，还有现在是多少度。<bookmark mark='c'/>你能不能也这样照看一万台机器？",
+    "In April 1956 a ship left Newark with fifty-eight big metal boxes on its deck.":
+        "1956年4月，一艘船离开纽瓦克，甲板上放着五十八个大铁箱。<bookmark mark='a'/>在那之前，每一袋、每一桶都要靠人搬上船，一艘船可能在港口停上好几天。<bookmark mark='b'/>现在，起重机一次吊一箱，谁也不用知道里面是什么。<bookmark mark='c'/>同一个箱子，装得上船、卡车和火车。程序员把这个主意拿了过来，连名字也一起。",
+    "In an old western, the town has a bank, a saloon and a jail. Walk round the back, and there's nothing but planks.":
+        "老西部片里，小镇上有银行、酒馆和监狱。绕到背后一看，只有木板。<bookmark mark='a'/>剧组只搭了镜头拍得到的部分。<bookmark mark='b'/>程序也同样好骗。给它一个举动像磁盘的东西，它就相信那是磁盘。<bookmark mark='c'/>那么，一台计算机最少要搭出多少来？",
+    "Work your laptop hard, and it gets warm on your knees.":
+        "让笔记本电脑使劲干活，它在你腿上就会发热。<bookmark mark='a'/>现在把五万台放进一座大厅。得有人日夜不停地把热量送出去。<bookmark mark='b'/>你的笔记本也许几年才坏一次。在这里，午饭前就会有东西坏掉。<bookmark mark='c'/>所以，它已经不算是一间装满计算机的屋子了。那它是什么？",
+    "In practice. Write down the state you want, let controllers get you there, and never fix production by hand. Size containers from measurements, and pack them by every resource, not just processor time. Scale gently, quickly up and slowly down. Spread copies across zones and racks, and test restoring your data, not just backing it up. Put an owner's name on everything, run batch work on spot machines with checkpoints, and watch what it costs to move data out.":
+        "在实践中。写下你想要的状态，让控制器带你到那里，绝不手工修补生产环境。根据测量来定容器的大小，按每一种资源来装箱，不只看处理器时间。伸缩要温和，扩得快，缩得慢。把副本分散到不同的可用区和机架，不光要备份数据，还要测试恢复。给每样东西写上负责人的名字，把批处理放在带检查点的竞价机器上，并盯紧把数据搬出去的费用。",
+    "What we built. Control loops that compare what should be with what is, and close the gap, even when messages are lost. Scheduling as bin packing: NP-hard, and nearly solved by putting the big things first. Autoscalers as showers with a slow tap, and Erlang's formula for how many servers a queue needs. Durability derived from a chain of failures and repairs, and the shared plug that spoils the sum. And a bill for everything. One idea runs through it: the cloud is this whole series at the size of a building, with a price on every decision.":
+        "我们造了些什么。控制循环，把应有的和现有的作比较，再补上差距，哪怕丢了消息。把调度当作装箱：NP 难，而先放大件就几乎解决了。自动伸缩就像龙头迟钝的淋浴，还有 Erlang 的公式，说明一条队需要多少台服务器。从一连串故障与修复推导出的持久性，以及让算式落空的那个共用插座。还有一切的账单。贯穿其中的是一个想法：云就是整个系列放大到一栋楼的尺寸，每个决定都标了价。",
+    "Clouds are built around things that fail together.":
+        "云是围绕“会一起坏掉的东西”来建的。<bookmark mark='a'/>一个区域是一座都市圈，里面有几个可用区。亚马逊说，它的可用区是各自独立的建筑，有自己的供电和网络，相隔许多公里，但彼此在一百公里以内。远到不会一起坏，又近到能让副本保持同步。<bookmark mark='b'/>每一层都叫一个故障域。<bookmark mark='c'/>主机会丢一块磁盘，或者崩溃。<bookmark mark='d'/>机架共用一路供电和一台交换机。<bookmark mark='e'/>可用区可能断电，或者失去冷却。<bookmark mark='f'/>而在2017年2月，一条敲错的命令让北弗吉尼亚的亚马逊 S3 停了大约四个小时。",
+    "But in what order? <bookmark mark='a'/> The code already says that too. The service uses the subnet, the database and the queue. The database lives in the subnet, and the subnet in the network. That's a graph with no loops. <bookmark mark='b'/> Part 18's topological order makes sure that nothing is made before what it needs. First the database grows, then the queue appears, and then the service, which uses both. Destroying goes the other way, and our planner leaves it until the end, so the old cache goes last. <bookmark mark='c'/> The database and the queue don't need each other, so they can be done at the same time. It's Part 41's build system again, with machines where the files were.":
+        "可是按什么顺序？<bookmark mark='a'/>代码其实也已经说了。服务用到子网、数据库和队列。数据库在子网里，子网在网络里。这是一张没有环的图。<bookmark mark='b'/>第18部分的拓扑排序保证，没有哪样东西会先于它所需要的东西被创建。先是数据库变大，然后队列出现，最后是两者都要用的服务。销毁的方向相反，我们的计划器把它留到最后，所以旧缓存最后才走。<bookmark mark='c'/>数据库和队列互不需要，所以可以同时进行。这又是第41部分的构建系统，只是文件换成了机器。",
+    "How does a tool turn that file into a cloud? It compares two lists.":
+        "工具怎样把那个文件变成一片云？它比较两份清单。<bookmark mark='a'/>一份是现有的东西。Terraform 用一个文件记着自己造过的一切，并和云核对。另一份是代码要的东西。<bookmark mark='b'/>现在按名字配对。网络和子网一致，就不去动它们。数据库太小，于是修改。队列和服务还没有，于是创建。旧缓存已经没人要了，于是销毁。<bookmark mark='c'/>这就是计划：新增两个，修改一个，销毁一个。动手之前有人来读它，而数据库旁边出现“销毁”两个字，正是他们要找的。",
+    "And now the line on the bill that surprises people.":
+        "现在来看账单上最让人吃惊的一行。<bookmark mark='a'/>把数据搬进云是免费的。搬出来，按亚马逊2024年的标价，每 GB 九美分，打折前大约每 TB 九十美元。可用区之间也要付钱。<bookmark mark='b'/>存一 GB，一个月是二点三美分。所以把一样东西送出去一次，抵得上存它将近四个月。<bookmark mark='c'/>我们的三十部小说，二十五 MB，大约要五分之一美分：对一个读者不算什么，对几百万读者就不一样了。<bookmark mark='d'/>所以数据有引力。程序搬到数据所在的地方，靠近用户的缓存省去重复下载，第48部分会讲到，而离开的代价，也是客户留下来的原因之一。",
+    "With an envelope inside an envelope, Part 36's encapsulation.":
+        "靠的是信封套信封，也就是第36部分的封装。<bookmark mark='a'/>一台机器发出一个普通的数据包，从 10.0.1.5 到 10.0.2.7。真正的网络根本不知道那是哪儿。<bookmark mark='b'/>但宿主机的虚拟交换机可以查到：对这个租户来说，它在另外那台宿主机上。<bookmark mark='c'/>于是它把数据包装进一个新的数据包，写上那台宿主机的地址，再加一小段写明租户网络的头。在2014年的 VXLAN 里，这个头有八个字节，其中二十四位是编号，够大约一千六百万个网络用。<bookmark mark='d'/>另一头的宿主机把它拆开，再交过去。包装大约多出五十个字节，所以这类网络允许的数据包往往略小一点。<bookmark mark='e'/>谁住在哪儿的那张表，由第四章那样的控制器来保持正确。亚马逊在自己的网卡上做包装，谷歌则在每台宿主机上用软件来做。",
+    "Everybody in the building wants what looks like their own private network.":
+        "楼里的每个人都想要一个看起来属于自己的私有网络。<bookmark mark='a'/>虚拟私有云就给你一个。你挑一段地址，这里是 10.0.0.0/16，再切成子网，每个可用区一个。<bookmark mark='b'/>路由表说明数据包往哪儿走：范围之内的留在本地，其余的都去通往互联网的网关。<bookmark mark='c'/>安全组是每台机器虚拟网卡上的防火墙。你允许了提问，回答就可以进来。<bookmark mark='d'/>而这些线路一条也不存在。两个租户可以都选 10.0.1.5，就在同一个物理网络上，却永远看不到对方的数据包。怎么做到的？",
+    "How many instances do you need?":
+        "你需要多少个实例？<bookmark mark='a'/>第31部分的 John Little 定律说：请求多久来一个，乘以每个待多久。<bookmark mark='b'/>每秒二十六个请求，每个十分之一秒，平均是两三个，突发时更多。<bookmark mark='c'/>每秒一千个，就是一百个实例。<bookmark mark='d'/>有个上限。亚马逊默认每个账户在每个区域同时最多一千个，所以这样的函数大约到每秒一万个请求就封顶，其余的被挡回去，待会儿再试。而且一次运行不能超过十五分钟。<bookmark mark='e'/>但最先撑不住的往往在函数后面：一千个实例，各开一条连接，能淹没一个只准备接待几十条的数据库。",
+    "The catch is the first ride.":
+        "麻烦在于第一程。<bookmark mark='a'/>要是没有热着的实例，平台就得启动一台微型虚拟机，启动语言运行时，再加载函数要用的库。这就是冷启动，可能比请求本身久得多。<bookmark mark='b'/>所以平台会让实例在用过之后再活一阵。留的时间短，这十二个请求里有六个是冷启动。<bookmark mark='c'/>留得久一点，就只有两个，可内存几乎整整一小时都闲着，总得有人付钱。<bookmark mark='d'/>2020年，Shahrad 和同事研究了 Azure Functions。有些应用被调用的次数比别的多出好多个数量级，所以没有哪个等待时间适合所有应用，他们的策略为每个应用分别学一个。你也可以花钱让实例一直热着，或者从快照恢复。",
+    "In 2014 Amazon launched Lambda, and a new kind of deal.":
+        "2014年，亚马逊推出了 Lambda，也推出了一种新的交易方式。<bookmark mark='a'/>你根本不租机器。你交出一个函数，说明什么会触发它：一个网页请求、一个新文件、队列里的一条消息，或者一个定时器。<bookmark mark='b'/>每一次，平台找到或启动一个实例，运行你的函数，按毫秒收费。<bookmark mark='c'/>没有事情发生时，什么也不运行，你一分钱也不付。它能缩到零。<bookmark mark='d'/>但实例随时可能消失。所以凡是要留下来的都得放进存储，函数之间也靠它来交谈。2019年，伯克利的 Jonas 和同事列出了这些局限，同时预言这种方式仍会主导云计算。",
+    "How hard is it? Remember partition, from Part 26: can you split some numbers into two halves with the same sum?":
+        "这有多难？还记得第26部分的划分问题吧：能不能把一些数分成和相等的两半？<bookmark mark='a'/>把每个数除以总和的一半，再问它们能不能放进两个箱子。三、一、一、二、二、一共是十。三加一加一是五，二加二加一也是五。<bookmark mark='b'/>三、三、三、一也是十，可怎么也凑不出五，所以需要第三个箱子。<bookmark mark='c'/>所以，一个快速的装箱方法也就能解决划分问题，装箱是 NP 难的。连分辨两个箱子还是三个都很难。除非 P 等于 NP，没有哪种快速方法能保证比最优的一点五倍更好。",
+    "All of this hangs on one safe record of what you want.":
+        "这一切都系于一份可靠的记录，写着你想要什么。<bookmark mark='a'/>你把它交给 API 服务器，只有它和存储打交道。它把一切都存进 etcd，一个用第38部分的 Raft 复制的键值存储。每次写入都要多数同意，所以三个成员能承受一次故障，五个能承受两次。<bookmark mark='b'/>控制器和节点代理之间从不对话。各自盯着 API 服务器上归自己管的东西。<bookmark mark='c'/>每个对象都有版本号，根据旧版本作出的修改会被拒绝。<bookmark mark='d'/>连调度器也只是又一个控制器。它寻找还没有机器的 pod，给每个安排一台。怎么选，是下一章的事。",
+    "A control group turns a limit into a sum.":
+        "控制组把限制变成一道算术题。<bookmark mark='a'/>这一组每十万微秒里可以用五万微秒的处理器时间：半个处理器。<bookmark mark='b'/>忙碌的进程跑五十毫秒，然后被停下，直到下一个周期。<bookmark mark='c'/>正好这时到来的请求就得等，而从容器里面谁也看不出原因。限制就这样变成了第39部分说的慢尾巴。<bookmark mark='d'/>内存更不留情。这一组可以有二百五十六 MiB。要是它还要更多，而内核又腾不出来，组里就会有进程被杀掉，再由第四章的编排器重新启动。<bookmark mark='e'/>同样的这些文件还限制进程的数量，以及使用磁盘的速度。",
+    "Why give one small function a whole virtual machine?":
+        "为什么要给一个小小的函数一整台虚拟机？<bookmark mark='a'/>Lambda 刚推出时，用虚拟化隔开客户，用容器隔开同一客户的函数。所以每个客户都得有自己的虚拟机。<bookmark mark='b'/>有了 Firecracker，每个函数都有自己的微型虚拟机，陌生人可以安全地共用一台宿主机，紧紧挨在一起。<bookmark mark='c'/>而且墙后还有墙。逃出函数的代码还得攻破客户机的内核。然后得攻破 KVM，或者那一小组设备。再然后，它也只是到了 Firecracker 进程里，而这个进程被一个狱卒关在空的文件树里，有自己的命名空间和控制组，只许用少数几个系统调用。",
+    "All that pretending is a lot of code.":
+        "这么多假装，要写很多代码。<bookmark mark='a'/>通用的监控器几乎可以扮演任何一台 PC：固件、PCI 总线、显卡、USB、声音、磁盘、网卡，甚至软驱。而每一样都要读取恶意客户机可以随意设定的值。<bookmark mark='b'/>2015年，QEMU 假装的软驱里有个叫 VENOM 的漏洞，让客户机能逃到宿主机上，而那些服务器从来没见过软盘。<bookmark mark='c'/>亚马逊的 Firecracker 2018年开源，2020年由 Alexandru Agache 和同事撰文介绍，它只留五种设备：一块网卡、一块磁盘、一个通往宿主机的套接字、一个串行控制台，还有一丁点键盘控制器，只用来关机。它脱胎于谷歌的 crosvm，用 Rust 写成。",
+    "Now follow the electricity.":
+        "现在跟着电走。<bookmark mark='a'/>它从电网进来，经过变压器、不间断电源、配电单元、机架，再到每台服务器自己的电源。每一步都有一点变成热量。<bookmark mark='b'/>要是电网断了，电池会撑住启动柴油发电机所需的几秒钟。<bookmark mark='c'/>大楼按固定的瓦数设计，多了不行，所以最先用完的是电力，不是空间。<bookmark mark='d'/>不过，几千台服务器几乎从不同时达到峰值。Xiaobo Fan、Wolf-Dietrich Weber 和 Luiz Barroso 在2007年测量过。所以运营者装的服务器比额定值允许的多，总量快到头时再压一压。",
+    "In 2009 Luiz Barroso and Urs Hölzle gave the modern datacentre a name: a warehouse-scale computer.":
+        "2009年，Luiz Barroso 和 Urs Hölzle 给现代数据中心起了个名字：仓库级计算机。<bookmark mark='a'/>这栋楼就是计算机。它有几万台服务器，只有一个主人，运行着几个非常大的服务。<bookmark mark='b'/>它由机架搭成。每个机架装几十台服务器，共用一台交换机和一路供电，机架排成长长的一列。<bookmark mark='c'/>每两列面对面。冷风从它们正面之间吹进来，服务器的风扇把它抽过去，热风从背后出来，进入单独的通道，再送去冷却。",
     "Your photos are in the cloud. So where are they?":
         "你的照片在云端。那它们到底在哪儿？<bookmark mark='a'/>在一栋楼里。它有好几个足球场那么大，几乎没有窗户，用电量抵得上一座小镇。<bookmark mark='b'/>它们在里面几千个铁柜子中的一个，某台机器，某块硬盘上，别处还有副本，以防那块硬盘今晚坏掉。<bookmark mark='c'/>那栋楼是别人的，你只租了薄薄的一片。<bookmark mark='d'/>怎样把这样一栋楼分给几百万个陌生人，让每个人都觉得只有自己？",
     # ------------------------------------------------------------------ s01_hook

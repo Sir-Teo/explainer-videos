@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, View3, grid_table, load, mono, words)
 
@@ -7,9 +10,25 @@ from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, View3, 
 class KleeMinty(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cube()
         self.counts()
         self.smoothed()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody who doesn't like you has designed a building. You want to get to the roof, and on every "
+            "landing you take the steepest stairs. <bookmark mark='a'/> You climb and climb. <bookmark mark='b'/> "
+            "And you go through every single room before you come out at the top. <bookmark mark='c'/> Then you "
+            "look back, and see that there was a door to the roof next to the one you came in by."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("blueprint > p1"), r"a building, made by an enemy"),
+                B.Panel(B.bars([(k,'','','#5AC8FA') for k in (1,2,3,4,5,6,7,8)],2.6,0.6,0.08), r"always the steepest stairs"),
+                B.Panel(pix.graph({'a':(-2,-1.2),'b':(-0.7,-1.2),'c':(-0.7,0),'d':(-2,0),'e':(-2,1.2),'f':(-0.7,1.2),'g':(0.7,1.2),'h':(0.7,0),'i':(0.7,-1.2),'j':(2,-1.2)},['ab','bc','cd','de','ef','fg','gh','hi','ij'],hot=('ab','bc','cd','de','ef','fg','gh','hi','ij')), r"through every room"),
+                B.Panel(B.row(B.pic('door',2.6), B.arrow(), picture('trophy').scale_to_fit_height(2.2), buff=0.7), r"one door led straight up"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Exponential in theory, \ fast in practice", r"Can the walk take forever?", lit=(1972, 2001), extra=((1972, r"Klee--Minty"), (2001, r"smoothed analysis")), part=PART, said="Chapter four. Exponential in theory, fast in practice.")
@@ -56,14 +75,14 @@ class KleeMinty(WatchScene):
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             (
-            "How many pivots can simplex need? <bookmark mark='a'/> Klee and Minty constructed deformed cubes "
-            "showing exponential behavior for Dantzig's rule. <bookmark mark='b'/> We execute a fixed "
-            'power-coefficient variant: each upper row depends on all earlier coordinates, with powers of two in '
-            'the matrix and powers of five on the right. The objective also uses powers of two. This is the '
-            "model drawn here after rescaling the axes. <bookmark mark='c'/> Exact arithmetic checks feasibility "
-            'and strict objective increase at every visited vertex. Dantzig visits all two to the n vertices on '
-            "these instances. <bookmark mark='d'/> In three dimensions that is seven pivots through eight "
-            'corners, not a theorem about every pivot rule or every cube.'
+            
+            "How long can the walk get? <bookmark mark='a'/> Victor Klee and George Minty built a cube that has "
+            "been squashed in just the wrong way. Dantzig's rule gets lost in it. <bookmark mark='b'/> Ours is a "
+            "close relative of theirs, with powers of two and powers of five. We've stretched the axes, so that "
+            "you can see it. <bookmark mark='c'/> At every corner we checked with exact numbers that it's "
+            "allowed, and that the profit really went up. And Dantzig's rule visits every single corner. "
+            "<bookmark mark='d'/> In three dimensions that's seven steps, through all eight. Other rules, or "
+            "other cubes, may do better."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -108,14 +127,15 @@ class KleeMinty(WatchScene):
             side.width = 6.2
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "We ran our simplex on Klee–Minty cubes up to twelve dimensions. <bookmark mark='a'/> Dantzig's rule "
-            "takes exactly two to the n minus one pivots, every time: four thousand and ninety-five at twelve. "
-            "<bookmark mark='b'/> Bland's rule does better on this cube but is exponential on its own variants, as "
-            "David Avis and Chvátal showed. <bookmark mark='c'/> The greatest-improvement rule, which tries every "
-            "edge and takes the one that gains most, solves this cube in one pivot; Robert Jeroslow built cubes in "
-            "1973 that defeat it too. <bookmark mark='d'/> The pattern repeated for decades: almost every pivot rule "
-            "proposed has acquired its own bad example, the last famous one, Zadeh's rule, in 2011. <bookmark "
-            "mark='e'/> No pivot rule is known to run in polynomial time."
+            
+            "We tried it on cubes of up to twelve dimensions. <bookmark mark='a'/> Dantzig's rule takes two to "
+            "the n minus one steps, every time. At twelve, that's four thousand and ninety-five. <bookmark "
+            "mark='b'/> Bland's rule does better here. But it has bad cubes of its own, as David Avis and Chvátal "
+            "showed. <bookmark mark='c'/> Another rule tries every edge, and takes the one that gains most. It "
+            "solves this cube in a single step. In 1973 Robert Jeroslow built cubes that defeat that one too. "
+            "<bookmark mark='d'/> It went on like this for decades. Somebody had a new rule, and somebody else "
+            "found its bad example. Zadeh's rule, the last famous one, fell in 2011. <bookmark mark='e'/> To this "
+            "day, nobody knows a rule that is always fast."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
                       LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.1))
@@ -151,17 +171,15 @@ class KleeMinty(WatchScene):
         ).arrange(DOWN, buff=0.26).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "Finite experiments and smoothed analysis answer different questions. <bookmark mark='a'/> Our dense "
-            'positive random LPs take relatively few Dantzig pivots on these one hundred seeded instances; their '
-            "optimal values are checked independently. <bookmark mark='b'/> Spielman and Teng analyze a "
-            'particular two-phase shadow-vertex method under additive Gaussian perturbations of constraint '
-            'normals and right-hand sides. Their expected polynomial bound depends on dimensions and inverse '
-            "perturbation scale. It is not a theorem for our Dantzig implementation. <bookmark mark='c'/> Our "
-            'separate cube experiment multiplies nonzero matrix entries by one plus sigma times a Gaussian. '
-            'Zeros stay zero. The table summarizes only optimal runs and separately counts unbounded ones; every '
-            "status is checked against another solver. <bookmark mark='d'/> These observations illustrate "
-            'sensitivity under this chosen model. They do not establish the shadow-vertex theorem, nor show that '
-            'all bad instances disappear under arbitrary noise.'
+            
+            "So why is simplex so quick in real life? <bookmark mark='a'/> On a hundred random programs it takes "
+            "only a few steps. A second program checked the answers. <bookmark mark='b'/> Daniel Spielman and "
+            "Shang-Hua Teng gave a reason. Shake any problem a little, with random noise, and a version of "
+            "simplex is fast on average. Their proof is about one particular version, and it isn't ours. "
+            "<bookmark mark='c'/> We shook the cube as well. Every number that wasn't zero was nudged by a small "
+            "random amount. The table shows how many steps it then took, and how often the problem had no limit "
+            "any more. <bookmark mark='d'/> So the bad cubes are fragile, at least under this kind of shaking. "
+            "That's what we saw, and it isn't a proof."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(g2))

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -9,10 +11,27 @@ from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid
 class Bill(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.breakeven()
         self.spot()
         self.ledger()
         self.carbon()
+
+    def way_in(self):
+        with self.voiceover(
+            "A single bus ticket costs four pounds, and a pass for the month costs eighty. <bookmark mark='a'/> "
+            "Which is cheaper? That depends how often you go. Twenty trips, and they're level. <bookmark "
+            "mark='b'/> And there's a third kind. It's very cheap, but the driver may put you off at any stop. "
+            "<bookmark mark='c'/> If you weren't in a hurry, you might take it. Computers are sold in just these "
+            "three ways."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(picture('ticket').scale_to_fit_height(1.7), '4', '#5AC8FA', 70), B.say_('or', '#9AA4B2', 70), B.named(B.pic('calendar', 1.7), '80', '#FFD166', 70), buff=1.0), r"one trip, or the whole month?"),
+                B.Panel(B.say_(r'20 $\times$ 4 = 80', '#4CD98A', 130), r"twenty trips, and they're level"),
+                B.Panel(picture("bus > stop_sign"), r"very cheap, but off you get"),
+                B.Panel(picture("server_rack > coin"), r"three ways to buy a computer"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Cost, \ carbon, \ and the Job's bill", r"What does a design cost to run?", lit=(2009, 2014), extra=((2009, r"EC2 spot instances"),

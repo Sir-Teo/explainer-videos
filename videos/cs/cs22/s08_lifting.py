@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import geometry as G
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono, words)
@@ -16,8 +17,24 @@ KZ = 0.42
 class Lifting(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tour()
         self.determinant()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a net of triangles drawn on the floor, and you can't make out the rule behind it. <bookmark "
+            "mark='a'/> Then somebody switches on the light. <bookmark mark='b'/> It was never a drawing. It's "
+            "the shadow of something simple that hangs above your head. <bookmark mark='c'/> We're about to do "
+            "the same, and it's one of the loveliest surprises in geometry."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(VGroup(*[Line(a,b,color='#5AC8FA',stroke_width=4) for a,b in (([-2.2,-1.2,0],[0,-1.4,0]),([0,-1.4,0],[2.2,-1,0]),([-2.2,-1.2,0],[-1.2,0.2,0]),([0,-1.4,0],[-1.2,0.2,0]),([0,-1.4,0],[0.9,0.1,0]),([2.2,-1,0],[0.9,0.1,0]),([-1.2,0.2,0],[0.9,0.1,0]),([-1.2,0.2,0],[-0.2,1.5,0]),([0.9,0.1,0],[-0.2,1.5,0]),([2.2,-1,0],[2.0,1.2,0]),([0.9,0.1,0],[2.0,1.2,0]),([-0.2,1.5,0],[2.0,1.2,0]),([-2.2,-1.2,0],[-2.1,1.3,0]),([-1.2,0.2,0],[-2.1,1.3,0]),([-2.1,1.3,0],[-0.2,1.5,0]))]), B.say_('?', '#FFD166', 130), buff=1.0), r"what's the rule here?"),
+                B.Panel(picture("light_bulb"), r"somebody switches on the light"),
+                B.Panel(B.row(B.pic('polytope',2.6), B.arrow(), VGroup(*[Line(a,b,color='#5AC8FA',stroke_width=4) for a,b in (([-2.2,-1.2,0],[0,-1.4,0]),([0,-1.4,0],[2.2,-1,0]),([-2.2,-1.2,0],[-1.2,0.2,0]),([0,-1.4,0],[-1.2,0.2,0]),([0,-1.4,0],[0.9,0.1,0]),([2.2,-1,0],[0.9,0.1,0]),([-1.2,0.2,0],[0.9,0.1,0]),([-1.2,0.2,0],[-0.2,1.5,0]),([0.9,0.1,0],[-0.2,1.5,0]),([2.2,-1,0],[2.0,1.2,0]),([0.9,0.1,0],[2.0,1.2,0]),([-0.2,1.5,0],[2.0,1.2,0]),([-2.2,-1.2,0],[-2.1,1.3,0]),([-1.2,0.2,0],[-2.1,1.3,0]),([-2.1,1.3,0],[-0.2,1.5,0]))]), buff=0.7), r"it was a shadow all along"),
+                B.Panel(picture("eye + polytope"), r"look up"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"The lifting map", r"Why is Delaunay the shadow of a hull?", lit=(1979, 1986), extra=((1979, r"Brown"), (1986, r"Edelsbrunner--Seidel")), part=PART, said="Chapter seven. The lifting map.")
@@ -165,7 +182,15 @@ class Lifting(WatchScene):
             g.add(VMobject(stroke_color=HEAD, stroke_width=9).set_points_as_corners([np.array([x, y, 0]) for x, y in zip(xs, top)]), *[Dot([a, 0.35 * a * a, 0], radius=0.13, color=DATA) for a in t])
             return g
         with self.voiceover(
-            "The lifting map explains the in-circle test. <bookmark mark='a'/> Put four lifted coordinates in the determinant. <bookmark mark='b'/> For counter-clockwise a, b, c, a positive sign means d lifts below their plane and lies inside their circle. Reversing that orientation reverses the sign. <bookmark mark='c'/> In this integer example both determinants are ninety-six; subtracting d's row and expanding the last column proves the identity exactly. <bookmark mark='d'/> A strict illegal-edge flip lowers the lifted surface. With finitely many triangulations and consistent handling of cocircular ties, such flips terminate. <bookmark mark='e'/> The upper envelope of tangent planes gives the same nearest-site regions: squared distance is the common x squared plus y squared minus the tangent-plane height. <bookmark mark='f'/> Our finite Qhull lower hull and Delaunay triangle sets agree on this sample. That numerical check illustrates the theorem; it does not replace an exact construction or a degeneracy policy."
+            
+            "This also explains the test with the circle. <bookmark mark='a'/> Write down the four points with "
+            "their heights, and work out one number. <bookmark mark='b'/> If a, b and c go round to the left, "
+            "then plus means that d lies below their plane, and inside their circle. Go round the other way, and "
+            "the sign flips. <bookmark mark='c'/> Here it comes to ninety-six, in two different ways. It's the "
+            "left-or-right test again, one dimension up. <bookmark mark='d'/> And every flip pushes the surface "
+            "down a little. It can't go down for ever, so the flipping has to stop. <bookmark mark='e'/> You can "
+            "get the pizzerias from it as well. Lay a flat sheet against the bowl at each point, and look down "
+            "from above. <bookmark mark='f'/> We built it both ways, and got the same triangles."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(lift(), r"in-circle is orientation, one dimension up", HEAD),

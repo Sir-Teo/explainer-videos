@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, trace
 
@@ -19,11 +21,27 @@ def box(text, col, w=2.4, h=1.0, size=22):
 class Retries(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.timeouts()
         self.timelines()
         self.compared()
         self.budget()
         self.hedging()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people meet in a narrow corridor. Both step to the left. Both say sorry, and step to the right. "
+            "<bookmark mark='a'/> And again. <bookmark mark='b'/> Being polite doesn't help, and neither does "
+            "being quick. They're too alike. <bookmark mark='c'/> It ends when one of them, by pure chance, waits "
+            "a moment longer. Now put a thousand computers in that corridor."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 <> p1"), r"after you. no, after you"),
+                B.Panel(picture("repeat"), r"both step the same way"),
+                B.Panel(picture("p1 = p1"), r"too alike to get past"),
+                B.Panel(picture("dice > door"), r"a little chance sorts it out"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Timeouts, retries, backoff and jitter", r"When should a client try again?", lit=(1976, 2015), extra=((1976, r"Metcalfe and Boggs: \ Ethernet's backoff"),
@@ -59,14 +77,14 @@ class Retries(WatchScene):
                           r"keys, \ Part 43)", 12.4, font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "A request that never returns is worse than one that fails. <bookmark mark='a'/> A timeout turns an "
-            "endless wait into a known failure; set it from the dependency's measured latency, a little above its "
-            "ninety-nine point nine percentile, and pass the deadline down, so that inner layers stop working for "
-            "callers who have given up. <bookmark mark='b'/> Failures can be retried. But look what "
-            "happens when every layer does it. The database is down, and each of three layers tries four times. "
-            "<bookmark mark='c'/> One tap becomes sixty-four attempts on a database that is already struggling. "
-            "<bookmark mark='d'/> So retry at one layer only, and only requests that are safe to repeat, with "
-            "Part 43's idempotency keys."
+            
+            "A request that never comes back is worse than one that fails. <bookmark mark='a'/> So set a timeout, "
+            "a little above the slowest answers you normally see. Pass the deadline on, too, so that the services "
+            "behind you stop working for somebody who has given up. <bookmark mark='b'/> A failed request can be "
+            "tried again. But look what happens when every layer does that. The database is down, and each of "
+            "three layers tries four times. <bookmark mark='c'/> One tap on a phone becomes sixty-four attempts "
+            "on a database that's already struggling. <bookmark mark='d'/> So retry in one layer only, and only "
+            "things that are safe to do twice."
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes), *[GrowArrow(a) for a in arrows])
             vo.wait_until("a")
@@ -213,14 +231,16 @@ class Retries(WatchScene):
                           r"jitter is far better", 12.4, font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Marc Brooker compared ways to back off in 2015; we repeat his experiment with a hundred "
-            "clients. <bookmark mark='a'/> With no backoff, almost a million calls, and the clients never all "
-            "finish. Plain exponential backoff cuts the calls to under three thousand, but still never finishes. "
-            "<bookmark mark='b'/> Full jitter waits a random time up to the exponential bound. Equal jitter keeps "
-            "half the bound and randomizes the rest. Decorrelated jitter grows from the previous wait instead. All "
-            "three finish, with about a thousand to eighteen hundred calls. <bookmark mark='c'/> Between them the "
-            "differences are small, and change with the load. The lesson is the one Brooker drew: backoff without "
-            "jitter is the mistake; any jitter is far better."
+            
+            
+            "In 2015 Marc Brooker compared ways to back off. We repeated his experiment with a hundred clients. "
+            "<bookmark mark='a'/> With no backoff there are almost a million calls, and they never all finish. "
+            "Plain exponential backoff cuts that to under three thousand, and still they never all finish. "
+            "<bookmark mark='b'/> Now add chance. Full jitter waits a random time up to the limit. Equal jitter "
+            "keeps half the limit and randomizes the rest. Decorrelated jitter grows from the last wait. All "
+            "three finish, with about a thousand to eighteen hundred calls. <bookmark mark='c'/> The differences "
+            "between them are small, and change with the load. His lesson was simple. Backoff without jitter is "
+            "the mistake, and any jitter is far better."
         ) as vo:
             self.play(FadeIn(head), FadeIn(hdr), Create(rule), FadeIn(notes[0]))
             vo.wait_until("a")
@@ -343,14 +363,15 @@ class Retries(WatchScene):
                           r"requests that are safe to repeat", 4.7, font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([4.3, -1.3, 0])
         with self.voiceover(
-            "One kind of retry makes things faster. <bookmark mark='a'/> A request goes to server A, which happens "
-            "to be in a long pause. <bookmark mark='b'/> If no answer has come by a short deadline, send a copy to "
-            "server B, take whichever answer comes first, and cancel the other. Jeffrey Dean and Luiz Barroso called "
-            "these hedged requests, in The Tail at Scale: the tail of Part 39. <bookmark mark='c'/> In our "
-            "simulation, replies are usually quick, but one request in fifty hits a two-hundred-millisecond pause. "
-            "Without hedging the ninety-ninth percentile is two hundred milliseconds. <bookmark mark='d'/> Hedging at "
-            "fifty milliseconds cuts it to fifty-three, for two percent more requests; at twenty, to twenty-five, "
-            "for under four percent. Hedge earlier, and the extra load grows faster than the tail shrinks."
+            
+            "One kind of retry makes things faster. <bookmark mark='a'/> A request goes to server A, which "
+            "happens to have paused. <bookmark mark='b'/> If nothing has come back after a short wait, send a "
+            "copy to server B. Take whichever answers first, and cancel the other. That's called a hedged "
+            "request. <bookmark mark='c'/> In our simulation answers are usually quick, but one in fifty hits a "
+            "two-hundred-millisecond pause. So the ninety-ninth percentile is two hundred milliseconds. <bookmark "
+            "mark='d'/> Hedge after fifty, and it falls to fifty-three, for two percent more requests. After "
+            "twenty, it's twenty-five, for under four percent. Any earlier, and the extra work grows faster than "
+            "the tail shrinks."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lane_a), FadeIn(lane_b))
             vo.wait_until("a")

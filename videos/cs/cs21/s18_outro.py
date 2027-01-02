@@ -23,7 +23,11 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Strings", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Naive search and its worst case; rolling hashes; Knuth, Morris and Pratt's automaton; Boyer and Moore's skips; Aho–Corasick for many patterns. A small suffix tree and a suffix array for all the novels. The Burrows–Wheeler transform and the FM-index. Lempel–Ziv, Huffman and ANS. Alignment, Myers' diff, rsync and content-defined chunking. Periods, palindromes and Lyndon words."
+            
+            "So that's how your computer finds a word in a blink. It learns from its mistakes, and skips what "
+            "can't matter. It follows a whole list of words at once. Or it prepares the text: a tree, a sorted "
+            "list, or a strange transform that packs a book and still answers questions. From there we came to "
+            "zip files, to genes and to git, and to sending only what changed. And to a palindrome in Ulysses."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -53,11 +57,10 @@ class Outro(WatchScene):
             (r"Occam's razor and compression bounds", [57]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 27 proves the conditional lower bounds behind edit distance's quadratic "
-            "wall. Part 28 adds noise to the information theory and builds error-correcting codes. Parts 34 and 35 compress "
-            "storage engines and column stores. Part 41 builds git's merges on Myers' diff and its packfiles on "
-            "delta compression. Part 47's search engine uses inverted indexes and near-duplicate detection, and "
-            "Part 57 connects learning to compression."
+            
+            "Where this comes back. Part 27 looks at why comparing two texts stays slow. Part 28 adds noise, and "
+            "codes that repair it. Parts 34 and 35 pack databases. Part 41 builds git's merges on Myers' diff. "
+            "Part 47 makes a search engine, and Part 57 connects learning with packing."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -94,7 +97,10 @@ class Outro(WatchScene):
             '$\\bigstar$ \\textit{Research.} \\ Reproduce a repetitive-index tradeoff: \\ allocated space, \\ count and locate; \\ audit newer results and their assumptions.',
         ], font_size=22)
         with self.voiceover(
-            'Six exercises are in the notes, with worked mathematical solutions and explicit build guidance. The fifth provides a tested streaming Horspool prototype; a Pebble port and emulator instruction counts remain work for the learner. The starred project reproduces index tradeoffs and audits dated primary papers. It does not ask you to solve a supposedly open problem whose current status has not been established.'
+            
+            "There are six problems in the notes, with solutions or clear steps for building. The fifth is a fast "
+            "search that reads its text as it arrives. We give a tested version, and moving it to Pebble is up to "
+            "you. The one with a star repeats the comparison of indexes, and checks it against newer papers."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)

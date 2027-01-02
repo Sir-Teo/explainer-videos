@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, words)
 
@@ -13,9 +14,25 @@ from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Average(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.planted()
         self.oneway()
         self.bridge()
+
+    def way_in(self):
+        with self.voiceover(
+            "A puzzle book has a thousand puzzles. One is fiendish, and the rest take you a minute. Is it a hard "
+            "book? <bookmark mark='a'/> If you want to boast, yes. <bookmark mark='b'/> But a bank picks a fresh "
+            "puzzle at random every time you log in, and every one of them has to be fiendish. <bookmark "
+            "mark='c'/> So where do you find a problem that's hard on an ordinary day?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.6),B.pic("puzzle",2.2),buff=0.8), r"one fiendish puzzle in a thousand"),
+                B.Panel(picture("trophy"), r"hard enough to boast about"),
+                B.Panel(picture("bank_building > dice > lock"), r"a new puzzle every time"),
+                B.Panel(picture("sun > ?"), r"hard on an ordinary day?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Average case and one-way functions", r"Can hardness be put to work?", lit=(1986, 2005), extra=((1986, r"Levin"), (1996, r"Ajtai"), (2005, r"Regev: \ LWE")), part=PART, said="Chapter fourteen. Average case, and one-way functions.")
@@ -62,7 +79,15 @@ class Average(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP).shift(UP * 0.3)
         fit_right(notes)
         with self.voiceover(
-            "Worst-case NP-hardness does not establish average-case cryptographic hardness. Planted clique gives a specific distributional example. <bookmark mark='a'/> Generate a thousand-vertex random graph with independent fair edges, then plant a clique on a uniformly chosen vertex subset. <bookmark mark='b'/> Twice the base-two logarithm of n is a rough asymptotic reference for the largest background clique. It is not a deterministic finite threshold proving uniqueness of the planted set. <bookmark mark='c'/> The degree heuristic selects high-degree vertices and applies the stated score-based cleanup. Each plotted recovery rate uses twenty actual trials, so sampling uncertainty matters. <bookmark mark='d'/> Spectral algorithms reach different size regimes under their own assumptions and success guarantees. <bookmark mark='e'/> Planted-clique hardness conjectures specify the clique-size regime, distribution, recovery or detection task and computational model. <bookmark mark='f'/> Information-theoretic identifiability and efficient recoverability are different questions."
+            
+            "Here's a puzzle that seems hard on an ordinary day. <bookmark mark='a'/> Take a thousand strangers, "
+            "and toss a coin for each pair to decide whether they're friends. Then hide one group in which "
+            "everybody knows everybody. Can you find it? <bookmark mark='b'/> By pure chance you'd get groups of "
+            "about twenty. So a bigger one stands out, in principle. <bookmark mark='c'/> The easy idea is to "
+            "look for the people with the most friends. Each point here is twenty tries. It starts to work at "
+            "about seventy. <bookmark mark='d'/> Cleverer methods reach somewhat smaller groups. <bookmark "
+            "mark='e'/> Between twenty and there, people think that nothing fast works. That's a guess. <bookmark "
+            "mark='f'/> The group is there, and it's the only one. You just can't get at it."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")
@@ -117,7 +142,15 @@ class Average(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "A one-way function must be efficiently computable yet hard for every probabilistic polynomial-time inverter on its specified random-input distribution. <bookmark mark='a'/> Success means finding any valid preimage, and the allowed success probability must be negligible as the security parameter grows. A finite timing difference is not that definition. <bookmark mark='b'/> The experiment multiplies sampled balanced primes and factors their products with bounded Brent-style rho. <bookmark mark='c'/> The familiar fourth-root-of-the-product rho estimate assumes balanced factors and random-map heuristic behaviour. Actual trials can vary, and budget exhaustion returns no factor without a primality or hardness conclusion. <bookmark mark='d'/> More powerful factoring methods exist; dated record factorizations and this small rho implementation should not be conflated. <bookmark mark='e'/> Factoring-based one-way-function candidates require an appropriate input and preimage domain and an average-case hardness assumption. Their existence does not follow from P differing from NP alone."
+            
+            "A bank needs something that's easy to do and hard to undo, for nearly every number it might pick. "
+            "That's a one-way function. <bookmark mark='a'/> Hard means that any fast program almost never "
+            "manages it. A few slow runs don't prove that. <bookmark mark='b'/> The best-known candidate is "
+            "multiplying two big primes. We did that, and then tried to undo it with a simple factoring method. "
+            "<bookmark mark='c'/> Multiplying hardly slows down as the numbers grow. Undoing it goes up and up, "
+            "and sometimes our method just gives up. <bookmark mark='d'/> Stronger factoring methods exist, so "
+            "don't judge by ours. <bookmark mark='e'/> Nobody has proved that any one-way function exists. That "
+            "would show that P and NP are different, and more besides."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl))
             vo.wait_until("a")
@@ -136,7 +169,16 @@ class Average(WatchScene):
             q = np.array([1.35, 0.55, 0])
             return VGroup(pts, Line(q, [1.15, 0.75, 0], stroke_width=7, color=HEAD), Dot(q, radius=0.15, color=NO), Dot([1.15, 0.75, 0], radius=0.15, color=YES))
         with self.voiceover(
-            "Average-case complexity provides the bridge from algorithms to cryptographic assumptions. <bookmark mark='a'/> Levin’s distributional problems specify both a language and an efficiently samplable input distribution; the reduction must preserve the relevant average-case guarantees. <bookmark mark='b'/> Håstad, Impagliazzo, Levin and Luby showed that one-way functions imply pseudorandom generators, with the necessary quantitative reductions. <bookmark mark='c'/> Further constructions give fundamental private-key primitives. Public-key encryption requires additional capabilities and does not follow from an arbitrary one-way function by this theorem. <bookmark mark='d'/> Ajtai’s lattice results relate particular average-case problems to specified worst-case approximate lattice problems, with dimension and approximation parameters. <bookmark mark='e'/> Regev’s original LWE result uses a quantum reduction from appropriate worst-case lattice problems under its modulus and noise conditions. <bookmark mark='f'/> Worst-case-to-average-case reductions from unrestricted NP-complete problems face known barriers in particular reduction models. Those barriers do not establish that cryptography is impossible."
+            
+            "Suppose one such function does exist. What can you build? <bookmark mark='a'/> First, be clear about "
+            "what hard on an ordinary day means: which problem, and which days. Leonid Levin set that out in "
+            "1986. <bookmark mark='b'/> Then any one-way function can be turned into a maker of fake coins that "
+            "no fast program can tell from real ones. <bookmark mark='c'/> From those you get secret codes for "
+            "people who share a key, and signatures. Secrets between strangers need something more. <bookmark "
+            "mark='d'/> Miklós Ajtai found problems about grids of points where a typical case is as hard as the "
+            "worst case of a related one. <bookmark mark='e'/> Oded Regev added noise, and much of today's new "
+            "cryptography grew from that. <bookmark mark='f'/> Could we start from NP-complete problems? The ways "
+            "we know run into walls. That doesn't mean it can't be done."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(pix.box(r"hard", NO, 80), D.bridge(3.6), B.pic("lock", 2.2), buff=0.6), r"from hardness to secrets", HEAD),

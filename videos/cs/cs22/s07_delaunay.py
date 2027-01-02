@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import geometry as G
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, grid_table, load, mono, words)
@@ -20,10 +21,27 @@ def edges_of(tris):
 class Delaunay(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.empty_circles()
         self.flips()
         self.uses()
         self.emst()
+
+    def way_in(self):
+        with self.voiceover(
+            "You've measured the height of two hundred places in the hills, and now you want to build a model. So "
+            "you join them up with triangles. <bookmark mark='a'/> But how? If a triangle is long and thin, the "
+            "middle of a valley takes its height from a hill far away. <bookmark mark='b'/> The model comes out "
+            "as splinters. <bookmark mark='c'/> There are endless ways to draw the triangles. Is one of them the "
+            "best?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('map_dots',2.6), B.arrow(), VGroup(*[Line(a,b,color='#5AC8FA',stroke_width=4) for a,b in (([-2.2,-1.2,0],[0,-1.4,0]),([0,-1.4,0],[2.2,-1,0]),([-2.2,-1.2,0],[-1.2,0.2,0]),([0,-1.4,0],[-1.2,0.2,0]),([0,-1.4,0],[0.9,0.1,0]),([2.2,-1,0],[0.9,0.1,0]),([-1.2,0.2,0],[0.9,0.1,0]),([-1.2,0.2,0],[-0.2,1.5,0]),([0.9,0.1,0],[-0.2,1.5,0]),([2.2,-1,0],[2.0,1.2,0]),([0.9,0.1,0],[2.0,1.2,0]),([-0.2,1.5,0],[2.0,1.2,0]),([-2.2,-1.2,0],[-2.1,1.3,0]),([-1.2,0.2,0],[-2.1,1.3,0]),([-2.1,1.3,0],[-0.2,1.5,0]))]), buff=0.7), r"join the heights with triangles"),
+                B.Panel(Polygon([-4,-0.5,0],[4,0.2,0],[3.2,0.7,0], color='#FF7A7A', fill_opacity=0.35, stroke_width=6), r"long and thin is bad"),
+                B.Panel(VGroup(*[Polygon([-3.6,-1.5+0.45*k,0],[3.6,-1.2+0.45*k,0],[3.0-0.7*k,-0.9+0.45*k,0], color='#FF9F43', fill_opacity=0.3, stroke_width=4) for k in range(6)]), r"a hill made of splinters"),
+                B.Panel(VGroup(Triangle(color='#4CD98A', fill_opacity=0.35, stroke_width=6).scale(1.5)), r"which triangles are best?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Delaunay triangulations", r"Which triangulation is the best?", lit=(1934, 1977), extra=((1934, r"Delaunay"), (1977, r"Lawson's flips")), part=PART, said="Chapter six. Delaunay triangulations.")
@@ -62,13 +80,12 @@ class Delaunay(WatchScene):
             side.width = 5.0
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "Connect the sites with triangles. There are many ways; which is best? <bookmark mark='a'/> Boris "
-            "Delaunay's answer, from 1934: join three sites whenever the circle through them has no other site "
-            "inside. <bookmark mark='b'/> Those circles are exactly the empty circles of the Voronoi vertices, so the "
-            "Delaunay triangulation is the Voronoi diagram's dual: an edge for every pair of neighbouring regions. "
-            "<bookmark mark='c'/> Whether a point lies inside a circle through three others is decided by a sign, "
-            "the in-circle test, a three by three determinant with squared distances in its last column. Like the "
-            "orientation test, it can be made exact."
+            
+            "So which triangles are best? <bookmark mark='a'/> Boris Delaunay gave an answer in 1934. Join three "
+            "points if the circle through them has no other point inside. <bookmark mark='b'/> You've seen those "
+            "circles already, where three borders meet. So it's the map of the pizzerias again, seen from the "
+            "other side: join two shops whenever their regions touch. <bookmark mark='c'/> And whether a point is "
+            "inside a circle comes down to one sign, just like left or right. It can be worked out exactly too."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sd))
             vo.wait_until("a")
@@ -112,16 +129,16 @@ class Delaunay(WatchScene):
         ux, uy, r = G._circumcircle(P[a0], P[b0], P[c0])
         bad = Circle(radius=r * s, color=NO, stroke_width=2).move_to(f((ux, uy)))
         with self.voiceover(
-            "How do we find it? Charles Lawson's method, from 1977, starts from any triangulation at all. <bookmark "
-            "mark='a'/> This one connects the points as a sweep from left to right meets them, and it is full of "
-            "slivers: <bookmark mark='b'/> its thinnest angle is under half a degree. <bookmark mark='c'/> Look at "
-            "two triangles sharing an edge. If the far corner of one lies inside the circle of the other, the edge "
-            "is illegal; flip it, replacing it with the other diagonal of the quadrilateral. Repeat. <bookmark "
-            "mark='d'/> Seventeen flips later no edge is illegal, and what is left is the Delaunay triangulation. "
-            "<bookmark mark='e'/> Its smallest angle has grown tenfold, and Robin Sibson proved that among all "
-            "triangulations of the points, Delaunay's maximizes the smallest angle. <bookmark mark='f'/> Why does "
-            "flipping ever stop? The next chapter will show that each flip pushes down a surface in three dimensions, "
-            "which cannot go down forever."
+            
+            "How do you get there? In 1977 Charles Lawson said: start anywhere. <bookmark mark='a'/> These "
+            "triangles were made by joining up the points from left to right, and they're full of splinters. "
+            "<bookmark mark='b'/> The thinnest angle is less than half a degree. <bookmark mark='c'/> Look at two "
+            "triangles that share a side. If the far corner of one is inside the circle of the other, that side "
+            "is wrong. Take it out, and put in the other diagonal. Then do it again. <bookmark mark='d'/> After "
+            "seventeen flips nothing is wrong any more, and there's the best one. <bookmark mark='e'/> The "
+            "smallest angle has grown tenfold. Robin Sibson proved that no other way of joining these points has "
+            "a larger one. <bookmark mark='f'/> But why does it ever stop? The next chapter has the answer, and "
+            "it needs another dimension."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sd))
             vo.wait_until("a")
@@ -190,7 +207,14 @@ class Delaunay(WatchScene):
             order = sorted(Dl(p).simplices, key=lambda s: -p[s][:, 1].mean())
             return VGroup(*[Polygon(*q[s], stroke_width=2.5, color=DATA, fill_color=interpolate_color(ManimColor("#14324f"), ManimColor(YES), float(min(1, z[s].mean() / 1.4))), fill_opacity=1) for s in order])
         with self.voiceover(
-            "The empty-circle property has useful consequences. <bookmark mark='a'/> Delaunay refinement adds sites to improve simulation meshes. Ruppert's quality and termination guarantees require assumptions about the input geometry; a small required input angle cannot simply be erased. <bookmark mark='b'/> Terrain triangulations and natural-neighbour interpolation use related constructions. <bookmark mark='c'/> In general position, nearest-neighbour edges and the Euclidean minimum spanning tree lie in the Delaunay graph. We check spanning-tree weights next. <bookmark mark='e'/> Sweeps, divide and conquer, and randomized insertion with suitable point location achieve n log n bounds in their arithmetic models. Our walking locator is a simpler implementation and does not acquire that guarantee merely by shuffling."
+            
+            "What is it good for? <bookmark mark='a'/> Engineers use it to cut up bridges and wings for "
+            "simulation. They add extra points until no triangle is too thin. If the shape itself has a very "
+            "sharp corner, though, that corner stays. <bookmark mark='b'/> It turns scattered heights into a "
+            "landscape. <bookmark mark='c'/> And everybody's nearest neighbour is joined to them in it. So is the "
+            "shortest network that connects all the points. We'll check that next. <bookmark mark='e'/> You can "
+            "build it in n log n steps, with a sweep, by splitting, or by adding points in random order. Our own "
+            "version is simpler, and we don't claim that for it."
         ) as vo:
             B.storyboard(self, vo, "abce", [
                 B.Panel(tri(circle=True), r"what the empty circles buy", HEAD),
@@ -225,7 +249,14 @@ class Delaunay(WatchScene):
             side.width = 7.2
         side.to_edge(RIGHT, buff=0.3)
         with self.voiceover(
-            "Here are seventy points, their Delaunay edges, and a minimum spanning tree. <bookmark mark='a'/> Every green edge is present in the triangulation. <bookmark mark='b'/> Remove an MST edge a b and consider its cut. Any site inside the disk with diameter a b is closer to both ends. Joining that site to the endpoint on the other side gives a shorter crossing edge, contradicting minimality. Thus the diameter disk is empty and the edge is Delaunay. <bookmark mark='c'/> Kruskal can search the linear-sized Delaunay graph. For every displayed size, including eight thousand points, we independently run complete-graph Prim after timing and compare total weights within a declared numerical tolerance. Equal weights certify these numerical results; they need not identify a unique tree when ties occur. The two timing columns are separate host measurements."
+            
+            "Here are seventy points, and the shortest network that joins them all. <bookmark mark='a'/> Every "
+            "green line is one of the Delaunay lines. <bookmark mark='b'/> Why? Take a green line from a to b, "
+            "and draw the circle that has it as its diameter. If another point were inside, it would be closer to "
+            "both of them, and you could join up more cheaply by going through it. So the circle is empty, and "
+            "the line is in. <bookmark mark='c'/> That's useful. You only have to look at a few lines per point, "
+            "and not at every pair. For every size up to eight thousand, we also worked it out from all the "
+            "pairs, and the lengths agree. The two columns show the times."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sd))
             vo.wait_until("a")

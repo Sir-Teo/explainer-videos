@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono)
 
@@ -25,9 +29,26 @@ def bitline(text, color, x0, y, pitch=0.27, size=24):
 class Crc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.division()
         self.circuit()
         self.guarantees()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're typing in a long card number, and the page says it's wrong before you've even pressed pay. It "
+            "hasn't asked your bank. <bookmark mark='a'/> The last digit is worked out from all the others, and "
+            "yours doesn't fit. <bookmark mark='b'/> It can't tell you which digit you got wrong. It only says: "
+            "try again. <bookmark mark='c'/> That's cheap, and often it's all you need. How do you notice nearly "
+            "every mistake?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.pay_card(2.4),B.arrow(),pix.cross(1.3),buff=0.7), r"wrong, before you pay"),
+                B.Panel(B.row(pix.cells(tuple("45390172"),color="#5AC8FA",lit=(7,),side=0.95,size=52),buff=0.5), r"the last digit checks the rest"),
+                B.Panel(picture("laptop > repeat"), r"just type it again"),
+                B.Panel(picture("magnifier > ?"), r"can it catch every mistake?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Cyclic codes and CRCs", r"How does a network notice a damaged packet?", lit=(1961, 1975), extra=((1961, r"Peterson and Brown: \ CRC"), (1975, r"CRC-32")), part=PART, said="Chapter eight. Cyclic codes and CRCs.")
@@ -65,16 +86,15 @@ class Crc(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(rows, RIGHT, buff=0.8).align_to(rows, UP)
         fit_right(lines)
         with self.voiceover(
-            "Most of the time a network only needs to notice damage, and ask again. <bookmark mark='a'/> The cyclic "
-            "redundancy check treats bits as the coefficients of a polynomial whose coefficients are zero or one. "
-            "<bookmark mark='b'/> Append a few zeros to the message and divide by a fixed generator polynomial, "
-            "here x cubed plus x plus one. Long division over this field is just exclusive or, with no borrows. "
-            "<bookmark mark='c'/> Send the message followed by the remainder. Now the whole word is divisible by the "
-            "generator. <bookmark mark='d'/> The receiver divides again; a nonzero remainder means something "
-            "changed. <bookmark mark='e'/> In hardware this is a shift register with exclusive-or taps where the "
-            "generator has ones, the linear-feedback shift register of Part 5, consuming a bit per clock. <bookmark "
-            "mark='f'/> The thirty-two-bit version guards every Ethernet frame, zip file and PNG image. Ours agrees "
-            "with zlib's on every test string."
+            
+            "A network can usually just ask again, so it only has to notice. Here's the card trick for data. "
+            "<bookmark mark='a'/> Read the bits as a polynomial of ones and zeros. <bookmark mark='b'/> Put a few "
+            "zeros on the end, and divide by a fixed polynomial. Here it's long division with exclusive-or, and "
+            "nothing to borrow. <bookmark mark='c'/> Send the message with the remainder on the end. Now the "
+            "whole thing divides exactly. <bookmark mark='d'/> The receiver divides again. If anything is left "
+            "over, something changed. <bookmark mark='e'/> In hardware it's only a few cells in a row, and it "
+            "eats one bit per tick. <bookmark mark='f'/> The version with thirty-two bits guards every Ethernet "
+            "frame, every zip file and every PNG picture. Ours gives the same answers as the standard one."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rows[0]))
             vo.wait_until("a")
@@ -179,16 +199,14 @@ class Crc(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, RIGHT, buff=0.7).align_to(tab, UP)
         fit_right(lines)
         with self.voiceover(
-            "What does a CRC catch? <bookmark mark='a'/> The received word differs from the sent one by an error "
-            "polynomial, and the damage goes unnoticed only if the generator divides it. <bookmark mark='b'/> A "
-            "burst, a run of errors no longer than the number of check bits, is a power of x times a polynomial of "
-            "smaller degree, and the generator can never divide that. Our eight-bit CRC caught every burst we tried "
-            "of length up to eight, thirty thousand of each length. <bookmark mark='c'/> Bursts of length nine slip through about "
-            "one time in a hundred and twenty-eight, and random garbage one time in two hundred and fifty-six, "
-            "exactly as the algebra predicts. <bookmark mark='d'/> The thirty-two-bit CRC of Ethernet catches every "
-            "burst up to thirty-two bits and misses random damage once in four billion. <bookmark mark='e'/> But it "
-            "is not a cryptographic hash: anyone can change a message and fix up the CRC. Part 29 builds hashes that "
-            "resist that."
+            
+            "What does this catch? <bookmark mark='a'/> The damage is a pattern of flips, and that's a polynomial "
+            "too. It gets through only if it divides exactly. <bookmark mark='b'/> A short burst never does. Our "
+            "eight-bit check caught every burst of up to eight bits, and we tried thirty thousand of each length. "
+            "<bookmark mark='c'/> Bursts of nine get past about once in a hundred and twenty-eight, and random "
+            "rubbish once in two hundred and fifty-six. <bookmark mark='d'/> With thirty-two bits, every burst up "
+            "to that length is caught, and random damage gets through once in four billion. <bookmark mark='e'/> "
+            "But it's no protection against a person. Anybody can change your message and then fix the check."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(tl))
             for mk, ln in zip("abcde", lines):

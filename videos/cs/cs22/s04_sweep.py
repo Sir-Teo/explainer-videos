@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, grid_table, load, mono, words)
 
@@ -9,8 +11,25 @@ COLS = [DATA, YES, LAM, HEAD, CTRL, "#e07b9a", "#7fd1d1"]
 class Sweep(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.animate_sweep()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Here's a city map with thousands of streets. Where do they cross? <bookmark mark='a'/> You could "
+            "take every street, and compare it with every other. That's millions of comparisons, and nearly all "
+            "of them are for nothing. <bookmark mark='b'/> So lay a ruler across the map, and slide it slowly "
+            "from one side to the other. <bookmark mark='c'/> At any moment it only touches a few. What can you "
+            "learn from those few?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("skyline > map_dots"), r"where do the streets cross?"),
+                B.Panel(B.row(B.say_(r'5{,}000', '#5AC8FA', 110), B.arrow(), B.say_(r'12{,}497{,}500', '#FF7A7A', 110), buff=0.7), r"compare them all? Far too many"),
+                B.Panel(picture("ruler > ruler"), r"slide a ruler across the map"),
+                B.Panel(B.row(VGroup(Line([0,-1.7,0],[0,1.7,0], color='#FFD166', stroke_width=8), *[Line([-2.4,a,0],[2.4,b,0], color='#5AC8FA', stroke_width=5) for a,b in ((1.2,0.6),(0.1,-0.5),(-1.4,-0.3))])), r"it touches only a few at a time"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"The sweep line", r"Which of $n$ segments cross, \ without testing every pair?", lit=(1979,), extra=((1979, r"Bentley--Ottmann"),), part=PART, said="Chapter three. The sweep line.")
@@ -51,17 +70,16 @@ class Sweep(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.25).to_edge(LEFT, buff=0.5)
         kind_col = {"left end": DATA, "right end": GREY_B, "crossing": NO}
         with self.voiceover(
-            "Given n line segments, which pairs cross? Testing every pair takes n squared tests, even when almost "
-            "nothing crosses. <bookmark mark='a'/> Jon Bentley and Thomas Ottmann, in 1979, swept a vertical line "
-            "across the plane from left to right. It stops only at events: the endpoints of segments, and "
-            "crossings, once they have been predicted. <bookmark mark='b'/> Along the way it keeps the status: the "
-            "segments the line currently meets, ordered from top to bottom. <bookmark mark='c'/> The key "
-            "observation is that two segments can only cross after they become neighbours in that order, so we "
-            "only ever test neighbours: when a segment arrives, against the two beside it; when one leaves, the two "
-            "it separated; and at a crossing, the two that swap places meet new neighbours. <bookmark mark='d'/> "
-            "Watch the line move. Each crossing is found by a test made when its two segments first became adjacent, "
-            "and at the crossing they trade places in the status. <bookmark mark='e'/> With a balanced tree for the "
-            "status and a heap for the events, the cost is n plus k, times log n, for k crossings."
+            
+            "Take n line segments. Which of them cross? Testing every pair means about n squared tests, even if "
+            "almost nothing crosses. <bookmark mark='a'/> In 1979 Jon Bentley and Thomas Ottmann slid a line "
+            "across from left to right. It only stops where something happens: where a segment starts, ends, or "
+            "crosses another. <bookmark mark='b'/> It always remembers which segments it's touching, from top to "
+            "bottom. <bookmark mark='c'/> And here's the key. Before two segments can cross, they have to be next "
+            "to each other on the line. So test only neighbours: when one arrives, when one leaves, and when two "
+            "change places. <bookmark mark='d'/> Watch. Every crossing is foreseen the moment its two segments "
+            "become neighbours. <bookmark mark='e'/> With the right bookkeeping, n segments with k crossings cost "
+            "n plus k, times log n."
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[Create(s) for s in S], lag_ratio=0.15), run_time=2.0)
             vo.wait_until("a")
@@ -109,7 +127,15 @@ class Sweep(WatchScene):
                   r"in CAD", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.28).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "We ran our sweep on short random segments, from a hundred to three thousand. Every output pair was independently checked against all pairs after timing. <bookmark mark='a'/> On these general-position inputs, each endpoint and crossing supplies an event; neighbour tests are far fewer than all pairs. These are counts of executed tests, not a bound on total runtime. <bookmark mark='b'/> The textbook balanced-tree algorithm takes n plus k times log n. Our teaching implementation uses a plain list with linear updates, so its measured runtime does not inherit that bound. Chazelle and Edelsbrunner's 1992 algorithm achieves n log n plus k in its comparison model. <bookmark mark='c'/> The broader idea is a sweep: turn a two-dimensional question into a sequence of one-dimensional ones. Fortune's sweep will do that for Voronoi diagrams. <bookmark mark='d'/> Related sweeps support map overlay, chip design checks and polygon operations; robust production versions also need explicit degeneracy handling."
+            
+            "Here it is on random segments, up to three thousand of them. Every crossing was checked by testing "
+            "all the pairs afterwards. <bookmark mark='a'/> It needs far fewer tests than there are pairs. "
+            "<bookmark mark='b'/> The textbook version keeps its list in a tree. Ours is a plain list, so it's "
+            "slower than it could be. In 1992 Chazelle and Edelsbrunner got the cost down to n log n, plus one "
+            "step for each crossing. <bookmark mark='c'/> And the idea goes much further. Turn a flat picture "
+            "into a story, and read it from left to right. We'll use it again for the pizzerias. <bookmark "
+            "mark='d'/> The same trick lays one map on top of another, and checks the wiring of chips. Real "
+            "programs also have to deal with awkward cases, such as three lines through one point."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
                       LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.3))

@@ -35,7 +35,7 @@
  "No. Shamir broke it in 1982, and lattice reduction breaks its variants.": "没有。沙米尔在1982年攻破了它，格基约化能攻破它的各种变体。",
  "A key is split five ways, so that any three shares recover it. What do two shares reveal?": "一个密钥被分成五份，任意三份就能恢复它。两份能透露什么？",
  "Nothing: every key is equally consistent with them.": "什么也不透露：每一个密钥都和它们同样相容。",
- "SIKE was a finalist in the post-quantum contest. In 2022 it was broken. By what?": "SIKE是后量子竞赛的决赛选手之一。2022年它被攻破了。被什么攻破的？",
+ "SIKE was still in the running in the post-quantum contest. In 2022 it was broken. By what?": "SIKE当时还留在后量子竞赛里。2022年它被攻破了。被什么攻破的？",
  "By a classical computer, in about an hour.": "被一台经典计算机，大约用了一个小时。",
  "Last checkpoint. Why does Shor's algorithm threaten both RSA and elliptic curves? And what is learning with errors?": "最后一个检查点。为什么肖尔算法同时威胁RSA和椭圆曲线？什么是带误差学习？",
  "Period finding solves factoring and discrete logarithms alike. And recovering s from A s plus a small error, modulo q.": "求周期同样能解决分解和离散对数。而带误差学习，是从A乘s加上一个小误差，模q，恢复出s。"

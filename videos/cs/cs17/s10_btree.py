@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -16,9 +18,25 @@ def bnode(keys, col=DATA, kw=0.5):
 class Btree(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shape()
         self.split()
         self.height()
+
+    def way_in(self):
+        with self.voiceover(
+            "The answer you need is in a warehouse across town. The drive takes an hour, and reading a page takes "
+            "a second. <bookmark mark='a'/> Fetch the pages one at a time, and you'll spend the week in the van. "
+            "<bookmark mark='b'/> So you bring back a whole shelf on every trip, and read it at home. <bookmark "
+            "mark='c'/> To a processor, a disk is that warehouse. How few trips can you get away with?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("warehouse + magnifier"), r"an hour to get there"),
+                B.Panel(picture("van > van > van > van"), r"one page a trip: a whole week"),
+                B.Panel(picture("van > bookshelf"), r"bring back a whole shelf"),
+                B.Panel(picture("laptop > warehouse > ?"), r"how few trips will do?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"B-trees", r"What if each step costs a disk read?", lit=(1970,), extra=((1970, r"Bayer and McCreight"),), part=PART, said="Chapter nine. B-trees.")
@@ -113,15 +131,13 @@ class Btree(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Here are seeded B-trees with two hundred thousand keys. <bookmark mark='a'/> The measured "
-            "height column counts node levels, including the root. Larger nodes reduce the number of "
-            "blocks along a search path, while doing more work inside a node. <bookmark mark='b'/> A "
-            "rough billion-key capacity illustration uses fan-out two hundred and fifty-six; its four "
-            "levels are not a worst-case bound for every half-full tree. Occupancy, root exceptions and "
-            "cached top levels change the I/O count. <bookmark mark='c'/> B-plus trees are widely used in"
-            " databases and file systems, alongside log-structured, hash, inverted and spatial indexes. "
-            "The external-memory model prices block transfers; it does not erase computation within a "
-            "block."
+            
+            
+            "Here are B-trees with two hundred thousand keys. <bookmark mark='a'/> The wider the node, the fewer "
+            "the levels, though there's more to do inside each node. <bookmark mark='b'/> With two hundred and "
+            "fifty-six children to a node, four levels are enough for a billion keys, if the nodes are well "
+            "filled. And the top levels usually sit in memory anyway. <bookmark mark='c'/> That's why many "
+            "databases and file systems keep their indexes in trees like this."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

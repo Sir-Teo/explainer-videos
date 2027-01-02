@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, big, code, grid_table, load,
                                    mono, words)
@@ -12,11 +13,27 @@ from videos.cs.cs20.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class JobSketch(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.design()
         self.program()
         self.memory()
         self.ledger()
         self.gamble()
+
+    def way_in(self):
+        with self.voiceover(
+            "In 1982 you could buy a home computer with forty-eight kilobytes of memory. <bookmark mark='a'/> Our "
+            "thirty novels would fill it hundreds of times over. <bookmark mark='b'/> Even a list of the "
+            "different words in them wouldn't fit. <bookmark mark='c'/> So surely it could never tell you the "
+            "twenty commonest. Or could it, with half its memory to spare?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(picture('tv').scale_to_fit_height(2.2), B.say_('48 KB', '#FFD166', 110), buff=0.9), r"a home computer of 1982"),
+                B.Panel(picture("bookshelf > !tv"), r"the novels don't fit"),
+                B.Panel(B.row(B.bars([(442,'442 KB','','#FF7A7A'),(48,'48 KB','','#FFD166')],3.0,1.3,1.0)), r"the different words don't fit either"),
+                B.Panel(picture("tv > trophy"), r"and with half to spare?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"The Job in kilobytes", 'Can we find top words without retaining the whole vocabulary?', lit=(2002,), extra=((2002, r"conservative update"),), part=PART, said='Chapter ten. The Job in kilobytes.')
@@ -24,14 +41,15 @@ class JobSketch(WatchScene):
     def design(self):
         with self.voiceover(
             (
-            "Now the Job itself, rebuilt so that it never stores the vocabulary. <bookmark mark='a'/> A Count-Min "
-            "sketch of four rows of 1021 counters estimates every word's count. <bookmark mark='b'/> Only thirty-two"
-            ' words are kept, candidates for the top twenty, in a heap ordered by estimate; a word replaces the '
-            "weakest when its estimate beats it. <bookmark mark='c'/> A table of a hundred and twenty-eight slots "
-            'finds a word among the candidates, and an evicted one is deleted by shifting its neighbours back, '
-            "Knuth's Algorithm R. <bookmark mark='d'/> Estan and Varghese's conservative update raises only the "
-            'counters at the minimum: it still never undercounts, but it adds far less to other words. <bookmark '
-            "mark='e'/> And double hashing gives all four row positions from one division per word."
+            
+            "Now we rebuild the word counter, so that it never stores all the words. <bookmark mark='a'/> A "
+            "sketch of four rows, each with 1021 counters, estimates how often each word has come. <bookmark "
+            "mark='b'/> We keep the actual letters of only thirty-two words, the candidates for the top twenty. A "
+            "new word replaces the weakest, if its estimate is higher. <bookmark mark='c'/> A small table of a "
+            "hundred and twenty-eight slots finds a candidate quickly. When one is thrown out, its neighbours "
+            "move up to close the gap. <bookmark mark='d'/> One refinement, by Estan and Varghese: raise only the "
+            "counters that are already the lowest. It still never counts too few, and it disturbs other words "
+            "much less. <bookmark mark='e'/> And one division per word is enough for all four rows."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [

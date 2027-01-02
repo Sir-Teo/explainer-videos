@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, slots, words)
@@ -14,10 +15,26 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Probing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.linear()
         self.knuth()
         self.measured()
         self.robin()
+
+    def way_in(self):
+        with self.voiceover(
+            "You drive into a long car park, heading for your usual space. Somebody is in it. <bookmark "
+            "mark='a'/> So you take the next one along, or the one after that. <bookmark mark='b'/> On a quiet "
+            "morning that costs nothing. On a Saturday you crawl past a whole row, and then you're in the next "
+            "driver's way too. <bookmark mark='c'/> How full can it get before everyone is crawling?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car > !car"), r"your usual space is taken"),
+                B.Panel(pix.cells(['','','','',''], lit=(1, 2), side=1.5), r"try the next one along"),
+                B.Panel(picture("car*12"), r"a whole row to crawl past"),
+                B.Panel(picture("gauge_face > ?"), r"how full is too full?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Open addressing", r"Can the table itself hold the overflow?", lit=(1963,), extra=((1963, r"Knuth: \ linear probing analysed"),), part=PART, said="Chapter three. Open addressing.")
@@ -47,14 +64,14 @@ class Probing(WatchScene):
             label(r"but runs of full slots merge and grow: \ \textbf{primary clustering}", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Chains cost a pointer per key and a jump in memory per step. Open addressing keeps every key"
-            " in the table itself. <bookmark mark='a'/> On a collision, linear probing tries the next "
-            "slot, and the next, until it finds a free one; a find follows the same path until it finds "
-            "the key or an empty slot. <bookmark mark='b'/> It is one array with no pointers, and the "
-            "next probe is almost always in the same cache line, which is why it is so fast in practice. "
-            "<bookmark mark='c'/> Its weakness is visible in these snapshots of a sixty-four-slot table "
-            "filling up. Full slots form runs, and a key that lands anywhere in a run joins its end, so "
-            "long runs grow faster than short ones and merge. This is primary clustering."
+            
+            "A chain sends you all over memory. What if every key stayed in the table itself? <bookmark "
+            "mark='a'/> When a slot is taken, try the next one, and the next, until you find a free one. To find "
+            "a key, follow the same path. That's called linear probing. <bookmark mark='b'/> It's fast, because "
+            "the next slot is almost always in the piece of memory the processor has just fetched. <bookmark "
+            "mark='c'/> But watch a table of sixty-four slots fill up. Full slots form runs. Any key that lands "
+            "in a run joins its end, so long runs grow faster than short ones, and then they merge. This is "
+            "clustering."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -68,16 +85,15 @@ class Probing(WatchScene):
 
     def knuth(self):
         with self.voiceover(
-            "Knuth analyzed linear probing under random home addresses. <bookmark mark='a'/> The first "
-            "expression is the large-table expected successful-search reference at load alpha. <bookmark "
-            "mark='b'/> The second is the unsuccessful-search or insertion reference, which grows with "
-            "the square of one over the free fraction. These are not exact finite-table identities for "
-            "every fixed hash. <bookmark mark='c'/> Uniform permutation probing is a separate model; its "
-            "reciprocal-free-fraction expression is also an asymptotic reference, with finite "
-            "corrections. <bookmark mark='d'/> At half load the linear references are one point five and "
-            "two point five; at ninety percent they are five point five and fifty point five. <bookmark "
-            "mark='e'/> The rapid growth explains why leaving free space matters. Resizing, deletions, "
-            "key hashing and adversarial choices need their own accounting."
+            
+            "Donald Knuth worked out how long these walks are, when keys land at random in a large table. "
+            "<bookmark mark='a'/> To find a key that's there takes about this many steps on average. Alpha is how "
+            "full the table is. <bookmark mark='b'/> To learn that a key isn't there, or to add one, the free "
+            "fraction is squared. Near the end, that's far worse. <bookmark mark='c'/> If every probe jumped to a "
+            "random place instead, this simpler formula would be close. <bookmark mark='d'/> Half full, linear "
+            "probing takes one and a half steps to find a key, and two and a half to miss one. Ninety percent "
+            "full, it's five and a half, and fifty and a half. <bookmark mark='e'/> So leave some room. The empty "
+            "slots are what keep the walks short."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(pix.cells([""] * 10, color=DATA, lit=(1, 4, 5, 6, 7), side=0.95), r"how long is the walk to a free slot?", HEAD),
@@ -126,16 +142,13 @@ class Probing(WatchScene):
             panel.scale_to_fit_width(5.7)
         panel.to_edge(RIGHT, buff=0.45)
         with self.voiceover(
-            " <bookmark "
-            "mark='a'/> Each load uses a new key set and a universal affine hash, which controls pair "
-            "collisions but does not supply fully independent home addresses. The red observations count "
-            "unsuccessful searches at fixed load; they are the probe cost of one more insert before the "
-            "table changes. <bookmark mark='b'/> Actual n over m is recorded, and the reference formulas "
-            "use that value. A single table per load cannot establish a confidence interval or explain a "
-            "deviation's cause. <bookmark mark='c'/> Successful searches are sampled uniformly from "
-            "resident keys. <bookmark mark='d'/> Double hashing uses a second step size. It may resemble "
-            "a uniform-probing reference here, but it does not generate an independent uniform "
-            "permutation for each key."
+            
+            
+            "Now measure it. <bookmark mark='a'/> Each dot is a new table, with new keys and a new random hash. "
+            "Red is the cost of finding that a key isn't there. <bookmark mark='b'/> The dashed line is Knuth's "
+            "formula. Each dot is a single table, so small gaps don't mean much. <bookmark mark='c'/> Green is "
+            "the cost of finding a key that is there. <bookmark mark='d'/> The last line is double hashing. After "
+            "a collision, each key jumps ahead by a step of its own."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")
@@ -184,14 +197,12 @@ class Probing(WatchScene):
         witness_note = label(r"keys 0..4: \ homes 0,0,1,0,2; \ same occupied slots and total displacement",
                              font_size=19, color=HEAD).next_to(examples, DOWN, buff=0.18)
         with self.voiceover(
-            "One refinement redistributes displacement. <bookmark mark='a'/> Robin Hood hashing lets the "
-            "key farther from its home slot displace the key closer to home, then carries the displaced "
-            "key onward. <bookmark mark='b'/> For a controlled comparison we use identical keys, "
-            "insertion order and home hash. Both tables occupy exactly the same slots and have the same "
-            "total displacement, so their mean successful scan length agrees exactly. The variance and "
-            "maximum differ as displayed. <bookmark mark='c'/> That does not make every lookup equal, and"
-            " implementations can use an additional early-stop rule. Modern grouped-control-byte tables "
-            "are another design choice; they should not all be identified with this Robin Hood rule."
+            
+            "Could the luck be shared out more fairly? <bookmark mark='a'/> In Robin Hood hashing, the key that's "
+            "further from home takes the slot, and the one that's closer moves on. <bookmark mark='b'/> Both "
+            "tables hold the same keys in the same slots, so the average search is exactly as long. But the "
+            "spread is smaller, and so is the worst case. <bookmark mark='c'/> Many modern tables do something "
+            "else, and check a whole group of slots at once."
         ) as vo:
             self.play(FadeIn(head), FadeIn(examples), FadeIn(witness_note))
             vo.wait_until("a")

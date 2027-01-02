@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, tag_box
 
@@ -39,10 +41,26 @@ def spikes(probs, x0, y0, width, scale, color=DATA, w=0.07, lo=1e-4):
 class Shor(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.reduction()
         self.eigen()
         self.fifteen()
         self.cost()
+
+    def way_in(self):
+        with self.voiceover(
+            "It's Monday. What day will it be in a hundred days? <bookmark mark='a'/> The days repeat every "
+            "seven, so throw away the sevens. Two are left: it's a Wednesday. <bookmark mark='b'/> Once you know "
+            "the rhythm, the question is easy. <bookmark mark='c'/> The numbers that guard your bank card have a "
+            "rhythm too, and whoever finds it can open the lock. It's just far too long to count."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("calendar + ?"), r"a hundred days from Monday"),
+                B.Panel(B.row(B.say_(r'$100 = 14 \times 7 + 2$', '#FFD166', 120)), r"throw away the sevens"),
+                B.Panel(picture("repeat > seal"), r"the rhythm makes it easy"),
+                B.Panel(picture("pay_card + lock > ?"), r"this lock has one too"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Shor's algorithm", r"How does finding a period factor a number?", lit=(1994, 1997), extra=((1994, r"Shor: \ factoring and discrete logarithms"),
@@ -158,15 +176,15 @@ class Shor(WatchScene):
                              r"arithmetic, \ about $n^3$ gates for an $n$-bit $N$ done the schoolbook way, \ is most "
                              r"of the cost", 12.4, font_size=19, color=HEAD).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Chapter eight promised that order finding is phase estimation. <bookmark mark='a'/> Multiplication by a "
-            "modulo N is reversible, since a has an inverse, so it is a unitary, U. From one, it walks round a "
-            "cycle: one, seven, four, thirteen, and back. <bookmark mark='b'/> Spread a state round the cycle, "
-            "twisting its phase by s over r of a turn at each step. <bookmark mark='c'/> U moves every term one step "
-            "on, and the twist comes out as a phase: an eigenvector, with eigenvalue e to the two pi i s over r. "
-            "<bookmark mark='d'/> Add all r eigenvectors, and the twists cancel everywhere except at one. So the "
-            "plain state one is an equal superposition of them. <bookmark mark='e'/> Phase estimation on it returns "
-            "s over r, for a random s. The controlled powers come from repeated squaring, and this arithmetic, "
-            "about n cubed gates, is most of the cost."
+            
+            "So how does a quantum computer find the rhythm? <bookmark mark='a'/> Multiplying by a, modulo N, can "
+            "be undone, so it's a unitary, U. Starting from one it walks round a loop: one, seven, four, "
+            "thirteen, and back. <bookmark mark='b'/> Spread a state round that loop, and twist its phase by s "
+            "over r of a turn at each step. <bookmark mark='c'/> U moves everything one step on, and the twist "
+            "comes out in front. So it's an eigenvector, with phase s over r. <bookmark mark='d'/> Add up all r "
+            "of them, and the twists cancel everywhere except at one. So the plain state one is an equal mix of "
+            "them all. <bookmark mark='e'/> Phase estimation then gives s over r, for a random s. Nearly all the "
+            "work, about n cubed gates, is this multiplying."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -32,5 +32,6 @@
  "Researchers studied catastrophic failures in five widely used distributed systems. Where did most begin?": "研究者们研究了五个广泛使用的分布式系统里的灾难性故障。大多数是从哪里开始的？",
  "In mishandled errors, often in simple code that a test would have caught.": "从处理不当的错误开始，往往是在一个测试就能抓住的简单代码里。",
  "Last checkpoint. How do operational transformation and CRDTs differ? And what is hinted handoff?": "最后一个检查点。操作变换和CRDT有什么不同？什么是提示移交？",
- "One repairs positions as operations arrive; the other gives every character an identity. And a stand-in node keeps writes for one that is down, and hands them over when it returns.": "一个在操作到来时修正位置；另一个给每个字符一个身份。而提示移交，是一个替补节点替一个宕机的节点保存写入，等它回来再交给它。"
+ "One repairs positions as operations arrive; the other gives every character an identity. And a stand-in node keeps writes for one that is down, and hands them over when it returns.": "一个在操作到来时修正位置；另一个给每个字符一个身份。而提示移交，是一个替补节点替一个宕机的节点保存写入，等它回来再交给它。",
+ "Next time, Part 50: keeping it running. A system is only as good as its worst hour, <bookmark mark='a'/> and reliability engineering turns that into mathematics: availability composed in series and in parallel, <bookmark mark='b'/> error budgets that make reliability a resource to spend, <bookmark mark='c'/> alerts as hypothesis tests, <bookmark mark='d'/> and incidents and the post-mortems that learn from them.": "下一次，第50部分：让它一直运行。一个系统只和它最糟的那一小时一样好， <bookmark mark='a'/> 可靠性工程把这变成数学：串联和并联的可用性， <bookmark mark='b'/> 把可靠性变成可以花的资源的错误预算， <bookmark mark='c'/> 作为假设检验的警报， <bookmark mark='d'/> 还有事故，以及从中学习的事后复盘。"
 }

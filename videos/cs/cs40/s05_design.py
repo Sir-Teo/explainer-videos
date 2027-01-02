@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table)
 
@@ -7,10 +10,27 @@ from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_bl
 class Design(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.solid()
         self.patterns()
         self.expression()
         self.functional()
+
+    def way_in(self):
+        with self.voiceover(
+            "A cook says to another: start with a roux. One word, and nobody has to explain about the flour and "
+            "the butter. <bookmark mark='a'/> A builder says arch, and a knitter says cable stitch. <bookmark "
+            "mark='b'/> Every craft collects names for answers that keep coming back. <bookmark mark='c'/> But a "
+            "beginner with a clever new word wants to use it everywhere. When do such words help, and when do "
+            "they do harm?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('speech', 2.3), B.say_(r'a roux', '#FFD166', 130), buff=0.9), r"one word, and it's understood"),
+                B.Panel(picture("bridge + helix"), r"an arch, a cable stitch"),
+                B.Panel(B.row(D.book(2.2), B.arrow(), B.pic('light_bulb', 2.3), buff=0.8), r"names for answers that return"),
+                B.Panel(B.row(D.person(2.3), B.say_(r'arch! arch! arch!', '#FF7A7A', 90), buff=0.9), r"a new word, used everywhere"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Design, \ in the large and the small", r"What shapes keep code changeable?", lit=(1994, 2000), extra=((1994, r"Gamma, Helm, Johnson and Vlissides: \ Design Patterns"),
@@ -39,14 +59,14 @@ class Design(WatchScene):
                              r"overdone into layers of indirection nobody needs", 12.4, font_size=21,
                              color=GREY_A).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Industry condensed decades of design advice into five letters, popularized by Robert Martin. "
-            "<bookmark mark='a'/> Each is easiest to understand through the mistake it prevents. Single "
-            "responsibility: a class that formats a report, queries the database and sends the email has three "
-            "reasons to change. Open-closed: code that switches on a type must be edited for every new case. "
-            "Liskov substitution is our square. Interface segregation: do not force every printer to implement "
-            "fax. And dependency inversion is the cure for the cycles of the last chapter. "
-            "<bookmark mark='b'/> They are heuristics, not laws. Each is Parnas' hiding seen from one side, and each "
-            "can be overdone, into layers of indirection that hide nothing."
+            
+            "Industry squeezed decades of advice into five letters. <bookmark mark='a'/> Each is easiest to see "
+            "through the mistake it prevents. S: a class that formats a report, queries the database and sends "
+            "the email has three reasons to change. O: code that asks which type is this has to be edited for "
+            "every new type. L is our square. I: don't make every printer promise that it can fax. And D is the "
+            "cure for the cycles we just saw. <bookmark mark='b'/> These are rules of thumb, not laws. Each is "
+            "Parnas' hiding, seen from one side. And each can be overdone, until there are layers upon layers "
+            "that hide nothing."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -75,14 +95,14 @@ class Design(WatchScene):
                              r"of the 23 become invisible or simpler)", 12.4, font_size=20, color=GREY_A).to_edge(
             DOWN, buff=0.4)
         with self.voiceover(
-            "In 1994 four authors, the Gang of Four, catalogued design patterns: solutions that keep reappearing, "
-            "given names so that people can talk about them. <bookmark mark='a'/> We have used many already. "
-            "Strategy swaps an algorithm behind one interface, like the congestion controllers of Part 37. Observer "
-            "notifies subscribers of changes. Visitor walks a fixed tree of types, as Part 13's compiler passes "
-            "did. Adapter, decorator and factory wrap, extend and choose. <bookmark mark='b'/> Many patterns exist "
-            "because the languages of 1994 lacked features. Peter Norvig showed that in a language with first-class "
-            "functions, sixteen of the twenty-three become invisible or simpler: a strategy is just a function "
-            "passed as an argument."
+            
+            "In 1994 four authors made a catalogue of design patterns: answers that keep coming back, each with a "
+            "name. <bookmark mark='a'/> You've met many already. Strategy swaps one algorithm for another behind "
+            "the same interface. Observer tells everyone who has signed up that something changed. Visitor walks "
+            "over a fixed tree of types. Adapter wraps, decorator extends, and a factory chooses. <bookmark "
+            "mark='b'/> Many exist because the languages of 1994 lacked something. Peter Norvig showed that in a "
+            "language where functions can be passed around, sixteen of the twenty-three become simpler, or "
+            "vanish. A strategy is just a function you hand over."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -125,16 +145,16 @@ class Design(WatchScene):
                           font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([4.1, 0.0, 0])
         with self.voiceover(
-            "One tension underlies much of design, and Philip Wadler named it the expression problem. "
-            "<bookmark mark='a'/> Picture a table: rows are kinds of data, here numbers, sums and products; "
-            "columns are operations, evaluate, print, simplify. Every cell is some code. "
-            "<bookmark mark='b'/> Object-oriented code stores the table by rows: each class holds its row. Adding a "
-            "new kind of data is one new class, but adding an operation means editing every class. "
-            "<bookmark mark='c'/> Functional code, with Part 14's algebraic data types, stores it by columns. A new "
-            "operation is one function, but a new kind of data means editing every function. "
-            "<bookmark mark='d'/> The problem is to allow both, without touching old code and without losing type "
-            "safety. Type classes, object algebras and multimethods are partial answers; which axis your program "
-            "will grow along is the real design decision."
+            
+            "One tension runs through all of this. Philip Wadler named it the expression problem. <bookmark "
+            "mark='a'/> Picture a table. The rows are kinds of data: numbers, sums, products. The columns are "
+            "things you can do with them: evaluate, print, simplify. Every cell is some code. <bookmark "
+            "mark='b'/> Object-oriented code keeps the table by rows, one class for each row. A new kind of data "
+            "is one new class, but a new operation means editing every class. <bookmark mark='c'/> Functional "
+            "code keeps it by columns. A new operation is one function, but a new kind of data means editing "
+            "every function. <bookmark mark='d'/> Can you have both, without touching old code and without losing "
+            "the compiler's checks? There are partial answers. But first ask which way your own program is going "
+            "to grow."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -173,14 +193,15 @@ class Design(WatchScene):
                           r"(Part 33) \ and cached without fear", 12.4, font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(pair, DOWN, buff=0.55)
         with self.voiceover(
-            "Industry has also absorbed functional ideas. <bookmark mark='a'/> On the left, an order with two "
-            "flags and an optional tracking number: eight combinations, including an order that is both paid and "
-            "cancelled. On the right, a type with exactly the four shapes the business allows. Yaron Minsky's "
-            "slogan: make illegal states unrepresentable, and a whole class of bugs cannot be written. "
-            "<bookmark mark='b'/> Gary Bernhardt's design puts every decision in pure functions, which can be tested "
-            "with plain values, and keeps input, output and time in a thin shell around them. "
-            "<bookmark mark='c'/> And immutable values can be shared between threads, Part 33's hardest problem, "
-            "and cached without fear."
+            
+            "Industry has picked up ideas from functional programming too. <bookmark mark='a'/> On the left is an "
+            "order with two flags and an optional tracking number. That allows eight combinations, including an "
+            "order that is both paid and cancelled. On the right is a type with just the four shapes the business "
+            "allows. Yaron Minsky's advice is to make illegal states unrepresentable, and then a whole class of "
+            "bugs can't even be written. <bookmark mark='b'/> Gary Bernhardt puts every decision in pure "
+            "functions, which are easy to test, and keeps input, output and time in a thin shell around them. "
+            "<bookmark mark='c'/> And a value that never changes can be shared between threads, and cached, "
+            "without fear."
         ) as vo:
             self.play(FadeIn(head), FadeIn(pair))
             for mk, l in zip("abc", lines):

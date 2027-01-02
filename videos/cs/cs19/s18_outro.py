@@ -23,11 +23,11 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ The Great Paradigms", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Greedy algorithms and the exchange argument; Huffman codes; matroids and "
-            "the theorem that says exactly when greedy works. Karatsuba's three products and Strassen's seven. The "
-            "fast Fourier transform, from the roots of unity to butterflies, and the multiplication of million-digit "
-            "numbers. The closest pair. Dynamic programming, from Fibonacci through edit distance, knapsack, matrix "
-            "chains, search trees and trees. Backtracking and dancing links. And one problem solved four ways."
+            
+            "So what have we got? Greedy, and a way to prove it right. Matroids, which say exactly when to trust "
+            "it. Karatsuba's three products and Strassen's seven. The fast Fourier transform, and numbers a "
+            "million digits long. The closest pair. Dynamic programming, from Fibonacci to spelling mistakes, "
+            "knapsacks and company trees. Searching with dancing links. And one problem, solved four ways."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -57,7 +57,11 @@ class Outro(WatchScene):
             (r"the quantum Fourier transform", [53]),
         ], font_size=24)
         with self.voiceover(
-            'Where this comes back. Part 20 adds randomness. Part 21 connects insert-delete scripts to paths on an edit graph and practical diff algorithms. Part 23 studies linear programming and branch and bound. Part 26 studies decision versions of knapsack and subset sum, and generalized Sudoku, as NP-complete problems. Part 27 develops conditional fine-grained hardness for exact worst-case edit distance. Part 30 uses big-integer arithmetic and modular transforms. Part 53 introduces the quantum Fourier transform, whose circuit and output access differ from a classical FFT.'
+            
+            "Where this comes back. Part 20 adds the toss of a coin. Part 21 turns comparing files into finding a "
+            "path. Part 23 is about linear programming, and searching with bounds. Part 26 shows why knapsack and "
+            "large Sudokus are so hard. Part 27 explains the evidence about edit distance. Part 30 needs big "
+            "numbers for secret codes. And Part 53 has a Fourier transform for quantum computers."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -73,13 +77,12 @@ class Outro(WatchScene):
             (r"solvers", r"SAT, \ integer programming and constraint solvers: \ search with pruning"),
         ])
         with self.voiceover(
-            'In applications, the details return. Fourier-transform libraries serve signal processing, imaging and '
-            'communications. Big-number libraries switch among school multiplication, Karatsuba, Toom-Cook and '
-            'transform methods according to operand sizes and tuned thresholds. Matrix software combines layout, '
-            'blocking, vectorization, threading and sometimes fast algebraic schemes. Diff and sequence alignment use'
-            ' related dynamic programs with different objectives and accelerations. Constraint and integer-'
-            'programming solvers use search, propagation and bounds. The paradigm suggests a structure; correctness, '
-            'numerical behavior and measurement scope still need checking.'
+            
+            "All of this is at work right now. Fourier transforms clean up sound and pictures, and carry radio "
+            "signals. Big-number libraries start with school multiplication, then switch to Karatsuba, Toom-Cook "
+            "and the transform as the numbers grow. Matrix software mostly stays with the ordinary method, and "
+            "arranges it beautifully. Comparing files and lining up genes both fill in tables. And solvers for "
+            "hard planning problems search, and prune as they go."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -101,12 +104,12 @@ class Outro(WatchScene):
             '$\\bigstar$ \\textit{Research (open).} \\ Over $\\mathbb C$, must unrestricted linear circuits for the DFT need $\\Omega(n\\log n)$ arithmetic operations?',
         ], font_size=22)
         with self.voiceover(
-            'The notes contain five worked exercises and a separate open research extension. Pause on any statement. '
-            'The build exercise implements a number-theoretic transform for a five-hundred-digit product, with a '
-            'transform length and coefficient bound that prevent modular ambiguity. Test it against an exact '
-            'reference before comparing instruction counts; no crossover is promised in advance. The starred question'
-            ' asks about the unrestricted linear-circuit model and explains how it differs from the known bounded-'
-            'coefficient result.'
+            
+            "There are five problems in the notes, with full solutions, and one that nobody has solved. Pause on "
+            "any that you like. The building one multiplies two numbers of five hundred digits without any "
+            "rounding. Check your answer against an exact one before you count the steps, and then see whether it "
+            "beats Karatsuba. It may not. The starred one asks whether the Fourier transform really needs n log n "
+            "steps."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)

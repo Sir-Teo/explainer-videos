@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load,
                                    module_box, mono, tag_box)
@@ -12,10 +14,28 @@ def tick(ok: bool, size=20):
 class Quality(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.evolution()
         self.contracts()
         self.tests()
         self.publish()
+
+    def way_in(self):
+        with self.voiceover(
+            "In September 1999, NASA lost a spacecraft as it reached Mars. <bookmark mark='a'/> One program had "
+            "written its numbers in pounds of force. <bookmark mark='b'/> The program that read them expected "
+            "newtons, which are more than four times smaller. <bookmark mark='c'/> The file opened, and the "
+            "numbers looked like numbers. <bookmark mark='d'/> Most of the data that quietly goes wrong goes "
+            "wrong like that. What would have caught it?"
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("satellite > ?"), r"1999: lost at Mars"),
+                B.Panel(B.row(B.note_(r'pounds', '#FFD166', 80), B.arrow(), B.pic('two_docs', 2.2), buff=0.7), r"written in one unit"),
+                B.Panel(B.row(B.note_(r'pounds', '#FFD166', 80), B.say_(r'$\neq$', '#FF7A7A', 110), B.note_(r'newtons', '#5AC8FA', 80), buff=0.6), r"read in another"),
+                B.Panel(picture("code_page"), r"no error, just numbers"),
+                B.Panel(picture("shield_check > ?"), r"what would have caught it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Data you can trust", r"How do you know the numbers on the dashboard are right?", lit=(2009, 2016), extra=((2009, r"Apache Avro"), (2016, r"dbt")), part=PART, said="Chapter twelve. Data you can trust.")
@@ -58,15 +78,15 @@ class Quality(WatchScene):
                           color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The first threat to a pipeline is its input changing shape. <bookmark mark='a'/> An order record gains "
-            "a currency field; last year's records lack it. <bookmark mark='b'/> Backward compatibility asks whether "
-            "new readers can read old data: yes, because the new field has a default, which the reader fills in. "
-            "Forward compatibility asks whether old readers can read new data: yes again; they skip fields they do "
-            "not know. <bookmark mark='c'/> Avro's rules settle every change. A field without a default breaks "
-            "backward compatibility, widening an integer breaks forward, and a rename breaks both. <bookmark "
-            "mark='d'/> A schema registry checks each new version against its topic's rule, backward by default, "
-            "before producers use it. And Iceberg names columns by number, so renames are safe there: Part 43's API "
-            "evolution, for data."
+            
+            "The first threat is that the data changes shape. <bookmark mark='a'/> An order gains a currency "
+            "field, and last year's orders don't have one. <bookmark mark='b'/> Can new programs read the old "
+            "data? Yes, because the field has a default, and the reader fills it in. That's backward "
+            "compatibility. Can old programs read the new data? Yes again. They skip what they don't know. That's "
+            "forward compatibility. <bookmark mark='c'/> Avro has a rule for every change. A new field without a "
+            "default breaks the first. Widening an integer breaks the second. A rename breaks both. <bookmark "
+            "mark='d'/> A schema registry checks each new version before anyone uses it. Iceberg numbers its "
+            "columns, so there a rename is safe."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g1))
             vo.wait_until("a")
@@ -129,14 +149,15 @@ class Quality(WatchScene):
                           r"new version, \ run beside the old until consumers move", 12.4, font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
+            
             "Most pipelines begin in a database that another team owns. <bookmark mark='a'/> The orders service "
-            "writes its tables and publishes changes, through chapter three's outbox, to a topic. <bookmark "
-            "mark='b'/> A data contract makes that interface explicit, like an API: fields and types, meanings, such "
-            "as amount in pence including tax, freshness, ownership, and which changes are allowed. <bookmark "
-            "mark='c'/> Consumers build on the contract, never on the service's internal tables. <bookmark "
-            "mark='d'/> Now a developer renames amount to total. The contract is checked in the producer's "
-            "continuous integration, so the change fails there, before deployment, not in a dashboard three days "
-            "later. A breaking change needs a new version, run beside the old."
+            "writes its tables, and publishes its changes to a topic. <bookmark mark='b'/> A data contract writes "
+            "down what readers may rely on: the fields and their types, what they mean, such as amount in pence "
+            "including tax, how fresh they are, who owns them, and which changes are allowed. <bookmark "
+            "mark='c'/> Readers build on the contract, never on the private tables. <bookmark mark='d'/> Now a "
+            "developer renames amount to total. The check runs on the developer's side, so the change fails "
+            "there, before it's deployed, and not in a dashboard three days later. A breaking change needs a new "
+            "version, run beside the old."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -189,14 +210,15 @@ class Quality(WatchScene):
                              r"newest timestamp against the clock", 12.4, font_size=20, color=WHITE).to_edge(
             DOWN, buff=0.35)
         with self.voiceover(
-            "Contracts say what data should be; tests check what it is. <bookmark mark='a'/> In dbt, which builds "
-            "warehouse tables from SQL, tests sit beside each table: this key is unique and never empty, this status "
-            "takes only these values, every customer exists in the customers table. <bookmark mark='b'/> Each test "
-            "compiles to a query for the rows that break it, and passes when the query returns nothing. <bookmark "
-            "mark='c'/> Run such tests on chapter thirteen's stream of novels. Uniqueness finds two books sent "
-            "twice. Reconciling word totals with the source catches the pipeline without deduplication, nearly seven "
-            "percent high, and the early watermark, ten percent low. <bookmark mark='d'/> Volume and freshness "
-            "checks catch the failures nobody wrote a rule for."
+            
+            "Contracts say what data should be. Tests check what it is. <bookmark mark='a'/> In a tool called "
+            "dbt, tests sit beside each table: this key is unique and never empty, this status takes only these "
+            "values, every customer exists in the customers table. <bookmark mark='b'/> Each test is a query for "
+            "the rows that break the rule, and it passes when nothing comes back. <bookmark mark='c'/> Try that "
+            "on the stream of novels we'll run in the next chapter. Uniqueness finds two books sent twice. "
+            "Checking word totals against the source catches the pipeline without deduplication, nearly seven "
+            "percent high, and the one that stopped waiting too early, ten percent low. <bookmark mark='d'/> "
+            "Checks on volume and freshness catch the failures nobody wrote a rule for."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -243,13 +265,14 @@ class Quality(WatchScene):
                           r"trace a failure, \ and nobody ever sees half of one", 12.4, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Tests help most before anyone reads the data. <bookmark mark='a'/> Chapter ten's tables make that "
-            "cheap: a job writes its new snapshot but does not publish it, and readers still see version forty-one. "
-            "<bookmark mark='b'/> The tests run on the staged snapshot. If they pass, publishing is one atomic "
-            "pointer swap, and every reader moves to forty-two at once. <bookmark mark='c'/> If they fail, the "
-            "snapshot is never published, and readers keep the last good version. This is write, audit, publish, "
-            "which Iceberg supports with branches of a table. <bookmark mark='d'/> Trust, then, is engineered: "
-            "contracts where data is made, tests at every step, lineage to trace failures, and atomic publishing."
+            
+            "Tests help most before anyone reads the data. <bookmark mark='a'/> A job can write its new snapshot "
+            "without publishing it, and readers still see version forty-one. <bookmark mark='b'/> The tests run "
+            "on the hidden one. If they pass, one pointer is swapped, and every reader moves to forty-two at "
+            "once. <bookmark mark='c'/> If they fail, it's never published, and readers keep the last good "
+            "version. This is called write, audit, publish. <bookmark mark='d'/> So trust is something you build: "
+            "contracts where data is made, tests at every step, a trail to trace failures, and publishing all at "
+            "once."
         ) as vo:
             self.play(FadeIn(head), Create(strip), FadeIn(dots), FadeIn(names), FadeIn(pointer))
             vo.wait_until("a")

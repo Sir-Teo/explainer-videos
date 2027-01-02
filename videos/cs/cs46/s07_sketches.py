@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.compute import load as load20
 from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, mono, tag_box
@@ -10,11 +13,28 @@ from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes
 class Sketches(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.topk()
         self.distinct()
         self.quantiles()
         self.joins()
         self.merging()
+
+    def way_in(self):
+        with self.voiceover(
+            "The guard at a museum door has a clicker. How many visits this year? Easy. <bookmark mark='a'/> Then "
+            "the director asks how many different people came. <bookmark mark='b'/> That's another matter. Some "
+            "came twice, and to know that, the guard would have to remember every face. <bookmark mark='c'/> "
+            "Nobody can. But if the director is happy to be one per cent out, a surprisingly small memory will "
+            "do."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.capitol(2.6), B.say_(r'48\,210', '#FFD166', 120), buff=1.0), r"one click for each visit"),
+                B.Panel(picture("p10 > ?"), r"how many different people?"),
+                B.Panel(picture("face*9 > brain"), r"remember every face?"),
+                B.Panel(B.row(B.say_(r'$\pm 1\%$', '#4CD98A', 130), D.chip(2.0), buff=1.0), r"nearly right needs very little"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Streaming algorithms in production", r"What can a stream remember in a few kilobytes?", lit=(2007, 2016, 2019), extra=((2007, r"Flajolet et al.: \ HyperLogLog"),
@@ -351,12 +371,12 @@ class Sketches(WatchScene):
                              r"guarantee as one sketch of everything", 5.0, font_size=19, color=WHITE).move_to(
             [4.0, -1.6, 0])
         with self.voiceover(
-            "These sketches share the property that matters most in production. <bookmark mark='a'/> Each can be "
-            "built separately on every partition and every window, and two of them combine into one with the same "
-            "guarantee: add the counters, keep the larger register, compact the combined samples. "
-            "<bookmark mark='b'/> So a thousand workers each sketch their share, a tree of merges produces the "
-            "answer, and the warehouse can store a sketch per hour and roll it up per day or per year. "
-            "<bookmark mark='c'/> The warehouse is where chapter seven goes next."
+            
+            "These sketches share one property that matters most in practice. <bookmark mark='a'/> Build one on "
+            "each partition, and any two combine into one with the same guarantee. Add the counters, or keep the "
+            "larger register, or squeeze the samples together. <bookmark mark='b'/> So a thousand workers each "
+            "sketch their share, and a tree of merges gives the answer. Keep one sketch an hour, and they roll up "
+            "into a day or a year. <bookmark mark='c'/> The place where they're kept is called a warehouse."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), Create(tab.rule))
             vo.wait_until("a")

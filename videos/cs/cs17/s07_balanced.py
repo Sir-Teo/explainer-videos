@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_tree, grid_table,
                                    load, mono, tree_layout, words)
@@ -16,10 +20,26 @@ def tri(label_, color, w=0.7, h=0.75):
 class Balanced(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rotation()
         self.avl()
         self.redblack()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "When it snows, the school rings two families, and each of them rings two more. Soon everybody knows. "
+            "<bookmark mark='a'/> But new families always get added under the last name on the list. <bookmark "
+            "mark='b'/> In the end it's one long line, and the last family hears at lunchtime. <bookmark "
+            "mark='c'/> Can you straighten it out by moving only two or three names?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.phone(2.4), B.arrow(), pix.tree(('', ('', '', ''), ('', '', ''))), buff=0.6), r"two calls each, and all know"),
+                B.Panel(picture("p1 > p1 > p1 > ?"), r"newcomers go on the end"),
+                B.Panel(picture("house > house > house > clock"), r"one long line of calls"),
+                B.Panel(B.row(B.pic('hand', 2.4), B.arrow(), pix.tree(('', ('', '', ''), ('', '', '')), lit=('',)), buff=0.6), r"straighten it with a few moves"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Balanced trees: \ AVL and red--black", r"Can a tree keep itself short?", lit=(1962,), extra=((1962, r"Adelson-Velsky and Landis"),
@@ -110,14 +130,13 @@ class Balanced(WatchScene):
         tab = grid_table([r"height (levels)", r"fewest nodes"], rows, widths=[1.6, 2.4], row_h=0.38, font_size=18).next_to(
             steps, DOWN, buff=0.35)
         with self.voiceover(
-            "AVL trees enforce a local height rule. <bookmark mark='a'/> Every node's two subtree heights"
-            " differ by at most one. <bookmark mark='b'/> After insertion, rotations restore that "
-            "invariant while preserving key order. <bookmark mark='c'/> Count height in node levels: an "
-            "empty tree has height zero and a leaf height one. The sparsest height-h tree has subtree "
-            "heights h minus one and h minus two. <bookmark mark='d'/> Thus its minimum node count is "
-            "Fibonacci h plus two, minus one. The exact logarithmic coefficient is one over log base two "
-            "of the golden ratio; one point four four zero five is only a rounded guide. This gives "
-            "logarithmic worst-case height, unlike a random-tree expectation."
+            
+            "The first balanced tree was the AVL tree of 1962. <bookmark mark='a'/> Its rule is local: at every "
+            "node, the two sides differ in height by at most one. <bookmark mark='b'/> An insertion can break the "
+            "rule, and a rotation or two restores it. <bookmark mark='c'/> How tall can such a tree get? Build "
+            "the thinnest one: put a tree one level shorter on one side, and two levels shorter on the other. "
+            "<bookmark mark='d'/> Count its nodes, and you get the Fibonacci numbers, which grow exponentially. "
+            "So the height is at most about one point four four times log n, whatever order the keys arrive in."
         ) as vo:
             self.play(FadeIn(head))
             for mk, s in zip("abcd", steps):
@@ -211,16 +230,12 @@ class Balanced(WatchScene):
             label(r"ordinary dictionary operations: \ logarithmic height; \ reporting also pays output size", font_size=23, color=YES),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
-            "These are measured heights for seeded insertion orders. <bookmark mark='a'/> The "
-            "balanced-tree heights count node levels, so subtract one to compare with an edge depth. "
-            "Sorted insertion can make the plain tree linear while the balanced variants remain "
-            "logarithmic. <bookmark mark='b'/> The displayed rotations are insertion counters for these "
-            "implementations and workloads, not a deletion benchmark. <bookmark mark='c'/> A shorter "
-            "height can reduce visited nodes, but elapsed lookup or update time also depends on layout, "
-            "metadata, branches and the implementation. These counts alone do not prove which tree is "
-            "faster. <bookmark mark='d'/> AVL and red-black invariants provide logarithmic-height "
-            "guarantees for ordinary dictionary search, insert and delete with bounded-cost keys. "
-            "Traversal and range reporting still pay for the output."
+            
+            "Here's how tall they really are. <bookmark mark='a'/> With sorted keys, the plain tree becomes one "
+            "long line. The balanced ones hardly notice. <bookmark mark='b'/> This is how many rotations each "
+            "insertion took, and it's less than one on average. <bookmark mark='c'/> A shorter tree doesn't have "
+            "to be a faster one. That also depends on how it's laid out in memory. <bookmark mark='d'/> Either "
+            "way, finding, adding and deleting never take more than a multiple of log n."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

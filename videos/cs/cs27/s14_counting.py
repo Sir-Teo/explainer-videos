@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono, words)
 
@@ -13,9 +14,26 @@ from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Counting(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sharp()
         self.permanent()
         self.toda()
+
+    def way_in(self):
+        with self.voiceover(
+            "Twenty dancers stand on each side of a hall, and each will dance with some of the others but not "
+            "all. Can everyone have a partner at once? You can work that out quickly. <bookmark mark='a'/> Now a "
+            "new question. In how many different ways? <bookmark mark='b'/> It sounds like the same puzzle, with "
+            "a little more bookkeeping. <bookmark mark='c'/> It isn't. Why should counting be so much harder than "
+            "finding?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("person + person"), r"can everyone have a partner?"),
+                B.Panel(B.row(D.person(2.0),D.person(2.0),B.say_(r"$\times$ ?","#FFD166",120),buff=0.6), r"in how many ways?"),
+                B.Panel(picture("clipboard"), r"just some bookkeeping?"),
+                B.Panel(picture("scales"), r"counting is harder"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Counting", r"Is counting solutions harder than finding one?", lit=(1979, 2004), extra=((1979, r"Valiant: \ \#P"), (1991, r"Toda"), (2004, r"Jerrum--Sinclair--Vigoda")), part=PART, said="Chapter thirteen. Counting.")
@@ -41,7 +59,15 @@ class Counting(WatchScene):
                   r"in P \ (Part 18)", font_size=22, color=NO),
         ).arrange(DOWN, buff=0.24).next_to(forms, DOWN, buff=0.45)
         with self.voiceover(
-            "NP asks whether a polynomially bounded witness exists. Counting asks how many such witnesses are accepted. <bookmark mark='a'/> A number-P function counts accepting witnesses of a polynomial-time verifier under a fixed polynomial witness-length convention. <bookmark mark='b'/> For zero-one matrices, compare the determinant’s signed permutation sum with the permanent’s unsigned sum. <bookmark mark='c'/> The determinant is computable in polynomial time. Gaussian elimination has cubic arithmetic-operation complexity; integer bit complexity needs an additional size analysis. <bookmark mark='d'/> The permanent of a bipartite adjacency matrix counts perfect matchings exactly. <bookmark mark='e'/> Valiant proved that this counting problem is number-P-complete even though deciding whether a perfect matching exists is in P. <bookmark mark='f'/>"
+            
+            "NP asks: is there an answer? Now ask: how many? <bookmark mark='a'/> That makes a new class, called "
+            "sharp P. <bookmark mark='b'/> Here are two formulas on a table of numbers. They're the same, except "
+            "that one has some minus signs. <bookmark mark='c'/> The one with the signs is the determinant, and "
+            "computers work it out quickly. <bookmark mark='d'/> The one without is the permanent, and for a "
+            "table of zeros and ones it counts the ways to pair up our dancers. <bookmark mark='e'/> Leslie "
+            "Valiant proved that this is as hard as any counting problem there is, even though it's easy to say "
+            "whether one pairing exists. Take away the minus signs, and it goes from easy to hopeless. <bookmark "
+            "mark='f'/>"
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -98,7 +124,12 @@ class Counting(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "The measurements compare two exact integer implementations on retained random zero-one matrices. <bookmark mark='a'/> Ryser’s inclusion-exclusion formula uses exponentially many subsets with Gray-code updates. We independently check its complete integer result using a native assignment-subset dynamic program. <bookmark mark='b'/> The twenty-by-twenty matrix has the displayed exact perfect-matching count. <bookmark mark='c'/> Bareiss elimination gives exact determinants, including for the retained two-hundred-by-two-hundred matrix. An independent native modular determinant plus Chinese-remainder reconstruction certifies each complete integer using a Hadamard bound. <bookmark mark='d'/>"
+            
+            "Here are both, on the same random tables. <bookmark mark='a'/> The best general method for the "
+            "permanent goes through every subset, so one more row doubles the work. <bookmark mark='b'/> This is "
+            "the exact number of pairings for twenty dancers on each side. <bookmark mark='c'/> The determinant "
+            "of a table ten times as big in each direction is done before you've noticed. We checked every one of "
+            "these numbers a second way. <bookmark mark='d'/>"
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(notes[0]))
             vo.wait_until("a")
@@ -119,7 +150,16 @@ class Counting(WatchScene):
             return pix.graph({(i, j): (1.5 * i, 1.4 * j) for i in range(4) for j in range(2)}, [((i, j), (i + 1, j)) for i in range(3) for j in range(2)] + [((i, 0), (i, 1)) for i in range(4)],
                              names={(i, j): "" for i in range(4) for j in range(2)}, hot=[((0, 0), (0, 1)), ((1, 0), (2, 0)), ((1, 1), (2, 1)), ((3, 0), (3, 1))], hue=LAM, r=0.3)
         with self.voiceover(
-            "Counting has striking relationships with decision and approximation. <bookmark mark='a'/> Toda’s theorem places the polynomial hierarchy inside deterministic polynomial time with a number-P oracle. We state this oracle-class inclusion without deriving a query-count refinement here. <bookmark mark='b'/> Valiant and Vazirani give randomized isolation reductions connecting SAT with the promise of a unique solution. This is not a deterministic NP-completeness claim for the unique-solution promise problem. <bookmark mark='c'/> Stockmeyer’s approximate counting uses randomness and an NP oracle to obtain a specified multiplicative accuracy with polynomial dependence on the relevant precision parameters. It is not an ordinary polynomial-time counting algorithm. <bookmark mark='d'/> Jerrum, Sinclair and Vigoda give a fully polynomial randomized approximation scheme for the permanent of nonnegative rational matrices, including input-bit, accuracy and failure-probability costs. <bookmark mark='e'/> <bookmark mark='f'/> For planar graphs, Pfaffian methods count perfect matchings exactly under their specified graph and weight conventions. Structural restrictions can therefore change the counting problem substantially."
+            
+            "How strong is counting? <bookmark mark='a'/> Very. Seinosuke Toda proved that if you could count "
+            "answers, you could solve every problem in that whole tower of classes. <bookmark mark='b'/> And "
+            "having one answer doesn't make a puzzle easy. Valiant and Vazirani showed how to take a SAT formula "
+            "and, with a little luck, leave just one solution standing. <bookmark mark='c'/> Rough counting is "
+            "easier than exact counting. Larry Stockmeyer showed that help with NP questions is enough. <bookmark "
+            "mark='d'/> And for the dancers you need no such help. Jerrum, Sinclair and Vigoda get as close as "
+            "you like by wandering at random from one pairing to the next. <bookmark mark='e'/> So good sampling "
+            "gives you good counting. <bookmark mark='f'/> And if the network can be drawn flat, without "
+            "crossings, you can even count exactly."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(pix.math(r"\#", HEAD, 260), label("?", font_size=170, color=HEAD), buff=0.8), r"how powerful is counting?", HEAD),

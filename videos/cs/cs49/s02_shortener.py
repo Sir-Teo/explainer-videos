@@ -3,6 +3,9 @@ from __future__ import annotations
 import math
 
 from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer import storyboard as B
 from videos.cs.cs48.compute import load as load48
@@ -36,11 +39,28 @@ def big(x):
 class Shortener(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.napkin()
         self.space()
         self.design()
         self.ids()
         self.traffic()
+
+    def way_in(self):
+        with self.voiceover(
+            "A bicycle lock with three wheels has a thousand combinations. Add one wheel, and it's ten thousand. "
+            "<bookmark mark='a'/> Put every letter and digit on each wheel, large and small, and six wheels give "
+            "more than fifty billion. <bookmark mark='b'/> So a name can be short, and still the only one in the "
+            "world. <bookmark mark='c'/> But let thousands of people pick their own, and sooner or later two pick "
+            "the same."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.padlock(2.4) if 0 else B.pic('lock', 2.6), B.say_(r'1\,000', '#FFD166', 130), buff=1.0), r"three wheels"),
+                B.Panel(pix.cells(['x','7','Q','b','2','K']), r"six wheels: fifty billion"),
+                B.Panel(picture("world > ticket"), r"short, and the only one"),
+                B.Panel(picture("lock = lock"), r"two people, the same choice"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"A URL shortener", r"How short can a link be, \ and how fast can it answer?", lit=(2002, 2010), extra=((2002, r"TinyURL"), (2010, r"Snowflake IDs")), part=PART, said="Chapter one. A URL shortener.")
@@ -178,13 +198,14 @@ class Shortener(WatchScene):
         VGroup(read, write).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.45)
         pk = Dot(radius=0.11, color=YES).move_to(client.get_center())
         with self.voiceover(
-            "The design uses Part 48's blocks. <bookmark mark='a'/> A click reaches a load balancer, Maglev hashing, "
-            "which spreads requests over stateless app servers. Behind them sit a cache, and a key-value store "
-            "mapping codes to addresses, the Dynamo-style store of chapter ten. <bookmark mark='b'/> Follow a read. "
-            "An app server asks the cache, where a hot code almost always is, and answers with a redirect; a record "
-            "of the click goes onto a log, Part 46's streams, where a job counts clicks per link. "
-            "<bookmark mark='c'/> A write is rarer. The app server takes the next number from a block of a million "
-            "that a coordinator handed it, stores the code and address, and returns the code."
+            
+            "The design is made of blocks we know. <bookmark mark='a'/> A click reaches a load balancer, which "
+            "spreads requests over identical app servers. Behind them sit a cache, and a key-value store that "
+            "turns codes into addresses. <bookmark mark='b'/> Follow a read. The app server asks the cache, where "
+            "a popular code almost always is, and answers with a redirect. A record of the click goes onto a log, "
+            "and a job counts clicks per link. <bookmark mark='c'/> A write is rarer. The app server has been "
+            "given a block of a million numbers. It takes the next one, stores the code and the address, and "
+            "returns the code."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

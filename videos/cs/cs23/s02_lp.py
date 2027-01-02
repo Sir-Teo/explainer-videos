@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, View3, grid_table, load, mono, words)
 
@@ -11,9 +12,25 @@ from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, View3, 
 class LinearPrograms(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.history()
         self.modelling()
         self.polytope()
+
+    def way_in(self):
+        with self.voiceover(
+            "A farmer has one field, one tractor and one short summer. Wheat, or potatoes? <bookmark mark='a'/> "
+            "Every row of the one is a row less of the other. <bookmark mark='b'/> An old hand will make a good "
+            "guess, and do quite well. <bookmark mark='c'/> But suppose you want to be sure that no other plan "
+            "would earn a penny more. What would you have to write down?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("tractor > wheat + ?"), r"wheat, or potatoes?"),
+                B.Panel(B.bars([(5,'','wheat','#FFD166'),(2,'','potatoes','#FF9F43')],2.6,1.3,0.9), r"more of one, less of the other"),
+                B.Panel(picture("p1 > light_bulb"), r"a good guess does well"),
+                B.Panel(picture("clipboard > seal + ?"), r"but is it the best?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Linear programs", r"What does it mean to choose the best point?", lit=(1939, 1947), extra=((1939, r"Kantorovich"), (1947, r"Dantzig")), part=PART, said="Chapter one. Linear programs.")
@@ -32,15 +49,15 @@ class LinearPrograms(WatchScene):
                 g.add(Dot(p[hot], radius=0.17, color=YES))
             return g
         with self.voiceover(
-            "A linear program asks for the largest value of a linear function, subject to linear inequalities. "
-            "<bookmark mark='a'/> Here is a small one, the first example in Vašek Chvátal's textbook: three products "
-            "with profits five, four and three, made from three scarce resources, with the amounts each product "
-            "needs on the left and the supply on the right. <bookmark mark='b'/> In matrix form: maximize c "
-            "transpose x subject to A x at most b, with x non-negative. <bookmark mark='c'/> Leonid Kantorovich "
-            "formulated such problems in 1939 to plan a plywood trust in Leningrad. <bookmark mark='d'/> George "
-            "Dantzig met them in 1947, scheduling for the US Air Force, when programming still meant planning. "
-            "<bookmark mark='e'/> Kantorovich and Tjalling Koopmans shared the 1975 Nobel prize in economics for "
-            "this work; Dantzig, famously, did not."
+            
+            "A linear program asks for the most you can get, while obeying a list of limits. Everything in it is "
+            "a straight line. <bookmark mark='a'/> Here's a small one, from Vašek Chvátal's textbook. Three "
+            "products earn five, four and three. On the left is what each one uses up, and on the right is how "
+            "much there is. <bookmark mark='b'/> You can write the whole thing in one line, with matrices. "
+            "<bookmark mark='c'/> In 1939 Leonid Kantorovich wrote down problems like this, to plan plywood "
+            "production in Leningrad. <bookmark mark='d'/> George Dantzig met them in 1947, making schedules for "
+            "the US Air Force. Programming still meant planning then. <bookmark mark='e'/> Kantorovich and "
+            "Tjalling Koopmans shared the 1975 Nobel prize in economics for it. Dantzig, famously, didn't."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(region(goal=True), r"push as far as the fences allow", HEAD),
@@ -99,19 +116,20 @@ class LinearPrograms(WatchScene):
             side.width = room
             side.to_edge(RIGHT, buff=0.4).shift(DOWN * 0.2)
         with self.voiceover(
-            "Most of the work of linear programming is modelling: deciding what the variables are. <bookmark "
-            "mark='a'/> Here is the kind of problem Kantorovich, and independently Frank Hitchcock in 1941, studied. "
-            "Two plants make thirty and forty units; three stores need twenty, twenty-five and twenty-five; each road "
-            "has a cost per unit shipped. <bookmark mark='b'/> Use one variable per road, the amount sent along it. "
-            "<bookmark mark='c'/> Minimize the total cost, subject to each plant's capacity and each store's demand. "
-            "<bookmark mark='d'/> Serving every store from its cheapest plant would cost three hundred and fifty-five "
-            "dollars, but it asks plant B for fifty units, and B makes forty. <bookmark mark='e'/> The optimum costs "
-            "three hundred and sixty-five: store three is split between the two plants, and ten units travel the "
-            "more expensive road. <bookmark mark='f'/> A handful of tricks bring far more problems into this form. "
-            "An equation is two inequalities. A variable that may be negative is the difference of two that may not. "
-            "To minimize the largest of several linear costs, add a variable t, require each cost to be at most t, and "
-            "minimize t. Absolute values work the same way. That is why so much of operations research is linear "
-            "programming."
+            
+            "The real work is deciding what your unknowns are. <bookmark mark='a'/> Two plants make thirty and "
+            "forty units. Three stores need twenty, twenty-five and twenty-five. And each road has a price per "
+            "unit. Kantorovich studied problems like this, and so did Frank Hitchcock in 1941. <bookmark "
+            "mark='b'/> Take one unknown for each road: how much goes along it. <bookmark mark='c'/> Now make the "
+            "total cost as small as you can. No plant may send more than it makes, and every store must get what "
+            "it needs. <bookmark mark='d'/> Could every store just use its cheapest plant? That would cost three "
+            "hundred and fifty-five dollars. But it asks plant B for fifty units, and B only makes forty. "
+            "<bookmark mark='e'/> The best plan costs three hundred and sixty-five. Store three is served by both "
+            "plants, and ten units take the dearer road. <bookmark mark='f'/> With a few tricks, many more "
+            "problems fit this shape. An equation is two limits at once. A number that may be negative is one "
+            "positive number minus another. And to make the largest of several costs small, give it a name, t, "
+            "keep every cost below t, and push t down. Absolute values work the same way. That's why so much "
+            "planning in the world is linear programming."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -174,15 +192,15 @@ class LinearPrograms(WatchScene):
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             (
-            'Each linear inequality cuts space in half; their intersection is a convex polyhedron, which may be '
-            "unbounded. <bookmark mark='a'/> Our particular three-product region is bounded, so it is a "
-            "polytope, with the coordinate planes among its walls. <bookmark mark='b'/> Exact rational plane "
-            "intersections give its six vertices. <bookmark mark='c'/> Points with the same profit lie on "
-            "parallel objective planes. <bookmark mark='d'/> Push a plane towards greater profit until it last "
-            'touches our region: two units of product one and one of product three, earning thirteen. <bookmark '
-            "mark='e'/> A nonempty bounded polytope has a vertex attaining the maximum of every linear "
-            'objective. This gives finitely many candidates, but their number can grow exponentially with the '
-            'dimension.'
+            
+            "Each limit cuts space in two with a flat wall, and you may only be on one side. What's left is a "
+            "shape with flat faces. <bookmark mark='a'/> Ours is closed on every side. That's called a polytope. "
+            "<bookmark mark='b'/> It has six corners, and we worked them out exactly. <bookmark mark='c'/> All "
+            "the plans that earn the same lie on a flat sheet. <bookmark mark='d'/> Push the sheet towards more "
+            "profit, until it's just about to leave the shape. It last touches a corner: two of product one and "
+            "one of product three. That earns thirteen. <bookmark mark='e'/> And it's always so. However you tilt "
+            "the sheet, some corner is among the best. So you only need to check the corners. But with many "
+            "dimensions, there can be a monstrous number of them."
         )
         ) as vo:
             poly.wide_shot = True           # the solid turns: the camera stands back and lets it

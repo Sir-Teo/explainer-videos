@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -13,10 +14,26 @@ from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Lz(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.arcs()
         self.deflate()
         self.lz78()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Look at the words of a song. The chorus comes four times, but the songbook prints it only once. "
+            "<bookmark mark='a'/> After that it just says: chorus. <bookmark mark='b'/> Everybody knows what to "
+            "do. Go back, and sing that part again. <bookmark mark='c'/> How far can you take this? Most writing "
+            "repeats itself far more than you'd think."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("microphone > code_page"), r"the chorus is printed once"),
+                B.Panel(B.row(pix.box('verse', size=46), pix.box('chorus', color='#FFD166', size=46), pix.box('verse', size=46), pix.box('chorus', color='#FFD166', size=46), buff=0.35), r"after that, just a word"),
+                B.Panel(picture("repeat > microphone"), r"go back, and sing it again"),
+                B.Panel(B.row(D.book(2.4), B.arrow(), D.parcel(1.5), buff=0.8), r"how far does this go?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Compression, \ I: \ Lempel and Ziv", r"How do you say it again, shorter?", lit=(1977, 1978), extra=((1977, r"LZ77"), (1978, r"LZ78")), part=PART, said="Chapter ten. Compression, part one: Lempel and Ziv.")
@@ -80,7 +97,16 @@ class Lz(WatchScene):
 
     def deflate(self):
         with self.voiceover(
-            "DEFLATE, the format inside zip and gzip, puts Lempel–Ziv and Huffman together. <bookmark mark='a'/> Literal bytes and match lengths share one alphabet of two hundred and eighty-six symbols, and distances have their own thirty. <bookmark mark='b'/> Big values are coded as a bucket plus a few extra raw bits, so that the Huffman alphabets stay small. <bookmark mark='c'/> Dynamic blocks carry a pair of compressed Huffman codebooks; fixed-code blocks and stored blocks are alternatives. <bookmark mark='d'/> The compressor's cleverest trick is lazy matching: before committing to a match, it checks whether starting one character later would give a longer one. Our instrument prices tokens only; it does not implement the full framing or block choices. <bookmark mark='e'/> The levels from one to nine trade how hard the compressor searches against speed, while decompression is always quick, little more than copying bytes. <bookmark mark='f'/> Phil Katz designed it in 1993 for PKZIP; it was standardized in 1996 and has been everywhere since."
+            
+            "Zip and gzip use a format called DEFLATE. It takes those copies, and packs them once more with "
+            "Huffman's code. <bookmark mark='a'/> Letters and lengths share one alphabet of two hundred and "
+            "eighty-six symbols. Distances have their own, with thirty. <bookmark mark='b'/> Large numbers go "
+            "into a few buckets, with some extra bits to say exactly which one. That keeps the alphabets small. "
+            "<bookmark mark='c'/> The code can be sent along with the data, in packed form. Or a fixed one can be "
+            "used. <bookmark mark='d'/> The neatest trick is to wait. Before it takes a copy, it checks whether "
+            "starting one letter later would give a longer one. <bookmark mark='e'/> The levels from one to nine "
+            "say how hard to look. Unpacking is quick every time, since it's little more than copying. <bookmark "
+            "mark='f'/> Phil Katz designed it in 1993. Since then it has gone everywhere."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(D.parcel(2.2), pix.box(r"zip", HEAD, 90), buff=0.9), r"inside DEFLATE", HEAD),
@@ -133,7 +159,15 @@ class Lz(WatchScene):
         cap = label(r"above: \ the phrase's number; \ below: \ what is written, \ (earlier phrase, next character)",
                     font_size=18, color=GREY_A).next_to(chips, DOWN, buff=0.3)
         with self.voiceover(
-            "A year later Ziv and Lempel gave a second scheme. <bookmark mark='a'/> Keep a dictionary of phrases. Read the longest phrase already in it, write down its number, and add that phrase plus the next character as a new entry. <bookmark mark='b'/> The phrases grow one character at a time, so common stretches of text soon have a number of their own. <bookmark mark='c'/> Terry Welch's variant, LZW, starts with every single byte in the dictionary. It ran Unix's compress command and GIF images. <bookmark mark='d'/> Ziv and Lempel proved something remarkable: for any stationary ergodic source, the number of bits per character tends to the source's entropy rate, the best possible. <bookmark mark='e'/> That asymptotic result concerns classic universal LZ schemes."
+            
+            "A year later Ziv and Lempel had a second idea. <bookmark mark='a'/> Keep a numbered list of phrases. "
+            "Find the longest one that fits, and write its number. Then add that phrase plus one more letter to "
+            "the list. <bookmark mark='b'/> So phrases grow by a letter at a time, and common ones soon have "
+            "their own number. <bookmark mark='c'/> Terry Welch's version starts with every single byte on the "
+            "list. It was used in Unix's compress, and in GIF pictures. <bookmark mark='d'/> And they proved "
+            "something remarkable. For a very broad class of sources, the cost for each letter comes down to the "
+            "entropy, the lowest there is. <bookmark mark='e'/> That holds in the long run, for the classic "
+            "schemes with no limit on memory."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -166,7 +200,13 @@ class Lz(WatchScene):
                   r"\ HTTP", font_size=20, color=DATA),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "We parse three novels into literals and back-references, then estimate their payload bit costs. <bookmark mark='a'/> Every token stream is decoded and compared byte for byte with its input. The LZW codes also pass an independent decoder. <bookmark mark='b'/> These columns are models: they omit framing, transmitted codebooks and other metadata, and do not form a complete DEFLATE file. A close payload estimate is not an end-to-end compressor result. <bookmark mark='c'/> The zlib, bzip2 and xz columns are actual emitted files, each decoded and checked. Their relative sizes are observations on these novels, not a universal ranking. <bookmark mark='d'/> DEFLATE combines LZ back-references with Huffman coding; real formats also define how headers, codebooks, blocks and end markers are transmitted."
+            
+            "How well does it work on real books? Here are three novels. <bookmark mark='a'/> Every packed "
+            "version was unpacked again, and compared with the original, byte for byte. <bookmark mark='b'/> The "
+            "first columns are our own estimates. They count the copies and the letters, and leave out the "
+            "headers and the code tables. <bookmark mark='c'/> The columns for zlib, bzip2 and xz are real files. "
+            "On these three books, this is how they compare. <bookmark mark='d'/> Real formats also have to say "
+            "how the code was built, and where each block ends, and that costs a little more."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             self.play(LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.3))

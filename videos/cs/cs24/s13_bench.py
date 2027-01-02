@@ -3,6 +3,8 @@ from __future__ import annotations
 import random
 import statistics
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono)
 
@@ -10,8 +12,24 @@ from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, m
 class Benchmarking(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.spread()
         self.traps()
+
+    def way_in(self):
+        with self.voiceover(
+            "You step on the bathroom scales and don't like the number. So you step off, and on again, and it's a "
+            "little lower. <bookmark mark='a'/> You'd love to believe the second one. <bookmark mark='b'/> Then "
+            "you find your phone in your pocket. What was the scale measuring? <bookmark mark='c'/> Timing a "
+            "program is just like that. It's easy to get a number, and much harder to know what it's a number of."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("gauge_face"), r"you don't like the number"),
+                B.Panel(picture("gauge_face > gauge_face"), r"try again until you do?"),
+                B.Panel(picture("phone"), r"what was it measuring?"),
+                B.Panel(picture("laptop + clock"), r"timing a program is the same"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Benchmarking honestly", r"How do you know your measurement is real?", lit=(2009, 2013), extra=((2009, r"Mytkowicz et al."), (2013, r"Stabilizer")), part=PART, said="Chapter twelve. Benchmarking honestly.")
@@ -42,15 +60,14 @@ class Benchmarking(WatchScene):
                   font_size=21, color=WHITE),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            'The benchmark demonstration records thirty process runs, with six observations in each. <bookmark '
-            "mark='a'/> We retain every observation and compare the first with the median of the later five, so "
-            "a single sample is not compared with a selected minimum. <bookmark mark='b'/> Any "
-            'first-versus-later difference can have several causes. These clocks alone do not establish a '
-            "cold-cache effect or a particular change in processor frequency. <bookmark mark='c'/> The plot uses "
-            'an axis that contains all current observations. For a controlled comparison, choose a sample plan '
-            'in advance, randomize or interleave variants, and report uncertainty and the sampling unit. '
-            'Repeating until a preferred confidence interval appears requires a valid sequential procedure; '
-            'ordinary fixed-sample intervals do not justify optional stopping.'
+            
+            "We ran one program thirty times, and timed it six times in each run. <bookmark mark='a'/> Red is the "
+            "first time in each run. Green is the middle of the five that followed. We kept every one, including "
+            "the ugly ones. <bookmark mark='b'/> The first may well differ from the rest, and there can be "
+            "several reasons. The clock alone won't tell you which. <bookmark mark='c'/> To compare two programs "
+            "fairly, decide beforehand how often you'll measure. Take turns between them, and report how much the "
+            "numbers spread. And don't keep measuring until you like the answer. That's stepping on the scales "
+            "again."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(ticks), FadeIn(ml))
             vo.wait_until("a")
@@ -98,16 +115,14 @@ class Benchmarking(WatchScene):
                   color=NO),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Two traps illustrate why controls matter. <bookmark mark='a'/> We vary an environment variable's "
-            'size with a fixed, shuffled execution schedule, retaining five process runs per size. The observed '
-            'spread also includes shared-host variation and uncontrolled address randomization, so it does not '
-            "isolate a causal layout effect. <bookmark mark='b'/> Mytkowicz and colleagues studied measurement "
-            "bias from layout choices. Curtsinger and Berger's Stabilizer samples layouts during execution; our "
-            "small demonstration does not reproduce that system. <bookmark mark='c'/> The second trap is "
-            'dead-code elimination. The unused loop has no observable result; inspect the retained assembly '
-            "alongside its clock interval. <bookmark mark='d'/> The kept version has an independently checked "
-            'exact sum. Its measured time is shown rather than quoted from an earlier host. A benchmark needs '
-            'both observable work and a correctness check.'
+            
+            "Here are two traps. <bookmark mark='a'/> In the first, we changed nothing but the length of a "
+            "setting that the program never reads. The dots still move around. Some of that is just a shared, "
+            "busy machine, so this little test can't prove the cause. <bookmark mark='b'/> But in 2009, Mytkowicz "
+            "and colleagues showed that such details, which only shift where things sit in memory, can flip a "
+            "conclusion. <bookmark mark='c'/> In the second trap, the compiler notices that nobody uses the "
+            "result, and deletes the loop. You time nothing at all. <bookmark mark='d'/> So use the result, and "
+            "check that it's right. Now the clock is measuring the thing you meant."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono
 
@@ -49,11 +51,27 @@ def tag(name: str, color, target, depth: float, dx: float = 0.0):
 class Separation(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.aliasing()
         self.assertions()
         self.frame()
         self.reversal()
         self.proof()
+
+    def way_in(self):
+        with self.voiceover(
+            "Going on holiday, you ask your brother to water the plant by the window, and your sister the one "
+            "from Grandma. <bookmark mark='a'/> When you come home, the plant has drowned. <bookmark mark='b'/> "
+            "It was the same plant. It had two names, and nobody noticed. <bookmark mark='c'/> In a program, too, "
+            "many names can point at one thing. How do you say that two things are really two?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(1, h=2.4), B.arrow(), B.pic('leaf', 2.4), B.say_(r'$\leftarrow$', '#FFFFFF', 110), B.people(1, h=2.4), buff=0.5), r"two helpers, two plants?"),
+                B.Panel(picture("rain > !leaf"), r"watered twice, and drowned"),
+                B.Panel(picture("leaf = leaf"), r"it was the same plant"),
+                B.Panel(B.row(B.pic('leaf', 2.4), B.say_(r'$\ast$', '#FFD166', 190), B.pic('leaf', 2.4), buff=0.9), r"how do you say: really two?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Separation logic", r"How do we reason about pointers?", lit=(2002, 2015), extra=((2002, r"Reynolds: \ separation logic"),
@@ -244,12 +262,15 @@ class Separation(WatchScene):
         whys.align_to(whys[1], LEFT)
         whys[0].align_to(whys[1], LEFT)
         with self.voiceover(
-            "The heap's rules are small. <bookmark mark='a'/> A store into the cell at x needs exactly that cell; "
-            "reading, allocating and freeing are just as local. <bookmark mark='b'/> Everything else comes back "
-            "through the frame rule: if c takes P to Q, it takes P star R to Q star R, provided c changes none of R's"
-            " variables. <bookmark mark='c'/> What c touches is its footprint; the rest is the frame. <bookmark "
-            "mark='d'/> Our store: the small axiom gives x points to three. <bookmark mark='e'/> Frame on y points to"
-            " two. The star already excludes aliasing, so there is no case split. O'Hearn calls this local reasoning."
+            
+            
+            "The rules are small. <bookmark mark='a'/> To store into the cell at x, you need exactly that cell. "
+            "Reading, allocating and freeing are just as local. <bookmark mark='b'/> The rest comes back through "
+            "the frame rule. If c takes P to Q, it takes P star R to Q star R, as long as c changes none of R's "
+            "variables. <bookmark mark='c'/> What c touches is its footprint. The rest is the frame. <bookmark "
+            "mark='d'/> So our store gives x points to three. <bookmark mark='e'/> Put y points to two beside it. "
+            "The star already says they're two different cells, so there are no cases to check. O'Hearn calls "
+            "this local reasoning."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -376,13 +397,15 @@ class Separation(WatchScene):
         exit_ = MathTex(r"I \wedge i = \mathit{nil}", r"\;\Rightarrow\;", r"\alpha = \epsilon", r"\;\Rightarrow\;",
                         r"\mathit{list}(\mathit{rev}(\alpha_0), j)", font_size=32, color=DATA).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "One invariant does it. <bookmark mark='a'/> Two lists, alpha from i and beta from j, kept apart by the "
-            "star; and the original list reversed equals alpha reversed followed by beta. <bookmark mark='b'/> Enter "
-            "the body with i not nil: i's list has a first node, a. <bookmark mark='c'/> Unfold it; reading i dot "
-            "next names the rest k. <bookmark mark='d'/> The store into i dot next touches one cell. The small axiom "
-            "handles it, and the frame rule carries both other lists through. <bookmark mark='e'/> Fold: i now heads "
-            "the list a followed by beta. <bookmark mark='f'/> Renaming restores the invariant. <bookmark mark='g'/> "
-            "At the exit alpha is empty, and j holds the list reversed."
+            
+            "One invariant does it. <bookmark mark='a'/> There are two lists, alpha from i and beta from j, and "
+            "the star keeps them apart. Alpha reversed, followed by beta, is always the original list reversed. "
+            "<bookmark mark='b'/> Start a pass. i isn't nil, so its list has a first node, a. <bookmark "
+            "mark='c'/> Unfold it, and call the rest k. <bookmark mark='d'/> The store into i dot next touches "
+            "one cell. The small rule deals with that, and the frame rule carries both lists through untouched. "
+            "<bookmark mark='e'/> Now i heads a new list: a, followed by beta. <bookmark mark='f'/> Rename, and "
+            "the invariant is back. <bookmark mark='g'/> At the end alpha is empty, and j holds the whole list, "
+            "reversed."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

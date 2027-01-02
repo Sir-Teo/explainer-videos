@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, load)
 
@@ -11,10 +12,26 @@ from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, load)
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.evidence()
         self.natural()
         self.agents()
         self.open()
+
+    def way_in(self):
+        with self.voiceover(
+            "You try a new tool, and your work flies. You'd swear it made you twice as fast. <bookmark mark='a'/> "
+            "But perhaps it was an easy job. Perhaps somebody else will spend tomorrow fixing what you did today. "
+            "<bookmark mark='b'/> A friend swears the opposite. <bookmark mark='c'/> To find out, you need more "
+            "than two people and their feelings. That's just as true of a machine that writes code."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("rocket"), r"twice as fast, you'd swear"),
+                B.Panel(B.row(B.pic('light_bulb', 1.9), B.pic('cloud', 1.9), D.wrench(1.9), B.say_(r'?', '#FFD166', 150), buff=0.8), r"or was it just an easy job?"),
+                B.Panel(picture("speech vs speech"), r"two people, two feelings"),
+                B.Panel(picture("scales + clipboard"), r"time to measure"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Frontier: \ evidence, \ and machines that code", r"How would we know what works?", lit=(2012, 2024), extra=((2012, r"Hindle et al.: \ the naturalness of software"),

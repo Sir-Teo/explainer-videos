@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono, words)
 
@@ -7,8 +10,24 @@ from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, m
 class Recursion(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.quines()
         self.theorem()
+
+    def way_in(self):
+        with self.voiceover(
+            "You want a robot that can build a copy of itself. So you give it a plan of the robot. <bookmark "
+            "mark='a'/> But the copy has to carry the plan too. So the plan has to show the plan. <bookmark "
+            "mark='b'/> And that one must show an even smaller plan, and so on, for ever. <bookmark mark='c'/> "
+            "Yet every living cell manages it. What is the trick?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("robot_head > robot_head"), r"a robot that builds itself"),
+                B.Panel(B.row(B.pic('robot_head', 2.2), D.blueprint(2.4), buff=0.6), r"the plan must be in the plan"),
+                B.Panel(B.row(D.blueprint(2.8), D.blueprint(1.8), D.blueprint(1.1), D.blueprint(0.6), B.say_('...'), buff=0.35), r"and so on, for ever?"),
+                B.Panel(picture("leaf > leaf"), r"but living cells do it"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Programs that know their own code", r"Can a program print itself?", lit=(1938,), extra=((1938, r"Kleene's recursion theorem"),), part=PART, said="Chapter four. Programs that know their own code.")
@@ -78,7 +97,15 @@ class Recursion(WatchScene):
                   r"G\"odel's sentence \ (chapter 8)", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
-            "Kleene's recursion theorem makes self-reference precise. <bookmark mark='a'/> In an acceptable effective numbering of programs, every TOTAL computable transformation of program indices has an index whose program computes the same partial function as its transform. <bookmark mark='b'/> This constructs programs with an embedded description of themselves. It does not provide arbitrary source introspection to every existing program. <bookmark mark='c'/> Printing a supplied description gives the quine construction. <bookmark mark='d'/> If H decided halting, construct R with its own description embedded, ask H whether R halts, and do the opposite. H must be wrong. <bookmark mark='e'/> The construction packages the diagonal argument as a programming technique. <bookmark mark='f'/> Related self-reference appears in Gödel sentences and Thompson's compiler construction in Part 55."
+            
+            "Stephen Kleene showed in 1938 that this trick always works. <bookmark mark='a'/> Take any recipe "
+            "that turns programs into other programs. There is some program that behaves exactly like its own "
+            "changed version. <bookmark mark='b'/> So a program can always start by holding its own source. "
+            "<bookmark mark='c'/> If all it does is print that source, it's a quine. <bookmark mark='d'/> Now use "
+            "it as a weapon. Suppose a machine H could tell whether programs stop. Write a program that asks H "
+            "about itself, and does the opposite. H is wrong. <bookmark mark='e'/> That's the old diagonal "
+            "argument, and now it's a few lines of code. <bookmark mark='f'/> The same trick is behind Gödel's "
+            "famous sentence."
         ) as vo:
             self.play(FadeIn(head))
             for mk, ln in zip("abcdef", lines):

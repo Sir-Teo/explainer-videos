@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, grid_table,
                                    load, mono, words)
@@ -8,8 +11,24 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Practice(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.libraries()
         self.native()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two recipes have the same number of steps. <bookmark mark='a'/> In one kitchen, everything you need "
+            "is on the table in front of you. <bookmark mark='b'/> In the other, every ingredient is in a "
+            "different room, and each step begins with a walk. <bookmark mark='c'/> Equal on paper, and not at "
+            "all in the kitchen. It's the same with real hash tables."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.2), B.say_(r'='), D.book(2.2), buff=0.8), r"the same number of steps"),
+                B.Panel(picture("can + loaf + bottle + cheese"), r"all of it within reach"),
+                B.Panel(B.row(B.door(2.4), B.arrow(), D.can(1.6), B.arrow(), B.door(2.4), B.arrow(), D.loaf(1.3), buff=0.4), r"every step is a walk"),
+                B.Panel(picture("scales > clock"), r"equal on paper, not on the clock"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Hash tables in practice", r"What do real systems build?", lit=(2017,), extra=((2012, r"SipHash"), (2017, r"Swiss tables")), part=PART, said="Chapter fourteen. Hash tables in practice.")
@@ -37,16 +56,15 @@ class Practice(WatchScene):
         note_ = label(r"randomization varies: \ ordinary Java hashCode and C++ std::hash are not secret-key defenses", font_size=22,
                       color=YES).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
-            "Library designs share ideas but differ in guarantees. <bookmark mark='a'/> CPython uses open"
-            " addressing and a compact insertion-ordered entry array; insertion order became a language "
-            "guarantee in three point seven. Java HashMap can treeify long bins, with collision benefits "
-            "depending on key ordering. Common C++ unordered-map implementations use nodes to satisfy "
-            "reference stability, but the standard does not require one particular chain layout. Rust "
-            "uses a SwissTable-derived design. Abseil's SIMD example scans sixteen metadata bytes; Go one"
-            " point twenty-four uses eight-slot groups. <bookmark mark='b'/> Randomization is not "
-            "universal: CPython string hashes and Rust's default hasher are seeded, whereas Java hashCode"
-            " and ordinary C++ std hash are not generally secret-key defenses. Check the exact library, "
-            "key type, version and configuration before relying on attack resistance."
+            
+            "What did the people who write the standard libraries choose? <bookmark mark='a'/> Python keeps "
+            "everything in one table, and since version three point seven it promises to remember the order you "
+            "added things. Java uses chains, and can turn a long one into a tree. C++ libraries usually give each "
+            "entry a node of its own, so that it never has to move. Rust uses a design called a Swiss table, "
+            "which checks a whole group of slots at once. Go has done so too since version one point twenty-four. "
+            "<bookmark mark='b'/> Their defences differ as well. Python and Rust mix a random secret into the "
+            "hash of a string. Java and ordinary C++ generally don't. So if strangers can choose your keys, find "
+            "out what your own library does."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -76,15 +94,12 @@ class Practice(WatchScene):
         if side.width > 5.6:
             side.scale_to_fit_width(5.6).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
-            "Here is the complete word-count task natively on this host. <bookmark mark='a'/> Each "
-            "implementation counts the same corpus and selects the top twenty, breaking ties by first "
-            "appearance. Every repeat's complete report matches the reference. The bars show the minimum "
-            "of three Python repeats or five native repeats. <bookmark mark='b'/> File reading, compiler "
-            "startup and output formatting are excluded; allocation, tokenization, counting and report "
-            "selection are included. The displayed throughput uses that timed scope. <bookmark mark='c'/>"
-            " Languages, parsers, hash functions, allocation and containers all differ. These results "
-            "compare complete implementations; they do not isolate the cost of Python's dictionary or "
-            "prove one collision scheme universally faster."
+            
+            "So how fast is the whole chore, on a real machine? <bookmark mark='a'/> Each program counts all "
+            "thirty novels and picks the top twenty, and every report matches. The bars show the best of several "
+            "runs. <bookmark mark='b'/> Reading the files isn't included. <bookmark mark='c'/> These are whole "
+            "programs, in different languages with different hash functions. So the gap isn't the cost of the "
+            "hash table alone."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ch[0]), FadeIn(ch.names))
             vo.wait_until("a")

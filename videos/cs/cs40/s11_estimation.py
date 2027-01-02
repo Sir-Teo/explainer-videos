@@ -8,6 +8,7 @@ import numpy as np
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace)
 
@@ -15,10 +16,26 @@ from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, g
 class Estimation(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lognormal()
         self.schedule()
         self.cone()
         self.practice()
+
+    def way_in(self):
+        with self.voiceover(
+            "You tell a friend you'll be there in twenty minutes. <bookmark mark='a'/> If every light is green, "
+            "you might make it in fifteen. <bookmark mark='b'/> But with roadworks, or a lost key, it's an hour. "
+            "<bookmark mark='c'/> You can be forty minutes late. You can't ever be forty minutes early. Add up "
+            "twenty promises like that one, and you have a software project."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > car"), r"twenty minutes!"),
+                B.Panel(B.row(D.car(2.0), B.say_(r'15', '#4CD98A', 170), buff=1.0), r"every light is green"),
+                B.Panel(B.row(B.pic('barrier', 2.0), D.locomotive(1.6), B.say_(r'60', '#FF7A7A', 170), buff=0.9), r"or anything goes wrong"),
+                B.Panel(picture("skew"), r"late is easy, early is not"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Estimates", r"Why is software always late?", lit=(1979, 1979), extra=((1979, r"Kahneman and Tversky: \ the planning fallacy"),), part=PART, said="Chapter ten. Estimates.")
@@ -50,15 +67,14 @@ class Estimation(WatchScene):
                           font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([4.2, -0.2, 0])
         with self.voiceover(
-            "Estimates fail in a consistent direction, and a picture of one task explains much of it. "
-            "<bookmark mark='a'/> How long a task takes is skewed: it can finish a little early, or very late, when "
-            "something unexpected turns up. A lognormal shape fits such durations well. "
-            "<bookmark mark='b'/> If the most likely value, the median, is five days, the mean is six, because of "
-            "the long right tail. An honest estimate gives the median; the schedule experiences the mean. "
-            "<bookmark mark='c'/> And people anchor on the best case of the task in front of them rather than on "
-            "how long similar tasks took before: Daniel Kahneman and Amos Tversky called it the planning fallacy. "
-            "It survives experience: people who know their last projects ran late still expect this one to be on "
-            "time."
+            
+            "Estimates go wrong in one direction, and a picture of a single task shows why. <bookmark mark='a'/> "
+            "It can finish a little early, or very late. A shape called the lognormal fits such times well. "
+            "<bookmark mark='b'/> Say the middle value, the median, is five days. The long tail on the right "
+            "pulls the average up to six. An honest estimate gives you the median, and the schedule gets the "
+            "average. <bookmark mark='c'/> And people think of the best case, instead of how long such tasks took "
+            "last time. Daniel Kahneman and Amos Tversky called that the planning fallacy. Experience doesn't "
+            "cure it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")
@@ -149,12 +165,12 @@ class Estimation(WatchScene):
                              r"decisions are made, \ not as time passes", 3.6, font_size=18, color=WHITE).move_to(
             [5.2, 0.2, 0])
         with self.voiceover(
-            "Uncertainty also has a shape over the life of a project. <bookmark mark='a'/> Barry Boehm, and later "
-            "Steve McConnell, summarized it as a cone. At the first idea, the final effort is anywhere from a "
-            "quarter of the estimate to four times it. By the time the product is defined, half to double; with "
-            "requirements complete, within fifty percent; with the design detailed, within ten. "
-            "<bookmark mark='b'/> The cone narrows only as decisions are actually made, not as time passes. A "
-            "project that defers its decisions stays at the wide end however long it runs."
+            
+            "Uncertainty has a shape too, over the life of a project. <bookmark mark='a'/> It's a cone. At the "
+            "first idea, the real effort could be a quarter of your estimate, or four times it. Once the product "
+            "is defined, half to double. With the requirements complete, within fifty percent, and with the "
+            "design detailed, within ten. <bookmark mark='b'/> But time alone doesn't narrow it. Decisions do. A "
+            "project that keeps putting them off stays at the wide end, however long it runs."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), Create(mid), FadeIn(names))
             vo.wait_until("a")

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -12,9 +13,25 @@ from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Edit(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.recurrence()
         self.table()
         self.uses()
+
+    def way_in(self):
+        with self.voiceover(
+            "An old parish book has a Meyer, a Maier and a Mayr. <bookmark mark='a'/> Are they one family, and a "
+            "careless clerk? <bookmark mark='b'/> Change one letter here, drop one there, and you get from one "
+            "name to the next. So they're close. <bookmark mark='c'/> The same question is asked about two "
+            "strands of DNA. What's the fewest changes that turn one into the other?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'Meyer', '#5AC8FA', 110), B.say_(r'Maier', '#FFD166', 110), B.say_(r'Mayr', '#4CD98A', 110), buff=1.0), r"three names in an old book"),
+                B.Panel(picture("family > ?"), r"are they one family?"),
+                B.Panel(B.row(B.say_(r'Meyer', '#5AC8FA', 100), B.arrow(), B.say_(r'Mayer', '#5AC8FA', 100), B.arrow(), B.say_(r'Mayr', '#4CD98A', 100), buff=0.5), r"two small changes"),
+                B.Panel(picture("helix > helix"), r"how few changes does it take?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Edit distance", r"How different are two strings?", lit=(1974,), extra=((1965, r"Levenshtein"), (1970, r"Needleman and Wunsch"),
@@ -27,13 +44,15 @@ class Edit(WatchScene):
             g.add(Arrow([0.75, 1.5, 0], [1.9, 0.7, 0], buff=0.05, stroke_width=8, color=HEAD), Arrow([2.6, 1.45, 0], [2.6, 0.75, 0], buff=0.0, stroke_width=8, color=NO), Arrow([0.75, 0, 0], [1.85, 0, 0], buff=0.0, stroke_width=8, color=YES))
             return g
         with self.voiceover(
-            "Use unit-cost insertion, deletion and substitution. <bookmark mark='a'/> Levenshtein distance is the "
-            "fewest such edits turning one string into the other. <bookmark mark='b'/> State D of i comma j compares "
-            'the first i symbols with the first j. The empty-prefix boundaries are D of i comma zero equals i and D '
-            "of zero comma j equals j. <bookmark mark='c'/> The final step deletes, inserts, or matches or "
-            "substitutes the two last symbols. <bookmark mark='d'/> Take the minimum of the three corresponding "
-            "predecessor costs; a match costs zero. <bookmark mark='e'/> There are n times m interior updates and n "
-            'plus one times m plus one allocated table cells. These counts distinguish work from boundary storage.'
+            
+            "You may add a letter, remove one, or change one. Each costs one. <bookmark mark='a'/> The "
+            "Levenshtein distance is the fewest such edits that turn one word into the other. <bookmark "
+            "mark='b'/> Ask the question for the beginnings of both words: the first i letters of one, the first "
+            "j of the other. If one is empty, the answer is just the length of the other. <bookmark mark='c'/> "
+            "Now look at the last step. It removed a letter, added one, or dealt with the two last letters "
+            "together. <bookmark mark='d'/> Take the cheapest of the three. If the letters match, that one is "
+            "free. <bookmark mark='e'/> So there's one small step for every pair of letters: n times m in all, "
+            "plus a border around the edge."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(*[pix.box(t, c, 58) for t, c in ((r"insert", YES), (r"delete", NO), (r"substitute", HEAD))], buff=0.6), r"three ways to change a word", HEAD),
@@ -138,15 +157,14 @@ class Edit(WatchScene):
         if pts.width > 6.0:
             pts.scale_to_fit_width(6.0).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "These complete edit tables are timed on fixed random DNA strings. <bookmark mark='a'/> Doubling both "
-            'lengths quadruples the interior cell count; elapsed times need not scale by exactly four. Every timed '
-            'distance and traceback is checked outside the timer against an independent rolling-row reference. '
-            "<bookmark mark='b'/> Longest common subsequence uses a related recurrence with matches and skips, rather"
-            " than the same unit-substitution objective. <bookmark mark='c'/> Insert-delete scripts connect that "
-            'subsequence problem to file comparison; production diff tools use several algorithms and heuristics. '
-            "<bookmark mark='d'/> Biological sequence alignment generalizes the scoring, including substitution "
-            "scores and gap costs. <bookmark mark='e'/> The later conditional lower bound concerns exact worst-case "
-            'distance, not every practical input, approximation or scoring model.'
+            
+            "How long does the whole table take? Here it is on random DNA. <bookmark mark='a'/> Twice the length "
+            "means four times the cells. The clock doesn't follow exactly. Every distance was checked in a second "
+            "way. <bookmark mark='b'/> A close relative asks for the longest thread of letters two texts share. "
+            "<bookmark mark='c'/> That's how programs compare two versions of a file, with plenty of shortcuts on "
+            "top. <bookmark mark='d'/> Biologists line up genes in this way, with their own scores for each "
+            "change and each gap. <bookmark mark='e'/> Could you avoid filling in the whole table? For the exact "
+            "answer in the worst case, there are strong reasons to doubt it. They come at the end."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, p in zip("abcde", pts):

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, big, grid_table, load, mono, words)
 
@@ -7,11 +11,27 @@ from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, big, gr
 class SuffixArray(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sorted_()
         self.build()
         self.measured()
         self.repeats()
         self.repeat_witness()
+
+    def way_in(self):
+        with self.voiceover(
+            "In an old phone book, everybody called Smith stands together. You find them with a few flips, "
+            "because the names are in order. <bookmark mark='a'/> A novel isn't in order, and it had better not "
+            "be. <bookmark mark='b'/> But you could make a list of every place in the novel, and sort that, by "
+            "the words that come next. <bookmark mark='c'/> Would it work like a phone book?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.desk_phone(2.2), D.book(2.3), buff=0.9), r"every Smith, side by side"),
+                B.Panel(B.row(D.book(2.3), pix.cross(1.2), buff=0.8), r"a novel can't be sorted"),
+                B.Panel(picture("map_dots > ab"), r"but a list of its places can"),
+                B.Panel(picture("magnifier > ?"), r"will it work like a phone book?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Suffix arrays", r"What if we just sort the suffixes?", lit=(1990,), extra=((1990, r"Manber--Myers"),), part=PART, said="Chapter seven. Suffix arrays.")
@@ -135,7 +155,16 @@ class SuffixArray(WatchScene):
         lines.width = min(lines.width, 6.6)
         lines.to_edge(RIGHT, buff=0.35).shift(DOWN * 0.2)
         with self.voiceover(
-            "How do you sort twenty-five million suffixes, each up to twenty-five million characters long? <bookmark mark='a'/> Rank them first by one character. <bookmark mark='b'/> Then notice that ranking by the first two k characters is the same as sorting pairs: the rank of the suffix's first k characters, and the rank of the k characters after them, which is the rank of another suffix. <bookmark mark='c'/> Double k until every suffix has its own rank: log n rounds of sorting. <bookmark mark='d'/> Linear-time algorithms exist too; SA-IS, from 2009, sorts a sample of the suffixes recursively and induces the rest, and it is what fast libraries use. <bookmark mark='e'/> Alongside, keep the longest common prefix of each pair of neighbours in sorted order, which Kasai and colleagues showed how to compute in linear time. <bookmark mark='f'/> The arrays, with suitable auxiliary structures, recover many suffix-tree queries. Their space depends on entry widths and on which query operations are supported."
+            
+            "How do you sort twenty-five million endings, when each may be millions of letters long? <bookmark "
+            "mark='a'/> Sort them by their first letter only. <bookmark mark='b'/> Now a neat trick. Once you "
+            "know the order by the first k letters, you can get the order by two k. The next k letters are just "
+            "the start of another ending, and you've already ranked that one. <bookmark mark='c'/> So double, and "
+            "double again. About log n rounds, and everything is in order. <bookmark mark='d'/> There are even "
+            "faster ways. SA-IS, from 2009, sorts a few and works out the rest, and good libraries use it. "
+            "<bookmark mark='e'/> It also helps to note how many letters each ending shares with its neighbour. "
+            "Kasai and his colleagues showed how to do that quickly. <bookmark mark='f'/> With both lists, you "
+            "can do most of what the tree did, in far less memory."
         ) as vo:
             self.play(FadeIn(head), FadeIn(colv[0]), FadeIn(colv[1]), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -167,7 +196,7 @@ class SuffixArray(WatchScene):
                     rf"{d['md_mean_lcp']:.1f} characters on average", font_size=21, color=YES).next_to(tab, DOWN,
                                                                                                      buff=0.5)
         with self.voiceover(
-            f"We built the suffix array of all {words(d['n'])} characters of the novels, by prefix doubling with numpy's sorts, in with the observed build time shown here. <bookmark mark='a'/> The cached array takes about a hundred megabytes with four-byte entries; that excludes the text and larger construction temporaries. <bookmark mark='b'/> Now any pattern is a pair of binary searches: Queequeg's two hundred and fifty-three occurrences were found with a hundred and sixty-seven character comparisons, against twenty-five million for a scan. <bookmark mark='c'/> And Moby-Dick's LCP array says that neighbouring suffixes share eight characters on average, which is why the binary search rarely compares more than a few characters per step."
+            f"We built the suffix array for all {words(d['n'])} characters of the novels, and you can see how long it took. <bookmark mark='a'/> The finished list fills about a hundred megabytes, at four bytes a place. Building it takes more than that. <bookmark mark='b'/> Now look for Queequeg. Two binary searches find all two hundred and fifty-three places, and compare only a hundred and sixty-seven characters. Reading through would take twenty-five million. <bookmark mark='c'/> Why so few? In Moby-Dick, neighbours on the list share only about eight characters on average, so each step is settled quickly."
         ) as vo:
             self.play(FadeIn(head), FadeIn(stats[0]))
             vo.wait_until("a")

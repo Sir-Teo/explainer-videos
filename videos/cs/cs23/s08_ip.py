@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import optim as O
 from fractions import Fraction
@@ -41,10 +44,27 @@ def tree_layout(tree):
 class IntegerPrograms(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bnb()
         self.near_integer()
         self.scale()
         self.fptas()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're moving house, and the van can only carry so much weight. A program tells you the best load: "
+            "the clock, the books, and nine tenths of the television. <bookmark mark='a'/> Leave the television "
+            "behind, and half the van is empty. <bookmark mark='b'/> Put it in, and the van is too heavy. "
+            "<bookmark mark='c'/> Some things only come whole. And that small condition makes the problem much, "
+            "much harder."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('clock',2.0), D.bookshelf(2.2), B.say_(r'$\frac{9}{10}$', '#FFD166', 110), picture('tv').scale_to_fit_height(2.2), buff=0.5), r"nine tenths of a television?"),
+                B.Panel(picture("!tv > truck"), r"without it: half empty"),
+                B.Panel(picture("tv > truck > stop_sign"), r"with it: too heavy"),
+                B.Panel(B.row(B.say_('0', '#5AC8FA', 150), B.say_('or', '#FFFFFF', 80), B.say_('1', '#4CD98A', 150), buff=0.9), r"all of it, or nothing"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Integer programming", r"What changes when the answer must be whole?", lit=(1958, 1960), extra=((1958, r"Gomory cuts"), (1960, r"Land--Doig branch and bound")), part=PART, said="Chapter seven. Integer programming.")
@@ -93,16 +113,16 @@ class IntegerPrograms(WatchScene):
         if side.width > 9.6:
             side.width = 9.6
         with self.voiceover(
-            "Insist that the answer be made of whole things, and linear programming becomes NP-hard. The standard "
-            "attack keeps linear programming as a guide. <bookmark mark='a'/> Here is a knapsack: eight items with "
-            "values and weights, and a capacity of eighty. Relax it: let items be taken fractionally. That linear "
-            "program is easy, greedy by value per unit of weight, and its optimum bounds what any whole choice can "
-            "reach. <bookmark mark='b'/> The root's bound is a hundred and eighty-four, with one item taken in part. "
-            "Branch on that item: one subproblem takes it, the other leaves it out, and each has its own bound. "
-            "<bookmark mark='c'/> Any node whose bound cannot beat the best whole answer found so far is pruned "
-            "without being explored. <bookmark mark='d'/> Here the best answer, a hundred and seventy-four, is found "
-            "and proved optimal after twenty-four nodes, instead of the two hundred and fifty-six possible choices. "
-            "Ailsa Land and Alison Doig invented the method in 1960, at the London School of Economics."
+            
+            "So let's load the van. <bookmark mark='a'/> Here are eight things, each with a value and a weight, "
+            "and room for eighty. First cheat, and allow pieces. That's easy: take whatever gives the most value "
+            "per kilo. And it tells you something. No honest load can be worth more. <bookmark mark='b'/> The "
+            "cheat gives a hundred and eighty-four, with one thing cut. So split on that one: in one world you "
+            "take it, in the other you don't. Each world gets its own ceiling. <bookmark mark='c'/> If a world's "
+            "ceiling is no higher than the best honest load so far, forget that world, and everything inside it. "
+            "<bookmark mark='d'/> Here the best is a hundred and seventy-four. We proved it after looking at "
+            "twenty-four worlds, out of two hundred and fifty-six possible loads. Ailsa Land and Alison Doig "
+            "invented this in 1960, at the London School of Economics."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ig))
             vo.wait_until("a")
@@ -139,15 +159,15 @@ class IntegerPrograms(WatchScene):
         ).arrange(DOWN, buff=0.24).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
             (
-            "How well does branch and bound scale here? <bookmark mark='a'/> On these forty random knapsacks up "
-            'to one hundred sixty items, tight fractional upper bounds prune most of the search. Independent '
-            'capacity dynamic programming checks every integer optimum; this finite family gives no worst-case '
-            "speed guarantee. <bookmark mark='b'/> Gomory cuts add inequalities valid for whole solutions but "
-            "violated by a fractional candidate. <bookmark mark='c'/> Branch and cut combines these ideas with "
-            "presolving and heuristics. <bookmark mark='d'/> Progress in solvers depends on problem family, "
-            'benchmark protocol, algorithms and hardware. We make no single universal speedup claim from this '
-            "experiment. <bookmark mark='e'/> The resulting models support crew scheduling, energy systems, "
-            'kidney exchanges and placement problems, subject to their own constraints and validation.'
+            
+            "Does it stay quick? <bookmark mark='a'/> On forty random loads, with up to a hundred and sixty "
+            "things, the ceilings are so close that most worlds are dropped at once. A second method checked "
+            "every answer. Other problems can be much nastier. <bookmark mark='b'/> You can also help it along. "
+            "Ralph Gomory added new limits that slice off the corner with the fraction, and never touch a whole "
+            "answer. <bookmark mark='c'/> Put the two together and you have branch and cut, the heart of modern "
+            "solvers. <bookmark mark='d'/> How much faster have they become? That depends on whom you ask, and on "
+            "which problems. We won't give you a number. <bookmark mark='e'/> They plan airline crews, power "
+            "stations, and who gives a kidney to whom."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
@@ -176,17 +196,15 @@ class IntegerPrograms(WatchScene):
         foot = label(rf"{d['fptas_n']} correlated items; \ minimum of 3 host trials; \ $nV$ is a work model", font_size=21, color=YES).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Knapsack also admits controlled approximation. <bookmark mark='a'/> Capacity dynamic programming is "
-            'exact but pseudopolynomial: the numeric capacity may be exponential in its bit length. <bookmark '
-            "mark='b'/> Our standard value-scaling teaching scheme first removes overweight items, then rounds "
-            'feasible values down in units of epsilon times the largest feasible value divided by the item '
-            "count. This is not the faster original Ibarra-Kim implementation. <bookmark mark='c'/> Total "
-            'rounding loss is at most epsilon times that largest value, hence at most epsilon times OPT. The '
-            "scaled sum is quadratic in n over epsilon; this code's reported n times that sum is a work model, "
-            "not allocated table memory. <bookmark mark='d'/> The correlated twenty-item experiment checks each "
-            'result against an independent exact optimum. High observed accuracy is welcome, but the promised '
-            'guarantee remains one minus epsilon; the repeated host timings are observations, with generation '
-            'and validation outside the clock.'
+            
+            "Or settle for nearly the best, and get it fast. <bookmark mark='a'/> The exact method from Part 19 "
+            "fills a table as wide as the weight limit. If that number is enormous, so is the table. <bookmark "
+            "mark='b'/> So round the values down to a coarser step, a little like leaving off the pennies. First "
+            "throw out anything too heavy to carry at all. <bookmark mark='c'/> How much can you lose? At most "
+            "epsilon times the best, and you choose epsilon. Ask for one per cent, and you lose at most one per "
+            "cent. The finer you want it, the longer it takes. <bookmark mark='d'/> Here are twenty tricky items. "
+            "In practice we lose far less than we allowed. The times are from our own machine, and only meant as "
+            "a rough guide."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -223,7 +241,13 @@ class IntegerPrograms(WatchScene):
             label('exact fractions preserve the necessary branch',font_size=23,color=YES),
         ).arrange(DOWN,buff=.4).move_to(RIGHT*3.1)
         if rows.width>6.6:rows.width=6.6;rows.set_x(3.1)
-        with self.voiceover("An exact bound matters even when a fraction looks like an integer. Both items are worth one hundred; their weights are a trillion and one, and capacity is a trillion minus one. <bookmark mark='a'/> The relaxation takes the light item and one minus two trillionths of the heavy item. Its value is just below two hundred. <bookmark mark='b'/> Rounding that fraction to one would select both items and exceed capacity by two. A small coordinate error has become an invalid solution. <bookmark mark='c'/> Exact branching rejects the heavy-item branch as infeasible and keeps the light item, proving an integer optimum of one hundred. Closeness to an integer cannot replace feasibility and exact branch logic.") as vo:
+        with self.voiceover(
+            "Why not just round? Here are two things, each worth a hundred. They weigh a trillion, and one. The "
+            "limit is a trillion minus one. <bookmark mark='a'/> The cheat takes the light one, and nearly all of "
+            "the heavy one. Only two trillionths are missing, and the value is just under two hundred. <bookmark "
+            "mark='b'/> So round up and take both? That's two too heavy, so it isn't allowed at all. <bookmark "
+            "mark='c'/> The exact method sees that the heavy one can never go in. The true best is one hundred, "
+            "half of what the cheat promised. Almost whole isn't whole.") as vo:
             self.play(FadeIn(head),FadeIn(items[0]),FadeIn(items[1]))
             vo.wait_until('a');self.play(FadeIn(items[2]),FadeIn(items[3]))
             vo.wait_until('b');self.play(FadeIn(rows[0]),FadeIn(rows[1]),FadeIn(rows[2]))

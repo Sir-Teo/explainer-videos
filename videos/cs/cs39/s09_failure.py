@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace)
 
@@ -15,12 +16,29 @@ MC = {"no retries": DATA, "retries": NO, "retries, backoff": KERN, "retries, dro
 class Failure(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.kinds()
         self.year()
         self.nines()
         self.detect()
         self.metastable()
         self.practice()
+
+    def way_in(self):
+        with self.voiceover(
+            "A light bulb at home lasts for years, and when it goes, it's an event. <bookmark mark='a'/> The sign "
+            "outside a big theatre has ten thousand of them. <bookmark mark='b'/> Somebody is up a ladder every "
+            "single day, and the show goes on. <bookmark mark='c'/> A company with a hundred thousand machines "
+            "lives like that theatre. It can't stop things from breaking. It can arrange for the show not to "
+            "notice."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("light_bulb"), r"one bulb, once in years"),
+                B.Panel(VGroup(*[B.pic('light_bulb', 0.62) for _ in range(40)]).arrange_in_grid(4, 10, buff=0.16), r"ten thousand bulbs"),
+                B.Panel(picture("wrench + light_bulb"), r"somebody fixes one every day"),
+                B.Panel(picture("stage"), r"and the show goes on"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Failure at scale", r"What breaks when there are a hundred thousand machines?", lit=(2011, 2022), extra=((2011, r"Netflix: \ Chaos Monkey"),
@@ -216,19 +234,18 @@ class Failure(WatchScene):
                           r"must be fenced off, \ not merely ignored", 5.0, font_size=18, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([4.2, -0.3, 0])
         with self.voiceover(
-            "Every recovery we have seen starts with a decision: this machine has failed. But a machine that has "
-            "crashed and one that is merely slow look the same from outside. <bookmark mark='a'/> We simulated "
-            "heartbeats every hundred milliseconds across a network that alternates between calm and congested "
-            "spells, with occasional garbage-collection pauses. A fixed timeout must be long enough for the worst "
-            "spell: a timeout of a hundred and seventy-five milliseconds raises about a hundred false alarms an "
-            "hour, and getting below a few an hour means waiting a quarter of a second or more. "
-            "<bookmark mark='b'/> The phi accrual detector, used by Cassandra and Akka, instead keeps a window of "
-            "recent gaps and raises its suspicion as the current silence becomes less likely. It needs no hand-tuned "
-            "timeout, and it adapts when the network changes. But on our trace it lands on almost the same curve: "
-            "faster detection buys false alarms, whichever detector you use. "
-            "<bookmark mark='c'/> Neither can be certain, which is Part 38's lesson again. So a node that has been "
-            "declared dead must be fenced off, by a new term, an epoch or a fencing token, because it may wake up "
-            "and keep working."
+            
+            "Every recovery starts with a decision: this machine has failed. But from outside, a dead machine and "
+            "a slow one look the same. <bookmark mark='a'/> We simulated a machine that says I'm alive every "
+            "hundred milliseconds, over a network that is sometimes calm and sometimes congested. A fixed timeout "
+            "has to be long enough for the worst times. At a hundred and seventy-five milliseconds, it raises "
+            "about a hundred false alarms an hour. To get that down to a few, you have to wait a quarter of a "
+            "second or more. <bookmark mark='b'/> The phi accrual detector is cleverer. It remembers the recent "
+            "gaps, and grows more suspicious the stranger the silence becomes. Nobody has to tune it, and it "
+            "adapts as the network changes. But on our trace it lands on almost the same curve. Whichever you "
+            "use, faster detection is paid for in false alarms. <bookmark mark='c'/> Neither can ever be certain. "
+            "So a machine that has been declared dead has to be locked out, by a new term or a fencing token, "
+            "because it may wake up and carry on working."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), FadeIn(notes[0]))
             vo.wait_until("a")

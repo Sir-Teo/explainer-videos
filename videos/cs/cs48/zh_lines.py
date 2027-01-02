@@ -24,6 +24,399 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "Look up zebra in a dictionary. You don't open it in the middle. You open it near the end, because you know how words are spread.":
+        "在词典里查 zebra。你不会从中间翻开。你会翻到快结尾的地方，因为你知道单词大致怎么分布。<bookmark mark='a'/>要查 aardvark，你几乎不用往里翻。<bookmark mark='b'/>普通的索引可不知道这些。它总是在问：大了还是小了，大了还是小了。<bookmark mark='c'/>一种数据结构，能学会你对词典的这点了解吗？",
+    # ------------------------------------------------------------------ the opening
+    "Before a new bridge opens, engineers often park a row of loaded lorries on it, and measure how far it sags.":
+        "新桥通车之前，工程师常常会让一排满载的卡车停在上面，量一量桥面下沉多少。<bookmark mark='a'/>图纸说它撑得住。他们还是要挑一个安静的早晨查一查。<bookmark mark='b'/>我们有一份纸上的设计，还有一张餐巾纸说它撑得住。<bookmark mark='c'/>该把卡车开上去了。",
+    # ------------------------------------------------------------------ the opening
+    "Are we there yet? <bookmark mark='a'/> Ten minutes later: are we there yet? Most of the answers are no. <bookmark mark='b'/> And if you do arrive just after the question, nobody in the back knows for ten minutes. <bookmark mark='c'/> It would be so much easier if the driver simply spoke up. But on the web, servers were made to answer, never to speak first.":
+        "到了没有？<bookmark mark='a'/>十分钟后：到了没有？大多数时候答案都是没有。<bookmark mark='b'/>要是刚问完就到了，后座上的人还得过十分钟才知道。<bookmark mark='c'/>如果司机到了就说一声，那该多省事。可在网络上，服务器生来只会回答，从不先开口。",
+    # ------------------------------------------------------------------ the opening
+    "Put every house in the country in one long line, so that neighbours on the map are neighbours in the line.":
+        "把全国的房子排成长长的一列，让地图上的邻居在队伍里也挨着。<bookmark mark='a'/>从西往东排，下一家可能在很远的北边。<bookmark mark='b'/>一个镇一个镇地排，镇边上总有人和马路对面的人家被隔开。<bookmark mark='c'/>普通的索引恰恰就是这样一列。它能做到多好？",
+    # ------------------------------------------------------------------ the opening
+    "An art museum keeps a card for every painting: its name, its painter, and its shelf.":
+        "美术馆给每幅画留一张卡片：画名、画家、放在哪个架子上。<bookmark mark='a'/>没人会把画粘在卡片上。<bookmark mark='b'/>有学者想看画，管理员也不会把它搬到人家家里去。<bookmark mark='c'/>管理员开一张通行证：这扇门，这个架子，到五点为止。大东西待着不动，小东西指向它。",
+    # ------------------------------------------------------------------ the opening
+    "Two people sell raffle tickets at the two doors of a hall, each from a roll that starts at one.":
+        "两个人在卖抽奖券，大厅两个门口各一个。每人手里一卷，都从一号开始。<bookmark mark='a'/>到了晚上开奖，四十七号中奖，两个人站了起来。<bookmark mark='b'/>他们可以共用一卷，在两个门之间不停地跑。<bookmark mark='c'/>或者一个卖单号，另一个卖双号。怎样才能互不询问，又发得出不重复的名字？",
+    # ------------------------------------------------------------------ the opening
+    "In a theatre, an understudy learns every line of the leading part, and waits in the wings.":
+        "在剧院里，替补演员背熟了主角的每一句台词，在侧幕等着。<bookmark mark='a'/>有天晚上，主角没来。等了十分钟，替补走上台，戏开演了。<bookmark mark='b'/>这时另一边的门开了，主角走了进来，原来只是堵在路上。<bookmark mark='c'/>一个舞台，两个主角。准备一份备用的，其实是容易的部分。",
+    # ------------------------------------------------------------------ the opening
+    "A school gives out timetables from three tables: A to H, I to Q, R to Z.":
+        "学校在三张桌子上发课表。A到H，I到Q，R到Z。<bookmark mark='a'/>今年姓 Smith 的特别多，其中一队排到了门外。<bookmark mark='b'/>于是第二年改按学号的最后一位来分。每一队都一样长。<bookmark mark='c'/>可这下两姐妹排在了不同的队里，妈妈两边都得去。到底该按什么来分？",
+    # ------------------------------------------------------------------ the opening
+    "A family photo album is in order of date. Ask for last summer, and you have it in seconds.":
+        "家里的相册按日期排。要看去年夏天的，几秒钟就能找到。<bookmark mark='a'/>要看奶奶的每一张照片，就得把整本翻一遍。<bookmark mark='b'/>你可以另做一本，每人一页。这样找奶奶很快，可每张新照片都要贴两次。<bookmark mark='c'/>没有哪本相册是最好的。要看大家会来找什么。",
+    # ------------------------------------------------------------------ the opening
+    "You take a coat to the cleaner's.":
+        "你把大衣送去干洗店。<bookmark mark='a'/>你拿一张取衣单就回家，大衣挂在杆子上，等着轮到它。<bookmark mark='b'/>忙碌的周六，杆子上越挂越长；到了周日，又变短。<bookmark mark='c'/>但如果整个星期送来的都比洗好的多，多长的杆子也不够。那么，多忙才算太忙？",
+    # ------------------------------------------------------------------ the opening
+    "You get two pounds pocket money a week, and your money box holds ten. Anything over stays with your parents.":
+        "你每周有两英镑零花钱，存钱罐最多装十英镑。超出的部分留在爸妈那里。<bookmark mark='a'/>所以你可以攒着，在游乐会上一个下午把十英镑花光。<bookmark mark='b'/>之后又是每周两英镑。<bookmark mark='c'/>所以爸妈知道你最多能花他们多少钱。繁忙的网站也希望对每个访客做到这一点。",
+    # ------------------------------------------------------------------ the opening
+    "You take a photo of the bus timetable, to save walking to the stop.":
+        "你把公交时刻表拍了下来，这样就不用走到站台去看了。<bookmark mark='a'/>九月份，时刻表改了。照片没有改。<bookmark mark='b'/>你可以每周一重拍一张，这样最多错一个星期。<bookmark mark='c'/>可要是全村的人都在周一早上八点这么做，站台上就挤满了人。",
+    # ------------------------------------------------------------------ the opening
+    "The salt lives next to the cooker. The fondue set lives in the attic.":
+        "盐放在灶台边上。火锅收在阁楼里。<bookmark mark='a'/>台面很小，放在上面的东西随手就能拿到。<bookmark mark='b'/>后来有人送你一台烤面包机，总得有样东西让位。是用得最少的？还是最久没碰过的？<bookmark mark='c'/>选错了，你就得爬上阁楼去拿盐。",
+    # ------------------------------------------------------------------ the opening
+    "You come to the tills with a full basket. There are twenty of them. Which queue?":
+        "你提着满满一篮东西来到收银台。一共二十个。排哪一队？<bookmark mark='a'/>闭着眼睛选，可能正好排在一个买了一个月东西的人后面。<bookmark mark='b'/>把二十队全看一遍，找到最短的，等你走回去，已经有十个人排进去了。<bookmark mark='c'/>有个偷懒的办法，几乎和全看一遍一样好，而且只要看两眼。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends decide to build a treehouse. One runs to fetch the saw.":
+        "两个朋友决定搭一座树屋。一个跑去拿锯子。<bookmark mark='a'/>另一个站在树下，问些烦人的问题。有几个孩子？会一起上去吗？那根树枝有多结实？<bookmark mark='b'/>拿锯子的那位，午饭前就铺好了地板。它能站两个人，可要来五个。<bookmark mark='c'/>好问题比木板便宜。先问哪一个？",
+    # ------------------------------------------------------------------ the opening
+    "The token bucket is also a promise.":
+        "令牌桶也是一个承诺。<bookmark mark='a'/>取任意一段时间，长度为s。开始时桶里最多有 sigma 个令牌。期间最多再滴进 rho 乘 s 个。每放行一个请求就花掉一个。<bookmark mark='b'/>所以不管调用者怎么做，放行的都不会超过 sigma 加 rho s。那是一条直线。<bookmark mark='c'/>我们检查了流量记录里十秒以内的每一段，没有一段越线。<bookmark mark='d'/>1991年，勒内·克鲁兹在这样的直线上建起了一套网络理论。它们可以相加，所以你知道一个服务最糟会面对什么。漏桶不一样。它把多余的请求排进队，匀速放出来，而令牌桶直接拒绝。",
+    # ------------------------------------------------------------------ the opening
+    "A design is a sequence of decisions, in order.":
+        "设计是一连串有先后的决定。<bookmark mark='a'/>先是需求：必须做什么，做得多好。然后是容量模型，也就是要多大，再是数据和接口。<bookmark mark='b'/>之后才是方框和箭头，细看风险最大的部分，权衡，以及一份书面文档。<bookmark mark='c'/>有时细看会推翻一个估算，你就得回头。我们会带着一个小服务走一遍：文本分享。你存一段文字，得到一个链接。",
+    # ------------------------------------------------------------------ the opening
+    "Open connections have to be remembered.":
+        "打开的连接是要记住的。<bookmark mark='a'/>每台连接服务器握着成千上万个。要联系一位用户，先查他们在哪台服务器上，再把消息发过去。<bookmark mark='b'/>一台服务器死了，它所有的客户端会同时涌向其他服务器。<bookmark mark='c'/>我们量过：一个服务停了十秒，客户端每秒重试一次。它们每秒发来990个请求，而它只能承受一百，直到第119秒才恢复。如果客户端每次多等一会儿，并加上随机量，峰值是381，第69秒就恢复了。<bookmark mark='d'/>所以客户端在随机的时刻回来，服务器停机之前先把自己清空。",
+    # ------------------------------------------------------------------ the opening
+    "When the leader dies, a follower must take over. First somebody has to notice.":
+        "领导者死了，就要有一个跟随者接班。首先得有人发现。<bookmark mark='a'/>跟随者听着心跳，这里是每一百毫秒一次，太久没动静就开始怀疑。在我们抖动的网络上，等150毫秒大约十分之一秒就能发现崩溃，但每小时有250次误报。300毫秒，大约三次。三秒，一次也没有。<bookmark mark='b'/>然后最新的那个跟随者接班，客户端被引到它那里。<bookmark mark='c'/>旧领导者已经接受、却还没传出去的东西，就这么没了。<bookmark mark='d'/>除非每次写入都等一个跟随者确认。代价是每次写入多一个往返。",
+    # ------------------------------------------------------------------ the opening
+    "Look up zebra in a dictionary. You don't open it in the middle. You open it near the end, because you know how words are spread.":
+        "在词典里查 zebra。你不会从中间翻开。你会翻到快结尾的地方，因为你知道单词大致怎么分布。<bookmark mark='a'/>要查 aardvark，你几乎不用往里翻。<bookmark mark='b'/>普通的索引可不知道这些。它总是在问：大了还是小了，大了还是小了。<bookmark mark='c'/>一种数据结构，能学会你对词典的这点了解吗？",
+    # ------------------------------------------------------------------ the opening
+    "Before a new bridge opens, engineers often park a row of loaded lorries on it, and measure how far it sags.":
+        "新桥通车之前，工程师常常会让一排满载的卡车停在上面，量一量桥面下沉多少。<bookmark mark='a'/>图纸说它撑得住。他们还是要挑一个安静的早晨查一查。<bookmark mark='b'/>我们有一份纸上的设计，还有一张餐巾纸说它撑得住。<bookmark mark='c'/>该把卡车开上去了。",
+    # ------------------------------------------------------------------ the opening
+    "Are we there yet? <bookmark mark='a'/> Ten minutes later: are we there yet? Most of the answers are no. <bookmark mark='b'/> And if you do arrive just after the question, nobody in the back knows for ten minutes. <bookmark mark='c'/> It would be so much easier if the driver simply spoke up. But on the web, servers were made to answer, never to speak first.":
+        "到了没有？<bookmark mark='a'/>十分钟后：到了没有？大多数时候答案都是没有。<bookmark mark='b'/>要是刚问完就到了，后座上的人还得过十分钟才知道。<bookmark mark='c'/>如果司机到了就说一声，那该多省事。可在网络上，服务器生来只会回答，从不先开口。",
+    # ------------------------------------------------------------------ the opening
+    "Put every house in the country in one long line, so that neighbours on the map are neighbours in the line.":
+        "把全国的房子排成长长的一列，让地图上的邻居在队伍里也挨着。<bookmark mark='a'/>从西往东排，下一家可能在北边五百公里外。<bookmark mark='b'/>一个镇一个镇地排，镇边上总有人和马路对面的人家被隔开。<bookmark mark='c'/>普通的索引恰恰就是这样一列。它能做到多好？",
+    # ------------------------------------------------------------------ the opening
+    "An art museum keeps a card for every painting: its name, its painter, and its shelf.":
+        "美术馆给每幅画留一张卡片：画名、画家、放在哪个架子上。<bookmark mark='a'/>没人会把画粘在卡片上。<bookmark mark='b'/>有学者想看画，管理员也不会把它搬到人家家里去。<bookmark mark='c'/>管理员开一张通行证：这扇门，这个架子，到五点为止。大东西待着不动，小东西指向它。",
+    # ------------------------------------------------------------------ the opening
+    "Two people sell raffle tickets at the two doors of a hall, each from a roll that starts at one.":
+        "两个人在卖抽奖券，大厅两个门口各一个。每人手里一卷，都从一号开始。<bookmark mark='a'/>到了晚上开奖，四十七号中奖，两个人站了起来。<bookmark mark='b'/>他们可以共用一卷，在两个门之间不停地跑。<bookmark mark='c'/>或者一个卖单号，另一个卖双号。怎样才能互不询问，又发得出不重复的名字？",
+    # ------------------------------------------------------------------ the opening
+    "In a theatre, an understudy learns every line of the leading part, and waits in the wings.":
+        "在剧院里，替补演员背熟了主角的每一句台词，在侧幕等着。<bookmark mark='a'/>有天晚上，主角没来。等了十分钟，替补走上台，戏开演了。<bookmark mark='b'/>这时另一边的门开了，主角走了进来，原来只是堵在路上。<bookmark mark='c'/>一个舞台，两个主角。准备一份备用的，其实是容易的部分。",
+    # ------------------------------------------------------------------ the opening
+    "A school gives out timetables from three tables: A to H, I to Q, R to Z.":
+        "学校在三张桌子上发课表。A到H，I到Q，R到Z。<bookmark mark='a'/>今年姓 Smith 的特别多，其中一队排到了门外。<bookmark mark='b'/>于是第二年改按学号的最后一位来分。每一队都一样长。<bookmark mark='c'/>可这下两姐妹排在了不同的队里，妈妈两边都得去。到底该按什么来分？",
+    # ------------------------------------------------------------------ the opening
+    "A family photo album is in order of date. Ask for last summer, and you have it in seconds.":
+        "家里的相册按日期排。要看去年夏天的，几秒钟就能找到。<bookmark mark='a'/>要看奶奶的每一张照片，就得把整本翻一遍。<bookmark mark='b'/>你可以另做一本，每人一页。这样找奶奶很快，可每张新照片都要贴两次。<bookmark mark='c'/>没有哪本相册是最好的。要看大家会来找什么。",
+    # ------------------------------------------------------------------ the opening
+    "You take a coat to the cleaner's.":
+        "你把大衣送去干洗店。<bookmark mark='a'/>你不用站着等。拿一张取衣单就回家，大衣挂在杆子上，等着轮到它。<bookmark mark='b'/>忙碌的周六，杆子上越挂越长；到了周日，又变短。<bookmark mark='c'/>但如果整个星期送来的都比洗好的多，多长的杆子也不够。那么，多忙才算太忙？",
+    # ------------------------------------------------------------------ the opening
+    "You get two pounds pocket money a week, and your money box holds ten. Anything over stays with your parents.":
+        "你每周有两英镑零花钱，存钱罐最多装十英镑。超出的部分留在爸妈那里。<bookmark mark='a'/>所以你可以攒着，在游乐会上一个下午把十英镑花光。<bookmark mark='b'/>之后又是每周两英镑。<bookmark mark='c'/>所以爸妈知道你最多能花他们多少钱。繁忙的网站也希望对每个访客做到这一点。",
+    # ------------------------------------------------------------------ the opening
+    "You take a photo of the bus timetable, so you don't have to walk to the stop to read it.":
+        "你把公交时刻表拍了下来，这样就不用走到站台去看了。<bookmark mark='a'/>九月份，时刻表改了。照片没有改。<bookmark mark='b'/>你可以每周一重拍一张，这样最多错一个星期。<bookmark mark='c'/>可要是全村的人都在周一早上八点这么做，站台上就挤满了人。",
+    # ------------------------------------------------------------------ the opening
+    "The salt lives next to the cooker. The fondue set lives in the attic.":
+        "盐放在灶台边上。火锅收在阁楼里。<bookmark mark='a'/>台面很小，放在上面的东西随手就能拿到。<bookmark mark='b'/>后来有人送你一台烤面包机，总得有样东西让位。是用得最少的？还是最久没碰过的？<bookmark mark='c'/>选错了，你就得爬上阁楼去拿盐。",
+    # ------------------------------------------------------------------ the opening
+    "You come to the tills with a full basket. There are twenty of them. Which queue?":
+        "你提着满满一篮东西来到收银台。一共二十个。排哪一队？<bookmark mark='a'/>闭着眼睛选，可能正好排在一个买了一个月东西的人后面。<bookmark mark='b'/>把二十队全看一遍，找到最短的，等你走回去，已经有十个人排进去了。<bookmark mark='c'/>有个偷懒的办法，几乎和全看一遍一样好，而且只要看两眼。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends decide to build a treehouse. One runs to fetch the saw.":
+        "两个朋友决定搭一座树屋。一个跑去拿锯子。<bookmark mark='a'/>另一个站在树下，问些烦人的问题。有几个孩子？会一起上去吗？那根树枝有多结实？<bookmark mark='b'/>拿锯子的那位，午饭前就铺好了地板。它能站两个人，可要来五个。<bookmark mark='c'/>好问题比木板便宜。先问哪一个？",
+    # ------------------------------------------------------------------ the opening
+    "Some questions span shards anyway.":
+        "有些问题还是会跨分片。<bookmark mark='a'/>选好键，让常见的问题不跨。按客户分片，把每个客户的用户、订单和发票放在同一台机器上。<bookmark mark='b'/>要同时改两个分片，就需要两阶段提交。每个分片投票同意，并锁住自己的行。<bookmark mark='c'/>在我们的模拟里，协调者刚决定提交就崩溃了，所有参与者把锁握了三十一秒，直到它回来。<bookmark mark='d'/>所以按每次操作只碰一个分片来设计，另一条路留给少数情况。",
+    # ------------------------------------------------------------------ the opening
+    "Data grows, and then shards must split or move.":
+        "数据在增长，分片就得拆分或搬家。<bookmark mark='a'/>用机器数去取余，就是我们之前见过的陷阱。从十台变成十一台，搬动了百分之九十一的键，而其实十一分之一就够了。环只搬了不到百分之九。<bookmark mark='b'/>很多系统一开始就建远多于机器数的分区，整个整个地搬。新机器从别人那里各拿几个，键从不换分区。<bookmark mark='c'/>搬家本身是一支小心的舞。复制分区，把期间到来的写入转过去，切换路由表，最后才删掉旧的。",
+    # ------------------------------------------------------------------ the opening
+    "Some work needn't happen while the caller waits, like resizing an image or sending an email.":
+        "有些活儿不必让调用者干等，比如缩放图片、发送邮件。<bookmark mark='a'/>网页服务器把请求记下，往队列里放一个任务，立刻回答：已接受。工人按自己的节奏取任务。<bookmark mark='b'/>突发的流量现在只是把队列填满，然后慢慢排空。速度的问题变成了等待的问题。<bookmark mark='c'/>但前提是工人平均跟得上。队列能吸收突发，却补不了长期的不足。<bookmark mark='d'/>换来的是，调用者不必等慢活，失败的任务可以重来，两边也可以各自扩大。",
+    # ------------------------------------------------------------------ the opening
+    "The token bucket is also a promise.":
+        "令牌桶也是一个承诺。<bookmark mark='a'/>取任意一段时间，长度为s。开始时桶里最多有 sigma 个令牌。期间最多再滴进 rho 乘 s 个。每放行一个请求就花掉一个。<bookmark mark='b'/>所以不管调用者怎么做，放行的都不会超过 sigma 加 rho s。那是一条直线。<bookmark mark='c'/>我们检查了流量记录里十秒以内的每一段，没有一段越线。<bookmark mark='d'/>1991年，勒内·克鲁兹在这样的直线上建起了一套网络理论。它们可以相加，所以你知道一个服务最糟会面对什么。漏桶不一样。它把多余的请求排进队，匀速放出来，而令牌桶直接拒绝。",
+    # ------------------------------------------------------------------ the opening
+    "How many workers? Little's law says that the number of jobs being worked on is how fast they come, times how long each takes.":
+        "要多少工人？利特尔定律说，正在处理的任务数等于到达的速度乘以每个任务的时长。<bookmark mark='a'/>我们的餐巾纸上是每秒210次写入。如果每次引出一个半秒的任务，平均就有105个工人在忙。<bookmark mark='b'/>让他们七成忙，就需要150个。一个队列供许多工人，可以比许多小队列跑得更满。<bookmark mark='c'/>当最老的任务等得太久时就加工人，而不是看处理器忙不忙。还要给队列设上限，好早点拒绝过载。<bookmark mark='d'/>下一部影片会用这种办法给整个系统定大小。",
+    # ------------------------------------------------------------------ the opening
+    "Open connections have to be remembered.":
+        "打开的连接是要记住的。<bookmark mark='a'/>每台连接服务器握着成千上万个。要联系一位用户，先查他们在哪台服务器上，再把消息发过去。<bookmark mark='b'/>一台服务器死了，它所有的客户端会同时涌向其他服务器。<bookmark mark='c'/>我们量过：一个服务停了十秒，客户端每秒重试一次。它们每秒发来990个请求，而它只能承受一百，直到第119秒才恢复。如果客户端每次多等一会儿，并加上随机量，峰值是381，第69秒就恢复了。<bookmark mark='d'/>所以客户端在随机的时刻回来，服务器停机之前先把自己清空。",
+    # ------------------------------------------------------------------ the opening
+    "Random IDs scatter, and often we want them to sort by time.":
+        "随机的编号四处散落，而我们常常希望它们按时间排序。<bookmark mark='a'/>推特2010年的 Snowflake 把一个名字装进64位。41位数着从某个起点开始的毫秒，10位标明机器，12位在同一毫秒内计数。<bookmark mark='b'/>这是七号机器发的三个。两个落在同一毫秒，所以计数器加一。第三个落在下一毫秒，于是时间走一格，计数器又从零开始。<bookmark mark='c'/>41位大约够用七十年，每台机器每毫秒能发4096个编号。<bookmark mark='d'/>2024年标准化的 UUID 第七版用128位做差不多的事：48位时间，再加74位随机数，所以完全不需要机器编号。",
+    # ------------------------------------------------------------------ the opening
+    "Look up zebra in a dictionary. You don't open it in the middle. You open it near the end, because you know how words are spread.":
+        "在词典里查 zebra。你不会从中间翻开。你会翻到快结尾的地方，因为你知道单词大致怎么分布。<bookmark mark='a'/>要查 aardvark，你几乎不用往里翻。<bookmark mark='b'/>普通的索引可不知道这些。它总是在问：大了还是小了，大了还是小了。<bookmark mark='c'/>一种数据结构，能学会你对词典的这点了解吗？",
+    # ------------------------------------------------------------------ the opening
+    "Before a new bridge opens, engineers often park a row of loaded lorries on it, and measure how far it sags.":
+        "新桥通车之前，工程师常常会让一排满载的卡车停在上面，量一量桥面下沉多少。<bookmark mark='a'/>图纸说它撑得住。他们还是要挑一个安静的早晨查一查。<bookmark mark='b'/>我们有一份纸上的设计，还有一张餐巾纸说它撑得住。<bookmark mark='c'/>该把卡车开上去了。",
+    # ------------------------------------------------------------------ the opening
+    "Are we there yet? <bookmark mark='a'/> Ten minutes later: are we there yet? Most of the answers are no. <bookmark mark='b'/> And if you do arrive just after the question, nobody in the back knows for ten minutes. <bookmark mark='c'/> It would be so much easier if the driver simply spoke up. But on the web, servers were made to answer, never to speak first.":
+        "到了没有？<bookmark mark='a'/>十分钟后：到了没有？大多数时候答案都是没有。<bookmark mark='b'/>要是刚问完就到了，后座上的人还得过十分钟才知道。<bookmark mark='c'/>如果司机到了就说一声，那该多省事。可在网络上，服务器生来只会回答，从不先开口。",
+    # ------------------------------------------------------------------ the opening
+    "Put every house in the country in one long line, so that neighbours on the map are neighbours in the line.":
+        "把全国的房子排成长长的一列，让地图上的邻居在队伍里也挨着。<bookmark mark='a'/>从西往东排，下一家可能在北边五百公里外。<bookmark mark='b'/>一个镇一个镇地排，镇边上总有人和马路对面的人家被隔开。<bookmark mark='c'/>普通的索引恰恰就是这样一列。它能做到多好？",
+    # ------------------------------------------------------------------ the opening
+    "An art museum keeps a card for every painting: its name, its painter, and its shelf.":
+        "美术馆给每幅画留一张卡片：画名、画家、放在哪个架子上。<bookmark mark='a'/>没人会把画粘在卡片上。<bookmark mark='b'/>有学者想看画，管理员也不会把它搬到人家家里去。<bookmark mark='c'/>管理员开一张通行证：这扇门，这个架子，到五点为止。大东西待着不动，小东西指向它。",
+    # ------------------------------------------------------------------ the opening
+    "Two people sell raffle tickets at the two doors of a hall, each from a roll that starts at one.":
+        "两个人在卖抽奖券，大厅两个门口各一个。每人手里一卷，都从一号开始。<bookmark mark='a'/>到了晚上开奖，四十七号中奖，两个人站了起来。<bookmark mark='b'/>他们可以共用一卷，在两个门之间不停地跑。<bookmark mark='c'/>或者一个卖单号，另一个卖双号。怎样才能互不询问，又发得出不重复的名字？",
+    # ------------------------------------------------------------------ the opening
+    "In a theatre, an understudy learns every line of the leading part, and waits in the wings.":
+        "在剧院里，替补演员背熟了主角的每一句台词，在侧幕等着。<bookmark mark='a'/>有天晚上，主角没来。等了十分钟，替补走上台，戏开演了。<bookmark mark='b'/>这时另一边的门开了，主角走了进来，原来只是堵在路上。<bookmark mark='c'/>一个舞台，两个主角。准备一份备用的，其实是容易的部分。",
+    # ------------------------------------------------------------------ the opening
+    "A school gives out timetables from three tables: A to H, I to Q, R to Z.":
+        "学校在三张桌子上发课表。A到H，I到Q，R到Z。<bookmark mark='a'/>今年姓 Smith 的特别多，其中一队排到了门外。<bookmark mark='b'/>于是第二年改按学号的最后一位来分。每一队都一样长。<bookmark mark='c'/>可这下两姐妹排在了不同的队里，妈妈两边都得去。到底该按什么来分？",
+    # ------------------------------------------------------------------ the opening
+    "A family photo album is in order of date. Ask for last summer, and you have it in seconds.":
+        "家里的相册按日期排。要看去年夏天的，几秒钟就能找到。<bookmark mark='a'/>要看奶奶的每一张照片，就得把整本翻一遍。<bookmark mark='b'/>你可以另做一本，每人一页。这样找奶奶很快，可每张新照片都要贴两次。<bookmark mark='c'/>没有哪本相册是最好的。要看大家会来找什么。",
+    # ------------------------------------------------------------------ the opening
+    "You take a coat to the cleaner's.":
+        "你把大衣送去干洗店。<bookmark mark='a'/>你不用站着等。拿一张取衣单就回家，大衣挂在杆子上，等着轮到它。<bookmark mark='b'/>忙碌的周六，杆子上越挂越长；到了周日，又变短。<bookmark mark='c'/>但如果整个星期送来的都比洗好的多，多长的杆子也不够。那么，多忙才算太忙？",
+    # ------------------------------------------------------------------ the opening
+    "You get two pounds pocket money a week, and your money box holds ten. Anything over stays with your parents.":
+        "你每周有两英镑零花钱，存钱罐最多装十英镑。超出的部分留在爸妈那里。<bookmark mark='a'/>所以你可以攒着，在游乐会上一个下午把十英镑花光。<bookmark mark='b'/>之后又是每周两英镑。<bookmark mark='c'/>所以爸妈知道你最多能花他们多少钱。繁忙的网站也希望对每个访客做到这一点。",
+    # ------------------------------------------------------------------ the opening
+    "You take a photo of the bus timetable, so you don't have to walk to the stop to read it.":
+        "你把公交时刻表拍了下来，这样就不用走到站台去看了。<bookmark mark='a'/>九月份，时刻表改了。照片没有改。<bookmark mark='b'/>你可以每周一重拍一张，这样最多错一个星期。<bookmark mark='c'/>可要是全村的人都在周一早上八点这么做，站台上就挤满了人。",
+    # ------------------------------------------------------------------ the opening
+    "The salt lives next to the cooker. The fondue set lives in the attic.":
+        "盐放在灶台边上。火锅收在阁楼里。<bookmark mark='a'/>台面很小，放在上面的东西随手就能拿到。<bookmark mark='b'/>后来有人送你一台烤面包机，总得有样东西让位。是用得最少的？还是最久没碰过的？<bookmark mark='c'/>选错了，你就得爬上阁楼去拿盐。",
+    # ------------------------------------------------------------------ the opening
+    "You come to the tills with a full basket. There are twenty of them. Which queue?":
+        "你提着满满一篮东西来到收银台。一共二十个。排哪一队？<bookmark mark='a'/>闭着眼睛选，可能正好排在一个买了一个月东西的人后面。<bookmark mark='b'/>把二十队全看一遍，找到最短的，等你走回去，已经有十个人排进去了。<bookmark mark='c'/>有个偷懒的办法，几乎和全看一遍一样好，而且只要看两眼。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends decide to build a treehouse. One runs to fetch the saw.":
+        "两个朋友决定搭一座树屋。一个跑去拿锯子。<bookmark mark='a'/>另一个站在树下，问些烦人的问题。有几个孩子？会一起上去吗？那根树枝有多结实？<bookmark mark='b'/>拿锯子的那位，午饭前就铺好了地板。它能站两个人，可要来五个。<bookmark mark='c'/>好问题比木板便宜。先问哪一个？",
+    # ------------------------------------------------------------------ the opening
+    "When the leader dies, a follower must take over. First somebody has to notice.":
+        "领导者死了，就要有一个跟随者接班。首先得有人发现。<bookmark mark='a'/>跟随者听着心跳，这里是每一百毫秒一次，太久没动静就开始怀疑。在我们抖动的网络上，等150毫秒大约十分之一秒就能发现崩溃，但每小时有250次误报。300毫秒，大约三次。三秒，一次也没有。<bookmark mark='b'/>然后最新的那个跟随者接班，客户端被引到它那里。<bookmark mark='c'/>旧领导者已经接受、却还没传出去的东西，就这么没了。<bookmark mark='d'/>除非每次写入都等一个跟随者确认。代价是每次写入多一个往返。",
+    # ------------------------------------------------------------------ the opening
+    "When the cache is full, something must go.":
+        "缓存满了，总得有东西出去。<bookmark mark='a'/>LRU 扔掉最久没用过的。它适应得快，但只要扫过一遍没人再要的东西，就被冲光了。<bookmark mark='b'/>LFU 扔掉用得最少的。它很难忘掉昨天的宠儿。<bookmark mark='c'/>W-TinyLFU 把两者结合起来。新来的先在一个小小的 LRU 窗口里等。只有当它用得比它要挤掉的那个更多，才能进主缓存。次数记在一个小草图里，时不时减半，好让它忘事。<bookmark mark='d'/>我们跑了一次冷键的一次性扫描，LRU 的热门条目马上就回来了。几乎所有损失都是扫描自己的未命中。",
+    # ------------------------------------------------------------------ the opening
+    "Requirements come in two kinds.":
+        "需求有两种。<bookmark mark='a'/>有些说系统做什么：新建一段文本并拿到链接，读取它，让它过期。<bookmark mark='b'/>另一些说做得多好：快，可用，不丢东西。只是词的话，没法检查。<bookmark mark='c'/>所以把它们变成一段时间内的数字。99%的读取在200毫秒以内。30天内99.9%的请求成功。这些叫做服务等级目标。<bookmark mark='d'/>第二条给出错留了每月大约43分钟。这就是你的错误预算，你可以花掉它。",
+    # ------------------------------------------------------------------ the opening
+    "Look up zebra in a dictionary. You don't open it in the middle. You open it near the end, because you know how words are spread.":
+        "在词典里查 zebra。你不会从中间翻开。你会翻到快结尾的地方，因为你知道单词大致怎么分布。<bookmark mark='a'/>要查 aardvark，你几乎不用往里翻。<bookmark mark='b'/>普通的索引可不知道这些。它总是在问：大了还是小了，大了还是小了。<bookmark mark='c'/>一种数据结构，能学会你对词典的这点了解吗？",
+    # ------------------------------------------------------------------ the opening
+    "Before a new bridge opens, engineers often park a row of loaded lorries on it, and measure how far it sags.":
+        "新桥通车之前，工程师常常会让一排满载的卡车停在上面，量一量桥面下沉多少。<bookmark mark='a'/>图纸说它撑得住。他们还是要挑一个安静的早晨查一查。<bookmark mark='b'/>我们有一份纸上的设计，还有一张餐巾纸说它撑得住。<bookmark mark='c'/>该把卡车开上去了。",
+    # ------------------------------------------------------------------ the opening
+    "Are we there yet? <bookmark mark='a'/> Ten minutes later: are we there yet? Most of the answers are no. <bookmark mark='b'/> And if you do arrive just after the question, nobody in the back knows for ten minutes. <bookmark mark='c'/> It would be so much easier if the driver simply spoke up. But on the web, servers were made to answer, never to speak first.":
+        "到了没有？<bookmark mark='a'/>十分钟后：到了没有？大多数时候答案都是没有。<bookmark mark='b'/>要是刚问完就到了，后座上的人还得过十分钟才知道。<bookmark mark='c'/>如果司机到了就说一声，那该多省事。可在网络上，服务器生来只会回答，从不先开口。",
+    # ------------------------------------------------------------------ the opening
+    "Put every house in the country in one long line, so that neighbours on the map are neighbours in the line.":
+        "把全国的房子排成长长的一列，让地图上的邻居在队伍里也挨着。<bookmark mark='a'/>从西往东排，下一家可能在北边五百公里外。<bookmark mark='b'/>一个镇一个镇地排，镇边上总有人和马路对面的人家被隔开。<bookmark mark='c'/>普通的索引恰恰就是这样一列。它能做到多好？",
+    # ------------------------------------------------------------------ the opening
+    "An art museum keeps a card for every painting: its name, its painter, and its shelf.":
+        "美术馆给每幅画留一张卡片：画名、画家、放在哪个架子上。<bookmark mark='a'/>没人会把画粘在卡片上。<bookmark mark='b'/>有学者想看画，管理员也不会把它搬到人家家里去。<bookmark mark='c'/>管理员开一张通行证：这扇门，这个架子，到五点为止。大东西待着不动，小东西指向它。",
+    # ------------------------------------------------------------------ the opening
+    "Two people sell raffle tickets at the two doors of a hall, each from a roll that starts at one.":
+        "两个人在卖抽奖券，大厅两个门口各一个。每人手里一卷，都从一号开始。<bookmark mark='a'/>到了晚上开奖，四十七号中奖，两个人站了起来。<bookmark mark='b'/>他们可以共用一卷，在两个门之间不停地跑。<bookmark mark='c'/>或者一个卖单号，另一个卖双号。怎样才能互不询问，又发得出不重复的名字？",
+    # ------------------------------------------------------------------ the opening
+    "In a theatre, an understudy learns every line of the leading part, and waits in the wings.":
+        "在剧院里，替补演员背熟了主角的每一句台词，在侧幕等着。<bookmark mark='a'/>有天晚上，主角没来。等了十分钟，替补走上台，戏开演了。<bookmark mark='b'/>这时另一边的门开了，主角走了进来，原来只是堵在路上。<bookmark mark='c'/>一个舞台，两个主角。准备一份备用的，其实是容易的部分。",
+    # ------------------------------------------------------------------ the opening
+    "A school gives out timetables from three tables: A to H, I to Q, R to Z.":
+        "学校在三张桌子上发课表。A到H，I到Q，R到Z。<bookmark mark='a'/>今年姓 Smith 的特别多，其中一队排到了门外。<bookmark mark='b'/>于是第二年改按学号的最后一位来分。每一队都一样长。<bookmark mark='c'/>可这下两姐妹排在了不同的队里，妈妈两边都得去。到底该按什么来分？",
+    # ------------------------------------------------------------------ the opening
+    "A family photo album is in order of date. Ask for last summer, and you have it in seconds.":
+        "家里的相册按日期排。要看去年夏天的，几秒钟就能找到。<bookmark mark='a'/>要看奶奶的每一张照片，就得把整本翻一遍。<bookmark mark='b'/>你可以另做一本，每人一页。这样找奶奶很快，可每张新照片都要贴两次。<bookmark mark='c'/>没有哪本相册是最好的。要看大家会来找什么。",
+    # ------------------------------------------------------------------ the opening
+    "You take a coat to the cleaner's.":
+        "你把大衣送去干洗店。<bookmark mark='a'/>你不用站着等。拿一张取衣单就回家，大衣挂在杆子上，等着轮到它。<bookmark mark='b'/>忙碌的周六，杆子上越挂越长；到了周日，又变短。<bookmark mark='c'/>但如果整个星期送来的都比洗好的多，多长的杆子也不够。那么，多忙才算太忙？",
+    # ------------------------------------------------------------------ the opening
+    "You get two pounds pocket money a week, and your money box holds ten. Anything over stays with your parents.":
+        "你每周有两英镑零花钱，存钱罐最多装十英镑。超出的部分留在爸妈那里。<bookmark mark='a'/>所以你可以攒着，在游乐会上一个下午把十英镑花光。<bookmark mark='b'/>之后又是每周两英镑。<bookmark mark='c'/>所以爸妈知道你最多能花他们多少钱。繁忙的网站也希望对每个访客做到这一点。",
+    # ------------------------------------------------------------------ the opening
+    "You take a photo of the bus timetable, so you don't have to walk to the stop to read it.":
+        "你把公交时刻表拍了下来，这样就不用走到站台去看了。<bookmark mark='a'/>九月份，时刻表改了。照片没有改。<bookmark mark='b'/>你可以每周一重拍一张，这样最多错一个星期。<bookmark mark='c'/>可要是全村的人都在周一早上八点这么做，站台上就挤满了人。",
+    # ------------------------------------------------------------------ the opening
+    "The salt lives next to the cooker. The fondue set lives in the attic.":
+        "盐放在灶台边上。火锅收在阁楼里。<bookmark mark='a'/>台面很小，放在上面的东西随手就能拿到。<bookmark mark='b'/>后来有人送你一台烤面包机，总得有样东西让位。是用得最少的？还是最久没碰过的？<bookmark mark='c'/>选错了，你就得爬上阁楼去拿盐。",
+    # ------------------------------------------------------------------ the opening
+    "You come to the tills with a full basket. There are twenty of them. Which queue?":
+        "你提着满满一篮东西来到收银台。一共二十个。排哪一队？<bookmark mark='a'/>闭着眼睛选，可能正好排在一个买了一个月东西的人后面。<bookmark mark='b'/>把二十队全看一遍，找到最短的，等你走回去，已经有十个人排进去了。<bookmark mark='c'/>有个偷懒的办法，几乎和全看一遍一样好，而且只要看两眼。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends decide to build a treehouse. One runs to fetch the saw.":
+        "两个朋友决定搭一座树屋。一个跑去拿锯子。<bookmark mark='a'/>另一个站在树下，问些烦人的问题。有几个孩子？会一起上去吗？那根树枝有多结实？<bookmark mark='b'/>拿锯子的那位，午饭前就铺好了地板。它能站两个人，可要来五个。<bookmark mark='c'/>好问题比木板便宜。先问哪一个？",
+    # ------------------------------------------------------------------ the opening
+    "The green dot beside a name is a failure detector.":
+        "名字旁边的绿点就是一个故障检测器。<bookmark mark='a'/>每次心跳都给一个会过期的键续期。心跳停了，绿点也就没了。<bookmark mark='b'/>这个取舍我们见过。心跳每十分之一秒一次，大约一百毫秒就能察觉的超时，每小时有几百次误报。一次也不误报的，要三秒。有一种叫 phi 累积的检测器会适应它见过的延迟。<bookmark mark='c'/>而且每次变化对每个好友都是新闻，所以很多应用只为屏幕上的人取绿点。",
+    # ------------------------------------------------------------------ the opening
+    "Notifications reach people who aren't looking.":
+        "通知要送达没在看屏幕的人。<bookmark mark='a'/>事件进入一个服务，它检查用户想要什么，限制数量，给每条盖上一次性的键。一个队列给每个渠道的工人供活：推送、邮件、短信。<bookmark mark='b'/>推送走苹果或谷歌的服务，因为手机为所有应用只保持一条连接。<bookmark mark='c'/>各自轮询的应用会不停地唤醒无线电。在我们的模型里，相隔二十秒的十次请求大约花130焦耳。同样十次放在一起，只要16.5焦耳。<bookmark mark='d'/>消息可能到两次，有了那个键，手机就能丢掉重复的。",
+    # ------------------------------------------------------------------ the opening
+    "But clocks can't be trusted.":
+        "但时钟不可信。<bookmark mark='a'/>假设一台机器的时钟被往回拨了五毫秒。<bookmark mark='b'/>生成器看到一个已经用过的毫秒，计数器从零开始，造出一个以前造过的编号。<bookmark mark='c'/>办法是记住用过的最后时间，绝不低于它。就在那里继续计数，数完了就等一等。<bookmark mark='d'/>不同机器的时钟也不一致，所以它们的编号只是大致有序。可以用来排序和翻页，但绝不要用它判断两次写入谁先谁后。",
+    # ------------------------------------------------------------------ the opening
+    "Even a perfect hash can't split a single key.":
+        "再完美的哈希也拆不开单独一个键。<bookmark mark='a'/>取一百万个键，放在一百个分片上。如果都一样热门，最忙的分片是平均的1.04倍。<bookmark mark='b'/>但热门程度是偏斜的。齐夫指数为一时，光是第一名就占了百分之七的请求，它所在的分片接近平均的八倍。指数1.2时，将近二十倍。这就是名人问题：一个账号，几百万人关注。<bookmark mark='c'/>所以把热键本身拆开。给最热的十个键各加二十种后缀之一，读的时候再拼起来。<bookmark mark='d'/>指数为一时，最忙的分片就降到平均的两倍以下。",
+    # ------------------------------------------------------------------ the opening
+    "How many workers? Little's law says that the number of jobs being worked on is how fast they come, times how long each takes.":
+        "要多少工人？利特尔定律说，正在处理的任务数等于到达的速度乘以每个任务的时长。<bookmark mark='a'/>我们的餐巾纸上是每秒210次写入。如果每次引出一个半秒的任务，平均就有105个工人在忙。<bookmark mark='b'/>让他们七成忙，就需要150个。一个队列供许多工人，可以比许多小队列跑得更满。<bookmark mark='c'/>当最老的任务等得太久时就加工人，而不是看处理器忙不忙。还要给队列设上限，好早点拒绝过载。<bookmark mark='d'/>下一部影片会用这种办法给整个系统定大小。",
+    # ------------------------------------------------------------------ the opening
+    "How long is the delay? <bookmark mark='a'/> When jobs come at random, and their sizes are random too, the mean time in the system is one over one minus how busy the workers are. At half load that's two service times. At ninety percent, ten. At ninety-five, about twenty-one. <bookmark mark='b'/> The slowest one percent are worse: forty-eight service times at ninety percent. <bookmark mark='c'/> Variety costs as much as load. At eighty percent, jobs all the same size wait three service times on average. With exponential sizes it's five, and with sizes that vary ten times as much, twenty-two. <bookmark mark='d'/> So leave room, and watch how long jobs wait, not only how busy the workers are.":
+        "要等多久？<bookmark mark='a'/>任务随机到来、大小也随机时，在系统里的平均时间是一除以一减繁忙程度。半载时是两个服务时间。九成时是十个。九成五时大约二十一个。<bookmark mark='b'/>最慢的百分之一更糟：九成时要48个服务时间。<bookmark mark='c'/>大小不一和负载一样伤人。八成负载时，大小全都一样的任务平均等三个服务时间。指数分布的大小是五个，变化再大十倍的，是二十二个。<bookmark mark='d'/>所以要留余地，并且盯着任务等了多久，而不只是工人有多忙。",
+    # ------------------------------------------------------------------ the opening
+    "Sometimes the same key must reach the same server, because that's where its data is.":
+        "有时同一个键必须到同一台服务器，因为它的数据就在那里。<bookmark mark='a'/>你可以用键的哈希除以服务器的数量取余数。可一旦有服务器离开，大多数键都要搬。<bookmark mark='b'/>一致性哈希把服务器和键放在一个环上。键归顺时针方向的下一台服务器，而每台服务器占着环上许多点，好让分布均匀。<bookmark mark='c'/>拿掉一台，只有它自己的键要搬，各自搬到下一台。",
+    # ------------------------------------------------------------------ the opening
+    "Only now, the boxes. <bookmark mark='a'/> Clients reach a load balancer, which spreads requests over identical application servers. They read through a cache, keep the records in a sharded key-value store, and put the texts in a blob store. <bookmark mark='b'/> Every box hides a question. Which server takes each request? Who hands out the identifiers? What happens when a popular entry expires, and a thousand requests miss at once? How is the data split? We'll take them one at a time.":
+        "现在才轮到方框。<bookmark mark='a'/>客户端到达负载均衡器，它把请求分给一批相同的应用服务器。服务器先读缓存，把记录存进分片的键值存储，把正文放进对象存储。<bookmark mark='b'/>每个方框都藏着一个问题。哪台服务器接哪个请求？谁来发标识？热门条目过期、一千个请求同时落空时会怎样？数据怎么拆？我们一个一个来。",
+    # ------------------------------------------------------------------ the opening
+    "Then the data. <bookmark mark='a'/> A paste is a record: an identifier, an owner, when it was made, when it expires, its size, and where its text is kept. It's always looked up by its identifier, so a key-value store will do. <bookmark mark='b'/> Then the interface. When you create a paste you send a one-time key, so that if the request is sent twice, only one paste is made. <bookmark mark='c'/> Reading an expired paste says gone, not missing. <bookmark mark='d'/> And a list of pastes comes with a bookmark instead of a page number, so it stays right while it changes.":
+        "然后是数据。<bookmark mark='a'/>一段文本是一条记录：标识，主人，何时创建，何时过期，大小，以及正文存在哪里。它总是按标识查找，所以键值存储就够了。<bookmark mark='b'/>然后是接口。新建时附上一个一次性的键，这样请求就算发了两遍，也只建一份。<bookmark mark='c'/>读取过期的文本，回答是已失效，而不是找不到。<bookmark mark='d'/>列出文本时给的是书签而不是页码，所以列表在变动中也不会错。",
+    # ------------------------------------------------------------------ the opening
+    "A design is a sequence of decisions, in order.":
+        "设计是一连串有先后的决定。<bookmark mark='a'/>先是系统必须做什么，做得多好。然后是它要多大，数据，以及接口。<bookmark mark='b'/>之后才是方框和箭头，细看风险最大的部分，权衡，以及一份书面文档。<bookmark mark='c'/>有时细看会推翻一个估算，你就得回头。我们会带着一个小服务走一遍：文本分享。你存一段文字，得到一个链接。",
+    # ------------------------------------------------------------------ the opening
+    "Look up zebra in a dictionary. You don't open it in the middle. You open it near the end, because you know how words are spread.":
+        "在词典里查 zebra。你不会从中间翻开。你会翻到快结尾的地方，因为你知道单词大致怎么分布。<bookmark mark='a'/>要查 aardvark，你几乎不用往里翻。<bookmark mark='b'/>普通的索引可不知道这些。它总是在问：大了还是小了，大了还是小了。<bookmark mark='c'/>一种数据结构，能学会你对词典的这点了解吗？",
+    # ------------------------------------------------------------------ the opening
+    "Before a new bridge opens, engineers often park a row of loaded lorries on it, and measure how far it sags.":
+        "新桥通车之前，工程师常常会让一排满载的卡车停在上面，量一量桥面下沉多少。<bookmark mark='a'/>图纸说它撑得住。他们还是要挑一个安静的早晨查一查。<bookmark mark='b'/>我们有一份纸上的设计，还有一张餐巾纸说它撑得住。<bookmark mark='c'/>该把卡车开上去了。",
+    # ------------------------------------------------------------------ the opening
+    "Are we there yet? <bookmark mark='a'/> Ten minutes later: are we there yet? Most of the answers are no. <bookmark mark='b'/> And if you do arrive just after the question, nobody in the back knows for ten minutes. <bookmark mark='c'/> It would be so much easier if the driver simply spoke up. But on the web, servers were made to answer, never to speak first.":
+        "到了没有？<bookmark mark='a'/>十分钟后：到了没有？大多数时候答案都是没有。<bookmark mark='b'/>要是刚问完就到了，后座上的人还得过十分钟才知道。<bookmark mark='c'/>如果司机到了就说一声，那该多省事。可在网络上，服务器生来只会回答，从不先开口。",
+    # ------------------------------------------------------------------ the opening
+    "Put every house in the country in one long line. The rule is that neighbours on the map should be neighbours in the line.":
+        "把全国的房子排成长长的一列。规矩是：地图上的邻居，在队伍里也要挨着。<bookmark mark='a'/>从西往东排，队伍里的下一家可能在北边五百公里外。<bookmark mark='b'/>一个镇一个镇地排，会好一些，可在每个镇的边上，总有人和马路对面的人家被隔开。<bookmark mark='c'/>普通的索引恰恰就是这样一列。它能做到多好？",
+    # ------------------------------------------------------------------ the opening
+    "An art museum keeps a card for every painting: the name, the painter, and the shelf it's on. The cards fit in one drawer.":
+        "美术馆给每幅画留一张卡片：画名、画家、放在哪个架子上。所有卡片装得进一个抽屉。<bookmark mark='a'/>没人会把画粘在卡片上。<bookmark mark='b'/>有学者想看画，管理员也不会把它搬到人家家里去。<bookmark mark='c'/>管理员开一张通行证：这扇门，这个架子，到五点为止。大东西待着不动，小东西指向它。",
+    # ------------------------------------------------------------------ the opening
+    "Two people are selling raffle tickets, one at each door of the hall. Each has a roll that starts at number one.":
+        "两个人在卖抽奖券，大厅两个门口各一个。每人手里一卷，都从一号开始。<bookmark mark='a'/>到了晚上开奖，四十七号中奖，两个人站了起来。<bookmark mark='b'/>他们可以共用一卷，在两个门之间不停地跑。<bookmark mark='c'/>或者一个卖单号，另一个卖双号。怎样才能互不询问，又发得出不重复的名字？",
+    # ------------------------------------------------------------------ the opening
+    "In a theatre, an understudy learns every line of the leading part, and waits in the wings.":
+        "在剧院里，替补演员背熟了主角的每一句台词，在侧幕等着。<bookmark mark='a'/>有天晚上，主角没来。等了十分钟，替补走上台，戏开演了。<bookmark mark='b'/>这时另一边的门开了，主角走了进来，原来只是堵在路上，张口就说台词。<bookmark mark='c'/>一个舞台，两个主角。准备一份备用的，其实是容易的部分。",
+    # ------------------------------------------------------------------ the opening
+    "A school gives out timetables on the first day, from three tables. A to H, I to Q, R to Z.":
+        "开学第一天，学校在三张桌子上发课表。A到H，I到Q，R到Z。<bookmark mark='a'/>今年姓 Smith 的特别多，其中一队排到了门外。<bookmark mark='b'/>于是第二年改按学号的最后一位来分。每一队都一样长。<bookmark mark='c'/>可这下两姐妹排在了不同的队里，妈妈两边都得去。到底该按什么来分？",
+    # ------------------------------------------------------------------ the opening
+    "A family photo album is in order of date. Ask for last summer, and you have it in seconds.":
+        "家里的相册按日期排。要看去年夏天的，几秒钟就能找到。<bookmark mark='a'/>要看奶奶的每一张照片，就得把整本翻一遍。<bookmark mark='b'/>你可以另做一本，每人一页。这样找奶奶很快，可每张新照片都要贴两次。<bookmark mark='c'/>没有哪本相册是最好的。要看大家会来找什么。",
+    # ------------------------------------------------------------------ the opening
+    "You take a coat to the cleaner's.":
+        "你把大衣送去干洗店。<bookmark mark='a'/>你不用站着等。拿一张取衣单就回家，大衣挂在杆子上，等着轮到它。<bookmark mark='b'/>忙碌的周六，杆子上越挂越长；到了周日，又变短。<bookmark mark='c'/>但如果整个星期送来的都比洗好的多，多长的杆子也不够。那么，多忙才算太忙？",
+    # ------------------------------------------------------------------ the opening
+    "You get two pounds pocket money a week, and your money box holds ten. Anything over that stays with your parents.":
+        "你每周有两英镑零花钱，存钱罐最多装十英镑。超出的部分留在爸妈那里。<bookmark mark='a'/>所以你可以攒着，在游乐会上一个下午把十英镑花光。<bookmark mark='b'/>之后又是每周两英镑，再想吃棉花糖也没用。<bookmark mark='c'/>爸妈能算出你最多会花他们多少钱。繁忙的网站也希望对每个访客做到这一点。",
+    # ------------------------------------------------------------------ the opening
+    "You take a photo of the bus timetable, so you don't have to walk to the stop to read it.":
+        "你把公交时刻表拍了下来，这样就不用走到站台去看了。<bookmark mark='a'/>九月份，时刻表改了。照片没有改。<bookmark mark='b'/>你可以每周一重拍一张，这样最多错一个星期。<bookmark mark='c'/>可要是全村的人都在周一早上八点这么做，站台上就挤满了人。",
+    # ------------------------------------------------------------------ the opening
+    "The salt lives next to the cooker. The fondue set lives in the attic.":
+        "盐放在灶台边上。火锅收在阁楼里。<bookmark mark='a'/>台面很小，放在上面的东西随手就能拿到。<bookmark mark='b'/>后来有人送你一台烤面包机，总得有样东西让位。是用得最少的？还是最久没碰过的？<bookmark mark='c'/>选错了，你就得爬上阁楼去拿盐。",
+    # ------------------------------------------------------------------ the opening
+    "You come to the tills with a full basket. There are twenty of them. Which queue?":
+        "你提着满满一篮东西来到收银台。一共二十个。排哪一队？<bookmark mark='a'/>闭着眼睛选，可能正好排在一个买了一个月东西的人后面。<bookmark mark='b'/>把二十队全看一遍，找到最短的，等你走回去，已经有十个人排进去了。<bookmark mark='c'/>有个偷懒的办法，几乎和全看一遍一样好，而且只要看两眼。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends decide to build a treehouse. One runs to fetch the saw.":
+        "两个朋友决定搭一座树屋。一个跑去拿锯子。<bookmark mark='a'/>另一个站在树下，问些烦人的问题。有几个孩子？会一起上去吗？那根树枝有多结实？<bookmark mark='b'/>拿锯子的那位，午饭前就铺好了地板。它能站两个人，可要来五个。<bookmark mark='c'/>好问题比木板便宜。先问哪一个？",
+    # ------------------------------------------------------------------ the opening
+    "Downloads go through caches near the reader, and an edge cache is only as good as its key.":
+        "下载会经过离读者不远的缓存，而边缘缓存好不好用全看它的键。<bookmark mark='a'/>默认的键是整个网址。加一个跟踪参数或签名，对同一本书的三次请求就像三样不同的东西，三次都要回源站。<bookmark mark='b'/>所以把键收拾干净。去掉不影响内容的参数；签名要检查，但不放进键里。一次未命中，两次命中。<bookmark mark='c'/>Vary 头会往键里再加东西。按编码分，只有几个版本。按浏览器分，就有几千个。<bookmark mark='d'/>更好的是把内容的哈希放进网址。那些字节永远不变，所以边缘可以存一年，新版本就用新名字。",
+    # ------------------------------------------------------------------ the opening
+    "Open connections have to be remembered.":
+        "打开的连接是要记住的。<bookmark mark='a'/>每台连接服务器握着成千上万个。要联系一位用户，先查他们在哪台服务器上，再把消息发过去。<bookmark mark='b'/>一台服务器死了，它所有的客户端会同时涌向其他服务器。<bookmark mark='c'/>我们量过后果。一个服务停了十秒，客户端每秒重试一次。它们每秒发来990个请求，而它只能承受一百，直到第119秒才恢复。如果客户端每次多等一会儿，并加上随机量，峰值是381，第69秒就恢复了。<bookmark mark='d'/>所以客户端在随机的时刻回来，服务器停机之前先把自己清空。",
+    # ------------------------------------------------------------------ the opening
+    "Those two cut the map the same way everywhere.":
+        "那两种方法在哪里都用同样的切法。<bookmark mark='a'/>四叉树只在必要的地方切。一个方格里超过三个点就再分，一直重复，于是城里的格子小，海上的格子大。<bookmark mark='b'/>对移动来说，方格不太好用。四个邻居共一条边，另外四个更远，是1.41个格宽。六边形的六个邻居则一样远。<bookmark mark='c'/>所以优步2018年开源的 H3 用六边形铺满地球，有十六种大小，每一级大约是上一级的七分之一。代价是：每种大小都需要十二个五边形，而且小六边形不能严丝合缝地装进大的里。",
+    # ------------------------------------------------------------------ the opening
+    "Ordered IDs pay off inside the index, which is a B-tree.":
+        "有序的编号在索引里见效，索引是一棵B树。<bookmark mark='a'/>往它的最底层放二十万个键，每页一百个。随机的键落得到处都是，把页一分为二，平均只有百分之六十九满：2889页。<bookmark mark='b'/>按时间排的键永远只碰最后一页，所以每页都填得满满的：2000页。<bookmark mark='c'/>更大的差别在内存。最后一万次随机插入碰了2730页，这些都得留在内存里。按顺序的话，只碰了101页。<bookmark mark='d'/>代价是最后一页成了热点，而且每个编号都把自己的诞生时间告诉了所有人。",
+    # ------------------------------------------------------------------ the opening
+    "Random IDs scatter, and often we want them to sort by time.":
+        "随机的编号四处散落，而我们常常希望它们按时间排序。<bookmark mark='a'/>推特2010年的 Snowflake 把一个名字装进64位。41位数着从某个起点开始的毫秒，10位标明机器，12位在同一毫秒内计数。<bookmark mark='b'/>这是七号机器发的三个。两个落在同一毫秒，所以计数器加一。第三个落在下一毫秒，于是时间走一格，计数器又从零开始。<bookmark mark='c'/>41位大约够用七十年，每台机器每毫秒能发4096个编号。除了谁是七号机器，谁也不用和谁商量。<bookmark mark='d'/>2024年标准化的 UUID 第七版用128位做差不多的事：48位时间，再加74位随机数，所以完全不需要机器编号。",
+    # ------------------------------------------------------------------ the opening
+    "When the leader dies, a follower must take over. First somebody has to notice.":
+        "领导者死了，就要有一个跟随者接班。首先得有人发现。<bookmark mark='a'/>跟随者听着心跳，这里是每一百毫秒一次，太久没动静就开始怀疑。多久算太久？在我们抖动的网络上，等150毫秒大约十分之一秒就能发现崩溃，但每小时有250次误报。300毫秒，大约三次。三秒，一次也没有。<bookmark mark='b'/>然后最新的那个跟随者接班，客户端被引到它那里。<bookmark mark='c'/>旧领导者已经接受、却还没传出去的东西，就这么没了。<bookmark mark='d'/>除非每次写入都等一个跟随者确认。那样已接受的就不会丢，代价是每次写入多一个往返。",
+    # ------------------------------------------------------------------ the opening
+    "Under the shape sits an engine, and it matters as much.":
+        "形状下面是引擎，它同样重要。<bookmark mark='a'/>B树在原地修改页。在我们的模拟里，树只有一小部分在内存时，每写一个字节要花大约四十字节的磁盘写入；就算一半以上在内存里，也还要十八。<bookmark mark='b'/>日志结构合并树把写入攒起来，再合并成有序的段。用分层压缩大约是十二，用分级压缩大约是二。<bookmark mark='c'/>代价在读的时候付。分级压缩留下十九个段，要找一个不存在的键就得全查，直到每键十位的布隆过滤器把它降到六分之一个。<bookmark mark='d'/>所以写入繁重的存储，比如 Cassandra 和 RocksDB，都建在 LSM 树上。",
+    # ------------------------------------------------------------------ the opening
+    "Every design needs somewhere to keep its data, and databases come in a handful of shapes.":
+        "每个设计都需要地方放数据，而数据库有那么几种形状。<bookmark mark='a'/>关系数据库存一行行的表，要的时候再连接起来。事先没人想到的问题，它也能回答。<bookmark mark='b'/>键值存储只回答一个问题：这个键的值是什么，非常快，也容易拆分。文档存储把整条嵌套的记录放在一起。<bookmark mark='c'/>宽列存储保存有序的行和稀疏的列，为大量写入而建。图数据库沿着链接一跳一跳地走。时序数据库随时间不断添加数据点，再按窗口汇总。",
+    # ------------------------------------------------------------------ the opening
+    "Many limiters just count.":
+        "很多限流器只是计数。<bookmark mark='a'/>最简单的每分钟一个计数器，到了上限就拒绝。但一分钟末尾来一阵，下一分钟开头再来一阵，两阵都能过：紧挨着就是上限的两倍。<bookmark mark='b'/>在我们的流量上，上限一百，最糟的一分钟放进了138个。<bookmark mark='c'/>把每次到达的时间都记下来是精确的，但很费。滑动窗口计数器只存两个数，按上一个窗口还有多少落在过去一分钟里，来给它的计数加权。<bookmark mark='d'/>这假设到达是均匀的，而突发不是。在我们的流量上，它的平均误差是百分之十五，最差超过百分之百。真实流量温和得多。2017年，Cloudflare 报告每十万个请求里只有三个判断错误。",
+    # ------------------------------------------------------------------ the opening
+    "The first remedy is to rebuild once.":
+        "第一个办法是只重建一次。<bookmark mark='a'/>第一个没命中的请求开始干活，其他想要这个键的都等它的结果。一次查询，而不是几百次。这叫请求合并。<bookmark mark='b'/>脸书在2013年介绍了自己的做法，叫做租约。没命中时，缓存发出一个令牌，每个键最多每十秒一个。其他人等一会儿再试。<bookmark mark='c'/>只有拿着令牌的才能写入值。如果其间这个键被删了，令牌就作废，这也堵上了我们开头说的那个竞争。<bookmark mark='d'/>他们报告说，租约把数据库查询的峰值从每秒一万七千次降到了一千三百次。",
+    # ------------------------------------------------------------------ the opening
+    "How large must a cache be? In 2002 Che, Tung and Wang found a formula for LRU.":
+        "缓存要多大？2002年，Che、Tung 和 Wang 为 LRU 找到了一个公式。<bookmark mark='a'/>能放C样东西的缓存，里面正好是最近被问到的C样不同的东西。把它们出现的那一段请求的长度叫做T。它几乎不变，就当它是固定的。这就是近似的地方。<bookmark mark='b'/>如果某样东西占请求的比例是p，那么T次都没碰到它的概率是一减p的T次方，大约是e的负pT次方。<bookmark mark='c'/>缓存里有C样东西，所以各自在缓存里的概率加起来必须是C，由此定出T。<bookmark mark='d'/>东西在缓存里，请求就命中。所以命中率就是p乘以那个概率，再加起来。",
+    # ------------------------------------------------------------------ the opening
+    "When the cache is full, something must go.":
+        "缓存满了，总得有东西出去。<bookmark mark='a'/>LRU 扔掉最久没用过的。它适应得快，但只要扫过一遍没人再要的东西，就被冲光了。<bookmark mark='b'/>LFU 扔掉用得最少的。口味稳定时很好，但很难忘掉昨天的宠儿。<bookmark mark='c'/>W-TinyLFU 把两者结合起来。新来的先在一个小小的 LRU 窗口里等。只有当它用得比它要挤掉的那个更多，才能进主缓存。次数记在一个小草图里，时不时减半，好让它忘事。<bookmark mark='d'/>我们跑了一次冷键的一次性扫描，LRU 的热门条目马上就回来了。几乎所有损失都是扫描自己的未命中。",
+    # ------------------------------------------------------------------ the opening
+    "There are four common ways to join a cache to the data behind it.":
+        "把缓存接到后面的数据上，常见的有四种方式。<bookmark mark='a'/>最常见的叫旁路缓存：应用先问缓存，没有的话，就自己读数据库，再填进缓存。写的时候，更新数据库，删掉缓存里的副本。<bookmark mark='b'/>读穿透时，由缓存去取。<bookmark mark='c'/>写穿透时，每次写都经过缓存到达数据库，然后才算完成。它从不过时，但每次写都慢一些。<bookmark mark='d'/>写回时，缓存立刻说完成，稍后再写数据库。这很快，但如果它坏了，还没写出去的就丢了。",
+    # ------------------------------------------------------------------ the opening
+    "Google's balancer, Maglev, uses a table instead of a ring. It was described in 2016.":
+        "谷歌的均衡器 Maglev 用一张表代替环，2016年公开。<bookmark mark='a'/>每台服务器对表里的槽位有自己的偏好顺序，由它的名字算出来。<bookmark mark='b'/>它们轮流来，就像两队队长挑人，每次认领自己最喜欢且还空着的槽，直到表填满。把数据包哈希到一个槽，槽里写着服务器的名字。<bookmark mark='c'/>二十台服务器，65537个槽，每台得到3276个，或者多一个。<bookmark mark='d'/>然后我们拿掉一台。它那百分之五的键必须搬，另外还有其余的千分之三左右也搬了，环就不会这样。换来的是，最忙的服务器只比平均多百分之三，而环是百分之十三。",
+    # ------------------------------------------------------------------ the opening
+    "A load balancer stands in front of many servers, and decides who gets each piece of work. It can look at more or at less.":
+        "负载均衡器站在许多服务器前面，决定每份工作交给谁。它可以多看一点，也可以少看一点。<bookmark mark='a'/>四层均衡器只读外面的地址。它转发整个连接，从不看里面的请求。谷歌的 Maglev 就是这样，很便宜。<bookmark mark='b'/>七层均衡器会拆开信封。它解密连接，读每一个请求，所以能按路径选择，能把失败的请求换一台服务器再试，还能逐个请求地均衡。<bookmark mark='c'/>这种控制，每个请求都要多花一份力气。",
+    # ------------------------------------------------------------------ the opening
+    "No design is free, and a good one says what it gives up.":
+        "没有免费的设计，好的设计会说清楚放弃了什么。<bookmark mark='a'/>缓存让读取变快，而一段文本在它的条目有效期内可能是过时的。<bookmark mark='b'/>分片让数据突破一台机器，也让跨分片的问题变得昂贵。对象存储便宜又安全，可现在每段新文本都要写进两个必须一致的系统。<bookmark mark='c'/>把这些都写进一份设计文档：目标，设计，还考虑过什么、为什么落选，以及还不知道什么。然后评审的人就可以和这份文档争论。",
+    # ------------------------------------------------------------------ the opening
+    "Requirements come in two kinds.":
+        "需求有两种。<bookmark mark='a'/>有些说系统做什么：新建一段文本并拿到链接，读取它，让它过期。把它不做什么也说清楚，很有帮助。<bookmark mark='b'/>另一些说做得多好：快，可用，不丢东西。只是词的话，没法检查。<bookmark mark='c'/>所以把它们变成一段时间内的数字。99%的读取在200毫秒以内。30天内99.9%的请求成功。这些叫做服务等级目标。<bookmark mark='d'/>第二条给出错留了每月大约43分钟。这就是你的错误预算，你可以花掉它。",
+    # ------------------------------------------------------------------ the opening
+    "Look up zebra in a dictionary. You don't open it in the middle. You open it near the end, because you know how words are spread.":
+        "在词典里查 zebra。你不会从中间翻开。你会翻到快结尾的地方，因为你知道单词大致怎么分布。<bookmark mark='a'/>要查 aardvark，你几乎不用往里翻。<bookmark mark='b'/>普通的索引可不知道这些。它总是在问：大了还是小了，大了还是小了。<bookmark mark='c'/>一种数据结构，能学会你对词典的这点了解吗？",
+    # ------------------------------------------------------------------ the opening
+    "Before a new bridge opens, engineers often park a row of loaded lorries on it, and measure how far it sags.":
+        "新桥通车之前，工程师常常会让一排满载的卡车停在上面，量一量桥面下沉多少。<bookmark mark='a'/>图纸说它撑得住。他们还是要查，因为在一个安静的早晨发现问题，总好过在第一个繁忙的早晨。<bookmark mark='b'/>我们有一份纸上的设计，还有一张餐巾纸说它撑得住。<bookmark mark='c'/>该把卡车开上去了。",
+    # ------------------------------------------------------------------ the opening
+    "Are we there yet? <bookmark mark='a'/> Ten minutes later: are we there yet? Most of the answers are no, and it wears everybody out. <bookmark mark='b'/> And if you do arrive just after the question, nobody in the back knows for ten minutes. <bookmark mark='c'/> It would be so much easier if the driver simply spoke up. But on the web, servers were made to answer, never to speak first.":
+        "到了没有？<bookmark mark='a'/>十分钟后：到了没有？大多数时候答案都是没有，谁都累。<bookmark mark='b'/>要是刚问完就到了，后座上的人还得过十分钟才知道。<bookmark mark='c'/>如果司机到了就说一声，那该多省事。可在网络上，服务器生来只会回答，从不先开口。",
+    # ------------------------------------------------------------------ the opening
+    "Put every house in the country in one long line. The rule is that neighbours on the map should be neighbours in the line.":
+        "把全国的房子排成长长的一列。规矩是：地图上的邻居，在队伍里也要挨着。<bookmark mark='a'/>从西往东排，队伍里的下一家可能在北边五百公里外。<bookmark mark='b'/>一个镇一个镇地排，会好一些，可在每个镇的边上，总有人和马路对面的人家被隔开。<bookmark mark='c'/>普通的索引恰恰就是这样一列。它能做到多好？",
+    # ------------------------------------------------------------------ the opening
+    "An art museum keeps a card for every painting: the name, the painter, and the shelf it's on. The cards fit in one drawer.":
+        "美术馆给每幅画留一张卡片：画名、画家、放在哪个架子上。所有卡片装得进一个抽屉。<bookmark mark='a'/>没人会把画粘在卡片上。<bookmark mark='b'/>有学者想看画，管理员也不会把它搬到人家家里去。<bookmark mark='c'/>管理员开一张通行证：这扇门，这个架子，到五点为止。大东西待着不动，小东西指向它。",
+    # ------------------------------------------------------------------ the opening
+    "Two people are selling raffle tickets, one at each door of the hall. Each has a roll that starts at number one.":
+        "两个人在卖抽奖券，大厅两个门口各一个。每人手里一卷，都从一号开始。<bookmark mark='a'/>到了晚上开奖，四十七号中奖，两个人站了起来。<bookmark mark='b'/>他们可以共用一卷，在两个门之间跑来跑去。那太慢。<bookmark mark='c'/>或者一个卖单号，另一个卖双号。怎样才能互不询问，又发得出不重复的名字？",
+    # ------------------------------------------------------------------ the opening
+    "In a theatre, an understudy learns every line of the leading part, and waits in the wings.":
+        "在剧院里，替补演员背熟了主角的每一句台词，在侧幕等着。<bookmark mark='a'/>有天晚上，主角没来。焦急地等了十分钟，替补走上台，戏照常开演。<bookmark mark='b'/>这时另一边的门开了，主角走了进来，原来只是堵在路上，张口就说台词。<bookmark mark='c'/>一个舞台，两个主角。准备一份备用的，其实是容易的部分。",
+    # ------------------------------------------------------------------ the opening
+    "A school gives out timetables on the first day, from three tables. A to H, I to Q, R to Z.":
+        "开学第一天，学校在三张桌子上发课表。A到H，I到Q，R到Z。<bookmark mark='a'/>今年姓 Smith 的特别多，其中一队排到了门外。<bookmark mark='b'/>于是第二年改按学号的最后一位来分。每一队都一样长。<bookmark mark='c'/>可这下两姐妹排在了不同的队里，妈妈两边都得去。到底该按什么来分？",
+    # ------------------------------------------------------------------ the opening
+    "A family photo album is in order of date. Ask for last summer, and you have it in seconds.":
+        "家里的相册按日期排。要看去年夏天的，几秒钟就能找到。<bookmark mark='a'/>要看奶奶的每一张照片，就得把整本翻一遍。<bookmark mark='b'/>你可以另做一本，每人一页。这样找奶奶很快，可每张新照片都要贴两次。<bookmark mark='c'/>没有哪本相册是最好的。要看大家会来找什么。",
+    # ------------------------------------------------------------------ the opening
+    "You take a coat to the cleaner's. Nobody makes you stand there while it's washed.":
+        "你把大衣送去干洗店。没人会让你站在那里等它洗完。<bookmark mark='a'/>你拿一张取衣单就回家。大衣和别的衣服一起挂在杆子上，等着轮到它。<bookmark mark='b'/>忙碌的周六，杆子上越挂越长；到了周日，又变短。<bookmark mark='c'/>但如果整个星期送来的都比洗好的多，多长的杆子也不够。那么，多忙才算太忙？",
+    # ------------------------------------------------------------------ the opening
+    "You get two pounds pocket money a week, and your money box holds ten. Anything over that stays with your parents.":
+        "你每周有两英镑零花钱，存钱罐最多装十英镑。超出的部分留在爸妈那里。<bookmark mark='a'/>所以你可以攒着，在游乐会上一个下午把十英镑花光。<bookmark mark='b'/>之后又是每周两英镑，再想吃棉花糖也没用。<bookmark mark='c'/>爸妈能算出你最多会花他们多少钱。繁忙的网站也希望对每个访客做到这一点。",
+    # ------------------------------------------------------------------ the opening
+    "You take a photo of the bus timetable, so you don't have to walk to the stop to read it.":
+        "你把公交时刻表拍了下来，这样就不用走到站台去看了。<bookmark mark='a'/>九月份，时刻表改了。照片没有改。<bookmark mark='b'/>你可以每周一把照片删掉，重新拍一张。这样最多错一个星期。<bookmark mark='c'/>可要是全村的人都在周一早上八点这么做，站台上就挤满了人。",
+    # ------------------------------------------------------------------ the opening
+    "The salt lives next to the cooker. The fondue set lives in the attic. Nobody planned it, but it's the right way round.":
+        "盐放在灶台边上。火锅收在阁楼里。没有人规划过，但这样正好。<bookmark mark='a'/>台面很小，放在上面的东西随手就能拿到。<bookmark mark='b'/>后来有人送你一台烤面包机，总得有样东西让位。是用得最少的？还是最久没碰过的？<bookmark mark='c'/>选错了，你就得爬上阁楼去拿盐。",
+    # ------------------------------------------------------------------ the opening
+    "You come to the tills with a full basket. There are twenty of them. Which queue?":
+        "你提着满满一篮东西来到收银台。一共二十个。排哪一队？<bookmark mark='a'/>闭着眼睛选，可能正好排在一个买了一个月东西的人后面。<bookmark mark='b'/>把二十队全看一遍，找到最短的，等你走回去，已经有十个人排进去了。<bookmark mark='c'/>有个偷懒的办法，几乎和全看一遍一样好，而且只要看两眼。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends decide to build a treehouse. One runs to fetch the saw.":
+        "两个朋友决定搭一座树屋。一个跑去拿锯子。<bookmark mark='a'/>另一个站在树下，问些烦人的问题。有几个孩子？会一起上去吗？那根树枝有多结实？<bookmark mark='b'/>拿锯子的那位，午饭前就铺好了地板。它能站两个人，可要来五个。<bookmark mark='c'/>好问题比木板便宜。先问哪一个？",
+    # ------------------------------------------------------------------ the opening
     "Ten million people want to use your website every day. How many computers do you need?":
         "每天有一千万人想用你的网站。你需要多少台计算机？<bookmark mark='a'/>一台？<bookmark mark='b'/>一百台？<bookmark mark='c'/>一整栋楼？<bookmark mark='d'/>多数人连哪个更接近都说不上来。但只要五分钟，一支笔，一张餐巾纸的背面，你就能算出来。",
     # ------------------------------------------------------------------ s01_hook
@@ -51,9 +444,7 @@ ZH = {
         "对其中风险最大的部分的深入剖析、权衡取舍，以及一份书面文档。<bookmark mark='c'/>这不是瀑布：一次深入剖析推翻了一个估算，就会把你送回去。我们会带着一个小服务走完这个过程，一个 pastebin，"
         "也就是文本粘贴服务：存下一段文本，得到一个链接。",
     "Requirements come in two kinds. <bookmark mark='a'/>":
-        "需求分两种。<bookmark mark='a'/>功能性需求说明系统做什么：创建一个粘贴并得到链接，读取它，让它过期；而且，如果有用的话，还要说明它不做什么。"
-        "<bookmark mark='b'/>非功能性需求说明做得多好：快、可用、持久，在给定的规模下。光是文字，它们无法检验。<bookmark mark='c'/>所以把它们变成服务级目标，也就是一个时间窗口上的数字："
-        "百分之99的读在200毫秒以内完成；30天内百分之99.9的请求成功。<bookmark mark='d'/>第二个是一份错误预算，每月大约43分钟，可以花在故障上。第50部分的工作就在这份预算之内展开。",
+        "需求分两种。<bookmark mark='a'/>一种说系统做什么：创建一个粘贴并得到链接，读取它，让它过期。<bookmark mark='b'/>另一种说做得多好：快、随时可用、什么都不丢。光是这些词，没法检验。<bookmark mark='c'/>所以把它们变成一段时间里的数字。百分之九十九的读取在两百毫秒以内。三十天里，百分之九十九点九的请求成功。这叫服务级目标。<bookmark mark='d'/>第二条每个月留出大约四十三分钟，可以出错。这就是你的错误预算，你可以花掉它。",
     'f"Next, the capacity model: the hook\'s napkin,':
         "接下来是容量模型：把开场的餐巾纸变成决策。<bookmark mark='a'/>高峰时大约每秒7000个请求。如果一台服务器能处理1000个，并按第31部分的建议让它保持一半忙，"
         "那就是负载均衡器后面的{servers_needed(n)}台服务器。<bookmark mark='b'/>每秒大约200次写，高峰时600次：一个主数据库，再加上用于读的副本。每次写对应10次读：缓存值得占一席之地。"
@@ -67,9 +458,7 @@ ZH = {
         "<bookmark mark='b'/>每个方框都藏着问题，深入剖析先处理风险最大的。每个请求由哪台服务器接？没有中央计数器，标识符怎么生成？一个热门条目过期、1000个请求同时未命中时，会发生什么？用哪个键来分散分片？"
         "这一部分剩下的内容会依次回答每个问题。",
     "No design is free, and a good one says what it gives up.":
-        "没有哪个设计是免费的，好的设计会说明它放弃了什么。<bookmark mark='a'/>缓存让读变快，而一个粘贴在它的缓存条目存活期间都可能是过时的。<bookmark mark='b'/>分片让数据超越一台机器，"
-        "代价是放弃廉价的跨分片查询。大对象存储廉价而持久地保存字节，而现在每次创建都要写两个必须保持一致的系统。<bookmark mark='c'/>所有这些都写进一份设计文档：背景、目标和非目标、设计本身、"
-        "备选方案以及它们落选的原因、权衡，以及悬而未决的问题。评审者针对文档展开争论，第49部分会写出8份这样的文档。",
+        "没有不要代价的设计，好的设计会说清楚它放弃了什么。<bookmark mark='a'/>缓存让读取变快，而一个粘贴在它的缓存条目存活期间，都可能是旧的。<bookmark mark='b'/>分片让数据超出一台机器，也让跨分片的问题变得昂贵。大对象存储便宜又安全，可现在每个新粘贴都要写进两个必须一致的系统。<bookmark mark='c'/>把这一切写进一份设计文档：目标、设计、你还考虑过什么、它们为什么落选，以及你还不知道什么。这样，评审的人就可以跟文档争论。",
     # ------------------------------------------------------------------ s03_balancing
     "Chapter two. Load balancing.":
         "第二章：负载均衡。",
@@ -109,10 +498,7 @@ ZH = {
         "<bookmark mark='c'/>写穿透（write-through）把每次写经过缓存送到数据库，然后才确认：永远不会过时，但每次写都更慢。"
         "<bookmark mark='d'/>写回（write-back）立即确认，稍后再写数据库，就像第9部分的处理器缓存那样：很快，但它还没写出去的东西，一旦它出故障就丢了。",
     "When the cache is full, something must go. <bookmark":
-        "缓存满了，就必须有东西被赶出去。<bookmark mark='a'/>LRU 淘汰最久未被使用的条目。它适应得很快，但对冷数据扫一遍就会把它冲刷干净。"
-        "<bookmark mark='b'/>LFU 淘汰使用次数最少的条目：适合稳定的热度，却迟迟忘不掉昨天的宠儿。<bookmark mark='c'/>W-TinyLFU，由 Einziger、"
-        "Friedman 和 Manes 提出，把两者结合起来。新条目先落进一个小的 LRU 窗口；离开窗口的条目，只有在它被使用的次数多于主缓存的淘汰对象时，才能进入主缓存，次数由第20部分的 Count-Min 草图来计，"
-        "并且时不时减半，好让它遗忘。<bookmark mark='d'/>当我们对冷键做一次性扫描时，LRU 的热门条目马上就回来了：几乎全部损失都是扫描自己的未命中。",
+        "缓存满了，总得扔掉点什么。<bookmark mark='a'/>LRU 扔掉最久没用过的。它适应得很快，但只要把没人会再要的东西扫一遍，它就被冲干净了。<bookmark mark='b'/>LFU 扔掉用得最少的。昨天的热门，它迟迟忘不掉。<bookmark mark='c'/>W-TinyLFU 把两者合在一起。新来的先在一个小小的 LRU 窗口里等。只有当它被用的次数超过它要挤走的那一项，才能进入主缓存。次数记在一个小草图里，时不时减半，好让它遗忘。<bookmark mark='d'/>我们用冷门的键做了一次性扫描，LRU 的热门条目马上就回来了。几乎全部的损失，都是扫描自己没有命中。",
     "How large must a cache be? In 2002 Che, Tung and Wang gave":
         "缓存必须有多大？2002年，Che、Tung 和 Wang 给 LRU 推导出一个公式。<bookmark mark='a'/>一个有 C 个条目的 LRU 缓存，恰好保存最近那一段请求里的所有项，"
         "这一段请求里刚好出现了 C 个不同的项。把这一段的长度叫作 T，并假设它几乎不变：这就是那个近似。<bookmark mark='b'/>如果项 i 占请求的比例是 p i，"
@@ -140,10 +526,7 @@ ZH = {
         "而且每一个都去重建同一个值。<bookmark mark='c'/>在5分钟里，4次过期引起了1603次重建，最多的一秒有223次，全部压在数据库上。<bookmark mark='d'/>这就是惊群效应，也叫缓存击穿："
         "缓存自己的过期，把全部负载对准了它本来要保护的存储。",
     "The first remedy is to rebuild once. <bookmark mark='a'/>":
-        "第一种补救办法是只重建一次。<bookmark mark='a'/>请求合并，有时叫 single flight，让第一个未命中的请求开始重建，并让对这个键的其他所有请求等待它的结果：一次查询，而不是几百次。"
-        "<bookmark mark='b'/>Facebook 的 memcache，由 Rajesh Nishtala 和同事在2013年描述，用租约来做这件事。未命中时，缓存发出一个令牌，每个键至多每10秒发一次，"
-        "其他客户端稍等片刻再试。<bookmark mark='c'/>只有令牌的持有者才能设置这个值，而在此期间的一次删除会让令牌作废，这就堵住了我们一开始遇到的那个竞态。<bookmark mark='d'/>他们报告说，"
-        "租约把数据库查询的峰值速率从每秒17000次降到了1300次。",
+        "第一个办法是只重建一次。<bookmark mark='a'/>第一个没命中的请求去做这件事，其他想要同一个键的都等结果。一次查询，而不是几百次。这叫请求合并。<bookmark mark='b'/>Facebook 在2013年介绍了它的版本，叫作租约。没命中时，缓存发出一个令牌，每个键最多每十秒发一个。其他人等一会儿再试。<bookmark mark='c'/>只有拿着令牌的人才能写入这个值。如果键在这期间被删除，令牌就作废，我们一开始遇到的竞争也就堵住了。<bookmark mark='d'/>他们报告说，租约把数据库查询的峰值从每秒一万七千次降到了一千三百次。",
     "The second remedy avoids the miss altogether: refresh a":
         "第二种补救办法干脆避免未命中：在过期前一点点，随机地刷新。<bookmark mark='a'/>按照 Andrea Vattani、"
         "Flavio Chierichetti 和 Keegan Lowenstein 的规则，每个请求抽一个均匀随机数，如果当前时间减去重建时间乘以 β 再乘以这个数的对数，已经超过了过期时间，就提前重新计算。"
@@ -211,10 +594,7 @@ ZH = {
         "<bookmark mark='b'/>行存储把每一行保存在一起，所以这次扫描要把全部16列都拖过内存，共128兆字节。<bookmark mark='c'/>列存储把每一列保存在一起，只读取它需要的那两列，16兆字节。"
         "在第35部分的测量中，列扫描用了4毫秒，而行扫描用了14毫秒。<bookmark mark='d'/>行适合取出和更新整条记录；列适合在非常多的记录上扫描少数几个字段。",
     "Under the shape sits an engine, and it matters as much.":
-        "形态之下是一个引擎，它同样重要。<bookmark mark='a'/>B 树原地更新页。在第34部分的模拟中，树被缓存的部分很少时，应用程序写的每个字节要花大约40字节的磁盘写入；即使一半以上的树在内存里，"
-        "仍然要18字节。<bookmark mark='b'/>日志结构合并树缓冲写入，并合并有序的归并段：分层合并时大约12，分级合并时大约2。<bookmark mark='c'/>代价付在读上。"
-        "分级合并为一个并不存在的键留下19个要探查的归并段，直到一个每键10位的布隆过滤器把它降到一个的六分之一。"
-        "<bookmark mark='d'/>这就是为什么 Cassandra 和 RocksDB 这类写密集的存储都建立在日志结构合并树之上。",
+        "形态下面是引擎，它同样重要。<bookmark mark='a'/>B 树直接在原处修改页面。在我们的模拟里，当内存只装得下树的一小部分时，每写一个字节，磁盘大约要写四十个字节；就算一半以上都在内存里，也还要十八个。<bookmark mark='b'/>日志结构合并树先把写入攒起来，再一段一段有序地合并。分层合并大约要十二个，分级合并大约两个。<bookmark mark='c'/>代价在读的时候付。分级合并时，找一个不存在的键要查十九段；有了每键十位的布隆过滤器，就降到六分之一段。<bookmark mark='d'/>所以写得很多的存储，比如 Cassandra 和 RocksDB，都建立在 LSM 树上。",
     "A data model also decides where each fact lives. <bookmark":
         "数据模型还决定每个事实存放在哪里。<bookmark mark='a'/>规范化的设计把每个事实只存一次：作者的名字存在用户表里，显示一个粘贴的页面把两张表连接起来。"
         "<bookmark mark='b'/>反规范化的设计把名字复制进每个粘贴，这样一次读就是一次查找，不需要连接；键值存储和文档数据库需要这样，因为它们不擅长连接。<bookmark mark='c'/>代价转移到写上。"

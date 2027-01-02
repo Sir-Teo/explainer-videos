@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono)
 
@@ -7,9 +9,26 @@ from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_rig
 class CoNp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.conp()
         self.pratt()
         self.ph()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody says there's a mouse in the house. They show you one, and that's settled. <bookmark "
+            "mark='a'/> Somebody else says there's no mouse. What could they show you? An empty kitchen proves "
+            "nothing about the attic. <bookmark mark='b'/> It's one question, and only one of its answers is easy "
+            "to prove. <bookmark mark='c'/> And yet for some questions, even the no comes with a short proof. "
+            "Which ones?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("rat > house"), r"here's the mouse"),
+                B.Panel(picture("house > magnifier > ?"), r"how do you show no mouse?"),
+                B.Panel(B.row(B.say_(r"yes","#4ADE80",130),B.say_(r"or","#9CA3AF",80),B.say_(r"no","#FF7A7A",130),buff=0.9), r"only one is easy to prove"),
+                B.Panel(picture("clipboard > ?"), r"a short proof of no?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"coNP and the polynomial hierarchy", r"Can a no-answer have a short proof?", lit=(1975, 2002), extra=((1975, r"Pratt"), (2002, r"AKS")), part=PART, said="Chapter nine. coNP and the polynomial hierarchy.")
@@ -37,7 +56,13 @@ class CoNp(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 3.5 + DOWN * 0.2)
         fit_right(lines)
         with self.voiceover(
-            "NP requires short certificates for yes-instances. <bookmark mark='a'/> CoNP consists of languages whose complements are in NP, so their no-instances have short efficiently checkable certificates. <bookmark mark='b'/> Tautology for general Boolean formulas is a coNP-complete example: a falsifying assignment certifies a no-answer. Enumerating every assignment is one decision method, not a necessity for every yes-instance. CNF tautology has a different, easy structure. <bookmark mark='c'/> Whether NP equals coNP is open; equality would follow from P equals NP, but the converse is not known. <bookmark mark='d'/> Bounded nontrivial-factor decision lies in both classes. If an NP-complete language were also in coNP, then NP would equal coNP."
+            
+            "In NP, every yes has a short proof. <bookmark mark='a'/> Turn that round. If every no has a short "
+            "proof, the problem is in coNP. <bookmark mark='b'/> Here's one: is this formula true whatever values "
+            "you choose? One bad set of values proves a no. For a yes, nobody knows a short proof that always "
+            "works. <bookmark mark='c'/> Are the two classes the same? Nobody knows. If P equals NP, they are. "
+            "<bookmark mark='d'/> Some questions are in both, and whether a number has a factor below some limit "
+            "is one of them. If an NP-complete problem were ever found in both, the two classes would be equal."
         ) as vo:
             self.play(FadeIn(head), FadeIn(np_), FadeIn(co), FadeIn(p_), FadeIn(labs), FadeIn(ex[:2]))
             vo.wait_until("a")
@@ -87,7 +112,15 @@ class CoNp(WatchScene):
                   r"$\cap$ coNP", font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Define the factor question carefully. <bookmark mark='a'/> For N at least two and k below N, ask whether N has a divisor d between two and k. Divisor one is excluded. <bookmark mark='b'/> The full prime factorization, with primality certificates, answers both yes and no: compare the smallest prime factor with k. Its total bit length is polynomial in log N. <bookmark mark='c'/> Pratt certificates recursively certify the prime factors of p minus one and exhibit an element of order p minus one modulo p. The order criterion then proves p prime. <bookmark mark='d'/> We retain the complete certificate for two to the sixty-first minus one and certificates for both displayed factors. One checker counts certificate nodes; a separate arithmetic checker records the modular powers. These are different counts. <bookmark mark='e'/> AKS later put primality decision itself in P. Factoring search still has no known classical polynomial-time algorithm."
+            
+            "Here's the factor question. <bookmark mark='a'/> Does N have a divisor between two and k? One "
+            "doesn't count. <bookmark mark='b'/> Show the full list of its prime factors. If the smallest is at "
+            "most k, the answer is yes, and otherwise it's no. One piece of evidence proves both. <bookmark "
+            "mark='c'/> But you also have to prove that those factors really are prime. Vaughan Pratt found how. "
+            "You give one special number and the prime factors of p minus one, and then you prove that those are "
+            "prime, and so on down. <bookmark mark='d'/> This is the whole proof for two to the sixty-first minus "
+            "one, and we checked every line. <bookmark mark='e'/> Since then, testing for primes has turned out "
+            "to be in P anyway. Finding the factors is still out of reach."
         ) as vo:
             self.play(FadeIn(head), FadeIn(yes[0]), FadeIn(yes[1]))
             vo.wait_until("b")
@@ -127,7 +160,15 @@ class CoNp(WatchScene):
                   r"Karp--Lipton \ (1980)", font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Alternation produces the polynomial hierarchy. <bookmark mark='a'/> An existential block of polynomially many bits followed by a polynomial-time predicate gives NP. <bookmark mark='b'/> A universal block gives coNP. They are duals at the same first level, not successive levels. <bookmark mark='c'/> An existential block followed by a universal block gives the second existential level, with its universal-existential dual beside it. <bookmark mark='d'/> Each quantified string has polynomial BIT LENGTH in the original input; the numerical values can therefore be exponentially large. <bookmark mark='e'/> If the existential and universal classes coincide at level k, the entire hierarchy collapses to that level. P equals NP would collapse it to P. None of the displayed separations is assumed proved."
+            
+            "You can stack these questions up. <bookmark mark='a'/> There's something that works: that's NP. "
+            "<bookmark mark='b'/> Everything works: that's coNP. They sit side by side on the first floor. "
+            "<bookmark mark='c'/> On the second floor you ask: is there a move of mine that works against every "
+            "move of yours? Its mirror image stands beside it. <bookmark mark='d'/> Each move may be as long as a "
+            "polynomial number of bits, so there are exponentially many to choose from. <bookmark mark='e'/> The "
+            "floors go on up. If the two sides of any floor turn out to be the same, everything above falls down "
+            "to that floor. And if P equals NP, the whole tower falls to the ground. Nobody has proved any of "
+            "these different."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

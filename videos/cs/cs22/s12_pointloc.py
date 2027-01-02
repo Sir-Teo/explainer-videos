@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, grid_table, load, mono, words)
 
@@ -7,8 +9,24 @@ from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, gr
 class PointLocation(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.slabs()
         self.trapezoids()
+
+    def way_in(self):
+        with self.voiceover(
+            "A ship calls the coastguard, and gives its position: two numbers. Whose waters is it in? <bookmark "
+            "mark='a'/> The chart is covered with borders that bend and turn for thousands of miles. <bookmark "
+            "mark='b'/> Checking every bend would take far too long, and there are more ships waiting. <bookmark "
+            "mark='c'/> What could you prepare, so that each answer comes in an instant?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("sailboat > speech"), r"here's where we are"),
+                B.Panel(picture("world_map"), r"borders everywhere"),
+                B.Panel(picture("sailboat*6 > hourglass"), r"and more ships are waiting"),
+                B.Panel(picture("blueprint > clock"), r"what could you prepare?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Point location", r"Which region of the map am I in?", lit=(1976, 1991), extra=((1976, r"Dobkin--Lipton slabs"), (1991, r"Seidel's trapezoids")), part=PART, said="Chapter eleven. Point location.")
@@ -48,13 +66,14 @@ class PointLocation(WatchScene):
             side.width = 5.2
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "Your phone knows its coordinates; which country, which county, which time zone is it in? <bookmark "
-            "mark='a'/> A map is a subdivision of the plane by n segments, and point location asks which face holds a "
-            "query point. <bookmark mark='b'/> The first fast answer, by David Dobkin and Richard Lipton in 1976, "
-            "draws a vertical line through every endpoint. Inside one slab no two segments cross, so they are "
-            "sorted from bottom to top. <bookmark mark='c'/> A query is two binary searches: one for the slab, one "
-            "for the segment just below the point. That is log n time. <bookmark mark='d'/> The trouble is space: "
-            "a long segment crosses many slabs, and can be stored in every one, n squared in the worst case."
+            
+            "Your position is two numbers. Which region are you in? <bookmark mark='a'/> The map is a set of n "
+            "short border lines. <bookmark mark='b'/> In 1976 David Dobkin and Richard Lipton gave the first "
+            "quick answer. Draw a vertical line through every corner. Between two of these lines, no borders "
+            "cross, so you can list them from bottom to top. <bookmark mark='c'/> Now look twice. Find your "
+            "strip, then find your place in it. Each takes about log n steps. <bookmark mark='d'/> The trouble is "
+            "space. A long border runs through many strips, and it has to be written down in every one. In the "
+            "worst case that's n squared."
         ) as vo:
             self.play(FadeIn(head), FadeIn(frame), LaggedStart(*[Create(x) for x in S], lag_ratio=0.15), FadeIn(ends))
             vo.wait_until("a")
@@ -97,7 +116,16 @@ class PointLocation(WatchScene):
             side.width = 5.4
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "Stop each vertical wall at the nearest segment or box boundary. We assume disjoint segments, distinct endpoint x coordinates, and no vertical segments. <bookmark mark='a'/> That partitions the box into trapezoids. <bookmark mark='b'/> Our seven-segment example has twenty-two. <bookmark mark='c'/> Charge left boundaries to endpoints: a left endpoint contributes at most two, a right endpoint at most one, plus the box. Hence at most three n plus one; these separated samples attain equality. <bookmark mark='d'/> A different algorithm inserts segments randomly and records splits in a search DAG. Our illustration directly enumerates walls and counts cells; it does not execute that search structure or benchmark queries. <bookmark mark='e'/> The randomized structure has expected linear space and logarithmic query cost under its stated query and general-position model, with expected n log n construction. <bookmark mark='f'/> Backwards analysis proves those bounds. Kirkpatrick's triangulation hierarchy provides a deterministic alternative for planar point location."
+            
+            "So don't let the vertical lines run on for ever. Stop each one at the first border it meets. "
+            "<bookmark mark='a'/> That cuts the map into simple pieces, called trapezoids. <bookmark mark='b'/> "
+            "Our seven borders give twenty-two. <bookmark mark='c'/> In general, there are never more than three "
+            "n plus one. Each border adds two at its left end, and one at its right. <bookmark mark='d'/> To find "
+            "your piece quickly, you add the borders in random order, and remember how the pieces were cut. We've "
+            "only drawn the pieces here, and haven't built that search. <bookmark mark='e'/> Built that way, it "
+            "takes space in proportion to n, and an answer takes about log n steps, on average. <bookmark "
+            "mark='f'/> The proof looks backwards, just as before. David Kirkpatrick has a method that needs no "
+            "luck."
         ) as vo:
             self.play(FadeIn(head), FadeIn(frame), FadeIn(S), FadeIn(ends))
             vo.wait_until("a")

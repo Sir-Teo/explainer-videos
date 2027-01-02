@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, mono, trace
 
@@ -18,10 +21,26 @@ def _box(text, color, w, h=0.55, size=19):
 class Choice(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.hick()
         self.entropy()
         self.goms()
         self.klm()
+
+    def way_in(self):
+        with self.voiceover(
+            "Think of a number between one and a hundred. I can find it in seven questions, if you'll say higher "
+            "or lower. <bookmark mark='a'/> Each answer throws away half of what's left. <bookmark mark='b'/> Now "
+            "make it a thousand: ten times as many numbers, and I need only three more questions. <bookmark "
+            "mark='c'/> When you choose from a menu, something in your head seems to count in just that way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_('1', '#5AC8FA', 130), B.say_('?', '#FFD166', 190), B.say_('100', '#5AC8FA', 130), buff=0.9), r"guess it in seven questions"),
+                B.Panel(B.row(*[pix.box('', c, 40, w=w, h=1.3) for c, w in (('#5AC8FA', 4.0), ('#4CD98A', 2.0), ('#FFD166', 1.0))], buff=0.3), r"each answer halves it"),
+                B.Panel(B.row(B.say_('1000', '#FFD166', 130), B.arrow(), B.say_('+3', '#4CD98A', 170), buff=0.7), r"ten times more, three more questions"),
+                B.Panel(picture("person > clipboard"), r"do people choose like this?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Choosing, \ and predicting a task's time", r"How long does a decision take?", lit=(1952, 1953, 1980), extra=((1952, r"Hick: \ the rate of gain of information"),

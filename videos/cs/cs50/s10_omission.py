@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, trace
 
@@ -27,10 +29,26 @@ def box(title, body, col, w=5.0, h=1.25):
 class Omission(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.stall()
         self.reports()
         self.ramp()
         self.openclosed()
+
+    def way_in(self):
+        with self.voiceover(
+            "How long do people wait for the bus? Every time you catch it, you write down how long you stood "
+            "there. <bookmark mark='a'/> One day no bus comes for two hours. You write down one long wait, among "
+            "a hundred short ones. <bookmark mark='b'/> But in that time sixty other people came, and waited too. "
+            "<bookmark mark='c'/> Your notebook says the buses are fine. Who did it leave out?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bus + clipboard"), r"write down every wait"),
+                B.Panel(B.row(B.many(lambda k: B.coins(1, h=0.34, color='#4CD98A'), 12, 4), B.pic('hourglass', 2.8), buff=1.2), r"many short waits, one long"),
+                B.Panel(picture("p40 > bus"), r"and everyone else who waited?"),
+                B.Panel(picture("clipboard > ?"), r"who is missing from the notes?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Coordinated omission", r"Why does the load test say the tail is fine?", lit=(2006,), extra=((2006, r"Schroeder, \ Wierman and Harchol-Balter: \ open versus "
@@ -265,16 +283,16 @@ class Omission(WatchScene):
                           font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(g, RIGHT, buff=0.5).align_to(g, UP)
         with self.voiceover(
-            "The deeper lesson is about the shape of the load. In 2006 Bianca Schroeder, Adam Wierman and Mor "
-            "Harchol-Balter called their paper on it a cautionary tale. <bookmark mark='a'/> In a closed system, a "
-            "fixed number of users each think for a second, send one request, and wait for it. Response time stays "
-            "bounded, because when the server slows, the users wait instead of sending, as our generator did. "
-            "<bookmark mark='b'/> In an open system, requests arrive whatever happens, and Part 31's queue gives "
-            "the response time at the same throughput. <bookmark mark='c'/> At ninety-two percent busy, the closed "
-            "system answers in eighty-two milliseconds and the open one in a hundred and thirty-two. At full load "
-            "the closed mean is half a second, while the open queue grows without limit. <bookmark mark='d'/> A web "
-            "service faces many independent users, which is close to open. Test it with a closed loop, and you "
-            "measure a gentler world than the one it lives in."
+            
+            "The deeper lesson is about who is sending. <bookmark mark='a'/> In a closed system, there's a fixed "
+            "number of users. Each thinks for a second, sends one request, and waits. When the server slows down, "
+            "they wait instead of sending, as our generator did, so things never get very bad. <bookmark "
+            "mark='b'/> In an open system, requests keep coming whatever happens. <bookmark mark='c'/> At "
+            "ninety-two percent busy, the closed system answers in eighty-two milliseconds, and the open one in a "
+            "hundred and thirty-two. At full load the closed mean is half a second, while the open queue grows "
+            "without limit. <bookmark mark='d'/> A website has many users who know nothing of each other, which "
+            "is close to open. Test it with a closed loop, and you measure a gentler world than the one it lives "
+            "in."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")

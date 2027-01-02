@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -11,9 +12,27 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, gri
 class Beyond(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.schnorr()
         self.sharing()
         self.computing()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three friends want to know what they earn on average, and none of them will say what they're paid. "
+            "<bookmark mark='a'/> So the first one thinks of a huge random number, adds their pay, and whispers "
+            "the total to the second. The second adds theirs and whispers to the third. <bookmark mark='b'/> The "
+            "third adds theirs, and whispers it back to the first, who takes the random number off again. "
+            "<bookmark mark='c'/> Now they know the sum, and nobody has told anybody anything. How far can you "
+            "take that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.VGroup(picture("person").scale_to_fit_height(1.7),B.say_(r"\$?","#FFD166",60)).arrange(B.DOWN,buff=0.2) for _ in range(3)],buff=1.0), r"nobody will say"),
+                B.Panel(B.row(B.pic("dice",1.7),B.say_("+","#9CA3AF",90),picture("coin").scale_to_fit_height(1.8),B.arrow(),B.pic("ear",1.8),buff=0.4), r"whisper the total on"),
+                B.Panel(B.row(B.pic("speech",1.9),B.arrow(),B.crossed(B.pic("dice",1.8)),buff=0.6), r"take the random part off"),
+                B.Panel(B.people(3,"#4ADE80",h=2.0), r"they know only the sum"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Zero knowledge, \ sharing and computing on secrets", r"What else can public-key ideas do?", lit=(1979, 1986, 2009), extra=((1979, r"Shamir's secret sharing"), (1986, r"Yao's garbled circuits"),
@@ -44,16 +63,17 @@ class Beyond(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.17).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Public-key ideas do more than encrypt and sign. Claus Schnorr's protocol proves that you know a discrete "
-            "logarithm without revealing it. <bookmark mark='a'/> The prover commits to a random power of g. <bookmark "
-            "mark='b'/> The verifier sends a random challenge. <bookmark mark='c'/> The prover answers with k plus e "
-            "times x, which, because k is random, says nothing about x by itself. <bookmark mark='d'/> The verifier "
-            "checks one equation. <bookmark mark='e'/> As in Part 27, a simulator who knows the challenge in advance "
-            "can produce transcripts that look the same without knowing x: zero knowledge. <bookmark mark='f'/> Amos "
-            "Fiat and Adi Shamir's trick replaces the verifier with a hash of the commitment and a message, and the "
-            "proof becomes a signature. <bookmark mark='g'/> Ours verifies. <bookmark mark='h'/> Ed25519, the "
-            "signature in SSH and Signal, is Schnorr on an elliptic curve, and Bitcoin adopted Schnorr signatures in "
-            "2021."
+            
+            "First, how do you prove that you know a secret, and not say it? Claus Schnorr found a neat way. "
+            "<bookmark mark='a'/> You hop a random number of times, and say where you landed. <bookmark "
+            "mark='b'/> The other side throws you a random challenge, e. <bookmark mark='c'/> You answer with k "
+            "plus e times x. Because k is random, that says nothing about x by itself. <bookmark mark='d'/> The "
+            "other side checks one equation, and is convinced. <bookmark mark='e'/> They've learned nothing, "
+            "because anyone who knew the challenge in advance could have made up the same conversation without "
+            "the secret. <bookmark mark='f'/> Amos Fiat and Adi Shamir had a good trick: let a hash of the "
+            "message throw the challenge. Then you need nobody on the other side, and the proof becomes a "
+            "signature. <bookmark mark='g'/> Ours checks out. <bookmark mark='h'/> You'll find it in SSH and in "
+            "Signal, and since 2021 in Bitcoin."
         ) as vo:
             self.play(FadeIn(head), FadeIn(P), FadeIn(V))
             for mk, a in zip("abc", arrows):
@@ -100,15 +120,16 @@ class Beyond(WatchScene):
                   r"like DNSSEC's root key", font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "A key that unlocks everything should not live in one place, or with one person. Adi Shamir's answer, "
-            "from 1979, is a polynomial. <bookmark mark='a'/> Make the secret the value at zero of a random "
-            "polynomial of degree two. Hand out its values at one, two, three, four and five as shares. <bookmark "
-            "mark='b'/> Any three shares determine the polynomial, by Part 28's Lagrange interpolation, and so the "
-            "secret. Over the integers modulo a prime, with our five shares: shares one, two and three give "
-            "thirty-one thousand three hundred and thirty-seven, and so do two, four and five. <bookmark mark='c'/> "
-            "Two shares are consistent with every possible secret, so they reveal nothing at all: here they produce "
-            "garbage. <bookmark mark='d'/> The shares are exactly a Reed-Solomon codeword. The scheme guards backup "
-            "keys and threshold signatures, including the recovery of the internet's DNSSEC root key."
+            
+            
+            "A key that opens everything shouldn't be in one place, or with one person. In 1979 Adi Shamir used a "
+            "curve to split it. <bookmark mark='a'/> Draw a random curve that starts at your secret. Hand out "
+            "five points on it, one to each friend. <bookmark mark='b'/> Three points are enough to fix a curve "
+            "like this. So any three friends can follow it back to the start. Ours can: one, two and three get "
+            "thirty-one thousand three hundred and thirty-seven, and so do two, four and five. <bookmark "
+            "mark='c'/> And two friends? For every possible secret there's a curve through both their points. So "
+            "they know nothing at all, and here they get rubbish. <bookmark mark='d'/> It's the same curve that "
+            "repaired our QR code. It also guards a master key for the internet's address book."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(cap))
             vo.wait_until("a")
@@ -130,18 +151,18 @@ class Beyond(WatchScene):
             pts = [np.array([-2 + 4 * k / 59, y + 0.6 * np.sin(k / 9), 0]) for k, y in enumerate(ys)]
             return VMobject(stroke_color=NO if big else YES, stroke_width=6).set_points_as_corners(pts)
         with self.voiceover(
-            "Two more ideas complete the picture. <bookmark mark='a'/> In multiparty computation, several parties each "
-            "hold a private input, and together compute a function of all of them, learning only the result. "
-            "<bookmark mark='b'/> Andrew Yao's garbled circuits of 1986, and Goldreich, Micali and Wigderson's protocol "
-            "a year later, showed that any function can be computed this way. <bookmark mark='c'/> In 2008 Danish "
-            "sugar-beet farmers set their contract prices by an auction run as a multiparty computation; today it "
-            "checks passwords against breach lists without revealing them. <bookmark mark='d'/> Fully homomorphic "
-            "encryption goes further: anyone can compute on ciphertexts, and only the key holder can read the result. "
-            "<bookmark mark='e'/> Lattice encryption allows it, but each operation adds noise, and after a while the "
-            "noise swamps the message. In 2009 Craig Gentry found the way out, bootstrapping: evaluate the decryption "
-            "itself homomorphically, which removes the old noise. <bookmark mark='f'/> Once a trillion times slower "
-            "than plain computation, it now runs in production for some private lookups. <bookmark mark='g'/> And "
-            "differential privacy, from AI, Built part 31, protects what is learned from data that is released."
+            
+            "Now back to the three friends and their pay. <bookmark mark='a'/> Can people work out something "
+            "together, and learn only the result? <bookmark mark='b'/> In 1986 Andrew Yao, and a year later "
+            "Goldreich, Micali and Wigderson, showed that you can do it for anything a computer can calculate. "
+            "<bookmark mark='c'/> In 2008 Danish farmers set the price of sugar beet in an auction like that, and "
+            "nobody saw anybody's bids. Today it can check whether your password has leaked, and nobody sees the "
+            "password. <bookmark mark='d'/> You can go further: hand your data to a stranger, locked, and have "
+            "them do the sums without opening it. <bookmark mark='e'/> Lattices can do that. But each step adds "
+            "noise, and in the end it drowns the message. In 2009 Craig Gentry found the way out: clean it while "
+            "it's still locked. <bookmark mark='f'/> It used to be a trillion times slower than ordinary sums. "
+            "Now phones use it for some private lookups. <bookmark mark='g'/> And there's a way to publish "
+            "statistics without giving away the people in them, called differential privacy."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.row(B.pic("lock", 2.4), D.gear(1.2, color=HEAD), buff=0.9), r"computing on secrets", HEAD),

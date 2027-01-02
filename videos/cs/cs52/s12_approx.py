@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 
 from explainer.ai.viz import grow_type
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -40,9 +42,26 @@ def runge_f(x):
 class Approx(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.runge()
         self.chebyshev()
         self.convergence()
+
+    def way_in(self):
+        with self.voiceover(
+            "Join the dots. With ten dots you get something like a hare. With fifty, you can see its whiskers. "
+            "<bookmark mark='a'/> More dots, better hare. Everybody knows that. <bookmark mark='b'/> Now join "
+            "them with one perfectly smooth curve, and add more dots. Near the edges the line starts to swing. "
+            "<bookmark mark='c'/> With eighty-one it leaves the paper, the room and the planet. What did the dots "
+            "do wrong?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[Dot(radius=0.14, color='#FFD166').shift(UP * y) for y in (-0.8, 0.5, 1.2, 0.6, -0.1, 0.4, 1.0, 0.1, -0.9)], buff=0.5), r"join the dots"),
+                B.Panel(picture("seal"), r"more dots, better picture"),
+                B.Panel(B.plot((lambda x: 0.5 + 0.45 * (2 * x - 1) ** 8 * math.cos(30 * x), '#FF7A7A')), r"then the ends start to swing"),
+                B.Panel(picture("world > ?"), r"what did the dots do wrong?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Approximation", r"Which polynomial should stand in for a function?", lit=(1901, 2004), extra=((1901, r"Runge's phenomenon"),

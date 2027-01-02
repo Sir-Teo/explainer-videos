@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -7,9 +9,26 @@ from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Fenwick(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ranges()
         self.proof()
         self.timing()
+
+    def way_in(self):
+        with self.voiceover(
+            "A charity writes down its donations, day by day. <bookmark mark='a'/> People keep asking how much "
+            "has come in so far, so the treasurer keeps a running total beside each day. <bookmark mark='b'/> "
+            "Then somebody finds a mistake on the very first day. Now every total below it is wrong. <bookmark "
+            "mark='c'/> Without the totals, each question means adding up the whole book. With them, each "
+            "correction means rewriting it. There has to be something in between."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("note_bill > clipboard"), r"donations, day by day"),
+                B.Panel(B.row(B.say_(r'5, \ 12, \ 20, \ 31', '#4CD98A', 120)), r"a running total"),
+                B.Panel(picture("!clipboard"), r"one mistake spoils them all"),
+                B.Panel(picture("scales > ?"), r"quick to ask, and quick to fix?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Fenwick trees", r"Can a running total survive updates?", lit=(1994,), extra=((1994, r"Fenwick's binary indexed tree"),), part=PART, said="Chapter two. Fenwick trees.")
@@ -111,14 +130,14 @@ class Fenwick(WatchScene):
                          row_h=0.36, font_size=20, mono_cols=(), colors=[[WHITE, YES, GREY_A]] * len(rows))
         tab.next_to(lines, DOWN, buff=0.4).set_x(0)
         with self.voiceover(
-            "Why is it right, and why fast? <bookmark mark='a'/> A query clears one set bit of its positive "
-            'index each step. Its responsibility intervals partition the requested prefix. The exact count is '
-            "the index's population count, bounded by floor log base two of n plus one. <bookmark mark='b'/> An "
-            'update moves its lowest set bit left until the index exceeds n, with the same logarithmic bound. '
-            "Zero is a valid empty-prefix endpoint but never a valid update index. <bookmark mark='c'/> These "
-            "are two traversals of the same interval representation. <bookmark mark='d'/> The table measures a "
-            'fixed seeded mixture of updates and queries, with every final cell independently checked. Its '
-            'average is an observation of that distribution, rather than a universal half-logarithm identity.'
+            
+            "Why is this fast? Look at the index in binary. <bookmark mark='a'/> Each step of a query wipes out "
+            "one of its ones. A number up to n has at most log n plus one binary digits, so there can't be more "
+            "steps than that. And the ranges it visits fit together, with no gap and no overlap. <bookmark "
+            "mark='b'/> An update goes the other way. Each step moves the lowest one further left, until the "
+            "index runs past the end. The same limit holds. <bookmark mark='c'/> So both loops read the same "
+            "binary number, in opposite directions. <bookmark mark='d'/> Here is a count, for one random mix of "
+            "updates and queries: the cells touched per operation, for larger and larger arrays."
         ) as vo:
             self.play(FadeIn(head))
             for mk, ln in zip("abc", lines):
@@ -151,15 +170,14 @@ class Fenwick(WatchScene):
                   r"original use)", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.24).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "How do they compare on a real machine? <bookmark mark='a'/> All four structures hold two to the "
-            'twenty values, but their timed operation counts differ. The slow plain and prefix arrays receive '
-            'only the first thousand and twenty-four operations; Fenwick and segment trees receive the full '
-            "million-operation trace. The caption makes this distinction explicit. <bookmark mark='b'/> Read the "
-            'per-operation minima from three process runs. Complete answer streams are checked against an '
-            "independent block-sum reference after timing. <bookmark mark='c'/> This demonstrates the cost of "
-            'linear updates or queries at this scale. It is not an equal-length, steady-state benchmark of all '
-            "four structures. <bookmark mark='d'/> Fenwick's original application was arithmetic coding's "
-            'frequency tables, a useful example of matching operations to a data structure.'
+            
+            "Here they are on a real machine. <bookmark mark='a'/> All four hold about a million numbers. The "
+            "plain array and the prefix sums are so slow that we gave them only the first thousand or so "
+            "operations. The two trees got the full million. <bookmark mark='b'/> The times are per operation, "
+            "the best of three runs, and we checked every answer afterwards. <bookmark mark='c'/> So this isn't a "
+            "perfectly matched race. But it does show what it costs when one operation has to touch the whole "
+            "array. <bookmark mark='d'/> Fenwick invented his tree for data compression, to keep count of how "
+            "often each symbol had appeared."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
                       LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.3))

@@ -4,6 +4,9 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -12,9 +15,25 @@ from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Closest(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.split()
         self.strip()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "There are five thousand planes in the air, and a computer must warn you if any two come too close. "
+            "<bookmark mark='a'/> That's more than twelve million pairs to check. <bookmark mark='b'/> But one "
+            "plane is over Norway and another is over Spain. Nobody needs to measure that. <bookmark mark='c'/> "
+            "How do you skip almost all the pairs, and never miss the one that matters?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("plane*12"), r"which two are too close?"),
+                B.Panel(B.row(B.say_(r'5{,}000', '#FFD166', 110), B.arrow(), B.say_(r'12{,}497{,}500', '#FF7A7A', 110), buff=0.7), r"this many pairs"),
+                B.Panel(B.row(D.plane(2.0), B.pic('world', 3.0), D.plane(2.0), buff=0.4), r"no need to measure these two"),
+                B.Panel(picture("radar > ?"), r"skip almost all, miss none"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"The closest pair", r"Must we compare every pair of points?", lit=(1975,), extra=((1975, r"Shamos and Hoey"),), part=PART, said="Chapter eight. The closest pair.")
@@ -103,15 +122,14 @@ class Closest(WatchScene):
                        Rectangle(width=2*s,height=2*s,stroke_width=0,fill_color=LAM,fill_opacity=.10).move_to(c0+RIGHT*s)).set_z_index(-2)
         invariant=label("within each recursive half: pair distance at least delta",font_size=19,color=DATA).to_edge(DOWN,buff=.4)
         with self.voiceover(
-            "The strip bound uses the recursive invariant, not the density of a typical picture. <bookmark mark='a'/>"
-            ' Maintain the points in y order by merging the two returned lists. Compare a point only with higher '
-            "points less than delta away vertically. <bookmark mark='b'/> The candidate rectangle is two delta wide "
-            "and delta high; split each half into four squares. <bookmark mark='c'/> Each square stays within one "
-            'recursive half, where distinct points are at least delta apart. Its diagonal is smaller than delta, so '
-            'it contains at most one point. Boundary and tie conventions must preserve that half assignment. '
-            "<bookmark mark='d'/> At most seven successors remain besides the current point. Duplicates can instead "
-            "certify distance zero immediately. <bookmark mark='e'/> Two half-size problems plus linear merging and "
-            'strip work give n log n time.'
+            
+            "The strip could still hold thousands of points. <bookmark mark='a'/> So go up it from bottom to top. "
+            "Compare each point only with those less than delta above it. <bookmark mark='b'/> They all lie in a "
+            "box two delta wide and delta high. Cut it into eight small squares. <bookmark mark='c'/> A square "
+            "lies on one side of the line, where no two points are closer than delta. But inside a square "
+            "everything is closer than that. So each holds at most one point. <bookmark mark='d'/> Eight squares, "
+            "and one is taken by the point itself. That leaves seven to check, never more. Two points in the same "
+            "place are spotted at once. <bookmark mark='e'/> Two halves, plus one quick pass: n log n."
         ) as vo:
             self.play(FadeIn(head), Create(box), Create(mid), FadeIn(halves),FadeIn(p), FadeIn(pl), FadeIn(dl))
             vo.wait_until("a")
@@ -147,14 +165,13 @@ class Closest(WatchScene):
                   color=GREY_B),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "For these fixed random inputs, count the actual distance evaluations. <bookmark mark='a'/> At a hundred "
-            'thousand points, the implementation uses about a hundred and forty-two thousand distances instead of '
-            'roughly five billion all-pairs candidates. Its observed strip maximum is two; the proof allows seven. '
-            "<bookmark mark='b'/> Every timed result, including the largest case, is checked against SciPy's all-"
-            'point nearest-neighbor query. Only the small all-pairs runs are timed; a large all-pairs time would be '
-            "an extrapolation. <bookmark mark='c'/> Randomized grid methods can obtain expected linear bounds in "
-            'suitable models with floor and hashing operations. That is a different guarantee from deterministic '
-            'comparison-based divide and conquer.'
+            
+            "How many distances did it really measure? <bookmark mark='a'/> For a hundred thousand points, about "
+            "a hundred and forty-two thousand, where comparing every pair would take five billion. No point was "
+            "ever compared with more than two others in the strip, though the proof allows seven. <bookmark "
+            "mark='b'/> Every answer matches SciPy's. We only timed the every-pair method on small cases. The "
+            "large figure is worked out from those. <bookmark mark='c'/> With some luck you can do even better. "
+            "Throw the points into a grid, and on average the time is just proportional to n."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, p in zip("abc", pts):

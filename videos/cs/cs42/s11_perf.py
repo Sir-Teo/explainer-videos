@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, mono,
                                    tag_box)
@@ -8,10 +11,26 @@ from videos.cs.cs42.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, cod
 class Perf(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.crp()
         self.vitals()
         self.cls()
         self.http()
+
+    def way_in(self):
+        with self.voiceover(
+            "You tap a link, and the screen stays white. <bookmark mark='a'/> At last there are words. You find "
+            "your button, and your finger goes down. <bookmark mark='b'/> At that moment a picture loads at the "
+            "top, everything jumps, and you've pressed the wrong thing. <bookmark mark='c'/> You tap again, and "
+            "nothing happens at all. Three ways for a page to annoy you, and every one can be measured."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > hourglass"), r"still white"),
+                B.Panel(picture("hand > phone"), r"at last: you reach for it"),
+                B.Panel(B.row(B.pic('photo', 2.1), B.arrow().rotate(-PI / 2), pix.box('Buy', '#FF7A7A', 64, w=2.6, h=1.5), buff=0.7), r"it jumps, and you press Buy"),
+                B.Panel(picture("ruler + gauge_face"), r"each one can be measured"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Web performance", r"What does a page wait for before it can paint?", lit=(2015, 2020, 2022), extra=((2015, r"HTTP/2"), (2020, r"Core Web Vitals"),
@@ -86,15 +105,16 @@ class Perf(WatchScene):
         # the improved page: the font's fetch starts when the HTML is read; the script no longer blocks
         font_shift = (start("font", pre["finish"]) - st["font"]) * k
         with self.voiceover(
-            "Before a page can show anything, the browser must fetch and process everything that blocks rendering. "
-            "Here is one page as a dependency graph. <bookmark mark='a'/> The HTML arrives "
-            "first. It names a stylesheet and a synchronous script, and the stylesheet names a font, so each fetch "
-            "waits for the file that mentions it. <bookmark mark='b'/> First paint waits for all of them, and the "
-            "longest chain, HTML, CSS, font, is the critical path: three hundred and forty-five milliseconds. It is "
-            "Part 41's build graph, with time on the edges. <bookmark mark='c'/> Now defer the script, and preload the"
-            " font from the HTML. The font starts a hundred milliseconds earlier, and first paint moves to two hundred"
-            " and forty-five. <bookmark mark='d'/> Browsers also rank their fetches, stylesheets and fonts high, "
-            "images low, and a page can raise the one image that matters most."
+            
+            "Before a page can show anything, the browser has to fetch everything that stands in the way. "
+            "<bookmark mark='a'/> The HTML comes first. It names a stylesheet and a script, and the stylesheet "
+            "names a font, so each has to wait for the file that mentions it. <bookmark mark='b'/> The longest "
+            "chain, HTML, then CSS, then font, is the critical path: three hundred and forty-five milliseconds to "
+            "the first paint. It's Part 41's build graph, with times on it. <bookmark mark='c'/> Now put the "
+            "script off until later, and mention the font in the HTML. The font starts a hundred milliseconds "
+            "sooner, and the first paint comes at two hundred and forty-five. <bookmark mark='d'/> Browsers also "
+            "rank what they fetch, stylesheets and fonts high, images low, and a page can move up the one image "
+            "that matters most."
         ) as vo:
             self.play(FadeIn(head), Create(axis), FadeIn(ticks), FadeIn(VGroup(*rnames.values())), FadeIn(legend))
             vo.wait_until("a")
@@ -159,12 +179,13 @@ class Perf(WatchScene):
                           color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "In 2020 Google named three Core Web Vitals, measured in real users' browsers. <bookmark mark='a'/> "
-            "Largest Contentful Paint is the time until the biggest image or block of text is drawn; under two and "
-            "a half seconds is good. <bookmark mark='b'/> Interaction to Next Paint is the delay from a tap or a key "
-            "press to the next frame. In March 2024 it replaced First Input Delay, which timed only the wait before "
-            "the first interaction began. Under two hundred milliseconds is good. <bookmark mark='c'/> Cumulative "
-            "Layout Shift measures how much the page jumps while you read it; under a tenth is good. "
+            
+            "In 2020 Google put numbers on all three, measured in real users' browsers. <bookmark mark='a'/> How "
+            "long until the biggest picture or block of text appears? That's Largest Contentful Paint, and under "
+            "two and a half seconds is good. <bookmark mark='b'/> How long from a tap to the next frame? That's "
+            "Interaction to Next Paint, and under two hundred milliseconds is good. In March 2024 it replaced a "
+            "measure that timed only the wait before the first tap was handled. <bookmark mark='c'/> And how much "
+            "does the page jump while you read it? That's Cumulative Layout Shift, and under a tenth is good. "
             "<bookmark mark='d'/> A page passes when three visits in four are good."
         ) as vo:
             self.play(FadeIn(head))
@@ -242,13 +263,14 @@ class Perf(WatchScene):
                               r"height, \ late fonts and adverts", 12.6, font_size=20,
                               color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Layout shift has its own arithmetic. <bookmark mark='a'/> When a visible element moves, the shift scores "
-            "its impact fraction, the share of the viewport it covers before and after, times its distance fraction, "
-            "how far it moved. <bookmark mark='b'/> Here are five shifts in a page's first ten seconds. <bookmark "
-            "mark='c'/> They are grouped into session windows, which close after a gap of a second, or after five "
-            "seconds in all. Ours form three, worth point zero eight five, point one two five, and point zero zero two"
-            " five. <bookmark mark='d'/> The score is the worst window, point one two five, which needs improvement. "
-            "The usual culprits are images without a width and height, and late fonts and adverts."
+            
+            "How do you put a number on a jump? <bookmark mark='a'/> Take the share of the screen that was "
+            "affected, and multiply it by how far things moved. <bookmark mark='b'/> Here are five jumps in a "
+            "page's first ten seconds. <bookmark mark='c'/> They're grouped into sessions. A session ends after a "
+            "quiet second, or after five seconds in all. Ours make three, worth point zero eight five, point one "
+            "two five, and point zero zero two five. <bookmark mark='d'/> The worst one is the score: point one "
+            "two five, which needs improvement. The usual culprits are images with no width and height, and fonts "
+            "and adverts that come late."
         ) as vo:
             self.play(FadeIn(head), Create(vp), Create(before))
             vo.wait_until("a")
@@ -306,13 +328,14 @@ class Perf(WatchScene):
                            r"opened about six connections to each host", 12.6, font_size=19,
                            color=GREY_A).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Then the connection itself. <bookmark mark='a'/> HTTP one point one carries one request at a time per "
-            "connection, so browsers opened about six connections to each host. HTTP/2, in 2015, multiplexes many "
-            "streams over a single TCP connection, as interleaved frames. <bookmark mark='b'/> But TCP delivers "
-            "bytes strictly in order, so when one packet is lost, every stream waits for its retransmission: "
-            "head-of-line blocking, from Part 37. <bookmark mark='c'/> HTTP/3, standardised in 2022, runs over QUIC "
-            "on UDP, which keeps order only within each stream. A loss now stalls only the stream it belongs to, "
-            "and the handshake folds in TLS, from Part 30, saving a round trip."
+            
+            "Then there's the connection itself. <bookmark mark='a'/> The old HTTP carried one request at a time, "
+            "so browsers opened about six connections to each site. HTTP/2, in 2015, sends many streams over one "
+            "TCP connection, with their pieces mixed together. <bookmark mark='b'/> But TCP delivers everything "
+            "strictly in order. If one packet is lost, every stream waits for it, even those it doesn't belong "
+            "to. That's head-of-line blocking. <bookmark mark='c'/> HTTP/3, a standard since 2022, runs on "
+            "something newer called QUIC, which keeps order only within each stream. A loss now holds up just its "
+            "own stream, and setting up a secure connection takes one round trip less."
         ) as vo:
             self.play(FadeIn(head), FadeIn(names[0]), Create(w2), FadeIn(legend))
             vo.wait_until("a")

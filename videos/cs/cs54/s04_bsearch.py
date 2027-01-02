@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import re
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, mono
 
@@ -44,11 +47,28 @@ def short_name(name: str) -> str:
 class Bsearch(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.invariant()
         self.skeleton()
         self.overflow()
         self.midpoints()
         self.variant()
+
+    def way_in(self):
+        with self.voiceover(
+            "An old car counts its kilometres on five little wheels. For years it's right. <bookmark mark='a'/> "
+            "Anybody who checked would find nothing wrong. <bookmark mark='b'/> Then it reaches ninety-nine "
+            "thousand nine hundred and ninety-nine. One more kilometre, and the oldest car in the street is brand "
+            "new. <bookmark mark='c'/> The fault was there from the start, and years of use never found it. What "
+            "could?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.car(3.0) if 0 else B.pic('steps', 0.1) if 0 else B.say_(r'4 2 7 1 8', '#FFD166', 150)), r"right, every single day"),
+                B.Panel(picture("car > seal"), r"nothing wrong here"),
+                B.Panel(B.row(B.say_(r'9 9 9 9 9', '#FFD166', 100), B.arrow(), B.say_(r'0 0 0 0 0', '#FF7A7A', 100), buff=0.5), r"one more kilometre"),
+                B.Panel(picture("magnifier > ?"), r"what could have found it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Binary search, \ proved", r"Can a proof catch what years of use missed?", lit=(1967, 2006), extra=((1967, r"Floyd: \ well-founded sets"),
@@ -174,14 +194,15 @@ class Bsearch(WatchScene):
                                r"property itself needs reasoning about arrays, \ which this small checker does not do",
                                6.3, font_size=18, color=GREY_B).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Our checker sees the loop's skeleton. <bookmark mark='a'/> The comparison with the array becomes an "
-            "unknown c, chosen afresh on every pass, so whatever is proved holds for every array and every "
-            "target. <bookmark mark='b'/> The assertion inside is the array access: the middle index must be in "
-            "range. <bookmark mark='c'/> We supply the invariant, low between zero and high, and a variant, high "
-            "minus low. <bookmark mark='d'/> Out come five verification conditions. Bit-blasted over sixteen-bit "
-            "integers and given to our SAT solver from Part 26, all five are valid; the hardest took a "
-            "second or two. The search property itself needs reasoning about arrays, which this small "
-            "checker leaves out."
+            
+            
+            "Our checker looks only at the bones of the loop. <bookmark mark='a'/> The comparison with the array "
+            "becomes an unknown c, new on every pass. So whatever we prove holds for every array and every "
+            "target. <bookmark mark='b'/> The claim inside is that the middle index is in range. <bookmark "
+            "mark='c'/> We supply the invariant, low between zero and high. We also supply a variant, high minus "
+            "low. <bookmark mark='d'/> Out come five conditions. Our SAT solver checks them over sixteen-bit "
+            "integers, and all five are valid. The hardest took a second or two. Whether it finds the right "
+            "element is a question about arrays, and this small checker leaves it out."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code))
             vo.wait_until("a")
@@ -247,15 +268,15 @@ class Bsearch(WatchScene):
                              r"\ that proof was about mathematical integers", 12.4, font_size=19,
                              color=GREY_A).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Now restore the textbook midpoint: add low and high, and halve. <bookmark mark='a'/> The solver no "
-            "longer proves the invariant preserved. It returns a counterexample: low fifteen thousand and "
-            "seventy-two, high twenty-five thousand five hundred and fifty-eight. <bookmark mark='b'/> Their sum,"
-            " forty thousand six hundred and thirty, is beyond the largest sixteen-bit integer, and wraps round "
-            "to minus twenty-four thousand nine hundred and six. <bookmark mark='c'/> Halved, that is minus "
-            "twelve thousand four hundred and fifty-three, far below low: the array access fails. <bookmark "
-            "mark='d'/> Joshua Bloch reported in 2006 that this line was in Java's library, and in the binary "
-            "search Jon Bentley had proved correct in Programming Pearls. That proof was right about mathematical"
-            " integers, and wrong about the machine."
+            
+            "Now put the textbook line back: add low and high, and halve. <bookmark mark='a'/> The solver finds a "
+            "case where it fails. Low is fifteen thousand and seventy-two, and high is twenty-five thousand five "
+            "hundred and fifty-eight. <bookmark mark='b'/> Their sum, forty thousand six hundred and thirty, is "
+            "too big for sixteen bits. It wraps round to minus twenty-four thousand nine hundred and six. "
+            "<bookmark mark='c'/> Halve that, and you get minus twelve thousand four hundred and fifty-three. "
+            "There's no such place in the array. <bookmark mark='d'/> The same line was in a version that Jon "
+            "Bentley had proved correct, in his book Programming Pearls. His proof was right about the numbers of "
+            "mathematics, and wrong about the machine."
         ) as vo:
             self.play(FadeIn(head), FadeIn(line), Create(nl), FadeIn(ticks))
             vo.wait_until("a")
@@ -365,13 +386,13 @@ class Bsearch(WatchScene):
         bcap = label(r"$\mathit{hi} - \mathit{lo}$ in a run \ (illustrative)", font_size=18, color=GREY_A).next_to(
             base, DOWN, buff=0.12)
         with self.voiceover(
-            "Partial correctness says nothing if the loop runs for ever; total correctness adds termination, and "
-            "the tool is a variant. <bookmark mark='a'/> Find a quantity that stays non-negative and that every "
-            "pass makes strictly smaller. Here it is high minus low. <bookmark mark='b'/> Moving low to mid plus "
-            "one shrinks the gap, because mid is at least low; moving high to mid shrinks it, because mid is "
-            "below high. <bookmark mark='c'/> Both lean on the midpoint lying in range, and with the textbook "
-            "midpoint the solver refutes this condition too. <bookmark mark='d'/> In a run the gap falls at every"
-            " pass, and a natural number cannot fall for ever."
+            
+            "So far we've proved nothing about a loop that never ends. For that we need a variant. <bookmark "
+            "mark='a'/> Find a number that never goes below zero, and that gets smaller on every pass. Here it's "
+            "high minus low. <bookmark mark='b'/> Moving low to mid plus one closes the gap, because mid is at "
+            "least low. Moving high to mid closes it too, because mid is below high. <bookmark mark='c'/> Both "
+            "need the midpoint to be in range. With the textbook line, the solver shows that this fails as well. "
+            "<bookmark mark='d'/> On every pass the gap falls, and a whole number can't fall for ever."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import strings as St
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
@@ -12,9 +13,25 @@ from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Period(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.fine_wilf()
         self.palindromes()
         self.lyndon()
+
+    def way_in(self):
+        with self.voiceover(
+            "Trace the pattern of some striped wallpaper, and slide the tracing along until it fits again. "
+            "<bookmark mark='a'/> This one fits after five stripes. <bookmark mark='b'/> It also fits after "
+            "eight. <bookmark mark='c'/> That sounds harmless. But if both are true over a long enough stretch, "
+            "every stripe must be the same. Why?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.cells(list('abaababa'), colors=['#5AC8FA' if c == 'a' else '#FFD166' for c in 'abaababa'], side=1.0)), r"a pattern of stripes"),
+                B.Panel(B.row(B.say_('5', '#4CD98A', 150), B.arrow(), pix.tick(1.3), buff=0.6), r"it fits after five"),
+                B.Panel(B.row(B.say_('8', '#4CD98A', 150), B.arrow(), pix.tick(1.3), buff=0.6), r"and after eight"),
+                B.Panel(B.row(pix.cells(['a']*12, side=0.9)), r"then all stripes are alike?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Periods, \ palindromes and Lyndon words", r"What structure hides inside one string?", lit=(1965, 1975), extra=((1965, r"Fine--Wilf"), (1975, r"Manacher")), part=PART, said="Chapter fifteen. Periods, palindromes and Lyndon words.")
@@ -49,7 +66,14 @@ class Period(WatchScene):
             label("periodicity supports safe skips: \\ Galil's refinement and the two-way matching strategy", font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.28).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Some structure lives inside a single string. <bookmark mark='a'/> A string has period p if every character equals the one p places later. This one has periods five and eight. <bookmark mark='b'/> The periods are exactly n minus the borders of chapter three, so the failure function lists them all. <bookmark mark='c'/> Nathan Fine and Herbert Wilf proved in 1965 that if a string has periods p and q and is at least p plus q minus their greatest common divisor long, it also has that divisor as a period. <bookmark mark='d'/> Five and eight have divisor one, so a string of twelve characters with both periods would be a single repeated letter; ours, of eleven, escapes, which shows the bound is tight. <bookmark mark='e'/> Periodicity supports safe skips in methods such as Galil's refinement and two-way matching. The engines selected by actual libraries depend on the implementation and input."
+            
+            "Now look inside a single piece of text. <bookmark mark='a'/> It has period p if every letter is the "
+            "same as the one p places later. This one has periods five and eight. <bookmark mark='b'/> They come "
+            "straight from the borders in chapter three. <bookmark mark='c'/> In 1965 Nathan Fine and Herbert "
+            "Wilf proved when two periods force a third. If the text is at least p plus q long, less their "
+            "greatest common divisor, then that divisor is a period too. <bookmark mark='d'/> Five and eight "
+            "share only one. So with twelve letters, they'd all have to be the same. Ours has eleven, and just "
+            "escapes. <bookmark mark='e'/> Search programs use this to know how far they can safely skip."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells))
             vo.wait_until("a")
@@ -81,7 +105,14 @@ class Period(WatchScene):
         if stats.width > 13:
             stats.width = 13
         with self.voiceover(
-            "What is the longest palindrome after keeping ASCII letters, lowercasing them and requiring at least four distinct letters? <bookmark mark='a'/> Expanding around each possible centre is quadratic for a text like a run of a's. <bookmark mark='b'/> Glenn Manacher's 1975 algorithm notices that inside a palindrome already found, each centre mirrors one on the other side, so reuse the mirror's radius only up to the known right boundary, then extend by fresh comparisons. <bookmark mark='c'/> The right edge of the furthest palindrome only ever moves right, which makes the whole scan linear. <bookmark mark='d'/> We ran it over the letters of all thirty novels, nineteen million of them, using that diversity filter. This is a query on normalized bytes, not contiguous original prose. The winner, at nineteen letters, is Lenehan in Ulysses: able was I ere I saw Elba."
+            
+            "What's the longest palindrome in all thirty novels? We keep only the letters, and ask for at least "
+            "four different ones. <bookmark mark='a'/> You could try every middle, and grow outwards. For a long "
+            "row of a's, that's very slow. <bookmark mark='b'/> In 1975 Glenn Manacher noticed something. Inside "
+            "a palindrome, the left half mirrors the right. So much of what you find on one side you already know "
+            "from the other. <bookmark mark='c'/> The right-hand edge only ever moves forward, so a single pass "
+            "is enough. <bookmark mark='d'/> We ran it over nineteen million letters. The winner has nineteen, "
+            "and it's Lenehan in Ulysses: able was I ere I saw Elba."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             for mk, ln in zip("abc", lines):
@@ -97,7 +128,14 @@ class Period(WatchScene):
         d = load("period")
         ex = d["lyndon"]
         with self.voiceover(
-            "One more piece of structure. <bookmark mark='a'/> A Lyndon word is strictly smaller, in dictionary order, than every nontrivial rotation. <bookmark mark='b'/> Kuo-Tsai Chen, Ralph Fox and Roger Lyndon proved that every string splits in exactly one way into Lyndon words that never increase. <bookmark mark='c'/> Banana is b, an, an, a. Mississippi is m, iss, iss, ipp, i. <bookmark mark='d'/> Jean-Pierre Duval found the factorization in linear time with constant working memory, excluding the returned factors. <bookmark mark='e'/> It sounds like a curiosity, but it gives a Burrows–Wheeler transform without an end marker, and Lyndon words were the key to the 2017 proof that a string of length n has fewer than n maximal repetitions."
+            
+            "One last curiosity. <bookmark mark='a'/> A Lyndon word is one that comes before all its own "
+            "rotations in the dictionary. <bookmark mark='b'/> Chen, Fox and Lyndon proved that any text splits "
+            "into such words in exactly one way, if each may not be larger than the one before. <bookmark "
+            "mark='c'/> Banana is b, an, an, a. Mississippi is m, iss, iss, ipp, i. <bookmark mark='d'/> "
+            "Jean-Pierre Duval found the split in a single pass, with hardly any memory. <bookmark mark='e'/> It "
+            "gives a Burrows–Wheeler transform that needs no end marker. And in 2017 it was the key to a proof "
+            "that a text of n letters has fewer than n repeating stretches that can't be made longer."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(pix.box(r"Lyndon words", HEAD, 90), r"one more piece of structure", HEAD),

@@ -17,6 +17,48 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "Next time, Part 42: the browser and the web.":
+        "下一次，第42部分：浏览器与万维网。<bookmark mark='a'/>一个网址怎样变成像素：解析、文档树、布局和绘制；<bookmark mark='b'/>JavaScript 的事件循环，以及一帧画面的时间预算；<bookmark mark='c'/>同源策略，以及它挡住的攻击；<bookmark mark='d'/>还有让网页应用离线也能用的缓存和 Service Worker。",
+    "Two people are fixing the plan for the same party.":
+        "两个人在改同一场聚会的计划。<bookmark mark='a'/>一个把时间从星期六改到了星期天。<bookmark mark='b'/>另一个没看到这个改动，在下面加了一行：星期六去取蛋糕。<bookmark mark='c'/>两处改动在不同的行，互不冲突，于是都收了进去。蛋糕早到了一天。机器有可能发现吗？",
+    "You come to a lake in early June, and you don't know how cold it is.":
+        "六月初，你来到一个湖边，不知道水有多凉。<bookmark mark='a'/>你可以直接跳下去，让整个人同时知道。<bookmark mark='b'/>也可以先伸一个脚趾，再是脚，再到膝盖，每一步都还能回头。<bookmark mark='c'/>修改一个有几百万人在用的程序，就是这样一个湖。那么，脚趾该有多大？",
+    "You have sixty-four blood samples to check for a rare illness.":
+        "你有六十四份血样，要查一种罕见的病。<bookmark mark='a'/>有个窍门。从每份里各取一滴混在一起，只化验一次。如果是干净的，六十四个人就全都没事。<bookmark mark='b'/>如果不是，就分成两半，再化验。<bookmark mark='c'/>病很罕见时，这几乎省掉了全部工作。忙碌的程序员团队也用同样的办法检查他们的改动。",
+    "You're planning a dinner. Ana will come only if there's fish. Ben can't be in the same room as fish.":
+        "你在张罗一顿晚饭。Ana 说有鱼才来。Ben 没法和鱼待在同一间屋里。<bookmark mark='a'/>Cleo 要 Ben 来才来，Dan 要 Ana 或 Cleo 在才来。<bookmark mark='b'/>只有四个朋友时，在信封背面就能算出来。<bookmark mark='c'/>要是有四千个，计算机算得出来吗？你的程序里就坐满了这样的客人。",
+    "The birthday cake is ready, and the candles are the wrong colour.":
+        "生日蛋糕做好了，可蜡烛的颜色不对。<bookmark mark='a'/>你不会把蛋糕重烤一遍，换掉蜡烛就行。<bookmark mark='b'/>可要是面粉坏了，那蛋糕胚、夹心和糖霜就全得重来。<bookmark mark='c'/>该退回到哪一步，你一下就知道。当蛋糕是一个有几千个文件的程序时，计算机怎么知道？",
+    "Your grandmother's soup recipe has changed forty times, and you'd like to keep every version.":
+        "奶奶的汤谱改过四十次，你想把每一版都留下来。<bookmark mark='a'/>你可以每次都整份抄一遍。那会写满一个本子。<bookmark mark='b'/>也可以写：同上次，但放两个洋葱。<bookmark mark='c'/>可这样一来，想看第四十版，难道要从第一版开始，把每条备注都走一遍？git 要为几百万个文件找到这个平衡。",
+    "You and a friend each take a copy of the same story home and fix it. Now there are two versions.":
+        "你和朋友各带了同一篇故事的一份回家修改。现在有两个版本。<bookmark mark='a'/>你那份里，主角养的是狗。朋友那份里是猫。是谁改的？你说不出来。<bookmark mark='b'/>后来你在抽屉里找到了原稿，上面写的是狗。<bookmark mark='c'/>所以是朋友改的，你没改。那就留下猫。每一次合并都需要这个抽屉。",
+    "In a folder there are three files: essay final, essay final two, and essay really final.":
+        "文件夹里有三个文件：作文定稿、作文定稿二、作文真的定稿。<bookmark mark='a'/>你交的是哪一个？名字说明不了，因为名字是你自己编的。<bookmark mark='b'/>那就让每个名字由文件里面的内容算出来。改一个逗号，名字就变。<bookmark mark='c'/>名字相同的两个文件，就是同一个文件。git 就建立在这一个想法上。",
+    "Git merges line by line, and lines know nothing about meaning.":
+        "git 是逐行合并的，而行不懂得意思。<bookmark mark='a'/>两个人各加了一条导入，一条在列表中间，一条在末尾。逐行合并可能说这是冲突，尽管那只是一份要加载的清单。<bookmark mark='b'/>反过来更糟。一个人给函数改了名，另一个人加了一处用旧名字的调用。合并时悄无声息，程序却跑不起来了。<bookmark mark='c'/>结构化合并把每个版本当作代码来读，合并的是结构。Sven Apel 和同事们在2011年提出了它，Mergiraf 等较新的工具能处理许多语言。<bookmark mark='d'/>更深的问题还没有解决：一次能保证做到两个人本意的合并。",
+    "Continuous integration means that everyone's work joins the main line at least once a day, and every change is tested. With hundreds of engineers, testing one change at a time is too slow. And two changes that each pass alone can still break things together.":
+        "持续集成的意思是，每个人的工作每天至少并入主线一次，而且每个改动都经过测试。有几百名工程师时，一次测一个改动太慢。而两个单独都通过的改动，放在一起仍可能出问题。<bookmark mark='a'/>合并队列把改动排好顺序，一次测一批，放在排在前面的所有改动之上。这批通过，就全部进去。不通过，队列就不断对半分，找出坏的，放其余的进去。<bookmark mark='b'/>我们模拟了两万个改动。一百个里有一个坏的时，六十四个一批，平均每个改动只要八分之一次测试。十个里有一个坏的时，大批几乎总会失败，最好的批量大约是四。<bookmark mark='c'/>不管怎样，进去的只有测过的组合，所以主线一直能用。Uber、GitHub 和 GitLab 就是这样每天放行几千个改动的。Uber 的系统甚至会预测每个改动有多大可能失败。有风险的单独测，稳妥的成大组测。",
+    "But that's about the worst case.":
+        "但那说的是最坏的情况。<bookmark mark='a'/>我们把最难的那种随机谜题写成软件包，求解器的工作量陡然上升。二十个变量时遇到六次冲突，八十个变量时超过四百次。<bookmark mark='b'/>真实的软件包温和得多。大多数条件很宽松，最新的版本通常能用，冲突很少。Natalie Weizenbaum 为 Dart 写的 PubGrub，如今 Python 的 uv 也在用，它会从遇到的每次冲突里学习。没有解时，它还能用平常话告诉你为什么。<bookmark mark='c'/>Go 则把问题本身拿掉了。在那里，你只能要求“这个版本或更新”，得到的是能让所有人满意的最老的那个。这总能很快算出来。",
+    "How hard is this in general? As hard as anything in the class called NP. Here's why.":
+        "一般来说，这有多难？和 NP 这一类里的任何问题一样难。原因如下。<bookmark mark='a'/>拿一道逻辑谜题：一串子句，每条有三个条件，三个里至少要有一个成立。<bookmark mark='b'/>把它变成软件包。每个变量变成一个有两个版本的包，零和一。每条子句变成一个包，每个条件对应一个版本，而每个版本要求变量取让该条件成立的那个值。根要求每一条子句。<bookmark mark='c'/>如果能全部装上，每条子句就都找到了一个成立的条件，谜题也就解开了。反过来，谜题的任何一个解都给出一种安装方式。所以，判断一组包能否安装是 NP 完全的，Roberto Di Cosmo 和同事们在2006年证明了这一点。我们把这道谜题的包交给自己的求解器，它带回了一个解。",
+    "All this works only if the hashes are honest.":
+        "这一切只有在哈希诚实时才管用。<bookmark mark='a'/>所以，让每个任务在一间封闭的屋子里运行，它只看得见自己声明过的输入。这样，这些输入的哈希就涵盖了结果所依赖的一切。这叫封闭构建。<bookmark mark='b'/>可复现构建更进一步：同样的输入给出同样的输出，一位不差。所以它写出的文件里不能有时间，不能有你的文件夹名，也不能有任何随机排列的东西。<bookmark mark='c'/>Nix 把每个包存放在它全部输入的哈希之下。谷歌的 Bazel 把工作和缓存分摊到许多机器上。<bookmark mark='d'/>得到的不只是速度。如果构建可复现，任何人都能重新构建一个已发布的程序，核对是否一致，从而发现被人闯入过的构建机器。",
+    "In 2018 three researchers showed that the whole zoo of build tools comes down to two choices.":
+        "2018年，三位研究者证明，构建工具这座动物园归根到底只有两个选择。<bookmark mark='a'/>第一，顺序。你可以在开始之前就把任务排好。也可以先动手做一个，发现它还需要别的东西，就放到一边，先去做那个。第二，怎么知道一个任务得重做？可以标记它变了，可以像我们那样比较哈希，也可以把它产出的结果留下来。<bookmark mark='b'/>把结果也留下，按所有输入的哈希归档，就有了共享缓存。一台机器编译过的，别人直接下载就行。<bookmark mark='c'/>而电子表格就是一个构建工具。单元格是目标，公式是规则，有时它要算到一半，才知道一个单元格需要什么。",
+    "Same as last time, but: which last time?":
+        "“同上次，但是”：上次是哪一次？<bookmark mark='a'/>任何对象都可以写成相对于另一个对象的改动，所以要找到最佳选择，是一场巨大的搜索。git 走了捷径。<bookmark mark='b'/>它给对象排序，让同一个文件的各个版本挨在一起，大的在前。然后把每一个和它前面的十个比较，留下最小的改动。<bookmark mark='c'/>默认情况下，它不让链条超过五十，所以读任何对象，最多只要跟着走五十处改动。链条更长会更省空间，读起来也更慢。<bookmark mark='d'/>同样的包也在网络上传送。你拉取时，git 只发你没有的对象。",
+    "How does git find that common ancestor among millions of commits?":
+        "git 怎样在几百万个提交里找到那个共同祖先？<bookmark mark='a'/>它从两个分支同时往回走，先走最新的，把到过的每个提交涂上来路那一边的颜色。<bookmark mark='b'/>涂了两种颜色的提交就是共同祖先。比它更老的都标成过时，免得也被报告出来。只剩下过时的提交时，这趟路就走完了。<bookmark mark='c'/>所以代价取决于两个分支分开了多远，而不是历史有多长。从2018年起，有一个文件给每个提交存一个代数，让 git 能更早停下。<bookmark mark='d'/>同样走一趟，还能告诉你哪些提交这边有、那边没有，以及一次推送是不是只把分支往前移。",
+    "Every merge needs to know what changed, and that turns out to be a question about the shortest path.":
+        "每次合并都得知道改了什么，而这原来是一个最短路径的问题。<bookmark mark='a'/>把旧文本放在上边，新文本放在左侧。向右走一步，删掉旧文本的一个字母。向下走一步，插入新文本的一个字母。字母相同的地方，可以沿对角线免费滑过去。<bookmark mark='b'/>最小的改动，就是向右和向下步数最少的那条路。在 Eugene Myers 自己的例子里，是五处修改，留下四个字母。<bookmark mark='c'/>他1986年的方法先看不做修改能走多远，再看改一处、改两处。所以花的时间取决于差别有多大，而不只是文件有多大。一个文件的两个版本通常只差一点点，这正合我们的需要。",
+    "To merge two branches, git first has to find that original. Every commit points back to its parents, so it can look.":
+        "要合并两个分支，git 先得找到那份原稿。每个提交都指回它的父提交，所以可以一路找回去。<bookmark mark='a'/>它要找的提交在两边的历史里都有，而且不是某个更晚的共同提交的祖先。这叫合并基。<bookmark mark='b'/>通常只有一个。但在这段历史里，两个分支互相合并过，提交5和提交6有两个合并基，1和2，谁也不比谁更好。<bookmark mark='c'/>git 的办法是先把这两个合并成一份从未真正存在过的原稿，再以它为准去合并。从2021年起，它改用这个策略的新版本，叫 ort，做同样的事，快上许多倍。",
+    "Nobody can remember a hash, so git adds a few labels that can move.":
+        "没有人记得住哈希，所以 git 加了几个可以移动的标签。<bookmark mark='a'/>分支是一个小文件，里面写着一个提交的名字。你提交时，git 在旧提交之上写一个新提交，再把分支移过去。一个叫 HEAD 的标签说明你在哪个分支上。<bookmark mark='b'/>索引是正在拼装的下一个提交。添加一个文件，就是写下它的 blob，并在索引里记一笔。<bookmark mark='c'/>检出另一个提交，会把工作文件改成它的样子，而且只动有差别的那些。<bookmark mark='d'/>reflog 记着每个分支到过的所有地方。所以你以为弄丢了的提交其实还在，直到 git 清理掉没有任何东西指向的对象。",
+    "Git keeps four kinds of object, each named by the hash of what's in it.":
+        "git 保存四种对象，每一种都用内容的哈希来命名。<bookmark mark='a'/>blob 是一个文件的字节，别的什么也没有，连文件名都没有。tree 是一个目录：一串名字，每个指向一个 blob 或另一个 tree。commit 指向一个 tree，也就是那一刻的整个项目。它还保存着父提交、作者和一条说明。<bookmark mark='b'/>tag 则给某个提交一个长久的名字，通常带签名。<bookmark mark='c'/>什么都不会被覆盖。文件的新版本就是一个名字全新的 blob，旧的仍然留着。<bookmark mark='d'/>原来用的哈希是 SHA-1。2017年，研究者找到了 SHA-1 相同的两个文件，所以 git 一直在转向 SHA-256。",
     "In April 2005 the people who write Linux lost the tool that held their work together.":
         "2005年4月，编写 Linux 的人失去了把他们的工作拢在一起的工具。<bookmark mark='a'/>世界各地的程序员都在改同样的几百万行代码，一家公司曾让他们免费使用它的程序来记录这一切。后来它收回了许可。<bookmark mark='b'/>Linux 的创始人林纳斯·托瓦兹停下手头的工作，开始写一个替代品。<bookmark mark='c'/>几天之内，这个新工具就管起了自己的代码。几周之内，它管起了 Linux。<bookmark mark='d'/>他叫它 git。如今你用的大多数软件都存在里面。这么快造出来的东西，怎么能装下全世界的工作，又几乎从不丢失？",
     # ------------------------------------------------------------------ s01_hook

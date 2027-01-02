@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -9,8 +12,25 @@ from videos.cs.cs42.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.nesting()
         self.engines()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have to wrap a box, so you need its size. But that depends on another box inside it. <bookmark "
+            "mark='a'/> So you measure the small one, and when you wrap it, you measure it again. <bookmark "
+            "mark='b'/> Now put that box in another, and that one in another. Each layer doubles the work. "
+            "<bookmark mark='c'/> Twenty deep, you measure the smallest more times than there are seconds in a "
+            "week."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("gift"), r"how big is it?"),
+                B.Panel(picture("ruler > gift"), r"measure it, then measure again"),
+                B.Panel(pix.nested(['#5AC8FA', '#FFD166', '#4CD98A']), r"each layer doubles the work"),
+                B.Panel(picture("calendar > hourglass"), r"more often than a week has seconds"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Frontier: \ layout, \ engines and proofs", r"Can a browser be fast, \ correct and safe at once?", lit=(2010, 2016), extra=((2010, r"Featherweight Firefox; \ Akhawe et al."),

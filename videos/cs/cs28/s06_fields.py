@@ -4,6 +4,9 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono)
 
@@ -11,9 +14,25 @@ from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Fields(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.prime()
         self.gf256()
         self.which()
+
+    def way_in(self):
+        with self.voiceover(
+            "On a clock, nine plus five is two. Adding works, and so does taking away. <bookmark mark='a'/> Now "
+            "try to share. What, times two, gives one o'clock? You can go round all day and never land on it. "
+            "<bookmark mark='b'/> So on this clock you can't divide. <bookmark mark='c'/> On a clock with seven "
+            "hours, you always can. Why seven? And why would anybody fixing damaged data care?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("clock",2.6),B.say_(r"$9+5=2$","#4ADE80",110),buff=0.8), r"adding on a clock"),
+                B.Panel(B.row(B.pic("clock",2.6),B.say_(r"$2 \times {?} = 1$","#FFD166",110),buff=0.8), r"you never land on one"),
+                B.Panel(B.row(B.say_(r"$\div$","#FF7A7A",170),pix.cross(1.2),buff=0.8), r"no dividing here"),
+                B.Panel(B.row(B.pic("clock",2.6),B.say_(r"7","#4ADE80",170),buff=0.8), r"with seven hours, it works"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Finite fields", r"Can bytes be added, multiplied and divided?", lit=(1830, 1960), extra=((1830, r"Galois"), (1960, r"Reed--Solomon")), part=PART, said="Chapter five. Finite fields.")
@@ -48,14 +67,14 @@ class Fields(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(VGroup(cells, rh), RIGHT, buff=0.8).align_to(ch, UP)
         fit_right(lines)
         with self.voiceover(
-            "The codes of the next chapters compute with polynomials, so they need numbers that behave like the "
-            "rationals but come in a finite supply. <bookmark mark='a'/> That is a field: you can add, subtract, "
-            "multiply, and divide by anything except zero. <bookmark mark='b'/> The integers modulo a prime form "
-            "one. In this multiplication table modulo seven, every row contains exactly one 1, so every nonzero "
-            "number has an inverse. <bookmark mark='c'/> Modulo eight it fails: two times four is zero, and two has "
-            "no inverse. <bookmark mark='d'/> In any field, a nonzero polynomial of degree d has at most d roots. "
-            "That one fact carries the Reed-Solomon codes. <bookmark mark='e'/> Évariste Galois found that there is "
-            "a finite field for every power of a prime, and for no other size."
+            
+            "We need numbers we can calculate with, and only a limited supply of them. <bookmark mark='a'/> A "
+            "field is a set where you can add, subtract, multiply, and divide by anything but zero. <bookmark "
+            "mark='b'/> A clock with a prime number of hours is one. In this times table for seven, there's a one "
+            "in every row, so every number has a partner to divide by. <bookmark mark='c'/> With eight hours it "
+            "fails. Two times four is zero, and two has no partner. <bookmark mark='d'/> And here's the fact that "
+            "repairs your data: in a field, a polynomial of degree d is zero at no more than d places. <bookmark "
+            "mark='e'/> Évariste Galois found that there's a field for every power of a prime, and no others."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rh), FadeIn(ch), LaggedStart(*[FadeIn(c) for c in cells], lag_ratio=0.01),
                       FadeIn(tl), run_time=2.0)
@@ -98,17 +117,16 @@ class Fields(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ring, RIGHT, buff=0.8).align_to(ring, UP).shift(UP * 0.4)
         fit_right(lines)
         with self.voiceover(
-            "Computers want a field whose elements are bytes. Two hundred and fifty-six is two to the eighth, so one "
-            "exists. <bookmark mark='a'/> Read a byte as a polynomial whose coefficients are its bits. <bookmark "
-            "mark='b'/> Addition is exclusive or. To multiply, multiply the polynomials and take the remainder modulo "
-            "a fixed polynomial of degree eight that cannot be factored; QR codes use this one. <bookmark mark='c'/> "
-            "Now take alpha, the byte two, which stands for x, and keep multiplying by it: one, two, four, up to a "
-            "hundred and twenty-eight, then the reduction kicks in and gives twenty-nine. <bookmark mark='d'/> All "
-            "two hundred and fifty-five nonzero bytes appear exactly once before the sequence repeats. Alpha "
-            "generates the whole field. <bookmark mark='e'/> So every nonzero byte is a power of alpha, and "
-            "multiplication becomes adding exponents: two table lookups and an addition, the way slide rules "
-            "multiplied with logarithms. <bookmark mark='f'/> And multiplying by alpha itself is a shift and a "
-            "conditional exclusive or: exactly the linear-feedback shift register of Part 5."
+            
+            "Computers like bytes, and there are two hundred and fifty-six of those. That's a power of two, so a "
+            "field of bytes exists. <bookmark mark='a'/> Read the eight bits as the coefficients of a polynomial. "
+            "<bookmark mark='b'/> To add two bytes, exclusive-or them. To multiply, multiply the polynomials, "
+            "then keep the remainder after dividing by a fixed one that can't be factored. <bookmark mark='c'/> "
+            "Start at one and keep doubling: two, four, up to a hundred and twenty-eight. The next would be too "
+            "big, and the remainder is twenty-nine. <bookmark mark='d'/> Go on, and you meet every byte except "
+            "zero, once each. <bookmark mark='e'/> So every byte is a power of two in this field, and to multiply "
+            "you just add the exponents. Slide rules worked like that. <bookmark mark='f'/> And doubling is only "
+            "a shift, with sometimes an exclusive-or. Hardware loves it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             vo.wait_until("b")
@@ -144,14 +162,13 @@ class Fields(WatchScene):
                   r" = 16$ primitive", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(bars, DOWN, buff=0.6).to_edge(LEFT, buff=0.8)
         with self.voiceover(
-            "Why that polynomial? <bookmark mark='a'/> There are two hundred and fifty-six polynomials of degree "
-            "eight over the bits. Thirty of them cannot be factored, and any of those thirty builds a field of two "
-            "hundred and fifty-six elements; in fact they all build the same field, labelled differently. <bookmark "
-            "mark='b'/> Sixteen are primitive as well: the powers of x run through every nonzero byte. QR codes use "
-            "one of those. <bookmark mark='c'/> AES, in Part 29, uses an irreducible polynomial that is not "
-            "primitive, so its tables are built from the powers of x plus one instead. <bookmark mark='d'/> We "
-            "checked all of them by brute force; Gauss's counting formula predicts the thirty, and Euler's totient "
-            "predicts the sixteen."
+            
+            "Why that polynomial? <bookmark mark='a'/> There are two hundred and fifty-six to choose from, and "
+            "thirty of them can't be factored. Any of those gives you the same field, with the names shuffled. "
+            "<bookmark mark='b'/> For sixteen of them, doubling also runs through every byte. QR codes use one of "
+            "those. <bookmark mark='c'/> AES, the cipher in the next film, chose one where it doesn't. There you "
+            "multiply by three instead. <bookmark mark='d'/> We checked every one by brute force, and the old "
+            "counting formulas agree."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bars[0]))
             vo.wait_until("a")

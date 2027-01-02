@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table)
 
@@ -11,10 +12,27 @@ from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ladder()
         self.mipstar()
         self.practice()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "The police question two witnesses in separate rooms. Together, they could patch up their story as "
+            "they went along. <bookmark mark='a'/> Apart, one slip gives them away. So two liars are easier to "
+            "catch than one. <bookmark mark='b'/> Now suppose the two share something odd from quantum physics, "
+            "and it ties their answers together. <bookmark mark='c'/> They still can't talk. How much could you "
+            "get them to prove?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.4),B.pic("separator",2.4) if 0 else pix.box("","#9CA3AF",10,w=0.25,h=2.8),D.person(2.4),buff=0.9), r"two witnesses, two rooms"),
+                B.Panel(picture("speech vs speech"), r"one slip gives them away"),
+                B.Panel(picture("person + qubit + person"), r"tied together by physics"),
+                B.Panel(picture("clipboard > ?"), r"how much can they prove?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ MIP* = RE \ and proofs in practice", r"What can a verifier check, \ and how cheaply?", lit=(1988, 2020), extra=((1991, r"MIP = NEXP"), (2016, r"Groth16"), (2020, r"MIP* = RE")), part=PART, said="Chapter fifteen. The frontier: MIP star equals RE, and proofs in practice.")
@@ -49,7 +67,15 @@ class Frontier(WatchScene):
         note = label(r"RE: \ everything a program can \textbf{confirm}, \ including ``this program halts'' "
                      r"\ (Part 25)", font_size=21, color=NO).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "These proof models give a chain of class inclusions; not every adjacent inclusion is known to be strict. <bookmark mark='a'/> Ordinary polynomial-time witness verification gives NP. <bookmark mark='b'/> Polynomial-round randomized interaction with one unbounded prover gives IP, equal to PSPACE. <bookmark mark='c'/> Multiple classical provers who cannot communicate during the protocol give MIP, equal to NEXP. Their strategies can be agreed beforehand. <bookmark mark='d'/> Entangled provers change the class dramatically. The MIP-star theorem, first announced in 2020, gives equality with the recursively enumerable languages. <bookmark mark='e'/> A classical polynomial-time verifier can check an appropriate interaction encoding halting, while the provers may need unbounded finite-dimensional resources. This does not give a uniform algorithm deciding halting; the theorem’s completeness and soundness quantifiers remain essential."
+            
+            "Here's the ladder, from one witness to two. <bookmark mark='a'/> A written proof gives you NP. "
+            "<bookmark mark='b'/> A conversation with one prover gives you everything that polynomial memory can "
+            "do. <bookmark mark='c'/> Two provers who can't talk to each other give you much more, a class called "
+            "NEXP. They may agree on a plan beforehand. <bookmark mark='d'/> Now let them share quantum "
+            "entanglement. In 2020 came the astonishing answer: you can check anything a computer could ever "
+            "confirm. <bookmark mark='e'/> That includes the claim that some program halts. It doesn't mean we "
+            "can decide whether programs halt. If it never does, no prover may be able to convince you of "
+            "anything."
         ) as vo:
             self.play(FadeIn(head))
             for i, mk in enumerate("abcd"):
@@ -69,7 +95,15 @@ class Frontier(WatchScene):
                  say="Two provers who share quantum entanglement but can't communicate. How much can a verifier check?",
                  reveal="Everything recursively enumerable, the halting problem included: MIP star equals RE.")
         with self.voiceover(
-            "The result has consequences for mathematical models of quantum correlations. <bookmark mark='a'/> The verifier asks separated provers questions and tests their answer correlations. The permitted entanglement helps honest strategies but also enlarges the cheating strategies covered by soundness. <bookmark mark='b'/> The tensor-product model allows finite-dimensional entangled resources without a computable uniform dimension bound sufficient for all instances. <bookmark mark='c'/> Recursive compression links games checking games to computations of unbounded duration. We describe this architecture without reproducing the full proof. <bookmark mark='d'/> The theorem separates the closure of finite-dimensional tensor-product correlations from the commuting-operator correlation model, yielding a negative answer to the relevant Tsirelson problem. <bookmark mark='e'/> Through known equivalences it also refutes Connes’ embedding conjecture. <bookmark mark='f'/>"
+            
+            "And then it spilled over into physics. <bookmark mark='a'/> You question two players who can't talk, "
+            "and watch how well their answers match. Entanglement helps the honest ones, and the cheats as well. "
+            "<bookmark mark='b'/> How much of it might they need? There's no limit you can work out in advance. "
+            "<bookmark mark='c'/> The trick is a game that checks another, longer game, which checks another, and "
+            "so on. We're only giving you the outline. <bookmark mark='d'/> Physicists have two ways of "
+            "describing separate systems, and everyone wondered whether they always agree. They don't. <bookmark "
+            "mark='e'/> And that also answers a famous question in pure mathematics, which Alain Connes had "
+            "raised in 1976. <bookmark mark='f'/>"
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.then(B.pair(pix.box("proof", "#F6C453", 56)), B.pair(D.moon(0.9))), r"a proof idea that reached physics"),
@@ -110,7 +144,17 @@ class Frontier(WatchScene):
                   color=NO),
         ).arrange(DOWN, buff=0.2).next_to(boxes, DOWN, buff=0.45)
         with self.voiceover(
-            "Practical proof systems combine several ingredients with distinct security assumptions. <bookmark mark='a'/> Arithmetize a specified bounded computation into field constraints. Some systems use sum-check or related interactive oracle proofs to reduce verification work. <bookmark mark='b'/> Commitments bind the prover to the relevant polynomials or oracles; the commitment scheme determines important assumptions and costs. <bookmark mark='c'/> Fiat–Shamir removes interaction only for suitable protocols under an appropriate analysis, often in a random-oracle model. A fixed real hash is an instantiation rather than an unconditional theorem. <bookmark mark='d'/> Groth16 has constant-size proofs in group elements under its algebraic assumptions and structured setup. Transparent systems use different assumptions and typically different proof-size trade-offs. <bookmark mark='e'/> Validity rollups can aggregate transaction verification into such arguments; optimistic rollups follow a different dispute-based mechanism. <bookmark mark='f'/> A zkVM proves a bounded execution according to an encoded machine and constraints. Zero knowledge is an additional property and must not be inferred from succinctness alone. <bookmark mark='g'/> Proof size and verifier work depend on the system, security parameters and public input. Prover overhead can be substantial."
+            
+            "Today you can send a short proof that a long computation was done right. Here's the recipe. "
+            "<bookmark mark='a'/> Turn the computation into equations between numbers. Sum-check often helps with "
+            "that. <bookmark mark='b'/> Seal the big tables, so that nobody can change them later. How you seal "
+            "them decides what you have to trust. <bookmark mark='c'/> Let a hash ask the questions, so that no "
+            "conversation is needed. That's safe for suitable systems, under assumptions. <bookmark mark='d'/> "
+            "One popular system, Groth16, makes proofs just three numbers long, but it needs a trusted setup. "
+            "Others don't, and their proofs are longer. <bookmark mark='e'/> Some blockchains use this to check "
+            "thousands of payments at once. <bookmark mark='f'/> Others prove that a whole program ran correctly. "
+            "Short doesn't mean secret, though. That's an extra. <bookmark mark='g'/> And making the proof is "
+            "still slow."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -124,7 +168,15 @@ class Frontier(WatchScene):
 
     def open_(self):
         with self.voiceover(
-            "Here are the broader questions behind the examples. <bookmark mark='a'/> Does randomness increase the power of polynomial-time computation, and what new hardness results would derandomization imply? <bookmark mark='b'/> What is the status of the precise near-satisfiable Unique Games promise? <bookmark mark='c'/> How do the stated variants of SETH, 3SUM and APSP relate through fine-grained reductions? We do not assert an equivalence between them. <bookmark mark='d'/> Over a suitable field, such as characteristic zero, does the permanent require superpolynomial arithmetic circuits? Characteristic two is different because signs vanish and permanent equals determinant. <bookmark mark='e'/> Can useful average-case cryptographic hardness be derived from standard worst-case assumptions through suitable reductions? The reduction model matters. <bookmark mark='f'/> How do exact local-test soundness bounds behave as the dimension grows? Our exhaustive four-bit BLR computation settles only that finite domain. <bookmark mark='g'/> The research exercise starts with complete finite witnesses, then asks which general patterns can actually be proved."
+            
+            "Here's what nobody knows yet. <bookmark mark='a'/> Does luck ever truly help a fast program? Most "
+            "people think it doesn't. <bookmark mark='b'/> Are those clock puzzles as hard as we suspect? "
+            "<bookmark mark='c'/> Do the three guesses about speed hang together? <bookmark mark='d'/> Is the "
+            "permanent really harder than the determinant, for circuits that add and multiply? <bookmark "
+            "mark='e'/> Can we build secrets on problems that are hard only in the worst case? <bookmark "
+            "mark='f'/> When a three-glance test passes, exactly how much does it tell you about large tables? "
+            "We've only settled the smallest ones. <bookmark mark='g'/> That last one is your research problem. "
+            "Start from complete small cases, and see which pattern you can prove."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open problems", HEAD),

@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (DATA, HEAD, LAM, NO, PART, YES, fit_right, flow_box, grid_table, load)
 
@@ -9,10 +13,28 @@ from videos.cs.cs29.common import (DATA, HEAD, LAM, NO, PART, YES, fit_right, fl
 class Hashes(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.birthday()
         self.breaks()
         self.chain()
         self.sponge()
+
+    def way_in(self):
+        with self.voiceover(
+            "How many people do you need in a room before two of them probably share a birthday? Most people say: "
+            "a hundred, or more. It's twenty-three. <bookmark mark='a'/> You aren't looking for somebody with "
+            "your birthday. Any pair will do, and twenty-three people make two hundred and fifty-three pairs. "
+            "<bookmark mark='b'/> Computers give every file a kind of birthday, a short number worked out from "
+            "what's inside. <bookmark mark='c'/> How many files before two of them match? And what could a crook "
+            "do with a pair?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(23,"#5AC8FA",h=0.62,cols=8),D.cake(1.7) if hasattr(D,"cake") else B.pic("calendar",1.9),buff=0.7), r"twenty-three is enough"),
+                B.Panel(B.row(pix.ring(9,1.6,chords=[(i,j) for i in range(9) for j in range(i)]),B.say_("253","#FFD166",150),buff=0.9), r"so many pairs"),
+                B.Panel(B.row(picture("folder").scale_to_fit_height(2.3),B.arrow(),pix.cells(('9', 'f', '2', 'c'),color="#4ADE80",lit=(),hue="#FF7A7A",side=1.0,size=56),buff=0.5), r"a birthday for every file"),
+                B.Panel(picture("folder = folder"), r"when do two match?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Hash functions", r"Can a short fingerprint stand for any file?", lit=(1989, 2004, 2017), extra=((1989, r"Merkle and Damg\aa rd"),
@@ -49,15 +71,15 @@ class Hashes(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "A hash function squeezes any input to a short fixed-length output: SHA-256 gives two hundred and "
-            "fifty-six bits. <bookmark mark='a'/> The central property is collision resistance: nobody can find two "
-            "different inputs with the same hash. Since there are infinitely many inputs, collisions exist; they "
-            "must just be impossible to find. <bookmark mark='b'/> There is always a generic attack: hash random "
-            "inputs until two outputs match. By Part 17's birthday paradox, that takes about the square root of the "
-            "number of possible outputs: two to the n over two. <bookmark mark='c'/> We cut SHA-256 down to sixteen, "
-            "twenty, up to thirty-two bits and searched for collisions. The averages sit on the prediction. "
-            "<bookmark mark='d'/> So a two-hundred-and-fifty-six-bit hash offers a hundred and twenty-eight bits of "
-            "security against collisions, matching AES-128."
+            
+            "A hash function turns any file into a short number. For SHA-256 that's two hundred and fifty-six "
+            "bits. <bookmark mark='a'/> What we want is that nobody can find two files with the same one. There "
+            "must be some, because there are more files than numbers. They just have to be impossible to find. "
+            "<bookmark mark='b'/> The birthday trick always works: hash things at random until two match. That "
+            "takes about the square root of the number of possible answers. <bookmark mark='c'/> We cut SHA-256 "
+            "short, to sixteen bits, then twenty, up to thirty-two, and went looking. The averages land right on "
+            "the prediction. <bookmark mark='d'/> So with two hundred and fifty-six bits, a match costs two to "
+            "the hundred and twenty-eight. Nobody can pay that."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")
@@ -95,16 +117,15 @@ class Hashes(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Real hash functions have broken, and it took years each time to stop using them. <bookmark mark='a'/> "
-            "MD5, from 1992, has a hundred-and-twenty-eight-bit output, so the birthday attack needs two to the "
-            "sixty-four. In 2004 Wang Xiaoyun and her colleagues found collisions using its internal structure; "
-            "today a laptop finds one in seconds. <bookmark mark='b'/> In 2008 researchers used MD5 collisions to "
-            "create a rogue certificate authority, and in 2012 the Flame malware used the same idea to forge a "
-            "Microsoft code-signing certificate. <bookmark mark='c'/> SHA-1 fell in 2017: two different PDF files "
-            "with the same hash, after two to the sixty-three operations. By 2020, any two chosen documents could "
-            "be made to collide for about forty-five thousand dollars of computing. <bookmark mark='d'/> No attack "
-            "is known on SHA-256 or SHA-3. But the lesson is agility: build systems that can change their hash "
-            "function before it breaks, not after."
+            
+            "It has gone wrong, more than once. <bookmark mark='a'/> MD5 came out in 1992. In 2004 Wang Xiaoyun "
+            "and her colleagues found two inputs that match, by using the way it's built. Today a laptop needs "
+            "seconds. <bookmark mark='b'/> In 2008 researchers used that to make a fake authority that could "
+            "vouch for any website. In 2012 a piece of spy software called Flame used it to pass as an update "
+            "from Microsoft. <bookmark mark='c'/> SHA-1 fell in 2017, with two different PDFs that had the same "
+            "hash. By 2020 you could do it to any two documents for about forty-five thousand dollars. <bookmark "
+            "mark='d'/> Nobody has managed it with SHA-256 or SHA-3. But each time, it took years to get the old "
+            "one out of use. So build things so that you can change the hash before you have to."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, ln in zip("abcd", lines):
@@ -144,15 +165,15 @@ class Hashes(WatchScene):
                   r"use HMAC, \ never $H(k \,\|\, m)$", font_size=21, color=YES),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "How are hashes like SHA-256 built? <bookmark mark='a'/> Ralph Merkle and Ivan Damgård showed in 1989 "
-            "how to hash any length with a compression function f that takes a fixed-size state and one block. "
-            "Chain it: pad the message with its length, feed the blocks through f one by one, and output the final "
-            "state. If f resists collisions, so does the chain. <bookmark mark='b'/> But the output is the chain's "
-            "whole state, so anyone holding a hash can keep going. <bookmark mark='c'/> Suppose a server "
-            "authenticates requests with the hash of a secret key followed by the message. We see a request and its "
-            "tag. Without knowing the secret, we append the padding the server would have added, then role equals "
-            "admin, and continue the chain from the tag. <bookmark mark='d'/> The server accepts our forged tag. "
-            "This broke Flickr's API in 2009, and it is exactly why HMAC exists."
+            
+            "How do you hash a file of any length? <bookmark mark='a'/> Ralph Merkle and Ivan Damgård showed it "
+            "in 1989. Take a small function that squeezes two things into one. Feed it the file piece by piece, "
+            "each time together with the last result. If the small one resists collisions, so does the whole "
+            "chain. <bookmark mark='b'/> But there's a trap. The answer is everything the machine remembers. So "
+            "anybody who has the answer can carry on from there. <bookmark mark='c'/> Suppose a server signs a "
+            "request by hashing a secret followed by the message. We see one request and its tag. We don't know "
+            "the secret. But we can add: role equals admin, and keep going. <bookmark mark='d'/> The server "
+            "accepts it. In 2009 that worked on Flickr, and it's the reason HMAC hashes twice."
         ) as vo:
             self.play(FadeIn(head), FadeIn(fs), FadeIn(iv), FadeIn(out), FadeIn(blocks), FadeIn(wires))
             vo.wait_until("a")
@@ -200,16 +221,15 @@ class Hashes(WatchScene):
                   rf"its {h['hashlib_us']:.2f})", font_size=21, color=YES),
         ).arrange(DOWN, buff=0.17).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "When SHA-1 began to crack, the US standards institute ran another open contest, and in 2012 chose "
-            "Keccak, by Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche, as SHA-3. It is built "
-            "differently. <bookmark mark='a'/> The state is sixteen hundred bits, scrambled by one fixed "
-            "permutation f. <bookmark mark='b'/> The state is split into a rate and a capacity. To absorb the "
-            "message, XOR each block into the rate part and apply f. To squeeze out the hash, read the rate part, "
-            "apply f, and read again, as much as you need. <bookmark mark='c'/> The capacity part is never output "
-            "and never directly touched by the message. That hidden half is the security: an attacker cannot "
-            "continue the computation from an output, so length extension is impossible. <bookmark mark='d'/> Our "
-            "SHA-3, like our SHA-256, matches Python's library on every test. Ours is pure Python, the library's is "
-            "optimised C, which is the difference in speed."
+            
+            "After that the Americans held an open contest for a new design. The winner, in 2012, was Keccak, now "
+            "called SHA-3, and it works like a sponge. <bookmark mark='a'/> It has sixteen hundred bits of "
+            "memory, and one fixed way of stirring them. <bookmark mark='b'/> Part of the memory faces the "
+            "outside. Soak up a piece of the file there, and stir. Soak up the next, and stir. Then squeeze: read "
+            "that part, stir, and read again, for as long as you like. <bookmark mark='c'/> The rest stays "
+            "hidden. It never touches the file and never comes out. So nobody can carry on from the answer, "
+            "because they don't have all of it. <bookmark mark='d'/> Ours agrees with Python's own version on "
+            "every test. It's just much slower."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cols[0]), FadeIn(rl), FadeIn(cl))
             vo.wait_until("a")

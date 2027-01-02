@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono)
 
@@ -13,10 +14,27 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Factoring(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rho()
         self.race()
         self.sieve()
         self.records()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two numbers multiplied together make eight thousand and fifty-one. Which two? Go on, take your time. "
+            "<bookmark mark='a'/> You could be at it for a while. <bookmark mark='b'/> Now I'll tell you: "
+            "eighty-three and ninety-seven. You can check that on the back of an envelope. <bookmark mark='c'/> "
+            "Going one way is a minute's work, and going back is a hunt. And with numbers of six hundred digits? "
+            "A lot of money rides on how hard that hunt is."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.say_(r"$? \times {?} = 8051$","#FFD166",140), r"which two numbers?"),
+                B.Panel(picture("person + hourglass"), r"this may take a while"),
+                B.Panel(B.say_(r"$83 \times 97 = 8051$","#4ADE80",140), r"easy to check"),
+                B.Panel(picture("magnifier + note_bill"), r"money rides on this hunt"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Factoring", r"How hard is it to split $n$ into $p$ and $q$?", lit=(1975, 1981, 1990), extra=((1975, r"Pollard's rho"), (1981, r"Pomerance: \ quadratic sieve"),
@@ -56,15 +74,17 @@ class Factoring(WatchScene):
         notes.move_to([-1.6 + notes.width / 2, 0.3, 0])
         fit_right(notes)
         with self.voiceover(
-            "The simplest fast factoring method is John Pollard's, from 1975. <bookmark mark='a'/> Pick a starting "
-            "number and iterate: square it, add one, reduce modulo n. The values look random. <bookmark mark='b'/> Now "
-            "imagine reducing them, also, modulo the factor p we are looking for, one thousand and nine. There are only "
-            "p possible values, so by the birthday paradox they start repeating after about the square root of p "
-            "steps. <bookmark mark='c'/> Here, after a tail of seven values, the sequence falls into a cycle of "
-            "fourteen. Drawn out, it has the shape of the Greek letter rho. <bookmark mark='d'/> We cannot see the "
-            "values mod p, but we don't need to. A repeat mod p means p divides the difference of two values, so the "
-            "gcd of that difference with n is p. <bookmark mark='e'/> And it is: one thousand and nine. <bookmark "
-            "mark='f'/> Part 17's tortoise-and-hare trick detects the cycle without storing the sequence."
+            
+            "Here's a lovely way to hunt, from John Pollard in 1975. <bookmark mark='a'/> Pick a number. Square "
+            "it, add one, and wrap it round the clock. Do that over and over. It looks random. <bookmark "
+            "mark='b'/> Somewhere in there hides the prime we want, one thousand and nine. Imagine watching the "
+            "same numbers on a clock of that size. There are only so many hours on it, so, like birthdays, they "
+            "soon repeat. <bookmark mark='c'/> Here they run along for seven steps and then go round a loop of "
+            "fourteen. Draw it, and it looks like the Greek letter rho. <bookmark mark='d'/> We can't see that "
+            "small clock. But when two numbers land on the same hour, their difference is a multiple of the "
+            "prime. Euclid can pull that out. <bookmark mark='e'/> And there it is: one thousand and nine. "
+            "<bookmark mark='f'/> You don't even have to write the numbers down. Send a tortoise and a hare round "
+            "the loop, and wait until they meet."
         ) as vo:
             self.play(FadeIn(head), FadeIn(notes[0]))
             vo.wait_until("b")
@@ -121,14 +141,13 @@ class Factoring(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "How does rho scale? We factored products of two equal-sized primes, from ten digits to thirty-four. "
-            "<bookmark mark='a'/> Rho needs about the square root of the smaller prime, the fourth root of n, so its "
-            "time grows exponentially in the number of digits: a straight line on this logarithmic scale. <bookmark "
-            "mark='b'/> The quadratic sieve, which we build next, grows more slowly than any exponential: "
-            "sub-exponentially. <bookmark mark='c'/> In our Python, at these small sizes, the two are close: at "
-            "thirty-four digits rho took forty-three seconds and the sieve eighty-seven. <bookmark mark='d'/> But the "
-            "sieve's curve bends. Past about forty digits it wins, and the gap then grows without limit. For RSA-sized "
-            "numbers, only the sieves matter."
+            
+            "How far does that get you? We tried numbers from ten digits to thirty-four. <bookmark mark='a'/> For "
+            "every few digits more, rho takes several times as long. On this kind of chart that's a straight line "
+            "going up. <bookmark mark='b'/> The other method, called the quadratic sieve, comes next. Its line "
+            "bends over. <bookmark mark='c'/> At these sizes they're close. At thirty-four digits rho took "
+            "forty-three seconds, and our sieve took eighty-seven. <bookmark mark='d'/> Past about forty digits "
+            "the sieve wins, and after that it's never close again. For real keys, nothing but sieves will do."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl))
             vo.wait_until("a")
@@ -157,17 +176,18 @@ class Factoring(WatchScene):
                 g.add(Line([x, 0, 0], [x, 0.35 + 0.23 * k, 0], stroke_width=16, color=YES if k in (1, 4) else GREY_D))
             return g
         with self.voiceover(
-            "The sieve rests on an old idea of Fermat's, sharpened by Carl Pomerance in 1981. <bookmark mark='a'/> If "
-            "you can find x and y whose squares agree modulo n, but which are not equal or opposite, then n divides "
-            "x minus y times x plus y, and a gcd splits it. <bookmark mark='b'/> To build such squares, take x just "
-            "above the square root of n, so that x squared minus n is fairly small, and keep only the x for which it "
-            "is smooth: a product of small primes. <bookmark mark='c'/> Here is one from our run: a twelve-digit value "
-            "that factors entirely into primes below thirteen hundred. <bookmark mark='d'/> Finding them is a sieve, "
-            "like Eratosthenes': for each small prime, mark the positions it divides, rather than testing each value. "
-            "<bookmark mark='e'/> Write each smooth value's exponents mod two as a vector. A set of vectors summing to "
-            "zero, which Gaussian elimination over the two-element field finds, multiplies to a perfect square on both "
-            "sides. <bookmark mark='f'/> For our twenty-digit number: a hundred and sixteen small primes, a hundred and "
-            "twenty-seven relations, a combination of forty-six of them, and the factor."
+            
+            "The sieve starts from an old idea of Fermat's, which Carl Pomerance sharpened in 1981. <bookmark "
+            "mark='a'/> Find two squares that land on the same hour of our clock. Then n divides x minus y times "
+            "x plus y, and with some luck each bracket holds one of the primes. Euclid pulls it out. <bookmark "
+            "mark='b'/> How do you find such squares? Look just above the square root of n. There x squared minus "
+            "n is fairly small. Keep the ones that fall apart into small primes. <bookmark mark='c'/> Here's one "
+            "from our run: twelve digits, and all its primes are below thirteen hundred. <bookmark mark='d'/> You "
+            "don't test them one by one. You strike out multiples, the way you find primes at school. <bookmark "
+            "mark='e'/> Now choose some of them that multiply to a square. For that, every prime has to turn up "
+            "an even number of times, so it's a puzzle of noughts and ones. <bookmark mark='f'/> For our "
+            "twenty-digit number we used a hundred and sixteen small primes and found a hundred and twenty-seven "
+            "good values. Forty-six of them together gave us the factor."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(pix.math(r"x^2 - y^2", DATA, 130), label("=", font_size=110), pix.math(r"(x - y)(x + y)", HEAD, 130), buff=0.4), r"Fermat's idea, sharpened in 1981", HEAD),
@@ -206,16 +226,15 @@ class Factoring(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "The fastest known method is the number field sieve, from the early nineteen-nineties, which takes the "
-            "same idea into algebraic number fields. <bookmark mark='a'/> Its running time grows like the exponential "
-            "of the cube root of the number of digits, roughly. <bookmark mark='b'/> Public records track it: a "
-            "hundred digits in 1991; RSA-155, a five-hundred-and-twelve-bit key, in 1999; RSA-250, eight hundred and "
-            "twenty-nine bits, in 2020, at a cost of about two thousand seven hundred core-years. <bookmark mark='c'/> "
-            "A two-thousand-and-forty-eight-bit key, six hundred and seventeen digits, is far beyond this line, and is "
-            "rated at about a hundred and twelve bits of security. <bookmark mark='d'/> But the curve is "
-            "sub-exponential, so key sizes must grow quickly for more security: three thousand and seventy-two bits for "
-            "a hundred and twenty-eight, fifteen thousand for two hundred and fifty-six. Elliptic curves, chapter "
-            "nine, do much better."
+            
+            "The fastest method we know, the number field sieve, came in the early nineties. <bookmark mark='a'/> "
+            "Its line bends even more. <bookmark mark='b'/> You can follow it in the records. In 1991 it was a "
+            "hundred digits. In 1999 a key of five hundred and twelve bits fell. In 2020 it was eight hundred and "
+            "twenty-nine bits, and that took as much work as one processor core does in two thousand seven "
+            "hundred years. <bookmark mark='c'/> The keys on the web have at least two thousand and forty-eight "
+            "bits, and that's far beyond this line. <bookmark mark='d'/> But because the line bends, each bit of "
+            "extra safety costs you more and more. For the strongest level you'd need fifteen thousand bits. "
+            "Curves do it with far fewer."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yl), FadeIn(notes[0]))
             vo.wait_until("b")

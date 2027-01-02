@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, load,
                                    mono, words)
@@ -14,9 +15,25 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Mst(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.properties()
         self.kruskal()
         self.algorithms()
+
+    def way_in(self):
+        with self.voiceover(
+            "In the nineteen twenties, the villages of Moravia were waiting for electricity. <bookmark mark='a'/> "
+            "Wire is expensive, so nobody wants a loop that isn't needed. But every village has to be connected. "
+            "<bookmark mark='b'/> The puzzle reached a young mathematician, Otakar Borůvka. <bookmark mark='c'/> "
+            "There are more possible networks than anyone could ever check. Which one uses the least wire?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house*6"), r"villages without electricity"),
+                B.Panel(picture("pylon > house"), r"every metre of wire costs money"),
+                B.Panel(picture("p1 > light_bulb"), r"a mathematician is asked"),
+                B.Panel(pix.graph({'s': (-3.0, 0), 'a': (-1.0, 1.1), 'b': (-1.0, -1.1), 'c': (1.0, 1.1), 'd': (1.0, -1.1), 't': (3.0, 0)}, ['sa', 'ab', 'ac', 'cd', 'ct'], r=0.3, names={k: '' for k in 'sabcdt'}, ), r"which network uses least wire?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Minimum spanning trees", r"What is the cheapest way to connect everything?", lit=(1926,), extra=((1926, r"Bor\r{u}vka: \ the Moravian grid"),
@@ -126,16 +143,15 @@ class Mst(WatchScene):
         def net(lit=(), hot=(), hue=None, names=None, directed=False):
             return pix.graph(AT, ED, lit=lit, hot=hot, hue=hue or YES, directed=directed, r=0.36, names=names or {k: "" for k in AT})
         with self.voiceover(
-            "Three classic methods schedule safe edges differently. <bookmark mark='a'/> Kruskal sorts "
-            "edges and uses union-find, taking order E log E for this implementation. <bookmark "
-            "mark='b'/> Prim grows one tree using a heap; Jarník described an earlier version. The "
-            "binary-heap bound differs from a Fibonacci-heap implementation. <bookmark mark='c'/> Boruvka"
-            " lets each remaining component choose a lightest outgoing edge, with a consistent tie rule. "
-            "On a connected graph the number of components at least halves per round. <bookmark "
-            "mark='d'/> Karger, Klein and Tarjan's randomized algorithm achieves expected linear time in "
-            "the comparison model; it is a theorem cited here, not the code we just timed. <bookmark "
-            "mark='e'/> Boruvka's simultaneous choices also motivate parallel and distributed algorithms,"
-            " whose communication costs require their own analysis."
+            
+            "Three classic methods all use this fact, and differ only in the order. <bookmark mark='a'/> Kruskal "
+            "sorts the edges and takes the lightest that doesn't close a loop. Sorting is most of the work. "
+            "<bookmark mark='b'/> Prim starts in one place and lets a single tree grow. Jarník had described it "
+            "earlier. <bookmark mark='c'/> Borůvka lets every village choose its own cheapest wire, all at once. "
+            "Then the joined-up villages choose together. Each round at least halves the number of groups. "
+            "<bookmark mark='d'/> There's even a method that flips coins and takes time in proportion to the "
+            "number of edges, on average. We haven't built that one. <bookmark mark='e'/> And since everyone "
+            "chooses at once, Borůvka's idea of 1926 suits computers with many processors."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(net(hot=("ab", "ac", "bd", "de", "df"), hue=YES), r"which safe edge next?", HEAD),

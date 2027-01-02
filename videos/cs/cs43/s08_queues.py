@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, module_box, tag_box
 
@@ -11,11 +15,27 @@ def msg_square(color=DATA, side=0.38):
 class Queues(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.decouple()
         self.visibility()
         self.dead_letters()
         self.pubsub()
         self.partitions()
+
+    def way_in(self):
+        with self.voiceover(
+            "The courier rings, and you're in the shower. Once, that meant another try tomorrow. <bookmark "
+            "mark='a'/> Now there's a locker on the corner. The courier puts the parcel in and drives off. You "
+            "fetch it when it suits you. <bookmark mark='b'/> Neither of you has to wait. <bookmark mark='c'/> "
+            "But what if nobody ever comes for a parcel? What if two of you turn up for the same one?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("van > door > ?"), r"nobody answers the door"),
+                B.Panel(B.row(picture('van').scale_to_fit_height(2.0), B.arrow(), VGroup(*[pix.box('', c, 40, w=1.0, h=0.8) for c in ('#5AC8FA', '#5AC8FA', '#FFD166', '#5AC8FA', '#5AC8FA', '#5AC8FA')]).arrange_in_grid(2, 3, buff=0.1), B.arrow(), D.person(2.1, '#4CD98A'), buff=0.5), r"leave it in a locker"),
+                B.Panel(picture("van + clock + person"), r"nobody waits for anybody"),
+                B.Panel(picture("p2 > parcel"), r"two people, one parcel"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Queues and pub/sub", r"How do services talk without waiting for each other?", lit=(2003, 2011), extra=((2003, r"Hohpe and Woolf: \ integration patterns"),
@@ -43,13 +63,13 @@ class Queues(WatchScene):
         products.arrange(RIGHT, buff=0.4).move_to([0, -2.4, 0])
         msgs = [msg_square().move_to(prod) for _ in range(5)]
         with self.voiceover(
-            "Every call so far has been a conversation: the caller waits while the callee works, and if the callee "
-            "is down, the call fails. <bookmark mark='a'/> A message queue puts a buffer between them. The producer "
-            "hands its message to the queue and moves on, even while the consumer is in the middle of a deploy. "
-            "<bookmark mark='b'/> When the consumer comes back, the messages are waiting, and it works through them "
-            "at its own pace. Producer and consumer are decoupled in time, and in rate. <bookmark mark='c'/> This "
-            "is the idea behind Amazon's Simple Queue Service, RabbitMQ, Apache Kafka and Google's Cloud Pub/Sub, "
-            "and Gregor Hohpe and Bobby Woolf catalogued its patterns in 2003."
+            
+            "So far every call has been a conversation: the caller waits, and if the other side is down, the call "
+            "fails. <bookmark mark='a'/> A message queue goes in between. The producer hands over its message and "
+            "moves on, even if the consumer is in the middle of a deploy. <bookmark mark='b'/> When the consumer "
+            "is back, the messages are waiting, and it works through them at its own pace. <bookmark mark='c'/> "
+            "Amazon's Simple Queue Service, RabbitMQ, Apache Kafka and Google's Cloud Pub/Sub are all built on "
+            "this, and Gregor Hohpe and Bobby Woolf catalogued its patterns in 2003."
         ) as vo:
             self.play(FadeIn(head), FadeIn(prod), FadeIn(cons), FadeIn(slots), FadeIn(qlabel), GrowArrow(a1),
                       GrowArrow(a2))
@@ -298,14 +318,14 @@ class Queues(WatchScene):
                                                                                                buff=0.04)
                             for p in range(3)])
         with self.voiceover(
-            "What about order? One queue with many workers cannot promise it: two workers race, and a slow one "
-            "finishes last. <bookmark mark='a'/> Kafka's answer, from LinkedIn in 2011, is a partitioned log. "
-            "Each message carries a key, a customer, say, and a hash of the key picks one of the partitions, so "
-            "every message for the same key lands in the same partition, in order. <bookmark mark='b'/> Order holds "
-            "within a partition and not across them, and order per customer is usually the order that matters. "
-            "<bookmark mark='c'/> A consumer group divides the partitions among its members, and each "
-            "consumer commits an offset: how far it has read. After a crash it resumes from its offset. The log "
-            "can be replayed, which is where Part 46 begins."
+            
+            "What about order? With many workers on one queue, two of them race, and a slow one finishes last. "
+            "<bookmark mark='a'/> Kafka, from LinkedIn in 2011, answers with a partitioned log. Each message has "
+            "a key, a customer perhaps, and a hash of the key picks the partition. So everything about one "
+            "customer lands in the same place, in order. <bookmark mark='b'/> There's no order between "
+            "partitions, but order for each customer is usually what you need. <bookmark mark='c'/> A group of "
+            "consumers shares out the partitions, and each one writes down its offset, how far it has read. After "
+            "a crash, it starts again from there. You can even replay the log, which is where Part 46 begins."
         ) as vo:
             self.play(FadeIn(head), FadeIn(hashbox), FadeIn(src), *[FadeIn(r) for r in cells], FadeIn(plabels),
                       FadeIn(offs), FadeIn(ill))

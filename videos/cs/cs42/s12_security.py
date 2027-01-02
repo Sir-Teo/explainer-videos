@@ -2,6 +2,9 @@ from __future__ import annotations
 
 from urllib.parse import urlsplit
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load,
                                    module_box, mono, tag_box)
@@ -27,12 +30,28 @@ def _origin(url):
 class Security(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.origins()
         self.cors()
         self.xss()
         self.csp()
         self.csrf()
         self.isolation()
+
+    def way_in(self):
+        with self.voiceover(
+            "A plumber, a piano teacher and somebody you've never met are all in your house. <bookmark mark='a'/> "
+            "You're happy for each of them to work in one room. <bookmark mark='b'/> You wouldn't let any of them "
+            "read your post. <bookmark mark='c'/> Every website you open is a stranger like that, running its own "
+            "code on your computer, next to the tab with your bank in it. Who keeps the doors shut?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p3 > house"), r"three strangers in the house"),
+                B.Panel(B.row(*[B.row(B.door(1.8), D.person(1.7, c), buff=0.2) for c in ('#5AC8FA', '#FFD166', '#B79CFF')], buff=0.9), r"one room each"),
+                B.Panel(picture("!envelope"), r"nobody reads your post"),
+                B.Panel(picture("browser + bank_building"), r"a stranger, next to your bank"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"The security model", r"How can one program safely run code from strangers?", lit=(1995, 2017, 2018), extra=((1995, r"JavaScript; \ the same-origin policy"),
@@ -124,13 +143,14 @@ class Security(WatchScene):
                               r"guards reading, \ not sending: \ a simple request reaches the server either way",
                               12.6, font_size=19, color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Reading across origins needs the server to opt in. <bookmark mark='a'/> The browser sends the request, "
-            "but when the response returns, it looks for a header naming the page's origin. Without one, the script "
-            "never sees it. <bookmark mark='b'/> Here are six requests from a shop's page, decided by our model of the"
-            " rules. A plain GET is always sent, but readable only if the server allows us. <bookmark mark='c'/> A PUT"
-            " or a custom header could do things an old server never expected, so the browser first asks permission "
-            "with a preflight, and if refused, never sends the request. And a request with cookies must be allowed by "
-            "name, not by a wildcard."
+            
+            "To read from another origin, you need that server's permission. <bookmark mark='a'/> The browser "
+            "sends the request, and when the answer comes back, it looks for a header that names your page's "
+            "origin. If there isn't one, your script never sees the answer. <bookmark mark='b'/> Here are six "
+            "requests from a shop's page. A plain GET always goes out, but it can be read only if the server "
+            "allows us. <bookmark mark='c'/> A PUT, or a header of your own, could do things an old server never "
+            "expected. So the browser asks first, with a preflight, and if the answer is no, it never sends the "
+            "request. And when cookies go along, the server must allow us by name, not with a wildcard."
         ) as vo:
             self.play(FadeIn(head), Create(browser), FadeIn(btitle), FadeIn(script), Create(server), FadeIn(sname))
             vo.wait_until("a")

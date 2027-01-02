@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load, mono, tag_box
 
@@ -24,11 +27,28 @@ def rm_cell(state, w=1.6, h=0.5):
 class Tla(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.machines()
         self.tcommit()
         self.twophase()
         self.bug()
         self.refine()
+
+    def way_in(self):
+        with self.voiceover(
+            "Four friends want to go to the cinema, but only if everybody comes. Three have said yes. The fourth "
+            "hasn't answered. <bookmark mark='a'/> It's getting late, and somebody says: oh, they'll come, I'll "
+            "just buy the tickets. <bookmark mark='b'/> Then the message arrives. Sorry, I can't. <bookmark "
+            "mark='c'/> The rule was perfectly clear. So what went wrong, and at which step? With computers, "
+            "money can depend on it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('seal', 1.7), B.pic('seal', 1.7), B.pic('seal', 1.7), B.say_(r'?', '#FFD166', 150), buff=0.6), r"three yes, one silent"),
+                B.Panel(B.row(B.pic('clock', 2.4), B.arrow(), D.ticket(2.4), buff=0.6), r"they'll come. I'll buy them"),
+                B.Panel(picture("phone > stop_sign"), r"sorry, I can't"),
+                B.Panel(picture("steps > ?"), r"which step was wrong?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Specifying systems: \ TLA$^+$", r"What exactly should a system do?", lit=(1994, 2006), extra=((1994, r"Lamport: \ TLA"),
@@ -66,14 +86,15 @@ class Tla(WatchScene):
         for w, r in zip(whys, rows):
             w.next_to(r, RIGHT, buff=0.5).set_x(wx, direction=LEFT)
         with self.voiceover(
-            "Leslie Lamport's temporal logic of actions, TLA, from 1994, describes a system as a state machine "
-            "written in ordinary mathematics. <bookmark mark='a'/> A state gives a value to every variable; a "
-            "behaviour is an infinite sequence of states. <bookmark mark='b'/> A specification is a formula true of "
-            "the right behaviours. It starts in an initial state, <bookmark mark='c'/> and always, each step "
-            "satisfies the next-state relation, <bookmark mark='d'/> or leaves the variables unchanged: a stutter, "
-            "which lets a finer-grained implementation take steps of its own. <bookmark mark='e'/> Fairness adds that"
-            " something good eventually happens. TLA plus is the language built around this formula, and TLC is its "
-            "model checker."
+            
+            
+            "In 1994 Leslie Lamport showed how to describe a system in ordinary mathematics. It's called TLA, the "
+            "temporal logic of actions. <bookmark mark='a'/> A state says what every variable is. A behaviour is "
+            "an endless row of states. <bookmark mark='b'/> A specification is a formula that's true of the right "
+            "behaviours. It begins in a starting state. <bookmark mark='c'/> Then every step obeys the next-state "
+            "rule, <bookmark mark='d'/> or changes nothing. That's a stutter, and it lets a more detailed version "
+            "take small steps of its own. <bookmark mark='e'/> Fairness adds that something good does happen in "
+            "the end. TLA plus is the language built on this formula, and TLC is the checker."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -131,13 +152,15 @@ class Tla(WatchScene):
                          colors=[[WHITE, YES, YES]] * len(rows_d), mono_cols=())
         tab.next_to(ccol, DOWN, buff=0.4)
         with self.voiceover(
-            "Jim Gray and Leslie Lamport's TCommit says what commit means. <bookmark mark='a'/> Each resource manager"
-            " starts working, may prepare, then commits or aborts. <bookmark mark='b'/> It may commit only when every"
-            " manager is prepared or committed, and abort only when nobody has committed. <bookmark mark='c'/> The "
-            "property we want is consistency: never one committed and another aborted. <bookmark mark='d'/> How many "
-            "states are reachable? Either nobody has committed, and each manager is working, prepared or aborted: "
-            "three to the n. <bookmark mark='e'/> Or someone has, and all are prepared or committed, at least one "
-            "committed: two to the n, minus one. <bookmark mark='f'/> Our checker agrees for two to five managers."
+            
+            "Jim Gray and Leslie Lamport wrote down what commit means. They called it TCommit. <bookmark "
+            "mark='a'/> Each manager starts working, may prepare, and then commits or aborts. <bookmark "
+            "mark='b'/> It may commit only when everyone is prepared or committed, and abort only when nobody has "
+            "committed. <bookmark mark='c'/> What we want is that one never commits while another aborts. "
+            "<bookmark mark='d'/> How many states can there be? If nobody has committed, each is working, "
+            "prepared or aborted: three to the n. <bookmark mark='e'/> If somebody has, all are prepared or "
+            "committed: two to the n, minus one. <bookmark mark='f'/> Our checker agrees, for two to five "
+            "managers."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -313,14 +336,14 @@ class Tla(WatchScene):
         res = label(", \\ ".join(f"$n = {r['n']}$" for r in checked) + r": \ every reachable step checked, \ "
                     r"TwoPhase refines TCommit", font_size=19, color=YES).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Is the protocol a correct implementation of the specification? In TLA, implementation is implication. "
-            "<bookmark mark='a'/> Map each protocol state to its resource managers' states, forgetting the "
-            "coordinator and the messages. <bookmark mark='b'/> Then every protocol step must be a TCommit step, or "
-            "leave the managers unchanged. Preparing and committing map to TCommit's own steps; the coordinator's "
-            "bookkeeping maps to stutters, which is exactly why TLA allows them. <bookmark mark='c'/> Our checker "
-            "tried every reachable step for two, three and four managers: the protocol refines the specification. "
-            "<bookmark mark='d'/> So its consistency follows from TCommit's, by chapter eleven's square, and so "
-            "does every other safety property that TCommit has."
+            
+            "Does the protocol really do what the specification says? In TLA that's a question of implication. "
+            "<bookmark mark='a'/> Take each state of the protocol, look only at the resource managers, and forget "
+            "the rest. <bookmark mark='b'/> Then every step must be a step the specification allows, or must "
+            "leave the managers as they were. Preparing and committing are allowed steps. The coordinator's own "
+            "paperwork is a stutter, and that's exactly why TLA permits stutters. <bookmark mark='c'/> Our "
+            "checker tried every reachable step for two, three and four managers, and it holds. <bookmark "
+            "mark='d'/> So whatever safety the specification has, the protocol has too."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rows[0]), FadeIn(whys[0]))
             vo.wait_until("a")

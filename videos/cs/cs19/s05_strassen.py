@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -21,10 +22,26 @@ OMEGA = [(1969, 2.8074, r"Strassen"), (1978, 2.796, r"Pan"), (1979, 2.780, r"Bin
 class Strassen(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.seven()
         self.counts()
         self.omega()
         self.practice()
+
+    def way_in(self):
+        with self.voiceover(
+            "A factory needs eight expensive castings. Mixing the metal costs next to nothing. <bookmark "
+            "mark='a'/> Then somebody shows that with some clever mixing, seven castings will do. <bookmark "
+            "mark='b'/> One in eight saved. Nice, but no revolution. <bookmark mark='c'/> Except that every "
+            "casting is made in a smaller factory, which used to need eight of its own."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("factory > gear*8"), r"eight expensive castings"),
+                B.Panel(picture("factory > gear*7"), r"mix first, and seven will do"),
+                B.Panel(picture("coin*7 + !coin"), r"one in eight saved"),
+                B.Panel(picture("factory > factory*7 > ?"), r"and again inside each one"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Seven products instead of eight", r"Is matrix multiplication really $n^3$?", lit=(1969,), extra=((1969, r"Strassen"), (1990, r"Coppersmith and Winograd")), part=PART, said="Chapter four. Seven products instead of eight.")
@@ -73,12 +90,12 @@ class Strassen(WatchScene):
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "This table counts a specified recursion down to scalar leaves. <bookmark mark='a'/> Each ordinary block "
-            'step uses eight products and four additions; Strassen uses seven products and eighteen additions or '
-            "subtractions. The totals include every recursion node. <bookmark mark='b'/> The linear combination work "
-            'is quadratic at one node, but summed over the tree it has the same n-to-log-base-two-seven exponent as '
-            'the leaf products. The '
-            'practical implementation stops at blocks of size two hundred and fifty-six.'
+            
+            "Count everything, down to single numbers. <bookmark mark='a'/> Each ordinary step does eight "
+            "products and four additions of blocks. Strassen's does seven products and eighteen additions or "
+            "subtractions. <bookmark mark='b'/> The extra additions don't spoil it. Over the whole tree they grow "
+            "at the same rate as the products. In practice, we stop splitting at blocks of two hundred and "
+            "fifty-six."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             vo.wait_until("a")
@@ -119,16 +136,15 @@ class Strassen(WatchScene):
         if side.width > 5.2:
             side.scale_to_fit_width(5.2).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "Omega is an asymptotic arithmetic exponent, not a stopwatch reading. <bookmark mark='a'/> It is the "
-            'infimum of exponents achievable for square matrix multiplication, allowing arbitrarily small positive '
-            "slack. <bookmark mark='b'/> Strassen gives log-base-two seven. <bookmark mark='c'/> The historical steps"
-            " here include Coppersmith and Winograd's 1990 construction. <bookmark mark='d'/> The dated selections "
-            "include Alman and coauthors' 2024 bound, and Dupont and coauthors' August 2026 refinement below two "
-            'point three seven one one seven seven. They are selected published claims, not an exhaustive latest-'
-            "record survey or an implementation in this course. <bookmark mark='e'/> Writing an explicit dense answer"
-            " already requires quadratic output size in the usual arithmetic model. <bookmark mark='f'/> An exponent "
-            'gain can coexist with enormous constants. Our small Strassen benchmark cannot establish a crossover for '
-            'those research constructions.'
+            
+            "People call the best possible exponent omega. It says how the work grows, and nothing about seconds. "
+            "<bookmark mark='a'/> It's the lowest power of n you can get as close to as you like. <bookmark "
+            "mark='b'/> Strassen brought it down to log base two of seven, about two point eight one. <bookmark "
+            "mark='c'/> In 1990 came Coppersmith and Winograd. <bookmark mark='d'/> In 2024, Josh Alman and "
+            "colleagues pushed it lower still. In August 2026, Dupont and colleagues claimed a little less: two "
+            "point three seven one one seven seven. <bookmark mark='e'/> It can't go below two, because just "
+            "writing down the answer takes n squared steps. <bookmark mark='f'/> And the newest methods come with "
+            "enormous constants. Nothing we measured here says when they'd start to pay."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), Create(three), Create(two))
             vo.wait_until("a")
@@ -164,15 +180,14 @@ class Strassen(WatchScene):
                   r"(Strassen: \ 49) \ (\textit{AI, Built}, \ Part 26)", font_size=20, color=LAM),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "The benchmark compares complete matrix products on fixed float64 inputs. <bookmark mark='a'/> Strassen "
-            'delegates blocks of size two hundred and fifty-six to NumPy. Every timed output is checked; raw trials '
-            "and the actual BLAS backend and configured thread count are recorded. The table reports this host's "
-            "observations, not a universal winner or a measured explanation of cache behavior. <bookmark mark='b'/> "
-            'The separate accuracy example compares both results with an extended-precision accumulation of the '
-            'already rounded inputs. That reference is approximate: these are disagreements, not certified true '
-            "errors. <bookmark mark='c'/> Cutoff, conditioning, layout and backend affect the tradeoff. <bookmark "
-            "mark='d'/> AlphaTensor's 2022 forty-seven-product example concerns four-by-four multiplication modulo "
-            'two; that field qualification is essential.'
+            
+            "Does it pay on a real machine? <bookmark mark='a'/> Our Strassen hands its small blocks to NumPy, "
+            "which is very well tuned. These are the times on this machine, with every answer checked. <bookmark "
+            "mark='b'/> It also loses a little accuracy. We compared both with a more precise calculation, and "
+            "that one is rounded too, so these are differences, and not exact errors. <bookmark mark='c'/> Where "
+            "you stop splitting matters, and so do the numbers themselves and the library underneath. <bookmark "
+            "mark='d'/> In 2022, AlphaTensor found a way to multiply four-by-four matrices with forty-seven "
+            "products. It works only in arithmetic modulo two."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, p in zip("abcd", pts):

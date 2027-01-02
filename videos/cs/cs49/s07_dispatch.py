@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, bar_chart, load, module_box)
 
@@ -26,11 +28,27 @@ def hex_grid(cols=7, rows=5, r=0.46, center=ORIGIN):
 class Dispatch(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.locations()
         self.design()
         self.matching()
         self.eta()
         self.surge()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two children, two chores: walk the dog, or wash the dishes. <bookmark mark='a'/> The elder takes the "
+            "dog. That leaves the dishes to the younger one, who can't reach the sink. <bookmark mark='b'/> It "
+            "takes all evening. Swapped round, both are done in half an hour. <bookmark mark='c'/> Each choice "
+            "looked fine on its own. With thousands of riders and drivers, should you choose one by one?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("dog vs tap"), r"two chores"),
+                B.Panel(picture("p1 > dog"), r"the first one takes the nicer"),
+                B.Panel(picture("house > clock"), r"and the evening is gone"),
+                B.Panel(picture("taxi*4 <> p4"), r"choose one by one, or together?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Ride-hailing dispatch", r"Which driver should fetch which rider?", lit=(1955, 2008), extra=((1955, r"Kuhn: \ the Hungarian method"),
@@ -201,16 +219,16 @@ class Dispatch(WatchScene):
                             r"(Kuhn 1955, \ Part 18)", 4.6, font_size=18, color=WHITE)
         cap.next_to(chart, RIGHT, buff=0.6).align_to(chart, DOWN)
         with self.voiceover(
-            "The hard idea: which driver takes which rider? <bookmark mark='a'/> The obvious rule is "
-            "greedy: as each request arrives, give it the nearest free driver. Here rider A arrives first and takes "
-            "the only driver near B, so B gets the far one. <bookmark mark='b'/> Collect both requests and match "
-            "them together, and the total is smaller. Matching a "
-            "batch is the assignment problem of Part 18, solved exactly; Harold Kuhn's Hungarian algorithm of 1955 was the first, and our solver reaches the same optimum by a faster modern method. "
-            "<bookmark mark='c'/> We simulated it: sixty riders and seventy drivers scattered over a ten-kilometre "
-            "city, two hundred times. Greedy's mean pickup was one point one seven kilometres; batched, zero point "
-            "nine six. <bookmark mark='d'/> The worst pickup in each round fell much more, from four point eight to "
-            "three point zero, because greedy's last riders get whatever is left. The price is a batching window of "
-            "a few seconds."
+            
+            "Now, which driver takes which rider? <bookmark mark='a'/> The obvious rule is greedy: each request "
+            "gets the nearest free driver, as it comes. Here rider A arrives first, and takes the only driver "
+            "near B. So B gets the far one. <bookmark mark='b'/> Wait for both requests, match them together, and "
+            "the total is smaller. This is called the assignment problem, and it can be solved exactly. <bookmark "
+            "mark='c'/> We simulated sixty riders and seventy drivers in a ten-kilometre city, two hundred times. "
+            "Greedy's mean pickup was one point one seven kilometres. In batches, zero point nine six. <bookmark "
+            "mark='d'/> The worst pickup in each round fell much more, from four point eight to three point zero, "
+            "because greedy's last riders get whatever is left. The price is waiting a few seconds to fill a "
+            "batch."
         ) as vo:
             self.play(FadeIn(head), Create(road), FadeIn(marks), FadeIn(ill))
             vo.wait_until("a")
@@ -258,13 +276,14 @@ class Dispatch(WatchScene):
         up_s = Arrow(nodes["s"].get_center(), nodes["a"].get_center(), buff=0.15, color=YES, stroke_width=4)
         up_t = Arrow(nodes["t"].get_center(), nodes["b"].get_center(), buff=0.15, color=YES, stroke_width=4)
         with self.voiceover(
-            "To choose among drivers, dispatch needs driving times, thousands a second. <bookmark mark='a'/> "
-            "Contraction hierarchies, from Robert Geisberger and colleagues in 2008, prepare the road graph in "
-            "advance. Remove the least important junction; wherever the shortest path between two of its neighbours "
-            "ran through it, add a shortcut of the same length. <bookmark mark='b'/> Repeat for every junction, in "
-            "order of importance, and the graph gains a hierarchy of shortcuts. <bookmark mark='c'/> A query then "
-            "runs Dijkstra's search from both ends, each only climbing upward, and the two meet near the top. As "
-            "Part 18 measured, such a query settles a small fraction of the junctions that plain Dijkstra would."
+            
+            "To choose a driver you need driving times, thousands of them a second. <bookmark mark='a'/> The "
+            "trick is to prepare the map in advance. Remove the least important junction. Wherever the shortest "
+            "way between two of its neighbours ran through it, add a shortcut of the same length. <bookmark "
+            "mark='b'/> Do that for every junction, in order of importance. It's called a contraction hierarchy. "
+            "<bookmark mark='c'/> Now search from both ends, each side only ever climbing to more important "
+            "roads, and the two meet near the top. Such a search looks at a small fraction of the junctions that "
+            "the plain one would."
         ) as vo:
             self.play(FadeIn(head), Create(edges), *[FadeIn(n) for n in nodes.values()], FadeIn(nl), FadeIn(wl),
                       FadeIn(ill))

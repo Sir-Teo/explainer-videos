@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, seq_diagram,
                                    space_time)
@@ -8,10 +11,26 @@ from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Time(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ntp()
         self.happened_before()
         self.lamport()
         self.vector()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people put their photos of one birthday party together. <bookmark mark='a'/> By one camera, the "
+            "candles were out at a minute past eight. <bookmark mark='b'/> By the other, they were still burning "
+            "at three minutes past. <bookmark mark='c'/> So a clock is wrong. But you can put those two in order "
+            "anyway: candles burn first, and go out after. Could computers do the same, and forget the clock?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("photo + photo"), r"one party, two cameras"),
+                B.Panel(B.row(B.crossed(D.flame(2.0)), B.say_(r'8:01', '#5AC8FA', 150), buff=1.0), r"the candles are out"),
+                B.Panel(B.row(D.flame(2.0), B.say_(r'8:03', '#FFD166', 150), buff=1.0), r"the candles are burning"),
+                B.Panel(B.row(D.flame(2.0), B.arrow(), B.crossed(D.flame(2.0)), buff=0.8), r"no clock needed"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Time without a clock", r"What can ``before'' mean with no shared clock?", lit=(1978, 1991), extra=((1978, r"Lamport: \ Time, Clocks, \\ and the Ordering of Events"),
@@ -38,16 +57,17 @@ class Time(WatchScene):
                              r"\ the error is half the asymmetry, \ and no measurement can reveal it", 12.4,
                              font_size=21, color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "First, the obvious approach: set every clock from a good one. David Mills's network time protocol "
-            "does this across the Internet. <bookmark mark='a'/> The client notes its time when it sends a request, "
-            "t zero; the server notes when it receives it, t one, and when it replies, t two; the client notes when "
-            "the reply arrives, t three. <bookmark mark='b'/> If the trip there and the trip back take equal time, "
-            "the offset between the clocks is this average, and the round trip is this difference. "
-            "<bookmark mark='c'/> With a true offset of five seconds and forty milliseconds each way, the estimate "
-            "is exact. But if the request takes seventy milliseconds and the reply ten, the estimate is thirty "
-            "milliseconds off, and nothing the client can measure reveals it. <bookmark mark='d'/> Clocks set "
-            "this way are good to milliseconds on the Internet and microseconds on a local network. Useful, but "
-            "never good enough to decide which of two nearly simultaneous events came first."
+            
+            "First, the obvious approach: set every clock from a good one, over the network. <bookmark mark='a'/> "
+            "The client notes when its request leaves, t zero. The server notes when it arrives, t one, and when "
+            "the reply leaves, t two. The client notes when the reply gets back, t three. <bookmark mark='b'/> If "
+            "the trip there and the trip back take equally long, this average tells you how far apart the clocks "
+            "are, and this difference is the round trip. <bookmark mark='c'/> With a true offset of five seconds "
+            "and forty milliseconds each way, the answer is exact. But if the request takes seventy milliseconds "
+            "and the reply ten, it's thirty milliseconds off, and nothing the client can measure gives that away. "
+            "<bookmark mark='d'/> So clocks set this way are good to milliseconds on the internet, and "
+            "microseconds on a local network. That's useful, but it can't tell you which of two nearly "
+            "simultaneous events came first."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sd[:4]))
             vo.wait_until("a")
@@ -107,14 +127,14 @@ class Time(WatchScene):
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         ag = c["aggregate"]
         with self.voiceover(
-            "Lamport's clocks turn the partial order into numbers. <bookmark mark='a'/> Each process keeps a "
-            "counter and adds one at every event. Every message carries the sender's counter, and the receiver "
-            "jumps past it: the maximum of its own and the message's, plus one. <bookmark mark='b'/> Then if a "
-            "happened before b, a's number is smaller. Ties are broken by process number, and the result is a "
-            "total order that every process agrees on, consistent with causality, which is enough to build a "
-            "mutual exclusion lock with no central server. <bookmark mark='c'/> But the converse fails. In two "
-            "hundred random executions we checked, concurrent pairs got different numbers almost every time, "
-            "nineteen thousand of twenty-three thousand, so a smaller number does not mean earlier."
+            
+            "Lamport's clocks turn this into numbers. <bookmark mark='a'/> Each process keeps a counter and adds "
+            "one at every event. Every message carries the sender's counter, and the receiver jumps past it: the "
+            "larger of the two, plus one. <bookmark mark='b'/> So if a happened before b, a's number is smaller. "
+            "Break ties by process number, and every process agrees on one order, which is enough to build a lock "
+            "with no central server. <bookmark mark='c'/> But it doesn't work backwards. In two hundred random "
+            "runs, pairs with no order between them still got different numbers almost every time, nineteen "
+            "thousand of twenty-three thousand. A smaller number does not mean earlier."
         ) as vo:
             self.play(FadeIn(head), FadeIn(st.lines), FadeIn(st.dots), FadeIn(st.arrows))
             vo.wait_until("a")
@@ -144,15 +164,15 @@ class Time(WatchScene):
                   font_size=19, color=GREY_A),
         ).arrange(DOWN, buff=0.13).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "To capture causality exactly, each process keeps not one counter but a vector, one entry per process: "
-            "how many events of each process it has heard of. This is Colin Fidge's and Friedemann Mattern's "
-            "vector clock, from 1988. <bookmark mark='a'/> A process increments its own entry at each event, and on "
-            "receiving a message takes the element-wise maximum with the vector it carries. "
-            "<bookmark mark='b'/> Now a happened before b exactly when a's vector is less than or equal to b's in "
-            "every entry and smaller in one. The proof: a's entry for its own process counts a's position, and b's "
-            "vector reaches that count only if some chain of messages carried it there. <bookmark mark='c'/> We "
-            "checked the theorem on two hundred random executions, forty-two thousand pairs of events: exact every "
-            "time. The data race detectors of Part 33 use exactly this, with threads for processes."
+            
+            "One counter wasn't enough, so keep several. Each process keeps a row of counters, one for every "
+            "process: how many of their events it has heard about. That is a vector clock, from 1988. <bookmark "
+            "mark='a'/> At each event, a process adds one to its own entry. When a message arrives, it compares "
+            "the two rows and keeps the larger number in every place. <bookmark mark='b'/> Now a happened before "
+            "b exactly when a's row is nowhere larger than b's, and somewhere smaller. Why? a's own entry counts "
+            "how far a's process had got. b's row can only show that number if some chain of messages carried it "
+            "there. <bookmark mark='c'/> We checked this on two hundred random runs, forty-two thousand pairs of "
+            "events. It was right every time."
         ) as vo:
             self.play(FadeIn(head), FadeIn(st.lines), FadeIn(st.dots), FadeIn(st.arrows))
             vo.wait_until("a")

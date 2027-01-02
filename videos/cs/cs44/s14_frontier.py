@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -7,9 +9,26 @@ from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.interference()
         self.longterm()
         self.privacy()
+
+    def way_in(self):
+        with self.voiceover(
+            "At a football match, one person stands up to see better. It works! <bookmark mark='a'/> So you test "
+            "it. Half the crowd stands, and the view is wonderful. The ones still sitting say it's terrible. "
+            "<bookmark mark='b'/> A big difference. So you tell everybody to stand. <bookmark mark='c'/> Now "
+            "nobody sees any better than before, and everyone's legs hurt. The test was done properly. What did "
+            "it miss?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("stadium > person"), r"stand up, and you see more"),
+                B.Panel(B.people(12, '#4CD98A', 2.4, 6, [0, 2, 4, 6, 8, 10]), r"half of them stand: it works"),
+                B.Panel(B.people(12, '#4CD98A', 2.4, 6, None), r"so everybody stands"),
+                B.Panel(picture("crowd + eye_crossed"), r"and nobody sees better"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Frontier: \ measuring people, \ carefully", r"What can an experiment not see?", lit=(2013, 2019), extra=((2013, r"Ugander et al.: \ graph cluster randomization"),
@@ -90,14 +109,14 @@ class Frontier(WatchScene):
                           color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "A second limit is time. <bookmark mark='a'/> A test runs for two weeks; what a company cares about, "
-            "whether people are still using the product next year, takes a year to see. Novelty fades, habits "
-            "form, and a short test can point the wrong way. <bookmark mark='b'/> One answer is the surrogate index "
-            "of Susan Athey, Raj Chetty, Guido Imbens and Hyunseung Kang: learn, from many past experiments, how "
-            "short-term signals predict the long-term outcome, and use that prediction as the metric. "
-            "<bookmark mark='c'/> Another is a long-running holdout: a few users kept on the old product for "
-            "months, against whom the accumulated effect of many launches is measured. <bookmark mark='d'/> When a "
-            "surrogate can be trusted, and how wrong it can be, are open questions."
+            
+            "A second limit is time. <bookmark mark='a'/> A test runs for two weeks. But will people still be "
+            "here next year? That takes a year to see, and a short test can point the wrong way. <bookmark "
+            "mark='b'/> One answer, from Susan Athey, Raj Chetty, Guido Imbens and Hyunseung Kang, is the "
+            "surrogate index: learn from many past experiments how early signs predict the later result, and use "
+            "that prediction as your metric. <bookmark mark='c'/> Another is a holdout: keep a few users on the "
+            "old product for months, and compare. <bookmark mark='d'/> When can you trust a surrogate, and how "
+            "wrong can it be? Those are open questions."
         ) as vo:
             self.play(FadeIn(head), GrowArrow(axis), FadeIn(bars[0]))
             vo.wait_until("a")

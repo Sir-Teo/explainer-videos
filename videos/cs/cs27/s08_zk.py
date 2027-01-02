@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono)
 
@@ -20,10 +24,26 @@ def petersen(center, r1=1.5, r2=0.75):
 class ZeroKnowledge(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cave()
         self.protocol()
         self.measured()
         self.simulator()
+
+    def way_in(self):
+        with self.voiceover(
+            "At the door of a club they ask if you're over eighteen, and you hand over a card. <bookmark "
+            "mark='a'/> Now a stranger knows your name, your address and the day you were born. <bookmark "
+            "mark='b'/> They only needed one word: yes. <bookmark mark='c'/> Could you prove that one thing, "
+            "beyond any doubt, and let nothing else slip?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("door",2.6),B.say_(r"18+","#FFD166",120),buff=0.9), r"are you over eighteen?"),
+                B.Panel(B.row(D.member_card(2.4),B.arrow(),pix.over(B.say_(r"name","#FF7A7A",60),B.say_(r"address","#FF7A7A",60),B.say_(r"birthday","#FF7A7A",60)),buff=0.7), r"far more than they asked"),
+                B.Panel(B.row(pix.tick(1.6),B.say_(r"yes","#4ADE80",150),buff=0.7), r"this was all they needed"),
+                B.Panel(picture("lock + seal"), r"prove it, and tell nothing"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Zero knowledge", r"Can you prove something without revealing anything else?", lit=(1985, 1986), extra=((1985, r"GMR"), (1986, r"Goldreich--Micali--Wigderson")), part=PART, said="Chapter seven. Zero knowledge.")
@@ -90,7 +110,15 @@ class ZeroKnowledge(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.5).shift(UP * 0.4)
         fit_right(steps)
         with self.voiceover(
-            "Goldreich, Micali and Wigderson obtained zero-knowledge proofs for NP using suitable commitments and reductions. Here is the three-colouring teaching protocol. <bookmark mark='a'/> Every round freshly permutes the three colours. <bookmark mark='b'/> The prover commits to each vertex using a salted hash. <bookmark mark='c'/> The honest verifier uniformly selects an edge only after commitments have been sent. <bookmark mark='d'/> The prover opens the endpoint commitments, and the verifier checks both hashes and the two colours. <bookmark mark='e'/> Different colours pass; equal colours fail. Fresh independent rounds amplify soundness under the commitment assumptions. The public graph and the claim of colourability are already known to the verifier."
+            
+            "Here's the same idea with a map. I know how to colour it with three colours, and I want to prove "
+            "that without showing you. <bookmark mark='a'/> Every round, I first swap the three colours around at "
+            "random. <bookmark mark='b'/> Then I seal each region's colour in its own envelope. On a computer "
+            "that's a hash with some random salt. <bookmark mark='c'/> Now you pick two neighbours, any two. "
+            "<bookmark mark='d'/> I open just those two envelopes. <bookmark mark='e'/> If the colours differ, I "
+            "pass. We do it again, with fresh colours. This is the protocol of Goldreich, Micali and Wigderson. "
+            "And since so many problems turn into colouring, anything with a checkable answer can be proved this "
+            "way, if the envelopes hold."
         ) as vo:
             self.play(FadeIn(head), Create(es), FadeIn(boxes))
             vo.wait_until("a")
@@ -122,7 +150,12 @@ class ZeroKnowledge(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, RIGHT, buff=0.7).align_to(tab, UP)
         fit_right(notes)
         with self.voiceover(
-            "The measured cheating experiment fixes an invalid colouring rather than solving a cryptographic attack. <bookmark mark='a'/> The supplied colouring has two bad edges among fifteen. <bookmark mark='b'/> With independent uniform edge challenges and binding commitments, it survives k rounds with probability thirteen fifteenths to the k. The table compares two thousand actual trials with this exact finite model. <bookmark mark='c'/> A colouring with only one bad edge has the weaker survival bound one minus one over the number of edges, raised to k. <bookmark mark='d'/> Three hundred and one rounds put that bound below one in a billion."
+            
+            "What if I'm bluffing? <bookmark mark='a'/> This colouring has two bad edges among its fifteen. "
+            "<bookmark mark='b'/> Each round I get away with it thirteen times in fifteen. So after k rounds, "
+            "it's that to the power k. Our two thousand trials follow the formula closely. <bookmark mark='c'/> "
+            "With only one bad edge, I'd last longer. <bookmark mark='d'/> But after three hundred and one "
+            "rounds, even that bluffer has less than one chance in a billion."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(notes[0]))
             for mk, n_ in zip("bcd", notes[1:]):
@@ -159,7 +192,14 @@ class ZeroKnowledge(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(bars, RIGHT, buff=0.8).align_to(bars, UP)
         fit_right(lines)
         with self.voiceover(
-            "The histogram measures one carefully limited part of the verifier’s view. <bookmark mark='a'/> For a valid colouring and a fresh uniform colour permutation, the two opened endpoint colours form a uniform ordered pair of distinct colours. <bookmark mark='b'/> A simulator can sample that pair distribution without knowing the colouring. This equality is exact for the marginal distribution. <bookmark mark='c'/> Six thousand real and simulated pair samples fluctuate around one sixth for each ordered pair. <bookmark mark='d'/> A complete zero-knowledge argument must simulate commitments, openings, verifier randomness and the full interaction. It uses the commitment assumptions and, for arbitrary verifiers, the appropriate simulator and rewinding analysis. <bookmark mark='e'/> Fiat–Shamir can remove interaction from suitable public-coin protocols under additional security conditions."
+            
+            "And what have you learned from me? <bookmark mark='a'/> Each round you saw two different colours, "
+            "and every pair was equally likely. <bookmark mark='b'/> You could have made that up at home, without "
+            "knowing anything about my colouring. <bookmark mark='c'/> Here are six thousand real rounds beside "
+            "six thousand invented ones. Each pair turns up about one time in six. <bookmark mark='d'/> That's "
+            "only part of a proof. A full one must also fake the envelopes and the whole conversation, even for a "
+            "checker who cheats. <bookmark mark='e'/> And you can often drop the conversation altogether: let a "
+            "hash of what's been said so far pick the questions. That's the Fiat–Shamir trick, and it needs care."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bars), FadeIn(leg))
             for mk, ln in zip("abcde", lines):

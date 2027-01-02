@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -12,9 +13,26 @@ from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Ugc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.games()
         self.propagation()
         self.consequences()
+
+    def way_in(self):
+        with self.voiceover(
+            "Friends are scattered around the world, and they compare clocks. Mine is three hours ahead of yours. "
+            "Hers is five behind mine. <bookmark mark='a'/> Set one clock, and you can set them all. <bookmark "
+            "mark='b'/> Now suppose one message in a hundred is wrong. A single bad one throws off everybody "
+            "after it. <bookmark mark='c'/> Can you still set the clocks so that nearly every message fits? "
+            "Nobody knows how hard that is, and a great deal depends on it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("clock",2.0),B.say_(r"+3","#4ADE80",90),B.pic("clock",2.0),B.say_(r"$-5$","#5AC8FA",90),B.pic("clock",2.0),buff=0.45), r"friends compare clocks"),
+                B.Panel(picture("dominoes"), r"set one, and you have them all"),
+                B.Panel(B.row(B.pic("clock",2.0),B.crossed(B.say_(r"+3","#FF7A7A",90)),B.pic("clock",2.0),B.say_(r"?","#FFD166",110),B.pic("clock",2.0),buff=0.45), r"one message is wrong"),
+                B.Panel(B.row(B.pic("clock",2.2),B.say_(r"99\%?","#FFD166",120),buff=0.8), r"can nearly all of them fit?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"The Unique Games Conjecture", r"One conjecture that would close many gaps", lit=(2002, 2018), extra=((2002, r"Khot"), (2018, r"the 2-to-2 theorem")), part=PART, said="Chapter ten. The Unique Games Conjecture.")
@@ -47,7 +65,14 @@ class Ugc(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(nodes, RIGHT, buff=1.4).align_to(nodes, UP)
         fit_right(lines)
         with self.voiceover(
-            "A general unique game assigns labels from a finite alphabet, and each directed edge specifies a permutation relating its endpoint labels. <bookmark mark='a'/> Knowing one endpoint label uniquely determines the other. The drawing and experiment use the special case of cyclic shifts modulo k. <bookmark mark='b'/> For a satisfiable connected instance, choose a root label, propagate along a spanning tree, and check every remaining edge. General permutation games may require trying each possible root label. <bookmark mark='c'/> The Unique Games Conjecture says that for every positive completeness and soundness tolerance, some sufficiently large fixed alphabet makes distinguishing almost-satisfiable instances from instances with very small optimum NP-hard. <bookmark mark='d'/> The hard distinction is approximate satisfiability. It does not contradict the easy test for fully satisfiable games, and the planted shift instances are not a general hardness experiment."
+            
+            "The puzzle of the clocks is called a unique game. <bookmark mark='a'/> Each point gets a label, and "
+            "each line says exactly how its two ends are related. So one label fixes the next. <bookmark "
+            "mark='b'/> If every rule can be met, it's easy. Choose one label, follow the lines, and check the "
+            "rest. If it fails, try another first label. <bookmark mark='c'/> In 2002 Subhash Khot made a bold "
+            "guess. Suppose either nearly all the rules can be met, or hardly any. With enough labels, telling "
+            "which is NP-hard. <bookmark mark='d'/> Everything depends on that nearly. If all of them can be met, "
+            "it's easy."
         ) as vo:
             self.play(FadeIn(head), Create(edges), FadeIn(nodes), FadeIn(gl))
             for mk, ln in zip("abcd", lines):
@@ -81,7 +106,13 @@ class Ugc(WatchScene):
             label(r"UGC says that is essentially the best any efficient algorithm can do", font_size=21, color=LAM),
         ).arrange(DOWN, buff=0.2).next_to(tl, DOWN, buff=0.35)
         with self.voiceover(
-            "This finite experiment plants a labelling on a connected simple graph, then corrupts a specified number of edge shifts. <bookmark mark='a'/> Ten chosen roots supply the displayed best propagation score. <bookmark mark='b'/> With no corrupted edges, propagation satisfies every constraint. <bookmark mark='c'/> After corruption, a spanning-tree mistake can spread through a subtree. The planted labelling’s displayed score is a lower bound on the true optimum, not a computed optimum certificate. <bookmark mark='d'/> The random baseline now uses independent label draws from one seeded generator per trial. An earlier implementation reset the generator at every vertex and produced constant labels; that original data is preserved. <bookmark mark='e'/> General unique-game approximation theorems and conjectured worst-case hardness use their own promises and alphabet parameters."
+            
+            "Here we hid a correct set of labels, and then spoiled some of the lines. <bookmark mark='a'/> We "
+            "follow the lines from ten starting points, and keep the best result. <bookmark mark='b'/> With "
+            "nothing spoiled, every rule is met. <bookmark mark='c'/> Then a few bad lines, and a mistake near "
+            "the start spreads to everything after it. The hidden labels still do well, so a good answer does "
+            "exist. <bookmark mark='d'/> This is what random labels score. <bookmark mark='e'/> Better methods "
+            "are known, and the guess says that none of them can be good enough in the worst case."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule), FadeIn(tl))
             self.play(LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.3), run_time=2.5)
@@ -93,7 +124,16 @@ class Ugc(WatchScene):
 
     def consequences(self):
         with self.voiceover(
-            "The consequences below are conditional on the Unique Games Conjecture, except where a separate theorem is explicitly stated. <bookmark mark='a'/> It would make improving vertex cover below factor two by any fixed positive constant NP-hard. <bookmark mark='b'/> It would make the Goemans–Williamson MAX-CUT approximation constant optimal up to arbitrarily small additive error in the appropriate worst-case sense. <bookmark mark='c'/> Raghavendra’s theorem concerns each fixed finite-domain, bounded-arity MAX-CSP: a canonical semidefinite relaxation and rounding achieve its optimal approximation threshold under the conjecture. It does not cover every optimization problem. <bookmark mark='d'/> Subexponential algorithms solve certain near-satisfiable unique-game promises with parameter-dependent runtimes. They neither refute the conjecture nor establish P equals NP. <bookmark mark='e'/> The Grassmann-graph and two-to-two games results establish related hardness theorems with different completeness promises. <bookmark mark='f'/> In particular, the known unique-game hardness regime with completeness near one half must not be confused with the conjecture’s near-one completeness requirement. <bookmark mark='g'/> These are precise conditional and partial results; our planted seven-label experiment decides none of the outstanding worst-case questions."
+            
+            "Why does one guess about labels matter so much? If it's true, a lot falls into place. <bookmark "
+            "mark='a'/> To guard every corridor, the simple method uses at most twice as many guards as needed. "
+            "Nobody could do better by any fixed amount. <bookmark mark='b'/> To split a network so that most "
+            "lines are cut, the Goemans–Williamson method would be the best possible. <bookmark mark='c'/> Prasad "
+            "Raghavendra showed that one single recipe would be best for a huge family of such problems. "
+            "<bookmark mark='d'/> The games are easier than we feared, since there's a method that beats brute "
+            "force. But that doesn't refute the guess. <bookmark mark='e'/> In 2018 a close cousin was proved. "
+            "<bookmark mark='f'/> It deals with games where about half the rules can be met, and the guess needs "
+            "nearly all. <bookmark mark='g'/> So it's still open."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.row(pix.box(r"if it is true ...", LAM, 80), buff=0), r"consequences of the Unique Games Conjecture", HEAD),

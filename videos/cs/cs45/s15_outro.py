@@ -23,13 +23,13 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ The Cloud", font_size=34).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Control loops that compare what should be with what is and close the gap, "
-            "and stay correct when events are lost. Scheduling as bin packing, NP-hard, with heuristics that come "
-            "within a few percent of optimal when they can sort the work first. Autoscalers as feedback "
-            "controllers, which settle or oscillate depending on their gain and their delay, and Erlang's formula "
-            "for how many servers a queue needs. Durability derived from a Markov chain, and the correlated failures "
-            "that decide it in practice. And a bill for everything. One idea runs through it: the cloud is the "
-            "series' ideas at the scale of buildings, with a price on every decision."
+            
+            "What we built. Control loops that compare what should be with what is, and close the gap, even when "
+            "messages are lost. Scheduling as bin packing: NP-hard, and nearly solved by putting the big things "
+            "first. Autoscalers as showers with a slow tap, and Erlang's formula for how many servers a queue "
+            "needs. Durability derived from a chain of failures and repairs, and the shared plug that spoils the "
+            "sum. And a bill for everything. One idea runs through it: the cloud is this whole series at the size "
+            "of a building, with a price on every decision."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -77,12 +77,12 @@ class Outro(WatchScene):
             (r"pay", r"tag every resource; \ spot for batch with checkpoints; \ watch egress"),
         ])
         with self.voiceover(
-            "In practice. Declare the state you want in code, let controllers converge on it, and never fix "
-            "production by hand. Size containers from measurements, and pack them by every resource, not just "
-            "processor time. Scale with modest gain and short measurement delays, quickly up and slowly down. "
-            "Spread replicas across zones and racks, and test restoring your data, not just backing it up. And tag "
-            "every resource with its owner, run batch work on spot capacity with checkpoints, and watch the cost of "
-            "moving data out."
+            
+            "In practice. Write down the state you want, let controllers get you there, and never fix production "
+            "by hand. Size containers from measurements, and pack them by every resource, not just processor "
+            "time. Scale gently, quickly up and slowly down. Spread copies across zones and racks, and test "
+            "restoring your data, not just backing it up. Put an owner's name on everything, run batch work on "
+            "spot machines with checkpoints, and watch what it costs to move data out."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)

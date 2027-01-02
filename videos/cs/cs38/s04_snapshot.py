@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, PROCC, YES, grid_table, load)
 
@@ -9,9 +12,25 @@ from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, PROCC, YES, 
 class Snapshot(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cuts()
         self.algorithm()
         self.result()
+
+    def way_in(self):
+        with self.voiceover(
+            "Count everybody in a school, in the middle of break. <bookmark mark='a'/> You go from room to room, "
+            "and somebody you've counted already walks into the next room. You count them twice. <bookmark "
+            "mark='b'/> Somebody else is in the corridor, and never gets counted at all. <bookmark mark='c'/> You "
+            "could make everyone stand still. A bank can't. It has to count its money while the money is moving."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.schoolhouse(2.6), B.people(10, '#5AC8FA', 1.8, 5, None), buff=0.9), r"how many people are in here?"),
+                B.Panel(picture("door > p1 > door"), r"counted twice"),
+                B.Panel(picture("door + door + !p1"), r"or never counted"),
+                B.Panel(picture("bank_building > repeat"), r"count it while it moves"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Snapshots", r"How do you photograph a system that never stops?", lit=(1985, 1985), extra=((1985, r"Chandy and Lamport: \ distributed snapshots"),), part=PART, said="Chapter three. Snapshots.")

@@ -4,6 +4,9 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, bit_row, fit_right, grid_table, load,
                                    mono)
@@ -17,10 +20,26 @@ NAMES = {1: "p_1", 2: "p_2", 3: "d_1", 4: "p_4", 5: "d_2", 6: "d_3", 7: "d_4"}
 class Hamming(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.venn()
         self.matrix()
         self.family()
         self.curves()
+
+    def way_in(self):
+        with self.voiceover(
+            "Think of a day of the week, and don't tell me. I'll find it with three questions, and you only say "
+            "yes or no. <bookmark mark='a'/> Three answers can come out in eight ways. That covers seven days, "
+            "with one left over, in case you didn't pick any. <bookmark mark='b'/> Now suppose it isn't a day, "
+            "but one bad bit among seven. <bookmark mark='c'/> Which three questions would you ask?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("calendar > ?"), r"pick a day, any day"),
+                B.Panel(B.say_(r"$2 \times 2 \times 2 = 8$","#4ADE80",130), r"seven days, and one spare"),
+                B.Panel(B.row(pix.cells(tuple("1011010"),color="#5AC8FA",lit=(4,),hue="#FF7A7A",side=1.1,size=60),buff=0.5), r"one of these is bad"),
+                B.Panel(picture("speech + speech + speech"), r"three questions: which ones?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Hamming(7,4)", r"How can three check bits find the bad one?", lit=(1947, 1950), extra=((1950, r"Hamming, \ \textit{Bell System Technical Journal}"),), part=PART, said="Chapter three. Hamming's code.")
@@ -115,14 +134,15 @@ class Hamming(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(grp, RIGHT, buff=1.0).align_to(grp, UP)
         fit_right(lines)
         with self.voiceover(
-            "The same code as a matrix. <bookmark mark='a'/> Write the numbers one to seven in binary as the columns "
-            "of a three-row matrix H. <bookmark mark='b'/> Codewords are the words that H sends to zero; each row of "
-            "H is one of the three circles. <bookmark mark='c'/> If the channel flips position j, multiplying by H "
-            "gives column j: the syndrome spells out the position of the error in binary. Our flipped word gives one "
-            "zero one: five. <bookmark mark='d'/> The construction works for any number of checks r: two to the r "
-            "minus one positions, all but r of them data. <bookmark mark='e'/> And the code is perfect: the balls "
-            "of radius one around the sixteen codewords each hold eight words, and together they cover all a hundred "
-            "and twenty-eight words of length seven exactly once. No space is wasted."
+            
+            "Here are your three questions, written as a table. <bookmark mark='a'/> Under each of the seven "
+            "places, write its number in binary. <bookmark mark='b'/> Each row is one of the circles, and for a "
+            "good word every row comes out even. <bookmark mark='c'/> Now flip one bit. The rows that come out "
+            "odd spell a number in binary, and that number is the place. Ours says one zero one, which is five. "
+            "<bookmark mark='d'/> You can build it as big as you like. With r checks you can guard two to the r "
+            "minus one places. <bookmark mark='e'/> And nothing is wasted. Each of the sixteen codewords has "
+            "eight words around it, counting itself, and together they fill all hundred and twenty-eight exactly "
+            "once. Codes like that are called perfect."
         ) as vo:
             self.play(FadeIn(head), FadeIn(grp))
             vo.wait_until("a")
@@ -212,14 +232,14 @@ class Hamming(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "How much does it help? <bookmark mark='a'/> On a log scale: with no code, the error rate is just p. "
-            "Three-fold repetition squares it, roughly, at a third of the rate. Hamming's code does almost as well at "
-            "four sevenths of the rate. At one flip in a hundred, Hamming leaves under nine errors in ten thousand "
-            "instead of a hundred. <bookmark mark='b'/> The simulated points agree with the exact curves. <bookmark "
-            "mark='c'/> Hamming codes are still everywhere. Error-correcting memory stores each 64-bit word with "
-            "eight check bits: a Hamming code plus one overall parity bit. <bookmark mark='d'/> It corrects any "
-            "single flip and detects any two: part of the defence against cosmic rays, and against the Rowhammer "
-            "attack of Part 5, though attackers have since found ways to flip several bits at once."
+            
+            "How much does it help? <bookmark mark='a'/> With no code, the errors are just the errors. Repeating "
+            "three times helps a lot, and costs two thirds of the channel. Hamming does almost as well and wastes "
+            "much less. If one bit in a hundred flips, it leaves under nine wrong in ten thousand, instead of a "
+            "hundred. <bookmark mark='b'/> Our simulations agree with the sums. <bookmark mark='c'/> This code is "
+            "still at work in servers. Their memory stores eight check bits with every sixty-four. <bookmark "
+            "mark='d'/> It repairs any single flip and notices any two. That protects you from cosmic rays. "
+            "Attackers have learned to flip several bits at once, though, and that can get through."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

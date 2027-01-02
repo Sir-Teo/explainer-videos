@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, box, gantt, grid_table, load, trace)
 
@@ -11,11 +12,28 @@ from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, b
 class MapReduce(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.runs()
         self.scaling()
         self.ledger()
         self.beyond()
+
+    def way_in(self):
+        with self.voiceover(
+            "It's election night. Nobody carries all the ballots to one enormous table. <bookmark mark='a'/> "
+            "They're counted in hundreds of halls at once, and each hall telephones its totals in. <bookmark "
+            "mark='b'/> In one hall a pipe bursts, so another hall counts those boxes again. <bookmark mark='c'/> "
+            "And the result has to wait for the slowest hall of all. Now swap the ballots for the words in thirty "
+            "novels."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("ballot"), r"millions of votes to count"),
+                B.Panel(picture("ballot*9 > desk_phone"), r"many halls at once"),
+                B.Panel(picture("rain + ballot > ballot"), r"one fails: count again elsewhere"),
+                B.Panel(picture("hourglass"), r"wait for the slowest"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"MapReduce", r"How do you run one program on a thousand unreliable machines?", lit=(2003, 2015), extra=((2003, r"Ghemawat et al.: \ GFS"),

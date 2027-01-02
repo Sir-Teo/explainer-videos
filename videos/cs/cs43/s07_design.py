@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, code_block, grid_table, mono,
                                    module_box, tag_box, timeline_bar, trace)
@@ -23,10 +25,27 @@ def half_point(p: float) -> float:
 class Design(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.hyrum()
         self.additive()
         self.versions()
         self.contracts()
+
+    def way_in(self):
+        with self.voiceover(
+            "The number nine bus always waits two minutes at the station. It isn't in the timetable. The driver "
+            "just likes a coffee. <bookmark mark='a'/> One day a new driver leaves on time. <bookmark mark='b'/> "
+            "The next morning there are forty angry letters, from people who always ran for those two minutes. "
+            "<bookmark mark='c'/> Nobody had promised them anything. So how do you change something that "
+            "strangers have built their mornings around?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bus + teacup"), r"two minutes nobody promised"),
+                B.Panel(picture("bus > clock"), r"then it leaves on time"),
+                B.Panel(picture("envelope*8"), r"forty angry letters"),
+                B.Panel(picture("bus + crowd + ?"), r"how do you change it now?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Designing and versioning APIs", r"How does an interface change without breaking "
@@ -167,14 +186,14 @@ class Design(WatchScene):
                              r"header; \ MINOR and PATCH changes are additive, \ so no client needs to choose them",
                              12.4, font_size=20, color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "When a break is unavoidable, it becomes a new version, and the old one is retired slowly. "
-            "<bookmark mark='a'/> Version two is released beside version one, which keeps working. "
-            "<bookmark mark='b'/> Then version one is deprecated: its responses announce the date it will stop, in "
-            "a Sunset header, standardised as RFC 8594 in 2019, so clients can see it coming. "
-            "<bookmark mark='c'/> Only after that window does it stop answering. <bookmark mark='d'/> The version "
-            "can travel in the path, visible and easy to route, or in a header, keeping one URL per resource. "
-            "<bookmark mark='e'/> Either way only the major number belongs there: minor and patch changes are "
-            "additive."
+            
+            "Sometimes you have to break something. Then it becomes a new version, and the old one is retired "
+            "slowly. <bookmark mark='a'/> Version two comes out beside version one, which still works. <bookmark "
+            "mark='b'/> Then the old one is deprecated. Every response carries the date it will stop, in a Sunset "
+            "header, a standard since 2019. <bookmark mark='c'/> Only after that date does it stop answering. "
+            "<bookmark mark='d'/> The version can go in the path, where it's easy to see, or in a header, which "
+            "keeps one address per resource. <bookmark mark='e'/> Either way only the major number belongs there, "
+            "because smaller changes are additions."
         ) as vo:
             self.play(FadeIn(head), FadeIn(v1), FadeIn(tl))
             vo.wait_until("a")
@@ -226,13 +245,14 @@ class Design(WatchScene):
                              r"and publish them \ (tools such as Pact); \ the contracts are Hyrum's law written down "
                              r"\ (illustrative example)", 12.4, font_size=20, color=GREY_A).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "How can a provider know which changes are safe, when that depends on what consumers actually do? It "
-            "asks them. <bookmark mark='a'/> In consumer-driven contract testing, with tools such as Pact, each "
-            "consumer's own tests record the requests it makes and the response fields it reads, and publish them "
-            "as a contract. <bookmark mark='b'/> The provider's build replays every contract against the new code. "
-            "<bookmark mark='c'/> Here the provider renames the author's name field. The web client and billing "
-            "never read it, and pass. The mobile app does, and fails, so the change stops before it ships. "
-            "<bookmark mark='d'/> The contracts turn Hyrum's law from a surprise into a list."
+            
+            "How do you know which changes are safe, when it depends on what your users do? Ask them. <bookmark "
+            "mark='a'/> With tools such as Pact, each consumer's own tests record the requests it makes and the "
+            "fields it reads. That record is a contract. <bookmark mark='b'/> Before every release, the provider "
+            "replays all the contracts against its new code. <bookmark mark='c'/> Here the author's name field "
+            "gets a new name. The web client and billing never read it, and pass. The mobile app does, and fails, "
+            "so the change stops before it ships. <bookmark mark='d'/> Hyrum's law is no longer a surprise. It's "
+            "a list."
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes), FadeIn(prov))
             vo.wait_until("a")

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, mono
 
@@ -38,11 +40,27 @@ def box(ax, i0, i1, j0, j1, color, opacity=0.15, width=2.5):
 class Absint(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.approx()
         self.lattice()
         self.kleene()
         self.widening()
         self.relational()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're at the till with ten euros. Is it enough? <bookmark mark='a'/> The bread is never more than "
+            "three. The cheese is under five. The apples, two at most. <bookmark mark='b'/> So it's ten or less, "
+            "whatever the real prices. <bookmark mark='c'/> If you guess too carefully you may worry for nothing, "
+            "but you'll never be caught short. Can a computer check a program that way?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("euro + ?"), r"is ten euros enough?"),
+                B.Panel(B.row(B.note_(r'$\leq 3$', '#FFD166', 84), B.note_(r'$\leq 5$', '#5AC8FA', 84), B.note_(r'$\leq 2$', '#4CD98A', 84), buff=0.6), r"never more than this"),
+                B.Panel(B.row(B.say_(r'$3 + 5 + 2 \leq 10$', '#4CD98A', 130)), r"enough, whatever the prices"),
+                B.Panel(picture("code_page > shield_check"), r"check a program like that?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Abstract interpretation", r"Can a proof be computed by approximation?", lit=(1977, 2003), extra=((1977, r"Cousot and Cousot"),
@@ -75,12 +93,13 @@ class Absint(WatchScene):
                           r"price of always terminating \ (Rice, \ Part 25)", 5.6, font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.6, -0.2, 0])
         with self.voiceover(
-            "The third way around Rice's theorem is to approximate soundly, a theory Patrick and Radhia Cousot set "
-            "out in 1977. <bookmark mark='a'/> A loop with two counters reaches eleven states at its head, all on a "
-            "line. <bookmark mark='b'/> Instead of exact sets, compute with simpler ones: here a box, one range per "
-            "variable. <bookmark mark='c'/> The box contains every real state, so if it misses the bad states, so "
-            "does the program: a proof. <bookmark mark='d'/> A coarser box may touch the bad region and raise an "
-            "alarm, though no real state is bad. A sound analysis never misses a bug; the price is false alarms."
+            
+            "The third way is to be roughly right, and never wrong in the dangerous direction. Patrick and Radhia "
+            "Cousot worked it out in 1977. <bookmark mark='a'/> This loop has two counters, and it reaches eleven "
+            "states, all on a line. <bookmark mark='b'/> Don't keep the exact set. Keep a box round it, one range "
+            "for each variable. <bookmark mark='c'/> Every real state is in the box. So if the box misses the bad "
+            "states, the program does too: a proof. <bookmark mark='d'/> A bigger box may touch them and raise an "
+            "alarm for nothing. A bug is never missed, and the price is false alarms."
         ) as vo:
             self.play(FadeIn(head), FadeIn(P))
             vo.wait_until("a")
@@ -135,13 +154,14 @@ class Absint(WatchScene):
         chl = label(r"chains that climb for ever: \ iteration need not stop", font_size=17, color=NO).next_to(
             chain, DOWN, buff=0.1)
         with self.voiceover(
-            "For one variable the simpler sets are intervals, and they form a lattice. <bookmark mark='a'/> At the "
-            "bottom, the empty interval, for unreachable code; at the top, all integers; each interval sits below "
-            "those that contain it. <bookmark mark='b'/> Where two branches meet, intervals are joined by taking "
-            "their hull, which picks up values neither branch had. <bookmark mark='c'/> Abstraction maps a set to the"
-            " smallest interval holding it; concretization maps an interval back to its numbers. Together they form a"
-            " Galois connection: the abstraction is the best interval possible, yet it still gains numbers. <bookmark"
-            " mark='d'/> And the lattice has chains that climb for ever."
+            
+            "For one variable the simple sets are ranges, and they can be put in order. <bookmark mark='a'/> At "
+            "the bottom is the empty range, for code that's never reached. At the top is every integer. Each "
+            "range sits below the ones that contain it. <bookmark mark='b'/> Where two branches meet, take the "
+            "smallest range that covers both. It picks up some values neither branch had. <bookmark mark='c'/> "
+            "Going from a set to its smallest range is called abstraction. Going back to the numbers is "
+            "concretization. Together they give the best range there is, and still it gains numbers. <bookmark "
+            "mark='d'/> And some chains in this picture climb for ever."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -277,13 +297,14 @@ class Absint(WatchScene):
                          widths=[4.6, 2.0, 2.2, 2.4], row_h=0.45, font_size=19, colors=colors, mono_cols=())
         tab.to_edge(DOWN, buff=0.45).set_x(0)
         with self.voiceover(
-            "Widening, also from the Cousots, forces the iteration to finish. <bookmark mark='a'/> A bound that has "
-            "not moved stays; a bound that moved jumps straight to infinity. <bookmark mark='b'/> The first round "
-            "moves x's upper bound from zero to one, so it jumps to infinity. <bookmark mark='c'/> The next round "
-            "computes zero to a hundred, which fits inside: a fixpoint. <bookmark mark='d'/> That is too big, so "
-            "narrowing runs the loop again, letting only the infinite bound come back down: zero to a hundred. "
-            "<bookmark mark='e'/> Two rounds and two narrowing steps, instead of a hundred and one. On the "
-            "two-counter loop, plain iteration never stops."
+            
+            "Widening makes it finish. <bookmark mark='a'/> If a bound hasn't moved, leave it. If it has, let it "
+            "jump straight to infinity. <bookmark mark='b'/> In the first round x's upper bound goes from zero to "
+            "one, so off it goes. <bookmark mark='c'/> The next round gives zero to a hundred, which fits inside. "
+            "We can stop. <bookmark mark='d'/> But infinity is too big, so now narrow it. Run the loop again, and "
+            "let only the infinite bound come back down: zero to a hundred. <bookmark mark='e'/> That's two "
+            "rounds and two narrowing steps, in place of a hundred and one. On the loop with two counters, the "
+            "plain method never stops at all."
         ) as vo:
             self.play(FadeIn(head), FadeIn(nl), FadeIn(nums), FadeIn(inf), FadeIn(bar), FadeIn(txt))
             vo.wait_until("a")
@@ -335,12 +356,14 @@ class Absint(WatchScene):
             alarm, LEFT)
         assert not gap["assert_proved"]
         with self.voiceover(
-            "Intervals have a blind spot. <bookmark mark='a'/> Here i counts to ten and j goes up by two, so j is "
-            "always twice i, and ends at twenty. <bookmark mark='b'/> Plain iteration bounds i by the test, but "
-            "nothing bounds j on its own, and its interval climbs by two every round, for ever. <bookmark mark='c'/> "
-            "Widening sends j to infinity, and narrowing cannot bring it back. <bookmark mark='d'/> So the assertion "
-            "that j is twenty is not proved: a false alarm, on a correct program. <bookmark mark='e'/> What was lost "
-            "is the relation. Relational domains keep j equal to two i, and with i equal to ten, j is twenty."
+            
+            "Ranges have a blind spot. <bookmark mark='a'/> Here i counts to ten, and j goes up by two each time. "
+            "So j is always twice i, and it ends at twenty. <bookmark mark='b'/> The test keeps i under control. "
+            "Nothing does that for j, and its range climbs by two every round, for ever. <bookmark mark='c'/> "
+            "Widening sends j to infinity, and narrowing can't bring it back. <bookmark mark='d'/> So the tool "
+            "can't prove that j is twenty. That's a false alarm, on a program that's right. <bookmark mark='e'/> "
+            "What we lost is how the two belong together. There are richer methods that remember j equals two i, "
+            "and then the answer is twenty again."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code), FadeIn(P))
             vo.wait_until("a")

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, load, module_box, mono
 
@@ -27,11 +29,27 @@ def tile(title, body, col, w=5.8, h=2.2):
 class Collab(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.design()
         self.positions()
         self.transform()
         self.crdt()
         self.cursors()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two friends are on the phone, each with a copy of the same shopping list. One says: cross out number "
+            "three. <bookmark mark='a'/> But the other has just added eggs at the top. Number three was milk. Now "
+            "it's bread. <bookmark mark='b'/> Both did exactly what was asked, and their lists no longer match. "
+            "<bookmark mark='c'/> Three simply meant something else by the time it was heard."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > clipboard + clipboard"), r"cross out number three"),
+                B.Panel(B.row(B.note_(r'3. milk', '#C9D3E0', 80), B.arrow(), B.note_(r'3. bread', '#FFD166', 80), buff=0.7), r"eggs went in at the top"),
+                B.Panel(picture("clipboard /= clipboard"), r"two lists that don't match"),
+                B.Panel(B.row(B.say_(r'3', '#FFD166', 190), B.say_(r'?', '#FF7A7A', 190), buff=0.6), r"what does three mean now?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"A collaborative editor", r"How do several people type into one document at once?", lit=(1989, 2011), extra=((1989, r"Ellis and Gibbs: \ transformation"),
@@ -174,15 +192,16 @@ class Collab(WatchScene):
         cap = label(rf"{d['trials']:,} random pairs of concurrent edits: \ converged", font_size=18, color=GREY_A)
         VGroup(cap, chart).arrange(DOWN, buff=0.25).move_to([3.4, -1.75, 0])
         with self.voiceover(
-            "Operational transformation, from Clarence Ellis and Simon Gibbs in 1989, repairs an operation before "
-            "applying it. <bookmark mark='a'/> A transforms B's insert at eleven against its own concurrent insert "
-            "at one. That came earlier in the text, so B's position shifts right, to twelve. <bookmark mark='b'/> "
-            "Now both copies agree. <bookmark mark='c'/> The rules are few: an insert before you pushes you right, a "
-            "delete before you pulls you left, and a tie is settled by a fixed priority between sites. "
-            "<bookmark mark='d'/> Over five thousand random pairs of concurrent edits, transformation converged "
-            "every time; applied as sent, only about six in a hundred did. <bookmark mark='e'/> With many sites the "
-            "original algorithm was later found to diverge, so Jupiter, in 1995, and later Google Docs route every "
-            "operation through one server, which fixes a single order."
+            
+            "One answer is to repair an edit before applying it. That's operational transformation, from 1989. "
+            "<bookmark mark='a'/> A has B's insert at eleven, and has just inserted something at one. That was "
+            "earlier in the text, so B's position shifts right, to twelve. <bookmark mark='b'/> Now both copies "
+            "agree. <bookmark mark='c'/> The rules are few. An insert before you pushes you right, a delete "
+            "before you pulls you left, and a tie is settled by a fixed order between people. <bookmark "
+            "mark='d'/> Over five thousand random pairs of edits, this converged every time. Applied as sent, "
+            "only about six in a hundred did. <bookmark mark='e'/> With many people, the original method was "
+            "later found to drift apart. So Jupiter, in 1995, and later Google Docs, send every edit through one "
+            "server, which fixes a single order."
         ) as vo:
             self.play(FadeIn(head), FadeIn(c1))
             vo.wait_until("a")

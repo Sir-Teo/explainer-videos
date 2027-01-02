@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono, tag_box
 
@@ -26,10 +28,26 @@ def path_edges(edges, depth, leaf):
 class Types(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.theorem()
         self.abstract()
         self.refine()
         self.midpoint()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three metres plus four kilograms makes seven what? <bookmark mark='a'/> A teacher strikes it out at "
+            "once. They don't even look at the numbers. <bookmark mark='b'/> The units are wrong, so the answer "
+            "has to be nonsense. <bookmark mark='c'/> It's a very cheap check, and it catches a lot of mistakes. "
+            "What if every line of a program were checked like that, before it ever ran?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'3 m + 4 kg = 7', '#FFD166', 120), B.say_(r'?', '#FF7A7A', 170), buff=0.3), r"seven what?"),
+                B.Panel(B.row(B.crossed(B.say_(r'3 m + 4 kg', '#FFD166', 130))), r"struck out at once"),
+                B.Panel(picture("ruler /= scales"), r"the units are wrong"),
+                B.Panel(picture("code_page > shield_check"), r"check every line like that"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Types as lightweight proofs", r"What does a type checker prove?", lit=(1978, 2008), extra=((1978, r"Milner: \ well-typed programs cannot go wrong"),
@@ -118,13 +136,15 @@ class Types(WatchScene):
         cite = note(r"Cousot, \ ``Types as abstract interpretations'' \ (1997)", font_size=17).to_edge(DOWN, buff=0.3)
         cite.to_edge(LEFT, buff=0.6)
         with self.voiceover(
-            "Why is checking so cheap? <bookmark mark='a'/> A type checker is an abstract interpreter, in the sense "
-            "of chapter eight: it runs the program on types instead of values. <bookmark mark='b'/> Types flow up the"
-            " tree. x plus one is an int; both branches of the if are ints; so the whole expression is an int. "
-            "<bookmark mark='c'/> Patrick Cousot made the connection precise in 1997. <bookmark mark='d'/> And like "
-            "intervals, the abstraction loses information. This expression never goes wrong, because its condition is"
-            " always true, but its two branches have different types, so it is rejected. Sound, and therefore "
-            "incomplete."
+            
+            
+            "Why is this so cheap? <bookmark mark='a'/> Because the checker runs the program with types in place "
+            "of values. It's the same trick as in the last chapter. <bookmark mark='b'/> The types flow up the "
+            "tree. x plus one is an int. Both branches of the if are ints. So the whole thing is an int. "
+            "<bookmark mark='c'/> Patrick Cousot made the link exact in 1997. <bookmark mark='d'/> And, as with "
+            "ranges, something gets lost. This expression never goes wrong, because its condition is always true. "
+            "But its two branches have different types, so it's refused. A bad program never gets through, and "
+            "some good ones don't either."
         ) as vo:
             self.play(FadeIn(head), FadeIn(src), *[FadeIn(b) for b in boxes.values()], Create(lines))
             vo.wait_until("a")
@@ -187,12 +207,13 @@ class Types(WatchScene):
         cite = note(r"Freeman and Pfenning, \ ``Refinement types for ML'' \ (1991)", font_size=17).to_edge(
             DOWN, buff=0.25)
         with self.voiceover(
-            "Tim Freeman and Frank Pfenning introduced refinement types in 1991. <bookmark mark='a'/> A refinement "
-            "type is a base type with a predicate. Int is every integer. <bookmark mark='b'/> The naturals are the "
-            "integers v with v at least zero. <bookmark mark='c'/> The valid indices of an array of length n run from"
-            " zero up to n, excluded. <bookmark mark='d'/> A subtype is a subset, which is an implication: whatever "
-            "satisfies p satisfies q. <bookmark mark='e'/> So every index is a natural, because zero at most v below "
-            "n implies zero at most v. Type checking has become logic, and the logic can go to a solver."
+            
+            "In 1991 Tim Freeman and Frank Pfenning made types sharper. <bookmark mark='a'/> A refinement type is "
+            "an ordinary type with a condition. Int is every integer. <bookmark mark='b'/> Add v at least zero, "
+            "and you have the naturals. <bookmark mark='c'/> Add v below n as well, and you have the places in an "
+            "array of length n. <bookmark mark='d'/> A smaller type sits inside a bigger one when everything that "
+            "meets p also meets q. <bookmark mark='e'/> So every index is a natural. Checking types has turned "
+            "into logic, and logic can go to a solver."
         ) as vo:
             self.play(FadeIn(head), FadeIn(nl), FadeIn(nums), FadeIn(cite))
             vo.wait_until("a")

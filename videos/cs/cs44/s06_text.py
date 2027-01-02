@@ -7,6 +7,10 @@ import numpy as np
 
 from manim import Text as Glyphs
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -40,10 +44,27 @@ def _pixel_row(cover, x0, y, cell=0.42, color=WHITE, rows=3):
 class Text(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.outlines()
         self.raster()
         self.hinting()
         self.subpixel()
+
+    def way_in(self):
+        with self.voiceover(
+            "Try to sew your name onto graph paper, one square at a time. <bookmark mark='a'/> The straight "
+            "letters are easy. Then you come to an S, and it turns out like a staircase. <bookmark mark='b'/> So "
+            "you cheat. Where the curve only clips a square, you use a paler thread. <bookmark mark='c'/> Step "
+            "back a little, and the staircase is gone. Most of the letters you read on a screen are sewn that "
+            "way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[pix.box('', c, 20, w=0.8, h=0.8) for c in ('#5AC8FA',)*7], buff=0.06), r"one square at a time"),
+                B.Panel(B.row(B.say_('S', '#5AC8FA', 230), B.arrow(), B.pic('steps', 2.2), buff=0.8), r"a curve turns into stairs"),
+                B.Panel(B.row(*[Square(0.95, stroke_width=0, fill_color='#5AC8FA', fill_opacity=o) for o in (1, 1, 0.75, 0.5, 0.25, 0.1)], buff=0.06), r"paler thread at the edge"),
+                B.Panel(picture("eye + newspaper"), r"step back, and it's smooth"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Text on screens", r"How does a curve become letters people can read?", lit=(1991, 2001), extra=((1991, r"TrueType"), (2001, r"ClearType in Windows XP")), part=PART, said="Chapter five. Text on screens.")
@@ -91,13 +112,14 @@ class Text(WatchScene):
         cap = label(r"DejaVu Serif, \ as Manim stores it: \ cubic curves", font_size=17, color=GREY_B).next_to(
             word, DOWN, buff=0.45)
         with self.voiceover(
-            "A letter on a screen begins as a shape, not as pixels. <bookmark mark='a'/> A font stores each glyph as "
-            "an outline: closed paths of Bézier curves, pinned by anchor points on the curve and pulled towards "
-            "control points off it. <bookmark mark='b'/> TrueType, released by Apple in 1991, uses quadratic curves; "
-            "PostScript fonts use cubic ones. Either way, one outline serves every size. <bookmark mark='c'/> To draw "
-            "it, lay the pixel grid over the outline and ask whether each pixel's centre is inside: count how often a "
-            "ray from the centre crosses the outline, using Part 22's orientation test. An odd count means inside. "
-            "Part 51 will rasterize triangles the same way."
+            
+            "A letter begins as a shape, not as pixels. <bookmark mark='a'/> A font stores its outline: closed "
+            "loops of Bézier curves, held by points on the curve, and pulled towards points off it. <bookmark "
+            "mark='b'/> TrueType, from Apple in 1991, uses quadratic curves, and PostScript cubic ones. Either "
+            "way, one outline does for every size. <bookmark mark='c'/> To draw it, lay a grid of pixels on top, "
+            "and ask of each one: is its centre inside? Send a ray out from the centre, and count how often it "
+            "crosses the outline, with Part 22's orientation test. An odd number means inside. Part 51 fills "
+            "triangles the same way."
         ) as vo:
             self.play(FadeIn(head), Create(word), FadeIn(cap), run_time=2)
             vo.wait_until("a")
@@ -201,13 +223,14 @@ class Text(WatchScene):
                           color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([3.7, 0.2, 0])
         with self.voiceover(
-            "Coverage alone does not make small text sharp. <bookmark mark='a'/> Here are three identical stems, "
-            "like the legs of an m, each one and four tenths of a pixel wide. One becomes a grey smear across two "
-            "pixels, one is solid on one side, one spreads over three. Equal strokes look unequal. "
-            "<bookmark mark='b'/> Hinting fixes this. A TrueType font carries small programs, bytecode for a stack "
-            "machine inside the rasterizer, that move the outline's points onto pixel boundaries at each size, so "
-            "every stem comes out one crisp pixel wide. <bookmark mark='c'/> It matters most at eight to twelve "
-            "pixels, where a stroke is a single pixel, and much less on dense screens."
+            
+            "Greys alone don't make small text sharp. <bookmark mark='a'/> Here are three identical stems, like "
+            "the legs of an m, each one and four tenths of a pixel wide. One is a smear over two pixels, one is "
+            "solid on one side, and one spreads over three. They're the same, and they look different. <bookmark "
+            "mark='b'/> Hinting puts that right. A TrueType font carries little programs, which nudge the outline "
+            "onto the edges of the pixels at each size, so that every stem comes out one crisp pixel wide. "
+            "<bookmark mark='c'/> It matters most at eight to twelve pixels, and much less on today's dense "
+            "screens."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

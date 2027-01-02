@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, commit_dot, grid_table, load, mono)
 
@@ -13,6 +14,7 @@ from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_bl
 class Merge(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bases()
         self.painting()
         self.editgraph()
@@ -20,6 +22,21 @@ class Merge(WatchScene):
         self.resolution()
         self.rewrite()
         self.bisect()
+
+    def way_in(self):
+        with self.voiceover(
+            "You and a friend each take a copy of the same story home and fix it. Now there are two versions. "
+            "<bookmark mark='a'/> In yours, the hero has a dog. In your friend's, it's a cat. Who changed it? You "
+            "can't tell. <bookmark mark='b'/> Then you find the original in a drawer, and it says dog. <bookmark "
+            "mark='c'/> So your friend changed it, and you didn't. The cat stays. Every merge needs that drawer."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2, '#5AC8FA'), B.pic('two_docs', 2.2), D.person(2.2, '#FFD166'), buff=0.9), r"one story, two versions"),
+                B.Panel(B.row(B.pic('dog', 2.4), B.say_(r'or', '#9AA4B2', 90), D.tablet(0.1) if 0 else B.say_(r'cat?', '#FFD166', 150), buff=0.9), r"who changed it?"),
+                B.Panel(B.row(B.named(B.pic('dog', 2.3), r'the original', '#C9D1DC', 50), buff=0), r"the original says dog"),
+                B.Panel(B.row(B.pic('dog', 2.2), B.arrow(), B.say_(r'cat', '#4CD98A', 170), buff=0.9), r"only one side changed it"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Merging and bisecting", r"How do two lines of work become one?", lit=(1986, 2021), extra=((1986, r"Myers: \ the O(ND) diff"),
@@ -48,14 +65,14 @@ class Merge(WatchScene):
                           font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([4.2, 0.2, 0])
         with self.voiceover(
-            "History is a directed acyclic graph: every commit points to its parents. To merge two branches, git "
-            "first finds where they diverged. <bookmark mark='a'/> A merge base is a best common ancestor: a commit "
-            "that both branches contain and that is not an ancestor of another such commit, the lowest common "
-            "ancestor of Part 18 generalized to graphs. <bookmark mark='b'/> Usually there is one. But in this "
-            "history each branch merged the other, a criss-cross, and commits five and six have two merge bases, "
-            "one and two, neither better than the other. <bookmark mark='c'/> Git's recursive strategy merges the "
-            "two bases first into a virtual ancestor, and merges against that. Its replacement since 2021, called "
-            "ort, does the same, many times faster."
+            
+            "To merge two branches, git first has to find that original. Every commit points back to its parents, "
+            "so it can look. <bookmark mark='a'/> It wants a commit that's in both histories, and isn't an "
+            "ancestor of an even later one. That's called a merge base. <bookmark mark='b'/> Usually there's just "
+            "one. But in this history each branch has merged the other, and commits five and six have two merge "
+            "bases, one and two, neither better than the other. <bookmark mark='c'/> Git's answer is to merge "
+            "those two first, into an original that never really existed, and then merge against that. Since 2021 "
+            "it has used a new version of this strategy, called ort, which does the same many times faster."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(d) for d in dots.values()], FadeIn(names), Create(edges))
             for mk, n in zip("abc", notes):
@@ -232,15 +249,15 @@ class Merge(WatchScene):
                           r"always", 5.6, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.6, -0.2, 0])
         with self.voiceover(
-            "Every merge rests on a diff, and Part 21 showed what a diff is: a shortest path. "
-            "<bookmark mark='a'/> Lay the old text along the top and the new down the side. Moving right deletes a "
-            "letter of the old; moving down inserts a letter of the new; and where the letters match, a diagonal "
-            "keeps it, for free. <bookmark mark='b'/> The shortest edit script is the path with fewest horizontal and "
-            "vertical steps. For Eugene Myers' own example it needs five edits and keeps four letters. "
-            "<bookmark mark='c'/> His algorithm of 1986 explores paths in order of how many edits they use, keeping "
-            "only the furthest point each can reach, so its time grows with the size of the difference rather than "
-            "the size of the files. Since versions of a file usually differ a little, that is exactly the case that "
-            "matters."
+            
+            "Every merge needs to know what changed, and that turns out to be a question about the shortest path. "
+            "<bookmark mark='a'/> Put the old text along the top, and the new one down the side. A step to the "
+            "right deletes a letter of the old. A step down inserts a letter of the new. Where the letters match, "
+            "you can slide along the diagonal for free. <bookmark mark='b'/> The smallest change is the path with "
+            "the fewest steps right and down. In Eugene Myers' own example, that's five edits, and four letters "
+            "are kept. <bookmark mark='c'/> His method of 1986 first looks how far it can get with no edits, then "
+            "with one, then two. So the time depends on how big the difference is, and not only on how big the "
+            "files are. Two versions of a file usually differ a little, so that's just what we need."
         ) as vo:
             self.play(FadeIn(head), Create(grid), FadeIn(la), FadeIn(lb))
             vo.wait_until("a")
@@ -306,14 +323,16 @@ class Merge(WatchScene):
                                        (r"stale", GREY_B))]).arrange(RIGHT, buff=0.45).move_to([0, 2.15, 0])
         ring = Circle(radius=0.3, color=YES, stroke_width=4, fill_opacity=0)
         with self.voiceover(
-            "How does git find merge bases quickly in a history of millions of commits? <bookmark mark='a'/> It walks "
-            "backwards from both commits at once, newest first, painting each commit it reaches with the side or "
-            "sides that reached it. <bookmark mark='b'/> A commit painted by both sides is a common ancestor. Its own "
-            "ancestors are painted stale, so they will not be reported as well, and the walk stops when only stale "
-            "commits are left. <bookmark mark='c'/> The cost depends on how far the branches have drifted, not on the "
-            "length of history, and since 2018 a commit-graph file storing generation numbers lets git stop "
-            "earlier still. <bookmark mark='d'/> The same walk answers which commits one branch has that another "
-            "lacks, and whether a push only moves a branch forward."
+            
+            "How does git find that common ancestor among millions of commits? <bookmark mark='a'/> It walks "
+            "backwards from both branches at once, newest first, and paints every commit it reaches with the "
+            "colour of the side it came from. <bookmark mark='b'/> A commit painted in both colours is a common "
+            "ancestor. Everything older than that is marked stale, so it won't be reported as well. When only "
+            "stale commits are left, the walk is over. <bookmark mark='c'/> So the cost depends on how far the "
+            "branches have drifted apart, and not on how long the history is. Since 2018, a file that stores a "
+            "generation number for each commit lets git stop even sooner. <bookmark mark='d'/> The same walk "
+            "tells you which commits one branch has and the other lacks, and whether a push only moves a branch "
+            "forward."
         ) as vo:
             self.play(FadeIn(head), Create(edges), *[FadeIn(d) for d in dots.values()], FadeIn(tips), FadeIn(legend))
             self.play(dots["c5"].animate.set_color(DATA), dots["d3"].animate.set_color(LAM))

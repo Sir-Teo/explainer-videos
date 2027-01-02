@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load
 
@@ -15,10 +18,27 @@ def _spread(ax, x, ys, color):
 class Cuped(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.derive()
         self.measured()
         self.interval()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two teachers try two ways to teach reading. In June both classes take a test, and one does better. "
+            "<bookmark mark='a'/> But some of those children could read before they came. <bookmark mark='b'/> So "
+            "don't look at the score. Look at how far each child has come since September. <bookmark mark='c'/> "
+            "What they knew already drops out, and a small difference between the teachers, hidden until now, "
+            "stands up."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(6, '#5AC8FA', 2.0, 3, None), B.say_('vs', '#9AA4B2', 70), B.people(6, '#FFD166', 2.0, 3, None), buff=0.7), r"two classes, one test"),
+                B.Panel(B.row(D.person(2.0, '#4CD98A'), D.book(2.2), buff=0.5), r"some could read already"),
+                B.Panel(picture("calendar > steps"), r"how far has each one come?"),
+                B.Panel(picture("magnifier > seal"), r"now the difference shows"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Less noise, \ same truth", r"Can a user's past make an experiment more precise?", lit=(2013,), extra=((2013, r"Deng, \ Xu, \ Kohavi and Walker: \ CUPED"),), part=PART, said="Chapter ten. Less noise, same truth.")
@@ -103,14 +123,15 @@ class Cuped(WatchScene):
         whys[1:].arrange(DOWN, aligned_edge=LEFT, buff=0.18).next_to(steps, DOWN, buff=0.45)
         whys[0].next_to(steps[1], RIGHT, buff=0.5)
         with self.voiceover(
-            "How much does it help? <bookmark mark='a'/> Expand the variance of the adjusted metric: the variance "
-            "of Y, minus twice theta times the covariance, plus theta squared times the variance of X. "
-            "<bookmark mark='b'/> It is a parabola in theta, smallest where the derivative vanishes: at the "
-            "covariance over the variance of X, the slope of the regression line. <bookmark mark='c'/> Put that "
-            "back, and the variance is the plain one times one minus rho squared, rho being the correlation of "
-            "past and present. <bookmark mark='d'/> And the truth is the same, because X was measured before "
-            "randomization: both groups have the same average past, in expectation, so the adjustment removes noise "
-            "and not effect. Hence the one rule: never adjust by anything the treatment could change."
+            
+            "How much does it help? <bookmark mark='a'/> Write out the variance of the adjusted metric: the "
+            "variance of Y, minus twice theta times the covariance, plus theta squared times the variance of X. "
+            "<bookmark mark='b'/> As theta changes, that's a parabola. Its lowest point is the covariance over "
+            "the variance of X, which is just the slope of the regression line. <bookmark mark='c'/> Put that "
+            "back in, and the variance is the plain one times one minus rho squared, where rho is the correlation "
+            "of past and present. <bookmark mark='d'/> And the answer itself doesn't move. X was measured before "
+            "the coin was tossed, so on average both groups have the same past. That gives the one rule: never "
+            "adjust by anything the change could have touched."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

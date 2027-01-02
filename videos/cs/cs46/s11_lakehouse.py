@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, code_block, grid_table, load,
                                    module_box, mono, tag_box, trace)
@@ -14,10 +16,27 @@ def link(a, b, color=GREY_B, width=2.0):
 class Lakehouse(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lake()
         self.snapshots()
         self.optimistic()
         self.timetravel()
+
+    def way_in(self):
+        with self.voiceover(
+            "Look in any shared folder. Report. Report final. Report final two. Really final. <bookmark "
+            "mark='a'/> One person is halfway through saving, another opens what is there, and prints half a "
+            "report. <bookmark mark='b'/> A third deletes the old ones, and last month's numbers are gone for "
+            "good. <bookmark mark='c'/> A company that keeps its data as a folder of files has this problem with "
+            "millions of them."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.note_(r'final', '#C9D3E0', 56), B.note_(r'final 2', '#FFD166', 56), B.note_(r'REALLY final', '#FF7A7A', 56), buff=0.5), r"which one is real?"),
+                B.Panel(picture("folder + p2"), r"half saved, already read"),
+                B.Panel(picture("!two_docs"), r"the old version is gone"),
+                B.Panel(picture("folder*9 > ?"), r"now a million files"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Tables on object storage", r"Can a pile of files behave like a database table?", lit=(2018, 2020), extra=((2018, r"Apache Iceberg"),

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -13,8 +15,24 @@ def f(x, y):
 class Convex(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.descent()
         self.page()
+
+    def way_in(self):
+        with self.voiceover(
+            "Let go of a marble anywhere in a round bowl. It always ends up in the same place, at the bottom. "
+            "<bookmark mark='a'/> Now do it with an egg box. Where it stops depends on where you let go, and "
+            "another hollow may be deeper. <bookmark mark='b'/> So if your problem is shaped like a bowl, you can "
+            "just roll downhill. <bookmark mark='c'/> The only question left is how fast."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(FunctionGraph(lambda x: 0.4*x*x-1.3, x_range=[-2.7,2.7], color='#4CD98A', stroke_width=8), Dot([0,-1.13,0], radius=0.17, color='#FFD166')), r"a bowl has one bottom"),
+                B.Panel(VGroup(FunctionGraph(lambda x: 0.55*np.cos(2.6*x)+0.12*x, x_range=[-3.6,3.6], color='#FF7A7A', stroke_width=8), Dot([1.19,-0.24,0], radius=0.17, color='#FFD166')), r"an egg box has many"),
+                B.Panel(VGroup(FunctionGraph(lambda x: 0.4*x*x-1.3, x_range=[-2.7,2.7], color='#4CD98A', stroke_width=8), Dot([-2.1,0.7,0], radius=0.17, color='#FFD166'), Arrow([-1.7,0.3,0],[-0.5,-0.95,0], color='#FFD166', stroke_width=7, buff=0)), r"so just roll downhill"),
+                B.Panel(picture("clock > ?"), r"how fast can you get there?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Convex optimization in a page", r"Why is convexity the dividing line?", lit=(1939, 1951), extra=((1939, r"Karush"), (1951, r"Kuhn--Tucker")), part=PART, said="Chapter thirteen. Convex optimization in a page.")
@@ -67,17 +85,16 @@ class Convex(WatchScene):
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             (
-            "This small convex example lets us compare actual optimization paths. <bookmark mark='a'/> The "
-            'function is a two-dimensional log-sum-exp with the displayed coefficients. Its independent analytic '
-            'optimum is minus half log two, zero. This instance is only moderately conditioned near that point. '
-            "<bookmark mark='b'/> Gradient descent chooses step lengths by backtracking. <bookmark mark='c'/> "
-            'Here it needs forty steps to make objective error less than ten to the minus ten, measured against '
-            "the analytic value rather than Newton's last iterate. <bookmark mark='d'/> Newton solves the local "
-            "Hessian system to obtain a step. <bookmark mark='e'/> Here it needs four steps. Quadratic local "
-            'convergence requires regularity and a sufficiently close starting region; four observations do not '
-            "prove a general digits-doubling law. <bookmark mark='f'/> A Newton step costs a linear solve. "
-            'Structure, sparsity and dimension decide whether that cost is worthwhile; there is no universal '
-            'winner.'
+            
+            "Here's a bowl, seen from above. Two ways down. <bookmark mark='a'/> We know exactly where the bottom "
+            "is, so we can measure how close each one gets. <bookmark mark='b'/> The first is gradient descent. "
+            "Feel which way is steepest, and take a step that way. If it's too long, shorten it. <bookmark "
+            "mark='c'/> It needs forty steps to get within ten to the minus ten of the lowest value. <bookmark "
+            "mark='d'/> The second is Newton's method. It also feels how the ground curves, and jumps to where "
+            "the bottom ought to be. <bookmark mark='e'/> Four steps. Close to the bottom, Newton's method gets "
+            "better and better at a tremendous rate. Far away, it may need help. <bookmark mark='f'/> But each of "
+            "Newton's steps means solving a system of equations. With millions of unknowns, that can be too much. "
+            "So neither wins every time."
         )
         ) as vo:
             hbg = BackgroundRectangle(head, color=config.background_color, fill_opacity=1, buff=0.12)
@@ -120,19 +137,18 @@ class Convex(WatchScene):
         ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.45)
         with self.voiceover(
             (
-            "Convexity gives powerful guarantees with explicit premises. <bookmark mark='a'/> Every local "
-            'minimum of a convex objective on a convex domain is global, but existence of a dual certificate '
-            "needs appropriate duality conditions. <bookmark mark='b'/> For differentiable convex inequalities, "
-            'KKT includes primal feasibility, nonnegative multipliers, stationarity and complementary slackness. '
-            "Slater's condition is one sufficient regularity condition for necessity and strong duality. "
-            "<bookmark mark='c'/> The multipliers generalize LP shadow prices. <bookmark mark='d'/> LP, convex "
-            'quadratic, second-order cone and semidefinite formulations offer increasingly expressive structured '
-            "models. <bookmark mark='e'/> Polynomial complexity claims must specify input representation, an "
-            'available barrier or oracle, accuracy and conditioning. Arbitrary convex functions do not '
-            "automatically admit a uniform polynomial algorithm. <bookmark mark='f'/> General nonconvex "
-            "optimization can be NP-hard; individual nonconvex problems can still be easy. <bookmark mark='g'/> "
-            "Rockafellar's convex versus nonconvex watershed is a useful organizing principle, with these "
-            'assumptions kept visible.'
+            
+            "So here's the page to remember. <bookmark mark='a'/> If the problem is a bowl, and the region has no "
+            "dents, then any bottom is the bottom. <bookmark mark='b'/> There are four signs that you've found "
+            "it. You're inside the limits. No price is negative. All the pushes and pulls balance. And a limit "
+            "that isn't touched has price zero. In well-behaved problems they're exactly what you need. <bookmark "
+            "mark='c'/> Those are the prices from the duality chapter again. <bookmark mark='d'/> And there's a "
+            "ladder of such problems, from flat walls to round ones, up to the arrows on the globe. <bookmark "
+            "mark='e'/> The higher you climb, the more you can say, and the more it costs. How fast it goes also "
+            "depends on how the problem is given to you. <bookmark mark='f'/> Without the bowl, things can be "
+            "NP-hard. Though some of those problems are still easy. <bookmark mark='g'/> The mathematician "
+            "Tyrrell Rockafellar put it like this: the great watershed isn't between linear and nonlinear. It's "
+            "between convex and nonconvex."
         )
         ) as vo:
             self.play(FadeIn(head))

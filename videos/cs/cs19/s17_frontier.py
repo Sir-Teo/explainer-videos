@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, concept_card, grid_table, load,
                                    mono, words)
@@ -8,10 +10,26 @@ from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.omega()
         self.seth()
         self.lower()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "How fast can a person run a hundred metres? <bookmark mark='a'/> To show that a time is possible, "
+            "somebody only has to run it. <bookmark mark='b'/> To show that a time is impossible, you'd have to "
+            "speak for every runner who will ever live. <bookmark mark='c'/> It's the same with methods. A faster "
+            "one just has to be found. But how do you prove there's nothing left to find?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("sneaker > clock"), r"how fast is possible?"),
+                B.Panel(picture("p1 > trophy"), r"possible: one runner will do"),
+                B.Panel(picture("crowd > lock"), r"impossible: speak for everyone"),
+                B.Panel(picture("light_bulb vs lock"), r"found, or proved impossible?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ how fast can we multiply?", r"Are these algorithms the last word?", lit=(2024,), extra=((2015, r"edit distance and SETH"), (2019, r"$n \log n$ multiplication"),
@@ -27,16 +45,15 @@ class Frontier(WatchScene):
             concept_card("a barrier for a method is not a lower bound for the problem",r"field, exponent, constants and crossover are separate questions",[0,-2.35,0],width=12.2,height=1.25,color=HEAD),
         ]
         with self.voiceover(
-            "Research barriers must name the method they restrict. <bookmark mark='a'/> Many exponent improvements "
-            'analyze powers of Coppersmith-Winograd tensors through laser-method refinements. That is a family of '
-            "constructions, not the definition of all matrix multiplication. <bookmark mark='b'/> Ambainis, Filmus "
-            "and Le Gall's 2015 two-point-three-zero-seven-eight barrier concerns their specified generalized laser "
-            "framework. <bookmark mark='c'/> Later universal-method results give other barriers for specified "
-            'starting tensors. None is an unconditional lower bound of that size for matrix multiplication itself. '
-            "<bookmark mark='d'/> New constructions, parameter choices and numerical optimization can improve upper "
-            'bounds within the limits that actually apply. Our dated examples distinguish a proven method restriction'
-            " from an unproved universal impossibility. <bookmark mark='e'/> Arithmetic exponent, input field, "
-            'constants and practical crossover remain separate questions.'
+            
+            "How low can omega go? Sometimes you can prove that one particular method will run out. <bookmark "
+            "mark='a'/> Most of the progress since 1990 refines the same starting point, built by Coppersmith and "
+            "Winograd. <bookmark mark='b'/> In 2015, Ambainis, Filmus and Le Gall showed that a broad version of "
+            "this method can't get below two point three zero seven eight. <bookmark mark='c'/> Later results put "
+            "similar limits on other ways of starting. But these are limits on a method. They don't say that "
+            "multiplying matrices must cost that much. <bookmark mark='d'/> So the numbers can still creep down, "
+            "and a new idea could go further. <bookmark mark='e'/> And whether any of it helps on a real machine "
+            "is another question."
         ) as vo:
             self.play(FadeIn(head))
             for mk, p in zip("abcde", pts):
@@ -62,15 +79,14 @@ class Frontier(WatchScene):
         implication=Arrow([0,1.25,0],[0,.86,0],buff=.05,color=GREY_B)
         pts[1].add(implication)
         with self.voiceover(
-            "Now distinguish a conditional lower bound from a timing curve. <bookmark mark='a'/> SETH says that for "
-            'every positive epsilon there is a clause width k for which k-SAT has no algorithm with a two-to-the-one-'
-            'minus-epsilon-N exponential factor, apart from polynomial input factors. The hard width may depend on '
-            "epsilon. <bookmark mark='b'/> Backurs and Indyk's reduction shows that a general exact edit-distance "
-            'algorithm with a fixed truly subquadratic exponent would contradict this hypothesis, already for a fixed'
-            " finite alphabet. <bookmark mark='c'/> Related reductions address LCS and dynamic time warping under "
-            "their respective formulations. <bookmark mark='d'/> <bookmark mark='e'/> Approximate distance"
-            ' changes the task and has much faster guarantees in appropriate regimes. The diagram keeps hypothesis, '
-            'reduction and conclusion separate.'
+            
+            "Nobody has proved that edit distance needs n squared steps. But there's strong evidence. <bookmark "
+            "mark='a'/> It rests on a guess called SETH, about a famous logic puzzle named SAT. Roughly, it says "
+            "you can't do much better there than trying every combination. <bookmark mark='b'/> In 2015, Arturs "
+            "Backurs and Piotr Indyk showed that a much faster method for edit distance would break that guess. "
+            "So if you find one, you've solved something far bigger. <bookmark mark='c'/> Related problems, such "
+            "as the longest shared thread of letters, have results of the same kind. <bookmark mark='d'/> "
+            "<bookmark mark='e'/> If you only need a rough distance, much faster methods do exist."
         ) as vo:
             self.play(FadeIn(head))
             for mk, p in zip("abcde", pts):
@@ -90,15 +106,14 @@ class Frontier(WatchScene):
         distinction=label("method theorem / conditional reduction / general lower bound: different claims",font_size=23,color=GREY_A).move_to([0,-2.4,0])
         pts[3].add(distinction)
         with self.voiceover(
-            "Lower bounds also depend on the computational model. <bookmark mark='a'/> The standard FFT evaluates a "
-            'linear transform in n log n arithmetic operations. That upper bound alone says nothing about all '
-            "possible algorithms. <bookmark mark='b'/> Morgenstern's determinant argument gives an n log n lower "
-            'bound in a bounded-coefficient linear-circuit model. Removing the coefficient restriction removes that '
-            "proof's guarantee. <bookmark mark='c'/> Integer multiplication instead measures bit work; this course's "
-            "NumPy convolution count is not such a lower bound. <bookmark mark='d'/> A method-specific theorem, a "
-            'conjecture-based reduction and a general unconditional lower bound are different kinds of statements. '
-            'Our research question asks about unrestricted linear arithmetic circuits for the DFT, with the field and'
-            ' allowed operations stated.'
+            
+            "And is n log n the best for the Fourier transform? It depends on what you allow. <bookmark "
+            "mark='a'/> The fast transform shows that n log n is enough. It doesn't show that you can't do "
+            "better. <bookmark mark='b'/> In 1973, Jacques Morgenstern proved you can't, as long as you never "
+            "multiply by a large number. Without that rule, his proof falls apart. <bookmark mark='c'/> For whole "
+            "numbers, people count single bits, and that's a different game again. <bookmark mark='d'/> So keep "
+            "three things apart: a limit on one method, a limit that rests on a guess, and a limit on everything. "
+            "For the transform, nobody has the third."
         ) as vo:
             self.play(FadeIn(head))
             for mk, p in zip("abcd", pts):
@@ -117,15 +132,14 @@ class Frontier(WatchScene):
         )
         star=label(r"$\bigstar$ the circuit-model question is open; no supplied solution",font_size=23,color=HEAD).to_edge(DOWN,buff=.5)
         with self.voiceover(
-            "Use precise questions. <bookmark mark='a'/> What is the square matrix multiplication exponent over a "
-            'specified field, and how do useful implementations compare once constants and input sizes are included? '
-            "<bookmark mark='b'/> Can exact edit distance achieve a fixed truly subquadratic worst-case exponent, or "
-            "can a suitable lower bound be proved without SETH? <bookmark mark='c'/> Must unrestricted linear "
-            'arithmetic circuits over the complex numbers use n log n operations for the DFT? The bounded-coefficient'
-            " theorem does not settle this broader model. <bookmark mark='d'/> Which objectives and independence "
-            'structures support a particular greedy rule? Matroids answer a precise weighted-independent-set '
-            "characterization, not every use of greedy reasoning. <bookmark mark='e'/> The starred exercise develops "
-            'the circuit-model question; it has no supplied solution.'
+            
+            "So these are still open. <bookmark mark='a'/> How low is the exponent for multiplying matrices, and "
+            "will the best methods ever pay on a real machine? <bookmark mark='b'/> Can edit distance be found "
+            "much faster than n squared? If not, can anyone prove it without leaning on a guess? <bookmark "
+            "mark='c'/> Does the Fourier transform really need n log n steps, if you may multiply by anything you "
+            "like? <bookmark mark='d'/> And where exactly does greedy work? Matroids settle that for picking the "
+            "heaviest group. Greedy is used for much more. <bookmark mark='e'/> The starred problem in the notes "
+            "is the one about the transform. There's no answer at the back."
         ) as vo:
             self.play(FadeIn(head))
             for mk, q in zip("abcd", qs):

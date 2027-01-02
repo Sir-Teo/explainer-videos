@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import optim as O
 from fractions import Fraction
@@ -9,10 +13,26 @@ from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, View3, 
 class MaxCut(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sphere()
         self.local_bound()
         self.alpha()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "A teacher has two classrooms, and a list of children who can't stop talking to each other. <bookmark "
+            "mark='a'/> She wants to split up as many of these pairs as she can. <bookmark mark='b'/> Toss a coin "
+            "for each child, and on average half the pairs are split. <bookmark mark='c'/> To do much better, "
+            "someone had a very odd idea. Put the children on a globe, and cut it in two."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("speech + speech"), r"they can't stop talking"),
+                B.Panel(B.row(pix.box('room 1', color='#5AC8FA', w=3.0, h=1.9, size=56), pix.box('room 2', color='#FF9F43', w=3.0, h=1.9, size=56), buff=1.0), r"split as many pairs as possible"),
+                B.Panel(B.row(D.coin(1.0), B.arrow(), B.donut(50,'#FFD166',r=1.3,says='1 in 2'), buff=0.9), r"a coin splits half of them"),
+                B.Panel(B.row(VGroup(Circle(1.5, color='#5AC8FA', stroke_width=5), *[Arrow([0,0,0],[1.45*np.cos(a),1.45*np.sin(a),0], buff=0, color=c, stroke_width=6) for a,c in ((0.5,'#4CD98A'),(1.4,'#4CD98A'),(2.3,'#4CD98A'),(3.6,'#FF9F43'),(4.5,'#FF9F43'),(5.3,'#FF9F43'))], Line([-2.1,0.35,0],[2.1,-0.45,0], color='#FFD166', stroke_width=7)), B.pic('snip', 2.2), buff=0.9), r"put them on a globe, and cut"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"A random hyperplane: \ MAX-CUT", r"How do you split a graph to cut the most edges?", lit=(1995,), extra=((1995, r"Goemans--Williamson"),), part=PART, said="Chapter ten. A random hyperplane: MAX-CUT.")
@@ -71,16 +91,17 @@ class MaxCut(WatchScene):
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             (
-            "A geometric relaxation gives a useful route to MAX-CUT. <bookmark mark='a'/> Split vertices into "
-            "two sides and maximize crossing edges, an NP-hard problem. <bookmark mark='b'/> Encode each side by "
-            "a sign, so an edge contributes one minus the sign product over two. <bookmark mark='c'/> Replace "
-            "signs by unit vectors; their Gram matrix gives a semidefinite relaxation. <bookmark mark='d'/> We "
-            'optimize vectors locally by projected gradient. That produces a feasible primal objective, not a '
-            'certified global SDP optimum. The three-dimensional sphere is a separate rank-three visualization. '
-            "<bookmark mark='e'/> For this graph the exact cut is eighteen. A separate rational dual matrix "
-            'certificate bounds it above; local vector values and certified upper bounds are stored separately. '
-            "<bookmark mark='f'/> A random plane through the origin rounds the pictured vectors to an actual "
-            'feasible cut.'
+            
+            "So how do children end up on a globe? <bookmark mark='a'/> You want two sides, with as many lines as "
+            "possible running between them. It's called MAX-CUT, and it's NP-hard. <bookmark mark='b'/> Give one "
+            "side plus one, and the other minus one. A line counts when its two ends have different signs. "
+            "<bookmark mark='c'/> Now relax. Instead of plus or minus one, each child may be an arrow, pointing "
+            "anywhere. Arrows that share a line try to point away from each other. <bookmark mark='d'/> Our "
+            "program nudges the arrows until it can't improve. That might not be the very best arrangement. The "
+            "globe you see has three dimensions, and it's only there to show the idea. <bookmark mark='e'/> For "
+            "this graph the best cut is eighteen. We know because we tried everything, and a separate proof shows "
+            "that no cut can go above its ceiling. <bookmark mark='f'/> Now slice through the centre of the "
+            "globe, in a random direction. Each half is one classroom."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -139,16 +160,16 @@ class MaxCut(WatchScene):
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             (
-            "Why does hyperplane rounding help? <bookmark mark='a'/> Vectors at angle theta are separated with "
-            "probability theta over pi. <bookmark mark='b'/> Compare this probability with the edge's vector "
-            'reward, one minus cosine theta over two. The ratio is at least alpha, about zero point eight seven '
-            "eight. <bookmark mark='c'/> Its minimum is near one hundred thirty-four degrees, checked here by an "
-            "independent scalar root solve. <bookmark mark='d'/> For any fixed vectors, expected cut is at least "
-            'alpha times their own objective. To conclude alpha times the integer optimum, the theorem uses a '
-            'globally optimal SDP solution, or explicitly accounts for its optimization error. Our local solver '
-            "alone supplies neither premise. <bookmark mark='e'/> Independent random vertex labels give the "
-            'elementary one-half guarantee. A finite average of sampled cuts estimates an expectation; it does '
-            'not prove a universal bound.'
+            
+            "Why does a random slice work so well? <bookmark mark='a'/> The further apart two arrows point, the "
+            "more likely the slice comes between them. The chance is the angle divided by pi. <bookmark "
+            "mark='b'/> Compare that with the score the pair had before the slice. At every angle, you keep at "
+            "least eighty-seven point eight per cent of it. <bookmark mark='c'/> The worst angle is about a "
+            "hundred and thirty-four degrees. <bookmark mark='d'/> So on average, you keep at least that share of "
+            "the whole score. If the arrows are the best possible, their score is at least as high as the best "
+            "cut. Then the slice gets you eighty-seven point eight per cent of the best there is. Ours might not "
+            "be the best possible, so we can't claim it. <bookmark mark='e'/> Tossing coins promises only a half. "
+            "And averages over a few slices are a good sign, but they're not a proof."
         )
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl))
@@ -189,16 +210,15 @@ class MaxCut(WatchScene):
         ).arrange(DOWN, buff=0.26).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
             (
-            "These thirty seeded graphs have separately enumerated exact maximum cuts. <bookmark mark='a'/> The "
-            'table compares two hundred valid random vertex assignments and two hundred hyperplanes per graph. '
-            'It reports finite means and best observed cuts. Exact rational positive-definiteness certificates '
-            'give separate dual upper bounds; the projected-gradient objectives remain local primal '
-            "observations. <bookmark mark='b'/> The dated Khot-Kindler-Mossel-O'Donnell result says, under the "
-            'Unique Games Conjecture, no polynomial algorithm uniformly improves alpha by a fixed positive '
-            "amount. <bookmark mark='c'/> Without that conjecture, Håstad's hardness excludes a factor sixteen "
-            "seventeenths plus any fixed epsilon unless P equals NP. <bookmark mark='d'/> Geometry and random "
-            'rounding are the template; the certificate, optimization error and expectation model determine '
-            'which guarantee actually follows.'
+            
+            "We tried it on thirty graphs, and found the true best cut of each by trying everything. <bookmark "
+            "mark='a'/> Each got two hundred random splits, and two hundred slices of the globe. The table shows "
+            "the averages and the best. The ceilings come from separate proofs in exact numbers. <bookmark "
+            "mark='b'/> Could anything fast do better than eighty-seven point eight per cent, every time? If the "
+            "Unique Games Conjecture is right, no. <bookmark mark='c'/> And without that guess, Johan Håstad "
+            "showed that nothing fast can promise more than sixteen seventeenths, unless P equals NP. <bookmark "
+            "mark='d'/> Turn a hard choice into geometry, solve that, and cut at random. It's a recipe that has "
+            "worked many times since."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
@@ -234,7 +254,13 @@ class MaxCut(WatchScene):
             label('separate dual certificate: every cut is at most 1',font_size=24,color=YES),
         ).arrange(DOWN,buff=.35).move_to(RIGHT*2.25)
         if rows.width>7.8:rows.width=7.8;rows.set_x(2.25)
-        with self.voiceover("A two-vertex graph makes the certificate issue visible. Its one edge can certainly be cut. <bookmark mark='a'/> Start our seeded vector solver but allow zero gradient steps. Its feasible local objective is about zero point one three eight, below the exact cut value one. It therefore cannot be an upper bound. <bookmark mark='b'/> Independently choose both dual multipliers equal to one half. The displayed quadratic form is a square divided by four, so the dual matrix is positive semidefinite and the multipliers sum to one. <bookmark mark='c'/> That separate certificate proves every cut is at most one. A feasible cut attaining one and a valid dual upper bound of one close the gap; a local primal value alone would not.") as vo:
+        with self.voiceover(
+            "Here's the smallest example there is: two children, and one line between them. The best cut is one. "
+            "<bookmark mark='a'/> Stop our program before its first step. The arrows score about zero point one "
+            "three eight. That's far below one, so a score like this can't be a ceiling. <bookmark mark='b'/> A "
+            "ceiling needs its own proof. Take one half for each child, and what you get is a square, which can "
+            "never be negative. <bookmark mark='c'/> And that proves no cut can be more than one. We have a cut "
+            "of one, and a ceiling of one. They meet, and the case is closed.") as vo:
             self.play(FadeIn(head),Create(edge),FadeIn(nodes),FadeIn(graph_note),FadeIn(rows[0]))
             vo.wait_until('a');self.play(FadeIn(rows[1]),FadeIn(rows[2]))
             vo.wait_until('b');self.play(FadeIn(rows[3]),FadeIn(rows[4]))

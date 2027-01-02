@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, bar_chart, load
 
@@ -7,11 +10,28 @@ from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes
 class Fitts(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tapping()
         self.channel()
         self.simulate()
         self.edges()
         self.steering()
+
+    def way_in(self):
+        with self.voiceover(
+            "An advert covers your screen, and there's a tiny cross in the corner to close it. You aim, you miss, "
+            "and the advert opens. <bookmark mark='a'/> That was no accident, and it wasn't your finger's fault. "
+            "<bookmark mark='b'/> You'd have hit a door from the same distance with your eyes half shut. "
+            "<bookmark mark='c'/> How far, and how small: with those two numbers, somebody can work out how long "
+            "you'll need."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.box('BUY NOW!', '#FFD166', 90, w=6.0, h=2.3), pix.box('x', '#FF7A7A', 30, w=0.5, h=0.5), buff=0.15), r"now hit that tiny cross"),
+                B.Panel(picture("hand > ?"), r"not your finger's fault"),
+                B.Panel(picture("hand > door"), r"a door is easy"),
+                B.Panel(picture("ruler > clock"), r"how far, how small, how long"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Pointing is a channel", r"How long does it take to hit a target?", lit=(1954, 1992), extra=((1954, r"Fitts: \ reciprocal tapping"),
@@ -45,13 +65,13 @@ class Fitts(WatchScene):
                           color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "In 1954 the psychologist Paul Fitts asked people to tap a metal stylus back and forth between two "
-            "plates, as fast as they could without missing. <bookmark mark='a'/> Each plate has a width, and the "
-            "two are a distance apart. <bookmark mark='b'/> Move the plates farther apart, or make them narrower, "
-            "and the taps slow down. Doubling the distance costs about as much "
-            "as halving the width: only the ratio of distance to width matters, and the time grows with its "
-            "logarithm. He had been reading Shannon, and he called his paper the information capacity of the human "
-            "motor system."
+            
+            "In 1954 the psychologist Paul Fitts asked people to tap back and forth between two metal plates, as "
+            "fast as they could without missing. <bookmark mark='a'/> Each plate has a width, and there's a "
+            "distance between them. <bookmark mark='b'/> Move the plates apart, or make them narrower, and the "
+            "tapping slows down. Twice the distance costs about as much as half the width. So only the ratio of "
+            "the two matters, and the time grows with its logarithm. Fitts had been reading Shannon, and he "
+            "called his paper the information capacity of the human motor system."
         ) as vo:
             self.play(FadeIn(head), FadeIn(p1[:2]), FadeIn(stylus), FadeIn(tag))
             vo.wait_until("a")
@@ -93,13 +113,14 @@ class Fitts(WatchScene):
                           r"\textbf{throughput} in bits per second", W, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([3.6, 0.1, 0])
         with self.voiceover(
-            "Fitts's analogy was Shannon's channel capacity from Part 28. <bookmark mark='a'/> A channel's capacity "
-            "in bits grows with the logarithm of one plus signal over noise. <bookmark mark='b'/> In pointing, the "
-            "distance plays the signal and the width the noise the movement may tolerate. The index of difficulty, "
-            "log of distance over width plus one, counts the bits a movement must deliver. This is Scott "
-            "MacKenzie's form from 1992; it never goes negative, and it fits better than Fitts's original. "
-            "<bookmark mark='c'/> Movement time is then a constant, for starting and stopping, plus a slope times "
-            "the bits. The slope is seconds per bit, and its inverse is a throughput: the bandwidth of a hand."
+            
+            "What does a hand have to do with Shannon? Part 28 measured what a noisy channel can carry. <bookmark "
+            "mark='a'/> The bits grow with the logarithm of one plus signal over noise. <bookmark mark='b'/> In "
+            "pointing, the distance is the signal, and the width is the noise you're allowed. So the log of "
+            "distance over width, plus one, counts the bits a movement has to deliver. That's its index of "
+            "difficulty, in Scott MacKenzie's form from 1992, which fits better than Fitts's own and never goes "
+            "negative. <bookmark mark='c'/> The time is then a constant, for starting and stopping, plus so many "
+            "seconds per bit. Turn that over, and you have the bandwidth of a hand."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -271,12 +292,13 @@ class Fitts(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.7, 0.0, 0])
         tag = note(r"schematic", font_size=16).next_to(items, DOWN, buff=0.2).align_to(items, LEFT)
         with self.voiceover(
-            "Some movements must stay inside a path. <bookmark mark='a'/> To reach a submenu, the pointer travels "
-            "along the parent item, and if it slips out on the way the submenu closes. <bookmark mark='b'/> Johnny "
-            "Accot and Shumin Zhai showed in 1997 that steering through a tunnel takes time proportional to its "
-            "length over its width, summed along the path. That is linear, not logarithmic, so tunnels cost far "
-            "more than targets. <bookmark mark='c'/> Nested menus are tunnels in series. The remedies are wider "
-            "items, shallower menus, and submenus that forgive a diagonal path towards them."
+            
+            "Some movements have to stay on a path. <bookmark mark='a'/> To reach a submenu, you slide along the "
+            "item that opened it. Slip off, and it closes. <bookmark mark='b'/> In 1997 Johnny Accot and Shumin "
+            "Zhai showed that steering through a tunnel takes time in proportion to its length over its width. "
+            "There's no logarithm to soften it, so a tunnel costs far more than a target. <bookmark mark='c'/> "
+            "Menus inside menus are tunnels one after another. Make the items wider, the menus shallower, and let "
+            "people cut the corner."
         ) as vo:
             self.play(FadeIn(head), FadeIn(items), FadeIn(names), FadeIn(tag))
             vo.wait_until("a")

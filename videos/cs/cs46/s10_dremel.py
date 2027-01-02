@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load,
                                    module_box, mono, tag_box)
@@ -88,11 +90,27 @@ def show(recs):
 class Dremel(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.repetition()
         self.definition()
         self.assembly()
         self.payoff()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're moving house, and like packs best with like: plates in one crate, books in another. <bookmark "
+            "mark='a'/> But at the other end, each plate must go back to its own shelf. <bookmark mark='b'/> Even "
+            "the drawer that was empty has to come back empty. <bookmark mark='c'/> So you put a tiny label on "
+            "each thing. How little can it say, and still rebuild the whole house?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house > pallet"), r"pack like with like"),
+                B.Panel(picture("pallet > house"), r"then put every plate back"),
+                B.Panel(picture("shelf > ?"), r"even the empty drawer"),
+                B.Panel(B.row(B.note_(r'0', '#FFD166', 90), B.note_(r'2', '#5AC8FA', 90), B.note_(r'1', '#4CD98A', 90), buff=0.6), r"how small can a label be?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Nested data in columns", r"How can a tree be stored as flat columns, \ and come back?", lit=(2010, 2013), extra=((2010, r"Melnik et al.: \ Dremel"),
@@ -335,14 +353,14 @@ class Dremel(WatchScene):
         for c, b in zip(caps, sys_):
             c.next_to(b, DOWN, buff=0.2)
         with self.voiceover(
-            "Why is this worth the trouble? <bookmark mark='a'/> The levels are tiny integers, two bits each here, "
-            "bit-packed and run-length coded like any other column; in regular data they are nearly constant, and "
-            "almost free. A missing value costs only its levels. In return, nested records get every benefit of "
-            "columns: a query about keywords reads keywords and their levels, and nothing else. <bookmark mark='b'/> "
-            "Dremel's paper reported aggregations over trillion-row tables in seconds, and the system became the "
-            "engine behind Google's BigQuery. <bookmark mark='c'/> Parquet adopted the same levels, in every data "
-            "page. In memory, Apache Arrow stores the same trees another way, as offsets into child arrays with "
-            "bitmaps that mark the nulls."
+            
+            "Why is this worth the trouble? <bookmark mark='a'/> The levels are tiny, two bits each here, and in "
+            "regular data they hardly change, so packed up they're almost free. In return, nested records get "
+            "everything that columns give. A question about keywords reads keywords and their levels, and nothing "
+            "else. <bookmark mark='b'/> Dremel's paper reported sums over trillion-row tables in seconds, and it "
+            "became the engine behind Google's BigQuery. <bookmark mark='c'/> Parquet uses the same levels. In "
+            "memory, Apache Arrow stores the same trees another way, as offsets into child arrays, with bitmaps "
+            "that mark the nulls."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -12,9 +13,25 @@ from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Derandom(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.generator()
         self.identity()
         self.tradeoff()
+
+    def way_in(self):
+        with self.voiceover(
+            "A magician shuffles the cards, and you'd swear the order was pure chance. In fact she knows every "
+            "card. <bookmark mark='a'/> As long as nobody can spot the pattern, a fake shuffle does the job of a "
+            "real one. <bookmark mark='b'/> So could a program run on fake coins, <bookmark mark='c'/> made by "
+            "something too hard for it to see through? Then who needs luck?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("four_cards > shuffle"), r"it looks like pure chance"),
+                B.Panel(picture("eye > ?"), r"nobody spots the pattern"),
+                B.Panel(picture("coin > laptop"), r"fake coins for a program"),
+                B.Panel(picture("mask + dice"), r"who needs real luck?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Hardness against randomness", r"Could every coin be replaced by a hard function?", lit=(1988, 1997), extra=((1988, r"Nisan--Wigderson"), (1997, r"Impagliazzo--Wigderson")), part=PART, said="Chapter two. Hardness against randomness.")
@@ -53,7 +70,14 @@ class Derandom(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(seed, RIGHT, buff=1.6).align_to(seed, UP)
         fit_right(lines)
         with self.voiceover(
-            "The Nisan–Wigderson construction links circuit hardness with pseudorandomness. <bookmark mark='a'/> Apply a hard Boolean function to overlapping subsets of a random seed. The subset system must satisfy quantitative design bounds. <bookmark mark='b'/> The theorem controls distinguishability by circuits of a specified size. <bookmark mark='c'/> A hybrid argument converts a successful distinguisher into a circuit predicting the hard function; suitable hardness amplification supplies the needed average-case hardness. <bookmark mark='d'/> Under sufficiently strong, efficiently evaluable hardness assumptions, the seed can be logarithmic in the simulated input length. Enumerating all seeds then yields deterministic polynomial-time simulation."
+            
+            "Here's how to make fake coins. Noam Nisan and Avi Wigderson found the recipe. <bookmark mark='a'/> "
+            "Start with a few real random bits, the seed. Pick many overlapping groups of them, and feed each "
+            "group to a function that's very hard to compute. Each answer is one fake coin. <bookmark mark='b'/> "
+            "The fakes only have to fool programs of a certain size. <bookmark mark='c'/> Suppose a small program "
+            "could tell them from real coins. Then you could turn it into a small program for the hard function, "
+            "and there isn't one. <bookmark mark='d'/> And the seed is so short that you can try every seed there "
+            "is, and take a vote. No luck needed at all, if functions that hard exist."
         ) as vo:
             self.play(FadeIn(head), FadeIn(seed), FadeIn(sl))
             vo.wait_until("a")
@@ -93,7 +117,13 @@ class Derandom(WatchScene):
                   color=NO),
         ).arrange(DOWN, buff=0.2).next_to(tl, DOWN, buff=0.3)
         with self.voiceover(
-            "General arithmetic-circuit identity testing remains a central derandomization problem. <bookmark mark='a'/> Evaluating a determinant and its product expression at a point avoids explicitly expanding all factorially many permutation terms. The recorded timings measure this implementation on this host. <bookmark mark='b'/> Over a prime field, a nonzero polynomial of total degree d has at most d divided by the field size probability of vanishing at uniformly independent coordinates. <bookmark mark='c'/> <bookmark mark='d'/> The open problem concerns general circuit representations with suitable degree and field access, not this specific identity, which has a deterministic proof."
+            
+            "Here's a job where luck works wonders. Are two enormous formulas really the same? <bookmark "
+            "mark='a'/> Don't multiply them out. Put in random numbers, and compare the two results. These are "
+            "our timings. <bookmark mark='b'/> If the formulas differ, they can agree by accident, but rarely. "
+            "The chance is at most the degree divided by the number of values you choose from. <bookmark "
+            "mark='c'/> <bookmark mark='d'/> Without random numbers, nobody knows a fast method for formulas in "
+            "general. This one has an ordinary proof, but that's a special case."
         ) as vo:
             self.play(FadeIn(head), Write(eq))
             vo.wait_until("a")
@@ -109,7 +139,15 @@ class Derandom(WatchScene):
 
     def tradeoff(self):
         with self.voiceover(
-            "Hardness and derandomization have precise conditional connections. <bookmark mark='a'/> Impagliazzo and Wigderson showed that if some language in E, deterministic time two to a constant times n, requires exponential-size Boolean circuits, then P equals BPP. <bookmark mark='b'/> This is a circuit-hardness assumption with a particular quantitative strength, rather than a consequence of P differing from NP alone. <bookmark mark='c'/> Kabanets and Impagliazzo connected suitable deterministic identity testing over integer arithmetic circuits to a disjunction of new Boolean or arithmetic circuit lower bounds. <bookmark mark='d'/> These implications connect different problems; they do not establish an unrestricted equivalence between all lower bounds and all derandomization. <bookmark mark='e'/> Primality provides a concrete success: the AKS algorithm places it in deterministic polynomial time. <bookmark mark='f'/> Efficient probabilistic tests remain useful in practice; this engineering comparison depends on the algorithms and input sizes."
+            
+            "So hardness and luck are tied together. <bookmark mark='a'/> Impagliazzo and Wigderson proved this: "
+            "if one problem solvable in exponential time truly needs exponentially large circuits, then P equals "
+            "BPP. Coins add nothing. <bookmark mark='b'/> That asks for more than P and NP being different. "
+            "<bookmark mark='c'/> And it works backwards too. Kabanets and Impagliazzo showed that testing "
+            "formulas without luck would prove new things about hardness. <bookmark mark='d'/> These are links "
+            "between particular problems, and they don't make the two questions the same. <bookmark mark='e'/> "
+            "One famous test has already lost its coins. Since 2002 we can check whether a number is prime "
+            "without any. <bookmark mark='f'/> In practice the coins stay, because they're faster."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(B.pic("dumbbell", 2.2), label("or", font_size=80, color=GREY_B), B.pic("dice", 2.4), buff=1.0), r"either hardness or randomness", HEAD),

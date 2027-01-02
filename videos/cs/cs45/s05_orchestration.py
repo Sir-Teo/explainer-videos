@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, code_block, grid_table, load,
                                    module_box, trace)
@@ -8,11 +10,27 @@ from videos.cs.cs45.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axe
 class Orchestration(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.borg()
         self.declarative()
         self.loop()
         self.levels()
         self.etcd()
+
+    def way_in(self):
+        with self.voiceover(
+            "You don't tell your heating when to switch on. You set it to twenty degrees, and go out. <bookmark "
+            "mark='a'/> Somebody leaves a window open, and it comes on. The sun comes out, and it goes off. "
+            "<bookmark mark='b'/> It knows nothing about windows or sun. It knows twenty, and what it is now. "
+            "<bookmark mark='c'/> Could you look after ten thousand machines like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('thermometer', 2.3), B.say_(r'20$^\circ$', '#FFD166', 150), buff=0.7), r"set it, and go out"),
+                B.Panel(picture("cloud > flame or sun"), r"cold: on. Warm: off."),
+                B.Panel(B.row(B.say_('want 20', '#4CD98A', 90), B.say_('have 17', '#5AC8FA', 90), buff=1.0), r"that's all it knows"),
+                B.Panel(picture("server_rack*10 > ?"), r"ten thousand machines, the same way?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Orchestration and reconciliation", r"How do ten thousand machines keep doing what they were told?", lit=(2014, 2016), extra=((2014, r"Kubernetes open-sourced"), (2015, r"Verma et al.: \ Borg"),
@@ -249,14 +267,15 @@ class Orchestration(WatchScene):
                           r"to one \ --- \ the next chapter is how it chooses", 12.4, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "All of this rests on one durable record of what is wanted. <bookmark mark='a'/> You write the goal"
-            " to the API server, the only component that talks to storage. It keeps every object in etcd, a "
-            "key-value store replicated by Raft, from Part 38, so every write is committed by a majority: three"
-            " members survive one failure, five survive two. <bookmark mark='b'/> Controllers and node agents "
-            "never talk to one another; each watches the API server for the objects it cares about. <bookmark "
-            "mark='c'/> Every object carries a version, so an update based on a stale read is refused, like a "
-            "compare-and-swap. <bookmark mark='d'/> Even the scheduler is a controller: it watches for pods "
-            "with no machine, and binds each to a node. How it chooses is the next chapter."
+            
+            "All of this hangs on one safe record of what you want. <bookmark mark='a'/> You give it to the API "
+            "server, the only part that talks to storage. It keeps everything in etcd, a key-value store "
+            "replicated by Raft, from Part 38. A majority has to agree to every write, so three members survive "
+            "one failure, and five survive two. <bookmark mark='b'/> Controllers and node agents never talk to "
+            "each other. Each one watches the API server for the things it looks after. <bookmark mark='c'/> "
+            "Every object has a version, and a change based on an old one is refused. <bookmark mark='d'/> Even "
+            "the scheduler is just another controller. It looks for pods with no machine, and gives each of them "
+            "one. How it chooses is the next chapter."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

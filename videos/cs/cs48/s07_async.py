@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.compute import load as load31
 from videos.cs.cs48.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, bar_chart, load, module_box,
@@ -9,9 +12,25 @@ from videos.cs.cs48.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axe
 class Async(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.absorb()
         self.explode()
         self.pools()
+
+    def way_in(self):
+        with self.voiceover(
+            "You take a coat to the cleaner's. <bookmark mark='a'/> You get a ticket and go home, and the coat "
+            "hangs on a rail until its turn comes. <bookmark mark='b'/> On a busy Saturday the rail fills up, and "
+            "on Sunday it empties. <bookmark mark='c'/> But if coats come in faster than they're cleaned all week "
+            "long, no rail is long enough. So how busy is too busy?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("tshirt > hourglass"), r"you don't stand and wait"),
+                B.Panel(B.row(D.ticket(2.4), B.arrow(), D.house(2.6), buff=0.8), r"take a ticket, go home"),
+                B.Panel(picture("tshirt*6"), r"the rail soaks up a busy day"),
+                B.Panel(picture("tshirt*9 > gauge_face"), r"how busy is too busy?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Queues and asynchrony", r"What does a queue buy, \ and what does it cost?", lit=(1909, 1961), extra=((1909, r"Erlang: \ telephone traffic"),
@@ -47,14 +66,14 @@ class Async(WatchScene):
                           font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Some work need not happen while the caller waits: resizing an image, or sending an "
-            "email. <bookmark mark='a'/> The web tier records the request, puts a job on a "
-            "queue, and answers at once with Part 43's two hundred and two, accepted. Workers take jobs at their "
-            "own pace. <bookmark mark='b'/> A burst now fills the queue, which drains. The "
-            "queue has turned a problem of rate into a problem of delay. <bookmark mark='c'/> But only if, on "
-            "average, the workers keep up: a queue absorbs bursts, never a shortfall. <bookmark mark='d'/> In "
-            "return, the caller never waits for slow work, a failed job can be retried from the queue, and the "
-            "producers and consumers can be scaled separately."
+            
+            "Some work needn't happen while the caller waits, like resizing an image or sending an email. "
+            "<bookmark mark='a'/> The web server writes the request down, puts a job on a queue, and answers at "
+            "once: accepted. Workers take the jobs at their own pace. <bookmark mark='b'/> A burst now fills the "
+            "queue, which drains. A problem of speed has become a problem of waiting. <bookmark mark='c'/> But "
+            "only if the workers keep up on average. A queue can soak up a burst, never a shortfall. <bookmark "
+            "mark='d'/> In return, the caller never waits for slow work, a failed job can be tried again, and "
+            "each side can grow on its own."
         ) as vo:
             self.play(FadeIn(head), FadeIn(client), FadeIn(web), FadeIn(slots), FadeIn(q_l), FadeIn(workers),
                       GrowArrow(a1), GrowArrow(a2), GrowArrow(a3))
@@ -118,14 +137,14 @@ class Async(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(g, RIGHT, buff=0.5).shift(UP * 0.2)
         foot = note(r"simulated in Part 31: \ a million jobs at each load", font_size=16).to_edge(DOWN, buff=0.2)
         with self.voiceover(
-            "How long is the delay? Part 31 answered that. <bookmark mark='a'/> With random arrivals and random job "
-            "sizes, the mean time in the system is one over one minus the utilization, in "
-            "units of the service time: two at half load, ten at ninety percent, about twenty-one at ninety-five. "
-            "<bookmark mark='b'/> The slowest one percent are worse: forty-eight service times at ninety percent. "
-            "<bookmark mark='c'/> And variability costs as much as load. At eighty percent, jobs of identical size "
-            "wait three service times on average; exponential sizes, five; and sizes that vary ten times as much, "
-            "twenty-two. <bookmark mark='d'/> So a design leaves headroom, and watches how long jobs wait in the "
-            "queue, not merely how busy the workers are."
+            
+            "How long is the delay? <bookmark mark='a'/> When jobs come at random, and their sizes are random "
+            "too, the mean time in the system is one over one minus how busy the workers are. At half load that's "
+            "two service times. At ninety percent, ten. At ninety-five, about twenty-one. <bookmark mark='b'/> "
+            "The slowest one percent are worse: forty-eight service times at ninety percent. <bookmark mark='c'/> "
+            "Variety costs as much as load. At eighty percent, jobs all the same size wait three service times on "
+            "average. With exponential sizes it's five, and with sizes that vary ten times as much, twenty-two. "
+            "<bookmark mark='d'/> So leave room, and watch how long jobs wait, not only how busy the workers are."
         ) as vo:
             self.play(FadeIn(head), Create(g), FadeIn(foot))
             vo.wait_until("a")
@@ -174,14 +193,15 @@ class Async(WatchScene):
         foot = note(r"half-second jobs and the 70\% target illustrative; \ the write rate from the napkin",
                     font_size=16).to_edge(DOWN, buff=0.2)
         with self.voiceover(
-            "How many workers? Little's law says the number of jobs in service is the arrival rate "
-            "times the time each one takes. <bookmark mark='a'/> Take the napkin's two hundred and ten writes a "
-            "second, and suppose each starts a job of half a second. On average, a hundred and five workers are "
-            "busy. <bookmark mark='b'/> Add headroom, running at seventy percent: a pool of a hundred and fifty. "
-            "One shared queue feeding many workers can run hotter than many small queues: Erlang's pooling. <bookmark "
-            "mark='c'/> Scale the pool on the age of the oldest waiting job, not "
-            "on processor load, and bound the queue so that overload is refused early. <bookmark mark='d'/> Part 49 "
-            "will size whole systems this way, and Part 50 will decide what waits they may promise."
+            
+            
+            "How many workers? Little's law says that the number of jobs being worked on is how fast they come, "
+            "times how long each takes. <bookmark mark='a'/> Our napkin had two hundred and ten writes a second. "
+            "At half a second each, a hundred and five workers are busy on average. <bookmark mark='b'/> Run them "
+            "at seventy percent, and you need a hundred and fifty. One queue feeding many workers can run hotter "
+            "than many small queues. <bookmark mark='c'/> Add workers when the oldest job has waited too long, "
+            "not when processors look busy. And give the queue a limit, so that overload is refused early. "
+            "<bookmark mark='d'/> The next film sizes whole systems this way."
         ) as vo:
             self.play(FadeIn(head), FadeIn(eqs[0]), FadeIn(lines[0]), FadeIn(foot))
             vo.wait_until("a")

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -11,23 +12,39 @@ from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Craft(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.polya()
         self.worked()
         self.repertoire()
+
+    def way_in(self):
+        with self.voiceover(
+            "You can't find your keys. <bookmark mark='a'/> One way is to run round the house, lifting every "
+            "cushion. <bookmark mark='b'/> The other is to sit down for a moment. When did I last have them? What "
+            "did I do next? <bookmark mark='c'/> Good programmers sit down first too. What do they ask "
+            "themselves?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("!key"), r"lost"),
+                B.Panel(picture("house > repeat"), r"run around and look"),
+                B.Panel(picture("brain > key"), r"or sit down and think"),
+                B.Panel(picture("p1 > laptop"), r"what do programmers ask first?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Problem solving as a craft", r"What do you do with a problem you have never seen?", lit=(1945,), extra=((1945, r"P\'olya, \textit{How to Solve It}"),), part=PART, said="Chapter thirteen. Problem solving as a craft.")
 
     def polya(self):
         with self.voiceover(
-            "Pólya's problem-solving advice is useful for programs. <bookmark mark='a'/> Understand the "
-            'specification and work small cases, including empty inputs and boundary values. <bookmark '
-            "mark='b'/> Devise a plan by recognizing structure, then state the assumptions that make it "
-            "applicable. <bookmark mark='c'/> Implement a simple independent reference before optimizing. "
-            "<bookmark mark='d'/> Look back: explain an invariant and compare complete outputs on targeted and "
-            'generated cases. Tests can expose counterexamples without proving every possible execution correct. '
-            "<bookmark mark='e'/> This episode's receipts identify which illustrated algorithms, input domains "
-            'and native workloads were actually checked.'
+            
+            "A mathematician, George Pólya, wrote down four steps for solving problems, and they work for "
+            "programs too. <bookmark mark='a'/> First, understand it. Do tiny cases by hand, and don't forget the "
+            "empty one. <bookmark mark='b'/> Second, make a plan. Have you met this problem before, in other "
+            "clothes? <bookmark mark='c'/> Third, write the simplest version that could possibly work, even if "
+            "it's slow. <bookmark mark='d'/> Fourth, look back. Compare the fast one with the slow one on lots of "
+            "random cases. That can catch a mistake. It can't prove there are none, so also say why it's right. "
+            "<bookmark mark='e'/> And be honest about what you really checked."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(*[pix.box(str(k), HEAD, 90, w=1.6, h=1.6) for k in range(1, 5)], buff=0.5), r"P\'olya's four steps, for programs", HEAD),
@@ -74,15 +91,13 @@ class Craft(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.16).next_to(cells, DOWN, buff=0.4)
         tab.next_to(notes, DOWN, buff=0.3).set_x(0)
         with self.voiceover(
-            "Count unordered index pairs whose sum is at most T. <bookmark mark='a'/> With one, two, three and "
-            'threshold four, the valid pairs are one with two, and one with three. The empty input has none. '
-            "<bookmark mark='b'/> Sorting preserves the pair count. If the smallest remaining value plus the "
-            'largest fits, that smallest value pairs with every remaining position between them. <bookmark '
-            "mark='c'/> Count those pairs and advance the left pointer; otherwise decrease the right pointer. "
-            'This remains valid for negative values and duplicates because the sorted-order inequalities still '
-            "hold. <bookmark mark='d'/> Two thousand retained small fixtures agree with brute force. The timing "
-            'table uses three fixed repetitions per method after input preparation, followed by equality checks; '
-            'it does not replace the invariant proof.'
+            
+            "Let's use the four steps. How many pairs in this list add up to T or less? <bookmark mark='a'/> A "
+            "tiny case first. With one, two and three, and a limit of four, there are two pairs: one with two, "
+            "and one with three. <bookmark mark='b'/> A plan: sort. If the smallest plus the largest fits, then "
+            "the smallest fits with everything in between. <bookmark mark='c'/> So count all those pairs at once "
+            "and move the left pointer in. Otherwise move the right one. <bookmark mark='d'/> Look back: on two "
+            "thousand small random lists, it agrees with the slow version. And here's how long each one takes."
         ) as vo:
             self.play(FadeIn(head), FadeIn(prob))
             vo.wait_until("a")
@@ -126,14 +141,12 @@ class Craft(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.18).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            "Algorithmic fluency comes from recognizing recurring structures. <bookmark mark='a'/> The course's "
-            'catalogue includes counting maps, windows, heaps, graph traversals, union-find, dynamic '
-            'programming, tries and string matching. Some are implemented in earlier episodes; others are '
-            'applications or design exercises. A catalogue is not a certificate that every possible variant has '
-            "been built and tested. <bookmark mark='b'/> Practical judgment also asks for input limits, "
-            "operation mix, memory use and an appropriate measurement plan. <bookmark mark='c'/> Skiena's "
-            "Algorithm Design Manual organizes problems by related structures, a useful companion to Pólya's "
-            'planning step.'
+            
+            "Most problems are old friends in new clothes. <bookmark mark='a'/> Here's the wardrobe: counting "
+            "with a map, sliding windows, heaps, walks through graphs, tables of smaller answers, and searching "
+            "text. <bookmark mark='b'/> An interview tests whether you recognize them. A job also asks how big "
+            "the input is, which operations come most often, and how you'll measure. <bookmark mark='c'/> "
+            "Skiena's Algorithm Design Manual is a catalogue of such disguises."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

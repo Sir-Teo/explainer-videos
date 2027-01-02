@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, slots, words)
@@ -10,10 +12,26 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Dictionary(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.adt()
         self.idea()
         self.birthday()
         self.corpus()
+
+    def way_in(self):
+        with self.voiceover(
+            "A dozen friends are going to a party. Each of them secretly buys a T-shirt in the same shop, which "
+            "sells a hundred designs. <bookmark mark='a'/> A hundred shirts, and only twelve guests. <bookmark "
+            "mark='b'/> Then two of them walk in wearing the same one. <bookmark mark='c'/> Was that bad luck? "
+            "When chance picks the places, trouble comes sooner than you'd think."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("tshirt > ?"), r"twelve guests, a hundred designs"),
+                B.Panel(picture("tshirt*9"), r"plenty to choose from"),
+                B.Panel(B.row(B.people(1, h=2.2, color='#FFD166'), B.say_(r'='), B.people(1, h=2.2, color='#FFD166'), buff=0.8), r"and two of them match"),
+                B.Panel(picture("dice > ?"), r"was it only bad luck?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The dictionary, \ and the birthday bound", r"How soon do random choices collide?", lit=(1953,), extra=((1953, r"Luhn: \ hashing, \ at IBM"),), part=PART, said="Chapter one. The dictionary, and the birthday bound.")
@@ -37,14 +55,14 @@ class Dictionary(WatchScene):
                   font_size=20, color=GREY_B),
         ).arrange(DOWN, buff=0.18).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
-            "A dictionary specifies operations before choosing a representation. <bookmark mark='a'/> An "
-            "unsorted list can append a new entry in constant amortized time, but locating a key scans "
-            "the list. A sorted array uses logarithmic comparisons to search and linear shifting to "
-            "insert. A balanced tree offers logarithmic operations and sorted traversal. Hash tables "
-            "offer expected constant table work under hashing and load assumptions; resizing adds an "
-            "amortized qualification. Hashing a long string still reads its characters. <bookmark "
-            "mark='b'/> Abstract data types let us choose the representation behind that interface. "
-            "Liskov and Zilles helped formalize this separation in 1974."
+            
+            "To a programmer, a dictionary is a promise: give me a key, and I'll find what goes with it. How the "
+            "promise is kept is another matter. <bookmark mark='a'/> An unsorted list adds things quickly, but to "
+            "find one it has to look through everything. A sorted array finds things quickly, but has to shuffle "
+            "the rest along to make room. A balanced tree is fairly quick at both, and keeps its keys in order. A "
+            "hash table takes about the same few steps however much it holds. That's on average, and only if the "
+            "hashing is good and the table isn't too full. <bookmark mark='b'/> Keeping the promise apart from "
+            "the machinery is called an abstract data type. Liskov and Zilles set out the idea in 1974."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -120,14 +138,14 @@ class Dictionary(WatchScene):
         if side.width > 6.0:
             side.scale_to_fit_width(6.0)
         with self.voiceover(
-            "Suppose each key independently chooses one of m slots uniformly. <bookmark mark='a'/> For n "
-            "at most m, the chance of no collision is this product: each new key avoids every earlier "
-            "choice. <bookmark mark='b'/> The exponential approximation retains n times n minus one over "
-            "two m. It is accurate when the small-factor approximation is appropriate; the exponential "
-            "also gives a one-sided bound. <bookmark mark='c'/> Under the equal, independent birthday "
-            "model, twenty-three people have about a fifty point seven percent chance of a shared "
-            "birthday. <bookmark mark='d'/> Collisions become likely around the square-root scale. Likely"
-            " is not certain, and a deterministic hash requires a separate analysis."
+            
+            "Suppose every key picks one of m slots, purely by chance. <bookmark mark='a'/> The first key can't "
+            "collide. The second has to miss one slot, the third has to miss two, and so on. Multiply those "
+            "chances together, and you have the chance that nobody collides. <bookmark mark='b'/> When there are "
+            "many more slots than keys, the product is very nearly this simple exponential. <bookmark mark='c'/> "
+            "With twenty-three people, and every birthday equally likely, the chance that two of them share one "
+            "is about fifty point seven percent. <bookmark mark='d'/> So expect a collision at around the square "
+            "root of the number of slots. It isn't certain there, but it has become likely."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl))
             vo.wait_until("a")
@@ -162,15 +180,15 @@ class Dictionary(WatchScene):
                   font_size=22, color=YES),
         ).arrange(DOWN, buff=0.25).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
-            "Here are two different quantities on the same vocabulary. <bookmark mark='a'/> Independent "
-            "uniform hashes would give n choose two over m expected colliding pairs. Our polynomial hash "
-            "is fixed, so its count is a deterministic observation, not a random-family guarantee. "
-            "<bookmark mark='b'/> On fifty-seven thousand eight hundred and ninety-five distinct words, "
-            "the full hash has one hundred and one colliding pairs. Reducing it to the slot table gives "
-            "twelve thousand four hundred and ninety-five pairs. Excess keys and colliding pairs are "
-            "different statistics if three keys share a value, even though the full-hash counts coincide "
-            "here. <bookmark mark='c'/> The table must compare complete keys and resolve collisions; a "
-            "matching hash alone never proves equality."
+            
+            "Does our own vocabulary behave like that? <bookmark mark='a'/> If the hash were truly random, we'd "
+            "expect this many colliding pairs: all the pairs of words, divided by the number of slots. Ours is "
+            "one fixed recipe, so what it does is simply a fact that we can count. <bookmark mark='b'/> Take all "
+            "fifty-seven thousand eight hundred and ninety-five different words. Their full hash values give one "
+            "hundred and one colliding pairs. Squeeze those values into the slots of the table, and it's twelve "
+            "thousand four hundred and ninety-five. <bookmark mark='c'/> So a matching hash never proves that two "
+            "words are the same. The table has to compare the words themselves, and find somewhere to put the "
+            "second one."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

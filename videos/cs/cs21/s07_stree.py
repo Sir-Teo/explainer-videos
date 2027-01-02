@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, big, grid_table, load, mono, words)
 
@@ -54,9 +57,25 @@ def _tree(d):
 class SuffixTree(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tree()
         self.ukkonen()
         self.uses()
+
+    def way_in(self):
+        with self.voiceover(
+            "The index at the back of a book lists the words that somebody chose. <bookmark mark='a'/> Look for "
+            "three words in a row, or for the middle of a name, and you won't find them. <bookmark mark='b'/> So "
+            "let's put in everything: every stretch of letters, starting anywhere. <bookmark mark='c'/> In a book "
+            "of a million letters, that's half a trillion of them. Could such an index ever fit?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4), B.arrow(), B.pic('clipboard', 2.4), buff=0.8), r"the index somebody chose"),
+                B.Panel(picture("magnifier > ?"), r"the middle of a name?"),
+                B.Panel(B.row(B.say_(r'n', '#5AC8FA', 90), B.say_(r'na', '#FFD166', 90), B.say_(r'nan', '#4CD98A', 90), B.say_(r'ana', '#5AC8FA', 90), B.say_(r'anan', '#FFD166', 90), buff=0.6), r"every stretch, from anywhere"),
+                B.Panel(B.row(B.say_(r'$10^6$', '#FFD166', 100), B.arrow(), B.say_(r'500{,}000{,}500{,}000', '#FF7A7A', 100), buff=0.7), r"could that ever fit?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Suffix trees", r"Can we index every substring at once?", lit=(1973, 1995), extra=((1973, r"Weiner's suffix tree"), (1995, r"Ukkonen's online build")), part=PART, said="Chapter six. Suffix trees.")
@@ -81,7 +100,15 @@ class SuffixTree(WatchScene):
                   font_size=20, color=YES),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Fix the text and search it repeatedly. <bookmark mark='a'/> Put every suffix of banana with a unique end marker into one compact tree. Each leaf gives its suffix's start. <bookmark mark='b'/> Branch only where suffixes differ, leaving at most n leaves and fewer than n branching nodes for the indexed text. <bookmark mark='c'/> The theoretical representation stores edge labels as intervals into the original text; our small drawing materializes labels for convenience. <bookmark mark='d'/> With constant-time child lookup, a pattern walk costs order m. Stored subtree sizes give its count; reporting all matching leaves adds work proportional to the output. Ana reaches the branch with starts one and three."
+            
+            "So far we prepared the word. Now prepare the text, once, and search it as often as you like. "
+            "<bookmark mark='a'/> Take every ending of banana, from the whole word down to the last letter, and "
+            "put them all in one tree. Each leaf says where that ending starts. <bookmark mark='b'/> The tree "
+            "only branches where endings differ. So n letters give at most n leaves, and fewer than n branchings. "
+            "<bookmark mark='c'/> The words on the branches aren't copied. It's enough to note where they stand "
+            "in the text. <bookmark mark='d'/> To find something, just walk down from the top. It takes as many "
+            "steps as your word has letters, however long the text is. Ana leads to two leaves: it starts at one "
+            "and at three."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -123,7 +150,16 @@ class SuffixTree(WatchScene):
                                                      color=LAM, stroke_width=2.4, tip_length=0.16), num_dashes=18))
         open_ = [edg[v][0] for v in leafs]
         with self.voiceover(
-            "Our small drawing is constructed from a suffix array and LCP values. Ukkonen is the theoretical online alternative: naive suffix insertion can walk a quadratic number of characters. <bookmark mark='a'/> Esko Ukkonen's algorithm extends the tree one character at a time instead, turning the tree of the first i characters into the tree of the first i plus one. <bookmark mark='b'/> Two tricks make that cheap. Suffix links join the node for c followed by alpha to the node for alpha, so the algorithm can jump from one suffix to the next shorter one without walking down from the root: a related suffix-shortening idea, although these links have a different invariant from Aho–Corasick. <bookmark mark='c'/> And leaf edges are left open, ending at whatever the current end of the text is, so all the leaves grow by a character at once, for free. <bookmark mark='d'/> The full construction also maintains an active point and skips whole edges. With constant-time child lookup, its amortized work is linear. <bookmark mark='e'/> The same links and the same accounting as Knuth–Morris–Pratt and Aho–Corasick: string algorithms keep rediscovering one idea."
+            
+            "How do you build the tree for a whole novel? Putting in each ending by hand takes about n squared "
+            "steps. <bookmark mark='a'/> Esko Ukkonen grows the tree one letter at a time, always from the tree "
+            "he already has. <bookmark mark='b'/> Two tricks make that cheap. The first is a shortcut from each "
+            "point to the same text with its first letter missing. So you never walk down from the top again. "
+            "<bookmark mark='c'/> The second: leave the leaves open. Let each run to wherever the text ends now, "
+            "and they all grow by themselves. <bookmark mark='d'/> Put the pieces together, and the work is in "
+            "proportion to the length of the text. <bookmark mark='e'/> It's the same idea as in the last "
+            "chapters: never read anything twice. Our small picture here was made in another way, from a sorted "
+            "list that you'll see next."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tree), FadeIn(lines[0]))
             vo.wait_until("a")
@@ -167,7 +203,16 @@ class SuffixTree(WatchScene):
         deep = VGroup(edg[by["a"]][0], edg[by["ana"]][0]).copy().set_color(DATA).set_stroke(width=5)
         tag = mono("ana", 18, DATA).next_to(dots[by["ana"]], RIGHT, buff=0.12)
         with self.voiceover(
-            "Many questions become walks in this tree. <bookmark mark='a'/> The longest repeated substring is the deepest branching node. <bookmark mark='b'/> In Moby-Dick, it is a chapter title of a hundred characters, which appears in the table of contents and again at the head of its chapter. <bookmark mark='c'/> Put two texts in one tree, and the deepest node with leaves from both gives their longest common substring in linear time, which dynamic programming needs quadratic time for. <bookmark mark='d'/> For n original bytes plus one unique appended end marker, the edge-length sum includes n plus one extra terminated substrings. Subtract them to count the original text: <bookmark mark='e'/> for Moby-Dick, seven hundred and forty-one billion. <bookmark mark='f'/> Peter Weiner first built the tree in linear time in 1973; Esko Ukkonen's 1995 algorithm builds it online, a character at a time. <bookmark mark='g'/> The catch is representation: nodes, child structures and suffix links can take substantial memory. We do not measure a full-corpus suffix tree's allocated size here. The next chapter uses a compact integer array."
+            
+            "Once you have it, hard questions become a walk. <bookmark mark='a'/> What's the longest passage that "
+            "comes twice? The deepest branching. <bookmark mark='b'/> In Moby-Dick it's a chapter title of a "
+            "hundred characters, once in the contents and once at the head of the chapter. <bookmark mark='c'/> "
+            "Put two books in one tree, and you find the longest passage they share. <bookmark mark='d'/> How "
+            "many different stretches of letters are there? Add up the lengths of the branches, and leave out the "
+            "ones with the end marker. <bookmark mark='e'/> For Moby-Dick: seven hundred and forty-one billion. "
+            "<bookmark mark='f'/> Peter Weiner built the first such tree in 1973. Ukkonen's method is from 1995. "
+            "<bookmark mark='g'/> The catch is memory. Every branching needs its links and its children. So next "
+            "comes something much leaner."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tree))
             vo.wait_until("a")

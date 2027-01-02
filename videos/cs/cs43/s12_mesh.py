@@ -3,6 +3,8 @@ from __future__ import annotations
 import base64
 import json
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, module_box, mono,
                                    tag_box)
@@ -20,10 +22,27 @@ def compact(obj) -> str:
 class Mesh(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.discovery()
         self.balance()
         self.oauth()
         self.jwt()
+
+    def way_in(self):
+        with self.voiceover(
+            "You need to ring your bank. First you have to find the number, and last year's has changed. "
+            "<bookmark mark='a'/> Then fifty people are answering, and you'd like the one with the shortest "
+            "queue. <bookmark mark='b'/> Then the voice says: can you prove that you're you? <bookmark mark='c'/> "
+            "Find them, pick one, prove who you are. Programs that call other programs go through all three, "
+            "every time."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > ?"), r"what's the number now?"),
+                B.Panel(B.people(10, '#5AC8FA', 1.7, 5, [6]), r"who has the shortest queue?"),
+                B.Panel(picture("passport + key"), r"prove that you're you"),
+                B.Panel(B.row(B.named(picture('magnifier').scale_to_fit_height(1.7), 'find', '#5AC8FA', 46), B.named(B.pic('hand', 1.7), 'choose', '#FFD166', 46), B.named(picture('lock').scale_to_fit_height(1.7), 'prove', '#4CD98A', 46), buff=1.0), r"every single call"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Finding, routing and trusting services", r"Which server, \ and who is asking?", lit=(2012, 2014), extra=((2012, r"OAuth 2.0 \ (RFC 6749)"),
@@ -135,14 +154,15 @@ class Mesh(WatchScene):
                              r"improvement; \ a third adds only a constant factor \ (Part 20's balls into bins)",
                              12.4, font_size=19, color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Which server should take each request? <bookmark mark='a'/> Choosing at random, some queues grow long by"
-            " bad luck. The power of two choices asks two random servers how busy they are and picks the less loaded."
-            " <bookmark mark='b'/> With fifty servers at ninety percent load, random choice gives a mean of ten "
-            "service times and a ninety-ninth percentile of forty-nine; round robin roughly halves the mean "
-            "and cuts the tail to twenty-one; two choices brings "
-            "them to two point six and nine. <bookmark mark='c'/> Part 20's balls into bins explains why: with one "
-            "random choice the fullest of n bins holds about log n over log log n; with two, about log log n. Azar, "
-            "Broder, Karlin and Upfal proved it in 1994."
+            
+            "Which server should take the next request? <bookmark mark='a'/> Pick at random, and by bad luck some "
+            "queues grow long. The power of two choices picks two at random, asks how busy they are, and takes "
+            "the quieter one. <bookmark mark='b'/> With fifty servers at ninety percent load, random picking "
+            "means a wait of ten service times on average, and forty-nine at the ninety-ninth percentile. Taking "
+            "turns roughly halves the average and cuts the tail to twenty-one. Two choices brings them down to "
+            "two point six and nine. <bookmark mark='c'/> It's Part 20's balls into bins. With one random choice "
+            "the fullest of n bins holds about log n over log log n. With two, about log log n. Azar, Broder, "
+            "Karlin and Upfal proved it in 1994."
         ) as vo:
             self.play(FadeIn(head), Create(base), FadeIn(queues), FadeIn(ql))
             vo.wait_until("a")
@@ -195,13 +215,14 @@ class Mesh(WatchScene):
                           color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Services must also know who is calling. OAuth 2.0, RFC 6749, lets a user grant an app limited access "
-            "without sharing a password. <bookmark mark='a'/> The app sends the browser to the authorization server, "
-            "<bookmark mark='b'/> where the user logs in and consents. <bookmark mark='c'/> The server sends the "
-            "browser back with a short-lived code, <bookmark mark='d'/> and the app exchanges it for an access token "
-            "and a refresh token. With PKCE, the app first sent only the hash of a secret, and reveals the secret "
-            "now, so a stolen code is useless. <bookmark mark='e'/> The access token rides on each call to the "
-            "resource server, and the refresh token renews it."
+            
+            "Services also have to know who's calling. You'd like an app to read your calendar, without giving it "
+            "your password. OAuth 2.0 does that. <bookmark mark='a'/> The app sends your browser to the "
+            "authorization server. <bookmark mark='b'/> You log in there, and say yes. <bookmark mark='c'/> The "
+            "server sends the browser back with a code that soon expires. <bookmark mark='d'/> The app swaps the "
+            "code for an access token and a refresh token. With PKCE it first sent only the hash of a secret, and "
+            "it shows the secret now, so a stolen code is no use. <bookmark mark='e'/> The access token goes "
+            "along with every call, and the refresh token gets a new one when it runs out."
         ) as vo:
             self.play(FadeIn(head), FadeIn(heads), Create(lines))
             for mk, idx in (("a", (0,)), ("b", (1,)), ("c", (2, 3)), ("d", (4, 5)), ("e", (6, 7))):
@@ -266,13 +287,14 @@ class Mesh(WatchScene):
                              r"\ (computed with our two verifiers)", 12.4, font_size=19,
                              color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Access tokens are often JSON Web Tokens, RFC 7519. <bookmark mark='a'/> Three base64 parts joined by "
-            "dots: a header naming the algorithm, a payload of claims, here ada with the role reader, and a signature"
-            " over both. <bookmark mark='b'/> Our first verifier does whatever the header says. Edit the payload to "
-            "say admin, and the signature fails. <bookmark mark='c'/> But set the algorithm to none, which the "
-            "standard allows for unsecured tokens, drop the signature, and that verifier accepts a token claiming "
-            "admin. <bookmark mark='d'/> The fix, in RFC 8725, is for the server to pin the algorithm it expects. Our"
-            " pinned verifier rejects both forgeries."
+            
+            "An access token is often a JSON Web Token. <bookmark mark='a'/> It has three parts joined by dots: a "
+            "header that names the algorithm, a payload of claims, here ada with the role reader, and a signature "
+            "over both. <bookmark mark='b'/> Our first verifier trusts whatever the header says. Change the "
+            "payload to admin, and the signature fails. Good. <bookmark mark='c'/> But set the algorithm to none, "
+            "which the standard allows, drop the signature, and that verifier lets admin in. <bookmark mark='d'/> "
+            "The cure, in RFC 8725, is for the server to insist on the algorithm it expects. Our second verifier "
+            "does, and rejects both forgeries."
         ) as vo:
             self.play(FadeIn(head), FadeIn(parts))
             vo.wait_until("a")

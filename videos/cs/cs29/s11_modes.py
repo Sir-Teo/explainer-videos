@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (block_image, BG, DATA, HEAD, NO, PART, YES, load, mono, pixel_image)
 
@@ -7,9 +9,26 @@ from videos.cs.cs29.common import (block_image, BG, DATA, HEAD, NO, PART, YES, l
 class Modes(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.four()
         self.oracle_idea()
         self.oracle_run()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a code that works on one postcard at a time, and a long letter to send. So you cut it into "
+            "postcards. <bookmark mark='a'/> Two of them happen to say the same thing, and in code they look the "
+            "same too. Anybody in the post office can see that. <bookmark mark='b'/> Then your friend, trying to "
+            "help, writes back: sorry, number three made no sense. <bookmark mark='c'/> It's only good manners. "
+            "Could it give the whole letter away?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope > envelope*3"), r"one letter, many postcards"),
+                B.Panel(picture("envelope = envelope"), r"two that look the same"),
+                B.Panel(picture("speech > envelope"), r"number three made no sense"),
+                B.Panel(picture("speech > eye > ?"), r"can good manners hurt?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Modes of operation", r"How do you encrypt more than 16 bytes?", lit=(1980, 2002), extra=((1980, r"FIPS 81: \ ECB, CBC, \ldots"), (2002, r"Vaudenay's padding oracle"),
@@ -40,16 +59,15 @@ class Modes(WatchScene):
                   font_size=17, color=GREY_B),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "A block cipher encrypts sixteen bytes. A mode of operation says how to encrypt a message of any length. "
-            "<bookmark mark='a'/> The obvious mode, electronic codebook, encrypts each block on its own. It is "
-            "deterministic, so by chapter five it cannot be secure, and our logo shows why: the eighty-five distinct "
-            "blocks of the picture become eighty-five distinct blocks of ciphertext, in the same places. <bookmark "
-            "mark='b'/> Cipher block chaining, from 1976, XORs each plaintext block with the previous ciphertext "
-            "block before encrypting, starting from a random initial value. Now every block is different. <bookmark "
-            "mark='c'/> Counter mode encrypts a nonce followed by a block counter and XORs the result into the "
-            "plaintext. It turns the block cipher into a stream cipher, like chapter six's: blocks can be done in "
-            "parallel, or any one decrypted alone. <bookmark mark='d'/> Its one rule is absolute. Never encrypt two "
-            "messages under one key with the same nonce, or you have made a two-time pad."
+            
+            "AES does one small postcard, sixteen bytes. What about a long letter? <bookmark mark='a'/> You could "
+            "do each one by itself. But the same bytes always come out the same, and our logo shows what happens. "
+            "Eighty-five different blocks went in, and eighty-five came out, in the same places. <bookmark "
+            "mark='b'/> An idea from 1976: mix every block with the disguised one before it, and start with "
+            "something random. Now they're all different. <bookmark mark='c'/> Or encrypt a counter, one, two, "
+            "three, and mix the results into your message. That makes AES into a stream, and you can do the "
+            "blocks in any order, or all at once. <bookmark mark='d'/> It has one rule. Never start the counter "
+            "from the same place twice with the same key. If you do, you've used the one-time pad twice."
         ) as vo:
             self.play(FadeIn(head), FadeIn(imgs[0]), FadeIn(caps[0]), FadeIn(lines[4]))
             vo.wait_until("a")
@@ -87,18 +105,18 @@ class Modes(WatchScene):
                   font_size=21, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(f, DOWN, buff=0.45)
         with self.voiceover(
-            "CBC has its own trap, and it shows how a single bit of leaked information can unravel everything. "
-            "<bookmark mark='a'/> Messages are padded to a whole number of blocks; the usual rule fills the last "
-            "block with n bytes, each of value n. <bookmark mark='b'/> Decryption of a block is the block cipher's "
-            "inverse, XORed with the previous ciphertext block. So whatever the attacker XORs into the previous "
-            "block appears, bit for bit, in the decrypted plaintext. <bookmark mark='c'/> Now suppose the server "
-            "decrypts, checks the padding, and reports a padding error differently from any other error, by message "
-            "or just by timing. <bookmark mark='d'/> The attacker sends a doctored previous block, changing its last "
-            "byte by a guess. <bookmark mark='e'/> The padding is valid only when the plaintext's last byte has "
-            "become one, and that happens exactly when the guess was right. <bookmark mark='f'/> At most two hundred "
-            "and fifty-six tries reveal one byte; then the attacker aims for two twos, then three threes, working "
-            "right to left. <bookmark mark='g'/> Serge Vaudenay described it in 2002, and versions of it broke SSL "
-            "and TLS more than once in the following decade."
+            
+            "Now your helpful friend, who says which postcard made no sense. <bookmark mark='a'/> Messages have "
+            "to fill whole blocks, so you pad the end. If three bytes are missing, write three, three, three. "
+            "<bookmark mark='b'/> When the server decrypts a block, its last step is to mix in the block before. "
+            "So whatever you do to that earlier block shows up in the result, bit for bit. <bookmark mark='c'/> "
+            "Suppose the server then checks the padding, and its reply tells you when it's bad. Even a slower "
+            "reply will do. <bookmark mark='d'/> So change the last byte of the earlier block, and send it in. "
+            "<bookmark mark='e'/> The padding looks right only when the hidden byte has turned into a one, and "
+            "that tells you what it was. <bookmark mark='f'/> It takes at most two hundred and fifty-six tries. "
+            "Then aim for two twos, then three threes, and work your way left. <bookmark mark='g'/> Serge "
+            "Vaudenay described this in 2002. Versions of it kept breaking secure web connections for the next "
+            "ten years and more."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -146,14 +164,14 @@ class Modes(WatchScene):
                   r"mode \ (next chapter)", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "We built the server and ran the attack. <bookmark mark='a'/> Three blocks of ciphertext, encrypted under "
-            "AES with a key the attacker never sees. Each query asks only: is the padding valid? Watch the plaintext "
-            "appear, byte by byte, from the right of each block. <bookmark mark='b'/> It reads: PIN equals four nine "
-            "two one; transfer approved by the bank. <bookmark mark='c'/> Six thousand four hundred and twelve "
-            "queries, about a hundred and thirty-four per byte, two seconds. Recovering the key instead would take "
-            "two to the hundred and twenty-eight tries. AES was never attacked at all. <bookmark mark='d'/> The "
-            "flaw is decrypting data before checking that it is genuine. The fix is integrity, which is the next "
-            "chapter."
+            
+            "We built such a server, and tried it. <bookmark mark='a'/> Here are three blocks, encrypted with AES "
+            "under a key the attacker never sees. All they can ask is: is the padding right? Watch the message "
+            "appear from the right of each block. <bookmark mark='b'/> PIN equals four nine two one; transfer "
+            "approved by the bank. <bookmark mark='c'/> It took six thousand four hundred and twelve questions, "
+            "and two seconds. Guessing the key would have taken two to the hundred and twenty-eight. Nobody "
+            "touched AES at all. <bookmark mark='d'/> The mistake was to open the letter before checking whether "
+            "it's genuine."
         ) as vo:
             self.play(FadeIn(head), FadeIn(blocks), FadeIn(cg))
             vo.wait_until("a")

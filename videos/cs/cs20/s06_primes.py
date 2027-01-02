@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -11,9 +12,25 @@ from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Primes(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.fermat()
         self.carmichael()
         self.miller_rabin()
+
+    def way_in(self):
+        with self.voiceover(
+            "A guard has to tell honest travellers from liars. <bookmark mark='a'/> There's a question that "
+            "honest people always get right. Most liars get it wrong, but not all of them. <bookmark mark='b'/> "
+            "So one wrong answer settles it. A right answer leaves a doubt. <bookmark mark='c'/> Now ask forty "
+            "questions. And let the travellers be numbers, where the honest ones are the primes."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("barrier + p1 > ?"), r"honest, or a liar?"),
+                B.Panel(picture("p1 > speech"), r"liars usually slip"),
+                B.Panel(B.row(pix.cross(1.3), B.arrow(), B.say_('caught', '#FF7A7A', 80), buff=0.6), r"one wrong answer settles it"),
+                B.Panel(B.row(B.say_(r'561', '#FFD166', 130), B.say_(r'?', '#FFFFFF', 130), B.say_(r'563', '#5AC8FA', 130), B.say_(r'?', '#FFFFFF', 130), buff=0.7), r"now the travellers are numbers"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Probable primes and primality tests", r"Is a 300-digit number prime?", lit=(1976, 2002), extra=((1976, r"Miller's test"), (2002, r"PRIMES is in P")), part=PART, said='Chapter five. Probable primes and primality tests.')
@@ -21,14 +38,15 @@ class Primes(WatchScene):
     def fermat(self):
         with self.voiceover(
             (
-            'Part 30 will need prime numbers three hundred digits long, and lots of them. Testing one by trial '
-            "division would take ten to the hundred and fifty divisions. <bookmark mark='a'/> Fermat's little "
-            'theorem gives a shortcut. If n is prime, then for every a not divisible by n, a to the n minus one is '
-            "one, modulo n. <bookmark mark='b'/> So if we find an a where it isn't, n is certainly composite. Two to"
-            " the ninetieth, modulo ninety-one, is sixty-four, <bookmark mark='c'/> so ninety-one is composite, and "
-            "we learned that without finding a factor. <bookmark mark='d'/> But some bases lie. Three to the "
-            "ninetieth is one modulo ninety-one, as if ninety-one were prime. <bookmark mark='e'/> Each test is "
-            'cheap: repeated squaring computes the power with about one squaring per bit of n.'
+            
+            "Secret codes need prime numbers three hundred digits long. Looking for a divisor would take about "
+            "ten to the hundred and fifty tries. <bookmark mark='a'/> Fermat found a shortcut. If n is prime, "
+            "take any a that n doesn't divide. Raise it to the power n minus one, divide by n, and the remainder "
+            "is one. Always. <bookmark mark='b'/> So if the remainder is anything else, n can't be prime. Try two "
+            "with ninety-one. The remainder is sixty-four. <bookmark mark='c'/> So ninety-one isn't prime, and we "
+            "know it without finding a divisor. <bookmark mark='d'/> But some numbers cover for it. Try three, "
+            "and the remainder is one, just as if ninety-one were prime. <bookmark mark='e'/> And it's fast. Keep "
+            "squaring, and you need only about one squaring for each bit of n."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [
@@ -144,4 +162,3 @@ class Primes(WatchScene):
                       "wrong product?",
             answers_narration="Las Vegas. And if C is wrong, a random vector exposes the difference with probability at least "
                               "a half.")
-

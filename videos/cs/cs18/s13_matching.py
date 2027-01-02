@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -10,9 +12,25 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Matching(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.asflow()
         self.stable()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Anna can cook or wash up. Ben can only wash up. <bookmark mark='a'/> Anna takes the washing-up, and "
+            "now Ben has nothing to do. <bookmark mark='b'/> Ask her to cook instead, and everybody has a job. "
+            "<bookmark mark='c'/> With hundreds of people such a swap is hard to see. And if they have "
+            "favourites, they may swap behind your back."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p2 > can + teacup"), r"two people, two jobs"),
+                B.Panel(B.row(B.people(1, h=2.2), B.say_(r'?', '#FF7A7A', 170), buff=0.6), r"one wrong choice, and Ben is left over"),
+                B.Panel(picture("swap > seal"), r"swap, and it works"),
+                B.Panel(picture("crowd + matching > ?"), r"will they stay with it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Matching", r"Who goes with whom, \ and will they stay?", lit=(1962,), extra=((1935, r"Hall's theorem"), (1962, r"Gale and Shapley")), part=PART, said="Chapter twelve. Matching.")
@@ -97,17 +115,16 @@ class Matching(WatchScene):
         if steps.width > 5.4:
             steps.scale_to_fit_width(5.4).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "Stable matching is a preference problem, not minimum-cost assignment. Assume equally sized "
-            "sides with strict, complete preference lists. <bookmark mark='a'/> Each free proposer tries "
-            "the best receiver not yet approached. <bookmark mark='b'/> Receivers keep their best offer "
-            "so far and reject the rest. <bookmark mark='c'/> At termination everyone is matched and no "
-            "pair prefers each other to their current partners. The example's proposal count is computed "
-            "from these lists. <bookmark mark='d'/> A proposer who prefers another receiver must already "
-            "have tried that receiver and been rejected; that receiver's held partner only improves. This"
-            " rules out a blocking pair. The resulting stable matching is optimal for proposers among "
-            "stable matchings, not among every conceivable assignment. <bookmark mark='e'/> Deferred "
-            "acceptance influenced residency-market design, but actual residency systems add capacities, "
-            "couples and other rules beyond this simple model."
+            
+            "What if everybody has favourites? Say there are two sides of equal size, and each person ranks "
+            "everyone on the other. <bookmark mark='a'/> Everyone on one side proposes to their favourite, then "
+            "to the next. <bookmark mark='b'/> Those on the other side keep the best offer so far, and turn down "
+            "the rest. <bookmark mark='c'/> In the end everybody is matched, and no two people would rather have "
+            "each other. That's called stable. <bookmark mark='d'/> Why? If I'd prefer somebody else, I already "
+            "asked them, and they turned me down for someone they like better. In fact, each proposer gets the "
+            "best partner that any stable matching could give. <bookmark mark='e'/> New doctors in the United "
+            "States are matched with hospitals by a method that grew out of this one, with extra rules for "
+            "couples and for hospitals with several places."
         ) as vo:
             self.play(FadeIn(head), FadeIn(Pl), FadeIn(Rl), FadeIn(cap))
             vo.wait_until("a")
@@ -139,13 +156,12 @@ class Matching(WatchScene):
                   rf"{d['greedy_total']}", font_size=20, color=LAM),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
-            "Count proposals before drawing conclusions. <bookmark mark='a'/> We generate independent "
-            "uniform complete preference permutations on both sides, use five fixed seeds per size and "
-            "verify stability even at size one thousand. The table reports the sample mean. The n times "
-            "harmonic-number column is an order n log n scale reference, not an exact finite expectation "
-            "for this experiment. <bookmark mark='b'/> Minimum-cost assignment is different. On our fixed"
-            " sixty-by-sixty cost matrix, the Hungarian algorithm returns a checked permutation and "
-            "total, compared with a row-wise greedy assignment."
+            
+            "How many proposals does that take? <bookmark mark='a'/> With random preferences, we ran it five "
+            "times for each size. The count grows about like n log n, far below the worst case of n squared. "
+            "<bookmark mark='b'/> If the question is cost instead of favourites, that's another problem, called "
+            "assignment. Here the Hungarian algorithm finds the cheapest plan for sixty workers and sixty jobs, "
+            "and we compare it with simply taking the cheapest job left each time."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             vo.wait_until("a")

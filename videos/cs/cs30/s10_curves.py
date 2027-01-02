@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono)
 
@@ -17,10 +18,27 @@ def f(x):
 class Curves(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.chord()
         self.tangent()
         self.finite()
         self.why()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a tiny chip in your bank card. It has no battery. It wakes up when you hold it near the "
+            "till, and it has a blink of time to do its secret sums. <bookmark mark='a'/> With the numbers we've "
+            "used so far, each one would be three thousand bits long. <bookmark mark='b'/> There's another kind "
+            "of sum that is just as safe with two hundred and fifty-six. <bookmark mark='c'/> It comes from a "
+            "game with a ruler, a pencil and a curve, and it looks like nothing to do with money."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(D.pay_card(2.8), r"a chip with no battery"),
+                B.Panel(B.row(B.pic("chip_tiny",1.0) if 0 else B.say_("3072","#FF7A7A",170),buff=0.5), r"bits: too long for a chip"),
+                B.Panel(B.row(B.say_("256","#4ADE80",170),B.pic("shield_check",2.2),buff=0.7), r"and just as safe"),
+                B.Panel(B.row(B.pic("ruler",1.1),B.plot((lambda x: 0.4+2.2*(x-0.15)*(x-0.5)*(x-0.9)*6,"#FFD166"),w=4.2,h=2.6),buff=0.7), r"a game with a curve"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Elliptic curves", r"Can a curve be a group?", lit=(1985, 2006), extra=((1985, r"Miller; \ Koblitz"), (2006, r"Curve25519")), part=PART, said="Chapter nine. Elliptic curves.")
@@ -59,15 +77,15 @@ class Curves(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "An elliptic curve is the set of points where y squared equals a cubic in x. Here is y squared equals x "
-            "cubed minus x plus one. The remarkable fact is that its points can be added. <bookmark mark='a'/> Take "
-            "two points, P and Q. The line through them meets the curve in exactly one more point, R: a cubic has "
-            "three roots, and we know two. <bookmark mark='b'/> Reflect R in the x-axis. That point is defined to be P "
-            "plus Q. <bookmark mark='c'/> With these whole-number points, minus one, one plus zero, one is one, minus "
-            "one. <bookmark mark='d'/> With one extra point at infinity as zero, where vertical lines meet, and "
-            "reflection as negation, the points form a group. <bookmark mark='e'/> Associativity, that adding P and Q "
-            "first then R gives the same as Q and R first, is true and takes real work to prove. It is the curve's "
-            "deepest property, and we will simply check it numerically."
+            
+            "Here's the curve, and here's the game: you can add its points. <bookmark mark='a'/> Take two, P and "
+            "Q, and draw a line through them. It meets the curve in exactly one more place, R. <bookmark "
+            "mark='b'/> Flip R over to the other side. We call that P plus Q. <bookmark mark='c'/> With these two "
+            "points, it gives one, minus one. <bookmark mark='d'/> What's zero? Imagine one extra point, "
+            "infinitely far up, where the upright lines meet. With that, adding works as it should, and every "
+            "point has an opposite. <bookmark mark='e'/> And it doesn't matter how you group them: P plus Q "
+            "first, or Q plus R first, you end up in the same place. That's true, and it's surprisingly hard to "
+            "prove. We'll just check it with numbers."
         ) as vo:
             self.play(FadeIn(head), Create(ax), Create(curve), run_time=2.0)
             vo.wait_until("a")
@@ -106,12 +124,13 @@ class Curves(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "Adding a point to itself uses the tangent line. <bookmark mark='a'/> At P, minus one, one, the slope of "
-            "the curve is one. <bookmark mark='b'/> The tangent meets the curve again at three, five. Reflect, and "
-            "two P is three, minus five. <bookmark mark='c'/> In coordinates, the slope, the new x and the new y come "
-            "from a few lines of algebra. <bookmark mark='d'/> They use only addition, subtraction, multiplication and "
-            "division. So the same formulas make sense over any field, including the integers modulo a prime, where "
-            "the curve stops being a curve and becomes a scatter of points."
+            
+            "What about a point plus itself? Use the line that just touches the curve there. <bookmark mark='a'/> "
+            "At this point the slope is one. <bookmark mark='b'/> Follow it, and it meets the curve again at "
+            "three, five. Flip that over: three, minus five. <bookmark mark='c'/> You can write it all as a few "
+            "lines of algebra. <bookmark mark='d'/> And those lines only add, take away, multiply and divide. We "
+            "know how to do that on a clock. So put the curve on a clock, and it stops being a curve. It's a "
+            "cloud of dots, and the game still works."
         ) as vo:
             self.play(FadeIn(head), Create(ax), Create(curve), FadeIn(dP), FadeIn(lP), FadeIn(notes[0]))
             vo.wait_until("a")
@@ -149,14 +168,14 @@ class Curves(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "Over the integers modulo ninety-seven, the curve y squared equals x cubed plus two x plus three becomes "
-            "this. <bookmark mark='a'/> Ninety-nine points, and the point at infinity: a group of a hundred. <bookmark "
-            "mark='b'/> The symmetry about the middle is the reflection, y to minus y. <bookmark mark='c'/> Take a "
-            "point G and keep adding it: G, two G, three G. The multiples jump around the grid with no visible order, "
-            "fifty of them before they return to zero. <bookmark mark='d'/> Given a multiple Q equals k times G, "
-            "finding k is the elliptic-curve discrete logarithm. <bookmark mark='e'/> Computing k times G is easy: "
-            "double and add, chapter two's square and multiply in new clothes. On the standard curve P-256, with "
-            "two-hundred-and-fifty-six-bit numbers, it takes twenty milliseconds in Python."
+            
+            "Here it is, on a clock with ninety-seven hours. <bookmark mark='a'/> Ninety-nine dots, and the one "
+            "at infinity makes a hundred. <bookmark mark='b'/> The top half mirrors the bottom half. That's the "
+            "flip. <bookmark mark='c'/> Take a dot, G, and add it again and again. It hops about with no pattern "
+            "you can see, and after fifty hops it's home. <bookmark mark='d'/> So here's the same question as "
+            "before: if you see where I've landed, how many times did I add? <bookmark mark='e'/> Going forward "
+            "is quick, with the same doubling trick. On the curve people really use, it takes twenty milliseconds "
+            "in Python."
         ) as vo:
             self.play(FadeIn(head), Create(ax))
             vo.wait_until("a")
@@ -180,16 +199,14 @@ class Curves(WatchScene):
                  say="A two-hundred-and-fifty-six-bit elliptic-curve key. How long an RSA key gives the same strength?",
                  reveal="About three thousand bits: no index calculus works on a curve.")
         with self.voiceover(
-            "Why use curves at all? <bookmark mark='a'/> Because their keys are small. For the same security, RSA "
-            "needs a three-thousand-bit modulus where a curve needs two hundred and fifty-six bits; at higher levels "
-            "the gap widens. <bookmark mark='b'/> The reason is the last chapter's index calculus: points on a good "
-            "curve cannot be broken into small factors, so the only known attack is a generic square root. <bookmark "
-            "mark='c'/> Victor Miller and Neal Koblitz proposed curve cryptography independently in 1985. NIST "
-            "standardised P-256, and in 2006 Daniel Bernstein designed Curve25519 to be fast and hard to implement "
-            "wrongly. <bookmark mark='d'/> Its X25519 function uses a Montgomery ladder, which performs the same "
-            "operations whatever the key bits are. <bookmark mark='e'/> Ours matches the RFC's test vector, and two "
-            "parties agree on a secret. <bookmark mark='f'/> Almost every TLS connection today begins with exactly "
-            "this computation."
+            
+            "Why go to all that trouble? <bookmark mark='a'/> Because the numbers are so much smaller: two "
+            "hundred and fifty-six bits, where RSA needs about three thousand. <bookmark mark='b'/> Points don't "
+            "come apart into small pieces, so the clever trick from before has nothing to hold. <bookmark "
+            "mark='c'/> Victor Miller and Neal Koblitz each had this idea in 1985. In 2006 Daniel Bernstein "
+            "designed a curve that's fast, and hard to use wrongly. <bookmark mark='d'/> It does exactly the same "
+            "steps whatever your secret is, so its timing gives nothing away. <bookmark mark='e'/> Ours matches "
+            "the official answers. <bookmark mark='f'/> Nearly every secure page you open begins with this sum."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.bars([(3072, r"3072", r"RSA bits", "#5AC8FA"), (256, r"256", r"curve bits", "#FF7A7A")], width=1.5, buff=1.6, size=48), r"the same safety, in a much smaller key"),

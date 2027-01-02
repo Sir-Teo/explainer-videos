@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -16,9 +19,25 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.keys()
         self.rsa()
         self.uses()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody takes your diary. It has a good lock, so they can't read a word. <bookmark mark='a'/> They "
+            "don't try. They put it on a shelf, and wait for somebody to invent the key. <bookmark mark='b'/> Ten "
+            "years, or thirty. They've got time. <bookmark mark='c'/> If what you wrote still matters then, you "
+            "need a better lock now. That's the trouble with machines that nobody has built yet."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4), B.pic('lock', 2.0), buff=0.6), r"locked, so nobody can read it"),
+                B.Panel(picture("bookshelf > hourglass"), r"so they wait for the key"),
+                B.Panel(picture("calendar*6"), r"ten years, or thirty"),
+                B.Panel(picture("lock > safe"), r"you need a better lock now"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Frontier: \ keys, \ chemistry and the hardware", r"What will quantum computers actually change, \ and when?", lit=(1984, 2024), extra=((1984, r"Bennett and Brassard: \ BB84"),
@@ -61,16 +80,16 @@ class Frontier(WatchScene):
                             r"(ML-KEM, \ ML-DSA, \ SLH-DSA) \ replace RSA and elliptic curves with problems not known "
                             r"to fall to Shor", 12.4, font_size=19, color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Quantum mechanics also protects secrets. <bookmark mark='a'/> In Bennett and Brassard's protocol of "
-            "1984, Alice sends random bits, each encoded in one of two bases chosen at random. Bob measures each in "
-            "a random basis, and afterwards they compare bases in public and keep only the positions where they "
-            "agreed. <bookmark mark='b'/> With nobody listening, our simulation's kept bits agree perfectly. "
-            "<bookmark mark='c'/> An eavesdropper must measure to learn anything, and measuring in the wrong basis "
-            "disturbs the state: a quarter of the kept bits come out wrong, and Alice and Bob notice. "
-            "<bookmark mark='d'/> The more urgent defence needs no quantum hardware at all. In 2024 the United "
-            "States standards body NIST published post-quantum algorithms that replace RSA and elliptic curves with "
-            "lattice and hash-based problems not known to fall to Shor's algorithm, and the migration is under way, "
-            "because data recorded today could be decrypted later."
+            
+            "Quantum mechanics can protect secrets too. <bookmark mark='a'/> In a method from 1984, Alice sends "
+            "random bits, each written in one of two ways, chosen by chance. Bob reads each in a random way as "
+            "well. Afterwards they say in public which ways they used, and keep only the bits where they agreed. "
+            "<bookmark mark='b'/> With nobody listening, our kept bits match perfectly. <bookmark mark='c'/> A "
+            "spy has to measure, and measuring the wrong way disturbs the bit. A quarter of the kept bits come "
+            "out wrong, and Alice and Bob notice. <bookmark mark='d'/> But the urgent defence needs no quantum "
+            "hardware at all. In 2024 the American standards body NIST published new algorithms to replace RSA, "
+            "built on problems that Shor's method isn't known to break. The change has begun, because data copied "
+            "today could be opened later."
         ) as vo:
             self.play(FadeIn(head), FadeIn(names))
             vo.wait_until("a")
@@ -104,15 +123,15 @@ class Frontier(WatchScene):
                             color=YES).next_to(hw, DOWN, buff=0.35)
         foot = note(r"estimates as published; \ hardware figures approximate", font_size=16).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "How far away is a machine that breaks today's cryptography? <bookmark mark='a'/> Resource estimates "
-            "have fallen fast. In 2019 Craig Gidney and Martin Ekerå estimated that factoring a 2048-bit RSA key "
-            "would take about twenty million noisy qubits for about eight hours. In 2025 Gidney brought that "
-            "under a million qubits, in under a week. <bookmark mark='b'/> Both assume physical error rates of "
-            "about one in a thousand, and the surface code of chapter twelve; today's largest machines have "
-            "hundreds to about a thousand physical qubits. <bookmark mark='c'/> The decisive step is error "
-            "correction that improves as the code grows, and in 2024 Google's team showed it: each step up in "
-            "distance roughly halved the logical error rate. Our repetition code does far better on paper, but it "
-            "only corrects bit flips, while a real code must also catch phase errors."
+            
+            "How far away is a machine that could do it? <bookmark mark='a'/> The estimates have fallen fast. In "
+            "2019, breaking a 2048-bit RSA key was thought to take twenty million noisy qubits for about eight "
+            "hours. In 2025 Craig Gidney brought that under a million qubits, in under a week. <bookmark "
+            "mark='b'/> Both assume an error about once in a thousand steps, and the surface code. Today's "
+            "largest machines have hundreds of qubits, up to about a thousand. <bookmark mark='c'/> The decisive "
+            "step is a code that gets better as it grows. In 2024 Google's team showed one: each step up in "
+            "distance roughly halved the error. Our repetition code does far better on paper, but it only "
+            "corrects bit flips, and a real code has to catch phase flips as well."
         ) as vo:
             self.play(FadeIn(head), FadeIn(foot))
             vo.wait_until("a")

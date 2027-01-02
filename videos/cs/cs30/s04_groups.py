@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono)
 
@@ -9,9 +12,26 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Groups(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cycle()
         self.lagrange()
         self.scatter()
+
+    def way_in(self):
+        with self.voiceover(
+            "Ten chairs stand in a circle, and you hop round them, three at a time. Nought, three, six, nine, "
+            "two, five. You end up on every chair before you get home. <bookmark mark='a'/> Now hop two at a "
+            "time. You only ever see half of them. <bookmark mark='b'/> So some hops visit everybody, and some "
+            "don't. <bookmark mark='c'/> Now look at the chair I'm on. How many hops did I take? For some "
+            "circles, nobody in the world can tell you."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel((lambda P: B.VGroup(*[B.Line(P[i],P[(i+3)%10],color="#FFD166",stroke_width=4) for i in range(10)],*[B.Circle(radius=0.2,stroke_width=0).set_fill("#5AC8FA" if i in range(10) else "#3A4454",1).move_to(P[i]) for i in range(10)]))([[1.7*B.np.sin(0.2*PI*i),1.7*B.np.cos(0.2*PI*i),0] for i in range(10)]), r"three at a time: every chair"),
+                B.Panel((lambda P: B.VGroup(*[B.Line(P[i],P[(i+2)%10],color="#FFD166",stroke_width=4) for i in range(0,10,2)],*[B.Circle(radius=0.2,stroke_width=0).set_fill("#5AC8FA" if i in range(0,10,2) else "#3A4454",1).move_to(P[i]) for i in range(10)]))([[1.7*B.np.sin(0.2*PI*i),1.7*B.np.cos(0.2*PI*i),0] for i in range(10)]), r"two at a time: only half"),
+                B.Panel(B.row((lambda P: B.VGroup(*[B.Line(P[i],P[(i+3)%10],color="#FFD166",stroke_width=4) for i in range(10)],*[B.Circle(radius=0.2,stroke_width=0).set_fill("#5AC8FA" if i in range(10) else "#3A4454",1).move_to(P[i]) for i in range(10)]))([[1.3*B.np.sin(0.2*PI*i),1.3*B.np.cos(0.2*PI*i),0] for i in range(10)]),pix.tick(1.0),(lambda P: B.VGroup(*[B.Line(P[i],P[(i+2)%10],color="#FFD166",stroke_width=4) for i in range(0,10,2)],*[B.Circle(radius=0.2,stroke_width=0).set_fill("#5AC8FA" if i in range(0,10,2) else "#3A4454",1).move_to(P[i]) for i in range(10)]))([[1.3*B.np.sin(0.2*PI*i),1.3*B.np.cos(0.2*PI*i),0] for i in range(10)]),pix.cross(0.9),buff=0.5), r"some hops reach everybody"),
+                B.Panel(B.row((lambda P: B.VGroup(*[B.Line(P[i],P[(i+1)%10],color="#FFD166",stroke_width=4) for i in range(0)],*[B.Circle(radius=0.2,stroke_width=0).set_fill("#5AC8FA" if i in range(1) else "#3A4454",1).move_to(P[i]) for i in range(10)]))([[1.7*B.np.sin(0.2*PI*i),1.7*B.np.cos(0.2*PI*i),0] for i in range(10)]),B.say_("?","#FFD166",180),buff=0.8), r"how many hops was that?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Groups and the discrete logarithm", r"Which problems are easy one way only?", lit=(1801, 1832), extra=((1832, r"Galois: \ groups"),), part=PART, said="Chapter three. Groups, and the discrete logarithm.")
@@ -45,14 +65,15 @@ class Groups(WatchScene):
         fit_right(notes)
         seq.next_to(notes, UP, buff=0.3).align_to(notes, LEFT)
         with self.voiceover(
-            "Take the nonzero numbers modulo a prime, twenty-three, with multiplication. Any two multiply to another "
-            "one, and every one has an inverse: this is a group. <bookmark mark='a'/> Start at one and keep "
-            "multiplying by five: five, two, ten, four, twenty, and so on, jumping around the circle. <bookmark "
-            "mark='b'/> After twenty-two steps every number has been visited, and we are back at one. Five generates "
-            "the whole group. <bookmark mark='c'/> Gauss proved that for every prime the group is cyclic like this: "
-            "some number generates all of it. <bookmark mark='d'/> Going forward, from x to five to the x, is easy "
-            "even for huge numbers, by repeated squaring. Going back, from five to the x to x, is the discrete "
-            "logarithm. The jumps are what make it hard."
+            
+            "Here's a ring with twenty-two places: the numbers from one to twenty-two, on a clock of twenty-three "
+            "hours. But now you multiply. <bookmark mark='a'/> Start at one, and keep multiplying by five: five, "
+            "two, ten, four, twenty. You jump all over the place. <bookmark mark='b'/> After twenty-two jumps "
+            "you've been everywhere, and you're home. We say that five generates them all. <bookmark mark='c'/> "
+            "Gauss proved that every prime has a number like that. <bookmark mark='d'/> Going forward is easy, "
+            "even when the numbers are huge, because we have the squaring trick. But suppose you only see where I "
+            "am. How many jumps did I make? That's called the discrete logarithm, and the wild jumping is what "
+            "makes it hard."
         ) as vo:
             self.play(FadeIn(head), FadeIn(dots), FadeIn(nums), FadeIn(notes[0]))
             vo.wait_until("a")
@@ -140,15 +161,15 @@ class Groups(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "Here is what makes the discrete logarithm hard, for the prime one thousand and nineteen. <bookmark "
-            "mark='a'/> Plot two to the x, modulo the prime, for every exponent. At first the powers grow smoothly, "
-            "two, four, eight; then reduction wraps them around, and the points scatter like noise. <bookmark "
-            "mark='b'/> Going backward means taking a height and finding which exponent produced it. <bookmark "
-            "mark='c'/> There is no trend to follow. The best general methods, which chapter eight builds, take "
-            "about the square root of p steps, and for a two-thousand-bit prime better methods exist but are still "
-            "far too slow. <bookmark mark='d'/> So the map from x to g to the x is, as far as anyone knows, a one-way "
-            "function: easy forward, hard to invert. Part 29 showed that one-way functions give all of symmetric "
-            "cryptography. This one has extra structure, and that structure gives public keys."
+            
+            
+            "Let's draw those jumps for a bigger prime, one thousand and nineteen. <bookmark mark='a'/> Keep "
+            "doubling. At first it climbs nicely: two, four, eight. Then it runs off the end of the clock and "
+            "comes round again, and soon it's just scattered dots. <bookmark mark='b'/> To go back, you're given "
+            "a height, and you have to say which dot it was. <bookmark mark='c'/> There's no slope to follow. The "
+            "ordinary methods take about the square root of p steps. For big primes there are better ones, and "
+            "they're still far too slow. <bookmark mark='d'/> So as far as anyone knows, this is an egg: easy to "
+            "break, hard to mend. But it's an orderly egg, and that gives us public keys."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

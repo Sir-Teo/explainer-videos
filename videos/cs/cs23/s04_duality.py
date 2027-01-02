@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -13,9 +15,26 @@ def num(v):
 class Duality(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bounds()
         self.strong()
         self.prices()
+
+    def way_in(self):
+        with self.voiceover(
+            "A stranger walks into your workshop. I'll buy it all, they say: your wood, your glue and your time. "
+            "What's each of them worth to you? <bookmark mark='a'/> Ask too little, and you'd have been better "
+            "off making things and selling them. <bookmark mark='b'/> Ask too much, and they walk out. <bookmark "
+            "mark='c'/> Somewhere there's a price that is exactly fair, and it knows something about your best "
+            "plan."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > price_tag + ?"), r"I'll buy it all"),
+                B.Panel(B.bars([(1.2,'','their offer','#FF7A7A'),(3,'','your profit','#4CD98A')],2.6,1.6,1.0), r"too little: make things instead"),
+                B.Panel(picture("price_tag > door"), r"too much: they leave"),
+                B.Panel(picture("scales + seal"), r"one price is exactly fair"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Duality", r"How do you prove that nothing is better?", lit=(1947, 1902), extra=((1947, r"von Neumann's duality"), (1902, r"Farkas' lemma")), part=PART, said="Chapter three. Duality.")
@@ -42,15 +61,14 @@ class Duality(WatchScene):
         foot = label(r"the best bound is itself a linear program: \ the \textbf{dual}", font_size=24,
                      color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "How could anyone prove that thirteen is the best possible profit? <bookmark mark='a'/> Multiply each "
-            "constraint by a non-negative number and add them up. <bookmark mark='b'/> If the combined left side has "
-            "at least the objective's coefficients, five, four and three, then for any feasible plan the profit is "
-            "at most the combined right side. <bookmark mark='c'/> Three times the first constraint gives "
-            "six, nine and three, which covers five, four and three, so the profit is at most fifteen. Five thirds "
-            "of the third constraint proves thirteen and a third. Five quarters of the second fails: it doesn't "
-            "cover the coefficients of the second and third products. And one of the first plus one of the third "
-            "proves exactly thirteen. <bookmark mark='d'/> Finding the best bound is itself a linear program, the "
-            "dual: minimize five y one plus eleven y two plus eight y three, subject to the covering conditions."
+            
+            "We say thirteen is the most you can earn. How could anyone prove that? <bookmark mark='a'/> Take the "
+            "limits, multiply each by some number, and add them up. <bookmark mark='b'/> If the sum covers five, "
+            "four and three, the earnings of the products, then no plan can earn more than its right-hand side. "
+            "<bookmark mark='c'/> Three times the first limit gives at most fifteen. Five thirds of the third "
+            "gives thirteen and a third. Five quarters of the second fails, because it doesn't cover products two "
+            "and three. And the first plus the third gives exactly thirteen. So nobody can do better. <bookmark "
+            "mark='d'/> Finding the best such numbers is a linear program of its own. It's called the dual."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -97,16 +115,16 @@ class Duality(WatchScene):
         pic = VGroup(cone, r1, r2, pt, sep)
         with self.voiceover(
             (
-            "Every linear program has a dual. <bookmark mark='a'/> Our primal maximizes over nonnegative x with "
-            'A x at most b; its dual minimizes b transpose y with nonnegative y and A transpose y at least c. '
-            "<bookmark mark='b'/> Weak duality holds for every feasible pair. <bookmark mark='c'/> If the primal "
-            'is feasible with a finite optimum, strong duality gives an attained equal dual optimum. This does '
-            "not say that every infeasible or unbounded program has an optimal pair. <bookmark mark='d'/> One "
-            "form of Farkas' lemma says exactly one alternative holds: A x equals b for some nonnegative x, or a "
-            "vector y satisfies A transpose y nonnegative and b transpose y negative. <bookmark mark='e'/> This "
-            "is separation from the finitely generated cone of A's columns. <bookmark mark='f'/> To certify an "
-            'optimum, check both feasibilities and equal objective values; matrix-vector checks suffice once the '
-            'candidate pair is supplied.'
+            
+            "Every linear program has such a partner. <bookmark mark='a'/> Ours asks for the most profit. Its "
+            "dual asks for the lowest prices that still cover every product. <bookmark mark='b'/> Any prices that "
+            "do give a ceiling. Profit can never go above it. <bookmark mark='c'/> And here's the wonder. If "
+            "there's a best profit, the lowest ceiling comes down to exactly that number. The two meet. <bookmark "
+            "mark='d'/> The proof rests on a fact called Farkas' lemma. Either a system like this has a solution, "
+            "or there's a short reason why it can't have one. It's always one of the two. <bookmark mark='e'/> "
+            "You can see it: a point outside a cone can always be cut off by a flat sheet. <bookmark mark='f'/> "
+            "So you never have to trust the computer. Check that the plan is allowed, that the prices are "
+            "allowed, and that the two totals are equal. A few multiplications will do."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -142,15 +160,15 @@ class Duality(WatchScene):
         ).arrange(DOWN, buff=0.26).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
             (
-            "Dual variables are local sensitivity bounds. <bookmark mark='a'/> While the same optimal basis "
-            'remains valid, y i gives the change in optimal value per infinitesimal unit of resource i. '
-            "<bookmark mark='b'/> A whole extra unit can leave that range. We add one unit and resolve: resource "
-            "one's gain is one third, although its original dual price is one. <bookmark mark='c'/> "
-            'Complementary slackness says a resource with positive slack has zero price, and a product with '
-            "strictly positive reduced cost is unused. <bookmark mark='d'/> Resource two has slack one and price "
-            "zero; product two has reduced cost three and quantity zero. <bookmark mark='e'/> These prices "
-            'describe this mathematical model and its local range; they need not equal the finite change from '
-            'any proposed large intervention.'
+            
+            "What do these prices tell you? <bookmark mark='a'/> How much one more drop of a resource is worth, "
+            "as long as the plan keeps its shape. <bookmark mark='b'/> A whole extra unit can be too much for "
+            "that. Resource one has a price of one. But give it a full unit more, and we only earn a third. "
+            "<bookmark mark='c'/> And two rules always hold. If some of a resource is left over, its price is "
+            "zero. If a product costs more than it brings in, you make none of it. <bookmark mark='d'/> Resource "
+            "two has one unit to spare, so its price is zero. Product two would lose three, so we make zero. "
+            "<bookmark mark='e'/> They're prices inside this model. Change something large, and you have to work "
+            "it out again."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),

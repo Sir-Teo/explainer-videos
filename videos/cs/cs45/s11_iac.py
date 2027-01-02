@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, mono, tag_box
 
@@ -30,11 +33,27 @@ def edge_point(box, v):
 class Iac(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.declare()
         self.diff()
         self.order()
         self.drift()
         self.immutable()
+
+    def way_in(self):
+        with self.voiceover(
+            "Backstage there's a table for the props, with the outline of each one drawn on it. The cup goes "
+            "here, the crown there. <bookmark mark='a'/> Before each show somebody looks. An empty outline means "
+            "something's missing. <bookmark mark='b'/> A thing with no outline shouldn't be there. <bookmark "
+            "mark='c'/> What if you could draw those outlines for a whole building full of computers?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('teacup', 1.6), B.pic('key', 1.5), B.pic('crown', 1.5), buff=0.9), r"a place drawn for every prop"),
+                B.Panel(B.row(B.pic('teacup', 1.6), pix.box('?', '#FF7A7A', 90, w=1.9, h=1.7), B.pic('crown', 1.5), buff=0.9), r"an empty outline: fetch it"),
+                B.Panel(B.row(B.pic('teacup', 1.6), B.pic('crown', 1.5), B.crossed(B.pic('balloon', 1.7)), buff=0.9), r"no outline: take it away"),
+                B.Panel(picture("blueprint > warehouse"), r"now a whole building of computers"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Infrastructure as code", r"How do you put a datacentre under version control?", lit=(1993, 2014), extra=((1993, r"Burgess: \ CFEngine"), (2014, r"Terraform")), part=PART, said="Chapter ten. Infrastructure as code.")
@@ -141,14 +160,14 @@ class Iac(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(pblock, RIGHT, buff=0.6).align_to(pblock, UP)
         notes.align_to(right, LEFT)
         with self.voiceover(
-            "How does a tool turn that file into a cloud? It compares two descriptions. <bookmark mark='a'/> On one "
-            "side, what exists: Terraform keeps a state file of everything it has made, and refreshes it from the "
-            "cloud's own interface. On the other, what the code declares. <bookmark mark='b'/> Match them by name. "
-            "The network and the subnet agree, so nothing happens to them. The database exists but is too small, "
-            "so it is updated. The queue and the service are declared but missing, so they are created. And the "
-            "old cache exists but is no longer declared, so it is destroyed. <bookmark mark='c'/> That diff is the "
-            "plan: two to add, one to change, one to destroy. It is printed and reviewed before anything is "
-            "touched, and a line that says destroy next to a database is exactly what reviewers look for."
+            
+            "How does a tool turn that file into a cloud? It compares two lists. <bookmark mark='a'/> One is what "
+            "exists. Terraform keeps a file of everything it has made, and checks it against the cloud. The other "
+            "is what the code asks for. <bookmark mark='b'/> Now match them by name. The network and the subnet "
+            "agree, so they're left alone. The database is too small, so it's changed. The queue and the service "
+            "are missing, so they're made. And the old cache isn't asked for any more, so it's destroyed. "
+            "<bookmark mark='c'/> That's the plan: two to add, one to change, one to destroy. People read it "
+            "before anything is touched, and the word destroy next to a database is exactly what they look for."
         ) as vo:
             self.play(FadeIn(head), FadeIn(at), FadeIn(dt), FadeIn(act), FadeIn(des))
             vo.wait_until("a")
@@ -211,16 +230,14 @@ class Iac(WatchScene):
                           r"time: \ Part 41's build graph, \ with clouds for files", 5.6, font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(sblock, DOWN, buff=0.45).align_to(sblock, LEFT)
         with self.voiceover(
-            "The plan says what to do, but not in what order. <bookmark mark='a'/> The references in the code say "
-            "that: the service uses the subnet, the database and the queue; the database lives in the subnet; the "
-            "subnet in the network. They form a directed acyclic graph. <bookmark mark='b'/> The tool applies "
-            "changes in topological order, the algorithm of Part 18, so that nothing is created before what it "
-            "needs. First the database grows; then the queue appears; only then the service, which uses both. "
-            "Destroys go the other way, each resource before what it uses, and our planner runs them after "
-            "everything else, so the old cache goes last. "
-            "<bookmark mark='c'/> And because the database and the queue do not depend on each other, they can be "
-            "changed at the same time. It is Part 41's build system again, with machines and networks where the "
-            "files were."
+            
+            "But in what order? <bookmark mark='a'/> The code already says that too. The service uses the subnet, "
+            "the database and the queue. The database lives in the subnet, and the subnet in the network. That's "
+            "a graph with no loops. <bookmark mark='b'/> Part 18's topological order makes sure that nothing is "
+            "made before what it needs. First the database grows, then the queue appears, and then the service, "
+            "which uses both. Destroying goes the other way, and our planner leaves it until the end, so the old "
+            "cache goes last. <bookmark mark='c'/> The database and the queue don't need each other, so they can "
+            "be done at the same time. It's Part 41's build system again, with machines where the files were."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(v) for v in nodes.values()], FadeIn(legend), FadeIn(arrow_key))
             vo.wait_until("a")

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, state_grid)
 
@@ -7,8 +10,24 @@ from videos.cs.cs29.common import (DATA, HEAD, LAM, NO, PART, YES, grid_table, l
 class Aes(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.steps()
         self.rounds()
+
+    def way_in(self):
+        with self.voiceover(
+            "A baker puts one drop of red into a big lump of white dough. Stretch it, fold it, turn it, and do "
+            "that again. <bookmark mark='a'/> After a few rounds there's no drop any more, only pink. <bookmark "
+            "mark='b'/> Nobody can get the drop back out of dough. <bookmark mark='c'/> A cipher has to mix just "
+            "as thoroughly as the baker, and then, if you have the key, it has to come apart again perfectly."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.Circle(radius=1.3,stroke_width=0).set_fill("#F3F4F6",1),B.Circle(radius=0.14,stroke_width=0).set_fill("#FF3B3B",1),buff=-1.5), r"one drop of red"),
+                B.Panel(B.row(B.pic("repeat",2.0),B.Circle(radius=1.3,stroke_width=0).set_fill("#F7B2BD",1),buff=0.7), r"a few folds later"),
+                B.Panel(B.row(B.Circle(radius=1.2,stroke_width=0).set_fill("#F7B2BD",1),B.arrow(),B.crossed(B.Circle(radius=0.35,stroke_width=0).set_fill("#FF3B3B",1)),buff=0.6), r"you cannot unmix dough"),
+                B.Panel(B.row(pix.grid([[1,0,1,1],[0,1,1,0],[1,1,0,1],[0,1,0,0]],on="#B794F6",side=0.6),B.arrow(),B.pic("key",1.6),B.arrow(),B.pic("envelope",2.2),buff=0.4), r"mix it, then unmix it"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"AES", r"What is inside the cipher everyone uses?", lit=(1977, 1998, 2001), extra=((1977, r"DES"), (1998, r"Deep Crack"), (2001, r"AES")), part=PART, said="Chapter eight. The Advanced Encryption Standard.")
@@ -57,16 +76,16 @@ class Aes(WatchScene):
                ("MixColumns 1", "mix", r"after MixColumns"), ("AddRoundKey 1", "key", r"after round 1")]
         grids = {k: state_grid(st[k], cell=cell, font=23).move_to(g0) for k, _, _ in seq}
         with self.voiceover(
-            "AES works on a four by four grid of bytes, the state, filled column by column. Here is the example from "
-            "the standard, after the key has been XORed in. A round has four steps. <bookmark mark='a'/> SubBytes "
-            "replaces every byte by its S-box value. The S-box is the field of bytes from Part 28: take the byte's "
-            "inverse in the field, then apply a fixed affine map. Fifty-three, inverted, is C A, and comes out as E "
-            "D. Inversion is what makes AES nonlinear, and it was chosen because it is as far from linear as a "
-            "function on bytes can be. <bookmark mark='b'/> ShiftRows rotates row one by one place, row two by two, "
-            "row three by three. <bookmark mark='c'/> MixColumns multiplies each column by a fixed matrix over the "
-            "same field. The matrix is maximum distance separable, the property of Reed-Solomon codes: change one "
-            "byte of a column and all four output bytes change. <bookmark mark='d'/> Finally XOR the round key, "
-            "derived from the cipher key by a small schedule. Substitution confuses; shifting and mixing diffuse."
+            
+            "AES kneads sixteen bytes at a time, in a four by four grid. This example comes from the standard "
+            "itself. Each round has four steps. <bookmark mark='a'/> First, SubBytes: swap every byte for "
+            "another. The swap comes from the field of bytes you met last time: take the byte that undoes it, "
+            "then shuffle the bits. Fifty-three becomes C A, and then E D. It's the only step that isn't simple "
+            "arithmetic, and it's what stops you from solving the cipher like a set of equations. <bookmark "
+            "mark='b'/> ShiftRows slides the rows along: by one, by two, by three. <bookmark mark='c'/> "
+            "MixColumns blends each column. It uses the same mathematics as the codes on a compact disc, so if "
+            "you change one byte of a column, all four change. <bookmark mark='d'/> Last, mix in a piece of the "
+            "key. Swap, slide, blend, and go round again."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g0), FadeIn(name))
             cur = g0
@@ -112,15 +131,14 @@ class Aes(WatchScene):
                   font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Now run all ten rounds. <bookmark mark='a'/> Here is the state after each one. Within two rounds, "
-            "every byte depends on every byte of the input and the key. The last round leaves out MixColumns, which "
-            "makes decryption, the inverse steps in reverse order, the same shape as encryption. <bookmark "
-            "mark='b'/> After round ten: sixty-nine, C four, E zero, D eight. The standard's appendix gives "
-            "the same sixteen bytes. Our AES also matches the standard's second example, and decrypts what it "
-            "encrypts. <bookmark mark='c'/> This is code for learning. Never use it, or anything like it, for real: "
-            "it is slow, and as chapter fifteen shows, its table lookups leak the key through timing. <bookmark "
-            "mark='d'/> Since 2010 most processors have had AES instructions, one round per instruction, at about "
-            "a byte per clock cycle."
+            
+            "Now do all ten rounds. <bookmark mark='a'/> Here's the grid after each one. After only two, every "
+            "byte depends on every byte you started with. The last round leaves out the blending, which makes "
+            "undoing it tidier. <bookmark mark='b'/> And at the end: sixty-nine, C four, E zero, D eight. The "
+            "standard prints the same sixteen bytes. Ours matches its other example too, and it undoes what it "
+            "did. <bookmark mark='c'/> This code is for learning. Please never use it for real. It's slow, and "
+            "its timing gives the key away, as you'll see. <bookmark mark='d'/> Your computer doesn't need it "
+            "anyway. Since 2010 most processors have had AES built in, one instruction for each round."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), FadeIn(rl))
             vo.wait_until("a")

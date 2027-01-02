@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, load)
 
@@ -23,9 +24,26 @@ def mix(*cols):
 class DiffieHellman(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.paint()
         self.maths()
         self.mitm()
+
+    def way_in(self):
+        with self.voiceover(
+            "A little shop has sold the same spice mix for a hundred years. The recipe has never been written "
+            "down, and it doesn't need guarding. <bookmark mark='a'/> You can buy a bag, smell it, and weigh it, "
+            "and you still can't sort it back into heaps. <bookmark mark='b'/> Mixing takes a minute. Unmixing "
+            "takes for ever. <bookmark mark='c'/> So here's an odd question. Could two strangers use that to "
+            "agree on a secret, in front of everybody?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("shop"), r"a hundred years, one secret mix"),
+                B.Panel(B.row(B.VGroup(*[B.Dot([0.33*(i%8)+0.1*((i*7)%3),0.33*(i//8)+0.1*((i*5)%3),0],radius=0.11,color=("#FF7A7A","#FFD166","#4ADE80","#B794F6")[(i*7+i//5)%4]) for i in range(48)]),picture("magnifier").scale_to_fit_height(2.2),buff=0.9), r"you cannot sort it back"),
+                B.Panel(picture("clock vs hourglass"), r"a minute, or for ever"),
+                B.Panel(B.row(B.people(2,"#5AC8FA",h=1.9),B.pic("eye",2.2),buff=0.9), r"a secret, in front of everybody"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Diffie--Hellman", r"How do two strangers agree on a key?", lit=(1976,), part=PART, said="Chapter four. Diffie-Hellman.")
@@ -78,15 +96,15 @@ class DiffieHellman(WatchScene):
         def paint(c):
             return D.paint_can(2.0, c)
         with self.voiceover(
-            "Now the mathematics. <bookmark mark='a'/> The public colour is a generator g of a group modulo a prime. "
-            "The secrets are exponents. Mixing is exponentiation: Alice sends g to the a, Bob sends g to the b. "
-            "<bookmark mark='b'/> Alice raises Bob's number to a, Bob raises Alice's to b, and exponents multiply, so "
-            "both get g to the a b. Unmixing is the discrete logarithm. <bookmark mark='c'/> The security assumption is "
-            "called computational Diffie-Hellman: from g, g to the a and g to the b, nobody can compute g to the a b. "
-            "<bookmark mark='d'/> Proofs usually need a stronger one, decisional Diffie-Hellman: the shared value cannot "
-            "even be told apart from a random group element. It fails in the full group modulo p, so real systems work "
-            "in a subgroup of prime order. <bookmark mark='e'/> The shared value is then hashed into a key. And the "
-            "same exchange on an elliptic curve, chapter nine, is smaller and faster."
+            
+            "Now swap the paint for numbers. <bookmark mark='a'/> The public colour is a number, g. The secret "
+            "colours are powers, a and b. To mix, you raise to a power: Alice sends g to the a, and Bob sends g "
+            "to the b. <bookmark mark='b'/> Alice raises what she gets to the a, and Bob raises his to the b. The "
+            "order doesn't matter, so they end up at the same place. To unmix, you'd have to count the jumps. "
+            "<bookmark mark='c'/> We're betting that Eve, who knows g and both mixtures, can't work out the last "
+            "one. <bookmark mark='d'/> Often we bet on a bit more: that she couldn't even tell it from a random "
+            "number. In the whole ring that's false, so real systems use a carefully chosen part of it. <bookmark "
+            "mark='e'/> Then you hash the result, and there's your key."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(paint(YES), label("+", font_size=100), paint(NO), label("=", font_size=100), paint("#8a6a3a"), buff=0.5), r"from mixing paint to mathematics", HEAD),
@@ -123,14 +141,14 @@ class DiffieHellman(WatchScene):
                   font_size=22, color=YES),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Diffie-Hellman defeats a listener. It does not defeat someone who can change the messages. <bookmark "
-            "mark='a'/> Mallory sits between Alice and Bob, intercepts g to the a and g to the b, and runs one exchange "
-            "with each side, using her own secret. <bookmark mark='b'/> In our run Alice ends up sharing fifteen, with "
-            "Mallory, and Bob shares eight, also with Mallory. Each believes the key is shared with the other. "
-            "<bookmark mark='c'/> Now Mallory decrypts everything Alice sends, reads or changes it, and re-encrypts it "
-            "for Bob. <bookmark mark='d'/> The exchange protects against eavesdropping, not against impersonation. "
-            "<bookmark mark='e'/> The fix is for Bob to sign his half with a key Alice can verify, which needs "
-            "signatures and some way to trust a public key: chapters ten and eleven."
+            
+            "This beats anyone who only listens. But what if somebody can change the messages? <bookmark "
+            "mark='a'/> Mallory sits in the middle. She catches what Alice sends, and what Bob sends, and mixes "
+            "paint with each of them herself. <bookmark mark='b'/> In our run Alice shares fifteen, and Bob "
+            "shares eight. Both share it with Mallory, and both think it's with each other. <bookmark mark='c'/> "
+            "Now she can open everything Alice sends, read it, change it, and lock it up again for Bob. <bookmark "
+            "mark='d'/> So you're safe from a listener, and not from an impostor. <bookmark mark='e'/> The cure "
+            "is for Bob to sign his half. That needs a signature, and some way of knowing whose it is."
         ) as vo:
             self.play(FadeIn(head), FadeIn(A), FadeIn(M), FadeIn(B))
             vo.wait_until("a")

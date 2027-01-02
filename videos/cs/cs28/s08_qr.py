@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono, qr_grid)
 
@@ -13,10 +17,26 @@ def overlay(g, cells_xy, color, opacity=0.55):
 class Qr(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.anatomy()
         self.codewords()
         self.trace()
         self.scratches()
+
+    def way_in(self):
+        with self.voiceover(
+            "A band prints its poster with a QR code, and puts its logo right over the middle. Part of the code "
+            "has simply gone. <bookmark mark='a'/> You point your phone at it, and the page opens anyway. Nobody "
+            "told the phone about the logo. <bookmark mark='b'/> Cover half of it with your hand, and it stops. "
+            "<bookmark mark='c'/> So how much can you hide, and where does the missing part come from?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.VGroup(D.qr(3.2),B.Circle(radius=0.55,stroke_width=0).set_fill("#FF7A7A",1)),buff=0.5), r"a logo in the way"),
+                B.Panel(B.row(B.VGroup(D.qr(2.4),B.Circle(radius=0.42,stroke_width=0).set_fill("#FF7A7A",1)),B.arrow(),D.phone(2.6),pix.tick(1.1),buff=0.5), r"it opens anyway"),
+                B.Panel(B.row(B.pic("hand",2.6),D.phone(2.6),pix.cross(1.1),buff=0.5), r"half is too much"),
+                B.Panel(picture("qr > ?"), r"how much can you hide?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Our QR code", r"How much damage can a QR code take?", lit=(1994, 2000), extra=((1994, r"Denso Wave"), (2000, r"ISO/IEC 18004")), part=PART, said="Chapter seven. Our QR code.")
@@ -55,17 +75,15 @@ class Qr(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(g, RIGHT, buff=0.6).align_to(g, UP)
         fit_right(lines)
         with self.voiceover(
-            "Masahiro Hara's team at Denso Wave designed the QR code in 1994 to track car parts. Ours is version "
-            "two: twenty-five by twenty-five modules. <bookmark mark='a'/> Three finder squares let a camera find "
-            "the code and its orientation. <bookmark mark='b'/> Timing stripes and an alignment square recover the "
-            "grid even on a curved surface. <bookmark mark='c'/> Fifteen format bits record the error-correction "
-            "level and the mask, stored twice and protected by a small code of their own. <bookmark mark='d'/> "
-            "Everything else is data: forty-four bytes laid out in zigzags two columns wide, then XOR-ed with one of "
-            "eight masks, chosen to avoid large blocks and patterns that look like finders. <bookmark mark='e'/> We "
-            "chose level Q: twenty-two bytes of message and twenty-two Reed-Solomon check bytes, enough to repair "
-            "any eleven wrong bytes, or twenty-two missing ones whose places are known. <bookmark mark='f'/> Our "
-            "encoder produces exactly the same modules as a standard library for every mask, so your phone can read "
-            "it."
+            
+            "Masahiro Hara's team at Denso Wave designed the QR code in 1994, to keep track of car parts. Here's "
+            "how to read one. <bookmark mark='a'/> The three big squares tell the camera where it is and which "
+            "way up. <bookmark mark='b'/> The dotted lines and the small square keep the grid straight on a "
+            "curved surface. <bookmark mark='c'/> Fifteen bits say how the rest is written. They're stored twice. "
+            "<bookmark mark='d'/> Everything else is data, forty-four bytes in zigzags. A pattern is laid over "
+            "them so that there are no big blank patches. <bookmark mark='e'/> Half of those bytes are checks. "
+            "That's enough to repair any eleven wrong bytes, or twenty-two missing ones if you know where. "
+            "<bookmark mark='f'/> Ours matches a standard library square for square, so your phone can read it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             for i, mk in enumerate("abcde"):
@@ -110,14 +128,14 @@ class Qr(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(g, RIGHT, buff=0.6).align_to(g, UP)
         fit_right(lines)
         with self.voiceover(
-            "Here is where each of the forty-four bytes lives. <bookmark mark='a'/> Each one owns a patch of eight "
-            "modules, two wide, snaking up and down the code from the bottom right. <bookmark mark='b'/> The first "
-            "twenty-two hold the message: a mode marker, the length, the text and padding. <bookmark mark='c'/> The "
-            "last twenty-two are the Reed-Solomon checks, in the generator form used in practice: the message "
-            "polynomial is shifted up and divided by a polynomial with roots at the first twenty-two powers of "
-            "alpha, and the remainder is appended. <bookmark mark='d'/> So the whole codeword vanishes at those "
-            "twenty-two points. The decoder evaluates it there: the twenty-two syndromes are all zero when nothing "
-            "is wrong, and otherwise they encode where and how the bytes were damaged."
+            
+            "Here's where each byte lives. <bookmark mark='a'/> Each one owns eight little squares, in a patch "
+            "two wide, and they snake up and down from the bottom right. <bookmark mark='b'/> The first "
+            "twenty-two are the message: its type, its length and the text, with some padding. <bookmark "
+            "mark='c'/> The other twenty-two are the checks. You divide the message by a certain polynomial, and "
+            "keep the remainder. <bookmark mark='d'/> So the whole thing, read as a polynomial, is zero at "
+            "twenty-two special places. The decoder looks there first. If it finds all zeros, nothing is wrong. "
+            "Anything else is a clue to what was damaged."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")
@@ -202,14 +220,13 @@ class Qr(WatchScene):
                   color=NO),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Now we damage it, three ways. <bookmark mark='a'/> A small scratch whitens fifty-six modules. Eight "
-            "bytes come out wrong. That is within the eleven errors the code can find on its own, and the text comes "
-            "back. <bookmark mark='b'/> A longer blot ruins fifteen bytes. As unknown errors that is too many: the "
-            "decoder's locator polynomial has no consistent roots, and it gives up rather than guess. But a scanner "
-            "can see where the damage is. Told which eighteen bytes the blot touched, the decoder treats them as "
-            "erasures, and twenty-two erasures are allowed. The text comes back. <bookmark mark='c'/> Paint a whole "
-            "stripe and twenty-four bytes are touched: more than the twenty-two check bytes can cover either way. "
-            "Nothing helps, and the decoder correctly reports failure."
+            
+            "Now we damage it, three ways. <bookmark mark='a'/> A small scratch spoils eight bytes. The decoder "
+            "can find up to eleven by itself, so the text comes back. <bookmark mark='b'/> A longer blot spoils "
+            "fifteen. That's too many, and the decoder gives up instead of guessing. But a scanner can see where "
+            "the paint is. Tell the decoder which eighteen bytes it touched, and that's within the twenty-two it "
+            "can fill in. The text comes back. <bookmark mark='c'/> Now a whole stripe, and twenty-four bytes are "
+            "touched. Nothing helps, and the decoder says so."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

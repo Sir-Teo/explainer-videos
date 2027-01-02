@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load,
                                    module_box, mono)
@@ -8,10 +11,27 @@ from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, gri
 class Micro(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.split()
         self.cuts()
         self.fanout()
         self.deadline()
+
+    def way_in(self):
+        with self.voiceover(
+            "Six people share one big house. If somebody wants to paint the kitchen, all six have to agree. "
+            "<bookmark mark='a'/> So they each take a flat in the same street. Now everybody paints when they "
+            "like. <bookmark mark='b'/> But borrowing the salt means putting on a coat, and sometimes nobody's "
+            "in. <bookmark mark='c'/> Which is better? It depends how often you paint, and how often you need the "
+            "salt."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p6 > house"), r"one house, six opinions"),
+                B.Panel(B.row(*[D.house(1.6) for _ in range(6)], buff=0.25), r"everyone paints when they like"),
+                B.Panel(picture("person > door > ?"), r"salt? put your coat on"),
+                B.Panel(B.row(D.house(2.3), B.say_('or', '#9AA4B2', 80), *[D.house(1.3) for _ in range(3)], buff=0.5), r"it depends"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Monoliths and microservices", r"When is one program better as many?", lit=(2003, 2014), extra=((2003, r"Evans: \ \textit{Domain-Driven Design}"),
@@ -48,14 +68,14 @@ class Micro(WatchScene):
                               font_size=19, color=NO)
         VGroup(gains, costs).arrange(RIGHT, buff=0.6, aligned_edge=UP).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Now the architectural question. <bookmark mark='a'/> A monolith is one program, deployed as a unit. "
-            "Its modules call each other in nanoseconds, share one database, and fail together. "
-            "<bookmark mark='b'/> Microservices split the "
-            "modules into separate programs, each with its own data, talking over the network. "
-            "<bookmark mark='c'/> The gain is mostly organisational. Each team deploys its own service when it "
-            "is ready, and scales it on its own; Conway's law, from Part 40, says the system will mirror the teams "
-            "anyway. <bookmark mark='d'/> What is lost is that every call can now fail, be slow, or be repeated, "
-            "chapter one's lesson, and every piece of data two services share becomes a problem for chapter ten."
+            
+            "So should it be one program or many? <bookmark mark='a'/> A monolith is one program, deployed as a "
+            "whole. Its parts call each other in nanoseconds, share one database, and fail together. <bookmark "
+            "mark='b'/> Microservices make each part a program of its own, with its own data, talking over the "
+            "network. <bookmark mark='c'/> What you gain is mostly about people. Each team ships when it's ready, "
+            "and Conway's law, from Part 40, says the system will look like the teams anyway. <bookmark "
+            "mark='d'/> What you lose is that every call can now fail, be slow, or happen twice. And data that "
+            "two services share becomes a problem for chapter ten."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -112,14 +132,14 @@ class Micro(WatchScene):
                                 r"version or a chain of synchronous calls: \ the network's failures without the "
                                 r"independence", 12.4, font_size=20, color=NO).move_to([0, -2.4, 0])
         with self.voiceover(
-            "So where should the cuts go? <bookmark mark='a'/> Eric Evans' book Domain-Driven Design, in 2003, gave "
-            "the answer most teams use: bounded contexts. A word like customer means different things to sales, to "
-            "billing and to shipping, and each context should own its own model rather than share one giant one. "
-            "<bookmark mark='b'/> Cut well, "
-            "and each team deploys when it likes. <bookmark mark='c'/> Cut badly, and you get the worst of both: a "
-            "distributed monolith, services that can only be deployed together because they share a database, or a "
-            "library version, or a chain of synchronous calls. It has all the network's failures and none of the "
-            "independence."
+            
+            "So where do you cut? <bookmark mark='a'/> Most teams follow Eric Evans's book of 2003, Domain-Driven "
+            "Design, and its bounded contexts. A customer means one thing to sales, another to billing, and "
+            "another to shipping. Let each have its own model, rather than share one giant one. <bookmark "
+            "mark='b'/> Cut well, and each team deploys when it likes. <bookmark mark='c'/> Cut badly, and you "
+            "have a distributed monolith: services that must be deployed together, because they share a database, "
+            "or a library version, or a chain of calls that wait for each other. It has all the network's "
+            "failures, and none of the independence."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -162,15 +182,15 @@ class Micro(WatchScene):
                              r"retransmit); \ with $k$ back ends the request waits for the slowest: \ Part 39's "
                              r"tail at scale", 12.4, font_size=19, color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Microservices also turn one request into many. <bookmark mark='a'/> Suppose a request fans out to k "
-            "back ends in parallel and waits for all of them. Each back end is usually fast, ten milliseconds at "
-            "the median, but one call in a hundred hits a bad moment, a pause or a retransmission. "
-            "<bookmark mark='b'/> With one back end, under two percent of requests take more than a hundred "
-            "milliseconds. With a hundred back ends, forty-six percent do, and the median itself has quadrupled. "
-            "<bookmark mark='c'/> The chance that at least one of k back ends has a bad moment is one minus point "
-            "nine nine to the k: sixty-three percent at a hundred. At many back ends the measured share is lower, "
-            "because not every bad moment crosses a hundred milliseconds. It is Part 39's tail at "
-            "scale: the slowest of many decides."
+            
+            "Splitting up also turns one request into many. <bookmark mark='a'/> Suppose a request asks k back "
+            "ends at the same time, and waits for them all. Each usually answers in ten milliseconds, but one "
+            "call in a hundred hits a bad moment. <bookmark mark='b'/> With one back end, under two percent of "
+            "requests take more than a hundred milliseconds. With a hundred, forty-six percent do, and even the "
+            "median is four times as long. <bookmark mark='c'/> The chance that somebody has a bad moment is one "
+            "minus point nine nine to the k: sixty-three percent at a hundred. The measured share is lower, "
+            "because some bad moments are still over in time. It's Part 39's tail at scale: everyone waits for "
+            "the slowest."
         ) as vo:
             self.play(FadeIn(head), FadeIn(front), FadeIn(wait))
             vo.wait_until("a")

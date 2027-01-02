@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, code, grid_table, load, mono, words)
 
@@ -7,11 +9,27 @@ from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, code, g
 class Stream(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.reservoir()
         self.misra_gries()
         self.count_min()
         self.guarantee()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're standing on a bridge. Cars pass under it all day. You have to pick one, and every car must "
+            "have had the same chance. <bookmark mark='a'/> You don't know how many are coming. <bookmark "
+            "mark='b'/> And once a car has gone, it's gone. <bookmark mark='c'/> Take the first, and that's "
+            "unfair to all the rest. Wait for the last, and how would you know it was the last?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bridge + car*3"), r"pick one car, fairly"),
+                B.Panel(picture("car*8 > ?"), r"how many will there be?"),
+                B.Panel(picture("car > cloud"), r"once it's gone, it's gone"),
+                B.Panel(picture("car + car*6 + ?"), r"the first? the last? which one?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Streams: \ one pass, \ little memory", r"What can you remember about data you "
@@ -86,15 +104,16 @@ class Stream(WatchScene):
             rf"\textit{{{w}}}" for w in d["sample"]), font_size=18, color=DATA).next_to(bars, UP, buff=0.15)
         with self.voiceover(
             (
-            "First, a fair sample. We want k items chosen uniformly from the stream, but we don't know how long it "
-            "will be. <bookmark mark='a'/> Reservoir sampling, as Jeffrey Vitter described it in 1985: keep the "
-            'first k. When the i-th item arrives, keep it with probability k over i, throwing out a random one of '
-            "the k. <bookmark mark='b'/> By induction, every item seen so far is in the sample with probability "
-            'exactly k over i. An item stays when the next one arrives unless the newcomer is kept and picks its '
-            "slot, and the arithmetic turns k over i into k over i plus one. <bookmark mark='c'/> We drew five items"
-            ' from a hundred, fifty thousand times: every item was picked close to the expected two thousand five '
-            "hundred times. <bookmark mark='d'/> And here are eight words drawn uniformly from all four million six "
-            'hundred thousand in the novels, in a single pass.'
+            
+            "First, the cars on the bridge. We want k of them, chosen fairly, without knowing how many will come. "
+            "<bookmark mark='a'/> Jeffrey Vitter described a way in 1985. Keep the first k. When number i comes "
+            "along, keep it with a chance of k in i, and throw out one of the others at random. <bookmark "
+            "mark='b'/> Why is that fair? After i items, each has a chance of k in i of being kept. When the next "
+            "one comes, each of those survives unless the newcomer is taken and lands on its place. Work it out, "
+            "and every chance becomes k in i plus one. <bookmark mark='c'/> We picked five items from a hundred, "
+            "fifty thousand times. Each came up close to two thousand five hundred times, as it should. <bookmark "
+            "mark='d'/> And here are eight words, drawn fairly from all four million six hundred thousand in the "
+            "novels, in one pass."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(prog))
@@ -136,16 +155,16 @@ class Stream(WatchScene):
                       color=GREY_A).next_to(why, DOWN, buff=0.45)
         with self.voiceover(
             (
-            "Next, the frequent items, the Job's own question. <bookmark mark='a'/> Jayadev Misra and David Gries "
-            'gave a deterministic method in 1982, with k minus one counters. A word that has a counter adds one. A '
-            'new word takes a free counter. A new word with no free counter subtracts one from every counter, and '
-            "the counters that reach zero are freed. <bookmark mark='b'/> Each subtraction cancels k words at once, "
-            'the new one and one from each counter, so it can happen at most n over k times. So every count is low '
-            "by at most n over k, and any word more frequent than n over k must survive. <bookmark mark='c'/> With "
-            'ninety-nine counters on the novels, n over k is about forty-six thousand. The thirteen words above that'
-            ' all survived, each undercounted by about thirty-nine thousand, and words below it may vanish. A second'
-            ' pass, counting only the survivors, makes the counts exact. But the estimates themselves are poor. Can '
-            'coin flips do better?'
+            
+            "Next, the common words. <bookmark mark='a'/> In 1982 Jayadev Misra and David Gries found a way with "
+            "no luck in it at all. Keep k minus one counters. A word that has a counter adds one. A new word "
+            "takes a free counter. If none is free, take one away from every counter, and any that reach zero are "
+            "free again. <bookmark mark='b'/> Each time that happens, k words cancel out. So it can happen at "
+            "most n over k times, and no count is too low by more than that. Any word more common than n over k "
+            "must still be there. <bookmark mark='c'/> With ninety-nine counters on the novels, that limit is "
+            "about forty-six thousand. The thirteen words above it all survived, each about thirty-nine thousand "
+            "too low. Rarer words may vanish. A second pass over the text would make the counts exact. In a "
+            "single pass, they're poor. Can coins do better?"
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(prog))
@@ -188,12 +207,13 @@ class Stream(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4).shift(UP * 0.2)
         with self.voiceover(
             (
-            "Graham Cormode and S. Muthukrishnan's Count-Min sketch, from 2005, keeps a small table: d rows of w "
-            "counters, with an independent hash function for each row. <bookmark mark='a'/> To add a word, hash it "
-            "once per row and add one to each of those counters. <bookmark mark='b'/> To estimate a word's count, "
-            "look at the same d counters and take the smallest. <bookmark mark='c'/> Every counter holds the word's "
-            'true count plus the counts of whatever other words collided with it there. Collisions only ever add, so'
-            ' the estimate is never too low, and the minimum picks the row with the fewest collisions.'
+            
+            "In 2005 Graham Cormode and S. Muthukrishnan described the Count-Min sketch. It's a small table, d "
+            "rows of w counters, and each row has its own hash function. <bookmark mark='a'/> When a word comes "
+            "along, hash it once in every row, and add one to each counter it lands on. <bookmark mark='b'/> To "
+            "ask how often a word came, look at those same counters, and take the smallest. <bookmark mark='c'/> "
+            "Other words land on them too, so a counter may be too high. It's never too low. And the smallest is "
+            "the one that was disturbed the least."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(grid), FadeIn(rlab), FadeIn(side[0]))

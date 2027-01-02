@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (fit_right, CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono, words)
 
@@ -7,9 +10,26 @@ from videos.cs.cs25.common import (fit_right, CTRL, DATA, HEAD, LAM, NO, PART, Y
 class Omega(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.definition()
         self.ours()
         self.oracle()
+
+    def way_in(self):
+        with self.voiceover(
+            "Toss a coin, again and again. Write a one for heads and a zero for tails, and hand the digits to a "
+            "computer as a program. <bookmark mark='a'/> Mostly you'll get nonsense that stops at once, or never "
+            "stops. <bookmark mark='b'/> But there's some chance that it stops, like the chance of rain. "
+            "<bookmark mark='c'/> That chance is a number, as real as any other. And we'll never be able to write "
+            "it down."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.coin(0.9), B.arrow(), B.say_(r'0110...', '#FFD166', 110), B.arrow(), D.laptop(2.2), buff=0.5), r"a program made of coin tosses"),
+                B.Panel(B.row(B.pic('stop_sign', 2.2), B.say_('or'), B.pic('repeat', 2.2), buff=0.7), r"stop, or run for ever"),
+                B.Panel(picture("rain"), r"some chance, like rain"),
+                B.Panel(B.row(B.say_(r'0.0000001...?', '#FF7A7A', 130)), r"a number nobody can write down"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Chaitin's $\Omega$", r"What is the probability that a program halts?", lit=(1975,), extra=((1975, r"Chaitin"),), part=PART, said="Chapter eleven. Chaitin's Omega.")
@@ -34,7 +54,14 @@ class Omega(WatchScene):
             label('no uniform computable convergence modulus for arbitrary precision; particular finite prefixes may be certified', font_size=22, color=NO),
         ).arrange(DOWN, buff=0.28).next_to(eq, DOWN, buff=0.45)
         with self.voiceover(
-            "Fix an optimal prefix-free machine U. <bookmark mark='a'/> Feed it an infinite fair coin stream. A finite halting program prefix may eventually appear; some streams never yield one. <bookmark mark='b'/> Its halting domain is prefix-free, so Kraft's inequality bounds the total cylinder measure by one. <bookmark mark='c'/> Omega is that halting measure, strictly between zero and one for this optimal machine. <bookmark mark='d'/> Dovetail all finite programs and add each halting program's weight once. This gives computable increasing lower approximations. <bookmark mark='e'/> There is no uniform computable convergence modulus providing every requested precision. This does not rule out certifying particular finite prefixes for specially analyzed machines."
+            
+            "Let's make that precise. <bookmark mark='a'/> Feed the machine coin tosses, one after another. At "
+            "some point they may form a whole program that stops, or that may never happen. <bookmark mark='b'/> "
+            "No program is the beginning of another one, so their chances never overlap, and they add up to one "
+            "at most. <bookmark mark='c'/> The total is the chance that it stops: Omega, strictly between zero "
+            "and one. <bookmark mark='d'/> You can creep up on it from below. Run all the programs side by side, "
+            "and whenever one stops, add its chance. <bookmark mark='e'/> But you never know how close you are. A "
+            "program that's still running might yet stop, and add its share."
         ) as vo:
             self.play(FadeIn(head), FadeIn(eq))
             for mk, ln in zip("abcde", lines):
@@ -77,7 +104,14 @@ class Omega(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "Our finite experiment is a sample fraction, distinct from universal Omega. <bookmark mark='a'/> Draw five thousand independent uniform six-rule, three-state two-symbol machines with replacement, and retain every machine and halt time. <bookmark mark='b'/> Two thousand, two hundred and fifty-one halt: the exact SAMPLE fraction is zero point four five zero two. The population has sixteen to the sixth machines; this sample is not a census. <bookmark mark='c'/> The longest observed halting run takes eleven steps. <bookmark mark='d'/> Independent tape replay through the known bound S of three equals twenty-one classifies every sampled machine, matching the two-thousand-step runs. The displayed Wilson interval describes sampling uncertainty under the iid model. <bookmark mark='e'/> For universal Omega there is no computable all-length halting-time bound. Finite model certainty does not transfer to universal halting measure."
+            
+            
+            "On a small scale, we can measure it. <bookmark mark='a'/> We made five thousand tiny machines at "
+            "random, with three states each. <bookmark mark='b'/> Two thousand, two hundred and fifty-one of them "
+            "stopped. <bookmark mark='c'/> The slowest took eleven steps. <bookmark mark='d'/> How do we know the "
+            "others never stop? Machines this small, if they stop at all, do so within twenty-one steps. That's "
+            "been proved. <bookmark mark='e'/> For machines of every size, there's no such limit that anyone "
+            "could compute."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl), FadeIn(notes[0]))
             vo.wait_until("b")
@@ -110,7 +144,16 @@ class Omega(WatchScene):
             label('effective sound arithmetic $T$: finitely many bits; Solovay special $U$ requires ZFC soundness hypotheses', font_size=21, color=NO),
         ).arrange(DOWN, buff=0.27).next_to(btl, DOWN, buff=0.45)
         with self.voiceover(
-            "Omega depends on the chosen optimal prefix-free machine. <bookmark mark='a'/> Calude, Dinneen and Shu analyzed one particular machine and certified a finite prefix. This is not a uniform algorithm for arbitrary precision or arbitrary machines. <bookmark mark='b'/> Given the first n bits, let a be their dyadic truncation. Dovetail programs until the partial sum is AT LEAST a. Equality is sufficient if reached; insisting on equality alone could miss an overshoot. <bookmark mark='c'/> The remaining mass is then less than two to the minus n. Any still-running program of at most n bits can never halt. <bookmark mark='d'/> With enough bits this settles any particular effectively encoded finite program's halting, including the displayed conjecture-search examples. No machine-independent few-thousand-bit budget is claimed. <bookmark mark='e'/> Its prefixes satisfy optimal PREFIX-FREE complexity K at least n minus a constant, distinct from the preceding chapter's plain C. <bookmark mark='f'/> An effective sound arithmetic theory determines only finitely many bits. Solovay's special-machine result also has soundness conditions on ZFC; it is not an unconditional claim about an arbitrary formal theory."
+            
+            
+            "Suppose somebody did tell you the digits of Omega. <bookmark mark='a'/> Here are the first "
+            "sixty-four, in binary, for one particular machine. <bookmark mark='b'/> With the first n digits in "
+            "hand, run all the programs side by side and add up the chances, until the sum reaches that number. "
+            "<bookmark mark='c'/> Now look at any program of up to n bits that's still running. If it ever "
+            "stopped, its share would push the sum too high. So it never will. <bookmark mark='d'/> With enough "
+            "digits you could settle any one program, and with it some famous conjectures. <bookmark mark='e'/> "
+            "So the digits of Omega can't be squeezed. Each one is news. <bookmark mark='f'/> And any sound "
+            "system of axioms can work out only finitely many of them."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

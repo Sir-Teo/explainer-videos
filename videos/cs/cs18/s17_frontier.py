@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, grid_table, load,
                                    mono, words)
@@ -8,10 +10,26 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.dijkstra()
         self.barrier()
         self.flow()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "A teacher has marked a pile of exams. To tell everybody their mark, there's no need to put the pile "
+            "in order. <bookmark mark='a'/> Dijkstra's method does it anyway: it finds the places in order, from "
+            "the nearest to the farthest. <bookmark mark='b'/> Sorting takes time. <bookmark mark='c'/> So if "
+            "nobody asked for the order, could you find all the distances faster? For decades, nobody could."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("exam > p3"), r"everybody gets a mark"),
+                B.Panel(picture("steps"), r"this method also sorts"),
+                B.Panel(picture("hourglass"), r"and sorting costs time"),
+                B.Panel(picture("!steps > ?"), r"could you skip the sorting?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Research results: \ models and dates", r"Was Dijkstra the end of the story?", lit=(2024,), extra=((2022, r"almost-linear max flow"), (2024, r"universal optimality"),
@@ -34,7 +52,15 @@ class Frontier(WatchScene):
             label(r"distance-only algorithms have a different output requirement",font_size=22,color=HEAD),
         ).arrange(DOWN,buff=.2).move_to([0,-1.65,0])
         if steps.width>12.8:steps.scale_to_fit_width(12.8)
-        with self.voiceover("First distinguish distance ordering from distance computation. <bookmark mark='a'/> Standard Dijkstra processes vertices in nondecreasing source distance, so its settlement order also sorts reachable distances. <bookmark mark='b'/> In the comparison model, some graph families encode a sorting problem; that is not a lower bound of n log n for every individual graph. <bookmark mark='c'/> Haeupler and colleagues' 2024 universal-optimality result concerns distance ordering on each fixed graph, compared against algorithms facing that graph's worst-case arc lengths in the specified model. <bookmark mark='d'/> It uses a heap with a working-set guarantee. Our ordinary Python binary heap is not an implementation of that specialized structure. <bookmark mark='e'/> Computing only the distances is a different output task, which is why the next results can improve sparse-graph bounds without contradicting this theorem.") as vo:
+        with self.voiceover(
+            "Do you want the distances, or the distances in order? <bookmark mark='a'/> Dijkstra gives you both. "
+            "It settles the places from nearest to farthest. <bookmark mark='b'/> If you need the order, you "
+            "can't always avoid the cost of sorting. But it depends on the map. <bookmark mark='c'/> In 2024 "
+            "Bernhard Haeupler and his colleagues proved something remarkable. If you want the order, Dijkstra is "
+            "the best you can do on every single map, for the worst lengths its roads could have. <bookmark "
+            "mark='d'/> It has to use a special heap, one that's quick with things it has just seen. Ours isn't "
+            "like that. <bookmark mark='e'/> And if you only want the distances? That's a different question, and "
+            "it has a different answer.") as vo:
             self.play(FadeIn(head),FadeIn(graph))
             vo.wait_until('a');self.play(FadeIn(tab),FadeIn(steps[0]))
             for mark,line in zip('bcde',steps[1:]):
@@ -65,7 +91,15 @@ class Frontier(WatchScene):
             label(r"2022: Bernstein, Nanongkai and Wulff-Nilsen; randomized, integer weights",font_size=20,color=LAM),
             MathTex(r"O(m\log^8 n\log W)\qquad W:\text{ weight-magnitude parameter}",font_size=29,color=YES),
         ).arrange(DOWN,buff=.2).set_y(-2.4)
-        with self.voiceover("These are selected dated results, not measurements of our city code. <bookmark mark='a'/> In 2025 Duan, Jiayi Mao, Xiao Mao, Shu and Yin gave a deterministic distance-only algorithm for directed graphs with nonnegative real weights. <bookmark mark='b'/> Its comparison-addition bound is m times log n to the two-thirds. <bookmark mark='c'/> A 2026 result by Duan, Xiao Mao, Shu and Yin improves the bound shown here; for sparse graphs it simplifies to m times the square root of log n times log log n. The bibliography identifies the ICALP publication and version. <bookmark mark='d'/> Frontier reduction combines limited relaxation with selective ordering. This episode does not implement either research algorithm. <bookmark mark='e'/> Negative weights need their own model: Bernstein, Nanongkai and Wulff-Nilsen's randomized result uses integer weights and includes a log W dependence, rather than covering arbitrary real weights at the same cost.") as vo:
+        with self.voiceover(
+            
+            "Who finally got past the cost of sorting? <bookmark mark='a'/> In 2025 Ran Duan and four colleagues "
+            "did it, for maps with one-way roads and any lengths that aren't negative. <bookmark mark='b'/> The "
+            "log n becomes log n to the power of two thirds. <bookmark mark='c'/> In 2026 some of them improved "
+            "it again. On a map with few roads, the factor is now about the square root of log n, times a little "
+            "more. <bookmark mark='d'/> The idea is to sort only a small frontier, and to handle the rest "
+            "roughly. We haven't built either method. <bookmark mark='e'/> Negative lengths are another story. "
+            "There's a fast method from 2022, but it flips coins, and the lengths have to be whole numbers.") as vo:
             self.play(FadeIn(head),FadeIn(model),FadeIn(frame25),FadeIn(name25))
             vo.wait_until('a');self.play(Indicate(name25,color=DATA),run_time=.7)
             vo.wait_until('b');self.play(FadeIn(bound25))
@@ -95,7 +129,13 @@ class Frontier(WatchScene):
             label(r"not an arbitrary-real-input or practical wall-time guarantee",font_size=23,color=HEAD),
             label(r"a cited theorem; this episode implements Edmonds--Karp",font_size=22,color=GREY_A),
         ).arrange(DOWN,buff=.2).set_y(-2.65)
-        with self.voiceover("An almost-linear flow theorem also comes with conditions. <bookmark mark='a'/> Chen and colleagues' 2022 result gives exact directed maximum flow and minimum-cost flow in m to the one plus little o of one for polynomially bounded integral capacities, costs and demands in its stated setting. <bookmark mark='b'/> The method combines interior-point optimization with dynamic graph structures for approximate minimum-ratio cycles, whose update guarantee is amortized and subpolynomial. This is not a claim that every graph update costs constant time. <bookmark mark='c'/> Almost-linear describes asymptotic growth under those assumptions. It neither covers arbitrary real input for free nor promises that this implementation is as fast as reading a graph. The practical algorithm and its constants remain separate engineering questions.") as vo:
+        with self.voiceover(
+            "Flows had a breakthrough too. <bookmark mark='a'/> In 2022 Li Chen and colleagues found the maximum "
+            "flow, exactly, in a time that grows barely faster than the network itself. The capacities have to be "
+            "whole numbers, and not too large. <bookmark mark='b'/> They creep towards the answer by pushing flow "
+            "round a cheap loop, again and again. The trick is a structure that finds the next good loop almost "
+            "at once. <bookmark mark='c'/> It's a result about growth. It doesn't say that a program built this "
+            "way would be quick on your network, and that is still being worked on.") as vo:
             self.play(FadeIn(head),FadeIn(tab))
             vo.wait_until('a');self.play(Indicate(tab,color=YES,scale_factor=1.02),run_time=.7)
             vo.wait_until('b');self.play(FadeIn(boxes),FadeIn(arrows),FadeIn(cost))
@@ -117,7 +157,13 @@ class Frontier(WatchScene):
             if caption.width>12.0:caption.scale_to_fit_width(12.0)
             questions.add(VGroup(frame,caption).move_to([0,1.95-1.1*i,0]))
         star=label(r"$\bigstar$ research exercise: the first question; no sorted output required",font_size=22,color=HEAD).to_edge(DOWN,buff=.45)
-        with self.voiceover("The model determines the open question. <bookmark mark='a'/> Can directed nonnegative-real single-source distances be computed in order m plus n in the comparison-addition model, without sorted output? The plus n accounts for vertices even when there are few edges. Thorup's classical linear bound concerns undirected positive integer weights in a different model. <bookmark mark='b'/> Can almost-linear exact flow methods become practical under useful input assumptions? <bookmark mark='c'/> For general weighted all-pairs shortest paths, is a fixed polynomial improvement below cubic possible in the stated model? <bookmark mark='d'/> For general weighted TSP, can a classical algorithm achieve a base strictly below two, ignoring polynomial factors? This differs from unweighted Hamiltonicity and quantum computation. <bookmark mark='e'/> The research exercise takes the first question and asks you to keep its weight, output and machine model explicit.") as vo:
+        with self.voiceover(
+            "What's still open? <bookmark mark='a'/> Can we find all the distances from one place in time "
+            "proportional to the map, with one-way roads and any lengths that aren't negative? <bookmark "
+            "mark='b'/> Can the new flow methods become fast in practice? <bookmark mark='c'/> Can all pairs of "
+            "distances be found in a time truly below V cubed? <bookmark mark='d'/> Can the travelling salesman "
+            "be solved in less than two to the n? <bookmark mark='e'/> The last exercise takes the first "
+            "question, and asks you to be careful about what exactly you allow.") as vo:
             self.play(FadeIn(head),FadeIn(questions[0]))
             vo.wait_until('a');self.play(Indicate(questions[0],color=HEAD,scale_factor=1.02),run_time=.7)
             for mark,question in zip('bcd',questions[1:]):

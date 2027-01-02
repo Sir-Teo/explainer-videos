@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -7,10 +9,26 @@ from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Testing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pyramid()
         self.flaky()
         self.bisect()
         self.fuzz()
+
+    def way_in(self):
+        with self.voiceover(
+            "The smoke alarm goes off while you're making toast. You jump up, and there's no fire. <bookmark "
+            "mark='a'/> It does it again on Tuesday, and on Thursday. By the third week, nobody gets up. "
+            "<bookmark mark='b'/> Somebody takes the battery out. <bookmark mark='c'/> Then one night there is a "
+            "fire. An alarm that cries for nothing teaches you to ignore it, and a test can do that too."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bell_ring + loaf"), r"it's only toast"),
+                B.Panel(picture("bell_ring*3"), r"again, and again"),
+                B.Panel(picture("!battery"), r"so somebody switched it off"),
+                B.Panel(picture("flame"), r"and then a real fire"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Testing, \ and tests that lie", r"When a test fails, what has gone wrong?", lit=(2009, 2016), extra=((2009, r"Cohn: \ the test pyramid"),
@@ -85,17 +103,17 @@ class Testing(WatchScene):
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "A flaky test passes and fails on the same code. Qingzhou Luo and colleagues studied hundreds of them in "
-            "open-source projects and found the usual causes: waiting a fixed time for something asynchronous, "
-            "tests that depend on the order they run in, time and dates, and assuming an order for unordered "
-            "collections. <bookmark mark='a'/> We planted eight such tests among a hundred and eighty-one sound ones "
-            "and ran the suite four hundred times in random orders. The victim of a polluted cache fails more than "
-            "half the time in the suite and never alone; the test that needs a setter fails half the time in the "
-            "suite and always alone. <bookmark mark='b'/> Eight flaky tests out of a hundred and eighty-nine turned "
-            "more than four runs in five red. Automatic re-runs hide some failures, including the order bug, and "
-            "teach everyone to ignore red. <bookmark mark='c'/> At Google's scale, John Micco reported in 2016 that "
-            "about one and a half percent of all test runs were flaky, and almost one test in six had been flaky "
-            "at some time."
+            
+            "That alarm has a name: a flaky test. It passes and fails on the very same code. The usual causes are "
+            "dull: waiting a fixed time for something slow, depending on the order the tests run in, dates and "
+            "times, and trusting the order of a collection that has none. <bookmark mark='a'/> We planted eight "
+            "of them among a hundred and eighty-one sound tests, and ran the lot four hundred times in random "
+            "orders. One is the victim of a cache that another test leaves dirty. In the suite it fails more than "
+            "half the time, and alone it never fails. Another needs a different test to run first. It fails half "
+            "the time in the suite, and always alone. <bookmark mark='b'/> With just those eight, more than four "
+            "runs in five came out red. Running the failures again hides some of them, and teaches everyone to "
+            "ignore red. <bookmark mark='c'/> In 2016 John Micco reported that at Google, about one and a half "
+            "percent of all test runs were flaky, and almost one test in six had been flaky at some time."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

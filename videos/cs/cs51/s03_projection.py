@@ -4,6 +4,9 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load
 
@@ -22,11 +25,27 @@ def sci(x: float) -> str:
 class Projection(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.similar()
         self.matrix()
         self.frustum()
         self.depth()
         self.fighting()
+
+    def way_in(self):
+        with self.voiceover(
+            "Close one eye, and hold up your thumb. It covers the whole moon. <bookmark mark='a'/> The moon is "
+            "three and a half thousand kilometres wide. Your thumb wins because it's near. <bookmark mark='b'/> "
+            "Children draw a house and a flower the same size. A camera never does. <bookmark mark='c'/> So what "
+            "rule does a flat picture follow when it decides how big a thing should be?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("eye > hand > moon"), r"a thumb covers the moon"),
+                B.Panel(B.row(B.pic('moon', 2.8) if 0 else D.moon(1.2), B.say_(r'3\,500 km', '#FFD166', 100), buff=0.9), r"near beats big"),
+                B.Panel(picture("house = leaf"), r"a child draws them alike"),
+                B.Panel(picture("photo > ruler"), r"what is the picture's rule?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Perspective projection", r"Why do far things look small, \ and what does it cost?", lit=(1974, 1992), extra=((1974, r"Sutherland and Hodgman: \ clipping"),
@@ -340,14 +359,14 @@ class Projection(WatchScene):
                           r"them", 12.4, font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "When two surfaces are closer than that gap, their depths round to the same integer, and drawing "
-            "order decides which one shows. <bookmark mark='a'/> Our module draws two planes a "
-            "hundredth of a unit apart at distance fifty. <bookmark mark='b'/> With a sixteen-bit buffer and the "
-            "near plane at a hundredth, ninety-nine percent of the pixels show the wrong plane. Twenty-four bits "
-            "cut it to about a third. <bookmark mark='c'/> Moving the near plane out to one helps less on "
-            "its own, to about seventy percent; with both, every pixel is right. <bookmark mark='d'/> Modern engines also store depth "
-            "reversed, in floating point, so that the dense floats near zero of Part 4 land on the distant "
-            "geometry that needs them."
+            
+            "When two surfaces are closer than that gap, they get the same number, and whichever is drawn last "
+            "shows. <bookmark mark='a'/> We drew two planes a hundredth of a unit apart, at distance fifty. "
+            "<bookmark mark='b'/> With a sixteen-bit buffer and the near plane at a hundredth, ninety-nine "
+            "percent of the pixels show the wrong one. Twenty-four bits cut that to about a third. <bookmark "
+            "mark='c'/> Moving the near plane out to one helps less on its own: about seventy percent. Do both, "
+            "and every pixel is right. <bookmark mark='d'/> Modern engines also store depth backwards, in "
+            "floating point, so that the finest numbers land on the far things that need them."
         ) as vo:
             self.play(FadeIn(head), FadeIn(notes[0]))
             vo.wait_until("a")

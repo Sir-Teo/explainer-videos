@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -11,10 +12,27 @@ from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Ci(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.trunk()
         self.merge_queue()
         self.selection()
         self.savings()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have sixty-four blood samples to check for a rare illness. <bookmark mark='a'/> Here's a trick. "
+            "Mix a drop from each, and test the mixture once. If it's clean, all sixty-four people are clear. "
+            "<bookmark mark='b'/> If it isn't, split them into halves, and test again. <bookmark mark='c'/> When "
+            "the illness is rare, that saves nearly all the work. Busy teams of programmers check their changes "
+            "the same way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("test_tubes*6"), r"sixty-four samples to check"),
+                B.Panel(picture("test_tubes > vial"), r"mix a drop of each, test once"),
+                B.Panel(B.row(B.say_(r'64', '#FF7A7A', 140), B.arrow(), B.say_(r'32', '#5AC8FA', 120), B.say_(r'32', '#FFD166', 120), buff=0.6), r"found something? halve it"),
+                B.Panel(picture("scales + coins_up"), r"worth it when trouble is rare"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Continuous integration", r"How does a busy main branch stay green?", lit=(1999, 2020), extra=((1999, r"Beck: \ Extreme Programming"),
@@ -56,19 +74,18 @@ class Ci(WatchScene):
                           r"\ GitHub's and GitLab's merge queues)", 12.4, font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Continuous integration means merging into the main line at least daily, with every change tested. "
-            "With hundreds of engineers, testing each change alone is too slow, and testing them separately lets two "
-            "changes that each pass break main together. <bookmark mark='a'/> A merge queue tests changes in "
-            "order, on top of everything ahead of them, in batches. If a batch passes, all of it lands. If not, the "
-            "queue bisects the batch to find the bad changes and lands the rest. <bookmark mark='b'/> A batch of b "
-            "changes is green with probability one minus p to the b. We simulated twenty thousand changes. When one "
-            "change in a hundred is bad, batches of sixty-four need an eighth of a test run per change. When one in "
-            "ten is bad, big batches nearly always fail, and the best batch is about four. "
-            "<bookmark mark='c'/> Either way, only tested combinations ever land, so main stays green, which is how "
-            "Uber's SubmitQueue and the merge queues of GitHub and GitLab let thousands of changes a day through. "
-            "Uber's system goes further and predicts, from a change's history, how likely it is to fail, so that "
-            "risky changes are tested alone and safe ones in large groups: the research problem at the end of this "
-            "part."
+            
+            "Continuous integration means that everyone's work joins the main line at least once a day, and every "
+            "change is tested. With hundreds of engineers, testing one change at a time is too slow. And two "
+            "changes that each pass alone can still break things together. <bookmark mark='a'/> A merge queue "
+            "puts the changes in order and tests a batch of them at once, on top of everything ahead. If the "
+            "batch passes, all of it goes in. If not, the queue keeps halving it to find the bad ones, and lets "
+            "in the rest. <bookmark mark='b'/> We simulated twenty thousand changes. When one in a hundred is "
+            "bad, batches of sixty-four need only an eighth of a test run per change. When one in ten is bad, big "
+            "batches nearly always fail, and the best size is about four. <bookmark mark='c'/> Either way, only "
+            "combinations that were tested ever go in, so the main line keeps working. That's how Uber, GitHub "
+            "and GitLab let thousands of changes a day through. Uber's system even predicts how likely each "
+            "change is to fail. Risky ones are tested alone, and safe ones in large groups."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             vo.wait_until("a")

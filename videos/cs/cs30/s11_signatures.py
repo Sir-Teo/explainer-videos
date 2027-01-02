@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono)
 
@@ -7,8 +10,25 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, loa
 class Signatures(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ecdsa()
         self.reuse()
+
+    def way_in(self):
+        with self.voiceover(
+            "You sign a letter with a pen, and your signature looks the same every time. That's how people know "
+            "it's yours. <bookmark mark='a'/> It's also how they can cheat. Cut it out, stick it under another "
+            "letter, and photocopy the lot. <bookmark mark='b'/> So on a computer, a signature that always looks "
+            "the same is worth nothing. <bookmark mark='c'/> It has to be different for every letter, so nobody "
+            "can move it. And still anyone must be able to see that it's yours. How?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope + seal"), r"the same every time"),
+                B.Panel(picture("snip > two_docs"), r"cut it out, stick it on"),
+                B.Panel(B.row(D.laptop(2.5),B.say_(r"\$0","#FF7A7A",140),buff=0.8), r"worth nothing here"),
+                B.Panel(picture("seal vs seal"), r"always different, always yours"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Signatures", r"How do you prove a message came from you?", lit=(1991, 2010), extra=((1991, r"DSA"), (2010, r"the PS3 key")), part=PART, said="Chapter ten. Signatures.")
@@ -43,16 +63,16 @@ class Signatures(WatchScene):
             label(r"the nonce $k$ must be secret, \ uniform, \ and \textbf{never reused}", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.18).next_to(block, DOWN, buff=0.45)
         with self.voiceover(
-            "Encryption hides; a signature proves who wrote something. The elliptic-curve digital signature algorithm, "
-            "ECDSA, signs most of the web's certificates and most Bitcoin transactions. <bookmark mark='a'/> To sign, "
-            "pick a fresh random number k, take the x coordinate of k times G as r, and combine k, the message's hash "
-            "and the private key into s. <bookmark mark='b'/> To verify, anyone holding the public key computes two "
-            "multipliers from s and checks that a combination of G and Q lands back on r. <bookmark mark='c'/> It works "
-            "because that combination is exactly k times G. <bookmark mark='d'/> Only the holder of d can produce such "
-            "a pair, while anyone can check it. <bookmark mark='e'/> Because bad random numbers ruin signatures, RFC "
-            "6979 derives k deterministically from the key and the message with HMAC. <bookmark mark='f'/> Our "
-            "implementation reproduces the standard's test signature exactly. <bookmark mark='g'/> Everything hangs on "
-            "k: it must be secret, uniform, and never used twice."
+            
+            "Here's how it's done on a curve. This kind, called ECDSA, signs most of the web's certificates and "
+            "most Bitcoin payments. <bookmark mark='a'/> To sign, pick a fresh random number, k, and hop k times. "
+            "Where you land gives you r. Then mix k, the message and your secret into a second number, s. "
+            "<bookmark mark='b'/> To check it, anyone takes your public point and the message, and does two sets "
+            "of hops. They should land on r. <bookmark mark='c'/> And they do, because your secret cancels out "
+            "and k hops are left. <bookmark mark='d'/> Only you could have made that pair, and anybody can check "
+            "it. <bookmark mark='e'/> Since bad random numbers are so dangerous, there's a standard way to work "
+            "out k from your key and the message. <bookmark mark='f'/> Ours gives exactly the signature printed "
+            "in that standard. <bookmark mark='g'/> It all hangs on k. Keep it secret, and never use it twice."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -100,15 +120,15 @@ class Signatures(WatchScene):
                   r"find $d$", font_size=22, color=GREY_A),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Here is what happens if k repeats. <bookmark mark='a'/> Two signatures on two different messages, made "
-            "with the same nonce. The first half of each signature, r, is identical: the giveaway. <bookmark mark='b'/> "
-            "Subtract the two s values: the private key cancels, and what is left gives k from the two hashes. "
-            "<bookmark mark='c'/> With k known, one line of algebra gives the private key d. <bookmark mark='d'/> Our "
-            "recovery finds both, correctly, and signs a message the key's owner never approved; it verifies. "
-            "<bookmark mark='e'/> This is not hypothetical. In 2010 the fail0verflow group found that Sony signed "
-            "PlayStation 3 software with the same k every time, and recovered the master signing key from two "
-            "signatures. <bookmark mark='f'/> Even nonces that are merely biased by a few bits leak the key, given "
-            "enough signatures, through the lattice methods of chapter fourteen."
+            
+            "And if you do use it twice? <bookmark mark='a'/> Here are two signatures on two messages. The first "
+            "number, r, is the same in both, and that gives the game away. <bookmark mark='b'/> Take one s from "
+            "the other. Your secret drops out, and what's left tells you k. <bookmark mark='c'/> Once you've got "
+            "k, one more line gives you the secret key. <bookmark mark='d'/> We did it, and then signed something "
+            "the owner never agreed to. It passes. <bookmark mark='e'/> It really happened. In 2010 a group "
+            "called fail0verflow noticed that Sony had signed its PlayStation 3 software with the same k every "
+            "time. Two signatures were enough to work out the master key. <bookmark mark='f'/> Even a k that's "
+            "only slightly predictable will give you away in the end."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

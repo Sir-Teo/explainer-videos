@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -23,9 +24,25 @@ def bins_row(nb, x0, y0, color):
 class Bins(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.fill()
         self.table()
         self.why()
+
+    def way_in(self):
+        with self.voiceover(
+            "There are twenty checkouts, and every one has a queue. <bookmark mark='a'/> You could walk up to one "
+            "without looking. If everybody does that, some queues get very long. <bookmark mark='b'/> Or you "
+            "could glance at just two, and join the shorter. <bookmark mark='c'/> Two out of twenty hardly seems "
+            "worth the trouble. It changes everything."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("cart > ?"), r"which queue do you join?"),
+                B.Panel(B.bars([(1,'','','#5AC8FA'),(5,'','','#FF7A7A'),(0.3,'','','#5AC8FA'),(2,'','','#5AC8FA'),(1,'','','#5AC8FA')],2.8,0.8,0.35), r"don't look, and some get long"),
+                B.Panel(picture("eye > bars_two"), r"look at two, take the shorter"),
+                B.Panel(B.bars([(2,'','','#4CD98A'),(2,'','','#4CD98A'),(1.6,'','','#4CD98A'),(2,'','','#4CD98A'),(2,'','','#4CD98A')],1.4,0.8,0.35), r"one glance changes everything"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Balls into bins, \ and the power of two choices", r"How uneven does chance make "
@@ -44,12 +61,13 @@ class Bins(WatchScene):
         load1, load2 = [0] * nb, [0] * nb
         with self.voiceover(
             (
-            'Throw balls into bins at random. How full does the fullest bin get? This question decides how well a '
-            "hash table's chains, Part 17, or a server farm's queues are balanced. <bookmark mark='a'/> On the left,"
-            ' each of twenty-four balls goes into one random bin of twelve. On the right, each ball looks at two '
-            "random bins and goes into the emptier one. <bookmark mark='b'/> The same random numbers drive both "
-            "sides: the left uses the first choice, the right uses both. <bookmark mark='c'/> One choice leaves some"
-            ' bins empty and piles others high. Two choices are strikingly even.'
+            
+            "Throw balls into bins at random. How full does the fullest one get? It matters whenever work is "
+            "shared out by chance: in a hash table, or among the machines behind a website. <bookmark mark='a'/> "
+            "On the left, twenty-four balls each fall into one random bin out of twelve. On the right, each ball "
+            "looks at two random bins, and takes the emptier. <bookmark mark='b'/> Both sides use the same random "
+            "numbers. The left simply ignores the second one. <bookmark mark='c'/> With one choice, some bins "
+            "stay empty and others pile up. With two, it's remarkably even."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(row1), FadeIn(row2), FadeIn(t1), FadeIn(t2))

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, module_box, mono,
                                    tag_box)
@@ -32,12 +34,28 @@ def crash_mark(size=0.26):
 class Data(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.own()
         self.dualwrite()
         self.outbox()
         self.saga()
         self.outcomes()
         self.isolation()
+
+    def way_in(self):
+        with self.voiceover(
+            "You book a week away. The flight is paid for, and so is the hotel. Then you try for a car, and there "
+            "isn't one on the whole island. <bookmark mark='a'/> You can't make the last hour not have happened. "
+            "<bookmark mark='b'/> So you go backwards: cancel the hotel, and ask for your money back on the "
+            "flight. <bookmark mark='c'/> Three companies, three sets of books, and nobody in charge but you."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("plane > hotel > !car"), r"two booked, and then no car"),
+                B.Panel(picture("!hourglass"), r"you can't unlive the last hour"),
+                B.Panel(picture("hotel > plane > coin"), r"so undo it, step by step"),
+                B.Panel(B.people(3, '#5AC8FA', 2.2, 3, None), r"three companies, and only you"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Data across services", r"How do services agree on facts without sharing a database?", lit=(1987, 2018), extra=((1987, r"Garcia-Molina and Salem: \ sagas"),
@@ -276,13 +294,14 @@ class Data(WatchScene):
                              r"undo \ --- \ a refund, \ not a deletion \ --- \ and is retried until it succeeds, \ so "
                              r"it must be idempotent", 7.0, font_size=19, color=WHITE).move_to([2.95, -2.35, 0])
         with self.voiceover(
-            "An action that spans services needs more. <bookmark mark='a'/> In 1987 Hector Garcia-Molina and Kenneth "
-            "Salem proposed the saga: a long transaction written as a sequence of short local ones, each committed at"
-            " once and paired with a compensation that undoes it. Our order saga reserves stock, charges the card, "
-            "books a courier and confirms. <bookmark mark='b'/> Here stock is reserved, the card is charged, and then"
-            " no courier can be booked. <bookmark mark='c'/> So the saga runs backwards: refund the card, then "
-            "release the stock. A compensation is a semantic undo, a refund rather than an erased charge, and it is "
-            "retried until it succeeds, so it must be idempotent."
+            
+            "What about a job that needs several services? <bookmark mark='a'/> In 1987 Hector Garcia-Molina and "
+            "Kenneth Salem proposed the saga. Cut the long job into short steps. Each is saved at once, and each "
+            "has a second step that undoes it, its compensation. Our order reserves stock, charges the card, "
+            "books a courier and confirms. <bookmark mark='b'/> Here the stock is reserved, the card is charged, "
+            "and there's no courier to be had. <bookmark mark='c'/> So the saga runs backwards: refund the card, "
+            "then release the stock. The charge isn't rubbed out. There's a charge, and then a refund. And a "
+            "compensation is tried again until it works, so it has to be idempotent."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -421,13 +440,13 @@ class Data(WatchScene):
                             r"them all; \ one slow service would stall everyone, \ and brokers and outside APIs "
                             r"rarely take part", 12.4, font_size=19, color=NO).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Sagas pay for this. <bookmark mark='a'/> Each step commits at once, so there is no isolation: another "
-            "request can see the order paid, just before the refund. <bookmark mark='b'/> Designs work around it with"
-            " semantic locks, marking the order pending until the saga ends, and commutative updates that add and "
-            "subtract rather than overwrite. <bookmark mark='c'/> An orchestrator can drive the steps, or services "
-            "can react to each other's events: choreography. <bookmark mark='d'/> Why not two-phase commit across "
-            "services? Part 39 showed that participants hold their locks until the coordinator decides, and a dead "
-            "coordinator blocks them all."
+            
+            "This has a price. <bookmark mark='a'/> Each step is saved at once, so others can look in halfway: "
+            "here the order seems paid, just before the refund. <bookmark mark='b'/> One answer is to mark the "
+            "order pending until the saga ends. Another is to add and subtract, and never overwrite. <bookmark "
+            "mark='c'/> An orchestrator can drive the steps, or the services can react to each other's events, "
+            "which is called choreography. <bookmark mark='d'/> And why not two-phase commit? Part 39 showed that "
+            "everybody holds their locks until the coordinator decides, and a dead coordinator blocks them all."
         ) as vo:
             self.play(FadeIn(head), Create(axis), FadeIn(sl))
             vo.wait_until("a")

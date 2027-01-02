@@ -36,5 +36,6 @@
  "A replica's health check answers OK, but its real requests fail. What kind of failure is that?": "一个副本的健康检查回答正常，但它真正的请求却失败了。这是哪一种故障？",
  "Gray failure: different observers see different truths.": "灰色故障：不同的观察者看到不同的真相。",
  "Last checkpoint. What does a circuit breaker do? And why bound a chaos experiment's blast radius?": "最后一个检查点。熔断器做什么？为什么要限制混沌实验的爆炸半径？",
- "It fails fast while a dependency is down, then lets a probe through to test it. And so that if the hypothesis is wrong, few users notice.": "在一个依赖宕掉时快速失败，然后放一个探测请求过去测试它。而限制爆炸半径，是为了万一假设错了，也只有少数用户会注意到。"
+ "It fails fast while a dependency is down, then lets a probe through to test it. And so that if the hypothesis is wrong, few users notice.": "在一个依赖宕掉时快速失败，然后放一个探测请求过去测试它。而限制爆炸半径，是为了万一假设错了，也只有少数用户会注意到。",
+ "Next time, Part 51, which opens Act Ten, Horizons and Trust: light and pixels. <bookmark mark='a'/> A picture is millions of samples of light. <bookmark mark='b'/> Projecting triangles onto a screen is linear algebra plus one division; <bookmark mark='c'/> getting the samples right is Nyquist again; <bookmark mark='d'/> and the physics of light is one integral equation, <bookmark mark='e'/> which our own path tracer solves one bounced ray at a time.": "下一次，第51部分，它开启第十幕，视野与信任：光与像素。 <bookmark mark='a'/> 一张图片是几百万个光的样本。 <bookmark mark='b'/> 把三角形投影到屏幕上，是线性代数加一次除法； <bookmark mark='c'/> 把样本取对，又是奈奎斯特； <bookmark mark='d'/> 光的物理是一个积分方程， <bookmark mark='e'/> 我们自己的路径追踪器用一条条反弹的光线来解它。"
 }

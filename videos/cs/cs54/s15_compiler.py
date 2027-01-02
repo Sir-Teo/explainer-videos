@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, code_block, grid_table, load,
                                    mono, module_box, tag_box)
@@ -28,11 +30,28 @@ def hex_row(h: str, n: int, ref: str | None = None, size=18):
 class Compiler(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.differential()
         self.hunt()
         self.shrink()
         self.job()
         self.validation()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a long column of numbers to add, and nobody knows the answer. So you give it to two "
+            "friends. <bookmark mark='a'/> They bring the same total, and you believe it. <bookmark mark='b'/> If "
+            "the totals are different, at least one of them is wrong. You found a mistake without knowing the "
+            "answer. <bookmark mark='c'/> That's handy, if what you want to check is a machine that translates "
+            "programs."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("calculator + calculator"), r"the same sum, done twice"),
+                B.Panel(B.row(B.note_(r'418', '#4CD98A', 100), B.say_(r'='), B.note_(r'418', '#4CD98A', 100), buff=0.7), r"good enough"),
+                B.Panel(B.row(B.note_(r'418', '#FFD166', 100), B.say_(r'$\neq$'), B.note_(r'428', '#FF7A7A', 100), buff=0.7), r"somebody is wrong"),
+                B.Panel(picture("code_page = code_page"), r"now do that to a compiler"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Fuzzing and validating our compiler", r"Does our compiler mean what our programs say?", lit=(1997, 2011), extra=((1997, r"Necula: \ proof-carrying code"), (2011, r"Csmith")), part=PART, said="Chapter fourteen. Fuzzing and validating our compiler.")
@@ -329,14 +348,16 @@ class Compiler(WatchScene):
                               r"way, \ by a validator proved in Coq \ (Rideau and Leroy, \ 2010)", 12.6,
                               font_size=19, color=GREY_A).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Translation validation, from Amir Pnueli, Michael Siegel and Eli Singerman in 1998, checks every "
-            "compilation instead of sampling inputs. <bookmark mark='a'/> Proving a compiler correct for every "
-            "program is CompCert's hard road. <bookmark mark='b'/> Instead, after each run, a validator checks that "
-            "this output means the same as this input; only the validator must be trusted. <bookmark mark='c'/> For "
-            "our bug, a validator for constant folding would recompute each folded constant by Pebble's rules: minus "
-            "seven over two hundred and fifty-six is zero, not minus one, so the compilation is refused. <bookmark "
-            "mark='d'/> Equivalence is undecidable in general, so validators target particular passes and may answer "
-            "don't know. CompCert's register allocation is checked this way, by a validator proved in Coq."
+            
+            
+            "Or check every translation as it's made. That's translation validation, from 1998. <bookmark "
+            "mark='a'/> Proving a compiler right for every program is the hard road that CompCert took. <bookmark "
+            "mark='b'/> Here a validator checks that each result means the same as what went in, and only the "
+            "validator has to be trusted. <bookmark mark='c'/> For our bug it would work out the division again "
+            "by Pebble's rules. Minus seven over two hundred and fifty-six is zero, and not minus one, so the "
+            "result is refused. <bookmark mark='d'/> No validator can settle every case, so each looks after one "
+            "job, and may answer: don't know. CompCert's register allocation is checked like this, by a validator "
+            "proved correct."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

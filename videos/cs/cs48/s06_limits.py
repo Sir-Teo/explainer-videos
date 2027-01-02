@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import inspect
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.design import blocks as B
 from explainer import storyboard as SB
@@ -16,9 +17,25 @@ RATE = LP["limit"] / LP["window"]          # tokens a second
 class Limits(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bucket()
         self.envelope()
         self.windows()
+
+    def way_in(self):
+        with self.voiceover(
+            "You get two pounds pocket money a week, and your money box holds ten. Anything over stays with your "
+            "parents. <bookmark mark='a'/> You can save up, and spend all ten at the fair in one afternoon. "
+            "<bookmark mark='b'/> After that, it's two a week again. <bookmark mark='c'/> So your parents know "
+            "the most you can ever cost them. A busy website wants to say the same of every caller."
+        ) as vo:
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("coin > piggy"), r"two a week, ten at most"),
+                SB.Panel(picture("piggy > ferris_wheel"), r"spend it all at once"),
+                SB.Panel(SB.row(SB.pic('calendar', 2.6), SB.arrow(), SB.coins(2, h=0.9), buff=0.7), r"then only two a week"),
+                SB.Panel(picture("calculator"), r"the worst case is known"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Rate limiting", r"How does a service say no, \ fairly and cheaply?", lit=(1991, 2017), extra=((1991, r"Cruz: \ $(\sigma, \rho)$ envelopes"),
@@ -131,15 +148,16 @@ class Limits(WatchScene):
                           font_size=20, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The token bucket is also a guarantee. <bookmark mark='a'/> Take any interval "
-            "of length s. At its start the bucket holds at most sigma tokens; during it, at most rho times s more "
-            "arrive; and every admitted request spends one. <bookmark mark='b'/> So the number admitted in any "
-            "interval is at most sigma plus rho s, a straight line, which the greediest allowed sender follows. "
-            " <bookmark mark='c'/> We checked every interval of up to "
-            "ten seconds in our trace: none crosses the line. <bookmark mark='d'/> Rene Cruz built network "
-            "calculus on such envelopes in 1991. Envelopes add, so a service fed by limited clients has a worst "
-            "case it can be sized for. A leaky bucket instead queues the excess and drains it steadily: it smooths, "
-            "where the token bucket refuses."
+            
+            
+            "The token bucket is also a promise. <bookmark mark='a'/> Take any stretch of time, of length s. At "
+            "its start the bucket holds at most sigma tokens. During it, at most rho times s more drip in. And "
+            "every admitted request spends one. <bookmark mark='b'/> So no more than sigma plus rho s can get "
+            "through, whatever the callers do. That's a straight line. <bookmark mark='c'/> We checked every "
+            "stretch of up to ten seconds in our trace, and none crosses it. <bookmark mark='d'/> Rene Cruz built "
+            "a theory of networks on such lines in 1991. They add up, so you know the worst a service can face. A "
+            "leaky bucket is different. It queues the extra requests and lets them out steadily, where the token "
+            "bucket refuses them."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -222,16 +240,16 @@ class Limits(WatchScene):
         foot = note(r"bursts and counts in the diagrams illustrative; \ errors and the worst minute computed",
                     font_size=16).to_edge(DOWN, buff=0.2)
         with self.voiceover(
-            "Many limiters count instead. <bookmark mark='a'/> The simplest keeps one counter per minute and "
-            "refuses requests once it reaches the limit. But a burst at the end of one "
-            "window and another at the start of the next both pass: twice the limit in a single minute. "
-            "<bookmark mark='b'/> On our trace, with a limit of one hundred, the worst minute admitted one hundred "
-            "and thirty-eight. <bookmark mark='c'/> A sliding log, keeping every timestamp, is exact but costly. The "
-            "sliding-window counter keeps two numbers: it weights the previous window's count by how much of it the "
-            "last minute still covers. <bookmark mark='d'/> That assumes the previous window was evenly spread, and "
-            "bursts are not: against the exact count, our trace's mean error is fifteen percent, and the worst above "
-            "a hundred percent. On real traffic it does far better: in 2017 Cloudflare reported only three "
-            "wrong decisions in a hundred thousand requests."
+            
+            "Many limiters just count. <bookmark mark='a'/> The simplest keeps one counter per minute, and "
+            "refuses once it reaches the limit. But a burst at the end of one minute and another at the start of "
+            "the next both get through: twice the limit, close together. <bookmark mark='b'/> On our trace, with "
+            "a limit of one hundred, the worst minute let in one hundred and thirty-eight. <bookmark mark='c'/> "
+            "Writing down every arrival time is exact, but costly. The sliding-window counter keeps two numbers, "
+            "and weighs the last window's count by how much of it still falls inside the past minute. <bookmark "
+            "mark='d'/> That assumes arrivals were evenly spread, and bursts aren't. On our trace its mean error "
+            "is fifteen percent, and its worst is above a hundred. Real traffic is kinder. In 2017 Cloudflare "
+            "reported only three wrong decisions in a hundred thousand requests."
         ) as vo:
             self.play(FadeIn(head), FadeIn(foot))
             vo.wait_until("a")

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, module_box,
                                    timeline_bar)
@@ -22,10 +25,27 @@ def _stages(lit, w=1.55, h=0.5, font=17, dim=GREY_D):
 class Rendering(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pipeline()
         self.layers()
         self.budget()
         self.jank()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're drawing a flip book, and somebody is already flipping it. <bookmark mark='a'/> Every page has "
+            "to be finished before their thumb reaches it. <bookmark mark='b'/> If one isn't ready, the last "
+            "picture just stays there, and the runner hangs in mid-air. <bookmark mark='c'/> On a screen the "
+            "thumb moves sixty times a second, and it never waits. So the trick is to redraw as little as you "
+            "possibly can."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(D.book(2.4), r"a flip book, already moving"),
+                B.Panel(picture("hand > clock"), r"each page must be ready"),
+                B.Panel(picture("photo = photo"), r"not ready? the picture freezes"),
+                B.Panel(B.row(B.say_(r'60', '#FFD166', 190), B.pic('hourglass', 2.0), buff=1.0), r"times a second, and no waiting"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Paint, \ layers and the frame", r"How does a page reach the screen sixty times a "
@@ -60,13 +80,13 @@ class Rendering(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(dlg, RIGHT, buff=0.6).align_to(dlg, UP)
         token = Dot(radius=0.12, color=WHITE).move_to(boxes[0].get_top() + UP * 0.25)
         with self.voiceover(
-            "With every box placed, the browser still has to make pixels, and it does so in a pipeline. "
-            "<bookmark mark='a'/> Style computes the properties of every element. Layout places the boxes. Paint "
-            "walks the box tree and records what to draw. Composite combines the results into a frame. "
-            "<bookmark mark='b'/> Paint does not set pixels directly. It produces a display list, drawing commands "
-            "in the order CSS defines: backgrounds and borders first, then text, then positioned elements by their "
-            "stacking order. <bookmark mark='c'/> Turning that list into pixels, in tiles and usually on the "
-            "graphics processor, is rasterisation, the subject of Part 51."
+            
+            "Every box has its place. Now the browser has to make pixels. <bookmark mark='a'/> It works like a "
+            "production line. Style decides how everything looks. Layout says where it goes. Paint writes down "
+            "what to draw. Composite puts the results together into one frame. <bookmark mark='b'/> Paint doesn't "
+            "make pixels itself. It makes a list of drawing commands, in an order that CSS lays down: backgrounds "
+            "and borders first, then text, then whatever sits on top. <bookmark mark='c'/> Turning that list into "
+            "pixels is called rasterising. It's done in tiles, usually on the graphics processor."
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes[0]))
             vo.wait_until("a")
@@ -112,14 +132,14 @@ class Rendering(WatchScene):
                           r"short", 6.4, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(rows, DOWN, buff=0.45).align_to(rows, LEFT)
         with self.voiceover(
-            "Browsers do not repaint the whole page for every change. <bookmark mark='a'/> They split it into "
-            "layers: here the page, a header that stays put while the page scrolls, and a card being animated. Each "
-            "layer is rastered once into a texture, and the compositor stacks the textures on the graphics "
-            "processor. <bookmark mark='b'/> Animate a property such as width, and every frame goes through style, "
-            "layout, paint and composite. Animate transform or opacity instead, and nothing about the boxes "
-            "changes: the compositor just moves or fades a texture. <bookmark mark='c'/> It runs on its own thread, "
-            "so such an animation keeps running even while a script is busy. <bookmark mark='d'/> Layers are not "
-            "free, though: each is a texture in memory, and a page that asks for too many runs short."
+            
+            "A browser doesn't repaint the whole page for every change. <bookmark mark='a'/> It splits the page "
+            "into layers, like sheets of glass: here the page, a header that stays put, and a card that's moving. "
+            "Each is painted once, and the compositor stacks them on the graphics processor. <bookmark mark='b'/> "
+            "Animate the card's width, and every frame needs style, layout, paint and composite. Animate "
+            "transform or opacity, and no box changes. The compositor just slides or fades a sheet. <bookmark "
+            "mark='c'/> It has its own thread, so the card keeps moving even while a script is busy. <bookmark "
+            "mark='d'/> But every layer takes memory, and too many will use it up."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -184,14 +204,14 @@ class Rendering(WatchScene):
                           r"pauses in background tabs", 6.2, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(code, RIGHT, buff=0.5).align_to(code, UP)
         with self.voiceover(
-            "All of this has a deadline. <bookmark mark='a'/> A sixty hertz display shows a new frame every sixteen "
-            "point seven milliseconds; on a hundred and twenty hertz screen, every eight point three. "
-            "<bookmark mark='b'/> Everything for a frame, scripts, style, layout and paint, has to fit in that "
-            "window. In our simulator a frame's rendering step takes four milliseconds, leaving about twelve and a "
-            "half for everything else. <bookmark mark='c'/> To animate in step with the display, a page asks for "
-            "requestAnimationFrame. Its callback runs once, just before the next frame's style and layout, and "
-            "receives that frame's time. A timer set to sixteen milliseconds drifts against the display instead, "
-            "and the browser pauses animation frames in background tabs."
+            
+            "And all of it has a deadline. <bookmark mark='a'/> A sixty hertz screen shows a new frame every "
+            "sixteen point seven milliseconds, and a hundred and twenty hertz screen every eight point three. "
+            "<bookmark mark='b'/> Scripts, style, layout and paint must all fit in there. In our simulator the "
+            "drawing takes four milliseconds, which leaves about twelve and a half for the rest. <bookmark "
+            "mark='c'/> To move in step with the screen, a page asks for requestAnimationFrame. Its callback runs "
+            "once, just before the next frame's style and layout, and is told that frame's time. A timer set to "
+            "sixteen milliseconds slowly drifts out of step."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

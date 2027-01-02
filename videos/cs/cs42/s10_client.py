@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, module_box,
                                    mono, tag_box)
@@ -29,11 +31,28 @@ def _item(text, done=False, color=WHITE, w=2.6):
 class Client(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.revalidate()
         self.afternoon()
         self.assets()
         self.worker()
         self.localfirst()
+
+    def way_in(self):
+        with self.voiceover(
+            "You'd like milk in your tea. The shop is ten minutes away, and the fridge is two steps. <bookmark "
+            "mark='a'/> The bottle says good until Friday, and it's Wednesday, so you just pour. <bookmark "
+            "mark='b'/> On Saturday you give it a sniff. It's still fine, so it goes back in the fridge. "
+            "<bookmark mark='c'/> You only walk when you must. A browser has a fridge too, with a date on "
+            "everything in it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bottle > teacup"), r"from the fridge, or from the shop?"),
+                B.Panel(picture("bottle + calendar"), r"good until Friday: just pour"),
+                B.Panel(picture("bottle > ?"), r"past the date: check it"),
+                B.Panel(picture("!shop"), r"no walk unless you must"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Caches, \ offline and local-first", r"What should the browser keep, \ and for how "
@@ -144,14 +163,14 @@ class Client(WatchScene):
         res[1].move_to([X(210), y2 - 0.95, 0]).shift(UP * 0)
         legend.next_to(res[1], DOWN, buff=0.35).set_x(0)
         with self.voiceover(
-            "Here one file is requested nine times in seven minutes, and changes at three hundred "
-            "seconds. <bookmark mark='a'/> With max age sixty: a miss, then two fresh hits, then "
-            "revalidations answered with three hundred and four, until three hundred and twenty, when the"
-            " ETag no longer matches and the new body comes back. Seven of the nine requests waited on "
-            "the network. <bookmark mark='b'/> Add stale while revalidate, a hundred and twenty seconds: "
-            "a stale copy is served at once, and checked in the background. Only the first request waits."
-            " <bookmark mark='c'/> The price: at three hundred and twenty, the user sees the old version,"
-            " once."
+            
+            "Here one file is asked for nine times in seven minutes, and it changes at three hundred seconds. "
+            "<bookmark mark='a'/> It may be kept for sixty. First comes a miss, then two fresh hits, then checks "
+            "that come back with three hundred and four, not changed. At three hundred and twenty the ETag no "
+            "longer matches, and the new file arrives. Seven of the nine had to wait for the network. <bookmark "
+            "mark='b'/> Now add stale while revalidate, a hundred and twenty seconds. An old copy is shown at "
+            "once, and checked in the background. Only the first request waits. <bookmark mark='c'/> The price: "
+            "at three hundred and twenty, the user sees the old version, once."
         ) as vo:
             self.play(FadeIn(head), Create(p_base), Create(s_base), FadeIn(ticks), FadeIn(unit), FadeIn(names),
                       FadeIn(chg), FadeIn(legend))
@@ -312,15 +331,15 @@ class Client(WatchScene):
                           12.4, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Push this further, and the server stops being the home of the data. <bookmark mark='a'/> In "
-            "2019 Martin Kleppmann and his co-authors, with the research lab Ink and Switch, called it "
-            "local-first software: your data lives on your own devices, opens instantly, works offline, "
-            "and servers only help the devices sync. <bookmark mark='b'/> A shopping list on two devices,"
-            " both offline. The phone adds milk; the laptop adds bread and ticks off eggs. <bookmark "
-            "mark='c'/> Reconnected, each sends the other its operations. <bookmark mark='d'/> A CRDT "
-            "from Part 39 merges them: its merge is commutative, associative and idempotent, so both "
-            "reach the same list, whatever order the messages arrive in. Automerge and Yjs are libraries "
-            "built for exactly this."
+            
+            "Go one step further, and the server is no longer the home of your data. <bookmark mark='a'/> In 2019 "
+            "Martin Kleppmann and his co-authors called it local-first software. Your data lives on your own "
+            "devices. It opens at once, works with no connection, and servers only help the devices keep up with "
+            "each other. <bookmark mark='b'/> Here's a shopping list on two devices, both offline. The phone adds "
+            "milk. The laptop adds bread, and ticks off eggs. <bookmark mark='c'/> When they're connected again, "
+            "each tells the other what it did. <bookmark mark='d'/> A CRDT puts the two together. It doesn't "
+            "matter in which order the messages arrive, or whether one arrives twice: both end up with the same "
+            "list. Automerge and Yjs are libraries made for this."
         ) as vo:
             self.play(FadeIn(head), FadeIn(phone), FadeIn(laptop), FadeIn(p_items), FadeIn(l_items))
             vo.wait_until("a")

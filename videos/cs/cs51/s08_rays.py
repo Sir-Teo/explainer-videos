@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, image, load
 
@@ -122,11 +124,27 @@ def segs_mob(segs):
 class Rays(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.primary()
         self.sphere()
         self.triangle()
         self.tree()
         self.snell()
+
+    def way_in(self):
+        with self.voiceover(
+            "When Euclid wrote about sight, he drew straight lines that run from the eye out to the things it "
+            "sees. <bookmark mark='a'/> That's the wrong way round. Light comes in. <bookmark mark='b'/> But of "
+            "all the light that leaves a lamp, almost none ever finds your eye. <bookmark mark='c'/> Follow it "
+            "backwards, from the eye, and every line counts. Euclid's way makes the better picture."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("eye > house"), r"lines out of the eye"),
+                B.Panel(picture("house > eye"), r"but light goes this way"),
+                B.Panel(picture("sun > ?"), r"and hardly any reaches you"),
+                B.Panel(picture("eye > sun"), r"so follow it backwards"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Ray tracing", r"What does the eye see along one line?", lit=(1968, 1980, 1997), extra=((1968, r"Appel: \ ray casting"), (1980, r"Whitted: \ recursive rays"),
@@ -355,13 +373,15 @@ class Rays(WatchScene):
                             r"pixel".replace(",", "{,}", 1), 3.6, font_size=19, color=WHITE).next_to(chart, DOWN,
                                                                                                 buff=0.25)
         with self.voiceover(
-            "Turner Whitted's paper of 1980 asked what happens after the first hit. <bookmark mark='a'/> At a matte "
-            "surface, cast a shadow ray towards the light; if something is in the way, the point is in shadow. "
-            "<bookmark mark='b'/> At a mirror, trace the reflected ray by the same procedure. Here it finds the red "
-            "ball, at a point the mirror itself hides from the light. <bookmark mark='c'/> At glass, trace two: a "
-            "reflected ray, and a refracted one that bends into the ball and out again. Each pixel grows a tree. "
-            "<bookmark mark='d'/> Our tracer counts them: nineteen thousand two hundred primary rays, thirteen and a "
-            "half thousand shadow rays, over four thousand each reflected and refracted: about two per pixel."
+            
+            "In 1980 Turner Whitted asked what happens after the first hit. <bookmark mark='a'/> On a matte "
+            "surface, send a ray towards the light. If something is in the way, the point is in shadow. <bookmark "
+            "mark='b'/> On a mirror, follow the reflected ray, by the same rules. Here it finds the red ball, at "
+            "a place the mirror hides from the light. <bookmark mark='c'/> On glass, follow two: one that bounces "
+            "off, and one that bends into the ball and out again. So each pixel grows a tree. <bookmark "
+            "mark='d'/> Ours counted them: nineteen thousand two hundred rays from the eye, thirteen and a half "
+            "thousand towards the light, and over four thousand each reflected and bent. That's about two for "
+            "each pixel."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sc), FadeIn(ill))
             vo.wait_until("a")

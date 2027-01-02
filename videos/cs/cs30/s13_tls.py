@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, flow_box, load, mono)
 
@@ -7,8 +9,25 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, flo
 class Tls(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.handshake()
         self.schedule()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're in a café, on a network that belongs to who knows whom, and you open your bank. <bookmark "
+            "mark='a'/> Before the page shows up, your phone has met a stranger, agreed on a secret with them in "
+            "public, and checked their papers. <bookmark mark='b'/> Then it has made sure that nobody changed a "
+            "single word of the conversation. <bookmark mark='c'/> And all that took one question and one answer. "
+            "If you could slow it down, what would you hear?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("teacup + phone"), r"on a network you do not know"),
+                B.Panel(picture("phone + speech + passport"), r"agree, and check their papers"),
+                B.Panel(picture("speech > seal"), r"not one word was changed"),
+                B.Panel(picture("speech + speech"), r"one question, one answer"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"TLS 1.3", r"What happens when you open a website?", lit=(1995, 2018), extra=((1995, r"SSL 2.0"), (2018, r"TLS 1.3 \ (RFC 8446)")), part=PART, said="Chapter twelve. TLS 1.3.")
@@ -46,15 +65,15 @@ class Tls(WatchScene):
                   font_size=20, color=YES),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Everything so far comes together in TLS 1.3, the protocol under HTTPS, standardised in 2018. We ran a "
-            "version of it between two of our machines. <bookmark mark='a'/> The client sends a hello containing a "
-            "fresh X25519 public key. <bookmark mark='b'/> The server answers with its own. Both can now compute the "
-            "same shared secret, and every later message is encrypted. <bookmark mark='c'/> The server's next flight, "
-            "encrypted, carries its certificate chain, a signature over everything said so far, and a MAC called "
-            "Finished. The signature is what defeats chapter four's man in the middle: only the holder of the "
-            "certified key could have signed this transcript. <bookmark mark='d'/> The client checks it all and sends "
-            "its own Finished MAC. <bookmark mark='e'/> Then application data flows, under authenticated encryption. "
-            "One round trip, and every check passed."
+            
+            "This is TLS 1.3, from 2018, and we ran a version of it between two of our machines. Listen. "
+            "<bookmark mark='a'/> Hello, says your phone, and here's my half of the paint. <bookmark mark='b'/> "
+            "Hello, says the server, and here's mine. Now they share a secret, and everything after this is "
+            "locked. <bookmark mark='c'/> The server goes on: here are my papers, here's my signature under every "
+            "word we've said so far, and here's a seal. That signature is what stops Mallory in the middle. Only "
+            "the real owner of the key could have signed this very conversation. <bookmark mark='d'/> Your phone "
+            "checks it all, and sends its own seal. <bookmark mark='e'/> And now they can talk. One question, one "
+            "answer, and every check passed."
         ) as vo:
             self.play(FadeIn(head), FadeIn(L), FadeIn(R), Create(vl), Create(vr))
             for mk, a in zip("abcde", arrows):
@@ -95,16 +114,16 @@ class Tls(WatchScene):
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Where do all those keys come from? <bookmark mark='a'/> The shared secret from the exchange goes through "
-            "HKDF, a key-derivation function built from HMAC by Hugo Krawczyk; ours matches its standard's test "
-            "vectors. <bookmark mark='b'/> From one secret it derives separate keys for the handshake, for the Finished "
-            "MACs and for application data, each labelled, and each mixed with a hash of the transcript. So if an "
-            "attacker changes a single byte of either hello, nothing verifies. <bookmark mark='c'/> The exchange keys "
-            "are ephemeral, used once and discarded. The server's long-term key only signs. <bookmark mark='d'/> That "
-            "is forward secrecy: an attacker who records today's traffic and steals the server's key next year still "
-            "cannot read it. With the old RSA key transport, they could. <bookmark mark='e'/> TLS 1.3 also deleted "
-            "most of what earlier versions got wrong: RSA key transport, CBC modes, custom groups, compression and "
-            "renegotiation, all the subjects of famous attacks."
+            
+            "They need several keys, and they share only one secret. <bookmark mark='a'/> So they stretch it, "
+            "with a tool built from HMAC by Hugo Krawczyk. Ours gives the standard's answers. <bookmark "
+            "mark='b'/> There's one key for the greeting, one for the seals, and others for the real talk. "
+            "Everything said so far is mixed into each of them, so if anybody changes one byte, nothing fits any "
+            "more. <bookmark mark='c'/> The paint is thrown away afterwards. The server's long-term key does "
+            "nothing but sign. <bookmark mark='d'/> Here's why that's good. Say somebody records you today, and "
+            "steals the server's key next year. They still can't read it. With the old RSA method, they could. "
+            "<bookmark mark='e'/> TLS 1.3 also threw out nearly everything that had gone wrong before, and every "
+            "item on that list had been in a famous attack."
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes[0]))
             vo.wait_until("a")

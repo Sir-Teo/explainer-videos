@@ -22,6 +22,261 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "One morning in June 2021, a single customer of a company called Fastly changed a perfectly allowed setting.":
+        "2021年6月的一个早上，一家叫 Fastly 的公司有一位客户改了一项本来就允许改的设置。<bookmark mark='a'/>它唤醒了一个在软件里沉睡了几个星期的缺陷。<bookmark mark='b'/>将近一个小时里，报纸、商店，连英国政府自己的网站，都只显示一条错误。<bookmark mark='c'/>没有机器损坏。那么，真实的故障能教给我们什么图上看不到的东西？",
+    # ------------------------------------------------------------------ the opening
+    "Suppose you counted the words of a novel by hand, two words a second, with no breaks. A hundred thousand words would take you about fourteen hours.":
+        "假设你用手数一本小说的字，每秒两个词，中间不休息。十万个词大约要十四个小时。<bookmark mark='a'/>现在，每天有一百万本书送来。<bookmark mark='b'/>你得租多少台机器？<bookmark mark='c'/>数一本书又要花多少钱？先猜一猜。",
+    # ------------------------------------------------------------------ the opening
+    "At the end of a hospital bed hangs a chart, with the temperature every few hours. One line, one patient.":
+        "病床尾挂着一张记录表，每隔几小时记一次体温。一条线，一个病人。<bookmark mark='a'/>现在把脉搏也记上，每十秒一次。<bookmark mark='b'/>给一千个病人都记。再按病房、按护士、按机器分开。<bookmark mark='c'/>没人打算堆出一座数字的山。他们只是又加了一列，加了好几次。",
+    # ------------------------------------------------------------------ the opening
+    "Three people in a flower shop each keep a copy of the order book.":
+        "花店里有三个人，各保管一份订单簿。<bookmark mark='a'/>今天有一个人病了，一位顾客要订周六的玫瑰。你会因为第三本没法写，就把人打发走吗？<bookmark mark='b'/>当然不会。你写进两本，再给第三位留张字条。<bookmark mark='c'/>可是字条被看到之前，几本订单簿是不一致的。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends are on the phone, each with a copy of the same shopping list. One says: cross out number three.":
+        "两个朋友在通电话，手里各有一份同样的购物清单。一个说：划掉第三样。<bookmark mark='a'/>可另一个刚在最上面加了鸡蛋。原来第三样是牛奶，现在成了面包。<bookmark mark='b'/>两个人都照做了，清单却对不上了。<bookmark mark='c'/>只是“第三”这个词，等听到的时候意思已经变了。",
+    # ------------------------------------------------------------------ the opening
+    "You press Pay. The little wheel turns, and turns. Then: connection lost.":
+        "你按下支付。小圆圈转啊转。然后：连接中断。<bookmark mark='a'/>付成功了吗？你完全不知道。<bookmark mark='b'/>再按一次，可能付两遍。关掉页面，也许根本没付。<bookmark mark='c'/>商店那边的计算机可能没听见你，也可能回答了却被切断。怎样才能让按两次也安全？",
+    # ------------------------------------------------------------------ the opening
+    "You're making pancakes, and the family is eating them. Between you there's a stack on a plate.":
+        "你在做煎饼，家里人在吃。你们中间的盘子上摞着几张。<bookmark mark='a'/>摞得高的时候，你可以慢慢来，做得漂亮些。<bookmark mark='b'/>只剩一张的时候，你就做小的、快的。<bookmark mark='c'/>空盘子就是灾难。那么，你是去猜他们吃得多快，还是只盯着盘子？",
+    # ------------------------------------------------------------------ the opening
+    "Two children, two chores: walk the dog, or wash the dishes.":
+        "两个孩子，两件家务：遛狗，或者洗碗。<bookmark mark='a'/>大的选了遛狗。洗碗就留给了小的，可他够不着水池。<bookmark mark='b'/>结果花了一整个晚上。要是换一换，半小时两件都做完了。<bookmark mark='c'/>每个选择单看都没问题。有成千上万的乘客和司机时，该一个一个地选吗？",
+    # ------------------------------------------------------------------ the opening
+    "You have a thousand questions for one person at an information desk. Ask them all at once, and you'll be shown the door.":
+        "你有一千个问题要问咨询台的一位工作人员。一口气全问出来，人家会请你出去。<bookmark mark='a'/>问一个，歇一下，这才礼貌。可那要花一整天。<bookmark mark='b'/>除非有几百个咨询台。在这里问一个，往前走，在那里问一个，过会儿再回来。<bookmark mark='c'/>这样就能又快又有礼貌。",
+    # ------------------------------------------------------------------ the opening
+    "You send a friend two messages. The first says: don't come. The second says: without the cake.":
+        "你给朋友发了两条消息。第一条写着：别来。第二条写着：要是没带蛋糕的话。<bookmark mark='a'/>朋友在两条之间进了隧道。整整半个小时，还以为聚会取消了。<bookmark mark='b'/>要是两条到的顺序反了，就完全看不懂了。<bookmark mark='c'/>所以每条消息都必须送到，只送一次，顺序不乱，哪怕对方当时关着机。",
+    # ------------------------------------------------------------------ the opening
+    "You come home to two weeks of post on the mat. The newest is on top: a pizza leaflet.":
+        "你离家两周回来，门垫上堆着一摞信。最新的在最上面：一张比萨广告。<bookmark mark='a'/>下面某处，压着你最好的朋友寄来的卡片。<bookmark mark='b'/>于是你开始整理，好的放前面。可你一边理，门缝里一边又掉进新的信，落在你刚排好的那摞上。<bookmark mark='c'/>什么该排在前面？又怎么记住自己看到哪儿了？",
+    # ------------------------------------------------------------------ the opening
+    "A school newsletter comes out. You could push a copy into every locker.":
+        "学校的简报出来了。你可以往每个储物柜里塞一份。<bookmark mark='a'/>也可以在门口贴一份，让大家自己走过去看。<bookmark mark='b'/>塞柜子现在更费事。贴公告栏不费事，可走廊每天早上都挤满了人。<bookmark mark='c'/>所以要看情况：人们多久写一次，又多久读一次？",
+    # ------------------------------------------------------------------ the opening
+    "A bicycle lock with three wheels has a thousand combinations. Add one wheel, and it's ten thousand.":
+        "一把有三个转轮的自行车锁有一千种组合。多一个转轮，就是一万种。<bookmark mark='a'/>如果每个转轮上有全部大小写字母和数字，六个转轮就有五百多亿种。<bookmark mark='b'/>所以一个名字可以很短，却仍然举世无双。<bookmark mark='c'/>可要是让成千上万的人各选各的，迟早会有两个人选到同一个。",
+    # ------------------------------------------------------------------ the opening
+    "How many replies are enough?":
+        "多少个回复才够？<bookmark mark='a'/>一共有N份副本。写入等其中W个，读取问R个。如果R加W大于N，这两组叫做法定人数，必有一个共同的副本，所以读取总能遇到最新的写入。三、二、二是 Dynamo 论文报告的常用设置。<bookmark mark='b'/>如果R和W都是一，它们可能互相错过。<bookmark mark='c'/>我们模拟了这种情况。刚写完就读，有百分之五十三的时候返回旧值。十毫秒以后，百分之十九。<bookmark mark='d'/>两组重叠时，绝不会。小的组换来速度，用旧答案来付账。",
+    # ------------------------------------------------------------------ the opening
+    "Choosing the rung is like steering: act, look, adjust.":
+        "选哪一档，就像掌舵：动一下，看一看，再调整。<bookmark mark='a'/>灰线是一条模拟连接的带宽。最直接的播放器从最近的下载猜速度，选低于它的最高一档。但猜测有噪声，猜错一次就会耗干缓冲。<bookmark mark='b'/>2014年，网飞的一个团队主张只看缓冲。低于一小段保留区时选最低档，越过缓冲垫就选最高档，中间走一条直线。这就是那个播放器，它的画质跟着缓冲走。<bookmark mark='c'/>一年后出现了第三种办法，叫模型预测控制。预测带宽，把每一档在接下来五段上试一遍，给画质打分，再扣掉卡顿和切换的罚分。走最好方案的第一步，然后重新规划。",
+    # ------------------------------------------------------------------ the opening
+    "One morning in June 2021, a single customer of a company called Fastly changed a setting, as it was allowed to.":
+        "2021年6月的一个早上，一家叫 Fastly 的公司有一位客户改了一项本来就允许改的设置。<bookmark mark='a'/>它唤醒了一个在软件里沉睡了几个星期的缺陷。<bookmark mark='b'/>将近一个小时里，报纸、商店，连英国政府自己的网站，都只显示一条错误。<bookmark mark='c'/>没有机器损坏。那么，真实的故障能教给我们什么图上看不到的东西？",
+    # ------------------------------------------------------------------ the opening
+    "Suppose you counted the words of a novel by hand, two words a second, with no breaks. A hundred thousand words would take you about fourteen hours.":
+        "假设你用手数一本小说的字，每秒两个词，中间不休息。十万个词大约要十四个小时。<bookmark mark='a'/>现在，每天有一百万本书送来。<bookmark mark='b'/>你得租多少台机器？<bookmark mark='c'/>数一本书又要花多少钱？先猜一猜。",
+    # ------------------------------------------------------------------ the opening
+    "At the end of a hospital bed hangs a chart, with the temperature every few hours. One line, one patient.":
+        "病床尾挂着一张记录表，每隔几小时记一次体温。一条线，一个病人。<bookmark mark='a'/>现在把脉搏也记上，每十秒一次。<bookmark mark='b'/>给一千个病人都记。再按病房、按护士、按机器分开。<bookmark mark='c'/>没人打算堆出一座数字的山。他们只是又加了一列，加了好几次。",
+    # ------------------------------------------------------------------ the opening
+    "Three people in a flower shop each keep a copy of the order book.":
+        "花店里有三个人，各保管一份订单簿。<bookmark mark='a'/>今天有一个人病了，一位顾客要订周六的玫瑰。你会因为第三本没法写，就把人打发走吗？<bookmark mark='b'/>当然不会。你写进两本，再给第三位留张字条。<bookmark mark='c'/>可是字条被看到之前，几本订单簿是不一致的。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends are on the phone, each with a copy of the same shopping list. One says: cross out number three.":
+        "两个朋友在通电话，手里各有一份同样的购物清单。一个说：划掉第三样。<bookmark mark='a'/>可另一个刚在最上面加了鸡蛋。原来第三样是牛奶，现在成了面包。<bookmark mark='b'/>两个人都照做了，清单却对不上了。<bookmark mark='c'/>谁也没有做错。只是“第三”这个词，等听到的时候意思已经变了。",
+    # ------------------------------------------------------------------ the opening
+    "You press Pay. The little wheel turns, and turns. Then: connection lost.":
+        "你按下支付。小圆圈转啊转。然后：连接中断。<bookmark mark='a'/>付成功了吗？你完全不知道。<bookmark mark='b'/>再按一次，可能付两遍。关掉页面，也许根本没付。<bookmark mark='c'/>商店那边的计算机可能没听见你，也可能回答了却被切断。怎样才能让按两次也安全？",
+    # ------------------------------------------------------------------ the opening
+    "You're making pancakes, and the family is eating them. Between you there's a stack on a plate.":
+        "你在做煎饼，家里人在吃。你们中间的盘子上摞着几张。<bookmark mark='a'/>摞得高的时候，你可以慢慢来，做得漂亮些。<bookmark mark='b'/>只剩一张的时候，你就做小的、快的。<bookmark mark='c'/>空盘子就是灾难。那么，你是去猜他们吃得多快，还是只盯着盘子？",
+    # ------------------------------------------------------------------ the opening
+    "Two children, two chores: walk the dog, or wash the dishes.":
+        "两个孩子，两件家务：遛狗，或者洗碗。<bookmark mark='a'/>大的选了遛狗，稍微好玩一点。洗碗就留给了小的，可他够不着水池。<bookmark mark='b'/>结果花了一整个晚上。要是换一换，半小时两件都做完了。<bookmark mark='c'/>每个选择单看都没问题。有成千上万的乘客和司机时，该一个一个地选吗？",
+    # ------------------------------------------------------------------ the opening
+    "You have a thousand questions for one person at an information desk. Ask them all at once, and you'll be shown the door.":
+        "你有一千个问题要问咨询台的一位工作人员。一口气全问出来，人家会请你出去。<bookmark mark='a'/>问一个，歇一下，这才礼貌。可那要花一整天。<bookmark mark='b'/>除非有几百个咨询台。在这里问一个，往前走，在那里问一个，过会儿再回来。<bookmark mark='c'/>这样就能又快又有礼貌。",
+    # ------------------------------------------------------------------ the opening
+    "You send a friend two messages. The first says: don't come. The second says: without the cake.":
+        "你给朋友发了两条消息。第一条写着：别来。第二条写着：要是没带蛋糕的话。<bookmark mark='a'/>朋友在两条之间进了隧道。整整半个小时，还以为聚会取消了。<bookmark mark='b'/>要是两条到的顺序反了，就完全看不懂了。<bookmark mark='c'/>所以每条消息都必须送到，只送一次，顺序不乱，哪怕对方当时关着机。",
+    # ------------------------------------------------------------------ the opening
+    "You come home to two weeks of post on the mat. The newest is on top: a pizza leaflet.":
+        "你离家两周回来，门垫上堆着一摞信。最新的在最上面：一张比萨广告。<bookmark mark='a'/>下面某处，压着你最好的朋友寄来的卡片。<bookmark mark='b'/>于是你开始整理，好的放前面。可你一边理，门缝里一边又掉进新的信，落在你刚排好的那摞上。<bookmark mark='c'/>什么该排在前面？又怎么记住自己看到哪儿了？",
+    # ------------------------------------------------------------------ the opening
+    "A school newsletter comes out. You could push a copy into every locker.":
+        "学校的简报出来了。你可以往每个储物柜里塞一份。<bookmark mark='a'/>也可以在门口贴一份，让大家自己走过去看。<bookmark mark='b'/>塞柜子现在更费事。贴公告栏不费事，可走廊每天早上都挤满了人。<bookmark mark='c'/>所以要看情况：人们多久写一次，又多久读一次？",
+    # ------------------------------------------------------------------ the opening
+    "A bicycle lock with three wheels has a thousand combinations. Add one wheel, and it's ten thousand.":
+        "一把有三个转轮的自行车锁有一千种组合。多一个转轮，就是一万种。<bookmark mark='a'/>如果每个转轮上有全部大小写字母和数字，六个转轮就有五百多亿种。<bookmark mark='b'/>所以一个名字可以很短，却仍然举世无双。<bookmark mark='c'/>可要是让成千上万的人各选各的，迟早会有两个人选到同一个。",
+    # ------------------------------------------------------------------ the opening
+    "One morning in June 2021, a single customer of a company called Fastly changed a setting, as it was allowed to.":
+        "2021年6月的一个早上，一家叫 Fastly 的公司有一位客户改了一项本来就允许改的设置。<bookmark mark='a'/>它唤醒了一个在软件里沉睡了几个星期的缺陷。<bookmark mark='b'/>将近一个小时里，报纸、商店，连英国政府自己的网站，都只显示一条错误。<bookmark mark='c'/>没有机器损坏。那么，真实的故障能教给我们什么图上看不到的东西？",
+    # ------------------------------------------------------------------ the opening
+    "Suppose you counted the words of a novel by hand, two words a second, with no breaks. A hundred thousand words would take you about fourteen hours.":
+        "假设你用手数一本小说的字，每秒两个词，中间不休息。十万个词大约要十四个小时。<bookmark mark='a'/>现在，每天有一百万本书送来。<bookmark mark='b'/>你得租多少台机器？<bookmark mark='c'/>数一本书又要花多少钱？先猜一猜。",
+    # ------------------------------------------------------------------ the opening
+    "At the end of a hospital bed hangs a chart, with the temperature every few hours. One line, one patient.":
+        "病床尾挂着一张记录表，每隔几小时记一次体温。一条线，一个病人。<bookmark mark='a'/>现在把脉搏也记上，每十秒一次。<bookmark mark='b'/>给一千个病人都记。再按病房、按护士、按机器分开。<bookmark mark='c'/>没人打算堆出一座数字的山。他们只是又加了一列，加了好几次。",
+    # ------------------------------------------------------------------ the opening
+    "Three people in a flower shop each keep a copy of the order book.":
+        "花店里有三个人，各保管一份订单簿。<bookmark mark='a'/>今天有一个人病了，一位顾客要订周六的玫瑰。你会因为第三本没法写，就把人打发走吗？<bookmark mark='b'/>当然不会。你写进两本，再给第三位留张字条。<bookmark mark='c'/>可是字条被看到之前，几本订单簿是不一致的。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends are on the phone, each with a copy of the same shopping list. One says: cross out number three.":
+        "两个朋友在通电话，手里各有一份同样的购物清单。一个说：划掉第三样。<bookmark mark='a'/>可另一个刚在最上面加了鸡蛋。原来第三样是牛奶，现在成了面包。<bookmark mark='b'/>两个人都照做了，清单却对不上了。<bookmark mark='c'/>谁也没有做错。只是“第三”这个词，等听到的时候意思已经变了。",
+    # ------------------------------------------------------------------ the opening
+    "You press Pay. The little wheel turns, and turns. Then: connection lost.":
+        "你按下支付。小圆圈转啊转。然后：连接中断。<bookmark mark='a'/>付成功了吗？你完全不知道。<bookmark mark='b'/>再按一次，可能付两遍。关掉页面，也许根本没付。<bookmark mark='c'/>商店那边的计算机可能没听见你，也可能回答了却被切断。怎样才能让按两次也安全？",
+    # ------------------------------------------------------------------ the opening
+    "You're making pancakes, and the family is eating them. Between you there's a stack on a plate.":
+        "你在做煎饼，家里人在吃。你们中间的盘子上摞着几张。<bookmark mark='a'/>摞得高的时候，你可以慢慢来，做得漂亮些。<bookmark mark='b'/>只剩一张的时候，你就做小的、快的。<bookmark mark='c'/>空盘子就是灾难。那么，你是去猜他们吃得多快，还是只盯着盘子？",
+    # ------------------------------------------------------------------ the opening
+    "Two children, two chores: walk the dog, or wash the dishes.":
+        "两个孩子，两件家务：遛狗，或者洗碗。<bookmark mark='a'/>大的选了遛狗，稍微好玩一点。洗碗就留给了小的，可他够不着水池。<bookmark mark='b'/>结果花了一整个晚上。要是换一换，半小时两件都做完了。<bookmark mark='c'/>每个选择单看都没问题。有成千上万的乘客和司机时，该一个一个地选吗？",
+    # ------------------------------------------------------------------ the opening
+    "You have a thousand questions for one person at an information desk. Ask them all at once, and you'll be shown the door.":
+        "你有一千个问题要问咨询台的一位工作人员。一口气全问出来，人家会请你出去。<bookmark mark='a'/>问一个，歇一下，这才礼貌。可那要花一整天。<bookmark mark='b'/>除非有几百个咨询台。在这里问一个，往前走，在那里问一个，过会儿再回来。<bookmark mark='c'/>这样就能又快又有礼貌。",
+    # ------------------------------------------------------------------ the opening
+    "You send a friend two messages. The first says: don't come. The second says: without the cake.":
+        "你给朋友发了两条消息。第一条写着：别来。第二条写着：要是没带蛋糕的话。<bookmark mark='a'/>朋友在两条之间进了隧道。整整半个小时，还以为聚会取消了。<bookmark mark='b'/>要是两条到的顺序反了，就完全看不懂了。<bookmark mark='c'/>所以每条消息都必须送到，只送一次，顺序不乱，哪怕对方当时关着机。",
+    # ------------------------------------------------------------------ the opening
+    "You come home to two weeks of post on the mat. The newest is on top: a pizza leaflet.":
+        "你离家两周回来，门垫上堆着一摞信。最新的在最上面：一张比萨广告。<bookmark mark='a'/>下面某处，压着你最好的朋友寄来的卡片。<bookmark mark='b'/>于是你开始整理，好的放前面。可你一边理，门缝里一边又掉进新的信，落在你刚排好的那摞上。<bookmark mark='c'/>什么该排在前面？又怎么记住自己看到哪儿了？",
+    # ------------------------------------------------------------------ the opening
+    "A school newsletter comes out. You could push a copy into every locker.":
+        "学校的简报出来了。你可以往每个储物柜里塞一份。<bookmark mark='a'/>也可以在门口贴一份，让大家自己走过去看。<bookmark mark='b'/>塞柜子现在更费事。贴公告栏不费事，可走廊每天早上都挤满了人。<bookmark mark='c'/>所以要看情况：人们多久写一次，又多久读一次？",
+    # ------------------------------------------------------------------ the opening
+    "A bicycle lock with three wheels has a thousand combinations. Add one wheel, and it's ten thousand.":
+        "一把有三个转轮的自行车锁有一千种组合。多一个转轮，就是一万种。<bookmark mark='a'/>如果每个转轮上有全部大小写字母和数字，六个转轮就有五百多亿种。<bookmark mark='b'/>所以一个名字可以很短，却仍然举世无双。<bookmark mark='c'/>可要是让成千上万的人各选各的，迟早会有两个人选到同一个。",
+    # ------------------------------------------------------------------ the opening
+    "And the crawler mustn't fetch a page twice.":
+        "爬虫还不能把一页抓两次。<bookmark mark='a'/>它用布隆过滤器记住见过的地址。每个地址通过哈希选定几个位，把它们置上。<bookmark mark='b'/>如果新地址的所有位都已经置上，就报告为见过，有时这是错的。这三个位是另外两个地址置上的。<bookmark mark='c'/>我们量了自己的。二十万个地址，每个9.6位、七个哈希，误报率是1.005%，公式给出的是0.997%。<bookmark mark='d'/>十亿个地址要1.2GB。一次误报的代价是有一页永远没抓到，但绝不会有东西抓两次。<bookmark mark='e'/>可不同的地址常常显示同样的文字。一种叫 SimHash 的方法让相似的网页得到只差几位的指纹。2007年谷歌报告说，64位指纹、最多差三位，在八十亿个网页上都管用。",
+    # ------------------------------------------------------------------ the opening
+    "One morning in June 2021, a single customer of a company called Fastly changed a setting, as it was allowed to.":
+        "2021年6月的一个早上，一家叫 Fastly 的公司有一位客户改了一项本来就允许改的设置。<bookmark mark='a'/>它唤醒了一个在软件里沉睡了几个星期的缺陷。<bookmark mark='b'/>将近一个小时里，报纸、商店，连英国政府自己的网站，都只显示一条错误。<bookmark mark='c'/>没有机器损坏。那么，真实的故障能教给我们什么图上看不到的东西？",
+    # ------------------------------------------------------------------ the opening
+    "Suppose you counted the words of a novel by hand, two words a second, with no breaks. A hundred thousand words would take you about fourteen hours.":
+        "假设你用手数一本小说的字，每秒两个词，中间不休息。十万个词大约要十四个小时。<bookmark mark='a'/>现在，每天有一百万本书送来。<bookmark mark='b'/>你得租多少台机器？<bookmark mark='c'/>数一本书又要花多少钱？先猜一猜。",
+    # ------------------------------------------------------------------ the opening
+    "At the end of a hospital bed hangs a chart, with the temperature every few hours. One line, one patient.":
+        "病床尾挂着一张记录表，每隔几小时记一次体温。一条线，一个病人。<bookmark mark='a'/>现在把脉搏也记上，每十秒一次。<bookmark mark='b'/>给一千个病人都记。再按病房、按护士、按机器分开。<bookmark mark='c'/>没人打算堆出一座数字的山。他们只是又加了一列，加了好几次。",
+    # ------------------------------------------------------------------ the opening
+    "Three people in a flower shop each keep a copy of the order book.":
+        "花店里有三个人，各保管一份订单簿。<bookmark mark='a'/>今天有一个人病了，一位顾客要订周六的玫瑰。你会因为第三本没法写，就把人打发走吗？<bookmark mark='b'/>当然不会。你写进两本，再给第三位留张字条。<bookmark mark='c'/>可是字条被看到之前，几本订单簿是不一致的。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends are on the phone, each with a copy of the same shopping list. One says: cross out number three.":
+        "两个朋友在通电话，手里各有一份同样的购物清单。一个说：划掉第三样。<bookmark mark='a'/>可另一个刚在最上面加了鸡蛋。原来第三样是牛奶，现在成了面包。<bookmark mark='b'/>两个人都照做了，清单却对不上了。<bookmark mark='c'/>谁也没有做错。只是“第三”这个词，等听到的时候意思已经变了。",
+    # ------------------------------------------------------------------ the opening
+    "You press Pay. The little wheel turns, and turns. Then: connection lost.":
+        "你按下支付。小圆圈转啊转。然后：连接中断。<bookmark mark='a'/>付成功了吗？你完全不知道。<bookmark mark='b'/>再按一次，可能付两遍。关掉页面，也许根本没付。<bookmark mark='c'/>商店那边的计算机可能没听见你，也可能回答了却被切断。怎样才能让按两次也安全？",
+    # ------------------------------------------------------------------ the opening
+    "You're making pancakes, and the family is eating them. Between you there's a stack on a plate.":
+        "你在做煎饼，家里人在吃。你们中间的盘子上摞着几张。<bookmark mark='a'/>摞得高的时候，你可以慢慢来，做得漂亮些。<bookmark mark='b'/>只剩一张的时候，你就做小的、快的。<bookmark mark='c'/>空盘子就是灾难。那么，你是去猜他们吃得多快，还是只盯着盘子？",
+    # ------------------------------------------------------------------ the opening
+    "Two children, two chores: walk the dog, or wash the dishes.":
+        "两个孩子，两件家务：遛狗，或者洗碗。<bookmark mark='a'/>大的选了遛狗，稍微好玩一点。洗碗就留给了小的，可他够不着水池。<bookmark mark='b'/>结果花了一整个晚上。要是换一换，半小时两件都做完了。<bookmark mark='c'/>每个选择单看都没问题。有成千上万的乘客和司机时，该一个一个地选吗？",
+    # ------------------------------------------------------------------ the opening
+    "You have a thousand questions for one person at an information desk. Ask them all at once, and you'll be shown the door.":
+        "你有一千个问题要问咨询台的一位工作人员。一口气全问出来，人家会请你出去。<bookmark mark='a'/>问一个，歇一下，这才礼貌。可那要花一整天。<bookmark mark='b'/>除非有几百个咨询台。在这里问一个，往前走，在那里问一个，过会儿再回来。<bookmark mark='c'/>这样就能又快又有礼貌。",
+    # ------------------------------------------------------------------ the opening
+    "You send a friend two messages. The first says: don't come. The second says: without the cake.":
+        "你给朋友发了两条消息。第一条写着：别来。第二条写着：要是没带蛋糕的话。<bookmark mark='a'/>朋友在两条之间进了隧道。整整半个小时，还以为聚会取消了。<bookmark mark='b'/>要是两条到的顺序反了，就完全看不懂了。<bookmark mark='c'/>所以每条消息都必须送到，只送一次，顺序不乱，哪怕对方当时关着机。",
+    # ------------------------------------------------------------------ the opening
+    "You come home to two weeks of post on the mat. The newest is on top: a pizza leaflet.":
+        "你离家两周回来，门垫上堆着一摞信。最新的在最上面：一张比萨广告。<bookmark mark='a'/>下面某处，压着你最好的朋友寄来的卡片。<bookmark mark='b'/>于是你开始整理，好的放前面。可你一边理，门缝里一边又掉进新的信，落在你刚排好的那摞上。<bookmark mark='c'/>什么该排在前面？又怎么记住自己看到哪儿了？",
+    # ------------------------------------------------------------------ the opening
+    "A school newsletter comes out. You could push a copy into every locker.":
+        "学校的简报出来了。你可以往每个储物柜里塞一份。<bookmark mark='a'/>也可以在门口贴一份，让大家自己走过去看。<bookmark mark='b'/>塞柜子现在更费事。贴公告栏不费事，可走廊每天早上都挤满了人。<bookmark mark='c'/>所以要看情况：人们多久写一次，又多久读一次？",
+    # ------------------------------------------------------------------ the opening
+    "A bicycle lock with three wheels has a thousand combinations. Add one wheel, and it's ten thousand.":
+        "一把有三个转轮的自行车锁有一千种组合。多一个转轮，就是一万种。<bookmark mark='a'/>如果每个转轮上有全部大小写字母和数字，六个转轮就有五百多亿种。<bookmark mark='b'/>所以一个名字可以很短，却仍然举世无双。<bookmark mark='c'/>可要是让成千上万的人各选各的，迟早会有两个人选到同一个。",
+    # ------------------------------------------------------------------ the opening
+    "Engineers study outages the way others study air crashes.":
+        "工程师研究故障，就像别人研究空难。<bookmark mark='a'/>2014年，一个团队拆解了五个常用分布式系统的故障。大多数灾难性的故障，起因是一个本不致命的错误没处理好，而处理它的代码往往从没被测试跑过。<bookmark mark='b'/>谷歌的可靠性工程师估计，大约七成的故障来自对运行中系统的改动：新代码、新配置、搬数据。<bookmark mark='c'/>另一个团队读了几百份公开报告。升级、配置、过载和连锁故障一再出现。单纯的硬件损坏很少是唯一的原因。<bookmark mark='d'/>我们画设计图，想的是一切正常的日子。而故障藏在出错的路径里，藏在改动里，藏在积木之间的接缝里。",
+    # ------------------------------------------------------------------ the opening
+    "Now the napkin. <bookmark mark='a'/> Take those nineteen point two million series, and sample each every ten seconds. That's about two million samples a second, a hundred and sixty-six billion a day. <bookmark mark='b'/> At eight bytes for the time and eight for the value, it's over two and a half terabytes a day. <bookmark mark='c'/> In 2015 Facebook described Gorilla, which squeezed each sample into one point three seven bytes on average. <bookmark mark='d'/> Samples arrive at a steady beat, so store how the gap changed. That's usually zero, and takes one bit. <bookmark mark='e'/> Values change slowly, so compare each with the one before, bit by bit. Again it's usually zero. Our day comes down to about two hundred and twenty-seven gigabytes.":
+        "来算餐巾纸。<bookmark mark='a'/>取那1920万个序列，每十秒采样一次。也就是每秒大约两百万个样本，一天1660亿个。<bookmark mark='b'/>时间八个字节，值八个字节，一天就超过2.5TB。<bookmark mark='c'/>2015年，脸书介绍了 Gorilla，它把每个样本平均压到1.37个字节。<bookmark mark='d'/>样本的节拍很稳，所以只存间隔变了多少。通常是零，只占一位。<bookmark mark='e'/>数值变得很慢，所以把每个值和前一个逐位比较。通常又是零。我们的一天就降到了大约227GB。",
+    # ------------------------------------------------------------------ the opening
+    "Because any node can take a write, two people can change one cart while the network is split.":
+        "因为任何节点都能接受写入，网络断开时，两个人可能同时改同一辆购物车。<bookmark mark='a'/>所以每个版本都带着一小组计数器，写过它的每个节点一个。这叫版本向量。<bookmark mark='b'/>这里有两个版本，都从第二版长出来，但经过不同的节点，谁也没见过谁。<bookmark mark='c'/>读取时两个都返回，购物车把它们合在一起。论文承认，你删掉的东西可能又回来。<bookmark mark='d'/>两组的大小是一个旋钮。一头是快、永远可写，但有时过时。另一头是新鲜，但慢。<bookmark mark='e'/>Dynamo 选择了永远可写。支付账本就不能这样。",
+    # ------------------------------------------------------------------ the opening
+    "How many replies are enough?":
+        "多少个回复才够？<bookmark mark='a'/>一共有N份副本。写入等其中W个，读取问R个。如果R加W大于N，两组必有一个共同的副本，所以读取总能遇到最新的写入。三、二、二是 Dynamo 论文报告的常用设置。<bookmark mark='b'/>如果R和W都是一，它们可能互相错过。<bookmark mark='c'/>我们模拟了这种情况。刚写完就读，有百分之五十三的时候返回旧值。十毫秒以后，百分之十九。<bookmark mark='d'/>两组重叠时，绝不会。小的组换来速度，用旧答案来付账。",
+    # ------------------------------------------------------------------ the opening
+    "One answer is to repair an edit before applying it. That's operational transformation, from 1989.":
+        "一种答案是，应用之前先修正这次编辑。这就是1989年的操作变换。<bookmark mark='a'/>A收到B在第十一位的插入，而自己刚在第一位插了东西。那在文本里更靠前，所以B的位置右移到十二。<bookmark mark='b'/>现在两份一致了。<bookmark mark='c'/>规则很少。你前面有插入，就把你往右推；你前面有删除，就把你往左拉；平局由固定的先后次序决定。<bookmark mark='d'/>五千对随机编辑，每次都收敛。照原样应用，一百次里只有大约六次。<bookmark mark='e'/>后来发现，人一多，最初的算法会走散。所以1995年的 Jupiter，以及后来的谷歌文档，让每次编辑都经过一台服务器，由它定下唯一的顺序。",
+    # ------------------------------------------------------------------ the opening
+    "We ran all three on five synthetic ten-minute traces.":
+        "我们在五条合成的十分钟轨迹上跑了三种播放器。<bookmark mark='a'/>平均画质：看速率的2.33兆比特每秒，看缓冲的2.66，做预测的2.79。<bookmark mark='b'/>卡顿：看缓冲的一次也没卡。看速率的卡了大约三秒，我们做预测的那个大约五秒。它相信预报，留的储备少，所以突然的下跌逮住了它。它的发明者用更好的预测器，结果是它领先。<bookmark mark='c'/>三者切换画质都在五十到六十五次之间。<bookmark mark='d'/>哪样最要紧？2011年的一项研究发现，在它测量的各项里，卡顿的时间最让观众扫兴。画质和卡顿之间怎么权衡，要由做产品的人来决定。",
+    # ------------------------------------------------------------------ the opening
+    "Choosing the rung is like steering: act, look, adjust.":
+        "选哪一档，就像掌舵：动一下，看一看，再调整。<bookmark mark='a'/>灰线是一条模拟连接的带宽。最直接的播放器从最近的下载猜速度，选低于它的最高一档。但猜测有噪声，猜错一次就会耗干缓冲。<bookmark mark='b'/>2014年，网飞的一个团队主张只看缓冲。快空时选最低档，足够满时选最高档，中间走一条直线。这就是那个播放器，它的画质跟着缓冲走。<bookmark mark='c'/>一年后出现了第三种办法，叫模型预测控制。预测带宽，把每一档在接下来五段上试一遍，给画质打分，再扣掉卡顿和切换的罚分。走最好方案的第一步，然后重新规划。",
+    # ------------------------------------------------------------------ the opening
+    "To choose a driver you need driving times, thousands of them a second.":
+        "要选司机，就需要知道车程，每秒几千个。<bookmark mark='a'/>诀窍是事先把地图准备好。去掉最不重要的路口。如果它两个邻居之间的最短路经过它，就补一条同样长的捷径。<bookmark mark='b'/>按重要性依次对每个路口这么做。这叫收缩层次结构。<bookmark mark='c'/>现在从两头搜索，每一头都只往更重要的路上爬，两边在接近顶端的地方相遇。这样的搜索只查看普通搜索的一小部分路口。",
+    # ------------------------------------------------------------------ the opening
+    "Now, which driver takes which rider?":
+        "那么，哪个司机接哪位乘客？<bookmark mark='a'/>显而易见的规则是贪心：每来一个请求，就给它最近的空车。这里乘客A先到，拿走了B附近唯一的司机。于是B只能等远的那个。<bookmark mark='b'/>等两个请求都来了，一起匹配，总距离就更小。这叫指派问题，可以精确求解。<bookmark mark='c'/>我们模拟了一座十公里的城市，六十位乘客、七十位司机，跑了两百次。贪心的平均接驾距离是1.17公里。分批匹配是0.96。<bookmark mark='d'/>每轮里最糟的一次降得更多，从4.8降到3.0，因为贪心的最后几位只能捡剩下的。代价是等几秒钟来凑一批。",
+    # ------------------------------------------------------------------ the opening
+    "And the crawler mustn't fetch a page twice.":
+        "爬虫还不能把一页抓两次。<bookmark mark='a'/>它用布隆过滤器记住见过的地址。每个地址通过哈希选定几个位，把它们置上。<bookmark mark='b'/>如果新地址的所有位都已经置上，就报告为见过，有时这是错的。这三个位是另外两个地址置上的。<bookmark mark='c'/>我们量了自己的。二十万个地址，每个9.6位、七个哈希，误报率是1.005%，公式给出的是0.997%。<bookmark mark='d'/>十亿个地址要1.2GB。一次误报的代价是有一页永远没抓到，但绝不会有东西抓两次。<bookmark mark='e'/>可不同的地址常常显示同样的文字。一种叫 SimHash 的方法让相似的网页得到只差几位的指纹。2007年谷歌报告说，64位指纹、最多差三位，在八十亿个网页上都管用。",
+    # ------------------------------------------------------------------ the opening
+    "The list of pages still to fetch is called the frontier, and it's the heart of a crawler. This design comes from Mercator.":
+        "还没抓取的网页清单叫做边界队列，它是爬虫的心脏。这个设计来自 Mercator。<bookmark mark='a'/>新地址先按优先级进入几条队列：网页有多重要，或者多久变一次。<bookmark mark='b'/>在它们后面，每个网站有自己的一条队列。<bookmark mark='c'/>一个堆记着每个网站最早什么时候可以再问。取出时间到了的那个网站，抓它队列里的第一页，再带上新的时间放回去。<bookmark mark='d'/>这个新时间就是礼貌规则。这里是每秒一次请求。很多爬虫等的时间是上次抓取耗时的好几倍，这样吃力的服务器就被问得少一些。",
+    # ------------------------------------------------------------------ the opening
+    "A search engine wants a billion pages a month, politely, and never the same page twice.":
+        "搜索引擎每个月想要十亿个网页，要有礼貌，而且同一页绝不取两次。<bookmark mark='a'/>也就是每秒大约386页。<bookmark mark='b'/>如果每页要半秒，同时在路上的大约有193页。每页一百KB，一台机器就扛得住。<bookmark mark='c'/>难的是礼貌。有礼貌的爬虫对任何一个网站每秒最多要一页，所以它必须同时让至少386个网站忙着。它还得记住见过的每个地址：十亿个。",
+    # ------------------------------------------------------------------ the opening
+    "Two last pieces. <bookmark mark='a'/> A group message is stored once, and pushed to every member. Very large groups pull instead. <bookmark mark='b'/> With end-to-end encryption, the server carries only scrambled text. In Signal's double ratchet, published in 2016, each message has its own key, made from the last one and deleted after use. So a stolen phone can't unlock old messages that are already gone. <bookmark mark='c'/> Each reply also mixes in something fresh from both sides, which locks a thief out of the new ones. <bookmark mark='d'/> In WhatsApp's groups, each member hands out a sender key once, so a message is encrypted only once. <bookmark mark='e'/> The price is that the server can't search or filter, and every extra device is another reader to encrypt for.":
+        "最后两块。<bookmark mark='a'/>群消息只存一份，推给每个成员。特别大的群则改为拉取。<bookmark mark='b'/>有了端到端加密，服务器传递的只是打乱的文字。2016年公布的 Signal 双棘轮里，每条消息都有自己的密钥，由上一个推出来，用完就删。所以偷到手机的人打不开已经消失的旧消息。<bookmark mark='c'/>每次回复还会混进双方新产生的东西，把小偷挡在新消息外面。<bookmark mark='d'/>在 WhatsApp 的群里，每个成员把发送密钥分发一次，所以一条消息只加密一次。<bookmark mark='e'/>代价是服务器不能搜索也不能过滤，而且每多一台设备，就多一个要为它加密的读者。",
+    # ------------------------------------------------------------------ the opening
+    "The hard part is order. <bookmark mark='a'/> Ben asks, dinner at eight? Ana reads it, and answers yes. <bookmark mark='b'/> But her phone's clock is three seconds slow, so her answer is stamped earlier than his question. <bookmark mark='c'/> Sort by the phones' clocks, and the answer comes first. Servers' clocks differ too. <bookmark mark='d'/> The fix is to number the messages instead. Each conversation has one owner, which gives every message the next number as it arrives. Ana answered after seeing forty-one, so hers gets a larger one. This keeps order within one conversation, which is all a reader sees. And if the phone sends a message twice, it carries the same name both times, and keeps its number.":
+        "难的是顺序。<bookmark mark='a'/>本问：八点吃晚饭？安娜读到了，回答：好。<bookmark mark='b'/>可她手机的时钟慢了三秒，所以她的回答盖上的时间比他的问题还早。<bookmark mark='c'/>按手机的时钟排序，回答就跑到了前面。服务器的时钟也各不相同。<bookmark mark='d'/>办法是改成给消息编号。每个会话有一个主人，消息一到，就给它下一个号。安娜是看到41号之后回答的，所以她的号更大。顺序只在一个会话内保证，而读者看到的也只有这些。如果手机把一条消息发了两遍，两遍带的是同一个名字，号码也不变。",
+    # ------------------------------------------------------------------ the opening
+    "One more thing can go wrong.":
+        "还有一件事会出错。<bookmark mark='a'/>你发了帖。它先到领导者，副本过一会儿才跟上。<bookmark mark='b'/>你马上打开时间线，碰巧读到一个还没跟上的副本。你的帖子不在，于是你又发了一遍。<bookmark mark='c'/>有三种办法。写完后的一分钟内，只从领导者读。或者记住你写的时候日志到了哪里，只从已经到达那里的副本读。或者让应用自己把你的帖子显示给你。<bookmark mark='d'/>只有你需要这个保证。别人晚一秒看到你的帖子也没关系，信息流就还是便宜的。",
+    # ------------------------------------------------------------------ the opening
+    "The newest post is rarely the one you most want.":
+        "最新的帖子很少是你最想看的。<bookmark mark='a'/>这里有六条，最新的在前，数字是编的。<bookmark mark='b'/>2010年，脸书介绍了一种叫 EdgeRank 的分数。它把三样东西相乘：你和作者有多亲近，这是哪种帖子，它有多新。<bookmark mark='c'/>照它排序，一切都变了。最新的不再排第一，好朋友十六小时前的照片胜过陌生人一小时前的。<bookmark mark='d'/>如今这个分数不再靠人手工定，而是学出来的。模型预测你会对每条帖子做什么。便宜的模型挑出候选，昂贵的模型把它们排好序。",
+    # ------------------------------------------------------------------ the opening
+    "The design is made of blocks we know.":
+        "这个设计由我们认识的积木搭成。<bookmark mark='a'/>一次点击先到负载均衡器，它把请求分给一批相同的应用服务器。后面是一个缓存，和一个把短码变成地址的键值存储。<bookmark mark='b'/>跟着一次读取走。应用服务器问缓存，热门短码几乎总在里面，然后用重定向来回答。点击的记录进入日志，由一个作业统计每个链接的点击数。<bookmark mark='c'/>写入少得多。应用服务器事先领到一段一百万个号码。它取下一个，存好短码和地址，返回短码。",
+    # ------------------------------------------------------------------ the opening
+    "One morning in June 2021, a single customer of a company called Fastly changed a setting. It was a perfectly good setting.":
+        "2021年6月的一个早上，一家叫 Fastly 的公司有一位客户改了一项设置。这项设置完全合法。<bookmark mark='a'/>可它唤醒了一个在软件里沉睡了几个星期的缺陷。<bookmark mark='b'/>将近一个小时里，报纸、商店，连英国政府自己的网站，都只显示一条错误。<bookmark mark='c'/>没有机器损坏。设计也很好。那么，真实的故障能教给我们什么图上看不到的东西？",
+    # ------------------------------------------------------------------ the opening
+    "Suppose you counted the words of a novel by hand, two words a second, with no breaks. A hundred thousand words would take you about fourteen hours.":
+        "假设你用手数一本小说的字，每秒两个词，中间不休息。十万个词大约要十四个小时。<bookmark mark='a'/>现在，每天有一百万本书送来。<bookmark mark='b'/>你得租多少台机器？读者要等多久才有答案？<bookmark mark='c'/>数一本书又要花多少钱？先猜一猜，我们再来算。",
+    # ------------------------------------------------------------------ the opening
+    "At the end of a hospital bed hangs a chart. Somebody writes down the temperature every few hours. One line, one patient, no trouble.":
+        "病床尾挂着一张记录表。每隔几小时，有人记一次体温。一条线，一个病人，毫不费事。<bookmark mark='a'/>现在把脉搏也记上，每十秒一次。<bookmark mark='b'/>给一千个病人都记。再按病房、按护士、按机器分开。<bookmark mark='c'/>没人打算堆出一座数字的山。他们只是又加了一列，加了好几次。",
+    # ------------------------------------------------------------------ the opening
+    "Three people in a flower shop each keep a copy of the order book, in case one is lost.":
+        "花店里有三个人，各保管一份订单簿，以防哪本丢了。<bookmark mark='a'/>今天有一个人病了。一位顾客进来，要订周六的玫瑰。你会因为第三本没法写，就把人打发走吗？<bookmark mark='b'/>当然不会。你写进两本，再给第三位留张字条。<bookmark mark='c'/>这很合理，也有代价：字条被看到之前，几本订单簿是不一致的。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends are on the phone, each with a copy of the same shopping list. One says: cross out number three.":
+        "两个朋友在通电话，手里各有一份同样的购物清单。一个说：划掉第三样。<bookmark mark='a'/>可另一个刚在最上面加了鸡蛋。原来第三样是牛奶，现在成了面包。<bookmark mark='b'/>两个人都照做了，清单却对不上了。<bookmark mark='c'/>谁也没有做错。只是“第三”这个词，等听到的时候意思已经变了。",
+    # ------------------------------------------------------------------ the opening
+    "You press Pay. The little wheel turns, and turns. Then: connection lost.":
+        "你按下支付。小圆圈转啊转。然后：连接中断。<bookmark mark='a'/>付成功了吗？你完全不知道。<bookmark mark='b'/>再按一次，可能付两遍。关掉页面，也许根本没付。<bookmark mark='c'/>商店那边的计算机也说不清。它可能没听见你，也可能回答了却被切断。怎样才能让按两次也安全？",
+    # ------------------------------------------------------------------ the opening
+    "You're making pancakes, and the family eats them as fast as they come. There's a stack on the plate between you.":
+        "你在做煎饼，家里人吃得和你做得一样快。你们中间的盘子上摞着几张。<bookmark mark='a'/>摞得高的时候，你可以慢慢来，做得漂亮些。<bookmark mark='b'/>只剩一张的时候，你就做小的、快的。<bookmark mark='c'/>盘子一旦空了，谁都会注意到。做饭的人不必知道大家有多饿，看看盘子就够了。",
+    # ------------------------------------------------------------------ the opening
+    "Two children, two chores: walk the dog, or wash the dishes.":
+        "两个孩子，两件家务：遛狗，或者洗碗。<bookmark mark='a'/>大的马上选了遛狗，因为稍微好玩一点。洗碗就留给了小的，可他够不着水池。<bookmark mark='b'/>结果花了一整个晚上。要是换一换，半小时两件都做完了。<bookmark mark='c'/>每个选择做的时候看着都没问题。放在一起才糟糕。叫车服务每分钟要做几千次这样的选择。",
+    # ------------------------------------------------------------------ the opening
+    "You have a thousand questions for one person at an information desk. Ask them all at once and you'll be shown the door.":
+        "你有一千个问题要问咨询台的一位工作人员。一口气全问出来，人家会请你出去。<bookmark mark='a'/>礼貌的做法是问一个，歇一下，再问下一个。那要花一整天。<bookmark mark='b'/>除非楼里有几百个咨询台。那你在这里问一个，往前走，在那里问一个，等第一位歇过了再回来。<bookmark mark='c'/>这样就能又快又有礼貌。",
+    # ------------------------------------------------------------------ the opening
+    "You send a friend two messages. The first says: don't come. The second says: without the cake.":
+        "你给朋友发了两条消息。第一条写着：别来。第二条写着：要是没带蛋糕的话。<bookmark mark='a'/>朋友在两条之间进了隧道。整整半个小时，还以为聚会取消了。<bookmark mark='b'/>要是两条到的顺序反了，就完全看不懂了。<bookmark mark='c'/>所以聊天服务必须把每条消息送到，只送一次，而且顺序不乱，哪怕你发的时候对方关着机。",
+    # ------------------------------------------------------------------ the opening
+    "You come home after two weeks away, and there's a pile of post on the mat. The newest is on top: a pizza leaflet.":
+        "你离家两周回来，门垫上堆着一摞信。最新的在最上面：一张比萨广告。<bookmark mark='a'/>下面某处，压着你最好的朋友寄来的卡片。<bookmark mark='b'/>于是你开始整理，好的放前面。可你一边理，门缝里一边又掉进新的信，落在你刚排好的那摞上。<bookmark mark='c'/>什么该排在前面？又怎么记住自己看到哪儿了？",
+    # ------------------------------------------------------------------ the opening
+    "A school newsletter comes out. You could push a copy into every locker.":
+        "学校的简报出来了。你可以往每个储物柜里塞一份。<bookmark mark='a'/>也可以在门口贴一份，让大家自己走过去看。<bookmark mark='b'/>塞柜子今天更费事，但读起来快。贴公告栏一点不费事，可走廊每天早上都挤满了人。<bookmark mark='c'/>哪个更好，取决于两个数：人们多久写一次，又多久读一次。",
+    # ------------------------------------------------------------------ the opening
+    "A bicycle lock with three wheels has a thousand combinations. Add one wheel, and it's ten thousand.":
+        "一把有三个转轮的自行车锁有一千种组合。多一个转轮，就是一万种。<bookmark mark='a'/>如果每个转轮上有全部大小写字母和数字，六个转轮就有五百多亿种。<bookmark mark='b'/>所以一个名字可以很短，却仍然举世无双。<bookmark mark='c'/>麻烦在于成千上万的人各选各的。迟早会有两个人选到同一个。",
+    # ------------------------------------------------------------------ the opening
     "Someone with a hundred million followers posts one photo.":
         "一个有一亿粉丝的人发了一张照片。<bookmark mark='a'/>你可以马上把它复制到一亿个动态里。为一张照片，这活儿可不少。<bookmark mark='b'/>或者什么都不做，等每个人打开应用时再去找。那样每个人都得等。<bookmark mark='c'/>你会选哪个？这样的问题藏在你每天用的应用背后：短链接、打车、视频、绝不能丢的消息。<bookmark mark='d'/>每一个看起来都简单，每一个都有一处真正难的地方。这部片子要把那个地方找出来，一共八次。",
     # ------------------------------------------------------------------ s01_hook
@@ -216,11 +471,7 @@ ZH = {
         "2014年主张只根据缓冲区来选择：缓冲区低于储备区时用最低档，一旦超过缓冲垫就用最高档，两者之间是一条直线。这就是那个播放器：它的质量跟着它的缓冲区走。<bookmark mark='c'/>Xiaoqi Yin 和同事"
         "在2015年使用了模型预测控制：预测带宽，试遍在接下来5个分段上保持不变的每一种码率，选出使质量减去卡顿和切换惩罚之后最大的那一种，走出第一步，然后重新规划。",
     "We ran all three on five synthetic ten-minute traces.":
-        "我们在5条合成的10分钟轨迹上运行了全部三种。<bookmark mark='a'/>平均质量：基于速率的是每秒2.33兆比特，基于缓冲区的是2.66，MPC 是2.79。"
-        "<bookmark mark='b'/>卡顿：基于缓冲区的播放器一次都没有卡顿。基于速率的播放器卡顿了大约3秒，我们的 MPC 大约5秒：它靠信任自己的预测、少留储备，"
-        "换来了最好的画面，于是突然的下降让它措手不及。Yin 和同事用了一个更好的预测器，发现 MPC 领先。<bookmark mark='c'/>三者切换质量的次数都在50到65次之间。"
-        "<bookmark mark='d'/>哪一项最重要？Florin Dobrian 和同事在2011年发现，在他们研究的各种质量指标中，花在重新缓冲上的时间对观众参与度的伤害最大。"
-        "画面与卡顿之间如何权衡，是一个产品决策，写进控制器的目标函数里。",
+        "我们在五条合成的十分钟轨迹上把三种都跑了一遍。<bookmark mark='a'/>平均画质：看速率的每秒2.33兆比特，看缓冲的2.66，做预测的2.79。<bookmark mark='b'/>卡顿：看缓冲的一次都没有卡。看速率的卡了大约三秒，我们做预测的卡了大约五秒。它相信自己的预测，留的余量少，所以突然掉速时就被抓住了。它的发明者用了更好的预测器，结果是它领先。<bookmark mark='c'/>三种切换画质的次数都在五十到六十五次之间。<bookmark mark='d'/>哪一项最要紧？2011年的一项研究发现，在它测量的各项里，卡住的时间最让观众扫兴。画面和卡顿怎么权衡，要由做产品的人决定。",
     # ------------------------------------------------------------------ s09_payments
     "Chapter eight. A payment ledger.":
         "第八章：支付账本。",

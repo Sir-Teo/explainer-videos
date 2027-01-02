@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -34,10 +37,26 @@ def log_ticks(ax, x0, ys, size=20):
 class Svd(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.geometry()
         self.rank()
         self.naive()
         self.truncate()
+
+    def way_in(self):
+        with self.voiceover(
+            "In television crime stories, somebody always finds a blurry photo of a car. Three keys later, you "
+            "can read the number plate. <bookmark mark='a'/> In real life, try to undo the blur exactly, and you "
+            "get a page of snow. <bookmark mark='b'/> Yet part of the letters is still in there, under the noise. "
+            "<bookmark mark='c'/> How much can you honestly bring back, and when should you stop?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("photo > car"), r"can you make it sharper?"),
+                B.Panel(B.row(pix.grid([[1 if (i * 7 + j * 5 + i * j) % 3 == 0 else 0 for j in range(14)] for i in range(7)], side=0.38)), r"try, and you get snow"),
+                B.Panel(picture("magnifier > photo"), r"something is still in there"),
+                B.Panel(picture("stop_sign + ?"), r"when should you stop?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"The SVD", r"What is left when a matrix is nearly singular?", lit=(1873, 1936, 1965), extra=((1873, r"Beltrami: \ the decomposition"),

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -16,10 +19,26 @@ def bar(iv, y, color, h=0.26, op=0.75):
 class Greedy(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.schedule()
         self.exchange()
         self.rules()
         self.huffman()
+
+    def way_in(self):
+        with self.voiceover(
+            "It's a day of music, and the concerts overlap. You want to hear as many as you can. <bookmark "
+            "mark='a'/> Do you start with the one that begins first? It might play all afternoon. <bookmark "
+            "mark='b'/> The shortest? It might get in the way of two others. <bookmark mark='c'/> One simple rule "
+            "never fails. But how could you ever be sure of a thing like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("ticket*6"), r"as many concerts as you can"),
+                B.Panel(picture("microphone > hourglass"), r"first to start, but how long?"),
+                B.Panel(VGroup(pix.box(' ', color='#FF7A7A', w=1.8, h=0.7), VGroup(pix.box(' ', color='#4CD98A', w=3.2, h=0.7), pix.box(' ', color='#4CD98A', w=3.2, h=0.7)).arrange(RIGHT, buff=0.3)).arrange(DOWN, buff=0.3), r"short, and in the way"),
+                B.Panel(picture("clipboard > seal"), r"one rule never fails. Why?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Greedy, \ and the exchange argument", r"When is the best-looking step safe?", lit=(1952,), extra=((1952, r"Huffman codes"),), part=PART, said="Chapter one. Greedy, and the exchange argument.")
@@ -42,12 +61,13 @@ class Greedy(WatchScene):
             label(r"sort once, \ scan once: \ $O(n \log n)$", font_size=21, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
-            'Each meeting has a start and an end; every meeting counts equally, and touching endpoints are allowed. '
-            "<bookmark mark='a'/> Choose the largest nonoverlapping subset. <bookmark mark='b'/> Sort by finishing "
-            'time and accept the next meeting whose start is at least the last accepted finish. Checking that one '
-            "boundary is enough because the accepted meetings are ordered. <bookmark mark='c'/> This instance admits "
-            "four meetings, matching the independently computed optimum. <bookmark mark='d'/> Sorting costs n log n "
-            'comparisons; the finish-rule scan is linear. Other plausible rules will fail.'
+            
+            "Each meeting has a start and an end. They all count the same, and one may begin the moment another "
+            "ends. <bookmark mark='a'/> Pick as many as you can without an overlap. <bookmark mark='b'/> The "
+            "rule: sort them by finishing time, and take the next one that starts after the last one you took has "
+            "finished. <bookmark mark='c'/> Here that gives four meetings, and a separate check agrees that four "
+            "is the most possible. <bookmark mark='d'/> Sorting costs n log n, and then a single pass is enough. "
+            "Other rules sound just as good, and they fail."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bars), Create(axis), FadeIn(ticks))
             vo.wait_until("a")
@@ -87,14 +107,14 @@ class Greedy(WatchScene):
             label(r"by induction greedy is never behind: \ it stays ahead at every step", font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "The proof is called an exchange argument. <bookmark mark='a'/> Greedy's first meeting finishes no "
-            "later than any meeting at all. <bookmark mark='b'/> Take any best schedule and swap its first meeting "
-            "for greedy's. Greedy's ends earlier, so it cannot clash with anything that came after; the schedule "
-            "is still valid and just as large. <bookmark mark='c'/> So some best schedule begins with greedy's "
-            "choice, and the rest of it is a best schedule for the meetings that start later, where the same "
-            "argument applies. <bookmark mark='d'/> By induction, greedy is never behind. That is the shape of "
-            "nearly every greedy proof: show that a best solution can be changed, one step at a time, into the "
-            "greedy one without getting worse."
+            
+            "The proof is called an exchange argument. <bookmark mark='a'/> The first meeting greedy picks "
+            "finishes no later than any other. <bookmark mark='b'/> So take any best schedule, and swap its first "
+            "meeting for greedy's. Greedy's ends no later, so it clashes with nothing that follows. The schedule "
+            "still works, and it's just as large. <bookmark mark='c'/> So some best schedule starts the way "
+            "greedy does. For the meetings after that, the same argument applies again. <bookmark mark='d'/> Step "
+            "by step, greedy is never behind. Nearly every greedy proof goes like this: turn a best answer into "
+            "the greedy one, one swap at a time, without making it worse."
         ) as vo:
             self.play(FadeIn(head), FadeIn(gb), FadeIn(ob), FadeIn(gl), FadeIn(ol))
             vo.wait_until("a")
@@ -144,14 +164,15 @@ class Greedy(WatchScene):
                   color=GREY_B),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "A plausible rule still needs a proof. <bookmark mark='a'/> These four rules run on two thousand fixed "
-            'random instances. Earliest finish matches the optimum throughout; that experiment illustrates the '
-            "theorem. Fewest conflicts still fails on the displayed fifteen-meeting witness. <bookmark mark='b'/> "
-            'Shortest first chooses the middle interval and loses two compatible intervals. Starting first can lose '
-            "many. <bookmark mark='c'/> With coin values one, three and four, greedy pays six using three coins, "
-            'while dynamic programming finds two. The displayed failure count covers amounts one through ninety-nine.'
-            ' The one-five-ten-twenty-five system passes that finite range; the experiment alone does not prove '
-            'canonicality for all amounts.'
+            
+            "Sounding right isn't enough. <bookmark mark='a'/> Here are four rules, each tried on two thousand "
+            "random cases. Earliest finish was right every time. Fewest conflicts comes close, and still fails on "
+            "the fifteen meetings shown. <bookmark mark='b'/> Shortest first takes the middle one and loses the "
+            "two around it. Starting first can lose many. <bookmark mark='c'/> Coins show the same trap. With "
+            "coins of one, three and four, greedy pays six with three coins, when two would do. The count of "
+            "failures covers every amount from one to ninety-nine. With one, five, ten and twenty-five, greedy is "
+            "right for all of those amounts. That's a check up to ninety-nine, and for larger amounts you'd need "
+            "a proof."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -184,14 +205,15 @@ class Greedy(WatchScene):
                   font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
-            'Huffman coding minimizes the weighted length of a binary prefix code for known symbol frequencies. '
-            "<bookmark mark='a'/> Repeatedly merge the two lightest symbols or subtrees. <bookmark mark='b'/> Some "
-            'optimal binary code tree puts two least-frequent symbols as deepest siblings; contracting that pair '
-            "gives a smaller instance and the exchange proof. <bookmark mark='c'/> These frequencies come from "
-            "letters and single spaces between words in thirty novels. We check the complete code's Kraft sum and "
-            "weighted length against an independent merge-cost calculation. <bookmark mark='d'/> Entropy is a real-"
-            'valued lower bound, not necessarily an attainable average for a one-symbol binary prefix code. Block '
-            'coding can approach it under the corresponding source assumptions.'
+            
+            "Huffman's code gives common letters short patterns and rare letters long ones, so a text takes as "
+            "few bits as possible. <bookmark mark='a'/> Find the two rarest symbols and join them into one. Then "
+            "do it again. <bookmark mark='b'/> Why is that safe? In some best code, the two rarest sit side by "
+            "side at the very bottom. Join them, and you have a smaller problem of the same kind. <bookmark "
+            "mark='c'/> These frequencies come from thirty novels, counting letters and the spaces between words. "
+            "We checked the finished code in a second, separate way. <bookmark mark='d'/> The entropy is a floor "
+            "that no such code can go below. Coding one symbol at a time may not reach it. Coding whole blocks "
+            "can get closer."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, p in zip("abcd", pts):

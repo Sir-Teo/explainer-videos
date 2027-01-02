@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, big, grid_table, load, mono, words)
 
@@ -9,9 +11,25 @@ from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, big, gr
 class Diff(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.graph()
         self.greedy()
         self.history()
+
+    def way_in(self):
+        with self.voiceover(
+            "You come back to your essay, and somebody has changed it. They won't say where. <bookmark mark='a'/> "
+            "They might have thrown it all away and typed the whole thing again. <bookmark mark='b'/> More likely "
+            "they changed a word here, and cut a line there. <bookmark mark='c'/> You want the simplest story "
+            "that explains what you see. How do you find it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("code_page > ?"), r"what did they change?"),
+                B.Panel(picture("!code_page + code_page"), r"everything, perhaps?"),
+                B.Panel(picture("two_docs > magnifier"), r"or just a word and a line?"),
+                B.Panel(picture("options > light_bulb"), r"the simplest story that fits"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Myers' diff", r"What changed between two versions of a file?", lit=(1986,), extra=((1986, r"Myers' $O(ND)$ diff"),), part=PART, said="Chapter thirteen. Myers' diff.")
@@ -45,14 +63,14 @@ class Diff(WatchScene):
             side.width = 6.4
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "Every git diff answers one question: what is the shortest list of line insertions and deletions that "
-            "turns one file into another? Gene Myers drew it as a graph. <bookmark mark='a'/> Put the lines of "
-            "the old file along the top and the new file down the side. <bookmark mark='b'/> A step right deletes "
-            "a line of the old file, and a step down inserts a line of the new one; each costs one. <bookmark "
-            "mark='c'/> Wherever two lines are equal there is a diagonal, which keeps the line and costs nothing. "
-            "<bookmark mark='d'/> A diff is a path from the top-left corner to the bottom-right, and the best diff "
-            "is the shortest path, Part 18's problem, on a grid. <bookmark mark='e'/> For Myers' own example, A B C "
-            "A B B A against C B A B A C, five edits, and as many free diagonals as possible."
+            
+            "So what's the shortest list of changes that turns one file into the other? Gene Myers drew it as a "
+            "map. <bookmark mark='a'/> Put the old file along the top, and the new one down the side, line by "
+            "line. <bookmark mark='b'/> A step to the right deletes a line of the old file. A step down adds a "
+            "line of the new one. Each costs one. <bookmark mark='c'/> Where two lines are the same, there's a "
+            "diagonal. You keep the line, and it's free. <bookmark mark='d'/> So a list of changes is a way from "
+            "the top left to the bottom right, and the best list is the shortest way. <bookmark mark='e'/> This "
+            "is Myers' own example, A B C A B B A against C B A B A C. Five changes, and the rest is free."
         ) as vo:
             self.play(FadeIn(head), Create(grid), FadeIn(top), FadeIn(left))
             vo.wait_until("a")
@@ -117,7 +135,16 @@ class Diff(WatchScene):
         lines.width = min(lines.width, 6.4)
         lines.to_edge(RIGHT, buff=0.35).shift(DOWN * 0.2)
         with self.voiceover(
-            "Dijkstra's algorithm would work, but Myers found something better in 1986. <bookmark mark='a'/> Number the diagonals by x minus y. A path with D edits can only end on diagonals from minus D to D. <bookmark mark='b'/> For D equals zero, one, two and so on, keep, for each diagonal, only the path that has reached furthest along it. <bookmark mark='c'/> Each new path is the best neighbour's path plus one edit, followed by a slide down every free diagonal it can, which Myers called a snake. <bookmark mark='d'/> The first path to reach the corner is a shortest diff, after order N times the quantity D plus one work, where N is the two lengths added and D counts insertions and deletions, so similar files are fast. <bookmark mark='e'/> Patience diff, by Bram Cohen, first anchors on lines that appear exactly once in each file, which keeps code blocks together. <bookmark mark='f'/> And three-way merge, the heart of git merge, diffs both branches against their common ancestor and uses the overlapping edits to identify candidate conflicts; exact merge behavior depends on the merge strategy."
+            
+            "In 1986 Myers found a quick way through. <bookmark mark='a'/> Number the diagonals. With D changes, "
+            "you can't be further than D from the middle one. <bookmark mark='b'/> Now try no changes, then one, "
+            "then two. On each diagonal, remember only how far you got. <bookmark mark='c'/> Take the better "
+            "neighbour, make one change, and then slide down every free diagonal you can. Myers called that slide "
+            "a snake. <bookmark mark='d'/> The first time you reach the corner, you have the shortest list. If "
+            "the files are nearly the same, it's very quick, because D is small. <bookmark mark='e'/> Bram "
+            "Cohen's patience diff starts from lines that appear only once in each file. That keeps blocks of "
+            "code together. <bookmark mark='f'/> And when git merges two branches, it compares both with the "
+            "version they came from. Where the changes overlap, you may have a conflict."
         ) as vo:
             self.play(FadeIn(head), FadeIn(grid), FadeIn(diag), FadeIn(top), FadeIn(left))
             vo.wait_until("a")

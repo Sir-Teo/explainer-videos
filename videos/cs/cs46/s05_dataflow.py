@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from explainer import storyboard as B
 from explainer.industry import draw as D
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load
 
@@ -15,11 +16,27 @@ def _late(p):
 class Dataflow(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.clocks()
         self.windows()
         self.watermark()
         self.tradeoff()
         self.triggers()
+
+    def way_in(self):
+        with self.voiceover(
+            "A friend is travelling for a month, and sends you a postcard every day. <bookmark mark='a'/> "
+            "Thursday's card arrives before Tuesday's. <bookmark mark='b'/> One from the first week turns up "
+            "after your friend is already home. <bookmark mark='c'/> Now somebody asks how many cards were "
+            "written in that first week. How long do you stand by the letterbox before you dare to give a number?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("world > envelope*3"), r"a postcard every day"),
+                B.Panel(B.row(B.note_(r'Thursday', '#5AC8FA', 64), B.say_(r'$<$'), B.note_(r'Tuesday', '#FFD166', 64), buff=0.6), r"they arrive out of order"),
+                B.Panel(picture("house + envelope"), r"your friend is home before the card"),
+                B.Panel(picture("envelope > hourglass"), r"when have they all come?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Event time and processing time", r"When has a window seen all its events?", lit=(2013, 2015), extra=((2013, r"Akidau et al.: \ MillWheel"),

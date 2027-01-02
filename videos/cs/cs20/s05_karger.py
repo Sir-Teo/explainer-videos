@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -24,10 +25,26 @@ def positions():
 class Karger(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.contract("trace", "groups", True)
         self.contract("fail_trace", "fail_groups", False)
         self.proof()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Storms are coming, and somebody asks where the power grid is weakest. How few lines would have to "
+            "fall to split the country in two? <bookmark mark='a'/> There are far too many ways to split it to "
+            "check them all. <bookmark mark='b'/> So here's a strange idea. Shut your eyes, pick a line, and glue "
+            "its two ends together. <bookmark mark='c'/> Keep going. How could that possibly find the weak spot?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("storm > pylon"), r"where is the grid weakest?"),
+                B.Panel(picture("links > ?"), r"too many ways to split it"),
+                B.Panel(B.row(pix.graph({'a': (-1.5, 0), 'b': (1.5, 0)}, ['ab'], hot=('ab',), names={'a': '', 'b': ''}), B.arrow(), pix.graph({'a': (0, 0)}, [], lit=('a',), names={'a': ''}), buff=0.8), r"pick a line, glue its ends"),
+                B.Panel(picture("mask > magnifier"), r"blindfold, and it still finds it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"A minimum cut by contraction", r"Can random choices find the weakest link?", lit=(1993,), extra=((1993, r"Karger's contraction"),), part=PART, said='Chapter four. A minimum cut by contraction.')
@@ -113,17 +130,16 @@ class Karger(WatchScene):
         with self.voiceover(
             (
             (
-            'The analysis is as short as the algorithm. Fix a connected undirected multigraph with positive minimum-'
-            "cut size k, and one minimum cut C. <bookmark mark='a'/> Every vertex has at least k edges, because "
-            "otherwise the edges around that one vertex would be a smaller cut. <bookmark mark='b'/> So there are at"
-            ' least n k over two edges, and the first random edge lands in C with probability at most two over n. '
-            "<bookmark mark='c'/> Contracting never creates a smaller cut, so the same argument works at every step,"
-            " with n minus one vertices, then n minus two, and so on. <bookmark mark='d'/> C survives to the end if "
-            "it survives every step. Write the product out, and almost everything cancels: <bookmark mark='e'/> the "
-            'success probability is at least two over n times n minus one, one over n choose two. <bookmark '
-            "mark='f'/> There is a free corollary. A specific minimum cut is the output with at least that "
-            'probability, and different cuts are different outcomes, so no connected graph has more than n choose '
-            'two minimum cuts.'
+            
+            "The proof is as short as the method. Suppose the smallest cut has k edges, and pick one such cut. "
+            "<bookmark mark='a'/> Every point has at least k edges. Otherwise, cutting off that one point would "
+            "be cheaper. <bookmark mark='b'/> So there are at least n k over two edges in all, and the chance "
+            "that the first random edge is one of our k is at most two over n. <bookmark mark='c'/> Gluing never "
+            "makes a smaller cut appear. So the same argument works at every step, with one point fewer each "
+            "time. <bookmark mark='d'/> Our cut has to survive every step. Multiply the chances, and almost "
+            "everything cancels. <bookmark mark='e'/> What's left is two over n times n minus one. <bookmark "
+            "mark='f'/> And here's a bonus. Every smallest cut comes out with at least that chance, and the "
+            "chances can't add up to more than one. So no connected network has more than n choose two of them."
         )
         )
         ) as vo:
@@ -205,4 +221,3 @@ class Karger(WatchScene):
             self.play(Create(ring), FadeIn(cyc), FadeIn(cyc_t))
         self.wait(0.3)
         self.clear_scene()
-

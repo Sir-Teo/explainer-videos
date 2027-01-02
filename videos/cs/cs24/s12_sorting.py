@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, curve, grid_table, load, mono, words)
 
@@ -11,9 +12,26 @@ from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, curve, 
 class Sorting(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.inside()
         self.crossover()
         self.topk()
+
+    def way_in(self):
+        with self.voiceover(
+            "A sorting office gets ten thousand letters. <bookmark mark='a'/> You could compare them two at a "
+            "time: does this street come before that one? <bookmark mark='b'/> Nobody does that. There's a wall "
+            "of pigeonholes, and each letter goes straight into the hole with its number. No letter is ever "
+            "compared with another. <bookmark mark='c'/> So is comparing the slow way? And why do most programs "
+            "still sort like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope*12"), r"ten thousand letters"),
+                B.Panel(picture("envelope vs envelope"), r"which comes first?"),
+                B.Panel(B.row(B.pic('envelope', 2.0), B.arrow(), pix.cells(tuple('0123'), color='#FFD166', lit=(2,), side=1.1, size=56), buff=0.6), r"straight into its hole"),
+                B.Panel(picture("scales > ?"), r"so why compare at all?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Sorting in practice", r"When does $n \log n$ lose to $n$?", lit=(1887, 2021), extra=((1887, r"Hollerith's tabulator"), (2021, r"vqsort, \ IPS$^4$o")), part=PART, said="Chapter eleven. Sorting in practice.")
@@ -50,15 +68,15 @@ class Sorting(WatchScene):
             side.width = 5.4
             side.to_edge(RIGHT, buff=0.3)
         with self.voiceover(
-            'Comparison sorting has an n log n worst-case lower bound for arbitrary distinct keys. <bookmark '
-            "mark='a'/> Our radix sort instead uses thirty-two-bit unsigned keys and four stable byte passes, "
-            "including a fixed counter-array cost per pass. <bookmark mark='b'/> Small batches can be dominated "
-            "by that overhead. <bookmark mark='c'/> The crossover in this measurement is a finite workload "
-            "result, not a universal threshold. <bookmark mark='d'/> Each timed batch includes its input copy; "
-            'every output element of every batch is retained until checked against the library sort after the '
-            "timer. Three repetitions supply the plotted minima. <bookmark mark='e'/> The word-RAM explanation "
-            'assumes bounded-width keys. Wider integers, memory traffic, temporary storage and parallel '
-            'implementations change the comparison.'
+            
+            "Can you beat a sort that compares? If comparing is all you may do, no: some order will always cost "
+            "about n log n. <bookmark mark='a'/> But these keys are thirty-two-bit numbers, so we can drop them "
+            "into pigeonholes instead: two hundred and fifty-six holes, four passes, one for each byte. That's a "
+            "radix sort. <bookmark mark='b'/> For a handful of keys, setting up the holes costs more than the "
+            "sorting. <bookmark mark='c'/> As the pile grows, the two lines cross, around here on this machine. "
+            "<bookmark mark='d'/> Every sorted list was checked, and each time is the best of three. <bookmark "
+            "mark='e'/> And it depends on the keys. Longer ones need more passes, and very large piles stop "
+            "fitting in the fast memory."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(yt), FadeIn(xt), FadeIn(yl), FadeIn(xl))
             vo.wait_until("a")
@@ -73,16 +91,15 @@ class Sorting(WatchScene):
 
     def inside(self):
         with self.voiceover(
-            "What does this production sort do? <bookmark mark='a'/> This GCC libstdc++ implementation uses an "
-            "introsort family: quicksort partitioning with a depth limit. <bookmark mark='b'/> A fallback "
-            'prevents the quadratic worst case of unguarded quicksort. The C++ interface specifies complexity '
-            "requirements without mandating one algorithm for all libraries. <bookmark mark='c'/> This "
-            'implementation finishes small partitions with insertion sorting. The cutoff is an implementation '
-            "detail. <bookmark mark='d'/> Pattern-defeating quicksort is another important family, rather than a "
-            "timeless description of every language's current library. <bookmark mark='e'/> Timsort and related "
-            'run-merging policies exploit existing order. Python and Java have type- and version-specific '
-            "choices; primitive arrays need not use the object-sorting algorithm. <bookmark mark='f'/> Match any "
-            'library claim to a concrete version, type, comparator contract and retained build.'
+            
+            "So what's inside the sort you actually call? <bookmark mark='a'/> The one in this C++ library starts "
+            "as a quicksort, and keeps an eye on how deep it goes. <bookmark mark='b'/> If it goes too deep, it "
+            "switches to a method that can't turn quadratic. So the famous worst case never happens. <bookmark "
+            "mark='c'/> When a piece gets small, plain insertion sort finishes it off. <bookmark mark='d'/> Newer "
+            "libraries use relatives of this, which notice patterns in the data. <bookmark mark='e'/> Python went "
+            "another way. Its sort, Timsort, looks for stretches that are already in order and merges them. "
+            "<bookmark mark='f'/> So before you say what the built-in sort does, check which language, which "
+            "version and which kind of data."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(pix.mono("std::sort", LAM, 96), D.magnifier(1.1), buff=0.8), r"what is inside?", HEAD),
@@ -120,15 +137,14 @@ class Sorting(WatchScene):
                   font_size=22, color=GREY_A),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Often the complete order is unnecessary. <bookmark mark='a'/> Here four methods extract the twenty "
-            "largest of sixteen million generated keys. <bookmark mark='b'/> Full sort, partial sort and a small "
-            'heap solve different amounts of ordering work. An independent fixed-size sorted insertion reference '
-            "checks every returned top-twenty list. <bookmark mark='c'/> The standard nth-element contract gives "
-            'linear average complexity for this nonparallel overload, rather than a universal worst-case linear '
-            'promise. Its timing includes sorting and extracting the selected twenty. Array input copies are '
-            "outside these timers; heap construction and extraction are inside its timer. <bookmark mark='d'/> "
-            'The measured winner belongs to this fixed k and distribution. Choosing the required output '
-            'specification can matter more than tuning a full sort.'
+            
+            "And often you don't need the whole list in order. <bookmark mark='a'/> Say you want only the twenty "
+            "largest of sixteen million numbers, which is just how our Job ends. <bookmark mark='b'/> Here are "
+            "four ways. Sorting everything does far too much. A small heap of twenty turns almost every number "
+            "away at the door. All four give the same twenty. <bookmark mark='c'/> One library call, nth element, "
+            "splits the big from the small in linear time on average, and then only twenty are left to sort. "
+            "<bookmark mark='d'/> Which one wins depends on how many you want, and on the data. But before you "
+            "tune a sort, ask whether you need one."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

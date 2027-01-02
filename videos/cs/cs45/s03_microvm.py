@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, mono, tag_box, timeline_bar
 
@@ -18,10 +21,26 @@ def layer(text, color, w, h=0.55, font_size=18, fill=0.18):
 class Microvm(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.split()
         self.devices()
         self.boot()
         self.walls()
+
+    def way_in(self):
+        with self.voiceover(
+            "In an old western, the town has a bank, a saloon and a jail. Walk round the back, and there's "
+            "nothing but planks. <bookmark mark='a'/> The film crew built only what the camera would see. "
+            "<bookmark mark='b'/> A program is easy to fool, too. Show it something that behaves like a disk, and "
+            "it believes in the disk. <bookmark mark='c'/> So how little of a computer do you have to build?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bank_building + shop + hotel"), r"a whole town, from the front"),
+                B.Panel(picture("film_roll + eye"), r"only what the camera sees"),
+                B.Panel(B.row(pix.box('program', '#5AC8FA', 56, w=2.9, h=1.4), B.arrow(), pix.box('disk?', '#FFD166', 64, w=2.6, h=1.4), buff=0.5), r"acts like a disk? it's a disk"),
+                B.Panel(picture("server_rack > ?"), r"how little will do?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Virtual machines, \ shrunk", r"How small can a virtual machine be?", lit=(1974, 2020), extra=((1974, r"Popek and Goldberg"), (2007, r"KVM in Linux"),
@@ -115,14 +134,15 @@ class Microvm(WatchScene):
                           r"\ (Part 32) \ and almost nothing else", 12.4, font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(cols, DOWN, buff=0.6)
         with self.voiceover(
-            "That monitor is where the weight is. <bookmark mark='a'/> A general-purpose monitor can pretend to be "
-            "almost any PC: firmware, a PCI bus, graphics, USB, sound, many disk controllers and network cards, even "
-            "a floppy drive. Each is code that reads values a hostile guest controls. <bookmark mark='b'/> In 2015 "
-            "the bug called VENOM, in QEMU's emulated floppy controller, let a guest break out to the host, on "
-            "servers that had never seen a floppy. <bookmark mark='c'/> Amazon's Firecracker, open source since "
-            "2018 and described by Alexandru Agache and colleagues in 2020, keeps five devices: a virtio network "
-            "card and disk, a socket to the host, a serial console, and a scrap of keyboard controller, used only "
-            "to stop the machine. It began from Google's crosvm, and is written in Rust."
+            
+            "All that pretending is a lot of code. <bookmark mark='a'/> A general-purpose monitor can play almost "
+            "any PC: firmware, a PCI bus, graphics, USB, sound, disks, network cards, even a floppy drive. And "
+            "every one of them reads values that a hostile guest can choose. <bookmark mark='b'/> In 2015 a bug "
+            "called VENOM, in QEMU's pretend floppy drive, let a guest break out into the host, on servers that "
+            "had never seen a floppy. <bookmark mark='c'/> Amazon's Firecracker, open source since 2018 and "
+            "described by Alexandru Agache and colleagues in 2020, keeps five devices: a network card, a disk, a "
+            "socket to the host, a serial console, and a scrap of keyboard controller, used only to stop the "
+            "machine. It grew out of Google's crosvm, and it's written in Rust."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -255,15 +275,15 @@ class Microvm(WatchScene):
                              r"device model, \ then the jail", 12.4, font_size=20, color=WHITE).to_edge(DOWN,
                                                                                                     buff=0.3)
         with self.voiceover(
-            "Why give a function a whole virtual machine? <bookmark mark='a'/> When Lambda launched, it isolated "
-            "customers from each other with virtualization, and one customer's functions from each other with "
-            "containers, so every customer needed virtual machines of their own. <bookmark mark='b'/> With "
-            "Firecracker, every function gets its own microVM, and functions of different customers share a host "
-            "safely, densely packed, a bin-packing problem for chapter five. <bookmark mark='c'/> The walls are "
-            "layered. Code that escapes a function must still break the guest kernel; then KVM or the small "
-            "device model; and then the Firecracker process itself, which a jailer starts in an empty file tree, "
-            "in its own namespaces and control groups, behind a filter that allows only the few system calls it "
-            "needs."
+            
+            "Why give one small function a whole virtual machine? <bookmark mark='a'/> When Lambda launched, "
+            "virtualization kept customers apart, and containers kept one customer's functions apart. So every "
+            "customer needed virtual machines of their own. <bookmark mark='b'/> With Firecracker each function "
+            "gets its own microVM, and strangers can safely share a host, packed close together. <bookmark "
+            "mark='c'/> And there's wall behind wall. Code that gets out of a function still has to break the "
+            "guest's kernel. Then it must break KVM, or that small set of devices. Then it's inside the "
+            "Firecracker process, which a jailer has shut in an empty file tree, with its own namespaces and "
+            "control groups, and only a few system calls allowed."
         ) as vo:
             self.play(FadeIn(head), Create(host), FadeIn(host_l))
             vo.wait_until("a")

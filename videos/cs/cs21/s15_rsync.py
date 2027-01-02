@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -7,9 +10,25 @@ from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Rsync(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.rsync()
         self.cdc()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two friends have the same thousand-page book, but one of them has the newer edition. They're on the "
+            "phone, and every minute costs money. <bookmark mark='a'/> Reading the whole book aloud would take "
+            "days. <bookmark mark='b'/> They only need to find the pages that changed. <bookmark mark='c'/> But "
+            "neither can see the other's copy. So what should they say?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone + coin*6"), r"every minute costs money"),
+                B.Panel(picture("speech > calendar"), r"read it all aloud? Days"),
+                B.Panel(B.row(D.book(2.3), B.say_('?', '#FFD166', 130), D.book(2.3), buff=0.7), r"only a few pages changed"),
+                B.Panel(picture("speech > ?"), r"what should they say?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Rolling hashes at scale: \ rsync and chunking", r"How do you send only what "
@@ -33,12 +52,12 @@ class Rsync(WatchScene):
         res = label(rf"\textit{{Moby-Dick}}: \ only {d['fixed_reused']} of {d['fixed_blocks']} fixed blocks are "
                     r"unchanged", font_size=24, color=NO).to_edge(DOWN, buff=1.2)
         with self.voiceover(
-            "You have last week's copy of a large file, and the server has today's, which differs by a sentence "
-            "inserted in the middle. How do you update your copy without downloading all of it? <bookmark "
-            "mark='a'/> The obvious plan cuts both files into fixed blocks and sends only the blocks whose hashes "
-            "differ. <bookmark mark='b'/> But an insertion shifts everything after it. We inserted twenty-four "
-            "bytes into the middle of Moby-Dick: <bookmark mark='c'/> half of the fixed blocks now differ, though "
-            "almost nothing changed."
+            
+            "Computers have the same problem. You have last week's copy of a large file, and the server has "
+            "today's. Somebody added one sentence in the middle. <bookmark mark='a'/> You could cut both into "
+            "blocks of the same size, and send only the blocks that differ. <bookmark mark='b'/> But the new "
+            "sentence pushes everything after it along. We put twenty-four bytes into the middle of Moby-Dick. "
+            "<bookmark mark='c'/> Now half of the blocks are different, though almost nothing has changed."
         ) as vo:
             self.play(FadeIn(head), FadeIn(old), FadeIn(lo))
             vo.wait_until("a")

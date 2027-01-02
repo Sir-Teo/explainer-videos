@@ -23,6 +23,312 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "You've added up a long shopping bill, and somebody drops in one more carton of milk.":
+        "你已经加好了一张长长的购物账单，有人又放进一盒牛奶。<bookmark mark='a'/>你不会从头再加。只要加上一个价格。<bookmark mark='b'/>现在他们拿走了车里最贵的东西，问现在最贵的是哪样。<bookmark mark='c'/>一次加法可答不上来。你得把所有东西再看一遍。有些答案很容易保持最新，有些就不容易。",
+    # ------------------------------------------------------------------ the opening
+    "A football league keeps a table. After every match it changes.":
+        "足球联赛有一张积分榜。每踢完一场它就变。<bookmark mark='a'/>有三场因为下雪推迟，几个星期后才补踢。<bookmark mark='b'/>有一场的比分，误报了两次。<bookmark mark='c'/>到了最后一天，这张榜仍然要和你拿着全季所有比分从头算出来的一致。我们的榜上，是单词而不是进球。",
+    # ------------------------------------------------------------------ the opening
+    "In September 1999, NASA lost a spacecraft as it reached Mars.":
+        "1999年9月，美国宇航局的一艘探测器在抵达火星时失踪了。<bookmark mark='a'/>一个程序写出的数字，单位是磅力。<bookmark mark='b'/>读取它的程序以为是牛顿，而一牛顿还不到一磅力的四分之一。<bookmark mark='c'/>文件打得开，数字看上去也就是数字。<bookmark mark='d'/>悄悄出错的数据，大多就是这样出错的。怎样才能抓住它？",
+    # ------------------------------------------------------------------ the opening
+    "On election night, each polling station can count its own papers and phone in one small total. The papers never leave the room.":
+        "选举之夜，每个投票站可以清点自己的选票，再打电话报一个小小的总数。选票从不离开房间。<bookmark mark='a'/>所以不管国家多大，计票都很快。<bookmark mark='b'/>现在问个难一点的。两份长长的名单存在不同的城镇，找出两边都有的名字。<bookmark mark='c'/>总得有一份名单上路。是哪一份，又要走多远？",
+    # ------------------------------------------------------------------ the opening
+    "Look in any shared folder. Report. Report final. Report final two. Really final.":
+        "随便打开一个共享文件夹。报告。报告定稿。报告定稿二。真的定稿。<bookmark mark='a'/>一个人保存到一半，另一个人打开已有的部分，打印出半份报告。<bookmark mark='b'/>第三个人删掉旧文件，上个月的数字就永远没了。<bookmark mark='c'/>一家公司如果把数据存成一文件夹的文件，就会遇到同样的麻烦，而且是几百万个文件。",
+    # ------------------------------------------------------------------ the opening
+    "You're moving house, and like packs best with like: plates in one crate, books in another.":
+        "你在搬家，同类的东西放在一起最省地方：盘子都装一箱，书都装另一箱。<bookmark mark='a'/>可到了那头，每只盘子都要回到自己的架子上。<bookmark mark='b'/>就连原来空着的抽屉，也得空着还原。<bookmark mark='c'/>于是你给每样东西贴一张小标签。标签上最少写多少，还能把整个家还原出来？",
+    # ------------------------------------------------------------------ the opening
+    "Thirty classmates each fill in a form: name, birthday, address, shoe size.":
+        "三十个同学每人填一张表：姓名、生日、地址、鞋码。<bookmark mark='a'/>你只想知道平均鞋码。于是你翻过三十张纸，每张只看一个数字。<bookmark mark='b'/>要是有人把所有鞋码抄在一张纸条上，你一眼就看完了。<bookmark mark='c'/>同样的内容，只是换了个方向来存。",
+    # ------------------------------------------------------------------ the opening
+    "It's the busiest hour in a shop. The cashier needs one price, now.":
+        "这是店里最忙的一个小时。收银员现在就要查一个价格。<bookmark mark='a'/>老板问同一台收银机另一件事：十年来，下雨天什么卖得最好？<bookmark mark='b'/>收银机开始翻十年的小票，队伍就停住了。<bookmark mark='c'/>两个问题都合情合理。也许不该拿去问同一台机器。",
+    # ------------------------------------------------------------------ the opening
+    "The guard at a museum door has a clicker. How many visits this year? Easy.":
+        "博物馆门口的保安手里有一个计数器。今年有多少人次？很简单。<bookmark mark='a'/>然后馆长问，一共来过多少个不同的人。<bookmark mark='b'/>这就是另一回事了。有人来过两次，要知道这一点，保安得记住每一张脸。<bookmark mark='c'/>没人做得到。但如果馆长能接受百分之一的误差，一点点记忆就够了，少得出人意料。",
+    # ------------------------------------------------------------------ the opening
+    "You're counting a jar of coins. Past three thousand, the phone rings, and the number is gone.":
+        "你在数一大罐硬币。数到三千多的时候，电话响了，数字忘了。<bookmark mark='a'/>从头再数，一个小时就白费了。猜一个位置接着数，有些硬币就会数两遍，或者漏掉。<bookmark mark='b'/>可假如你每数一百枚就把总数记下来，并把数过的推到一边呢？<bookmark mark='c'/>那么被打断只损失一分钟，答案仍然分毫不差。",
+    # ------------------------------------------------------------------ the opening
+    "A friend is travelling for a month, and sends you a postcard every day.":
+        "一位朋友出门旅行一个月，每天给你寄一张明信片。<bookmark mark='a'/>星期四的那张比星期二的先到。<bookmark mark='b'/>第一周写的一张，等朋友都回家了才寄到。<bookmark mark='c'/>现在有人问，第一周一共写了几张。你要在信箱旁站多久，才敢说出一个数？",
+    # ------------------------------------------------------------------ the opening
+    "You change your phone number. You tell your mum, your school, the bank and the doctor.":
+        "你换了手机号。你告诉了妈妈、学校、银行和医生。<bookmark mark='a'/>这时门铃响了，你忘了告诉牙医。<bookmark mark='b'/>当天什么事也没有。一年以后，牙医拨的是一个早已不属于你的号码。<bookmark mark='c'/>如果你只在一个地方改过，需要它的人都从那里读，会怎么样？",
+    # ------------------------------------------------------------------ the opening
+    "You have a thousand letters to post, and the postbox is at the end of the road.":
+        "你有一千封信要寄，邮筒在路的尽头。<bookmark mark='a'/>你可以一次拿一封：走一千趟。<bookmark mark='b'/>也可以全装进一个袋子，只走一趟。路还是一样长。<bookmark mark='c'/>一台每秒要转发几百万条消息的计算机，面对的是同样的选择。",
+    # ------------------------------------------------------------------ the opening
+    "One secretary writes down everything that's said in a meeting, word after word, in perfect order.":
+        "一位秘书把会上说的每句话都记下来，一句接一句，顺序分毫不差。<bookmark mark='a'/>现在会场里有一千个人，同时开口说话。一支笔跟不上了。<bookmark mark='b'/>于是你请了十位秘书，每人一个本子。<bookmark mark='c'/>可是再也没人说得清，谁的话在先。你真正需要保住的，是哪一种顺序？",
+    # ------------------------------------------------------------------ the opening
+    "The expensive part is a join. A big table, B, has to meet a small one, S, and both are spread over N workers.":
+        "贵的部分是连接。一张大表B要和一张小表S相遇，两张表都分散在N个工作节点上。<bookmark mark='a'/>一种办法是把S完整地发给每个人。B从不移动，每个节点拿自己那份和副本匹配。这叫广播连接，代价是S的行数乘以N。<bookmark mark='b'/>另一种办法是把两张表的每一行都发到由键决定的节点，让能匹配的行碰面。这叫混洗连接。一行只有本来就在正确的地方才不用动，机会是N分之一。所以代价是B加S，乘以一减N分之一。",
+    # ------------------------------------------------------------------ the opening
+    "Finally, a partition must survive losing a machine, so there are copies of it.":
+        "最后，分区必须经得起丢掉一台机器，所以它有多个副本。<bookmark mark='a'/>一个代理当领导者，接收每一次写入。其他的是跟随者，像读者一样从它那里拉取。一条记录要等所有跟得上的副本都有了，才算提交，读者也才看得到它。这个位置叫做高水位。<bookmark mark='b'/>掉队的跟随者会被移出这个集合，所以一块慢磁盘拖不住大家。如果写入要等整个集合确认，而集合至少有两个，那么每次确认过的写入就有两份。<bookmark mark='c'/>所以两台机器就能承受失去一台，而多数投票需要三台。新的领导者只从跟得上的集合里选。",
+    # ------------------------------------------------------------------ the opening
+    "You've added up a long shopping bill, and somebody drops in one more carton of milk.":
+        "你已经加好了一张长长的购物账单，有人又放进一盒牛奶。<bookmark mark='a'/>你不会从头再加。只要加上一个价格。<bookmark mark='b'/>现在他们拿走了车里最贵的东西，问现在最贵的是哪样。<bookmark mark='c'/>一次加法可答不上来。你得把所有东西再看一遍，除非事先多记了点什么。有些答案很容易保持最新，有些就不容易。",
+    # ------------------------------------------------------------------ the opening
+    "A football league keeps a table. After every match it changes, so you can look at it any evening.":
+        "足球联赛有一张积分榜。每踢完一场它就变，所以哪天晚上看都行。<bookmark mark='a'/>有三场因为下雪推迟，几个星期后才补踢。<bookmark mark='b'/>有一场的比分，误报了两次。<bookmark mark='c'/>到了最后一天，这张榜仍然要和你拿着全季所有比分从头算出来的一致。我们的榜上，是单词而不是进球。",
+    # ------------------------------------------------------------------ the opening
+    "In September 1999, NASA lost a spacecraft as it reached Mars.":
+        "1999年9月，美国宇航局的一艘探测器在抵达火星时失踪了。<bookmark mark='a'/>一个程序写出的数字，单位是磅力。<bookmark mark='b'/>读取它的程序以为是牛顿，而一牛顿还不到一磅力的四分之一。<bookmark mark='c'/>文件打得开，数字看上去也就是数字。<bookmark mark='d'/>悄悄出错的数据，大多就是这样出错的。怎样才能抓住它？",
+    # ------------------------------------------------------------------ the opening
+    "On election night, each polling station can count its own papers and phone in one small total. The papers never leave the room.":
+        "选举之夜，每个投票站可以清点自己的选票，再打电话报一个小小的总数。选票从不离开房间。<bookmark mark='a'/>所以不管国家多大，计票都很快。<bookmark mark='b'/>现在问个难一点的。两份长长的名单存在不同的城镇，找出两边都有的名字。<bookmark mark='c'/>总得有一份名单上路。是哪一份，又要走多远？",
+    # ------------------------------------------------------------------ the opening
+    "Look in any shared folder. Report. Report final. Report final two. Really final.":
+        "随便打开一个共享文件夹。报告。报告定稿。报告定稿二。真的定稿。<bookmark mark='a'/>一个人保存到一半，另一个人打开已有的部分，打印出半份报告。<bookmark mark='b'/>第三个人删掉旧文件，上个月的数字就永远没了。<bookmark mark='c'/>一家公司如果把数据存成一文件夹的文件，就会遇到同样的麻烦，而且是几百万个文件。",
+    # ------------------------------------------------------------------ the opening
+    "You're moving house, and it packs best if like goes with like: every plate in one crate, every book in another.":
+        "你在搬家，同类的东西放在一起最省地方：盘子都装一箱，书都装另一箱。<bookmark mark='a'/>可到了那头，每只盘子都要回到自己的房间、自己的架子上。<bookmark mark='b'/>就连原来空着的抽屉，也得空着还原。<bookmark mark='c'/>于是你给每样东西贴一张小标签。标签上最少写多少，还能把整个家还原出来？",
+    # ------------------------------------------------------------------ the opening
+    "Thirty classmates each fill in a form: name, birthday, address, shoe size.":
+        "三十个同学每人填一张表：姓名、生日、地址、鞋码。<bookmark mark='a'/>你只想知道平均鞋码。于是你翻过三十张纸，每张只看一个数字。<bookmark mark='b'/>要是有人把所有鞋码抄在一张纸条上，你一眼就看完了。<bookmark mark='c'/>同样的内容，只是换了个方向来存。",
+    # ------------------------------------------------------------------ the opening
+    "It's the busiest hour in a shop. The cashier needs one price, now.":
+        "这是店里最忙的一个小时。收银员现在就要查一个价格。<bookmark mark='a'/>老板凑过来，问同一台收银机另一个问题：十年来卖出的所有东西里，下雨天什么卖得最好？<bookmark mark='b'/>收银机开始翻十年的小票，队伍就停住了。<bookmark mark='c'/>两个问题都合情合理。也许不该拿去问同一台机器。",
+    # ------------------------------------------------------------------ the opening
+    "The guard at a museum door has a clicker. How many visits this year? Easy: one click each.":
+        "博物馆门口的保安手里有一个计数器。今年有多少人次？很简单：来一个按一下。<bookmark mark='a'/>然后馆长问，一共来过多少个不同的人。<bookmark mark='b'/>这就是另一回事了。有人来过两次，要知道这一点，保安得记住每一张脸。<bookmark mark='c'/>没人做得到。但如果馆长能接受百分之一的误差，一点点记忆就够了，少得出人意料。",
+    # ------------------------------------------------------------------ the opening
+    "You're counting a big jar of coins. Somewhere past three thousand, the phone rings, and the number is gone.":
+        "你在数一大罐硬币。数到三千多的时候，电话响了，数字忘了。<bookmark mark='a'/>从头再数，一个小时就白费了。猜一个位置接着数，有些硬币就会数两遍，或者漏掉。<bookmark mark='b'/>可假如你每数一百枚就把总数记下来，并把数过的推到一边呢？<bookmark mark='c'/>那么被打断只损失一分钟，答案仍然分毫不差。",
+    # ------------------------------------------------------------------ the opening
+    "A friend is travelling for a month, and sends you a postcard every day.":
+        "一位朋友出门旅行一个月，每天给你寄一张明信片。<bookmark mark='a'/>星期四的那张比星期二的先到。<bookmark mark='b'/>第一周写的一张，等朋友都回家了才寄到。<bookmark mark='c'/>现在有人问，第一周一共写了几张。你要在信箱旁站多久，才敢说出一个数？",
+    # ------------------------------------------------------------------ the opening
+    "You change your phone number. You tell your mum, your school, the bank and the doctor.":
+        "你换了手机号。你告诉了妈妈、学校、银行和医生。<bookmark mark='a'/>这时门铃响了，你忘了告诉牙医。<bookmark mark='b'/>当天什么事也没有。一年以后，牙医拨的是一个早已不属于你的号码。<bookmark mark='c'/>如果你只在一个地方改过，需要它的人都从那里读，会怎么样？",
+    # ------------------------------------------------------------------ the opening
+    "You have a thousand letters to post, and the postbox is at the end of the road.":
+        "你有一千封信要寄，邮筒在路的尽头。<bookmark mark='a'/>你可以一次拿一封：走一千趟。<bookmark mark='b'/>也可以全装进一个袋子，只走一趟。路还是一样长。<bookmark mark='c'/>一台每秒要转发几百万条消息的计算机，面对的是同样的选择。",
+    # ------------------------------------------------------------------ the opening
+    "One secretary writes down everything that's said in a meeting, word after word, in perfect order.":
+        "一位秘书把会上说的每句话都记下来，一句接一句，顺序分毫不差。<bookmark mark='a'/>现在会场里有一千个人，同时开口说话。一支笔跟不上了。<bookmark mark='b'/>于是你请了十位秘书，每人一个本子。<bookmark mark='c'/>可是再也没人说得清，谁的话在先。你真正需要保住的，是哪一种顺序？",
+    # ------------------------------------------------------------------ the opening
+    "Contracts say what data should be. Tests check what it is.":
+        "合约说数据应该是什么样。测试检查它实际是什么样。<bookmark mark='a'/>在一个叫 dbt 的工具里，测试就写在每张表旁边：这个键唯一且不为空，这个状态只取这几个值，每个客户都在客户表里。<bookmark mark='b'/>每个测试就是一条查询，找出违反规则的行，什么都没查到就算通过。<bookmark mark='c'/>把它用在下一章要跑的小说流上。唯一性检查找出发了两遍的两本书。把总词数和源头核对，抓到没去重的流水线，高了将近百分之七；也抓到等得太短的那条，低了百分之十。<bookmark mark='d'/>对数量和新鲜度的检查，能抓到没人写过规则的故障。",
+    # ------------------------------------------------------------------ the opening
+    "The largest saving of all is not reading.":
+        "最大的节省，是根本不读。<bookmark mark='a'/>这里有一百万行，分成十个行组，查询要的是x在四十二万到四十三万之间。<bookmark mark='b'/>如果表按x排序，每组只覆盖很窄的范围，只有一组和我们要的重叠。另外九组不用打开就跳过。<bookmark mark='c'/>如果顺序随机，每组几乎横跨全部范围，十组都得读。<bookmark mark='d'/>所以，只有数据按人们过滤用的列排序或聚集，这才划算。",
+    # ------------------------------------------------------------------ the opening
+    "A warehouse query reads a few columns of many rows, so store the table by column.":
+        "数据仓库的查询读很多行里的几列，所以按列来存表。<bookmark mark='a'/>这是一张小小的销售表。<bookmark mark='b'/>业务数据库一行一行地写。<bookmark mark='c'/>我们可以改成一列一列地写。<bookmark mark='d'/>现在问总金额是多少。按行存，你要读完表的每个字节。按列存，你只读连续的一段，文件的四分之一。<bookmark mark='e'/>而且一列里都是同一种值，还常常重复，压缩起来比混杂的一行好得多。一个叫 C-Store 的系统在2005年提出了这个论点。",
+    # ------------------------------------------------------------------ the opening
+    "Take a typical question: sales by month and category, for one year.":
+        "来看一个典型的问题：某一年，按月份和品类统计的销售额。<bookmark mark='a'/>计划几乎是现成的。过滤那些小表，把各自剩下的建成哈希表。然后让巨大的事实表从它们旁边过一遍，留下命中的行，再分组。<bookmark mark='b'/>维度还可以继续拆，产品表指向品类，品类再指向部门。这叫雪花模式：重复更少，连接更多。<bookmark mark='c'/>但维度表很小，重复通常无关紧要，所以大多数数据仓库保留更简单的星形。",
+    # ------------------------------------------------------------------ the opening
+    "The second answer: never send one message alone.":
+        "第二个答案：绝不单独发一条消息。<bookmark mark='a'/>生产者给每个分区攒一个批次，用一次请求发出去。代理原样存下，读者也原样取走。<bookmark mark='b'/>每次请求都有固定开销，批次把它摊开。在 Kafka 论文里，一个生产者一条一条地发，每秒五万条；五十条一批，每秒四十万条。<bookmark mark='c'/>代价是等批次装满的那几毫秒。而且批次压缩得好得多，因为相邻的记录互相重复。",
+    # ------------------------------------------------------------------ the opening
+    "The first answer is to write in long runs.":
+        "第一个答案是长段地写。<bookmark mark='a'/>日志干的就只有这个。生产者只往末尾加，每个读者只往前走，所以内核可以在有人要之前就把页取来。<bookmark mark='b'/>在我们的模型磁盘上，这样每秒有150MB。跳来跳去的话只有三分之一MB。<bookmark mark='c'/>而且没有索引要维护，所以一周以后追加一条记录，和第一天一样便宜。把分区放在不同的磁盘上，速度就能相加。七块这样的磁盘就是每秒一GB。",
+    # ------------------------------------------------------------------ the opening
+    "Why a gigabyte a second? <bookmark mark='a'/> It's roughly what a ten-gigabit network link carries. In the Kafka paper a message was two hundred bytes, so that's five million messages a second, or two hundred nanoseconds each. <bookmark mark='b'/> Against that budget, one random read from flash costs four hundred messages' worth of time. From a spinning disk, sixty-five thousand. <bookmark mark='c'/> So no message may wait for anything of its own: not a seek, not a round trip, not even a system call.":
+        "为什么是每秒一GB？<bookmark mark='a'/>这大约是一条十Gb网络链路的运量。在 Kafka 论文里，一条消息两百字节，所以那就是每秒五百万条，每条两百纳秒。<bookmark mark='b'/>和这个预算比，从闪存随机读一次要花掉四百条消息的时间。从机械磁盘读，是六万五千条。<bookmark mark='c'/>所以没有哪条消息能单独等任何东西：不能等一次寻道，不能等一次往返，连一次系统调用都不行。",
+    # ------------------------------------------------------------------ the opening
+    "You've added up a long shopping bill, and somebody drops in one more carton of milk.":
+        "你已经加好了一张长长的购物账单，有人又放进一盒牛奶。<bookmark mark='a'/>你不会从头再加。只要加上一个价格。<bookmark mark='b'/>现在他们拿走了车里最贵的东西，问现在最贵的是哪样。<bookmark mark='c'/>一次加法可答不上来。你得把所有东西再看一遍，除非事先多记了点什么。有些答案很容易保持最新，有些就不容易。",
+    # ------------------------------------------------------------------ the opening
+    "A football league keeps a table. After every match it changes, so you can look at it any evening.":
+        "足球联赛有一张积分榜。每踢完一场它就变，所以哪天晚上看都行。<bookmark mark='a'/>有三场因为下雪推迟，几个星期后才补踢。<bookmark mark='b'/>有一场的比分，误报了两次。<bookmark mark='c'/>到了最后一天，这张榜仍然要和你拿着全季所有比分从头算出来的一致。我们的榜上，是单词而不是进球。",
+    # ------------------------------------------------------------------ the opening
+    "In September 1999, NASA lost a spacecraft as it reached Mars.":
+        "1999年9月，美国宇航局的一艘探测器在抵达火星时失踪了。<bookmark mark='a'/>一个程序写出的数字，单位是磅力。<bookmark mark='b'/>读取它的程序以为是牛顿，而一牛顿还不到一磅力的四分之一。<bookmark mark='c'/>文件打得开，数字看上去也就是数字。<bookmark mark='d'/>悄悄出错的数据，大多就是这样出错的。怎样才能抓住它？",
+    # ------------------------------------------------------------------ the opening
+    "On election night, each polling station can count its own papers and phone in one small total. The papers never leave the room.":
+        "选举之夜，每个投票站可以清点自己的选票，再打电话报一个小小的总数。选票从不离开房间。<bookmark mark='a'/>所以不管国家多大，计票都很快。<bookmark mark='b'/>现在问个难一点的。两份长长的名单存在不同的城镇，找出两边都有的名字。<bookmark mark='c'/>总得有一份名单上路。是哪一份，又要走多远？",
+    # ------------------------------------------------------------------ the opening
+    "Look in any shared folder. Report. Report final. Report final two. Really final.":
+        "随便打开一个共享文件夹。报告。报告定稿。报告定稿二。真的定稿。<bookmark mark='a'/>一个人保存到一半，另一个人打开已有的部分，打印出半份报告。<bookmark mark='b'/>第三个人删掉旧文件，上个月的数字就永远没了。<bookmark mark='c'/>一家公司如果把数据存成一文件夹的文件，就会遇到同样的麻烦，而且是几百万个文件。",
+    # ------------------------------------------------------------------ the opening
+    "You're moving house, and it packs best if like goes with like: every plate in one crate, every book in another.":
+        "你在搬家，同类的东西放在一起最省地方：盘子都装一箱，书都装另一箱。<bookmark mark='a'/>可到了那头，每只盘子都要回到自己的房间、自己的架子上。<bookmark mark='b'/>就连原来空着的抽屉，也得空着还原。<bookmark mark='c'/>于是你给每样东西贴一张小标签。标签上最少写多少，还能把整个家还原出来？",
+    # ------------------------------------------------------------------ the opening
+    "Thirty classmates each fill in a form: name, birthday, address, shoe size.":
+        "三十个同学每人填一张表：姓名、生日、地址、鞋码。<bookmark mark='a'/>你只想知道平均鞋码。于是你翻过三十张纸，每张只看一个数字。<bookmark mark='b'/>要是有人把所有鞋码抄在一张纸条上，你一眼就看完了。<bookmark mark='c'/>同样的内容，只是换了个方向来存。",
+    # ------------------------------------------------------------------ the opening
+    "It's the busiest hour in a shop. The cashier needs one price, now.":
+        "这是店里最忙的一个小时。收银员现在就要查一个价格。<bookmark mark='a'/>老板凑过来，问同一台收银机另一个问题：十年来卖出的所有东西里，下雨天什么卖得最好？<bookmark mark='b'/>收银机开始翻十年的小票，队伍就停住了。<bookmark mark='c'/>两个问题都合情合理。也许不该拿去问同一台机器。",
+    # ------------------------------------------------------------------ the opening
+    "The guard at a museum door has a clicker. How many visits this year? Easy: one click each.":
+        "博物馆门口的保安手里有一个计数器。今年有多少人次？很简单：来一个按一下。<bookmark mark='a'/>然后馆长问，一共来过多少个不同的人。<bookmark mark='b'/>这就是另一回事了。有人来过两次，要知道这一点，保安得记住每一张脸。<bookmark mark='c'/>没人做得到。但如果馆长能接受百分之一的误差，一点点记忆就够了，少得出人意料。",
+    # ------------------------------------------------------------------ the opening
+    "You're counting a big jar of coins. Somewhere past three thousand, the phone rings, and the number is gone.":
+        "你在数一大罐硬币。数到三千多的时候，电话响了，数字忘了。<bookmark mark='a'/>从头再数，一个小时就白费了。猜一个位置接着数，有些硬币就会数两遍，或者漏掉。<bookmark mark='b'/>可假如你每数一百枚就把总数记下来，并把数过的推到一边呢？<bookmark mark='c'/>那么被打断只损失一分钟，答案仍然分毫不差。",
+    # ------------------------------------------------------------------ the opening
+    "A friend is travelling for a month, and sends you a postcard every day.":
+        "一位朋友出门旅行一个月，每天给你寄一张明信片。<bookmark mark='a'/>星期四的那张比星期二的先到。<bookmark mark='b'/>第一周写的一张，等朋友都回家了才寄到。<bookmark mark='c'/>现在有人问，第一周一共写了几张。你要在信箱旁站多久，才敢说出一个数？",
+    # ------------------------------------------------------------------ the opening
+    "You change your phone number. You tell your mum, your school, the bank and the doctor.":
+        "你换了手机号。你告诉了妈妈、学校、银行和医生。<bookmark mark='a'/>这时门铃响了，你忘了告诉牙医。<bookmark mark='b'/>当天什么事也没有。一年以后，牙医拨的是一个早已不属于你的号码。<bookmark mark='c'/>如果你只在一个地方改过，需要它的人都从那里读，会怎么样？",
+    # ------------------------------------------------------------------ the opening
+    "You have a thousand letters to post, and the postbox is at the end of the road.":
+        "你有一千封信要寄，邮筒在路的尽头。<bookmark mark='a'/>你可以一次拿一封：走一千趟。<bookmark mark='b'/>也可以全装进一个袋子，只走一趟。路还是一样长。<bookmark mark='c'/>一台每秒要转发几百万条消息的计算机，面对的是同样的选择。",
+    # ------------------------------------------------------------------ the opening
+    "One secretary writes down everything that's said in a meeting, word after word, in perfect order.":
+        "一位秘书把会上说的每句话都记下来，一句接一句，顺序分毫不差。<bookmark mark='a'/>现在会场里有一千个人，同时开口说话。一支笔跟不上了。<bookmark mark='b'/>于是你请了十位秘书，每人一个本子。<bookmark mark='c'/>可是再也没人说得清，谁的话在先。你真正需要保住的，是哪一种顺序？",
+    # ------------------------------------------------------------------ the opening
+    "Which is cheaper? <bookmark mark='a'/> Say B has a billion rows of a hundred bytes, there are a hundred workers, and S grows from ten thousand rows to a hundred million. <bookmark mark='b'/> The cost of broadcasting grows in step with S. Shuffling costs about a hundred gigabytes whatever S is, because B dominates. <bookmark mark='c'/> They cross where S is about B over N, here ten million rows, one percent of B. Below that, broadcast. <bookmark mark='d'/> The planner has only an estimate to go on, and every worker must hold the copy in memory, so it's cautious. Spark broadcasts only tables it thinks are under ten megabytes, by default. And if the estimate is badly wrong, either choice is a disaster.":
+        "哪个更便宜？<bookmark mark='a'/>假设B有十亿行，每行一百字节，有一百个工作节点，S从一万行增长到一亿行。<bookmark mark='b'/>广播的代价随S同步增长。混洗不管S多大都要大约一百GB，因为B占大头。<bookmark mark='c'/>两者在S大约等于B除以N的地方相交，这里是一千万行，B的百分之一。低于它，就广播。<bookmark mark='d'/>规划器手里只有估计值，而每个节点都得在内存里放下副本，所以它很谨慎。Spark 默认只广播它估计小于十MB的表。如果估计错得离谱，哪种选择都是灾难。",
+    # ------------------------------------------------------------------ the opening
+    "Now turn the picture around. If every change is an event, then the present is a summary of the past.":
+        "现在把画面反过来。如果每次改动都是一个事件，那么现在就是过去的总结。<bookmark mark='a'/>开一个账户，存入五十，取出二十，存入十，余额依次是零、五十、三十、四十。<bookmark mark='b'/>要得到状态，就从空开始，一个一个地应用事件。这叫折叠，同样的事件总给出同样的状态。<bookmark mark='c'/>所以流和表是同一件东西的两种样子。把一串变化折叠起来，就是一张表。把表的每次变化记下来，就是一条流。我们那个压缩过的主题正是这样：两千次更新折叠成五十行。",
+    # ------------------------------------------------------------------ the opening
+    "Most pipelines begin in a database that another team owns.":
+        "大多数流水线始于另一个团队拥有的数据库。<bookmark mark='a'/>订单服务写自己的表，并把变更发布到一个主题。<bookmark mark='b'/>数据合约写明读者可以依赖什么：字段和类型，含义，比如金额以便士计、含税，有多新鲜，归谁管，以及允许哪些改动。<bookmark mark='c'/>读者依靠合约，绝不依靠内部表。<bookmark mark='d'/>现在一位开发者把 amount 改名为 total。检查在开发者那一侧运行，所以改动在部署之前就失败了，而不是三天后出现在仪表盘上。破坏性的改动需要一个新版本，和旧版本并行。",
+    # ------------------------------------------------------------------ the opening
+    "Can any answer be kept up to date?":
+        "任何答案都能保持最新吗？<bookmark mark='a'/>取一个对表的查询，有连接、过滤和计数，要求它的答案随着新行到来始终是最新的。<bookmark mark='b'/>不要重跑。只把变化推过整个计划。一个新订单变成一行连接结果，它要么通过过滤，要么不通过，并让一个计数变动一。这叫增量视图维护，它承诺的工作量和变化成正比，而不是和数据成正比。<bookmark mark='c'/>2013年，微分数据流把它推广到带循环的计算；2023年，一个叫 DBSP 的系统给出了一套代数，能把任何流查询变成增量的。<bookmark mark='d'/>哪些查询能便宜地维护，需要多少状态，还是开放问题。对某些连接，已经证明做不到。",
+    # ------------------------------------------------------------------ the opening
+    "Tests help most before anyone reads the data.":
+        "测试最有用的时候，是在有人读到数据之前。<bookmark mark='a'/>作业可以写好新快照而不发布，读者看到的仍是41版。<bookmark mark='b'/>测试在隐藏的快照上跑。通过了，就切换一个指针，所有读者同时移到42版。<bookmark mark='c'/>没通过，就永远不发布，读者保留上一个好版本。这叫写入、审计、发布。<bookmark mark='d'/>所以信任是建出来的：在产生数据的地方定合约，每一步都测试，留下线索追查故障，并且一次性发布。",
+    # ------------------------------------------------------------------ the opening
+    "Why is this worth the trouble?":
+        "费这番功夫值得吗？<bookmark mark='a'/>这些层级很小，这里每个两位，而在规整的数据里它们几乎不变，所以打包之后几乎不花什么。换来的是，嵌套记录得到了列式存储的一切好处。关于关键词的问题只读关键词和它们的层级，别的都不读。<bookmark mark='b'/>Dremel 的论文报告说，几秒钟就能对万亿行的表做汇总，它后来成了谷歌 BigQuery 的引擎。<bookmark mark='c'/>Parquet 用的是同样的层级。在内存里，Apache Arrow 用另一种方式存同样的树：指向子数组的偏移量，加上标记空值的位图。",
+    # ------------------------------------------------------------------ the opening
+    "What does this save on real text?":
+        "在真实文本上能省多少？<bookmark mark='a'/>我们把小说里的三十万个词当作一列。朴素地存，要2.58MB。<bookmark mark='b'/>其中有30515个不同的词，所以每个索引要15位。加上字典一共0.93MB，大约三分之一。单用 gzip 能到0.8。<bookmark mark='c'/>按阅读顺序，词几乎从不连续重复八次，所以游程编码帮不上忙。把这一列排序，就又减半，到0.47。<bookmark mark='d'/>十万个时间戳从800KB缩到138KB，每个11位。而且解码只是简单的算术，比 gzip 便宜得多。",
+    # ------------------------------------------------------------------ the opening
+    "Inside, the state is now exact. Outside, some results may have been seen twice.":
+        "在内部，状态现在是精确的。在外部，有些结果可能被看到了两次。<bookmark mark='a'/>一种办法是让重复无害。把每个结果写在它的窗口和键之下，同样的答案再写一遍也不会改变什么。这叫幂等的汇。<bookmark mark='b'/>另一种是把上次检查点以来的一切放在一个读者看不见的未提交事务里。检查点完成时，它就提交。<bookmark mark='c'/>崩溃之后，未提交的事务被丢弃，里面的记录重写一遍，所以读者每条只看到一次。<bookmark mark='d'/>这就是两阶段提交，由检查点来主持。Kafka 在2017年有了所需的事务。",
+    # ------------------------------------------------------------------ the opening
+    "These sketches share one property that matters most in practice.":
+        "这些草图有一个在实践中最要紧的共同点。<bookmark mark='a'/>在每个分区上各建一个，任意两个都能合成一个，保证不变。把计数器相加，或者保留较大的寄存器，或者把样本压缩到一起。<bookmark mark='b'/>于是一千个工作节点各画自己那份，再用一棵合并树得出答案。每小时存一个草图，就能汇总成一天或一年。<bookmark mark='c'/>存放它们的地方，叫做数据仓库。",
+    # ------------------------------------------------------------------ the opening
+    "You've added up a long shopping bill, and somebody drops in one more carton of milk.":
+        "你已经加好了一张长长的购物账单，有人又放进一盒牛奶。<bookmark mark='a'/>你不会从头再加。只要加上一个价格。<bookmark mark='b'/>现在他们拿走了车里最贵的东西，问现在最贵的是哪样。<bookmark mark='c'/>一次加法可答不上来。你得把所有东西再看一遍，除非事先多记了点什么。有些答案很容易保持最新，有些就不容易。",
+    # ------------------------------------------------------------------ the opening
+    "A football league keeps a table. After every match it changes, so you can look at it any evening.":
+        "足球联赛有一张积分榜。每踢完一场它就变，所以哪天晚上看都行。<bookmark mark='a'/>有三场因为下雪推迟，几个星期后才补踢。<bookmark mark='b'/>有一场的比分，误报了两次。<bookmark mark='c'/>到了最后一天，这张榜仍然要和你拿着全季所有比分从头算出来的一致。我们的榜上，是单词而不是进球。",
+    # ------------------------------------------------------------------ the opening
+    "In September 1999, NASA lost a spacecraft as it reached Mars.":
+        "1999年9月，美国宇航局的一艘探测器在抵达火星时失踪了。<bookmark mark='a'/>一个程序写出的数字，单位是磅力。<bookmark mark='b'/>读取它的程序以为是牛顿，而一牛顿还不到一磅力的四分之一。<bookmark mark='c'/>文件打得开，数字看上去也就是数字。<bookmark mark='d'/>悄悄出错的数据，大多就是这样出错的。怎样才能抓住它？",
+    # ------------------------------------------------------------------ the opening
+    "On election night, each polling station can count its own papers and phone in one small total. The papers never leave the room.":
+        "选举之夜，每个投票站可以清点自己的选票，再打电话报一个小小的总数。选票从不离开房间。<bookmark mark='a'/>所以不管国家多大，计票都很快。<bookmark mark='b'/>现在问个难一点的。两份长长的名单存在不同的城镇，找出两边都有的名字。<bookmark mark='c'/>总得有一份名单上路。是哪一份，又要走多远？",
+    # ------------------------------------------------------------------ the opening
+    "Look in any shared folder. Report. Report final. Report final two. Really final.":
+        "随便打开一个共享文件夹。报告。报告定稿。报告定稿二。真的定稿。<bookmark mark='a'/>一个人保存到一半，另一个人打开已有的部分，打印出半份报告。<bookmark mark='b'/>第三个人删掉旧文件，上个月的数字就永远没了。<bookmark mark='c'/>一家公司如果把数据存成一文件夹的文件，就会遇到同样的麻烦，而且是几百万个文件。",
+    # ------------------------------------------------------------------ the opening
+    "You're moving house, and it packs best if like goes with like: every plate in one crate, every book in another.":
+        "你在搬家，同类的东西放在一起最省地方：盘子都装一箱，书都装另一箱。<bookmark mark='a'/>可到了那头，每只盘子都要回到自己的房间、自己的架子上。<bookmark mark='b'/>就连原来空着的抽屉，也得空着还原。<bookmark mark='c'/>于是你给每样东西贴一张小标签。标签上最少写多少，还能把整个家还原出来？",
+    # ------------------------------------------------------------------ the opening
+    "Thirty classmates each fill in a form: name, birthday, address, shoe size.":
+        "三十个同学每人填一张表：姓名、生日、地址、鞋码。<bookmark mark='a'/>你只想知道平均鞋码。于是你翻过三十张纸，每张只看一个数字。<bookmark mark='b'/>要是有人把所有鞋码抄在一张纸条上，你一眼就看完了。<bookmark mark='c'/>同样的内容，只是换了个方向来存。",
+    # ------------------------------------------------------------------ the opening
+    "It's the busiest hour in a shop. The cashier needs one price, now.":
+        "这是店里最忙的一个小时。收银员现在就要查一个价格。<bookmark mark='a'/>老板凑过来，问同一台收银机另一个问题：十年来卖出的所有东西里，下雨天什么卖得最好？<bookmark mark='b'/>收银机开始翻十年的小票，队伍就停住了。<bookmark mark='c'/>两个问题都合情合理。也许不该拿去问同一台机器。",
+    # ------------------------------------------------------------------ the opening
+    "The guard at a museum door has a clicker. How many visits this year? Easy: one click each.":
+        "博物馆门口的保安手里有一个计数器。今年有多少人次？很简单：来一个按一下。<bookmark mark='a'/>然后馆长问，一共来过多少个不同的人。<bookmark mark='b'/>这就是另一回事了。有人来过两次，要知道这一点，保安得记住每一张脸。<bookmark mark='c'/>没人做得到。但如果馆长能接受百分之一的误差，一点点记忆就够了，少得出人意料。",
+    # ------------------------------------------------------------------ the opening
+    "You're counting a big jar of coins. Somewhere past three thousand, the phone rings, and the number is gone.":
+        "你在数一大罐硬币。数到三千多的时候，电话响了，数字忘了。<bookmark mark='a'/>从头再数，一个小时就白费了。猜一个位置接着数，有些硬币就会数两遍，或者漏掉。<bookmark mark='b'/>可假如你每数一百枚就把总数记下来，并把数过的推到一边呢？<bookmark mark='c'/>那么被打断只损失一分钟，答案仍然分毫不差。",
+    # ------------------------------------------------------------------ the opening
+    "A friend is travelling for a month, and sends you a postcard every day.":
+        "一位朋友出门旅行一个月，每天给你寄一张明信片。<bookmark mark='a'/>星期四的那张比星期二的先到。<bookmark mark='b'/>第一周写的一张，等朋友都回家了才寄到。<bookmark mark='c'/>现在有人问，第一周一共写了几张。你要在信箱旁站多久，才敢说出一个数？",
+    # ------------------------------------------------------------------ the opening
+    "You change your phone number. You tell your mum, your school, the bank and the doctor.":
+        "你换了手机号。你告诉了妈妈、学校、银行和医生。<bookmark mark='a'/>这时门铃响了，你忘了告诉牙医。<bookmark mark='b'/>当天什么事也没有。一年以后，牙医拨的是一个早已不属于你的号码。<bookmark mark='c'/>如果你只在一个地方改过，需要它的人都从那里读，会怎么样？",
+    # ------------------------------------------------------------------ the opening
+    "You have a thousand letters to post, and the postbox is at the end of the road.":
+        "你有一千封信要寄，邮筒在路的尽头。<bookmark mark='a'/>你可以一次拿一封：走一千趟。<bookmark mark='b'/>也可以全装进一个袋子，只走一趟。路还是一样长。<bookmark mark='c'/>一台每秒要转发几百万条消息的计算机，面对的是同样的选择，而且一次又一次。",
+    # ------------------------------------------------------------------ the opening
+    "One secretary writes down everything that's said in a meeting, word after word, in perfect order.":
+        "一位秘书把会上说的每句话都记下来，一句接一句，顺序分毫不差。<bookmark mark='a'/>现在会场里有一千个人，同时开口说话。一支笔跟不上了。<bookmark mark='b'/>于是你请了十位秘书，每人一个本子。每句话都记下来了。<bookmark mark='c'/>可是再也没人说得清，谁的话在先。你真正需要保住的，是哪一种顺序？",
+    # ------------------------------------------------------------------ the opening
+    "The first threat is that the data changes shape.":
+        "第一个威胁是数据改变了形状。<bookmark mark='a'/>订单多了一个币种字段，而去年的订单没有。<bookmark mark='b'/>新程序能读旧数据吗？能，因为这个字段有默认值，读者会填上。这叫向后兼容。旧程序能读新数据吗？也能。它们跳过不认识的。这叫向前兼容。<bookmark mark='c'/>Avro 对每种改动都有规则。没有默认值的新字段破坏前者。把整数变宽破坏后者。改名则两样都破坏。<bookmark mark='d'/>模式注册中心会在使用之前检查每个新版本。Iceberg 给列编号，所以在那里改名是安全的。",
+    # ------------------------------------------------------------------ the opening
+    "The expensive part is a join. A big table, B, has to meet a small one, S, and both are spread over N workers.":
+        "贵的部分是连接。一张大表B要和一张小表S相遇，两张表都分散在N个工作节点上。<bookmark mark='a'/>一种办法是把S完整地发给每个人。B从不移动，每个节点拿自己那份和副本匹配。这叫广播连接，代价是S的行数乘以N。<bookmark mark='b'/>另一种办法是把两张表的每一行都发到由键决定的节点，让能匹配的行碰面。这叫混洗连接。一行只有本来就在正确的地方才不用动，机会是N分之一。所以代价是B加S，乘以一减N分之一。",
+    # ------------------------------------------------------------------ the opening
+    "The columnar file that most warehouses and data lakes share is called Parquet. It came out in 2013.":
+        "多数数据仓库和数据湖共用的列式文件叫做 Parquet，2013年问世。<bookmark mark='a'/>文件开头和结尾是同样的四个字节，PAR1。中间，行被切成大块的横片，叫做行组，可以并行读取。<bookmark mark='b'/>在一个行组里，每一列完整地放在一起，叫做列块。<bookmark mark='c'/>列块再分成页。通常先是一个字典页，然后是数据页，每页有一个小页头、层级和值。<bookmark mark='d'/>文件尾存着模式，以及每个列块在哪里、怎么编码、统计信息是什么。所以读者先取文件尾，然后只取需要的列块。",
+    # ------------------------------------------------------------------ the opening
+    "Two kinds of question want different machines.":
+        "两种问题需要不同的机器。<bookmark mark='a'/>业务数据库回答许多小请求。取出1042号订单，改一下数量，提交。这只要几毫秒，只碰按键找到的几行。这叫做联机事务处理。<bookmark mark='b'/>分析正好相反。有史以来所有订单，按产品统计的总销售额是多少？这样的查询要读每一行的一两列，什么也不写。1993年，埃德加·科德把它命名为联机分析处理。<bookmark mark='c'/>放在同一个数据库上，长扫描会饿死短事务。所以业务数据库把整行放在一起，而数据的一份副本送到第二个专为扫描而建的系统。那就是数据仓库。",
+    # ------------------------------------------------------------------ the opening
+    "First, an argument about how to build it.":
+        "先说一场关于怎么搭建的争论。<bookmark mark='a'/>2011年，内森·马茨提出了后来所说的 Lambda 架构。一个慢的批处理作业从整个日志重新算出每个答案。因为它落后几个小时，再用一个快的流作业补上最近的部分，提问时把两者合并。于是一切都要写两遍，两个系统还必须一致。<bookmark mark='b'/>2014年，杰伊·克雷普斯问：为什么不只写一遍？在他的 Kappa 架构里只有流作业。要改它，就从偏移量零启动第二个版本，等它追上，再把读者切过去。<bookmark mark='c'/>毕竟，一个批次不过是一条有终点的流。",
+    # ------------------------------------------------------------------ the opening
+    "So no single part can promise exactly-once.":
+        "所以没有哪个部件能单独保证恰好一次。<bookmark mark='a'/>需要一个能倒带的源，所以最前面是日志。需要状态和它在日志中的位置一起保存。还需要一个重复也无害、或者能一次性提交的输出。<bookmark mark='b'/>拿掉任何一个，承诺就破了。不能倒带的源会丢事件，发邮件的输出会发两遍。<bookmark mark='c'/>即便如此，一个事件仍可能被处理不止一次。恰好一次的是它的效果。这样的承诺只能从头到尾来保证，中间哪一个零件都做不到。",
+    # ------------------------------------------------------------------ the opening
+    "The answer used by Apache Flink, published in 2015, takes a photograph of a running system without stopping it.":
+        "Apache Flink 采用的答案发表于2015年，它给运行中的系统拍照，而不必让它停下。<bookmark mark='a'/>记录从两个源流出，经过两个计数器，到达汇。<bookmark mark='b'/>要做检查点时，每个源记下自己的偏移量，并在记录中间放进一个标记，叫做屏障，让它顺流而下。<bookmark mark='c'/>有两个输入的计数器要等两边的屏障都到，先到的那一边先压住。这样它的状态就包含屏障之前的一切，不含之后的任何东西。这叫做对齐。<bookmark mark='d'/>它在后台保存状态，再把屏障传下去。<bookmark mark='e'/>等汇收齐所有屏障，检查点就完成了：偏移量和状态都属于同一个一致的时刻。没有环、屏障又对齐时，在途的记录一条也不用保存。",
+    # ------------------------------------------------------------------ the opening
+    "There's one drawback. It publishes the database's private tables, and soon every reader depends on their columns. A table called an outbox fixes that.":
+        "有一个缺点。它把数据库的内部表公开了，很快每个读者都依赖上这些列。一张叫做发件箱的表能解决这个问题。<bookmark mark='a'/>在把42号订单标为已付款的同一个事务里，服务在发件箱里写一行，说明这件事。两件事要么都发生，要么都不发生。<bookmark mark='b'/>只捕获并发布发件箱。<bookmark mark='c'/>于是读者得到的是专为他们设计的消息：订单已付款；而内部表可以自由改变形状。<bookmark mark='d'/>消息仍可能来两次，如果连接器还没记下位置就崩溃了。所以每条都有标识，读者丢掉见过的。",
+    # ------------------------------------------------------------------ the opening
+    "And the database already writes that order down.":
+        "而数据库早就把这个顺序写下来了。<bookmark mark='a'/>每个提交的改动都先进预写日志。所以，读这个日志，把每个改动作为事件发布出去。这叫做变更数据捕获。<bookmark mark='b'/>一次更新、一次插入和一次删除变成三个事件，以行的编号为键，所以每一行的改动都保持顺序。<bookmark mark='c'/>一个事件包含改之前的行、改之后的行，以及它在日志中的位置。主流数据库都允许读取它们的日志，有个叫 Debezium 的工具把日志变成流。<bookmark mark='d'/>开始时，它先给表拍一张快照，然后恰好从快照看到的位置开始跟着日志走。",
+    # ------------------------------------------------------------------ the opening
+    "The last answer is to let the operating system remember things.":
+        "最后一个答案是让操作系统来记东西。<bookmark mark='a'/>Kafka 把每个批次写进文件，自己不留缓存。内核本来就把最近的页放在内存里，所以跟得上的读者根本不会惊动磁盘。<bookmark mark='b'/>回头读昨天数据的读者确实要用磁盘，但那是一长段顺序读。没有东西存两遍，没有垃圾回收器去翻几百万条消息，代理重启时缓存还是热的。<bookmark mark='c'/>保证数据安全的，是其他机器上的副本，而不是每次写入都强制落盘。这些加在一起，让杰伊·克雷普斯在2014年报告了每秒两百万次写入，只用了三台普通机器。",
+    # ------------------------------------------------------------------ the opening
+    "The third answer is to stop touching the bytes.":
+        "第三个答案是别再碰那些字节。<bookmark mark='a'/>最直接的做法会一遍遍地复制它们：从磁盘到内核的页缓存，再到程序，再回到内核，最后到网卡。按 Kafka 论文的算法，一共四次复制、两次系统调用。<bookmark mark='b'/>有一个调用叫 sendfile，它让内核把文件直接交给网络。中间两次复制没了，系统调用也少了一次。<bookmark mark='c'/>这行得通，只因为代理从不看消息里面。磁盘上的，就是当初发来的，也就是将来读走的。如果程序必须加密，像 TLS 那样，零拷贝就没有了。",
+    # ------------------------------------------------------------------ the opening
+    "Finally, a partition must survive losing a machine, so there are copies of it.":
+        "最后，分区必须经得起丢掉一台机器，所以它有多个副本。<bookmark mark='a'/>一个代理当领导者，接收每一次写入。其他的是跟随者，像读者一样从它那里拉取。一条记录要等所有跟得上的副本都有了，才算提交，读者也才看得到它。这个位置叫做高水位。<bookmark mark='b'/>掉队的跟随者会被移出这个集合，所以一块慢磁盘拖不住大家。如果写入要等整个集合确认，而集合至少有两个，那么每次确认过的写入就有两份。<bookmark mark='c'/>所以两台机器就能承受失去一台，而多数投票需要三台。新的领导者只从跟得上的集合里选。",
+    # ------------------------------------------------------------------ the opening
+    "Readers can share the work. A team of them is called a consumer group.":
+        "读者可以分担工作。一队读者叫做消费者组。<bookmark mark='a'/>每个分区恰好由一个成员读，所以成员最多可以和分区一样多。另一个组可以读同一个日志，互不打扰。这里三个成员各持有四个分区。<bookmark mark='b'/>第四个成员加入，分区重新分配。范围分配重新切成四段，移动了六个分区。粘性分配只移动三个，这是最少的，因为新来的正好需要三个。<bookmark mark='c'/>然后二号成员离开。范围分配移动四个，粘性分配只移动二号原有的那三个。这很重要，因为每个被移动的分区都要停一下，等新主人找到位置。",
+    # ------------------------------------------------------------------ the opening
+    "Kafka was built at LinkedIn, and described in 2011.":
+        "Kafka 诞生于领英，2011年公开发表。<bookmark mark='a'/>一条有名字的流，比如网页浏览，叫做主题。它被切成若干分区，每个分区自己就是一个日志。记录加在末尾，每条得到一个编号，叫偏移量，写下后永不更改。<bookmark mark='b'/>在磁盘上，一个分区是一串叫做段的文件，每个以它的第一个偏移量命名，还有一个稀疏索引用来查找。只有最后一个段正在写入。默认每满一GB就开一个新的。<bookmark mark='c'/>而读者在每个分区上只需记住一个数：下一个要读的偏移量。它把这个数存到代理那里，崩溃之后就从那里接着读。",
+    # ------------------------------------------------------------------ the opening
+    "You've added up a long shopping bill, and somebody drops in one more carton of milk.":
+        "你已经加好了一张长长的购物账单，有人又放进一盒牛奶。<bookmark mark='a'/>你不会从头再加。只要加上一个价格。<bookmark mark='b'/>现在他们拿走了车里最贵的东西，问现在最贵的是哪样。<bookmark mark='c'/>一次加法可答不上来。你得把所有东西再看一遍，除非事先多记了点什么。有些答案很容易保持最新，有些就不容易。",
+    # ------------------------------------------------------------------ the opening
+    "A football league keeps a table. After every match it changes, so you can look at it any evening.":
+        "足球联赛有一张积分榜。每踢完一场它就变，所以哪天晚上看都行。<bookmark mark='a'/>有三场因为下雪推迟，几个星期后才补踢。<bookmark mark='b'/>有一场的比分，误报了两次。<bookmark mark='c'/>到了最后一天，这张榜仍然要和你拿着全季所有比分从头算出来的一致。我们的榜上，是单词而不是进球。",
+    # ------------------------------------------------------------------ the opening
+    "In September 1999, NASA lost a spacecraft as it reached Mars.":
+        "1999年9月，美国宇航局的一艘探测器在抵达火星时失踪了。<bookmark mark='a'/>一个程序写出的数字，单位是磅力。<bookmark mark='b'/>读取它的程序以为是牛顿，而一牛顿还不到一磅力的四分之一。<bookmark mark='c'/>文件打得开，数字看上去也就是数字。<bookmark mark='d'/>悄悄出错的数据，大多就是这样出错的。怎样才能抓住它？",
+    # ------------------------------------------------------------------ the opening
+    "On election night, each polling station can count its own papers and phone in one small total. The papers never leave the room.":
+        "选举之夜，每个投票站可以清点自己的选票，再打电话报一个小小的总数。选票从不离开房间。<bookmark mark='a'/>所以不管国家多大，计票都很快。<bookmark mark='b'/>现在问个难一点的。两份长长的名单存在不同的城镇，找出两边都有的名字。<bookmark mark='c'/>总得有一份名单上路。是哪一份，又要走多远？",
+    # ------------------------------------------------------------------ the opening
+    "Look in any shared folder. Report. Report final. Report final two. Really final.":
+        "随便打开一个共享文件夹。报告。报告定稿。报告定稿二。真的定稿。<bookmark mark='a'/>一个人保存到一半，另一个人打开已有的部分，打印出半份报告。<bookmark mark='b'/>第三个人删掉旧文件，上个月的数字就永远没了。<bookmark mark='c'/>一家公司如果把数据存成一文件夹的文件，就会遇到同样的麻烦，而且是几百万个文件。",
+    # ------------------------------------------------------------------ the opening
+    "You're moving house, and it packs best if like goes with like: every plate in one crate, every book in another.":
+        "你在搬家，同类的东西放在一起最省地方：盘子都装一箱，书都装另一箱。<bookmark mark='a'/>可到了那头，每只盘子都要回到自己的房间、自己的架子上。<bookmark mark='b'/>就连原来空着的抽屉，也得空着还原。<bookmark mark='c'/>于是你给每样东西贴一张小标签。标签上最少写多少，还能把整个家还原出来？",
+    # ------------------------------------------------------------------ the opening
+    "Thirty classmates each fill in a form: name, birthday, address, shoe size.":
+        "三十个同学每人填一张表：姓名、生日、地址、鞋码。<bookmark mark='a'/>你只想知道平均鞋码。于是你翻过三十张纸，每张只看一个数字。<bookmark mark='b'/>要是有人把所有鞋码抄在一张纸条上，你一眼就看完了。<bookmark mark='c'/>同样的内容，只是换了个方向来存。",
+    # ------------------------------------------------------------------ the opening
+    "It's the busiest hour in a shop. The cashier needs one price, now.":
+        "这是店里最忙的一个小时。收银员现在就要查一个价格。<bookmark mark='a'/>老板凑过来，问同一台收银机另一个问题：十年来卖出的所有东西里，下雨天什么卖得最好？<bookmark mark='b'/>收银机开始翻十年的小票，队伍就停住了。<bookmark mark='c'/>两个问题都合情合理。也许不该拿去问同一台机器。",
+    # ------------------------------------------------------------------ the opening
+    "The guard at a museum door has a clicker. How many visits this year? Easy: one click each.":
+        "博物馆门口的保安手里有一个计数器。今年有多少人次？很简单：来一个按一下。<bookmark mark='a'/>然后馆长问，一共来过多少个不同的人。<bookmark mark='b'/>这就是另一回事了。有人来过两次，要知道这一点，保安得记住每一张脸。<bookmark mark='c'/>没人做得到。但如果馆长能接受百分之一的误差，一点点记忆就够了，少得出人意料。",
+    # ------------------------------------------------------------------ the opening
+    "You're counting a big jar of coins. Somewhere past three thousand, the phone rings, and the number is gone.":
+        "你在数一大罐硬币。数到三千多的时候，电话响了，数字忘了。<bookmark mark='a'/>从头再数，一个小时就白费了。猜一个位置接着数，有些硬币就会数两遍，或者漏掉。<bookmark mark='b'/>可假如你每数一百枚就把总数记下来，并把数过的推到一边呢？<bookmark mark='c'/>那么被打断只损失一分钟，答案仍然分毫不差。",
+    # ------------------------------------------------------------------ the opening
+    "A friend is travelling for a month, and sends you a postcard every day.":
+        "一位朋友出门旅行一个月，每天给你寄一张明信片。<bookmark mark='a'/>星期四的那张比星期二的先到。<bookmark mark='b'/>第一周写的一张，等朋友都回家了才寄到。<bookmark mark='c'/>现在有人问，第一周一共写了几张。你要在信箱旁站多久，才敢说出一个数？",
+    # ------------------------------------------------------------------ the opening
+    "You change your phone number. You tell your mum, your school, the bank and the doctor.":
+        "你换了手机号。你告诉了妈妈、学校、银行和医生。<bookmark mark='a'/>这时门铃响了，你忘了告诉牙医。<bookmark mark='b'/>当天什么事也没有。一年以后，牙医拨的是一个早已不属于你的号码。<bookmark mark='c'/>如果你只在一个地方改过，需要它的人都从那里读，会怎么样？",
+    # ------------------------------------------------------------------ the opening
+    "You have a thousand letters to post, and the postbox is at the end of the road.":
+        "你有一千封信要寄，邮筒在路的尽头。<bookmark mark='a'/>你可以一次拿一封：走一千趟。<bookmark mark='b'/>也可以全装进一个袋子，只走一趟。路还是一样长。<bookmark mark='c'/>一台每秒要转发几百万条消息的计算机，面对的是同样的选择，而且一次又一次。",
+    # ------------------------------------------------------------------ the opening
+    "One secretary writes down everything that's said in a meeting, word after word, in perfect order.":
+        "一位秘书把会上说的每句话都记下来，一句接一句，顺序分毫不差。<bookmark mark='a'/>现在会场里有一千个人，同时开口说话。一支笔跟不上了。<bookmark mark='b'/>于是你请了十位秘书，每人一个本子。每句话都记下来了。<bookmark mark='c'/>可是再也没人说得清，谁的话在先。你真正需要保住的，是哪一种顺序？",
+    # ------------------------------------------------------------------ the opening
     "It starts with the simplest data structure that remembers time. It is called a log: records written down one after another, each with its number, and never changed.":
         "它从能记住时间的最简单的数据结构开始。它叫日志：一条接一条写下的记录，各有编号，从不更改。<bookmark mark='a'/>你今天已经不知不觉用过几百个了。数据库在改动数据之前，先把每个改动写进日志。一组服务器就一份日志达成一致，再各自按顺序执行。Git 的历史是快照的日志。<bookmark mark='b'/>2013年，搭建了 LinkedIn 数据基础设施的杰伊·克雷普斯提出，日志是在公司所有系统之间搬运数据的正确方式。",
     # ------------------------------------------------------------------ the opening
@@ -90,15 +396,9 @@ ZH = {
         "这是每秒150兆字节，而随机访问只有每秒三分之一兆字节。<bookmark mark='c'/>也没有索引要维护，所以有一周的数据时，"
         "一次追加的代价和没有数据时一样。而不同磁盘、不同 broker 上的分区，带宽可以相加：7块这样的磁盘，就是每秒一吉字节。",
     "The second answer: never send one message alone. <bookmark":
-        "第二个答案：永远不单独发送一条消息。<bookmark mark='a'/>生产者把发往同一分区的消息收集成一个批次，用一次请求发出整个批次。"
-        "broker 原样追加它，消费者也以同样的方式取回它。<bookmark mark='b'/>每个请求都有固定的开销，而一个批次把它分摊给其中所有的消息。"
-        "在 Kafka 论文里，一个生产者逐条发送时每秒发出5万条消息，按每批50条发送时则是40万条。<bookmark mark='c'/>代价是批次攒满期间几毫秒的延迟。"
-        "而且批次比单条消息好压缩得多，因为相邻的记录会重复彼此的字段。",
+        "第二个答案：永远不要单独发一条消息。<bookmark mark='a'/>生产者为每个分区攒一批，用一次请求发出去。broker 原样存下，读者也成批取走。<bookmark mark='b'/>每次请求都有固定的开销，一整批就把它摊薄了。在 Kafka 论文里，一个生产者一条一条地发，每秒五万条；每批五十条地发，每秒四十万条。<bookmark mark='c'/>代价是等一批攒满要几毫秒。而且成批的数据好压缩得多，因为相邻的记录总在互相重复。",
     "The third answer is to stop touching the bytes. <bookmark":
-        "第三个答案，是不再碰这些字节。<bookmark mark='a'/>用显而易见的方式提供数据时，数据要从磁盘复制进内核的页缓存，再进程序的缓冲区，"
-        "再回到内核的套接字缓冲区，最后送到网卡：按 Kafka 论文的算法，4次复制、2次系统调用。<bookmark mark='b'/>sendfile 调用让内核"
-        "把文件的页直接交给套接字，中间那两次复制，连同一次系统调用，就都消失了。<bookmark mark='c'/>这之所以可行，只是因为 broker 从不查看消息内部："
-        "磁盘上的字节，就是生产者发出的字节，也就是消费者收到的字节。像 TLS 那样在程序里加密，就放弃了零拷贝。",
+        "第三个答案，是别再碰这些字节。<bookmark mark='a'/>最直接的做法要一遍遍地复制：从磁盘到内核的页缓存，到程序里，再回到内核，最后到网卡。按 Kafka 论文的算法，这是四次复制、两次系统调用。<bookmark mark='b'/>有一个调用叫 sendfile，它让内核把文件直接交给网络。中间两次复制省掉了，系统调用也少了一次。<bookmark mark='c'/>这能行，只因为 broker 从来不看消息里面是什么。磁盘上的，就是当初发来的，也就是将来被读走的。如果程序必须加密，比如用 TLS，零拷贝就没有了。",
     "The last answer is to let the operating system do the":
         "最后一个答案，是让操作系统来做缓存。<bookmark mark='a'/>Kafka 把每个批次写进文件系统，自己不保留任何缓存。内核的页缓存装着最近的尾部，"
         "所以跟得上的消费者从内存读取，根本不用去问磁盘。<bookmark mark='b'/>重放昨天数据的消费者要从磁盘读，但是顺序读。程序的堆里没有第二份拷贝，"
@@ -113,11 +413,7 @@ ZH = {
         "<bookmark mark='c'/>更糟的是，两个写入者可能竞争，两个系统以相反的顺序应用它们的写入。<bookmark mark='d'/>解药是只写一次，写进数据库，"
         "再从那一个权威的顺序推导出其他所有副本：也就是数据库提交的顺序。",
     "And the database already writes that order down. <bookmark":
-        "而数据库本来就把这个顺序记了下来。<bookmark mark='a'/>每一次已提交的变更，都先进入它的预写日志，那是第35部分讲的。"
-        "变更数据捕获（CDC）读取这份日志，把每个变更作为一个事件发布出去。<bookmark mark='b'/>一次更新、一次插入和一次删除，"
-        "变成一个以行 id 为键的主题里的3个事件，于是每一行的变更都保持顺序，和第一章一样。<bookmark mark='c'/>一个事件带着该行变更前后的内容，"
-        "以及它在日志中的位置。PostgreSQL 通过逻辑解码公开它的日志，MySQL 通过它的二进制日志，而 Debezium 把两者都变成流。"
-        "<bookmark mark='d'/>开始时，连接器先给表做一个快照，然后恰好从快照所看到的那个位置起，跟随日志。",
+        "而数据库本来就把这个顺序记下来了。<bookmark mark='a'/>每一次提交的变更，都先写进它的预写日志。那就去读这份日志，把每个变更作为一个事件发布出去。这叫变更数据捕获。<bookmark mark='b'/>一次更新、一次插入、一次删除，变成三个事件，以行的 id 为键，所以每一行的变化都保持顺序。<bookmark mark='c'/>一个事件里有这一行之前的样子、之后的样子，以及它在日志里的位置。几大数据库都允许读取它们的日志，一个叫 Debezium 的工具把日志变成流。<bookmark mark='d'/>开始时，它先给表拍一张快照，然后恰好从快照看到的那一点起，跟着日志往下走。",
     "Raw change capture has one drawback: it publishes the":
         "原始的变更捕获有一个缺点：它发布的是数据库的内部表，每个读者都会依赖上这些表的列。第43部分的发件箱解决了这个问题。"
         "<bookmark mark='a'/>在把订单42标记为已付款的那个事务里，服务还会往发件箱表插入一行，描述这个事件。两者要么都提交，要么都不提交。"
@@ -295,10 +591,7 @@ ZH = {
         "重复级别小于等于1就开一个新章节，定义级别为2就往里追加一个关键词。<bookmark mark='b'/>读完六个数对，三本书就原样回来了：前两章分别有两个和一个关键词，第三章是空的，一本空书，还有 Highbury。"
         "<bookmark mark='c'/>而且因为每一列都带着自己的级别，查询可以只重建它读取的那部分记录，其余部分完全不碰。",
     "Why is this worth the trouble? <bookmark mark='a'/> The":
-        "为什么值得这么麻烦？<bookmark mark='a'/>级别是很小的整数，这里每个两位，像其他任何列一样按位打包、做游程编码；在规整的数据里它们几乎是常数，几乎不占空间。一个缺失的值只花费它的级别。作为回报，"
-        "嵌套的记录获得了列存储的全部好处：关于关键词的查询只读关键词和它们的级别，别的什么都不读。<bookmark mark='b'/>Dremel 的论文报告说，在万亿行的表上做聚合只需几秒，"
-        "这个系统后来成了 Google BigQuery 背后的引擎。<bookmark mark='c'/>Parquet 采用了同样的级别，存在每一个数据页里。在内存中，Apache Arrow 用另一种方式存放同样的树："
-        "用指向子数组的偏移量，加上标记空值的位图。",
+        "为什么值得这么麻烦？<bookmark mark='a'/>级别非常小，这里每个只有两位，在规整的数据里又几乎不变，打包以后几乎不占地方。换来的是，嵌套的记录也得到了列存储的全部好处。问关键词，就只读关键词和它们的级别，别的都不读。<bookmark mark='b'/>Dremel 的论文报告说，万亿行的表，几秒就能求和。它后来成了谷歌 BigQuery 背后的引擎。<bookmark mark='c'/>Parquet 用的是同样的级别。在内存里，Apache Arrow 换了一种方式存同样的树：用指向子数组的偏移量，再加上标出空值的位图。",
     # ------------------------------------------------------------------ s11_lakehouse
     "Chapter ten. Tables on object storage.":
         "第十章：对象存储上的表。",
@@ -365,10 +658,7 @@ ZH = {
         "把整数加宽会破坏向前兼容，而重命名两者都会破坏。<bookmark mark='d'/>模式注册表（schema registry）会在生产者使用每个新版本之前，按其主题的规则检查它，默认是向后兼容。"
         "而 Iceberg 用编号来指代列，所以在那里重命名是安全的：这就是第43部分的 API 演进，用在了数据上。",
     "Most pipelines begin in a database that another team owns.":
-        "大多数管道都起始于另一个团队拥有的数据库。<bookmark mark='a'/>订单服务写入它的表，并通过第三章的发件箱，把变更发布到一个主题。<bookmark mark='b'/>数据契约让这个接口变得明确，"
-        "就像 API 一样：字段和类型；含义，比如金额以便士为单位、含税；新鲜度；归属；以及允许哪些改动。<bookmark mark='c'/>消费者在契约之上构建，从不依赖这个服务的内部表。"
-        "<bookmark mark='d'/>现在，一位开发者把 amount 改名为 total。契约在生产者的持续集成中接受检查，所以这次改动在那里、在部署之前就失败了，而不是三天后才在某个仪表盘上暴露出来。"
-        "破坏性的改动需要一个新版本，与旧版本并行运行。",
+        "大多数管道，都从另一个团队的数据库开始。<bookmark mark='a'/>订单服务写自己的表，再把变化发布到一个主题。<bookmark mark='b'/>数据契约写明读者可以依靠什么：有哪些字段、什么类型；它们是什么意思，比如金额以便士计、含税；数据有多新；归谁管；哪些改动是允许的。<bookmark mark='c'/>读者依靠契约，从不依靠内部的表。<bookmark mark='d'/>现在，一位开发者把 amount 改名为 total。检查就在开发者那一边运行，所以改动在部署之前就失败了，而不是三天后才在某个仪表盘上露出来。不兼容的改动需要一个新版本，和旧版本并排运行。",
     "Contracts say what data should be; tests check what it is.":
         "契约说的是数据应该是什么样；测试检查的是它实际是什么样。<bookmark mark='a'/>dbt 用 SQL 构建数据仓库的表，在 dbt 里，测试就放在每张表旁边：这个键唯一，而且从不为空；这个状态只取这几个值；"
         "每个客户都存在于客户表中。<bookmark mark='b'/>每个测试都会编译成一个查询，找出违反它的行；查询什么都没返回，测试就通过。<bookmark mark='c'/>在第十三章的小说流上运行这样的测试。"
@@ -380,10 +670,7 @@ ZH = {
         "它们的负责人会收到通知。<bookmark mark='c'/>沿着边向后走，就会走向原因：支付接口。<bookmark mark='d'/>列级血缘能把范围进一步缩小，"
         "而 OpenLineage 标准让引擎在运行时报告这些边。",
     "Tests help most before anyone reads the data. <bookmark":
-        "测试在任何人读取数据之前最有用。<bookmark mark='a'/>第十章的表让这件事变得廉价：一个作业写出它的新快照，但不发布它，读者看到的仍是版本41。"
-        "<bookmark mark='b'/>测试在这个暂存的快照上运行。如果通过，发布就是一次原子的指针交换，每个读者同时切换到版本42。<bookmark mark='c'/>如果失败，这个快照永远不会被发布，"
-        "读者继续使用上一个好的版本。这就是写入、审计、发布（write, audit, publish），Iceberg 用表的分支来支持它。<bookmark mark='d'/>所以，信任是工程造出来的："
-        "在数据产生的地方有契约，每一步都有测试，有血缘来追踪故障，还有原子的发布。",
+        "测试在还没有人读数据的时候最有用。<bookmark mark='a'/>一个作业可以先写好新快照而不发布，读者看到的仍是版本41。<bookmark mark='b'/>测试就在这个藏起来的快照上跑。通过了，就换一个指针，所有读者一起转到版本42。<bookmark mark='c'/>没通过，它就永远不发布，读者继续用上一个好的版本。这叫写入、审计、发布。<bookmark mark='d'/>所以信任是一点点造出来的：数据产生的地方有契约，每一步都有测试，出了错有线索可查，发布则一次到位。",
     # ------------------------------------------------------------------ s14_job
     "Chapter thirteen. The Job as a stream.":
         "第十三章：作为流的那项任务。",

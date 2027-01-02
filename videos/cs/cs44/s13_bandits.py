@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from scipy.stats import beta as beta_dist
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, tag_box, trace
 
@@ -9,12 +11,28 @@ from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes
 class Bandits(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.thompson()
         self.regret()
         self.metrics()
         self.goodhart()
         self.dark()
         self.consent()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a week by a lake, and two places to fish. On Monday you catch two at the jetty and one at "
+            "the rocks. <bookmark mark='a'/> One day proves very little. <bookmark mark='b'/> But every day you "
+            "spend finding out is a day at the worse place. <bookmark mark='c'/> And what matters in the end is "
+            "your supper, not your notes. How do you share out the week?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(B.pic('fish', 1.8), 'jetty: 2', '#4CD98A', 50), B.named(B.pic('fish', 1.3), 'rocks: 1', '#FFD166', 50), buff=1.5), r"where will you go tomorrow?"),
+                B.Panel(picture("fish > ?"), r"one day proves little"),
+                B.Panel(picture("calendar > hourglass"), r"finding out costs days"),
+                B.Panel(picture("fish or clipboard"), r"supper, or notes?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Bandits and metrics", r"Should an experiment earn while it learns, \ and what "
@@ -313,14 +331,15 @@ class Bandits(WatchScene):
                           font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).move_to([2.4, -0.3, 0])
         with self.voiceover(
-            "Every A/B test is an experiment on people, usually a harmless one. <bookmark mark='a'/> In 2014 Adam "
-            "Kramer, Jamie Guillory and Jeffrey Hancock reported that for one week in January 2012, about six "
-            "hundred and eighty-nine thousand Facebook users had been shown fewer positive posts, or fewer negative "
-            "ones. <bookmark mark='b'/> Their own posts shifted slightly the same way. <bookmark mark='c'/> The "
-            "reaction was strong: no one had been asked, and the journal published an editorial expression of "
-            "concern. <bookmark mark='d'/> The Belmont Report of 1979 asks research on people for respect for "
-            "persons, beneficence and justice; few product tests meet an ethics board, but the principles apply. "
-            "<bookmark mark='e'/> Measuring without watching anyone is for the frontier."
+            
+            "Every A/B test is an experiment on people, though usually a harmless one. <bookmark mark='a'/> In "
+            "2014 Adam Kramer, Jamie Guillory and Jeffrey Hancock reported on a week in January 2012. About six "
+            "hundred and eighty-nine thousand Facebook users had been shown fewer happy posts, or fewer sad ones. "
+            "<bookmark mark='b'/> Their own posts moved slightly the same way. <bookmark mark='c'/> People were "
+            "angry. Nobody had been asked, and the journal published an editorial expression of concern. "
+            "<bookmark mark='d'/> The Belmont Report of 1979 asks anyone who studies people for respect, for "
+            "kindness and for justice. Few product tests ever go before an ethics board, but the principles still "
+            "hold. <bookmark mark='e'/> Can you measure without watching anyone? That's for the frontier."
         ) as vo:
             self.play(FadeIn(head), FadeIn(feed), Create(frame), FadeIn(fl))
             vo.wait_until("a")

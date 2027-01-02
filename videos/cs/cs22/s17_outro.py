@@ -23,7 +23,12 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Geometry", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            'We built exact integer predicates and a floating orientation filter with a rational fallback. We compared five convex-hull implementations with explicit counters, swept intersections, and proved a guard bound. Voronoi, Delaunay and lifting linked planar diagrams to three-dimensional hulls. Random order explained expected update costs and low-dimensional linear programming. Range queries, point location and approximate neighbour graphs showed different storage and query tradeoffs. Finally, a translating robot used configuration obstacles and independently checked collision-free segments. Every measurement belongs to its stated input, arithmetic and implementation model.'
+            
+            "So what did one little question give us? A way to ask left or right and always get the truth. The "
+            "tightest fence. Where the streets cross. How many guards a museum needs. The borders between "
+            "pizzerias, the best triangles, and the bowl that explains them both. A shuffle that beats any "
+            "opponent. Cafés on a screen, three billion neighbours, and a sandwich cut fairly. And a sofa that "
+            "became a dot."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -53,12 +58,11 @@ class Outro(WatchScene):
             (r"floating point, \ interval arithmetic and exact reals", [52]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 23 takes linear programming to many dimensions with the simplex method. "
-            "Part 27 builds fine-grained complexity on three-sum. Part 47's search engine adds vector search over "
-            "embeddings, with the graphs of chapter twelve, and Part 48 serves nearest-neighbour queries on maps. "
-            "Part 51 draws triangles with the orientation test, which graphics calls an edge function, and traces "
-            "rays through bounding-volume hierarchies. And Part 52 returns to floating point and computing with real "
-            "numbers."
+            
+            "Where this comes back. Part 23 takes the bakery to thousands of dimensions. Part 27 builds on the "
+            "three numbers that add up to zero. Parts 47 and 48 search by meaning, and find what's near you on a "
+            "map. Part 51 draws pictures with the left-or-right test, and follows rays of light. And Part 52 "
+            "returns to rounding."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -74,7 +78,11 @@ class Outro(WatchScene):
             (r"vectors", r"FAISS, \ pgvector, \ Lucene: \ HNSW graphs for embeddings"),
         ])
         with self.voiceover(
-            'These ideas recur in geographic overlay, mesh generation, graphics, robotics and vector search. Production systems choose different robustness policies, indexes and precision models. PostGIS, GEOS and S2 are not interchangeable implementations. CGAL and Triangle offer geometry algorithms with documented contracts. Sampling planners still require collision checking. Vector-search libraries offer graph and other index families. Our teaching implementations illustrate the primitives; they do not reproduce every library or establish production performance.'
+            
+            "All of this is at work around you. Maps are laid on top of each other. Bridges and wings are cut "
+            "into triangles. Robots feel their way, and search engines look for what's close in meaning. Real "
+            "libraries, such as CGAL, GEOS and S2, each make their own choices about rounding and speed. Ours are "
+            "built to be understood, and they don't stand in for those."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -93,7 +101,11 @@ class Outro(WatchScene):
             '$\\bigstar$ \\textit{Research.} \\ Reproduce an Indyk--Xu (2023) graph hard instance; \\ state the exact construction, \\ measure recall@10 and query distance evaluations.',
         ], font_size=22)
         with self.voiceover(
-            'The notes contain six worked exercises. The build exercise asks you to implement a bounded-integer hull in Pebble and verify it on the emulator; this chapter does not claim that port has already run. The starred exercise starts from a published graph hard instance, then asks you to state and test a specific modification. Pause to choose an exercise and record the input and arithmetic assumptions before implementing it.'
+            
+            "There are six problems in the notes, with solutions. The building one puts the fence into Pebble, "
+            "the machine we made, using whole numbers only. We haven't run that ourselves. The one with a star "
+            "begins with an input that defeats a popular network, and asks what you can do about it. Choose one, "
+            "and say first what numbers you allow."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)

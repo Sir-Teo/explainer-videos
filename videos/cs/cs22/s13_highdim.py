@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -9,9 +12,25 @@ from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class HighDim(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.curse()
         self.hnsw()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a row of houses, you have two neighbours. <bookmark mark='a'/> In a field of plots, you have "
+            "eight around you. <bookmark mark='b'/> In a block of flats, count above and below too, and it's "
+            "twenty-six. <bookmark mark='c'/> Every new direction multiplies it by about three. With twenty "
+            "directions, there are over three billion places next door. Where would you even begin to look?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house*3"), r"two neighbours"),
+                B.Panel(pix.grid([[1,1,1],[1,0,1],[1,1,1]], side=0.95), r"eight neighbours"),
+                B.Panel(B.row(*[pix.grid([[1,1,1],[1,m,1],[1,1,1]], side=0.6) for m in (1,0,1)], buff=0.5), r"twenty-six"),
+                B.Panel(B.row(B.say_(r'$3^{20}-1$', '#FFD166', 90), B.say_(r'=', '#FFFFFF', 90), B.say_(r'3{,}486{,}784{,}400', '#FF7A7A', 90), buff=0.4), r"next door, in twenty directions"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"High dimensions", r"Why does geometry break in a thousand dimensions?", lit=(1998, 2016), extra=((1998, r"Indyk--Motwani LSH"), (2016, r"HNSW")), part=PART, said="Chapter twelve. High dimensions.")
@@ -46,7 +65,14 @@ class HighDim(WatchScene):
                      font_size=19, color=GREY_A).move_to([3.6, 2.3, 0])
         dl = label(r"dimension $d$", font_size=18, color=GREY_A).move_to([3.6, -3.05, 0])
         with self.voiceover(
-            "Nearest-neighbour queries also arise for high-dimensional embeddings. <bookmark mark='a'/> Here are distances from one seeded query to two thousand uniform unit-cube points. The farthest-to-nearest ratio approaches one as dimension grows in these samples. <bookmark mark='b'/> On a separate twenty-thousand-point sample, we counted the kd-tree nodes visited for exact nearest-neighbour queries and checked each answer against a full distance scan. By twenty-four dimensions this run visits the entire tree. <bookmark mark='c'/> This is a warning about pruning and data distribution, not a universal lower bound on all high-dimensional indexes. Approximation and additional structure lead to other tradeoffs."
+            
+            "Why would anyone need so many directions? Because a language model turns every word and picture into "
+            "a list of hundreds of numbers, and then asks: what's nearby? <bookmark mark='a'/> Here are the "
+            "distances from one random point to two thousand others. In few dimensions, some are near and some "
+            "are far. In many, they're all nearly the same. <bookmark mark='b'/> So our clever boxes stop "
+            "helping. By twenty-four dimensions, the search has to open every one. <bookmark mark='c'/> That's "
+            "how it goes with random points. Real data is often kinder, and if a good answer will do in place of "
+            "the best, there are ways."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*t1.cells[0])), FadeIn(t1.rule), FadeIn(cap1),
                       FadeIn(VGroup(*t1.cells[1])), run_time=1.2)
@@ -115,7 +141,15 @@ class HighDim(WatchScene):
             side.width = 5.4
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "Approximate search admits several designs; locality-sensitive hashing is one. Here we illustrate a graph approach. <bookmark mark='a'/> Link points to nearby neighbours, preserving links in diverse directions. <bookmark mark='b'/> A query explores links toward better candidates with a bounded search beam. <bookmark mark='c'/> Malkov and Yashunin's HNSW adds sparse upper layers. This small drawing is a schematic of that navigation, not the recorded traversal of our twenty-thousand-point index. <bookmark mark='d'/> Our teaching graph uses clustered sixteen-dimensional data; the actual layer counts appear on screen. <bookmark mark='e'/> Production libraries use related ideas with different details. This sampled performance does not supply a worst-case guarantee; published work already exhibits hard inputs for popular graph rules."
+            
+            "One way is to ask around, as you would in a strange town. <bookmark mark='a'/> Join every point to a "
+            "few others close by, in different directions. <bookmark mark='b'/> To search, start anywhere, and "
+            "keep moving to whoever is closer to what you want. Keep a short list of the best so far. <bookmark "
+            "mark='c'/> Malkov and Yashunin added upper floors, with fewer points and longer jumps. You start at "
+            "the top, and come down as you get near. This picture is only a sketch. <bookmark mark='d'/> Ours has "
+            "sixteen dimensions, and the number of points on each floor is on the screen. <bookmark mark='e'/> "
+            "Search engines use versions of this every day. It usually works very well. Nobody can promise it, "
+            "and some inputs defeat it."
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[FadeIn(l_) for l_ in layers[::-1]], lag_ratio=0.3), run_time=2.0)
             vo.wait_until("a")
@@ -153,7 +187,14 @@ class HighDim(WatchScene):
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.28).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "We checked all one thousand true neighbour positions across a hundred held-out queries using full distance scans. <bookmark mark='a'/> A brute-force query evaluates twenty thousand distances. <bookmark mark='b'/> The single-layer nearest-link graph and the layered diverse-link graph use the beam widths shown. Their recall and distance counts are averages over the same queries. <bookmark mark='c'/> Recall at ten is the fraction of each query's ten true neighbours recovered, averaged across queries. Our diverse-link graph does better on these clustered samples. Counts include executed query distance evaluations, with repeated evaluations counted; they exclude index construction, memory traffic and elapsed latency. This is not a benchmark against LSH or a production library. <bookmark mark='d'/> FAISS, pgvector, Milvus and Lucene implement related vector-search methods. Their measured performance must be evaluated in their own versions and deployment conditions."
+            
+            "How good is asking around? We put a hundred questions, and compared the answers with the true ten "
+            "nearest. <bookmark mark='a'/> Checking everything takes twenty thousand distances for each question. "
+            "<bookmark mark='b'/> Here are two kinds of network: one where points know only their closest "
+            "neighbours, and one with floors and links in many directions. <bookmark mark='c'/> The score is how "
+            "many of the true ten you find, on average. The one with varied links does better, for far less work "
+            "than checking everything. We count distances here, and not seconds. <bookmark mark='d'/> FAISS, "
+            "pgvector, Milvus and Lucene are well-known programs of this kind. We haven't tested them."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

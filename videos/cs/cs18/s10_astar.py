@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, grid_table,
                                    load, mono, words)
@@ -10,10 +12,26 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class AStar(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.goal()
         self.landmarks()
         self.hierarchy()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're in Paris, and you want to drive to Madrid. You wouldn't start by looking at the roads to "
+            "Berlin. <bookmark mark='a'/> The method we have does exactly that. It spreads out the same in every "
+            "direction. <bookmark mark='b'/> You know roughly where Spain is. <bookmark mark='c'/> Can we give a "
+            "computer the same hunch, and still be certain that the route is the shortest?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'Paris', '#5AC8FA', 110), B.arrow(), B.say_(r'Madrid', '#FFD166', 110), buff=0.6), r"which roads would you look at?"),
+                B.Panel(picture("radar"), r"this method looks everywhere"),
+                B.Panel(picture("compass > pin"), r"you look towards Spain"),
+                B.Panel(picture("compass + seal > ?"), r"a hunch, and still certain?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, "Exact routes with less search", r"Why search where the destination isn't?", lit=(1968,), extra=((1968, r"Hart, \ Nilsson and Raphael: \ A*"),
@@ -56,15 +74,13 @@ class AStar(WatchScene):
             sets.add(VGroup(frame, g, s, t, lab))
         formula = MathTex("\\text{priority} = d(v) + h(v), \\qquad h(v) \\le \\text{true distance from } v \\text{ to } t,\\quad h(t)=0", font_size=28, color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "A point-to-point search can use its destination. <bookmark mark='a'/> The left panel shows "
-            "intersections actually expanded by Dijkstra on this query, not every vertex merely "
-            "discovered. White is the source and red the target. <bookmark mark='b'/> A star prioritizes "
-            "distance so far plus a lower bound on the remaining distance. With nonnegative edges, an "
-            "admissible estimate, zero at the goal, and reopening when an improved path reaches a "
-            "previously expanded vertex, the answer is exact. <bookmark mark='c'/> Our straight-line "
-            "bound uses the cheapest cost per unit distance, zero point three five. It is also consistent"
-            " on every city edge, so this experiment needs no reopening. The right panel shows its actual"
-            " expansions."
+            
+            "Here's that idea on our city. <bookmark mark='a'/> On the left is every crossing that Dijkstra works "
+            "through on the way from white to red. <bookmark mark='b'/> The new method is called A star. It ranks "
+            "a place by the distance travelled so far, plus a guess of what's left. As long as the guess is never "
+            "too high, the answer is still exactly right. <bookmark mark='c'/> Our guess is the straight line, at "
+            "the speed of the fastest road. Nothing could be quicker than that, so it's never too high. On the "
+            "right you can see how much of the city it skips."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sets[0]))
             vo.wait_until("a")
@@ -98,16 +114,14 @@ class AStar(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Road structure can give a stronger estimate than a straight line. <bookmark mark='a'/> "
-            "Precompute distances to and from four landmarks once, and reuse those tables across queries."
-            " On this undirected city the two directions agree. <bookmark mark='b'/> The triangle "
-            "inequality bounds distance from v to the target below by distance from a landmark to the "
-            "target minus distance from that landmark to v; the reverse-direction difference gives "
-            "another bound. <bookmark mark='c'/> Take the largest valid bound over landmarks. The two "
-            "panels show actual expansions for the same diagonal query, with both final distances checked"
-            " equal. <bookmark mark='d'/> Tables cost order landmarks times vertices in storage. "
-            "Preprocessing cost and expanded-vertex count are different measurements; neither is a "
-            "query-latency benchmark."
+            
+            "A straight line knows nothing about the roads. Can we guess better? <bookmark mark='a'/> Pick four "
+            "landmarks, here the corners of the city. Work out the distance from each to everywhere, once, and "
+            "keep the tables. <bookmark mark='b'/> Suppose a landmark is twenty minutes from your goal, and five "
+            "from where you are. Then you're at least fifteen minutes from your goal, whatever the roads do. "
+            "That's the triangle inequality. <bookmark mark='c'/> Take the best of the four, and the search gets "
+            "narrower still. The route is the same length. <bookmark mark='d'/> The price is memory: a few "
+            "numbers for every crossing."
         ) as vo:
             self.play(FadeIn(head), FadeIn(a_))
             vo.wait_until("a")
@@ -156,17 +170,15 @@ class AStar(WatchScene):
                   font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Contraction hierarchies precompute shortcut edges. <bookmark mark='a'/> Choose a vertex "
-            "order; our implementation uses a heuristic based on added shortcuts and contracted "
-            "neighbours, not a supplied road-importance label. <bookmark mark='b'/> When contracting v, "
-            "preserve a path between each pair of remaining neighbours. If no equally short witness "
-            "avoiding v is found, add a shortcut. Here length one plus two becomes a shortcut of three, "
-            "while the alternative costs seven. <bookmark mark='c'/> The query searches upward in the "
-            "order from both endpoints. The dots show those two expansion sets on the same diagonal trip."
-            " <bookmark mark='d'/> Shortcuts ensure that some shortest route has an equivalent "
-            "upward-then-downward representation; not every original shortest path literally has that "
-            "shape. <bookmark mark='e'/> A bounded witness search can add extra shortcuts without losing "
-            "correctness. Performance depends on the graph, ordering and implementation."
+            
+            "Real journeys start on small streets, join a big road, and end on small streets. Can a program "
+            "discover that by itself? <bookmark mark='a'/> It puts all the crossings in order, from least to most "
+            "important, by a simple rule of its own. <bookmark mark='b'/> Then it removes them one by one. If "
+            "removing v would break the shortest way between two neighbours, it adds a shortcut. Here one plus "
+            "two becomes a shortcut of three, since the other way costs seven. <bookmark mark='c'/> To answer a "
+            "question, search from both ends, and only ever go up in importance. The dots show how little is left "
+            "to look at. <bookmark mark='d'/> The answer is still exact. Some shortest route always goes up "
+            "through the shortcuts and then down. <bookmark mark='e'/> How well it works depends on the map."
         ) as vo:
             self.play(FadeIn(head), Create(toy), FadeIn(tl), FadeIn(dots), FadeIn(city))
             vo.wait_until("a")
@@ -208,14 +220,12 @@ class AStar(WatchScene):
         if side.width > 5.0:
             side.scale_to_fit_width(5.0).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "These are forty fixed queries on one synthetic city of four thousand eight hundred "
-            "intersections. <bookmark mark='a'/> The bars count actual expanded vertices, averaged over "
-            "queries. Bidirectional searches count both sides; they may count an intersection twice. "
-            "<bookmark mark='b'/> We independently check every reported route distance against the plain "
-            "Dijkstra result. Landmark tables are reused, and hierarchy preprocessing is recorded "
-            "separately as one observed build. <bookmark mark='c'/> Fewer expansions explain a possible "
-            "source of savings, but do not measure response time. This experiment makes no claim about "
-            "phone latency or how the ratio scales to a continental network."
+            
+            "Here are forty trips across our city. <bookmark mark='a'/> The bars show how many crossings each "
+            "method worked through, on average. <bookmark mark='b'/> Every answer was checked against plain "
+            "Dijkstra, and every one was right. The shortcuts come out best, but they had to be prepared "
+            "beforehand. <bookmark mark='c'/> And this is a count of crossings. It isn't the time your phone "
+            "takes, and it doesn't tell you what happens on the map of a continent."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ch[0]), FadeIn(ch.names), FadeIn(yl), FadeIn(ch.bars[:4]), FadeIn(ch.vals[:4]))
             vo.wait_until("a")

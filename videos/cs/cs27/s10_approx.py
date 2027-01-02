@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load)
 
@@ -7,9 +10,25 @@ from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Approx(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.gap()
         self.maxsat()
         self.table()
+
+    def way_in(self):
+        with self.voiceover(
+            "A van has a hundred stops to make, and the very shortest route is too hard to find. Nobody minds, "
+            "though, if it's one per cent too long. <bookmark mark='a'/> So you settle for nearly right. Surely "
+            "that's easy. <bookmark mark='b'/> For some jobs it is. For others, even getting close is as hard as "
+            "getting it perfect. <bookmark mark='c'/> Where does close enough stop being easy?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.van(2.8),B.pic("map_dots",2.6),buff=0.8), r"a hundred stops"),
+                B.Panel(B.row(B.say_(r"100","#4ADE80",130),B.say_(r"or","#9CA3AF",80),B.say_(r"101?","#FFD166",130),buff=0.8), r"nearly right will do"),
+                B.Panel(picture("target + barrier"), r"sometimes you can't get near"),
+                B.Panel(picture("target > ?"), r"how close is easy?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Hardness of approximation", r"Why can't some approximations be improved?", lit=(1991, 2001), extra=((1991, r"Feige--Goldwasser--Lov\'asz--Safra--Szegedy"),
@@ -36,7 +55,13 @@ class Approx(WatchScene):
                   r"$1 - \varepsilon$ is too", font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.3).next_to(lab, DOWN, buff=0.6)
         with self.voiceover(
-            "PCPs imply hardness of approximation through a gap-preserving reduction. <bookmark mark='a'/> Encode each verifier acceptance test as a bounded-arity constraint, with proof bits serving as assignment variables. <bookmark mark='b'/> Perfect completeness gives an assignment satisfying every constraint in a yes-instance. <bookmark mark='c'/> Soundness bounds the fraction that any assignment can satisfy in a no-instance, leaving a constant gap. Conversion to a particular clause format may change that constant. <bookmark mark='d'/> An approximation strong enough to distinguish the two cases would solve the original NP-hard decision problem. The objective, reduction, completeness and soundness parameters determine the actual approximation threshold."
+            
+            "Here's why such proofs matter for getting close. <bookmark mark='a'/> Turn each possible glance into "
+            "one small rule, with the bits of the proof as unknowns. <bookmark mark='b'/> If the claim is true, "
+            "some proof satisfies every rule. <bookmark mark='c'/> If it's false, every proof breaks a fixed "
+            "share of them. There's nothing in between. <bookmark mark='d'/> So if you could get close enough to "
+            "the best score, you'd see which side you're on, and you'd have solved an NP-hard problem. Getting "
+            "close is just as hard as getting it right."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bar), FadeIn(lab[0]))
             vo.wait_until("a")
@@ -74,7 +99,14 @@ class Approx(WatchScene):
                   font_size=21, color=YES),
         ).arrange(DOWN, buff=0.22).next_to(tl, DOWN, buff=0.35)
         with self.voiceover(
-            "Consider MAX-E3SAT with three distinct variables in each clause. <bookmark mark='a'/> A uniform random assignment satisfies each such clause with probability seven eighths, so linearity of expectation guarantees that fraction on average. Conditional expectation can derandomize this guarantee. <bookmark mark='b'/> Their better scores concern this sample distribution and do not improve a worst-case approximation guarantee. <bookmark mark='c'/> Håstad proved that for every fixed positive epsilon, distinguishing satisfiable instances from instances with optimum at most seven eighths plus epsilon is NP-hard. <bookmark mark='d'/> Consequently, a deterministic polynomial-time algorithm beating that threshold would imply P equals NP."
+            
+            "Here's the cleanest example. Each rule names three different variables, and you want to satisfy as "
+            "many rules as you can. <bookmark mark='a'/> Toss a coin for every variable. Each rule fails only one "
+            "time in eight, so you get seven eighths on average. And you can reach that without luck. <bookmark "
+            "mark='b'/> On random formulas, these methods do better. But those are easy days. <bookmark "
+            "mark='c'/> In the worst case, Håstad proved that getting any fixed bit beyond seven eighths is "
+            "NP-hard. <bookmark mark='d'/> So nobody will find a fast method that always beats the coin, unless P "
+            "equals NP."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(tl))
             for mk, ln in zip("abcd", lines):
@@ -101,7 +133,13 @@ class Approx(WatchScene):
         note = label(r"the last two rows have a gap between what we can do and what we can rule out: \ chapter 10",
                      font_size=22, color=HEAD).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Compare approximation thresholds only for the stated optimization problems and models. <bookmark mark='a'/> MAX-E3SAT has the seven-eighths guarantee. The MAX-E3LIN result instead concerns distinguishing almost-satisfiable linear systems from systems whose optimum is near one half; exactly satisfiable linear systems are solved by elimination. <bookmark mark='b'/> Set-cover hardness has logarithmic dependence on the universe size. Clique hardness gives an n to the one-minus-epsilon barrier, while the trivial n approximation is merely a simple baseline, not the best known algorithm. <bookmark mark='c'/> Vertex cover and MAX-CUT retain gaps between unconditional algorithms and known hardness. The next chapter explains which sharper barriers would follow from the Unique Games Conjecture."
+            
+            "Every problem has its own line. <bookmark mark='a'/> For three-variable rules it's seven eighths. "
+            "For equations with three unknowns it's one half. That's for systems you can almost solve, since the "
+            "ones you can solve completely are easy. <bookmark mark='b'/> To cover a set with as few pieces as "
+            "possible, you lose a factor that grows like a logarithm. And for the largest group of mutual "
+            "friends, you can hardly get anywhere. <bookmark mark='c'/> For the last two, the best method and the "
+            "best proof don't meet yet. There's a gap, and one bold guess would close it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

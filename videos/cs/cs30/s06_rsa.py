@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -11,10 +12,27 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, gri
 class Rsa(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.toy()
         self.why()
         self.real()
         self.textbook()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a letterbox in your front door. The whole street can push a letter through it, and nobody "
+            "has to ask you for a key. <bookmark mark='a'/> But only you can open the door and read what's there. "
+            "<bookmark mark='b'/> Anybody can put something in, and one person can take it out. Ordinary keys "
+            "aren't like that. If a key locks a drawer, it opens it too. <bookmark mark='c'/> How do you build a "
+            "letterbox out of numbers?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope*3 > door"), r"anybody can post a letter"),
+                B.Panel(picture("key > door"), r"only you can open it"),
+                B.Panel(picture("key = key"), r"one key locks and unlocks"),
+                B.Panel(B.row(B.pic("door",2.5),B.say_("?","#FFD166",150),B.say_(r"$n = p\,q$","#FFD166",120),buff=0.6), r"a letterbox made of numbers?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"RSA", r"Can a key be public and still lock a secret?", lit=(1977,), extra=((1977, r"Rivest, \ Shamir, \ Adleman"),), part=PART, said="Chapter five. RSA.")
@@ -44,16 +62,16 @@ class Rsa(WatchScene):
         note = label(r"anyone may encrypt with $(n, e)$; \ only the holder of $d$ \ (who knows $p$ and $q$) \ can "
                      r"decrypt", font_size=22, color=YES).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Diffie and Hellman described public-key encryption but did not build it. The next year Ron Rivest, Adi "
-            "Shamir and Leonard Adleman did. <bookmark mark='a'/> Pick two primes, here sixty-one and fifty-three, and "
-            "multiply them: three thousand two hundred and thirty-three. This product n is public. <bookmark mark='b'/> "
-            "Count how many numbers below n share no factor with it: phi of n, which is easy only if you know the two "
-            "primes: three thousand one hundred and twenty. <bookmark mark='c'/> Choose a public exponent, "
-            "seventeen, and compute its inverse modulo phi with Euclid: two thousand seven hundred and fifty-three, "
-            "the private exponent. <bookmark mark='d'/> To encrypt the message sixty-five, raise it to the seventeenth "
-            "power mod n: two thousand seven hundred and ninety. To decrypt, raise that to the private exponent, and "
-            "sixty-five comes back. <bookmark mark='e'/> The pair n and e can be published. Decrypting needs d, and "
-            "computing d needs the primes."
+            
+            "The next year Ron Rivest, Adi Shamir and Leonard Adleman built the letterbox. <bookmark mark='a'/> "
+            "Pick two primes, here sixty-one and fifty-three. Multiply them: three thousand two hundred and "
+            "thirty-three. Everybody may know that. <bookmark mark='b'/> Now count the numbers below it that "
+            "share no factor with it. If you know the two primes, that's easy: three thousand one hundred and "
+            "twenty. <bookmark mark='c'/> Choose a public number, seventeen, and find its partner on that clock. "
+            "There it is again: two thousand seven hundred and fifty-three. Keep that one to yourself. <bookmark "
+            "mark='d'/> To post the message sixty-five, raise it to the power seventeen: two thousand seven "
+            "hundred and ninety. To read it, raise that to your secret power, and sixty-five comes back. "
+            "<bookmark mark='e'/> To find your secret number, a thief would need those two primes."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -72,14 +90,14 @@ class Rsa(WatchScene):
 
     def why(self):
         with self.voiceover(
-            "Why does this work? <bookmark mark='a'/> Because d is the inverse of e modulo phi of n, e times d is one "
-            "more than a multiple of phi. <bookmark mark='b'/> So raising the ciphertext to d gives m to the e d, "
-            "which is m times m to the phi, raised to some power. By Euler's theorem from chapter three, m to the phi "
-            "is one, and m is left. <bookmark mark='c'/> Euler needs m to share no factor with n; for the vanishingly "
-            "rare messages that do, check the equation modulo p and modulo q separately and combine the two with the "
-            "Chinese remainder theorem. <bookmark mark='d'/> The security assumption is that, knowing only n and e, "
-            "nobody can take e-th roots modulo n. <bookmark mark='e'/> Factoring n would break it. Whether there is "
-            "an easier way to break it than factoring is still unknown."
+            
+            "Why does the message come back? <bookmark mark='a'/> Multiply the public number and its partner, and "
+            "you get one more than a whole number of trips round the ring. <bookmark mark='b'/> So raising to one "
+            "and then the other takes you round and round, back to the start, and then one step further. That one "
+            "step is the message. <bookmark mark='c'/> For the very few messages that share a factor with n, you "
+            "check the two primes separately, and it still works. <bookmark mark='d'/> We're betting that without "
+            "the secret, nobody can go backwards. <bookmark mark='e'/> If you can split n into its primes, you "
+            "can. Is there an easier way in? Nobody knows, even now."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(pix.math("m", YES, 150), B.arrow(), pix.math("m^e", NO, 150), B.arrow(), pix.math("m", YES, 150), buff=0.6), r"why does it come back?", HEAD),
@@ -113,14 +131,14 @@ class Rsa(WatchScene):
                   r"keeps $p$ and $q$", font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Real keys use primes of a thousand bits or more. <bookmark mark='a'/> To find one, pick a random odd "
-            "number of the right size and test it with Part 20's Miller-Rabin test, and keep going until one passes. "
-            "Primes are plentiful: by the prime number theorem, about one odd number in three hundred and fifty-five at "
-            "this size is prime, and our three searches took three hundred and fifty-four, ninety-nine and three "
-            "hundred and sixty tries. <bookmark mark='b'/> A complete two-thousand-bit key took under a second. "
-            "<bookmark mark='c'/> Decrypting directly costs twenty-nine milliseconds. Decrypting modulo p and modulo q "
-            "separately, with half-size numbers, and combining by the Chinese remainder theorem, costs nine: over "
-            "three times faster, which is why every implementation keeps the primes in the private key."
+            
+            
+            "Real primes here have a thousand bits or more. <bookmark mark='a'/> To find one, pick a big odd "
+            "number at random, and test it. At that size about one odd number in three hundred and fifty-five is, "
+            "so you don't wait long. Ours took three hundred and fifty-four tries, then ninety-nine, then three "
+            "hundred and sixty. <bookmark mark='b'/> A whole key took less than a second. <bookmark mark='c'/> "
+            "Reading a message takes twenty-nine milliseconds. But you know the two primes, so you can do the sum "
+            "on two smaller clocks and put the answers together. That takes nine."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -153,17 +171,18 @@ class Rsa(WatchScene):
                   font_size=22, color=GREY_A),
         ).arrange(DOWN, buff=0.24).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
-            "Raising to a power is not yet encryption. <bookmark mark='a'/> Textbook RSA is deterministic, so by Part "
-            "29's definition it is not secure: an attacker can encrypt guesses and compare. <bookmark mark='b'/> It is "
-            "also malleable. Multiply a ciphertext by two to the e, and the message inside doubles. <bookmark "
-            "mark='c'/> We encoded pay Bob one hundred dollars as a number, multiplied its ciphertext, and it decrypted "
-            "to exactly twice the number. <bookmark mark='d'/> The standard fix is optimal asymmetric encryption "
-            "padding, OAEP, from Mihir Bellare and Phillip Rogaway: mix the message with fresh randomness through two "
-            "hash-based masks before encrypting. <bookmark mark='e'/> Now two encryptions of the same message differ, "
-            "and the round trip checks our encoding. <bookmark mark='f'/> The same trapdoor signs: raise "
-            "a hash of the message to the private exponent, and anyone can check it with the public one. Hashing first "
-            "matters, because raw signatures multiply too. <bookmark mark='g'/> Use a standard signature encoding in practice; the "
-            "arithmetic alone does not define a secure scheme."
+            
+            
+            "But please don't use it like that. <bookmark mark='a'/> The same letter always looks the same, so an "
+            "attacker can post their own guesses and compare. <bookmark mark='b'/> And a stranger can change "
+            "what's inside. Multiply the locked message by the right number, and the one inside doubles. "
+            "<bookmark mark='c'/> We locked up: pay Bob one hundred dollars. We multiplied, and out came exactly "
+            "twice the number. <bookmark mark='d'/> The cure is called OAEP, from Mihir Bellare and Phillip "
+            "Rogaway. It stirs fresh random bits into the message first. <bookmark mark='e'/> Now the same "
+            "message looks different each time, and it still comes back. <bookmark mark='f'/> You can also run "
+            "the whole thing backwards, and that gives you a signature: only you could have made it, and anyone "
+            "can check it. Hash the message first, or the doubling trick works there too. <bookmark mark='g'/> "
+            "And use a tested library."
         ) as vo:
             self.play(FadeIn(head))
             for mk, ln in zip("abcdefg", lines):

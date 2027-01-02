@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, flow_box, load, mono)
 
@@ -11,8 +12,25 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, flo
 class Pki(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.chain()
         self.transparency()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody in a smart uniform rings your doorbell, says they've come about the gas, and holds up a "
+            "badge with their photo on it. <bookmark mark='a'/> Very nice. But who says the badge is real? They "
+            "do. <bookmark mark='b'/> So you close the door and phone the gas company. And you don't use the "
+            "number on the badge. You use the one you had already. <bookmark mark='c'/> Every time you open your "
+            "bank's website, your browser does that for you. Whose number does it ring?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("door",2.5),B.named(picture("person").scale_to_fit_height(1.8),"GAS",size=50),buff=0.8), r"who is at the door?"),
+                B.Panel(picture("passport + ?"), r"who says it is real?"),
+                B.Panel(picture("desk_phone"), r"ring a number you trust"),
+                B.Panel(picture("browser > desk_phone > ?"), r"whose number does it ring?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Certificates and trust", r"Whose public key is this?", lit=(1988, 2011, 2013), extra=((1988, r"X.509"), (2011, r"DigiNotar"), (2013, r"Certificate Transparency"),
@@ -42,15 +60,15 @@ class Pki(WatchScene):
         note = label(r"a certificate: \ ``this public key belongs to this name'', \ signed by someone you already "
                      r"trust", font_size=21, color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "A signature tells you which key signed. It does not tell you whose key that is. <bookmark mark='a'/> A "
-            "certificate binds a name to a public key, and is signed by a certificate authority. Here the website "
-            "pebble dot example has a key, certified by an intermediate authority, which is certified in turn by a "
-            "root authority. <bookmark mark='b'/> The root's key is not certified by anyone: it ships inside your "
-            "browser or operating system, in a list of about a hundred and fifty root certificates. <bookmark mark='c'/> Our "
-            "chain, signed with our ECDSA, verifies. Change one character of the website's name and the signature "
-            "fails. A certificate the attacker signs with their own key fails too, because no trusted root vouches "
-            "for it. <bookmark mark='d'/> So trust is delegated: you trust the roots, the roots trust the "
-            "intermediates, and they vouch for websites."
+            
+            "A signature tells you which key was used. It doesn't tell you whose key it is. <bookmark mark='a'/> "
+            "A certificate does: it says this key belongs to this name, and somebody has signed that. Here our "
+            "website was signed for by one authority, and that one by a bigger one, called a root. <bookmark "
+            "mark='b'/> Nobody signs for the root. That's the phone number you had already: your browser comes "
+            "with a list of about a hundred and fifty of them. <bookmark mark='c'/> Our chain checks out. Change "
+            "one letter of the name, and it doesn't. Sign your own, and it's refused, because no root stands "
+            "behind it. <bookmark mark='d'/> So you trust the roots, they trust the ones in the middle, and those "
+            "vouch for the website."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -71,17 +89,18 @@ class Pki(WatchScene):
                  say="Your browser trusts hundreds of certificate authorities. One of them is careless. Which websites are at risk?",
                  reveal="Every website: any root can certify any name.")
         with self.voiceover(
-            "The weakness of this system is its breadth. <bookmark mark='a'/> Any trusted root can certify any name, so "
-            "the least careful authority sets the security of every website. <bookmark mark='b'/> In 2011 the Dutch "
-            "authority DigiNotar was broken into, and certificates for google dot com, signed by a trusted root, were "
-            "used to intercept users in Iran. DigiNotar was removed from every browser and went bankrupt. <bookmark "
-            "mark='c'/> The response, from Ben Laurie and Adam Langley at Google, was Certificate Transparency: every "
-            "certificate must be recorded in public, append-only logs. <bookmark mark='d'/> The logs are Part 29's "
-            "Merkle trees. A short proof shows that a certificate is in the log, and another that the log has only ever "
-            "grown, never been rewritten. <bookmark mark='e'/> Since 2018 Chrome rejects certificates that cannot prove "
-            "they were logged, so a misissued certificate can no longer be used in secret. <bookmark mark='f'/> And "
-            "since Let's Encrypt began issuing free, automated certificates in 2015, most of the web has moved to "
-            "HTTPS."
+            
+            
+            
+            "But look at the weak spot. <bookmark mark='a'/> Any root on that list can vouch for any website at "
+            "all. So you're only as safe as the most careless one. <bookmark mark='b'/> In 2011 somebody broke "
+            "into DigiNotar, a Dutch authority, and made certificates for Google. They were used to spy on people "
+            "in Iran. Every browser threw DigiNotar out, and it went bankrupt. <bookmark mark='c'/> Then Ben "
+            "Laurie and Adam Langley at Google had an idea: every certificate has to be written in a public log. "
+            "<bookmark mark='d'/> The log is one of those hash trees. You can prove that a certificate is in it, "
+            "and that nobody has gone back and changed the past. <bookmark mark='e'/> Since 2018 Chrome turns "
+            "away certificates that aren't in a log, so a fake can't stay hidden. <bookmark mark='f'/> And since "
+            "Let's Encrypt began in 2015, certificates have cost nothing. Now nearly every site has a padlock."
         ) as vo:
             B.storyboard(self, vo, ["a", "b", "were used to", "c", "d", "e", "And since Let's"], [
                 B.Panel(pix.graph({"root": (0, 1.6), "a": (-3, 0), "b": (0, 0), "c": (3, 0)}, [("root", "a"), ("root", "b"), ("root", "c")], lit=("root",), names={"a": "", "b": "", "c": ""}, r=0.6), r"trust runs down from a few names"),

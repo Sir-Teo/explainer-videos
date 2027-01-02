@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, sci)
 
@@ -9,9 +12,26 @@ from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Sqrt(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.blocks()
         self.tree()
         self.numbers()
+
+    def way_in(self):
+        with self.voiceover(
+            "Try a very long sum on a tiny notepad. There isn't room for all of it, so you rub some lines out. "
+            "<bookmark mark='a'/> Later you need one of those lines again, so you work it out again. <bookmark "
+            "mark='b'/> It costs you time, but it saves you paper. <bookmark mark='c'/> How tiny could the "
+            "notepad be, if you never ran out of patience? The answer stood still for half a century, and then it "
+            "moved."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("person > calculator"), r"a long sum, little paper"),
+                B.Panel(picture("repeat"), r"work it out again"),
+                B.Panel(picture("hourglass or clipboard"), r"spend time, save paper"),
+                B.Panel(B.row(D.book(2.6),B.arrow(),D.book(0.9),B.say_(r"?","#FFD166",150),buff=0.7), r"how small can it be?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Time in square-root space", r"How little memory does a long computation need?", lit=(1977, 2025), extra=((1977, r"Hopcroft--Paul--Valiant"), (2025, r"Williams")), part=PART, said="Chapter eleven. Time in square-root space.")
@@ -45,7 +65,16 @@ class Sqrt(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).next_to(grid, RIGHT, buff=0.8).align_to(grid, UP)
         fit_right(lines)
         with self.voiceover(
-            "How much space can simulate a time-bounded computation? <bookmark mark='a'/> For deterministic multitape Turing machines, divide a computation into blocks. The grid is an illustration of dependency structure, not a literal implementation of the entire proof. <bookmark mark='b'/> Hopcroft, Paul and Valiant obtained a time-over-log-time space simulation in 1977. <bookmark mark='c'/> Improving that general bound resisted progress for decades. <bookmark mark='d'/> Williams's 2025 theorem gives TIME t contained in SPACE of order square root of t log t, for t at least n, in the stated multitape model. It is not an unrestricted RAM theorem. <bookmark mark='e'/> The proof reduces the simulation to implicitly generated tree-evaluation instances. Shared dependencies may be unfolded into a much larger tree, accessed on demand rather than stored in full."
+            
+            
+            "How little memory can stand in for a long computation? <bookmark mark='a'/> Cut the run into blocks: "
+            "so many steps, on so many cells. The grid shows what depends on what. Each block needs only its "
+            "neighbours from just before. <bookmark mark='b'/> In 1977 Hopcroft, Paul and Valiant used this to "
+            "save a little. The memory was the time divided by its logarithm. <bookmark mark='c'/> For decades "
+            "nobody could do better. <bookmark mark='d'/> Then in 2025 Ryan Williams got it down to about the "
+            "square root of t log t. It's proved for Turing machines with several tapes, not for every kind of "
+            "computer. <bookmark mark='e'/> He turns the whole run into an enormous tree, and never writes it "
+            "down. You work out each piece when you need it."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -84,7 +113,15 @@ class Sqrt(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(edges, RIGHT, buff=0.6).shift(UP * 0.3)
         fit_right(lines)
         with self.voiceover(
-            "Tree evaluation asks for the root value. <bookmark mark='a'/> Leaves carry values and internal nodes provide explicit tables mapping child values to a parent value. <bookmark mark='b'/> Keeping a value at each level uses height times value length space. This motivates pebbling-based algorithms and lower-bound conjectures. <bookmark mark='c'/> Proving sufficiently strong tree-evaluation lower bounds would separate small-space classes from P, but those separations remain open. <bookmark mark='d'/> Cook and Mertz found a more space-efficient evaluation algorithm using algebraic techniques. This undermines some pebbling intuitions; it does not settle membership in L or disprove the conjecture that tree evaluation is outside NL. <bookmark mark='e'/> Williams uses that improved algorithm as an ingredient in the multitape simulation theorem."
+            
+            "So the question becomes: what's the value at the top of a tree? <bookmark mark='a'/> The leaves hold "
+            "values, and every node has a table that turns its children's values into its own. <bookmark "
+            "mark='b'/> The obvious way keeps one value for every level as you climb. For a long time that looked "
+            "like the best possible. <bookmark mark='c'/> If somebody had proved it, that would have separated P "
+            "from the classes with very little memory. <bookmark mark='d'/> Then James Cook and Ian Mertz found a "
+            "way to use memory that already has something else in it, and to put it back afterwards. Still, "
+            "nobody knows if tree evaluation is in L. <bookmark mark='e'/> That method is the engine inside "
+            "Williams's theorem."
         ) as vo:
             self.play(FadeIn(head), Create(edges), FadeIn(nodes), FadeIn(tl))
             for mk, ln in zip("abcde", lines):
@@ -110,7 +147,13 @@ class Sqrt(WatchScene):
                   font_size=22, color=NO),
         ).arrange(DOWN, buff=0.25).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Compare the asymptotic functions. <bookmark mark='a'/> At a trillion steps, the expressions t over log base two of t and square root of t log base two of t differ dramatically. The table evaluates those functions with constants omitted, not measured or guaranteed memory cell counts. <bookmark mark='b'/> The theorem implies that for space-constructible s at least n, and every fixed positive epsilon, some problems in SPACE s are outside TIME s to the power two minus epsilon. <bookmark mark='c'/> The machine model and constructibility conditions matter. This is a time-space separation theorem, not a resolution of P versus PSPACE or L versus P."
+            
+            "What does that look like in numbers? <bookmark mark='a'/> For a trillion steps, compare t divided by "
+            "log t with the square root of t log t. The gap is huge. These are only the formulas, with the "
+            "constants left out. <bookmark mark='b'/> Turn the theorem round, and it says something about time. "
+            "Some problems that fit in s cells of memory can't be solved in much less than s squared steps. "
+            "<bookmark mark='c'/> That's for this kind of machine. It doesn't settle P against polynomial memory, "
+            "but it's the first step that way in a long while."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

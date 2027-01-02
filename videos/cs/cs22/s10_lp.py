@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -53,9 +55,25 @@ def hline(h, color, width=2.0):
 class Lp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.seidel()
         self.analysis()
         self.circle()
+
+    def way_in(self):
+        with self.voiceover(
+            "A bakery makes bread and cakes. There's only so much flour, so much sugar, and so many hours of "
+            "oven. <bookmark mark='a'/> Put every possible plan on a sheet of paper, as a dot. <bookmark "
+            "mark='b'/> Each limit cuts a piece off the sheet, straight across. <bookmark mark='c'/> What's left "
+            "is a shape with corners, and somewhere in it is the plan that earns most. Where would you look?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("sack + loaf > clock"), r"flour, sugar and oven time"),
+                B.Panel(picture("map_dots"), r"every plan is a dot"),
+                B.Panel(VGroup(Square(3.0, color='#8B95A5', stroke_width=4), Line([-1.9,1.5,0],[1.9,-0.1,0], color='#FF7A7A', stroke_width=7), Line([0.6,1.9,0],[1.4,-1.9,0], color='#FFD166', stroke_width=7)), r"each limit cuts a piece off"),
+                B.Panel(Polygon([-2,-1.4,0],[1.3,-1.4,0],[2.0,-0.2,0],[0.6,1.3,0],[-2,1.5,0], color='#4CD98A', fill_opacity=0.35, stroke_width=6), r"where is the best plan?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Linear programming in the plane", r"Where is the best point of a polygon?", lit=(1984, 1991), extra=((1984, r"Megiddo"), (1991, r"Seidel")), part=PART, said="Chapter nine. Linear programming in the plane.")
@@ -87,15 +105,15 @@ class Lp(WatchScene):
             side.width = 5.4
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "A linear program asks for the point of a convex region that goes furthest in a given direction. "
-            "<bookmark mark='a'/> In the plane the region is an intersection of half-planes, and the direction is a "
-            "vector c. Part 23 builds the simplex method for thousands of dimensions; in two, Raimund Seidel's "
-            "algorithm from 1991 fits in a dozen lines. <bookmark mark='b'/> Add the constraints one at a time, in "
-            "random order, keeping the optimum of those seen so far. <bookmark mark='c'/> If the current optimum "
-            "satisfies the new constraint, nothing changes. <bookmark mark='d'/> If it violates it, the new optimum "
-            "must lie on the new constraint's line, and finding it there is a one-dimensional problem: intersect "
-            "the line with the earlier constraints, an interval, and take the better end. Watch: of nine "
-            "constraints, only three move the optimum."
+            
+            "You want to go as far as you can in one direction, without leaving the shape. That's called a linear "
+            "program. <bookmark mark='a'/> Here the shape is what's left after all the cuts, and the arrow says "
+            "which way is better. Real ones have thousands of dimensions. In two, Raimund Seidel found a method "
+            "in 1991 that fits on half a page. <bookmark mark='b'/> Shuffle the limits, and add them one at a "
+            "time. Always keep the best point so far. <bookmark mark='c'/> If it obeys the new limit, there's "
+            "nothing to do. <bookmark mark='d'/> If it doesn't, the new best point lies on the line you've just "
+            "added. And finding it along a line is easy. Watch: there are nine limits, and only three of them "
+            "move the point."
         ) as vo:
             self.play(FadeIn(head), FadeIn(frame), FadeIn(reg))
             vo.wait_until("a")
@@ -145,7 +163,14 @@ class Lp(WatchScene):
                          mono_cols=(), colors=[[WHITE, NO, GREY_A, YES, YES]] * len(rows))
         tab.next_to(lines, DOWN, buff=0.4).set_x(0)
         with self.voiceover(
-            "What does backwards analysis prove? <bookmark mark='a'/> In the exact bounded model, with a consistent tie rule and feasible prefixes, at most two input constraints form a basis for the optimum. Some basis constraints can instead come from the fixed box. <bookmark mark='b'/> The last constraint is uniform among i inputs, so the probability it changes the chosen optimum is at most two over i. A change costs order i, giving expected linear work. This expectation is over insertion order. <bookmark mark='c'/> Our floating implementation uses explicit tolerances and a finite box. For every trial at every size, a separate SciPy linear program checks feasibility and objective after timing. The table reports average moves, counted one-dimensional work, and the exact harmonic bound. Agreement on these instances does not turn floating tolerances into an exact theorem. The factorial dependence on dimension makes this approach useful chiefly for fixed small dimension."
+            
+            "How often does the point move? Ask it backwards. <bookmark mark='a'/> The best point sits in a "
+            "corner, so at most two of the limits hold it there. <bookmark mark='b'/> Was the last limit one of "
+            "those two? After a shuffle, the chance is at most two in i. When it happens, it costs about i steps. "
+            "So on average every limit costs about the same, and the total grows along with n. <bookmark "
+            "mark='c'/> The table shows it: how often the point moved, next to what the theory allows. A second "
+            "program checked every answer. Ours rounds its numbers, so it uses small tolerances. In many "
+            "dimensions this gets expensive very quickly, and you need other methods."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -189,7 +214,15 @@ class Lp(WatchScene):
             side.width = 5.8
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "Backwards analysis also finds the smallest enclosing circle. <bookmark mark='a'/> Add points in random order. A point outside the current minimum circle must lie on the new minimum circle. <bookmark mark='b'/> Recurse with that point fixed on the boundary, then with two fixed points. <bookmark mark='c'/> A minimum circle has a basis of at most three points, so the probability of a top-level rebuild at step i is at most three over i. Three H n is an expected upper bound, not a prediction for one random order. <bookmark mark='d'/> The table reports actual top-level rebuilds and single-run host times. Post-timing checks establish containment and a numerical minimality certificate: the centre is a convex combination of two or three boundary support points. Containment alone would not certify a minimum. <bookmark mark='e'/> Welzl's exact-model algorithm has expected linear work. Floating circle construction here is numerical; small cases also receive independent reference checks. Megiddo gave deterministic linear algorithms in fixed dimension."
+            
+            "The same idea finds the smallest circle round a set of points. <bookmark mark='a'/> Shuffle them, "
+            "and add them one by one. If a new point lies outside the circle, it must be on the edge of the next "
+            "one. <bookmark mark='b'/> So start again with that point held fast, and if need be with a second "
+            "one. <bookmark mark='c'/> At most three points hold the circle in place. So the chance of starting "
+            "over at step i is at most three in i. <bookmark mark='d'/> The table shows how often it really "
+            "happened. To check that a circle is the smallest, it isn't enough that all the points are inside. "
+            "The ones on the edge have to hold it from all sides. <bookmark mark='e'/> Emo Welzl found this "
+            "method, and on average its time grows along with n. Nimrod Megiddo had one that needs no luck."
         ) as vo:
             self.play(FadeIn(head), FadeIn(dots_))
             vo.wait_until("a")

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -41,10 +43,27 @@ def event_card(year, text, col, w=4.0):
 class Bqp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.definition()
         self.inclusions()
         self.np_complete()
         self.supremacy()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your school needs a timetable with no clashes: every teacher, every room, every class. People have "
+            "been fighting over it since August. <bookmark mark='a'/> Then somebody reads that a quantum computer "
+            "tries all the answers at once. So why not ask one? <bookmark mark='b'/> It's the most famous thing "
+            "anybody says about these machines, <bookmark mark='c'/> and if it were true, this would be a very "
+            "short chapter."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("calendar + schoolhouse"), r"no clashes, please"),
+                B.Panel(picture("newspaper > qubit"), r"it tries every answer at once!"),
+                B.Panel(picture("megaphone"), r"everybody says so"),
+                B.Panel(picture("newspaper + ?"), r"is it true?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"What quantum computers cannot do", r"Where does BQP sit among the classes?", lit=(1993, 2019), extra=((1993, r"Bernstein and Vazirani: \ BQP"),
@@ -85,14 +104,15 @@ class Bqp(WatchScene):
                           color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(DOWN, buff=0.9)
         with self.voiceover(
-            "What exactly can a quantum computer do efficiently? <bookmark mark='a'/> The class is BQP, defined by "
-            "Bernstein and Vazirani in 1993. A problem is in it if, for inputs of n bits, a classical program can "
-            "write down in polynomial time a circuit of polynomially many gates from chapter four's set, ending in "
-            "the measurement of one qubit. <bookmark mark='b'/> On yes-instances it accepts with probability at "
-            "least two thirds; on no-instances, at most one third. <bookmark mark='c'/> The thirds are arbitrary: "
-            "run it k times and take the majority, and the error falls exponentially in k, as for Part 27's BPP. "
-            "<bookmark mark='d'/> And BQP contains BPP: chapter one's Toffoli gates make any classical circuit "
-            "reversible, and a Hadamard on a fresh qubit is a fair coin."
+            
+            "What exactly can a quantum computer do quickly? <bookmark mark='a'/> The class of such problems is "
+            "called BQP. For inputs of n bits, an ordinary program has to write down, in polynomial time, a "
+            "circuit that isn't too long and ends by measuring one qubit. <bookmark mark='b'/> If the answer is "
+            "yes, it says so at least two thirds of the time. If it's no, it says yes at most a third of the "
+            "time. <bookmark mark='c'/> The thirds don't matter. Run it again and again, take the majority, and "
+            "the error falls exponentially. <bookmark mark='d'/> And anything an ordinary computer can do quickly "
+            "with coin tosses is in there too. Toffoli gates do the logic, and a Hadamard on a fresh qubit is a "
+            "fair coin."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -211,15 +231,15 @@ class Bqp(WatchScene):
                           r"2018)", 5.6, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([3.9, -0.3, 0])
         with self.voiceover(
-            "Does BQP contain the NP-complete problems? Nobody knows, but the evidence says no. "
-            "<bookmark mark='a'/> Here is the picture most researchers believe, though none of it is proved. "
-            "Factoring and discrete logarithms lie in BQP and in NP, and are not thought to be NP-complete. "
-            "<bookmark mark='b'/> The NP-complete problems sit outside BQP. Brute force gains only a square root: "
-            "sixty-five thousand assignments of sixteen variables still need two hundred and one Grover rounds. And "
-            "relative to a random oracle, Bennett, Bernstein, Brassard and Vazirani showed that NP is not inside "
-            "BQP. <bookmark mark='c'/> A fast quantum algorithm would have to exploit structure, as Shor's does. "
-            "<bookmark mark='d'/> BQP may also reach outside NP: relative to an oracle, Raz and "
-            "Tal showed in 2018 that it escapes the whole polynomial hierarchy."
+            
+            "So, the timetable. It's an NP-complete problem. Can a quantum computer solve those fast? Nobody "
+            "knows, but the evidence says no. <bookmark mark='a'/> This is the picture most researchers believe, "
+            "though none of it is proved. Factoring is in both BQP and NP, and it isn't thought to be "
+            "NP-complete. <bookmark mark='b'/> The NP-complete problems lie outside. Trying everything gains only "
+            "a square root: sixty-five thousand assignments still need two hundred and one Grover rounds. And in "
+            "a world where the problem is a black box, it has been proved that NP isn't inside BQP. <bookmark "
+            "mark='c'/> A fast algorithm would have to use some structure, as Shor's does. <bookmark mark='d'/> "
+            "BQP may also reach outside NP. In 2018 Raz and Tal showed that it can, again with a black box."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -272,16 +292,15 @@ class Bqp(WatchScene):
                              r"sampling tasks have no known use, \ and checking their output classically is itself "
                              r"expensive", 12.4, font_size=19, color=HEAD).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "If quantum computers are more powerful, an experiment should show it. <bookmark mark='a'/> "
-            "In 2011 Scott Aaronson and Alex Arkhipov, and independently Bremner, Jozsa and Shepherd, identified "
-            "sampling tasks natural for quantum hardware and, under complexity assumptions, hard for classical "
-            "machines: an efficient exact classical sampler would collapse the polynomial hierarchy. "
-            "<bookmark mark='b'/> In 2019 Google's team reported sampling from random circuits on fifty-three "
-            "qubits in about two hundred seconds, and estimated ten thousand years for a supercomputer. "
-            "<bookmark mark='c'/> IBM replied that, with better use of disk storage, a supercomputer would need "
-            "about two and a half days. <bookmark mark='d'/> In 2020 a team in China reported a photonic version. "
-            "<bookmark mark='e'/> By 2022, tensor-network methods had simulated the 2019 task. The contest goes on, "
-            "and the extended Church–Turing thesis is now being tested in the laboratory."
+            
+            "If quantum computers are more powerful, an experiment should show it. <bookmark mark='a'/> In 2011 "
+            "two groups found a good task: sampling. It comes naturally to quantum hardware, and it's believed to "
+            "be hard for everything else. <bookmark mark='b'/> In 2019 Google's team did it with fifty-three "
+            "qubits, in about two hundred seconds. They estimated ten thousand years for a supercomputer. "
+            "<bookmark mark='c'/> IBM replied that about two and a half days would do, with better use of the "
+            "disks. <bookmark mark='d'/> In 2020 a team in China reported a version with light. <bookmark "
+            "mark='e'/> By 2022, better methods had simulated the 2019 task on ordinary machines. The contest "
+            "goes on."
         ) as vo:
             self.play(FadeIn(head), Create(axis), FadeIn(yl))
             for mk, cd, ln, d in zip("abcde", cards, links, dots):

@@ -24,6 +24,207 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "How do you hang a picture? Not by measuring the wall to a hair before you start.":
+        "怎么挂一幅画？不是动手之前先把墙量得分毫不差。<bookmark mark='a'/>你凭眼睛挂个大概，只要十秒钟。<bookmark mark='b'/>然后退后一步，仔细看它歪了多少，轻轻推一下。再看，再推。<bookmark mark='c'/>先又快又粗，只对剩下的那一点仔细。原来，世界上最大的计算机也可以这样用。",
+    # ------------------------------------------------------------------ the opening
+    "You're baking, and you need four eggs. You cycle to the shop, buy one, cycle home and crack it. Then back for the next.":
+        "你在烤蛋糕，需要四个鸡蛋。你骑车去店里，买一个，骑回家，打进碗里。然后再骑回去买下一个。<bookmark mark='a'/>你打蛋再快，时间也全花在路上。<bookmark mark='b'/>那就一趟把东西全带回来，然后待在厨房里。<bookmark mark='c'/>处理器一秒能打几十亿个鸡蛋，而它的店就是内存。",
+    # ------------------------------------------------------------------ the opening
+    "Cross a field with your eyes shut. You may look for a second, and then walk ten steps blind.":
+        "闭着眼睛穿过一片田野。你可以看上一秒钟，然后闭眼走十步。<bookmark mark='a'/>路是直的，这办法好极了。<bookmark mark='b'/>遇到弯道，每走十步就更偏一点，走进草丛里。<bookmark mark='c'/>你可以看得勤一些，可那要走一整天。有没有更聪明的看法？",
+    # ------------------------------------------------------------------ the opening
+    "How salty is the soup? You don't drink the whole pot to find out.":
+        "汤有多咸？你不用把整锅喝掉才知道。<bookmark mark='a'/>搅匀了的话，一勺就够。没搅匀，你可能要在上面舀一勺，中间一勺，靠近锅底再一勺。<bookmark mark='b'/>每一勺都有代价，所以越少越好。<bookmark mark='c'/>勺子该从哪里下去，每一勺又该信多少？",
+    # ------------------------------------------------------------------ the opening
+    "Join the dots. With ten dots you get something like a hare. With fifty, you can see its whiskers.":
+        "连点成画。十个点，看着像只兔子。五十个点，连胡须都看得见。<bookmark mark='a'/>点越多，兔子越像。人人都知道。<bookmark mark='b'/>现在用一条完全光滑的曲线把它们连起来，再加更多的点。靠近边缘，线开始乱甩。<bookmark mark='c'/>到八十一个点，它甩出了纸、甩出了房间、甩出了地球。这些点做错了什么？",
+    # ------------------------------------------------------------------ the opening
+    "I'm thinking of a number from one to a hundred. Fifty? Too low. Seventy-five? Too high.":
+        "我心里想了一个一到一百之间的数。五十？小了。七十五？大了。<bookmark mark='a'/>这样玩，最多七次就能猜中。<bookmark mark='b'/>可要是我还告诉你差了多少，以及你靠近得有多快呢？<bookmark mark='c'/>你会一跳，几乎正好落在上面。那样最少要猜几次？",
+    # ------------------------------------------------------------------ the opening
+    "You're making the bed, and the duvet is a mess. You pat it, and the little creases are gone.":
+        "你在铺床，被子乱成一团。用手拍拍，小褶子就没了。<bookmark mark='a'/>可有一边鼓着一个又大又软的包，怎么拍都没用。<bookmark mark='b'/>于是你抓住两个角，把整床被子一抖。包没了。<bookmark mark='c'/>小褶子用小动作，大褶子用大动作。计算机也会卡在那个包上。",
+    # ------------------------------------------------------------------ the opening
+    "There are fifty people at a party, and only the host knows everybody.":
+        "聚会上有五十个人，只有主人认识所有人。<bookmark mark='a'/>如果主人先回家，就得有人把每位客人介绍给其他每位客人。那是一千多次握手。<bookmark mark='b'/>如果主人最后走，就一次介绍也不用。<bookmark mark='c'/>同样的聚会，同样的人。不同的只是离开的顺序。",
+    # ------------------------------------------------------------------ the opening
+    "You're on a hillside in fog, looking for the lake at the bottom of a long, narrow valley.":
+        "你在大雾里的山坡上，想去一条又长又窄的山谷尽头的湖。<bookmark mark='a'/>于是你径直往下走。很快就越过谷底，爬上了对面的坡。转身，再往下走。<bookmark mark='b'/>你来回横穿，却几乎没有靠近。<bookmark mark='c'/>每一步都是当时最陡的。上一步该记住什么，才能让下一步不白白抵消它？",
+    # ------------------------------------------------------------------ the opening
+    "Tap a wine glass, and it sings a note. Tap harder, and it's the same note.":
+        "轻轻敲一下酒杯，它会唱出一个音。敲重一点，还是那个音。<bookmark mark='a'/>桥也有自己的音，低得你根本听不见。<bookmark mark='b'/>如果一队人的脚步正好合上它的拍子，桥就可能晃起来。<bookmark mark='c'/>所以工程师想在动工之前就知道这些音。它们藏在一大块方方正正的数字里。怎么把它们取出来？",
+    # ------------------------------------------------------------------ the opening
+    "In television crime stories, somebody always finds a blurry photo of a car. Three keys later, you can read the number plate.":
+        "在电视里的破案故事中，总有人找到一张模糊的汽车照片。敲三下键盘，车牌就能看清了。<bookmark mark='a'/>在现实中，硬要把模糊精确地还原，得到的是满屏雪花。<bookmark mark='b'/>可字母还有一部分在里面，被噪声盖着。<bookmark mark='c'/>老老实实地说，能找回多少？又该在哪里停手？",
+    # ------------------------------------------------------------------ the opening
+    "Three friends measure the same room. Five metres two, says one. Four ninety-eight, says another. Five metres one.":
+        "三个朋友量同一个房间。一个说五米零二。另一个说四米九八。还有一个说五米零一。<bookmark mark='a'/>不可能都对，可谁也没有马虎。卷尺会往下垂。<bookmark mark='b'/>可地毯只能买一块。<bookmark mark='c'/>答案比问题还多的时候，没有一个长度能满足所有人。那么哪个最接近，又怎样稳妥地找到它？",
+    # ------------------------------------------------------------------ the opening
+    "Two coffees and a tea cost eleven. One coffee and one tea cost seven. What's a coffee?":
+        "两杯咖啡加一杯茶，十一块。一杯咖啡加一杯茶，七块。一杯咖啡多少钱？<bookmark mark='a'/>用第一张账单减去第二张。剩下的是四块。<bookmark mark='b'/>这就是这部片子里最古老的算法：拿一行去减另一行，直到只剩一样东西。<bookmark mark='c'/>现在试试一千种饮料，一千张账单。",
+    # ------------------------------------------------------------------ the opening
+    "You bake a cake from a friend's recipe, and it comes out a little too sweet. How wrong is it?":
+        "你照朋友的配方烤了个蛋糕，结果有点太甜。错得有多厉害？<bookmark mark='a'/>朋友尝了尝，说：要是配方里多五克糖，这就是个完美的蛋糕。<bookmark mark='b'/>忽然，这个错误有了大小。而五克，比你家厨房秤能看出来的还少。<bookmark mark='c'/>计算机的错误答案，能不能也这样来评判？",
+    # ------------------------------------------------------------------ the opening
+    "Point a torch at the wall in front of you. Your hand shakes a little, and the spot hardly moves.":
+        "拿手电筒照面前的墙。手有一点抖，光点几乎不动。<bookmark mark='a'/>再去照山谷对面的塔，光点就会几米几米地乱跳。<bookmark mark='b'/>还是同一只手，一样的小小抖动。<bookmark mark='c'/>有些目标会把每个小错都放大。在责怪计算机之前，先问问它拿到的是哪一种。",
+    # ------------------------------------------------------------------ the opening
+    "How big should a step be? Let the method decide.":
+        "一步该多大？让方法自己决定。<bookmark mark='a'/>多曼德和普林斯的这个方法看七次斜率，从中得到两个答案，一个五阶，一个四阶。两者之差告诉你误差，它像h的五次方那样增长。<bookmark mark='b'/>要求下一步的误差正好是你能容忍的。<bookmark mark='c'/>相除，未知的常数就没了。用容差除以误差的五次方根来缩放h。<bookmark mark='d'/>稍微保守一点，哪一步失败了就重来。<bookmark mark='e'/>这就是我们的循环，也是 SciPy 的默认方法，以及 MATLAB 的 ode45。",
+    # ------------------------------------------------------------------ the opening
+    "How do you hang a picture? Not by measuring the wall to a hair before you start.":
+        "怎么挂一幅画？不是动手之前先把墙量得分毫不差。<bookmark mark='a'/>你凭眼睛挂个大概，只要十秒钟。<bookmark mark='b'/>然后退后一步，仔细看它歪了多少，轻轻推一下。再看，再推。<bookmark mark='c'/>先又快又粗，只对剩下的那一点仔细。原来，世界上最大的计算机也可以这样用。",
+    # ------------------------------------------------------------------ the opening
+    "You're baking, and you need four eggs. You cycle to the shop, buy one, cycle home and crack it. Then back for the next.":
+        "你在烤蛋糕，需要四个鸡蛋。你骑车去店里，买一个，骑回家，打进碗里。然后再骑回去买下一个。<bookmark mark='a'/>你打蛋再快，时间也全花在路上。<bookmark mark='b'/>那就一趟把东西全带回来，然后待在厨房里。<bookmark mark='c'/>处理器一秒能打几十亿个鸡蛋，而它的店就是内存。",
+    # ------------------------------------------------------------------ the opening
+    "Cross a field with your eyes shut. You may open them for a second, look which way the path goes, and then walk ten steps blind.":
+        "闭着眼睛穿过一片田野。你可以睁开一秒钟，看看小路往哪边去，然后闭眼走十步。<bookmark mark='a'/>路是直的，这办法好极了。<bookmark mark='b'/>遇到弯道，每走十步就更偏一点，走进草丛里。<bookmark mark='c'/>你可以看得勤一些，可那要走一整天。有没有更聪明的看法？",
+    # ------------------------------------------------------------------ the opening
+    "How salty is the soup? You don't drink the whole pot to find out.":
+        "汤有多咸？你不用把整锅喝掉才知道。<bookmark mark='a'/>搅匀了的话，一勺就够。没搅匀，你可能要在上面舀一勺，中间一勺，靠近锅底再一勺。<bookmark mark='b'/>每一勺都有代价，所以越少越好。<bookmark mark='c'/>勺子该从哪里下去，每一勺又该信多少？",
+    # ------------------------------------------------------------------ the opening
+    "Join the dots. With ten dots you get something like a hare. With fifty, you can see its whiskers.":
+        "连点成画。十个点，看着像只兔子。五十个点，连胡须都看得见。<bookmark mark='a'/>点越多，兔子越像。人人都知道。<bookmark mark='b'/>现在用一条完全光滑的曲线把它们连起来，再加更多的点。靠近边缘，线开始乱甩。<bookmark mark='c'/>到八十一个点，它甩出了纸、甩出了房间、甩出了地球。这些点做错了什么？",
+    # ------------------------------------------------------------------ the opening
+    "I'm thinking of a number from one to a hundred. Fifty? Too low. Seventy-five? Too high.":
+        "我心里想了一个一到一百之间的数。五十？小了。七十五？大了。<bookmark mark='a'/>这样玩，最多七次就能猜中。<bookmark mark='b'/>可要是我还告诉你差了多少，以及你靠近得有多快呢？<bookmark mark='c'/>你就不会再对半切了。你会一跳，几乎正好落在上面。那样最少要猜几次？",
+    # ------------------------------------------------------------------ the opening
+    "You're making the bed, and the duvet is a mess. You pat it with your hand, and the little creases are gone in seconds.":
+        "你在铺床，被子乱成一团。用手拍拍，小褶子几秒钟就没了。<bookmark mark='a'/>可有一边鼓着一个又大又软的包，怎么拍都没用。<bookmark mark='b'/>于是你抓住两个角，把整床被子一抖。包没了。<bookmark mark='c'/>小褶子用小动作，大褶子用大动作。计算机也会卡在那个包上。",
+    # ------------------------------------------------------------------ the opening
+    "There are fifty people at a party, and only the host knows everybody. The guests don't know each other.":
+        "聚会上有五十个人，只有主人认识所有人。客人之间互不相识。<bookmark mark='a'/>如果主人先回家，就得有人把每位客人介绍给其他每位客人。那是一千多次握手。<bookmark mark='b'/>如果主人最后走，就一次介绍也不用。<bookmark mark='c'/>同样的聚会，同样的人。不同的只是离开的顺序。",
+    # ------------------------------------------------------------------ the opening
+    "You're on a hillside in thick fog, and you want the lake at the bottom of a long, narrow valley.":
+        "你在大雾里的山坡上，想去一条又长又窄的山谷尽头的湖。<bookmark mark='a'/>于是你径直往下走。很快就越过谷底，爬上了对面的坡。转身，再往下走。<bookmark mark='b'/>你来回横穿，却几乎没有靠近。<bookmark mark='c'/>每一步都是当时最陡的。上一步该记住什么，才能让下一步不白白抵消它？",
+    # ------------------------------------------------------------------ the opening
+    "Tap a wine glass, and it sings a note. Tap it harder, and it's the same note, only louder.":
+        "轻轻敲一下酒杯，它会唱出一个音。敲重一点，声音更大，但还是那个音。<bookmark mark='a'/>桥也有自己的音，低得你根本听不见。<bookmark mark='b'/>如果一队人的脚步正好合上它的拍子，桥就可能晃起来。<bookmark mark='c'/>所以工程师想在动工之前就知道这些音。它们藏在一大块方方正正的数字里。怎么把它们取出来？",
+    # ------------------------------------------------------------------ the opening
+    "In television crime stories, somebody always finds a blurry photo of a car. Three keys later, you can read the number plate.":
+        "在电视里的破案故事中，总有人找到一张模糊的汽车照片。敲三下键盘，车牌就能看清了。<bookmark mark='a'/>在现实中，硬要把模糊精确地还原，得到的是满屏雪花。<bookmark mark='b'/>可字母还有一部分在里面，被噪声盖着。<bookmark mark='c'/>老老实实地说，能找回多少？又该在哪里停手？",
+    # ------------------------------------------------------------------ the opening
+    "Three friends measure the same room. Five metres two, says one. Four ninety-eight, says another. Five metres one.":
+        "三个朋友量同一个房间。一个说五米零二。另一个说四米九八。还有一个说五米零一。<bookmark mark='a'/>不可能都对，可谁也没有马虎。卷尺会往下垂。<bookmark mark='b'/>可地毯只能买一块。<bookmark mark='c'/>答案比问题还多的时候，没有一个长度能满足所有人。那么哪个最接近，又怎样找到它而不把事情弄得更糟？",
+    # ------------------------------------------------------------------ the opening
+    "Two coffees and a tea cost eleven. One coffee and one tea cost seven. What's a coffee?":
+        "两杯咖啡加一杯茶，十一块。一杯咖啡加一杯茶，七块。一杯咖啡多少钱？<bookmark mark='a'/>用第一张账单减去第二张。剩下的是四块。<bookmark mark='b'/>这就是这部片子里最古老的算法：拿一行去减另一行，直到只剩一样东西。<bookmark mark='c'/>现在试试一千种饮料，一千张账单。",
+    # ------------------------------------------------------------------ the opening
+    "You bake a cake from a friend's recipe, and it comes out a little too sweet. How wrong is it?":
+        "你照朋友的配方烤了个蛋糕，结果有点太甜。错得有多厉害？<bookmark mark='a'/>朋友尝了尝，说：要是配方里多五克糖，这就是个完美的蛋糕。<bookmark mark='b'/>忽然，这个错误有了大小。而五克，比你家厨房秤能看出来的还少。<bookmark mark='c'/>计算机的错误答案，能不能也这样来评判？",
+    # ------------------------------------------------------------------ the opening
+    "Point a torch at the wall in front of you. Your hand shakes a little, and the spot hardly moves.":
+        "拿手电筒照面前的墙。手有一点抖，光点几乎不动。<bookmark mark='a'/>再去照山谷对面的塔，光点就会几米几米地乱跳。<bookmark mark='b'/>还是同一只手，一样的小小抖动。<bookmark mark='c'/>有些目标会把每个小错都放大。在责怪计算机之前，先问问它拿到的是哪一种。",
+    # ------------------------------------------------------------------ the opening
+    "The second frontier is using fewer bits. Graphics chips do sixteen-bit arithmetic many times faster than sixty-four-bit, because machine learning wants it. Could we use that, and still get an accurate answer?":
+        "第二个前沿是用更少的位。图形芯片做十六位运算比六十四位快好多倍，因为机器学习需要它。我们能不能用上它，答案还照样准确？<bookmark mark='a'/>有时候可以。重活用低精度便宜地做。剩下的残差用高精度来量，再修正。<bookmark mark='b'/>如果矩阵的条件好，两三轮就能达到双精度。<bookmark mark='c'/>可如果条件数是十的八次方，乘上单精度的 epsilon，大约十的负七次方，结果超过一，它就跑飞了。2019年以来，基于这个想法的一项基准测试，和超级计算机的经典排名并列。",
+    # ------------------------------------------------------------------ the opening
+    "Almost everything in this film comes down to three kinds of work. They're collected in a library called the BLAS.":
+        "这部片子里几乎所有东西，归根到底是三种活。它们收在一个叫 BLAS 的库里。<bookmark mark='a'/>第一级把向量相加。每搬二十四个字节做两次运算：每字节十二分之一次。<bookmark mark='b'/>第二级用矩阵乘向量，矩阵里每个数只用一次：每字节四分之一次。<bookmark mark='c'/>第三级把两个矩阵相乘：三n平方个数，却有二n立方次运算。每字节十二分之n次，而且随n增长。<bookmark mark='d'/>所以只有第三级对每个字节做得够多，能让处理器一直忙着。",
+    # ------------------------------------------------------------------ the opening
+    "Here's the energy after every turn.":
+        "这是每转一圈之后的能量。<bookmark mark='a'/>龙格–库塔开始时更准，可误差一直在长，一千圈之后到百分之三。<bookmark mark='b'/>蛙跳法的大约是百分之一，从不增长。<bookmark mark='c'/>大约三百七十圈之后，蛙跳法领先，而且一直领先。<bookmark mark='d'/>背后有一条定理。蛙跳法几乎精确地守住了一个略有不同的能量，所以真正的能量只能围着它晃。<bookmark mark='e'/>这又是向后误差：它几乎精确地解了一个附近的问题。",
+    # ------------------------------------------------------------------ the opening
+    "Sometimes one moment matters less than what stays true over millions of steps. Think of planets, or molecules.":
+        "有时候，某一刻不那么重要，重要的是几百万步之后什么还成立。想想行星，或者分子。<bookmark mark='a'/>蛙跳法，卢·韦尔莱在1967年用它来算分子：先给速度踢半下，让东西漂移整整一步，再踢另外半下。<bookmark mark='b'/>每一部分都只是把图平着推开，面积从不改变。这样的一步叫做辛的。<bookmark mark='c'/>我们让一条偏心率二分之一的轨道转了一千圈，每圈一百步。<bookmark mark='d'/>龙格–库塔的轨道缩小了。蛙跳法的大小还对，只是转了个方向。",
+    # ------------------------------------------------------------------ the opening
+    "How big should a step be? Let the method decide.":
+        "一步该多大？让方法自己决定。<bookmark mark='a'/>多曼德和普林斯的这个方法看七次斜率，从中得到两个答案，一个五阶，一个四阶。两者之差告诉你误差，它像h的五次方那样增长。<bookmark mark='b'/>要求下一步的误差正好是你能容忍的。<bookmark mark='c'/>相除，未知的常数就没了。用容差除以误差的五次方根来缩放h。<bookmark mark='d'/>稍微保守一点，哪一步失败了就重来。<bookmark mark='e'/>这就是我们的循环，也是 SciPy 和 MATLAB 在你没另外指定时所用的。",
+    # ------------------------------------------------------------------ the opening
+    "Both rules fix where to sample, and choose only how much each sample counts. In 1814 Gauss chose the places as well.":
+        "这两条规则都固定了在哪里取样，只选择每个样本算多重。1814年，高斯连位置也一起选。<bookmark mark='a'/>两个点就有四个未知数：两个位置，两个权重。<bookmark mark='b'/>所以可以要求四样东西都得出正确答案：一、x、x平方、x立方。<bookmark mark='c'/>解出来，位置是正负根号三分之一，权重都是一。两个样本，对每个三次多项式都精确。<bookmark mark='d'/>有n个点时，直到二n减一次都精确。这些位置是勒让德多项式的根，往两头挤。<bookmark mark='e'/>1969年，戈卢布和韦尔施证明它们也是一个小矩阵的特征值，所以QR算法能求出它们。",
+    # ------------------------------------------------------------------ the opening
+    "And each cycle is cheap. <bookmark mark='a'/> The finest grid takes work in proportion to n. The next one has a quarter of the points. <bookmark mark='b'/> Add them all up: n, times one plus a quarter plus a sixteenth, and so on. <bookmark mark='c'/> That's only four thirds of the work on the finest grid alone. <bookmark mark='d'/> Now compare. Dense elimination grows like n cubed. Row by row, n squared. Nested dissection and conjugate gradients, n to the three halves. Multigrid grows like n. <bookmark mark='e'/> Just reading the question costs that much, so nothing can grow more slowly. For irregular problems there's algebraic multigrid, which builds its coarse levels from the matrix itself.":
+        "而且每个循环都很便宜。<bookmark mark='a'/>最细的网格，工作量和n成正比。下一层只有四分之一的点。<bookmark mark='b'/>全加起来：n乘以一加四分之一加十六分之一，一直加下去。<bookmark mark='c'/>总共只有最细网格那份工作的三分之四。<bookmark mark='d'/>比一比。稠密消元像n立方那样增长。一行一行来，n平方。嵌套剖分和共轭梯度，n的二分之三次方。多重网格像n。<bookmark mark='e'/>光是把题目读一遍就要这么多，所以没有什么能增长得更慢。对不规则的问题，有代数多重网格，它直接从矩阵造出粗层。",
+    # ------------------------------------------------------------------ the opening
+    "Here's the trick. <bookmark mark='a'/> Take a smooth wave on a fine grid of fifteen points. This is mode six, in the lower half, where sweeping is slow. <bookmark mark='b'/> Now keep only every other point. On the coarse grid of seven, the same wave is mode six of seven. It has become rough, and sweeping is fast. <bookmark mark='c'/> So sweep a few times, and carry what's left over down to the coarse grid. Solve for the correction there, bring it back up, add it, and sweep again. Radii Fedorenko published this in 1964, and Achi Brandt made it practical in the 1970s. <bookmark mark='d'/> And the coarse problem is the same kind of problem, so treat it the same way.":
+        "诀窍在这里。<bookmark mark='a'/>在十五个点的细网格上取一个光滑的波。这是模式六，在下半部分，扫起来很慢。<bookmark mark='b'/>现在每隔一个点留一个。在七个点的粗网格上，同一个波是七个里的第六个。它变粗糙了，扫起来就快了。<bookmark mark='c'/>所以先扫几遍，把剩下的残差带到粗网格上。在那里求出修正，带回来，加上，再扫几遍。拉迪·费多连科在1964年发表了它，阿奇·布兰特在1970年代让它变得实用。<bookmark mark='d'/>而粗网格上的问题是同一类问题，所以照样对待。",
+    # ------------------------------------------------------------------ the opening
+    "Back to Poisson's equation, in one dimension to start, with sixty-three unknowns.":
+        "回到泊松方程，先看一维，六十三个未知数。<bookmark mark='a'/>最简单的做法叫加权雅可比。每个未知数都朝自己那个方程想要的值挪一段。<bookmark mark='b'/>减去真正的解，b就消掉了。所以每一遍都用同一个矩阵去乘误差。<bookmark mark='c'/>这个矩阵的特征向量很简单：正弦波。模式一是一个光滑的大包，模式六十三是锯齿。<bookmark mark='d'/>所以一遍下来，只是把每个波缩小，缩多少都写得出来。<bookmark mark='e'/>粗糙的那一半波至少缩小到三分之一。最光滑的那个，还剩下0.999。",
+    # ------------------------------------------------------------------ the opening
+    "So the order is everything.":
+        "所以顺序就是一切。<bookmark mark='a'/>一行一行来，像扫帚扫过地板，正在扫的前沿把后面的一切和前面的一切都连了起来。整整一条带子被填满。<bookmark mark='b'/>或者贪心一点，下一个总是选邻居最少的未知数。这叫最小度，想法可以追溯到1957年的哈里·马科维茨。<bookmark mark='c'/>或者用一排未知数把网格切成两半，把这一排留到最后，每一半再照做。这是嵌套剖分，艾伦·乔治，1973年。<bookmark mark='d'/>在平面网格上，它的填充像n log n 那样增长，工作量像n的二分之三次方。没有哪种顺序能增长得更慢。",
+    # ------------------------------------------------------------------ the opening
+    "Why two steps? Because this method, from 1952, remembers.":
+        "为什么两步？因为1952年的这个方法会记住。<bookmark mark='a'/>k步之后，它见过的只有b、Ab、A平方b，等等。它们的所有组合构成克雷洛夫空间。<bookmark mark='b'/>共轭梯度在整个空间里挑最好的点，而不只是一条线上最好的。<bookmark mark='c'/>它做得到，因为它的方向是共轭的。这样选出来，新的一步绝不会破坏旧的。<bookmark mark='d'/>而且它很短。每一轮只要一次和A的乘积、两次内积、四个向量的内存。算术精确的话，n步以内结束，实践中早得多。",
+    # ------------------------------------------------------------------ the opening
+    "An eigenvector is a direction that a matrix only stretches: A v equals lambda v.":
+        "特征向量是矩阵只会拉伸的方向：Av等于 lambda v。<bookmark mark='a'/>全移到一边。A减 lambda I 把v变成零，所以它的行列式必须是零。<bookmark mark='b'/>这个行列式是n次多项式，它的根就是特征值。这是一个随机对称矩阵的八个。<bookmark mark='c'/>但尼尔斯·亨里克·阿贝尔在1824年证明，从五次起，没有一个用根号写的公式能解所有多项式。<bookmark mark='d'/>而每个多项式都属于某个矩阵。所以一般来说，没有固定的配方能求出特征值。每种方法都只能猜、改进、再猜。",
+    # ------------------------------------------------------------------ the opening
+    "The textbook way to get Q is called Gram–Schmidt. Take each column, and remove whatever it shares with the columns before.":
+        "教科书上求Q的办法叫格拉姆–施密特。拿每一列，去掉它和前面各列共有的部分。<bookmark mark='a'/>经典版本在原来的列上量。<bookmark mark='b'/>修正版本在目前剩下的部分上量。在纸上，两者一样。<bookmark mark='c'/>在计算机里，对希尔伯特矩阵，到大小八时，经典版本的Q就完全不正交了。<bookmark mark='d'/>修正版本坏得慢一些，和 kappa 成正比。奥克·比约克在1967年证明了这一点。<bookmark mark='e'/>豪斯霍尔德的镜子在每个大小上都正交到机器精度，因为每面镜子天生就是正交的。",
+    # ------------------------------------------------------------------ the opening
+    "How do we find Q and R safely? In 1958 Alston Householder's answer was mirrors.":
+        "怎样安全地求出Q和R？1958年，奥尔斯顿·豪斯霍尔德的答案是镜子。<bookmark mark='a'/>取第一列，这里是三和四。我们要一面镜子，把它放到第一条轴上。镜子不改变长度，所以它只能落在正五或负五。<bookmark mark='b'/>向量v沿着x加五乘 e1 的方向，镜子和它垂直。减去沿v方向分量的两倍，<bookmark mark='c'/>x就正好落在负五、零。为什么取负？因为这样是两个数相加，而不是两个几乎相等的数相减。<bookmark mark='d'/>同一面镜子把第二列带到负三、一，矩阵就成了三角形。<bookmark mark='e'/>更大的矩阵每一列需要一面镜子，Q就是它们的乘积。",
+    # ------------------------------------------------------------------ the opening
+    "Least squares was published in 1805 by Adrien-Marie Legendre. Gauss said he'd had it first.":
+        "最小二乘法由阿德里安-马里·勒让德在1805年发表。高斯说是他先想到的。<bookmark mark='a'/>我们要找一个x，让Ax尽可能靠近b。<bookmark mark='b'/>Ax能到达的地方是一个平面。最近的点就在b的正下方，所以剩下的残差垂直于每一列。<bookmark mark='c'/>把它写下来，得到一个小的方形方程组：正规方程。<bookmark mark='d'/>但里面有A转置乘A，它把条件数平方了。kappa 是一百万的问题，变成了一万亿。",
+    # ------------------------------------------------------------------ the opening
+    "Swapping rows keeps the multipliers small. Can the numbers in U still grow?":
+        "交换行让乘数保持很小。那U里的数还会变大吗？<bookmark mark='a'/>每一步把一个元素换成它自己，减去一个不超过最大元素的东西。<bookmark mark='b'/>所以最大的那个最多翻一倍。<bookmark mark='c'/>n减一步之后，增长因子 rho 最多是二的n减一次方，误差也随它增长。这是威尔金森证明的。<bookmark mark='d'/>它真的会发生。这个矩阵的最后一列每次都翻倍，<bookmark mark='e'/>大小六十四时，达到九乘十的十八次方。<bookmark mark='f'/>可同样大小的随机矩阵只有四左右。实践中增长很小，而没有人证明过为什么。",
+    # ------------------------------------------------------------------ the opening
+    "How much work is it? <bookmark mark='a'/> Each step updates the block below and to the right of the pivot, with one multiply and one subtract for every entry. At step k that's n minus k squared entries. <bookmark mark='b'/> Add up the steps, counting from the end. <bookmark mark='c'/> A sum of squares is a cubic, <bookmark mark='d'/> and its leading term gives two thirds of n cubed operations. <bookmark mark='e'/> The two triangular solves cost only about n squared each. So you factor once, and use it again for every new right-hand side. Working out the inverse would cost three times as much. Hence the rule: to solve, never invert.":
+        "要做多少工作？<bookmark mark='a'/>每一步更新主元右下方的那一块，每个元素一次乘法、一次减法。第k步有n减k的平方个元素。<bookmark mark='b'/>把各步加起来，从末尾数起。<bookmark mark='c'/>平方和是三次的，<bookmark mark='d'/>首项给出三分之二n立方次运算。<bookmark mark='e'/>两次三角求解各只要大约n平方。所以分解一次，之后每个新的右端项都能再用。算出逆矩阵要花三倍的功夫。于是有了这条规矩：要求解，绝不求逆。",
+    # ------------------------------------------------------------------ the opening
+    "For systems of equations you can measure this backward error.":
+        "对方程组，这个向后误差可以量出来。<bookmark mark='a'/>拿算出来的解 x hat，看它还剩下什么：b减A乘 x hat。这叫残差，r。<bookmark mark='b'/>给A加上矩阵：r乘 x hat 的转置，除以 x hat 大小的平方。这样 x hat 就精确地解出了改动后的方程组。<bookmark mark='c'/>和A相比，这个改动有多大？r的范数，除以A的范数乘 x hat 的范数。叫它 eta。用手头已有的东西就能算出来。<bookmark mark='d'/>真正的误差是A的逆乘r。<bookmark mark='e'/>取范数，相对误差最多是 kappa 乘 eta，没有任何近似。",
+    # ------------------------------------------------------------------ the opening
+    "James Wilkinson started out as Turing's assistant, and he studied rounding with one simple rule.":
+        "詹姆斯·威尔金森最初是图灵的助手，他用一条简单的规则来研究舍入。<bookmark mark='a'/>每次运算给出的是精确结果乘以一加 delta。这个 delta 很小，双精度下最多大约十的负十六次方。<bookmark mark='b'/>把三个数相加。每次加法舍入一次。<bookmark mark='c'/>乘开来，每个数都带上自己的一个小因子。<bookmark mark='d'/>所以你得到的和，是几个略有不同的数的精确和，每个大约挪动了两次舍入。这就是向后误差。它说的不是答案错了多少，而是数据要挪多远才能让答案变对。",
+    # ------------------------------------------------------------------ the opening
+    "Conditioning is the problem's share of the error. Stability is the algorithm's.":
+        "条件数是问题那一份误差。稳定性是算法那一份。<bookmark mark='a'/>精确的映射f把数据x带到正确答案。算法 f tilde 每一步都舍入，落在别的地方。<bookmark mark='b'/>詹姆斯·威尔金森问：附近有没有某个数据 x tilde，让那个错误的答案恰好完全正确？如果总是有，只差几次舍入，我们就说这个算法是向后稳定的。<bookmark mark='c'/>那么它造成的损害，不会比把数据舍入一次更大。我们开头的那两个方程是个容易的问题。不交换就去解，只是用了一个不稳定的算法。",
+    # ------------------------------------------------------------------ the opening
+    "Now take a whole system of equations, A x equals b, and nudge the right-hand side.":
+        "现在来看一整组方程，Ax等于b，把右边轻轻推一下。<bookmark mark='a'/>用新方程减去旧的，A乘 delta x 等于 delta b。<bookmark mark='b'/>所以 delta x 是A的逆乘 delta b。它的大小最多是A的逆的范数乘以 delta b 的大小。<bookmark mark='c'/>而x本身至少是b除以A的范数。两个相除：x的相对变化最多是A的范数，乘A的逆的范数，乘b的相对变化。<bookmark mark='d'/>这个乘积就是矩阵的条件数。1948年，艾伦·图灵给它起了名字。<bookmark mark='e'/>画出来看，A把圆变成椭圆，kappa 就是最长的轴除以最短的轴。",
+    # ------------------------------------------------------------------ the opening
+    "How do you hang a picture? Not by measuring the wall to a hair before you start.":
+        "怎么挂一幅画？不是动手之前先把墙量得分毫不差。<bookmark mark='a'/>你把它举起来，凭眼睛挂个大概。只要十秒钟。<bookmark mark='b'/>然后退后一步，仔细看它歪了多少，轻轻推一下。再看，再推。<bookmark mark='c'/>先又快又粗，只对剩下的那一点仔细。原来，世界上最大的计算机也可以这样用。",
+    # ------------------------------------------------------------------ the opening
+    "You're baking, and you need four eggs. You cycle to the shop, buy one, cycle home and crack it. Then you cycle back for the next.":
+        "你在烤蛋糕，需要四个鸡蛋。你骑车去店里，买一个，骑回家，打进碗里。然后再骑回去买下一个。<bookmark mark='a'/>你打蛋很快。没用。时间全花在路上。<bookmark mark='b'/>那就一趟把东西全带回来，然后待在厨房里。<bookmark mark='c'/>处理器一秒能打几十亿个鸡蛋，而它的店就是内存。",
+    # ------------------------------------------------------------------ the opening
+    "Cross a field with your eyes shut. You may open them for a second, look which way the path goes, and then walk ten steps blind.":
+        "闭着眼睛穿过一片田野。你可以睁开一秒钟，看看小路往哪边去，然后闭眼走十步。<bookmark mark='a'/>路是直的，这办法好极了。<bookmark mark='b'/>遇到弯道，每走十步就更偏一点，走进草丛里。<bookmark mark='c'/>你可以看得勤一些，可那要走一整天。有没有更聪明的看法？",
+    # ------------------------------------------------------------------ the opening
+    "How salty is the soup? You don't drink the whole pot. You take a spoonful.":
+        "汤有多咸？你不会把整锅喝掉。你舀一勺。<bookmark mark='a'/>搅匀了的话，一勺就够。没搅匀，你可能要在上面舀一勺，中间一勺，靠近锅底再一勺。<bookmark mark='b'/>每一勺都有代价，所以越少越好。<bookmark mark='c'/>勺子该从哪里下去，每一勺又该信多少？",
+    # ------------------------------------------------------------------ the opening
+    "Join the dots. With ten dots you get something like a hare. With fifty, you can see its whiskers.":
+        "连点成画。十个点，看着像只兔子。五十个点，连胡须都看得见。<bookmark mark='a'/>点越多，兔子越像。人人都知道。<bookmark mark='b'/>现在用一条完全光滑的曲线把它们连起来，再加更多的点。靠近边缘，线开始乱甩。<bookmark mark='c'/>到八十一个点，它甩出了纸、甩出了房间、甩出了地球。这些点做错了什么？",
+    # ------------------------------------------------------------------ the opening
+    "I'm thinking of a number from one to a hundred. Fifty? Too low. Seventy-five? Too high.":
+        "我心里想了一个一到一百之间的数。五十？小了。七十五？大了。<bookmark mark='a'/>这样玩，最多七次就能猜中。<bookmark mark='b'/>可要是我还告诉你差了多少，以及你靠近得有多快呢？<bookmark mark='c'/>你就不会再对半切了。你会一跳，几乎正好落在上面。那样最少要猜几次？",
+    # ------------------------------------------------------------------ the opening
+    "You're making the bed, and the duvet is a mess. You pat it with your hand, and the little creases are gone in seconds.":
+        "你在铺床，被子乱成一团。用手拍拍，小褶子几秒钟就没了。<bookmark mark='a'/>可有一边鼓着一个又大又软的包，怎么拍都没用。<bookmark mark='b'/>于是你抓住两个角，把整床被子一抖。包没了。<bookmark mark='c'/>小褶子用小动作，大褶子用大动作。计算机也会卡在那个包上。",
+    # ------------------------------------------------------------------ the opening
+    "There are fifty people at a party, and only the host knows everybody. The guests don't know each other.":
+        "聚会上有五十个人，只有主人认识所有人。客人之间互不相识。<bookmark mark='a'/>如果主人先回家，就得有人把每位客人介绍给其他每位客人。那是一千多次握手。<bookmark mark='b'/>如果主人最后走，就一次介绍也不用。<bookmark mark='c'/>同样的聚会，同样的人。不同的只是离开的顺序。",
+    # ------------------------------------------------------------------ the opening
+    "You're on a hillside in thick fog, and you want the lake at the bottom of a long, narrow valley.":
+        "你在大雾里的山坡上，想去一条又长又窄的山谷尽头的湖。<bookmark mark='a'/>于是你径直往下走。很快就越过谷底，爬上了对面的坡。转身，再往下走。<bookmark mark='b'/>你来回横穿，却几乎没有靠近。<bookmark mark='c'/>每一步都是当时最陡的。上一步该记住什么，才能让下一步不白白抵消它？",
+    # ------------------------------------------------------------------ the opening
+    "Tap a wine glass, and it sings a note. Tap it harder, and the note is louder, but it's the same note.":
+        "轻轻敲一下酒杯，它会唱出一个音。敲重一点，声音更大，但还是那个音。<bookmark mark='a'/>桥也有自己的音，塔也有，低得你根本听不见。<bookmark mark='b'/>如果风或者一队人的脚步正好合上它的拍子，它就可能晃起来。<bookmark mark='c'/>所以工程师想在动工之前就知道这些音。它们藏在一大块方方正正的数字里。怎么把它们取出来？",
+    # ------------------------------------------------------------------ the opening
+    "In television crime stories, somebody always finds a blurry photo of a car. Can you make it sharper? says the detective. Three keys later, you can read the number plate.":
+        "在电视里的破案故事中，总有人找到一张模糊的汽车照片。能弄清楚些吗？警探说。敲三下键盘，车牌就能看清了。<bookmark mark='a'/>在现实中，硬要把模糊精确地还原，得到的是满屏雪花。<bookmark mark='b'/>字母并没有消失。有一部分还在里面，被噪声盖着。<bookmark mark='c'/>老老实实地说，能找回多少？又该在哪里停手？",
+    # ------------------------------------------------------------------ the opening
+    "Three friends measure the same room. Five metres two, says one. Four ninety-eight, says another. Five metres one.":
+        "三个朋友量同一个房间。一个说五米零二。另一个说四米九八。还有一个说五米零一。<bookmark mark='a'/>不可能都对，可谁也没有马虎。卷尺会往下垂。<bookmark mark='b'/>可地毯只能买一块。<bookmark mark='c'/>答案比问题还多的时候，没有一个长度能满足所有人。那么哪个最接近，又怎样找到它而不把事情弄得更糟？",
+    # ------------------------------------------------------------------ the opening
+    "Two coffees and a tea cost eleven. One coffee and one tea cost seven. What's a coffee?":
+        "两杯咖啡加一杯茶，十一块。一杯咖啡加一杯茶，七块。一杯咖啡多少钱？<bookmark mark='a'/>用第一张账单减去第二张。茶没了，咖啡也少了一杯。剩下的是四块。<bookmark mark='b'/>你刚才做的，就是这部片子里最古老的算法：拿一行去减另一行，直到只剩一样东西。<bookmark mark='c'/>现在试试一千种饮料，一千张账单。",
+    # ------------------------------------------------------------------ the opening
+    "You bake a cake from a friend's recipe, and it comes out a little too sweet. How wrong is it? That's hard to say.":
+        "你照朋友的配方烤了个蛋糕，结果有点太甜。错得有多厉害？很难说。<bookmark mark='a'/>朋友尝了尝，说：要是配方里多五克糖，这就是个完美的蛋糕。<bookmark mark='b'/>忽然，这个错误有了大小。而五克，比你家厨房秤能看出来的还少。<bookmark mark='c'/>计算机的错误答案，能不能也这样来评判？",
+    # ------------------------------------------------------------------ the opening
+    "Point a torch at the wall in front of you. Your hand shakes a little, and the spot hardly moves.":
+        "拿手电筒照面前的墙。手有一点抖，光点几乎不动。<bookmark mark='a'/>再去照山谷对面的塔，光点就会几米几米地乱跳。<bookmark mark='b'/>还是同一只手，抖得也没有更厉害。<bookmark mark='c'/>所以不能怪手。有些目标会把每个小错都放大。在责怪计算机之前，先问问它拿到的是哪一种。",
+    # ------------------------------------------------------------------ the opening
     "In January 1982 the stock exchange in Vancouver started a new index, at one thousand.":
         "1982年1月，温哥华证券交易所推出了一个新指数，起点是一千。<bookmark mark='a'/>将近两年后，它停在大约五百二十。可那些股票本身表现得不错。<bookmark mark='b'/>没有人偷走什么。每做成一笔交易，计算机就重算一遍指数，并把小数点后第三位以后的全部扔掉。每次损失不到千分之一点。<bookmark mark='c'/>它一天要这样做几千次。<bookmark mark='d'/>某个周末他们把它改正，星期一指数就成了将近一千一百。计算机给你的数字，哪些可以相信？",
     # ------------------------------------------------------------------ s01_hook

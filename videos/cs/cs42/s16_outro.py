@@ -23,14 +23,13 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ The Browser and the Web", font_size=34).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. An HTML parser that turns every input into a tree, because the web's "
-            "standard says what to do with every mistake. A cascade that orders rules by origin, by specificity as "
-            "a triple compared lexicographically, and by order, and matches selectors from the right. Layout as a "
-            "distribution of space, and line breaking as a shortest path, better than greedy on almost every "
-            "paragraph of a novel. An event loop that runs a task, drains its microtasks and renders a frame, and "
-            "a long task that drops seven frames. Hidden classes and inline caches, keyed lists and signals. And "
-            "caches, origins and a contrast ratio derived from the physics of light. One idea runs through it: a "
-            "browser does as little work as possible, as late as possible, inside a sixteen-millisecond frame."
+            
+            "What we built. An HTML parser that turns any page into a tree, mistakes and all. A cascade that "
+            "settles arguments by origin, by specificity as three numbers, and by order. Layout that shares out "
+            "space, and line breaking as a shortest path. An event loop that runs one task, clears its notes, and "
+            "draws a frame. Hidden classes, keyed lists and signals. And caches, origins, and a contrast ratio "
+            "worked out from light itself. One idea runs through it: do as little as you can, as late as you can, "
+            "inside sixteen milliseconds."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -59,11 +58,11 @@ class Outro(WatchScene):
             (r"verified compilers and the trust in an engine", [54, 55]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 43 designs the APIs a web page calls, and keeps them compatible as they "
-            "change. Part 44 measures whether a faster page changes what people do, with controlled experiments. "
-            "Parts 45 and 48 put caches and content delivery at the scale of the planet. Part 51 opens the "
-            "rasterizer and the GPU. And Parts 54 and 55 ask what it would take to trust a compiler, including the "
-            "one inside a JavaScript engine."
+            
+            "Where this comes back. Part 43 designs the APIs that a page calls. Part 44 asks whether a faster "
+            "page changes what people do, and tests it. Parts 45 and 48 stretch caches across the planet. Part 51 "
+            "opens up the GPU. And Parts 54 and 55 ask what it takes to trust a compiler, even the one inside "
+            "your browser."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -79,12 +78,12 @@ class Outro(WatchScene):
             (r"access", r"real elements before ARIA, \ keyboard paths, \ contrast of at least 4.5 to 1"),
         ])
         with self.voiceover(
-            "In practice. Measure performance on real users' devices, ship less JavaScript, and keep every task "
-            "short enough that input never waits. Defer scripts, preload what the first paint needs, and size "
-            "images to the screen. Give assets names that contain their hashes and cache them forever, and keep "
-            "the HTML's lifetime short. Escape everything you insert into a page, set a strict content security "
-            "policy, and mark cookies SameSite. And use real buttons and links before reaching for ARIA, make "
-            "every action reachable from the keyboard, and keep text contrast at four and a half to one or more."
+            
+            "In practice. Measure on real people's devices, ship less JavaScript, and keep every task short. "
+            "Defer scripts, preload what the first paint needs, and size your images. Put a hash in each file's "
+            "name and cache it for ever, but let the HTML expire soon. Escape everything you insert, set a strict "
+            "content security policy, and mark cookies SameSite. Use real buttons and links, let the keyboard "
+            "reach them all, and keep text contrast at four and a half to one or more."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)

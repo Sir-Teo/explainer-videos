@@ -3,6 +3,9 @@ from __future__ import annotations
 import math
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, module_box, mono,
                                    tag_box)
@@ -16,10 +19,26 @@ def packet(parts, size=15, h=0.5):
 class Network(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.vpc()
         self.overlay()
         self.balance()
         self.egress()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two companies share one tower, and each has a room five. A letter comes for room five. Which one? "
+            "<bookmark mark='a'/> The porter puts it inside a bigger envelope, and on that writes the company and "
+            "the floor. <bookmark mark='b'/> Upstairs somebody takes the outer one off, and the letter arrives as "
+            "it was written. <bookmark mark='c'/> Neither company ever learns that the other has a room five too."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('envelope', 1.7), B.arrow(), picture('office_tower').scale_to_fit_height(2.5), B.say_('5? 5?', '#FFD166', 110), buff=0.5), r"which room five?"),
+                B.Panel(pix.nested(['#FFD166', '#5AC8FA']), r"one envelope inside another"),
+                B.Panel(picture("envelope > person"), r"the outer one comes off"),
+                B.Panel(picture("p2 + barrier"), r"and neither ever knows"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Cloud networking", r"How do a million private networks share one set of wires?", lit=(2009, 2016), extra=((2009, r"Amazon VPC"),
@@ -60,15 +79,15 @@ class Network(WatchScene):
                              r"physical network, \ and never see each other's packets", 12.4, font_size=19,
                              color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Every tenant in the warehouse wants what looks like its own private network. "
-            "<bookmark mark='a'/> A virtual private cloud gives it one: an address range of its choosing, here "
-            "ten dot zero dot zero dot zero slash sixteen in Part 36's notation, cut into subnets, one in each "
-            "zone. <bookmark mark='b'/> A route table decides where packets go: anything inside the range stays "
-            "local, and everything else goes to a gateway to the internet. <bookmark mark='c'/> Security groups "
-            "are firewalls attached to each machine's virtual network card. They are stateful, so the reply to an "
-            "allowed connection is allowed back. <bookmark mark='d'/> None of these wires exists. Two tenants can "
-            "both choose ten dot zero dot one dot five, on the same physical network, and never see each other's "
-            "packets. How?"
+            
+            "Everybody in the building wants what looks like their own private network. <bookmark mark='a'/> A "
+            "virtual private cloud gives you one. You pick a range of addresses, here ten dot zero dot zero dot "
+            "zero slash sixteen, and cut it into subnets, one in each zone. <bookmark mark='b'/> A route table "
+            "says where packets go: inside the range they stay local, and everything else goes to a gateway to "
+            "the internet. <bookmark mark='c'/> Security groups are firewalls on each machine's virtual network "
+            "card. If you allowed the question, the answer may come back in. <bookmark mark='d'/> And none of "
+            "these wires exists. Two tenants can both pick ten dot zero dot one dot five, on the same physical "
+            "network, and never see each other's packets. How?"
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -119,18 +138,17 @@ class Network(WatchScene):
                           r"(Andromeda, \ 2018)", 12.4, font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The answer is encapsulation, Part 36's idea of a packet carried inside another. "
-            "<bookmark mark='a'/> A virtual machine sends an ordinary packet, from ten dot zero dot one dot five to "
-            "ten dot zero dot two dot seven. Those addresses mean nothing to the physical network. "
-            "<bookmark mark='b'/> The host's virtual switch looks up where that destination lives: for this "
-            "tenant, it is a virtual machine on another physical host. <bookmark mark='c'/> So it wraps the "
-            "packet in a new one, addressed to that host, with a small header naming the tenant's network. In the "
-            "VXLAN standard of 2014 that header is eight bytes, with a twenty-four-bit network number, room for "
-            "about sixteen million networks. <bookmark mark='d'/> The receiving host unwraps it and hands it to "
-            "the right tenant's machine. Every packet carries about fifty extra bytes, which is why such networks "
-            "often allow slightly smaller packets. <bookmark mark='e'/> The mapping is the control plane, kept "
-            "true by controllers like chapter four's. Amazon runs the data path on its own network cards; Google "
-            "in software on every host."
+            
+            "With an envelope inside an envelope, Part 36's encapsulation. <bookmark mark='a'/> A machine sends "
+            "an ordinary packet, from ten dot zero dot one dot five to ten dot zero dot two dot seven. The real "
+            "network has no idea where that is. <bookmark mark='b'/> But the host's virtual switch can look it "
+            "up: for this tenant, it's on that other host. <bookmark mark='c'/> So it wraps the packet in a new "
+            "one, addressed to that host, with a small header naming the tenant's network. In VXLAN, from 2014, "
+            "the header is eight bytes, with a twenty-four-bit number, enough for about sixteen million networks. "
+            "<bookmark mark='d'/> The host at the far end unwraps it, and hands it over. The wrapping adds about "
+            "fifty bytes, so such networks often allow slightly smaller packets. <bookmark mark='e'/> The table "
+            "of who lives where is kept right by controllers like chapter four's. Amazon does the wrapping on its "
+            "own network cards, and Google in software on every host."
         ) as vo:
             self.play(FadeIn(head), FadeIn(hosts), Create(fabric), FadeIn(fl))
             vo.wait_until("a")
@@ -270,15 +288,15 @@ class Network(WatchScene):
             label(rf"{pr['date']}", font_size=16, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Finally, the line on the bill that surprises people. <bookmark mark='a'/> Moving data into a cloud is "
-            "free. Moving it out to the internet, at Amazon's 2024 list price, costs nine cents a gigabyte, about "
-            "ninety dollars a terabyte before volume discounts. Traffic between zones is billed too. "
-            "<bookmark mark='b'/> Compare storing it, at two point three cents a gigabyte a month. Sending an "
-            "object out once costs as much as keeping it for nearly four months. <bookmark mark='c'/> Our thirty "
-            "novels, twenty-five megabytes, would cost about a fifth of a cent to download: harmless for one "
-            "reader, not for millions. <bookmark mark='d'/> So data has gravity. Computation moves to where the "
-            "data is, caches near the users absorb repeated downloads, as Part 48 will show, and the cost of "
-            "leaving is one reason customers stay."
+            
+            "And now the line on the bill that surprises people. <bookmark mark='a'/> Moving data into a cloud is "
+            "free. Moving it out costs nine cents a gigabyte at Amazon's 2024 list price, about ninety dollars a "
+            "terabyte before discounts. Between zones you pay too. <bookmark mark='b'/> To keep a gigabyte costs "
+            "two point three cents a month. So sending something out once costs as much as storing it for nearly "
+            "four months. <bookmark mark='c'/> Our thirty novels, twenty-five megabytes, would cost about a fifth "
+            "of a cent: nothing for one reader, but not for millions. <bookmark mark='d'/> So data has gravity. "
+            "Programs move to where the data is, caches near the users save repeated downloads, as Part 48 will "
+            "show, and the price of leaving is one reason customers stay."
         ) as vo:
             self.play(FadeIn(head), Create(region), FadeIn(rl), FadeIn(zones))
             vo.wait_until("a")

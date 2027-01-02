@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono, module_box,
                                    tag_box)
@@ -10,10 +13,26 @@ from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, cod
 class Rpc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.stubs()
         self.latency()
         self.partial()
         self.generals()
+
+    def way_in(self):
+        with self.voiceover(
+            "You ask your sister across the table for the salt. She hands it over, or she says no. <bookmark "
+            "mark='a'/> Now ask a cousin on the other side of the world, by post. It takes weeks. <bookmark "
+            "mark='b'/> And if nothing comes, you don't know why. Did your letter get lost? Did the salt? "
+            "<bookmark mark='c'/> The question is the same as before. Everything else about it has changed."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.3, '#5AC8FA'), picture('bottle').scale_to_fit_height(1.4), D.person(2.3, '#FFD166'), buff=0.6), r"across the table: a second"),
+                B.Panel(picture("envelope > world_map > calendar"), r"across the world: weeks"),
+                B.Panel(picture("!envelope or !parcel"), r"nothing came. Why?"),
+                B.Panel(picture("person > ?"), r"same question, different world"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Calls across a network", r"Can a remote call be made to look local?", lit=(1984, 1994), extra=((1984, r"Birrell \& Nelson: \ RPC"),
@@ -50,13 +69,13 @@ class Rpc(WatchScene):
             return tag_box(t, color=c, size=17)
         call = tok(r"add(2, 3)", DATA).move_to(cl[0])
         with self.voiceover(
-            "In 1984 Andrew Birrell and Bruce Nelson, at Xerox PARC, described how to make a call to a procedure"
-            " on another machine look like an ordinary call. <bookmark mark='a'/> The caller calls a local "
-            "procedure, the client stub, with the same name and arguments. <bookmark mark='b'/> The stub "
-            "marshals the arguments into bytes, and the runtime sends them across the network. <bookmark "
-            "mark='c'/> On the server, a matching stub unmarshals the bytes and dispatches to the real "
-            "procedure. <bookmark mark='d'/> The result travels back the same way, and the caller just sees a "
-            "return value. A program called Lupine wrote the stubs."
+            
+            "In 1984 Andrew Birrell and Bruce Nelson, at Xerox PARC, showed how to make a call to another machine "
+            "look like any other call. <bookmark mark='a'/> Your program calls a local stand-in, the client stub, "
+            "with the same name and the same arguments. <bookmark mark='b'/> The stub packs the arguments into "
+            "bytes, and they cross the network. <bookmark mark='c'/> On the far side a matching stub unpacks "
+            "them, and calls the real procedure. <bookmark mark='d'/> The answer comes back the same way, and "
+            "your program just sees a result. Another program, called Lupine, wrote the stubs."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cl), FadeIn(sv), FadeIn(mach), Create(links), Create(net), FadeIn(netl))
             vo.wait_until("a")
@@ -118,13 +137,14 @@ class Rpc(WatchScene):
                           color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(gl, DOWN, buff=0.9).set_x(0)
         with self.voiceover(
-            "In 1994 Jim Waldo, Geoff Wyant, Ann Wollrath and Sam Kendall, at Sun, wrote A Note on Distributed "
-            "Computing, arguing that this illusion cannot be kept. They gave four reasons. The first is latency."
-            " <bookmark mark='a'/> A local call costs nanoseconds. <bookmark mark='b'/> A remote call, in this "
-            "part's latency model, takes about ten milliseconds at the median and thirty at the ninety-ninth "
-            "percentile: <bookmark mark='c'/> six or seven orders of magnitude more. <bookmark mark='d'/> A "
-            "thousand local calls go unnoticed; a thousand remote calls take ten seconds. Remote interfaces need"
-            " few calls, each doing a lot."
+            
+            "In 1994 Jim Waldo, Geoff Wyant, Ann Wollrath and Sam Kendall, at Sun, argued in A Note on "
+            "Distributed Computing that the illusion can't last. They gave four reasons, and the first is time. "
+            "<bookmark mark='a'/> A local call costs nanoseconds. <bookmark mark='b'/> A remote one, in our "
+            "model, takes about ten milliseconds at the median and thirty at the ninety-ninth percentile: "
+            "<bookmark mark='c'/> six or seven orders of magnitude more. <bookmark mark='d'/> You'd never notice "
+            "a thousand local calls. A thousand remote ones take ten seconds. So make few calls, and let each do "
+            "a lot."
         ) as vo:
             self.play(FadeIn(head), Create(axis), FadeIn(ticks), FadeIn(names))
             vo.wait_until("a")
@@ -186,13 +206,13 @@ class Rpc(WatchScene):
                              r"\ and the second and third run the call twice \ (Chapter 5)", 12.4, font_size=20,
                              color=WHITE).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The fourth reason is the deepest: partial failure. A single computer works or it does not; a "
-            "distributed system can be half broken. A client sends a request, no reply comes, and its timeout "
-            "fires. What happened? <bookmark mark='a'/> Perhaps the request was lost, and the call never ran. "
-            "<bookmark mark='b'/> Perhaps the server did the work, then crashed before replying. <bookmark "
-            "mark='c'/> Perhaps it replied, and the reply was lost. <bookmark mark='d'/> From the client, all "
-            "three look the same: silence. Retry, and the last two run the call twice: harmless for a read, a "
-            "disaster for a payment."
+            
+            "The fourth reason goes deepest: partial failure. One computer works or it doesn't. A group of them "
+            "can be half broken. You send a request, and no reply comes. What happened? <bookmark mark='a'/> "
+            "Perhaps the request was lost, and the call never ran. <bookmark mark='b'/> Perhaps the server did "
+            "the work, and then crashed. <bookmark mark='c'/> Perhaps it replied, and the reply was lost. "
+            "<bookmark mark='d'/> From where you are, all three are the same silence. Try again, and in the last "
+            "two cases the call runs twice: harmless for a read, a disaster for a payment."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(VGroup(r[0], r[1])) for r in rows])
             for mk, (parts, wait, tmo, side) in zip("abc", anims):
@@ -233,13 +253,14 @@ class Rpc(WatchScene):
                           font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.4, -0.1, 0])
         with self.voiceover(
-            "Could a cleverer protocol remove the doubt? Part 38 proved it cannot. <bookmark mark='a'/> The "
-            "client says do it; the server says done; but the server cannot know its done arrived, so the client"
-            " acknowledges, and that acknowledgement needs one too. <bookmark mark='b'/> Take the shortest "
-            "exchange that supposedly works. Its last message might be lost, so its sender cannot depend on it, "
-            "and a shorter exchange would do just as well. There is no shortest. <bookmark mark='c'/> So an RPC "
-            "system runs a call at most once, never retrying, or at least once, retrying until answered. "
-            "<bookmark mark='d'/> Exactly once must be built into the call itself."
+            
+            "Could a cleverer protocol remove the doubt? Part 38 proved that it can't. <bookmark mark='a'/> The "
+            "client says do it. The server says done, but can't know that its done arrived. So the client "
+            "acknowledges, and that needs an acknowledgement too. <bookmark mark='b'/> Take the shortest exchange "
+            "that is supposed to work. Its last message might get lost, so it can't depend on it, and a shorter "
+            "one would do as well. So there is no shortest. <bookmark mark='c'/> That leaves two choices: run a "
+            "call at most once, and never retry, or at least once, and retry until there's an answer. <bookmark "
+            "mark='d'/> Exactly once has to be built into the call itself."
         ) as vo:
             self.play(FadeIn(head), Create(lines), FadeIn(who), FadeIn(side[0]))
             vo.wait_until("a")

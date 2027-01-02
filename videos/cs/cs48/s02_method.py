@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs48.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load,
                                    module_box, tag_box)
@@ -17,12 +19,29 @@ def servers_needed(n):
 class Method(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.steps()
         self.requirements()
         self.capacity()
         self.data_api()
         self.high_level()
         self.tradeoffs()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two friends decide to build a treehouse. One runs to fetch the saw. <bookmark mark='a'/> The other "
+            "stays under the tree and asks annoying questions. How many children? All at once? How strong is that "
+            "branch? <bookmark mark='b'/> The one with the saw has a floor up by lunchtime. It holds two people, "
+            "and five are coming. <bookmark mark='c'/> Good questions are cheaper than planks. Which ones come "
+            "first?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("wrench > house_frame"), r"let's just build it"),
+                B.Panel(picture("p5 > ruler"), r"how many, and how strong?"),
+                B.Panel(B.row(B.people(5), B.say_(r'$>$'), B.say_(r'2', '#FF7A7A', 170), buff=0.8), r"room for two, five are coming"),
+                B.Panel(picture("speech > clipboard > house_frame"), r"ask first, then saw"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"How a design is made", r"What do you decide, \ and in what order?", lit=(2017, 2020), extra=((2017, r"Kleppmann: \ \textit{Designing Data-Intensive "
@@ -67,11 +86,14 @@ class Method(WatchScene):
                           r"--- store a text, \ get a link, \ read it later", 12.4, font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "A design is a sequence of decisions, made in order. <bookmark mark='a'/> First the requirements: what "
-            "the system must do, and how well. Then a capacity model, the data, and the interface. "
-            "<bookmark mark='b'/> Only then a high-level design, deep dives into its riskiest parts, the trade-offs, "
-            "and a written document. <bookmark mark='c'/> It is not a waterfall: a deep dive that breaks an estimate "
-            "sends you back. We will follow one small service through it, a pastebin: store a text, get a link."
+            
+            
+            "A design is a sequence of decisions, in order. <bookmark mark='a'/> First the requirements: what it "
+            "must do, and how well. Then a capacity model, which says how big, the data, and the interface. "
+            "<bookmark mark='b'/> Only then the high-level design, deep dives into the riskiest parts, the "
+            "trade-offs, and a written document. <bookmark mark='c'/> Sometimes a deep dive breaks an estimate, "
+            "and you go back. We'll follow one small service through it, a pastebin. You store a text, and get a "
+            "link."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -122,14 +144,15 @@ class Method(WatchScene):
             day, DOWN, buff=0.25)
         foot = note(r"illustrative targets", font_size=16).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "Requirements come in two kinds. <bookmark mark='a'/> Functional ones say what the system does: create "
-            "a paste and get a link, read it, let it expire; and, as useful, what it will not do. "
-            "<bookmark mark='b'/> Non-functional ones say how well: fast, available, durable, at a given scale. As "
-            "words, they cannot be checked. <bookmark mark='c'/> So turn them into "
-            "service-level objectives, numbers over a window: ninety-nine percent of reads within two hundred "
-            "milliseconds; ninety-nine point nine percent of requests succeeding over thirty days. "
-            "<bookmark mark='d'/> The second is an error budget, about forty-three minutes a month, to spend on "
-            "failures. Part 50 lives within it."
+            
+            
+            "Requirements come in two kinds. <bookmark mark='a'/> Some say what the system does: make a paste and "
+            "get a link, read it, let it expire. <bookmark mark='b'/> Others say how well: fast, available, never "
+            "losing anything. As words, those can't be checked. <bookmark mark='c'/> So turn them into numbers "
+            "over a period. Ninety-nine percent of reads within two hundred milliseconds. Ninety-nine point nine "
+            "percent of requests succeeding over thirty days. These are called service-level objectives. "
+            "<bookmark mark='d'/> The second leaves about forty-three minutes a month for things to go wrong. "
+            "That's your error budget, and you may spend it."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -225,13 +248,13 @@ class Method(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(api, DOWN, buff=0.4).align_to(api, LEFT)
         foot = note(r"illustrative", font_size=16).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "Then the data model. <bookmark mark='a'/> A paste is a record: an identifier, an owner, when it was "
-            "made and when it expires, its size, and where its text is kept. It is always read by its identifier, "
-            "so a key-value store will do. "
-            "<bookmark mark='b'/> Then the interface. Creating a paste carries an idempotency key, Part 43's device, "
-            "so that a retried request does not make two. <bookmark mark='c'/> Reading an expired paste says gone, "
-            "not missing. <bookmark mark='d'/> And listing a user's pastes returns a cursor rather than a page "
-            "number, so the list stays correct while it changes."
+            
+            "Then the data. <bookmark mark='a'/> A paste is a record: an identifier, an owner, when it was made, "
+            "when it expires, its size, and where its text is kept. It's always looked up by its identifier, so a "
+            "key-value store will do. <bookmark mark='b'/> Then the interface. When you create a paste you send a "
+            "one-time key, so that if the request is sent twice, only one paste is made. <bookmark mark='c'/> "
+            "Reading an expired paste says gone, not missing. <bookmark mark='d'/> And a list of pastes comes "
+            "with a bookmark instead of a page number, so it stays right while it changes."
         ) as vo:
             self.play(FadeIn(head), FadeIn(foot))
             vo.wait_until("a")
@@ -278,12 +301,12 @@ class Method(WatchScene):
         foot = wrapped_label(r"a deep dive takes the riskiest box first: \ the busiest by the estimate, \ or the "
                              r"one whose failure costs most", 12.4, font_size=21, color=WHITE).to_edge(DOWN, buff=0.9)
         with self.voiceover(
-            "Only now, the high-level design. <bookmark mark='a'/> Clients reach a load balancer, which "
-            "spreads requests over stateless application servers. They read through a cache, keep the records in "
-            "a sharded key-value store, and put the texts in a blob store. <bookmark mark='b'/> Every box hides "
-            "questions, and deep dives take the riskiest first. Which server takes each request? How are "
-            "identifiers made without a central counter? What happens when a popular entry expires and a thousand "
-            "requests miss at once? Which key spreads the shards? The rest of this part answers each in turn."
+            
+            "Only now, the boxes. <bookmark mark='a'/> Clients reach a load balancer, which spreads requests over "
+            "identical application servers. They read through a cache, keep the records in a sharded key-value "
+            "store, and put the texts in a blob store. <bookmark mark='b'/> Every box hides a question. Which "
+            "server takes each request? Who hands out the identifiers? What happens when a popular entry expires, "
+            "and a thousand requests miss at once? How is the data split? We'll take them one at a time."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -313,12 +336,13 @@ class Method(WatchScene):
         foot = wrapped_label(r"reviewers argue with the document, \ not with a whiteboard; \ Part 49 writes eight",
                              12.4, font_size=20, color=GREY_A).next_to(doc, DOWN, buff=0.45)
         with self.voiceover(
+            
             "No design is free, and a good one says what it gives up. <bookmark mark='a'/> The cache makes reads "
-            "fast, and a paste can be stale for as long as its entry lives. <bookmark mark='b'/> Sharding takes the "
-            "data past one machine, and gives up cheap queries across shards. The blob store keeps bytes cheaply "
-            "and durably, and every create now writes two systems that must agree. <bookmark mark='c'/> All of it "
-            "goes into a design document: context, goals and non-goals, the design, the alternatives and why they "
-            "lost, the trade-offs, and open questions. Reviewers argue with the document, and Part 49 writes eight."
+            "fast, and a paste can be out of date for as long as its entry lives. <bookmark mark='b'/> Sharding "
+            "takes the data past one machine, and makes questions across shards expensive. The blob store is "
+            "cheap and safe, and now every new paste goes into two systems that must agree. <bookmark mark='c'/> "
+            "Write it all down in a design document: the goals, the design, what else you considered and why it "
+            "lost, and what you still don't know. Then reviewers can argue with the document."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), Create(tab.rule))
             vo.wait_until("a")

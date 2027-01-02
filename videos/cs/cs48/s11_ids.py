@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs48.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, module_box
 
@@ -26,11 +29,27 @@ def coloured(s: str, spans, size=16):
 class Ids(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.counter()
         self.random()
         self.layout()
         self.skew()
         self.locality()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people sell raffle tickets at the two doors of a hall, each from a roll that starts at one. "
+            "<bookmark mark='a'/> In the evening, number forty-seven wins, and two people stand up. <bookmark "
+            "mark='b'/> They could share one roll, and keep running across. <bookmark mark='c'/> Or one could "
+            "sell the odd numbers, and the other the even. How do you hand out names without asking each other?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("ticket + ticket"), r"two doors, two rolls"),
+                B.Panel(B.row(B.note_(r'47', '#FFD166', 120), B.say_(r'='), B.note_(r'47', '#FFD166', 120), buff=0.8), r"two winners"),
+                B.Panel(picture("door <> door"), r"one roll: always running"),
+                B.Panel(B.row(B.note_(r'1, 3, 5', '#5AC8FA', 80), B.note_(r'2, 4, 6', '#4CD98A', 80), buff=1.2), r"no need to ask each other"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Unique IDs", r"How do many machines name things without asking each other?", lit=(2010, 2024), extra=((2010, r"Twitter: \ Snowflake"),
@@ -175,16 +194,17 @@ class Ids(WatchScene):
                           font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([3.6, -1.85, 0])
         with self.voiceover(
-            "Random IDs scatter; often we want them to sort by time. <bookmark mark='a'/> Twitter's Snowflake, "
-            "from 2010, packs sixty-four bits: forty-one bits of milliseconds since a chosen epoch, ten bits "
-            "naming the machine, and twelve bits counting within the millisecond. <bookmark mark='b'/> Here are "
-            "three from machine seven: two in the same millisecond, where the sequence counts up, and one in the "
-            "next, where the time field ticks and the sequence starts again at zero. "
-            "<bookmark mark='c'/> Forty-one bits of milliseconds last about seventy years, and each machine can "
-            "mint four thousand and ninety-six IDs a millisecond, with no coordination beyond handing out machine "
-            "numbers. <bookmark mark='d'/> UUID version seven, standardised in RFC 9562 in 2024, does the same "
-            "in a hundred and twenty-eight bits: forty-eight bits of Unix milliseconds first, then seventy-four "
-            "random bits. They sort by creation time, with no machine numbers."
+            
+            
+            "Random IDs scatter, and often we want them to sort by time. <bookmark mark='a'/> Twitter's "
+            "Snowflake, from 2010, packs a name into sixty-four bits. Forty-one count milliseconds since a chosen "
+            "start, ten name the machine, and twelve count within the millisecond. <bookmark mark='b'/> Here are "
+            "three from machine seven. Two fall in the same millisecond, so the counter goes up. The third falls "
+            "in the next, so the time ticks and the counter starts again at zero. <bookmark mark='c'/> Forty-one "
+            "bits last about seventy years, and each machine can make four thousand and ninety-six IDs a "
+            "millisecond. <bookmark mark='d'/> UUID version seven, standardised in 2024, does much the same with "
+            "a hundred and twenty-eight bits: forty-eight of time, then seventy-four random ones, so it needs no "
+            "machine numbers at all."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -233,13 +253,13 @@ class Ids(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(code, DOWN, buff=0.4).align_to(code, LEFT)
         foot = note(r"illustrative", font_size=16).to_edge(DOWN, buff=0.15)
         with self.voiceover(
-            "Time-ordered IDs inherit the troubles of Part 38's clocks. <bookmark mark='a'/> Suppose the "
-            "time daemon steps a machine's clock back five milliseconds. <bookmark mark='b'/> The generator sees a "
-            "millisecond it has already used, restarts its sequence at zero, and mints an ID it minted before. "
-            "<bookmark mark='c'/> The fix is to remember the last timestamp issued and never go below it: keep "
-            "counting within that millisecond, and wait when the sequence runs out. <bookmark mark='d'/> Across "
-            "machines, clocks disagree as well, so IDs from different machines are ordered only to within the skew "
-            "between them. Sort and page by them, but never use them to decide which of two writes came first."
+            
+            "But clocks can't be trusted. <bookmark mark='a'/> Suppose a machine's clock is set back five "
+            "milliseconds. <bookmark mark='b'/> The generator sees a millisecond it has already used, starts its "
+            "counter at zero, and makes an ID it has made before. <bookmark mark='c'/> The fix is to remember the "
+            "last time used and never go below it. Keep counting there, and wait when the counter runs out. "
+            "<bookmark mark='d'/> Clocks on different machines disagree too, so their IDs are in order only "
+            "roughly. Sort and page by them, but never use them to decide which of two writes came first."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl), FadeIn(foot))
             self.play(Create(seg1), run_time=1.5)
@@ -300,15 +320,15 @@ class Ids(WatchScene):
         foot = note(r"200,000 inserts, \ 100 keys a page, \ computed; \ pages drawn illustrative", font_size=16)
         foot.to_edge(DOWN, buff=0.1)
         with self.voiceover(
-            "Ordered IDs pay off in the index, Part 17's B-tree. <bookmark mark='a'/> Insert two hundred thousand "
-            "keys into the leaf level of a B-plus tree, a hundred keys to a page. Random keys land all over the "
-            "tree and split pages in half, leaving them sixty-nine percent full: two thousand eight hundred and "
-            "eighty-nine pages. <bookmark mark='b'/> Time-ordered keys only ever touch the rightmost page, so "
-            "every page fills completely: two thousand pages. <bookmark mark='c'/> The bigger difference is the "
-            "working set. The last ten thousand random inserts touched two thousand seven hundred and thirty "
-            "pages, all of which must stay in memory; ordered inserts touched a hundred and "
-            "one. <bookmark mark='d'/> The price: the rightmost page, or chapter eight's last range shard, becomes "
-            "the hot spot, and every ID reveals when it was made."
+            
+            "Ordered IDs pay off inside the index, which is a B-tree. <bookmark mark='a'/> Put two hundred "
+            "thousand keys into its bottom level, a hundred to a page. Random keys land all over it and split "
+            "pages in half, which leaves them sixty-nine percent full: two thousand eight hundred and eighty-nine "
+            "pages. <bookmark mark='b'/> Keys in time order only ever touch the last page, so every page fills "
+            "right up: two thousand pages. <bookmark mark='c'/> Memory is the bigger difference. The last ten "
+            "thousand random inserts touched two thousand seven hundred and thirty pages, and all of those must "
+            "stay in memory. In order, they touched a hundred and one. <bookmark mark='d'/> The price is that the "
+            "last page becomes the hot spot, and every ID tells the world when it was made."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rl), FadeIn(rp), FadeIn(ol), FadeIn(op), FadeIn(foot),
                       FadeIn(VGroup(*tab.cells[0])), Create(tab.rule))

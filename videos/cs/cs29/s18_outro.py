@@ -23,12 +23,13 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Secrets", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Substitution ciphers broken by counting and climbing, and Vigenère by the "
-            "index of coincidence. Enigma, simulated, and Rejewski's theorem that the plugboard cannot hide the "
-            "cycle structure. Shannon's perfect secrecy and its price. Pseudorandom generators, functions and "
-            "permutations, with Feistel's networks. AES from scratch, matching the standard, its avalanche, and "
-            "the modes and MACs that make it safe, with the padding oracle that shows why. And hash functions, the "
-            "birthday bound, and the attacks: differential, timing, and a key that was never random."
+            
+            "We started with schoolgirls' notes. Substitution ciphers fall to anyone who counts, and so does the "
+            "keyword, once you know its length. Enigma, simulated, fell to loops that no cable can change. "
+            "Shannon's perfect secrecy works, and costs too much. Pseudorandom generators fake it well enough, "
+            "and Feistel's rounds can always be undone. AES from scratch gave the same bytes as the standard, and "
+            "the seals keep it honest. And hash functions, with all the ways things really break: a lopsided "
+            "swap, a slow answer, and a key that was never random."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -58,11 +59,11 @@ class Outro(WatchScene):
             (r"passwords, \ TOTP as an HMAC over time, \ passkeys", [55]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 30 adds public keys, and two of our machines then run a TLS 1.3 handshake "
-            "using this part's authenticated encryption and HMAC; its certificates are logged in Merkle trees. Part "
-            "34's file systems checksum every block with a Merkle tree. Part 38's blockchains are hash chains. Part "
-            "41's git names every object by its hash. And Part 55 returns to passwords, one-time codes built from "
-            "HMAC, and passkeys."
+            
+            "You'll meet all this again. In Part 30 two of our machines set up a secure web connection, with "
+            "these very tools. In Part 34 a hash tree guards every block on a disk. Blockchains, in Part 38, are "
+            "chains of hashes, and in Part 41 git names everything by its hash. And Part 55 comes back to "
+            "passwords, and to what may replace them."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -79,10 +80,11 @@ class Outro(WatchScene):
                             r"\texttt{getrandom()}"),
         ])
         with self.voiceover(
-            "In practice. Never invent a cipher, a mode or a protocol; use TLS, a library like libsodium, or your "
-            "platform's authenticated encryption. Never reuse a nonce, and if you cannot guarantee that, use a mode "
-            "designed to survive it. Store passwords with Argon2 or scrypt and a salt per user. Sign tokens with "
-            "HMAC and compare tags in constant time. And take randomness only from the operating system."
+            
+            "If you build things, here's the short version. Don't invent your own cipher. Use the ready-made "
+            "tools that encrypt and seal in one go. Never use a starting number twice. Store passwords with "
+            "Argon2 or scrypt, and a different salt for everyone. Compare seals with the function made for it. "
+            "And take randomness only from the operating system."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -121,10 +123,12 @@ class Outro(WatchScene):
             pts = [p * [1, -1, 1] for p in reversed(top)] + top
             return VMobject(stroke_width=8, color=LAM).set_points_smoothly(pts).scale(0.62)
         with self.voiceover(
-            "Next time: public keys. Everything in this part assumed the two sides already share a key. <bookmark mark='a'/> Part 30 "
-            "shows how two strangers can agree on one while everyone listens: Diffie and Hellman's exchange, <bookmark mark='b'/> RSA "
-            "built from scratch, <bookmark mark='c'/> elliptic curves, <bookmark mark='d'/> and a full TLS handshake between two of our machines, <bookmark mark='e'/> ending with "
-            "the lattices meant to survive a quantum computer. Part 30, Public Keys."
+            
+            "Next time, public keys. So far both sides already had the same key. <bookmark mark='a'/> But how do "
+            "two strangers agree on one, while everybody is listening? That's the exchange of Diffie and Hellman. "
+            "<bookmark mark='b'/> We build RSA from scratch, <bookmark mark='c'/> then elliptic curves, <bookmark "
+            "mark='d'/> and then two of our machines shake hands in secret, as your browser does. <bookmark "
+            "mark='e'/> And we'll see what's meant to survive a quantum computer."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.named(D.person(2.0, DATA), "", DATA), B.pic("key", 1.6), B.named(D.person(2.0, YES), "", YES), buff=0.8), r"so far: they already share a key", HEAD),

@@ -23,6 +23,98 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "Next time, Part 44: people and products. Software is used by people, and both can be measured.":
+        "下一次，第44部分：人与产品。软件是给人用的，而两者都可以测量。<bookmark mark='a'/>Fitts 定律来自 Shannon 的信道容量，<bookmark mark='b'/>Hick 定律就是一次选择的熵，<bookmark mark='c'/>直觉不够用时，工业界就做对照实验，<bookmark mark='d'/>而其中的统计很容易弄错。",
+    "In a play, each actor gets only their own lines, and the last few words before them.":
+        "演一出戏时，每个演员只拿到自己的台词，还有前面那句话的最后几个字。<bookmark mark='a'/>听到那几个字，就轮到你开口。<bookmark mark='b'/>假设编剧写漏了。她在等他，他也在等她，观众开始咳嗽。<bookmark mark='c'/>你可以靠排练，指望能碰上它。也可以检查剧本，确知它绝不会发生。",
+    "Three friends count birds from a windy cliff. One has the telescope, and shouts what she sees. One keeps the tally. One works out which bird is winning.":
+        "三个朋友在刮着大风的悬崖上数鸟。一个拿望远镜，看到什么就喊出来。一个记数。一个算哪种鸟领先。<bookmark mark='a'/>风吞掉了一些喊声，所以她会一直喊，直到看见对方挥手。<bookmark mark='b'/>可有时候漏看的是挥手，于是一只鸟被数了两遍。<bookmark mark='c'/>风这么大，怎样才能数得分毫不差？",
+    "A nurse works from ten at night until six in the morning. That's eight hours, by the clock on the wall.":
+        "一位护士从晚上十点上班到早上六点。看墙上的钟，是八个小时。<bookmark mark='a'/>可今晚正好要把钟往回拨。<bookmark mark='b'/>一点到两点的那个小时出现了两次，护士也上了两次。<bookmark mark='c'/>钟说是八小时，两只脚说是九小时。发工资的计算机该信哪一个？",
+    "You need to ring your bank. First you have to find the number, and last year's has changed.":
+        "你要给银行打电话。先得找到号码，去年的已经换了。<bookmark mark='a'/>接着有五十个人在接电话，你想要排队最短的那一个。<bookmark mark='b'/>然后那边说：您能证明您是您本人吗？<bookmark mark='c'/>找到对方，挑一个，证明自己是谁。程序调用别的程序，每一次都要走完这三步。",
+    "You book a week away. The flight is paid for, and so is the hotel. Then you try for a car, and there isn't one on the whole island.":
+        "你订了一个星期的假期。机票付好了，酒店也付好了。接着想租辆车，整座岛上一辆都没有。<bookmark mark='a'/>你没法让刚才这一小时没发生过。<bookmark mark='b'/>于是你往回走：取消酒店，再申请退机票钱。<bookmark mark='c'/>三家公司，三本账，而能管事的只有你自己。",
+    "Six people share one big house. If somebody wants to paint the kitchen, all six have to agree.":
+        "六个人合住一座大房子。谁想把厨房刷一刷，六个人都得同意。<bookmark mark='a'/>于是他们在同一条街上各租了一套公寓。现在谁想刷就刷。<bookmark mark='b'/>可是借点盐得穿上外套出门，有时候还没人在家。<bookmark mark='c'/>哪种更好？要看你多久刷一次墙，又多久要借一次盐。",
+    "Tickets for the concert go on sale at nine. By one minute past, the page won't load.":
+        "演唱会门票九点开售。九点零一分，页面已经打不开了。<bookmark mark='a'/>于是你按刷新。别人也都在按，每隔几秒一次。<bookmark mark='b'/>现在网站收到的请求是原来的十倍，比刚才还慢。<bookmark mark='c'/>人人都想帮自己，合在一起却把它压得起不来。九点零一分的时候，它该对你说什么？",
+    "The courier rings, and you're in the shower. Once, that meant another try tomorrow.":
+        "快递员按了门铃，你正在洗澡。从前这就意味着明天再送一次。<bookmark mark='a'/>现在街角有个快递柜。快递员把包裹放进去就开走了，你方便的时候再去取。<bookmark mark='b'/>谁也不用等谁。<bookmark mark='c'/>可要是一个包裹一直没人来取呢？要是两个人都来取同一个呢？",
+    "The number nine bus always waits two minutes at the station. It isn't in the timetable. The driver just likes a coffee.":
+        "九路车总会在车站多停两分钟。时刻表上没有这一条，只是司机爱喝杯咖啡。<bookmark mark='a'/>有一天，新司机准点开走了。<bookmark mark='b'/>第二天早上来了四十封气冲冲的信，写信的人一直就靠那两分钟赶车。<bookmark mark='c'/>谁也没向他们保证过什么。那么，陌生人已经围着它安排好早晨的东西，你要怎么改？",
+    "Two flatmates share a dog. One feeds it at seven. The other comes home at eight, and the dog swears it has never been fed in its life.":
+        "两个室友合养一条狗。一个七点喂过了。另一个八点回家，狗一副这辈子从没吃过饭的样子。<bookmark mark='a'/>再喂一次，狗就胖了。<bookmark mark='b'/>不喂，也许它真的饿着。<bookmark mark='c'/>后来有人在冰箱上贴了张纸条：星期二，已喂。这张纸条，是计算机科学里最妙的招数之一。",
+    "Press the button for the lift. It's slow, so you press it again. Nothing bad happens: one lift comes.":
+        "按一下电梯按钮。它很慢，你又按了一下。没什么坏处：来的还是一部电梯。<bookmark mark='a'/>再按一下饮料机的按钮。它也很慢，你又按了一下，结果掉出两罐。<bookmark mark='b'/>两个按钮看上去一模一样。<bookmark mark='c'/>如果按钮是你来做，给你永远不会见面的陌生人用，你会希望他们知道自己按的是哪一种。",
+    "A school prints a new form, with an extra box for a phone number.":
+        "一所学校印了新表格，多了一栏填电话号码。<bookmark mark='a'/>可每个抽屉里都还有旧表格，会不断交上来，上面根本没有那一栏。<bookmark mark='b'/>还有一间办公室用的是旧说明，那里没人知道新的一栏是干什么的。<bookmark mark='c'/>新旧要混在一起好多年。哪些改动能让谁都不卡住？",
+    "A telegram used to be charged by the word. So nobody wrote: I shall be arriving on the six o'clock train on Saturday.":
+        "从前的电报按字收费。所以没有人会写：我将于星期六乘坐六点钟的火车抵达。<bookmark mark='a'/>他们写：周六六点到。<bookmark mark='b'/>商人们备有密码本，一个怪词就代表一整句话。<bookmark mark='c'/>便宜是便宜，可没有同一本密码本，看到的就是胡话。计算机每秒要做几百万次这样的买卖。",
+    "You ask your sister across the table for the salt. She hands it over, or she says no.":
+        "你向桌子对面的姐姐要盐。她递给你，或者说不给。<bookmark mark='a'/>现在写信向住在世界另一头的表亲要。得等几个星期。<bookmark mark='b'/>而要是什么也没寄来，你也不知道为什么。是你的信丢了？还是盐丢了？<bookmark mark='c'/>问的话和刚才一样。其他的一切都变了。",
+    "In practice. Change an API only by adding to it, never reuse a field number, and page with cursors. Put a deadline on every call and pass it on, and retry with backoff, jitter and a budget. Give every write an idempotency key, and publish events through an outbox. Make every compensation safe to repeat, and have somebody read the dead-letter queue. Use mutual TLS between services, pin the algorithm your tokens are checked with, and store times in UTC.":
+        "在实践中。改 API 只做新增，绝不重用字段编号，分页用游标。给每次调用定个截止时间并往下传，重试要带退避、抖动和预算。给每次写入一个幂等键，通过发件箱发布事件。让每个补偿都可以安全地重复，并安排人去看死信队列。服务之间用双向 TLS，固定校验令牌的算法，时间用 UTC 存。",
+    "Where this comes back. Part 44 measures what a change does to the people who use it. Part 45 runs services on rented machines that come and go. Part 46 turns the outbox into a stream. Parts 48 and 49 build whole systems from these blocks. And Part 50 keeps them running.":
+        "这些以后还会回来。第44部分测量一个改动对用户有什么影响。第45部分在来来去去的租用机器上运行服务。第46部分把发件箱变成一条流。第48和第49部分用这些积木搭出整个系统。第50部分让它们一直运转下去。",
+    "What we built. Protocol Buffers' wire format, byte for byte, and schema evolution as a question about types. Pages that repeat rows, and cursors that never do. Exactly-once delivery, checked in every execution of a small model: send again, and remember what you've seen. Retry storms, and the backoff and budgets that end them. Outboxes that lose nothing, sagas that undo what they can't finish, and tails that grow with every service you ask. One idea runs through it: a message must be safe to lose, and safe to repeat.":
+        "我们造了些什么。逐字节一致的 Protocol Buffers 线上格式，以及把模式演进当作类型问题。会重复的分页，和从不重复的游标。恰好一次的投递，在一个小模型的每一种执行里都检查过：再发一次，并记住见过什么。重试风暴，以及终结它的退避和预算。什么也不丢的发件箱，能撤销做不完的事的 saga，还有每多问一个服务就变长的尾巴。贯穿其中的是一个想法：一条消息，丢了要没事，重复了也要没事。",
+    "One such budget is built into gRPC. Each client has a bucket of tokens.":
+        "gRPC 里就内置了这样一种预算。每个客户端有一桶令牌。<bookmark mark='a'/>失败一次花掉一个，成功一次挣回十分之一个。桶里不到一半时，客户端就不再重试，并立刻说明。<bookmark mark='b'/>在我们的故障里，第一秒之内就到了这一步。只有四十九次失败被重试，峰值是一百三十九，服务一回来就恢复正常。<bookmark mark='c'/>代价是：故障期间的九百个请求全都得到了错误，没有答复。这能接受吗？得由做产品的人来定。另一种选择，是让所有人再过载将近九十秒。",
+    "This has a price. <bookmark mark='a'/> Each step is saved at once, so others can look in halfway: here the order seems paid, just before the refund. <bookmark mark='b'/> One answer is to mark the order pending until the saga ends. Another is to add and subtract, and never overwrite. <bookmark mark='c'/> An orchestrator can drive the steps, or the services can react to each other's events, which is called choreography. <bookmark mark='d'/> And why not two-phase commit? Part 39 showed that everybody holds their locks until the coordinator decides, and a dead coordinator blocks them all.":
+        "这是有代价的。<bookmark mark='a'/>每一步都立刻保存，所以别人中途就能看到：这里的订单看着已经付了款，其实马上就要退。<bookmark mark='b'/>一种办法是在 saga 结束之前把订单标为待定。另一种是只做加减，从不覆盖。<bookmark mark='c'/>可以由一个编排者来推动各步，也可以让服务对彼此的事件作出反应，这叫编舞。<bookmark mark='d'/>那为什么不用两阶段提交？第39部分说过，协调者作出决定之前，人人都攥着自己的锁，而协调者一死，就把大家全堵住了。",
+    "HTTP's rules, last written down in 2022 as RFC 9110, sort its methods by two questions.":
+        "HTTP 的规则最近一次写定是2022年的 RFC 9110，它用两个问题给方法分类。<bookmark mark='a'/>它只是看看吗？GET、HEAD 和 OPTIONS 是。这叫安全。<bookmark mark='b'/>做两次和做一次一样吗？那就是幂等。PUT 替换一个资源，DELETE 删除它，重复多少次都一样。POST 两样都不是，PATCH 也不一定是。<bookmark mark='c'/>正因为这样，重试才安全。PUT 超时了，再发一次就行，购物车还是你想要的样子。<bookmark mark='d'/>再发一次 POST，你可能就下了两次单。这是下一章的问题。",
+    "In 2000 Roy Fielding, one of the authors of HTTP's specification, gave the web's design a name in his doctoral dissertation: representational state transfer, or REST.":
+        "2000年，HTTP 规范的作者之一 Roy Fielding 在博士论文里给万维网的设计起了个名字：表述性状态转移，简称 REST。<bookmark mark='a'/>服务器知道的每样东西都是一个资源，有自己的地址，比如第四十二号书。<bookmark mark='b'/>你拿到的是它的一种表述，这里是 JSON，里面有通往其他资源的链接，比如书的作者。<bookmark mark='c'/>每个资源都响应同样的几个方法，所以中间的缓存能看懂任何请求。<bookmark mark='d'/>而每个请求都带着回答它所需的一切，所以服务器的任何一个副本都能答复。这叫无状态。",
+    "How do you know which changes are safe, when it depends on what your users do? Ask them.":
+        "哪些改动是安全的，要看用户怎么用，那你怎么会知道？去问他们。<bookmark mark='a'/>用 Pact 这样的工具，每个消费者自己的测试会记下它发出的请求和读取的字段。这份记录就是契约。<bookmark mark='b'/>每次发布之前，提供方拿新代码把所有契约重放一遍。<bookmark mark='c'/>这里，作者姓名字段换了名字。网页客户端和账务从不读它，通过。手机应用要读，失败了，于是这个改动在发布之前就停下。<bookmark mark='d'/>海勒姆定律不再是意外，而是一张清单。",
+    "Clocks matter to chapter five's idempotency keys too.":
+        "时钟对第五章的幂等键也很要紧。<bookmark mark='a'/>键只保存有限的时间，这里是十分钟。过后，同样的请求看起来就是新的。<bookmark mark='b'/>要是检查键的服务的钟快了两分钟，键就会提前过期，第九分钟的重试会再扣一次款。<bookmark mark='c'/>所以让一只钟说了算，键也要保存得比任何客户端的重试久得多。跨机器的先后顺序要紧时，用第39部分的混合逻辑时钟，别指望各家的挂钟一致。",
+    "An access token is often a JSON Web Token.":
+        "访问令牌常常是一个 JSON Web Token。<bookmark mark='a'/>它有三部分，用点连起来：写明算法的头，写着声明的载荷，这里是角色为 reader 的 ada，还有对两者的签名。<bookmark mark='b'/>我们的第一个校验器，头里说什么就信什么。把载荷改成 admin，签名就对不上了。很好。<bookmark mark='c'/>可要是把算法设成标准允许的 none，再去掉签名，这个校验器就把 admin 放进来了。<bookmark mark='d'/>RFC 8725 的解法是，服务器坚持只用它预期的算法。我们的第二个校验器就是这样，两个伪造的都拒绝了。",
+    "So where do you cut? <bookmark mark='a'/> Most teams follow Eric Evans's book of 2003, Domain-Driven Design, and its bounded contexts. A customer means one thing to sales, another to billing, and another to shipping. Let each have its own model, rather than share one giant one. <bookmark mark='b'/> Cut well, and each team deploys when it likes. <bookmark mark='c'/> Cut badly, and you have a distributed monolith: services that must be deployed together, because they share a database, or a library version, or a chain of calls that wait for each other. It has all the network's failures, and none of the independence.":
+        "那么该从哪儿切？<bookmark mark='a'/>大多数团队照着 Eric Evans 2003年的书《领域驱动设计》里的限界上下文来做。客户这个词，对销售是一个意思，对账务是另一个，对发货又是一个。让各家有自己的模型，别共用一个庞然大物。<bookmark mark='b'/>切得好，每个团队想什么时候部署都行。<bookmark mark='c'/>切得不好，你就有了一个分布式单体：几个服务必须一起部署，因为它们共用一个数据库、一个库的版本，或者一串互相等待的调用。网络的故障它全有，独立性却一点没有。",
+    "So should it be one program or many?":
+        "那么该是一个程序，还是许多个？<bookmark mark='a'/>单体是一个程序，整个一起部署。各部分几纳秒就能互相调用，共用一个数据库，也一起失败。<bookmark mark='b'/>微服务让每一部分自成一个程序，有自己的数据，通过网络交谈。<bookmark mark='c'/>得到的好处主要和人有关。每个团队准备好了就发布，而第40部分的康威定律说，系统反正会长得像团队。<bookmark mark='d'/>失去的是，每次调用现在都可能失败、变慢或者发生两次。两个服务共用的数据，则成了第十章的难题。",
+    "So far every call has been a conversation: the caller waits, and if the other side is down, the call fails.":
+        "到目前为止，每次调用都是一场对话：调用方等着，对方要是停了，调用就失败。<bookmark mark='a'/>消息队列放在两者中间。生产者交出消息就继续往下走，哪怕消费者正在部署。<bookmark mark='b'/>消费者回来时，消息都在等着，它按自己的步调一条条处理。<bookmark mark='c'/>亚马逊的简单队列服务、RabbitMQ、Apache Kafka 和谷歌的 Cloud Pub/Sub 都建立在这之上，Gregor Hohpe 和 Bobby Woolf 在2003年把它的各种模式编成了目录。",
+    "Sometimes you have to break something. Then it becomes a new version, and the old one is retired slowly.":
+        "有时候不得不破坏点什么。那就出一个新版本，旧版本慢慢退役。<bookmark mark='a'/>第二版和第一版并排推出，第一版照常能用。<bookmark mark='b'/>然后旧版被弃用。每个响应都在 Sunset 头里带着它停用的日期，这个头从2019年起成为标准。<bookmark mark='c'/>只有过了那个日期，它才不再应答。<bookmark mark='d'/>版本号可以放在路径里，一眼就能看到，也可以放在头里，让每个资源只有一个地址。<bookmark mark='e'/>不管哪种，都只放主版本号，因为更小的改动都是新增。",
+    "You can't change a schema everywhere at once.":
+        "模式没法在所有地方同时改。<bookmark mark='a'/>服务器一次只升级几台，这叫滚动部署，所以有一阵子新旧代码会互相发消息。<bookmark mark='b'/>而且数据比代码活得久：数据库里可能有多年前写下的字节。<bookmark mark='c'/>所以新代码必须读得懂旧数据。这是向后兼容。<bookmark mark='d'/>而还没升级的旧代码，通常也该读得懂新代码写的东西。这是向前兼容。",
+    "The fourth reason goes deepest: partial failure. One computer works or it doesn't. A group of them can be half broken. You send a request, and no reply comes. What happened?":
+        "第四条理由最深：部分失败。一台计算机要么能用，要么不能用。一群计算机却可能坏一半。你发出请求，没有回音。发生了什么？<bookmark mark='a'/>也许请求丢了，调用根本没运行。<bookmark mark='b'/>也许服务器把活干完了，然后崩溃了。<bookmark mark='c'/>也许它答复了，而答复丢了。<bookmark mark='d'/>从你这边看，三种都是同样的沉默。再试一次，后两种情况下调用会运行两遍：读取没关系，付款就是灾难。",
+    "Could a cleverer protocol remove the doubt? Part 38 proved that it can't.":
+        "更聪明的协议能消除这份疑虑吗？第38部分证明了不能。<bookmark mark='a'/>客户端说：做吧。服务器说：做完了，可它没法知道这句话到了没有。于是客户端来确认，而这个确认也需要确认。<bookmark mark='b'/>取一段据说管用的最短对话。它的最后一条消息可能丢失，所以不能依赖它，那么更短的一段也一样管用。因此不存在最短的。<bookmark mark='c'/>剩下两个选择：至多执行一次，从不重试；或者至少一次，重试到有答复为止。<bookmark mark='d'/>恰好一次必须做进调用本身。",
+    "In 1994 Jim Waldo, Geoff Wyant, Ann Wollrath and Sam Kendall, at Sun, argued in A Note on Distributed Computing that the illusion can't last. They gave four reasons, and the first is time.":
+        "1994年，Sun 的 Jim Waldo、Geoff Wyant、Ann Wollrath 和 Sam Kendall 在《分布式计算札记》中主张，这个假象撑不下去。他们给出四条理由，第一条是时间。<bookmark mark='a'/>本地调用只要几纳秒。<bookmark mark='b'/>远程调用在我们的模型里，中位数约十毫秒，第九十九百分位三十毫秒：<bookmark mark='c'/>多出六七个数量级。<bookmark mark='d'/>一千次本地调用你根本察觉不到。一千次远程调用要十秒。所以调用要少，每次多做一点。",
+    "Some researchers treat a conversation between services as a type.":
+        "有些研究者把服务之间的对话当作一种类型。<bookmark mark='a'/>从高处把整段对话写一次。客户端发来订单。订单服务请支付服务扣款。支付服务回答成功或被拒，订单服务再确认或拒绝。<bookmark mark='b'/>从这份剧本可以推出每个服务自己的戏份：它听到什么，说什么，什么时候说。<bookmark mark='c'/>编译器拿每个服务去对照自己的戏份。只要都照着来，就没有谁会永远等下去，也没有谁会收到意料之外的消息。这就是会话类型，1993年由 Kohei Honda 提出，2008年推广到多方，还有由 Fabrizio Montesi 等人发展的编舞式编程。未解的问题是，面对丢失的消息、重试和崩溃，它能撑到多远。",
+    "Services also have to know who's calling. You'd like an app to read your calendar, without giving it your password. OAuth 2.0 does that.":
+        "服务还得知道是谁在调用。你想让一个应用读你的日历，又不想把密码给它。OAuth 2.0 就是干这个的。<bookmark mark='a'/>应用把你的浏览器带到授权服务器。<bookmark mark='b'/>你在那里登录，点同意。<bookmark mark='c'/>服务器让浏览器带着一个很快过期的代码回来。<bookmark mark='d'/>应用用代码换来访问令牌和刷新令牌。有了 PKCE，它一开始只发了一个秘密的哈希，现在才亮出秘密，所以偷来的代码没有用。<bookmark mark='e'/>访问令牌跟着每一次调用，过期了就用刷新令牌换一个新的。",
+    "Which server should take the next request?":
+        "下一个请求该给哪台服务器？<bookmark mark='a'/>随机挑，碰上坏运气，有些队就会很长。“两次选择的力量”随机挑两台，问问它们有多忙，选清闲的那台。<bookmark mark='b'/>五十台服务器、九成负载时，随机挑选平均要等十个服务时间，第九十九百分位是四十九。轮流来大约让平均值减半，把尾部降到二十一。两次选择把它们降到二点六和九。<bookmark mark='c'/>这就是第20部分的球与箱子。只随机选一次，n 个箱子里最满的大约有 log n 除以 log log n 个球。选两次，大约是 log log n。Azar、Broder、Karlin 和 Upfal 在1994年证明了它。",
+    "What about a job that needs several services?":
+        "那需要好几个服务配合的活儿呢？<bookmark mark='a'/>1987年，Hector Garcia-Molina 和 Kenneth Salem 提出了 saga。把长活儿切成短步骤。每一步立刻保存，每一步也都配有撤销它的第二步，也就是补偿。我们的订单先预留库存，再扣款，再预约快递，最后确认。<bookmark mark='b'/>这里库存预留了，卡也扣了，却约不到快递。<bookmark mark='c'/>于是 saga 倒着走：先退款，再释放库存。扣款并没有被擦掉，而是先有一笔扣款，再有一笔退款。补偿会反复尝试直到成功，所以它必须是幂等的。",
+    "Splitting up also turns one request into many.":
+        "拆开之后，一个请求还会变成许多个。<bookmark mark='a'/>假设一个请求同时去问 k 个后端，并等它们全部回答。每个通常十毫秒就答，但一百次里有一次会碰上坏时刻。<bookmark mark='b'/>只有一个后端时，不到百分之二的请求超过一百毫秒。有一百个时，百分之四十六会超过，连中位数也变成四倍。<bookmark mark='c'/>至少有一个碰上坏时刻的概率，是一减去零点九九的 k 次方：一百个时是百分之六十三。实测的比例低一些，因为有些坏时刻还是赶在时限内结束了。这就是第39部分的规模化长尾：大家都在等最慢的那个。",
+    "These belong to one family.":
+        "这些是同一个家族。<bookmark mark='a'/>Michael Nygard 2007年的书 Release It! 描述了断路器。它盯着对另一个服务的调用。失败太多，它就断开：调用立刻失败，根本不发出去。过一会儿放一个过去。成功就闭合，不成功就再次断开。<bookmark mark='b'/>减载在门口就把活儿挡回去，最便宜的先挡。准入控制限制同时在里面的请求有多少。而下一章的截止时间，让服务可以扔掉已经没人在等的活儿。<bookmark mark='c'/>没有尽头的缓冲区，只会把过载变成等待，把等待变成超时，把超时变成重试。",
+    "What about order? With many workers on one queue, two of them race, and a slow one finishes last.":
+        "顺序怎么办？一个队列有许多工人时，两个人会抢跑，慢的那个最后才完成。<bookmark mark='a'/>2011年来自 LinkedIn 的 Kafka 用分区日志来回答。每条消息有一个键，也许是某位顾客，键的哈希决定分区。所以同一位顾客的一切都落在同一处，并且有序。<bookmark mark='b'/>分区之间没有顺序，但你需要的通常就是每位顾客内部的顺序。<bookmark mark='c'/>一组消费者分担这些分区，每个都记下自己的偏移量，也就是读到了哪儿。崩溃之后，就从那里重新开始。你甚至可以重放日志，第46部分就从这里开始。",
+    "That covers one small case. A proof covers them all.":
+        "那只覆盖了一个小例子。证明则覆盖全部。<bookmark mark='a'/>假设发送方会重复每条消息，直到得到确认。接收方对每一份都确认，但每个标识符只处理一次。而网络是公平的：一直发，迟早会有一份送到。那么每条消息恰好生效一次。<bookmark mark='b'/>绝不会两次，因为标识符在改动的同一步就记进了名单。<bookmark mark='c'/>绝不会零次，因为没有一份送到之前就不会有确认，而在那之前发送方会一直试。<bookmark mark='d'/>确认最终也会送到，所以发送方会停下。<bookmark mark='e'/>我们的有界模型检查的则是带条件的形式。",
+    "A simulation tries some of the things that can happen. A model checker tries all of them.":
+        "模拟只试了可能发生的一部分事，模型检查器把它们全试一遍。<bookmark mark='a'/>我们的模型有两次加一，每次最多发三遍，直到得到确认。网络可以丢掉任何东西，可以重复一条消息，也可以按任意顺序送达。<bookmark mark='b'/>有去重时，可能的状态有四千三百一十九个。没有一个让计数器超过二，而只要两次加一都得到了确认，它就恰好是二。<bookmark mark='c'/>没有去重时有九千五百七十九个，离起点六步，计数就错了。<bookmark mark='d'/>麻烦在于规模。每多一次加一，状态大约翻二十倍。",
+    "Our checker tries that rule both ways on seven changes to a small schema. It has a required word, field one, and an optional count, field two.":
+        "我们的检查器对一个小模式的七种改动，正反两个方向都试了这条规则。模式里有一个必填的词，字段一，和一个可选的计数，字段二。<bookmark mark='a'/>增加或去掉可选字段，大家都没事。<bookmark mark='b'/>增加必填字段，新代码就读不了从来没有它的旧数据。去掉一个，旧读者还在要它。<bookmark mark='c'/>改类型，两个方向都坏。<bookmark mark='d'/>把32位整数加宽到64位可以通过，因为两者都是 varint，不过旧读者会把太大的值截断。<bookmark mark='e'/>而给字段换编号，两个方向都通过。这个判定是错的。",
+    "A message is a row of fields, and each one starts with a tag.":
+        "一条消息是一排字段，每个字段都以一个标签开头。<bookmark mark='a'/>标签里有左移三位的字段编号，还有一个线路类型，说明后面是什么：零是 varint，一和五是固定的八字节和四字节，二是自带长度的东西。<bookmark mark='b'/>所以放着 varint 的字段一以零八开头，而整条消息 a 等于一百五十就是零八、九六、零一。<bookmark mark='c'/>字段二里的单词 testing 是一二，然后是长度七，然后是七个字母。<bookmark mark='d'/>嵌套消息和打包列表也会给出长度。我们的编码器和谷歌指南里的每个例子逐字节一致。",
+    "Start with the most common format, JSON. It writes numbers as ordinary decimal digits, and doesn't say how exact they must be. But JavaScript reads every number as a double, Part 4's sixty-four-bit float, which has room for fifty-three significant bits.":
+        "先看最常见的格式，JSON。它把数字写成普通的十进制，没说要精确到什么程度。可 JavaScript 把每个数都读成双精度数，也就是第4部分的六十四位浮点数，只容得下五十三个有效位。<bookmark mark='a'/>二的五十三次方以内，每个整数都放得下。再往上，就只有隔一个的才行。<bookmark mark='b'/>所以二的五十三次方加一，出来时成了二的五十三次方。<bookmark mark='c'/>十九位的编号更糟。在那里，相邻的双精度数相差二百五十六，末几位就变了。<bookmark mark='d'/>所以 API 把长编号当作文本来发送。JSON 标准自己也提醒，大整数可能保不住。",
+    "In 1984 Andrew Birrell and Bruce Nelson, at Xerox PARC, showed how to make a call to another machine look like any other call.":
+        "1984年，施乐 PARC 的 Andrew Birrell 和 Bruce Nelson 展示了怎样让对另一台机器的调用看起来和普通调用一样。<bookmark mark='a'/>你的程序调用一个本地的替身，客户端存根，名字相同，参数也相同。<bookmark mark='b'/>存根把参数打包成字节，送过网络。<bookmark mark='c'/>在另一头，配对的存根把它们拆开，调用真正的过程。<bookmark mark='d'/>答案沿原路返回，你的程序只看到一个结果。存根由另一个叫 Lupine 的程序来写。",
     "In October 2018, GitHub's computers on the two coasts of America lost touch with each other. It lasted forty-three seconds.":
         "2018年10月，GitHub 在美国东西两岸的计算机彼此失去了联系。只有四十三秒。<bookmark mark='a'/>把一切恢复正常，却花了二十四个多小时。<bookmark mark='b'/>在那短短的沉默里，双方都当对方已经不在，各自继续，也各自写下了东西。线路恢复时，真相有了两个版本。<bookmark mark='c'/>程序员喜欢假装，问一台远方的计算机和问面前这台没什么两样。不到一分钟的沉默，怎么会赔上整整一天？",
     # ------------------------------------------------------------------ s01_hook

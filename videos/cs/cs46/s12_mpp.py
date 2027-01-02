@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, bar_chart, code_block, load,
                                    module_box, mono, tag_box, trace)
@@ -20,10 +22,26 @@ def cell(text, color, w=0.6, h=0.42, size=17, fill=0.15):
 class Mpp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.partitioned()
         self.joins()
         self.joincost()
         self.skew()
+
+    def way_in(self):
+        with self.voiceover(
+            "On election night, each polling station can count its own papers and phone in one small total. The "
+            "papers never leave the room. <bookmark mark='a'/> So the count is fast, however big the country is. "
+            "<bookmark mark='b'/> Now ask something harder. Take two long lists kept in different towns, and find "
+            "the names on both. <bookmark mark='c'/> One of the lists has to travel. Which one, and how far?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("ballot > desk_phone"), r"count here, send one number"),
+                B.Panel(picture("schoolhouse*9 > capitol"), r"fast, however big"),
+                B.Panel(picture("two_docs > ?"), r"which names are on both?"),
+                B.Panel(picture("house > truck > house"), r"which list should travel?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Queries on a thousand machines", r"How does one query use a thousand machines "
@@ -136,12 +154,14 @@ class Mpp(WatchScene):
                           12.4, font_size=20, color=DATA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Joins are where the network bill comes from: a big table, B, meets a small one, S, on N workers. "
-            "<bookmark mark='a'/> A broadcast join sends a whole copy of S to every worker. B never moves; each "
-            "worker joins its share of B against the copy, with Part 35's hash join. The cost is S rows, N times "
-            "over. <bookmark mark='b'/> A shuffle hash join repartitions both tables by the join key, so matching "
-            "rows meet on one worker. A row stays put only if it already sits on the right worker, one time in N, so "
-            "the cost is B plus S, times one minus one over N."
+            
+            
+            "The expensive part is a join. A big table, B, has to meet a small one, S, and both are spread over N "
+            "workers. <bookmark mark='a'/> One way is to send a whole copy of S to everybody. B never moves, and "
+            "each worker matches its own share against the copy. That's a broadcast join, and it costs S rows, N "
+            "times over. <bookmark mark='b'/> The other way is to send every row of both tables to a worker "
+            "chosen by its key, so that matching rows meet. That's a shuffle hash join. A row stays put only if "
+            "it's already in the right place, one time in N. So the cost is B plus S, times one minus one over N."
         ) as vo:
             self.play(FadeIn(head), FadeIn(t_l), FadeIn(t_r), FadeIn(b_parts), FadeIn(s_box), FadeIn(top))
             vo.wait_until("a")
@@ -193,14 +213,15 @@ class Mpp(WatchScene):
                              r"estimate \ (Part 35's guessed sizes) \ makes either choice a disaster", 12.4,
                              font_size=20, color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Which is cheaper? <bookmark mark='a'/> In our cost model B has a billion rows of a hundred bytes, there "
-            "are a hundred workers, and S grows from ten thousand rows to a hundred million. <bookmark mark='b'/> "
-            "Broadcasting grows tenfold with S. Shuffling costs about a hundred gigabytes whatever S is, because B "
-            "dominates. <bookmark mark='c'/> Set the costs equal: broadcast wins while S is below about B over N, "
-            "here ten million rows, one percent of B. <bookmark mark='d'/> Optimizers choose from estimated sizes, "
-            "and cautiously, since every worker must hold the copy in memory: Spark broadcasts only tables it "
-            "estimates under ten megabytes, by default. A wrong estimate, Part 35's guessing of sizes, makes either "
-            "choice a disaster."
+            
+            "Which is cheaper? <bookmark mark='a'/> Say B has a billion rows of a hundred bytes, there are a "
+            "hundred workers, and S grows from ten thousand rows to a hundred million. <bookmark mark='b'/> The "
+            "cost of broadcasting grows in step with S. Shuffling costs about a hundred gigabytes whatever S is, "
+            "because B dominates. <bookmark mark='c'/> They cross where S is about B over N, here ten million "
+            "rows, one percent of B. Below that, broadcast. <bookmark mark='d'/> The planner has only an estimate "
+            "to go on, and every worker must hold the copy in memory, so it's cautious. Spark broadcasts only "
+            "tables it thinks are under ten megabytes, by default. And if the estimate is badly wrong, either "
+            "choice is a disaster."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ch))
             vo.wait_until("a")

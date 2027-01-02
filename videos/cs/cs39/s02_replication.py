@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, box, grid_table, load, trace)
 
@@ -7,10 +9,27 @@ from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, b
 class Replication(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.latency()
         self.styles()
         self.lag()
         self.conflicts()
+
+    def way_in(self):
+        with self.voiceover(
+            "A baker has two shops, in two towns, with the same price list. <bookmark mark='a'/> One morning the "
+            "price of a loaf goes up, and the baker telephones the other shop. Until that call comes, the same "
+            "loaf has two prices. <bookmark mark='b'/> Then both managers change one price at the same moment, to "
+            "different numbers. <bookmark mark='c'/> Who's right? Keep two copies of anything, and you have this "
+            "problem."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("shop = shop"), r"two shops, one price list"),
+                B.Panel(picture("shop > desk_phone > shop"), r"the news takes time"),
+                B.Panel(B.row(B.say_(r'3.20', '#FFD166', 150), B.say_(r'or', '#9AA4B2', 80), B.say_(r'3.50?', '#5AC8FA', 150), buff=0.8), r"both changed it at once"),
+                B.Panel(picture("loaf > ?"), r"which copy is right?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The datacenter, \ and replication", r"Why keep copies, and what do copies cost?", lit=(2009, 2009), extra=((2009, r"Barroso and H\"olzle: \\ The Datacenter as a "
@@ -39,14 +58,16 @@ class Replication(WatchScene):
                              r"one that crosses an ocean, \ half a billion. \ Every design in this part is a way of "
                              r"paying fewer of those trips.", 12.4, font_size=21, color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Luiz Barroso and Urs Hölzle called the modern datacenter a single computer: tens of thousands of "
-            "servers, one program. Its distances are what shape everything in this part. Stretch time so that one "
-            "processor cycle takes a second. <bookmark mark='a'/> Then a cache hit is three seconds and main memory "
-            "five minutes. A round trip to another machine in the same building is seventeen days; reading a random "
-            "spot on a solid-state disk, three and a half; a spinning disk's seek, a year. A round trip from "
-            "California to Europe takes fifteen years, and a TCP retransmission timeout a century. "
-            "<bookmark mark='b'/> So every protocol here is judged in round trips, and every clever idea is a way "
-            "to make fewer of them."
+            
+            
+            "A modern datacenter is really one computer, made of tens of thousands of servers. What shapes it is "
+            "distance. To feel it, slow everything down, so that one tick of the processor takes a second. "
+            "<bookmark mark='a'/> Then finding something in the nearest cache takes three seconds, and in main "
+            "memory five minutes. Asking another machine in the same building takes seventeen days. A random read "
+            "from a solid-state disk takes three and a half days, and a spinning disk needs a year. From "
+            "California to Europe and back takes fifteen years. And if a message is lost, TCP waits a century "
+            "before it tries again. <bookmark mark='b'/> So every design here is judged by how many round trips "
+            "it makes, and every clever idea is a way to make fewer."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -181,20 +202,19 @@ class Replication(WatchScene):
                           r"as Dynamo and Riak do", 4.6, font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to([4.5, 1.15, 0])
         with self.voiceover(
-            "With more than one leader, two regions can accept writes to the same key at the same moment. "
-            "<bookmark mark='a'/> Here Europe sets a shopping cart to a book while the US sets it to a pen; each "
-            "write takes fifty milliseconds to cross, so neither saw the other. They are concurrent, and something "
-            "must decide. <bookmark mark='b'/> The simplest rule, last writer wins, keeps the larger timestamp and "
-            "silently throws the other away. Worse, timestamps come from clocks. <bookmark mark='c'/> If the US "
-            "clock runs a hundred milliseconds fast, a write from Europe that had already seen the American one can "
-            "still carry a smaller timestamp, and lose: the newer value is discarded for the older. "
-            "<bookmark mark='d'/> We simulated a busy key written five times a second from each region. About one "
-            "write in five is concurrent with another, so last writer wins silently loses one write in ten, and with "
-            "clock skew beyond the replication delay, inversions add more: almost a quarter of all writes at a "
-            "quarter of a second of skew. <bookmark mark='e'/> Version vectors, Part 38's vector clocks with one "
-            "counter per replica, tell the two cases apart exactly. Causally later writes replace earlier ones, and "
-            "concurrent writes are kept side by side as siblings for the application to merge, as Dynamo and Riak "
-            "do. Merging them automatically is what the next chapter is about."
+            
+            "With more than one leader, two regions can change the same thing at the same moment. <bookmark "
+            "mark='a'/> Here Europe puts a book in a shopping cart while the US puts in a pen. Each write takes "
+            "fifty milliseconds to cross, so neither saw the other. They're concurrent, and something has to "
+            "decide. <bookmark mark='b'/> The simplest rule is last writer wins: keep the later timestamp, and "
+            "silently throw the other away. But timestamps come from clocks. <bookmark mark='c'/> Say the US "
+            "clock runs a hundred milliseconds fast. Europe sees the American write, and then replaces it. "
+            "Europe's timestamp can still be the smaller one, and the newer value is thrown away for the older. "
+            "<bookmark mark='d'/> We simulated a busy key, written five times a second in each region. Last "
+            "writer wins lost one write in ten. With clocks a quarter of a second apart, it lost almost a quarter "
+            "of them. <bookmark mark='e'/> Version vectors do better. They're vector clocks with one counter per "
+            "replica, and they can tell later from concurrent. A later write replaces an earlier one. Concurrent "
+            "writes are both kept, side by side, for the application to merge."
         ) as vo:
             self.play(FadeIn(head), Create(lanes), FadeIn(names), FadeIn(side[0]))
             vo.wait_until("a")

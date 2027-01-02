@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, trace)
 
@@ -13,10 +14,26 @@ from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, l
 class People(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.conway()
         self.channels()
         self.brooks()
         self.truck()
+
+    def way_in(self):
+        with self.voiceover(
+            "One person picks the apples in an orchard in ten days. Ten people do it in one. <bookmark mark='a'/> "
+            "Now ask ten people to write one short story by tomorrow. <bookmark mark='b'/> Each has to know what "
+            "the others are writing, or the hero dies on page two and comes to dinner on page five. <bookmark "
+            "mark='c'/> The day goes by in talking. Is a program more like an orchard, or a story?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("leaf*3 > p10"), r"ten people, one day"),
+                B.Panel(picture("p10 > quill"), r"ten people, one story"),
+                B.Panel(picture("p1 > speech > p1"), r"who dies on page two?"),
+                B.Panel(picture("leaf*3 or quill"), r"an orchard, or a story?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Teams", r"Why does the shape of a team become the shape of its software?", lit=(1968, 1975), extra=((1968, r"Conway: \ How Do Committees Invent?"),
@@ -157,15 +174,15 @@ class People(WatchScene):
 
     def truck(self):
         with self.voiceover(
-            "Conway's law has a darker corollary: knowledge lives in people. <bookmark mark='a'/> A project's "
-            "truck factor is the smallest number of people whose loss would stall it, because nobody else "
-            "understands their code. <bookmark mark='b'/> Guilherme Avelino and colleagues estimated it for a "
-            "hundred and thirty-three popular open-source projects: almost two thirds had a truck factor of one or "
-            "two. <bookmark mark='c'/> The remedies are the ones this part keeps meeting: review spreads knowledge, "
-            "documented interfaces and explanatory tests preserve it, and rotating who changes what keeps it "
-            "shared. <bookmark mark='d'/> And a lone maintainer is also a security risk. In 2024 a backdoor was "
-            "found in xz, a compression library present on most Linux systems; its author, overworked and alone, "
-            "had been befriended over years by an attacker who became co-maintainer. Part 61 returns to it."
+            
+            "There's a darker side to this: knowledge lives in people. <bookmark mark='a'/> A project's truck "
+            "factor is the smallest number of people whose loss would stall it, because nobody else understands "
+            "their code. <bookmark mark='b'/> For a hundred and thirty-three popular open-source projects, almost "
+            "two thirds had a truck factor of one or two. <bookmark mark='c'/> Reviews spread the knowledge, good "
+            "documents and tests keep it, and taking turns at each part keeps it shared. <bookmark mark='d'/> A "
+            "lone maintainer is a security risk as well. In 2024 a backdoor was found in xz, a compression "
+            "library on most Linux systems. Its author, overworked and alone, had been befriended over years by "
+            "an attacker who became co-maintainer."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.people(5, DATA, h=1.8), D.truck(3.0), buff=1.0), r"the truck factor", HEAD),

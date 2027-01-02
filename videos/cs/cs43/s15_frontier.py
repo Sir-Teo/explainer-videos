@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -15,8 +17,25 @@ def node(name, color, w=2.2):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.choreo()
         self.proofs()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a play, each actor gets only their own lines, and the last few words before them. <bookmark "
+            "mark='a'/> When you hear those, you speak. <bookmark mark='b'/> Now suppose the writer slipped. "
+            "She's waiting for him, and he's waiting for her, and the audience starts to cough. <bookmark "
+            "mark='c'/> You could rehearse, and hope to find it. Or you could check the script, and know it can "
+            "never happen."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("person + clipboard"), r"only your own lines"),
+                B.Panel(picture("speaker > person"), r"hear your cue, then speak"),
+                B.Panel(picture("person + hourglass + person"), r"each waits for the other"),
+                B.Panel(picture("magnifier + clipboard + seal"), r"or check the script first"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Frontier: \ services you can prove", r"Can a system of services be shown correct?", lit=(1993, 2015), extra=((1993, r"Honda: \ session types"),
@@ -48,16 +67,16 @@ class Frontier(WatchScene):
                               r"service against its projection, \ and deadlock is ruled out by construction", 12.4,
                               font_size=19, color=WHITE).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "One line of research treats a protocol between services as a type. <bookmark mark='a'/> Write the "
-            "whole conversation once, from above: the client sends an order, the order service asks payments to "
-            "charge, payments answers ok or declined, and the order service confirms or rejects. "
-            "<bookmark mark='b'/> That global description can be projected onto each participant, giving each "
-            "service its own local type: what it receives, what it sends, and in what order. "
-            "<bookmark mark='c'/> A compiler can check each service against its projection, and if every one "
-            "conforms, the system as a whole cannot deadlock or receive a message it does not expect. These are "
-            "session types, introduced by Kohei Honda in 1993 and extended to many parties in 2008, and "
-            "choreographic programming, developed by Fabrizio Montesi and others. The open question is how far they "
-            "stretch to the failures this part is about: lost messages, retries and crashes."
+            
+            "Some researchers treat a conversation between services as a type. <bookmark mark='a'/> Write the "
+            "whole of it once, from above. The client sends an order. The order service asks payments to charge. "
+            "Payments says ok or declined, and the order service confirms or rejects. <bookmark mark='b'/> From "
+            "that script you can work out each service's own part: what it hears, what it says, and when. "
+            "<bookmark mark='c'/> A compiler checks each service against its part. If they all keep to it, nobody "
+            "waits for ever, and nobody hears a message they didn't expect. These are session types, introduced "
+            "by Kohei Honda in 1993 and extended to many parties in 2008, and choreographic programming, "
+            "developed by Fabrizio Montesi and others. The open question is how far it stretches to lost "
+            "messages, retries and crashes."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cols), Create(lifelines))
             vo.wait_until("a")

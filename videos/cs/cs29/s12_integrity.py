@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import crypto as K
 from videos.cs.cs29.common import (DATA, HEAD, NO, PART, YES, flow_box, load, mono)
@@ -17,9 +18,26 @@ def hexrow(b, color, font=18, hi=()):
 class Integrity(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.malleable()
         self.macs()
         self.aead()
+
+    def way_in(self):
+        with self.voiceover(
+            "For centuries people closed their letters with a blob of hot wax and pressed a ring into it. Wax "
+            "doesn't hide anything. You can hold the paper up to the light. <bookmark mark='a'/> What it tells "
+            "you is that nobody has opened the letter since. <bookmark mark='b'/> So there are two different jobs "
+            "here: keeping a secret, and showing that nothing has been touched. <bookmark mark='c'/> People who "
+            "build secure systems mix them up all the time, and it can cost you a lot of money."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("envelope",2.4),B.Circle(radius=0.75,stroke_width=0).set_fill("#C0392B",1),buff=0.9), r"a letter closed with wax"),
+                B.Panel(picture("envelope + seal"), r"nobody has opened it"),
+                B.Panel(picture("lock vs seal"), r"two different jobs"),
+                B.Panel(picture("!seal > note_bill"), r"mixing them up costs money"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Integrity", r"How do you know nobody changed the message?", lit=(1996, 2007), extra=((1996, r"HMAC"), (2007, r"GCM \ (NIST SP 800-38D)"),
@@ -61,16 +79,15 @@ class Integrity(WatchScene):
                   r"any new message", font_size=21, color=YES),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Encryption keeps a message secret. It does not keep it intact. <bookmark mark='a'/> Here is a payment "
-            "instruction, encrypted in counter mode. The attacker cannot read it, but suppose they know its format. "
-            "<bookmark mark='b'/> Counter mode XORs a keystream into the message, so XORing something into the "
-            "ciphertext XORs the same thing into the plaintext. The attacker XORs in the difference between zero "
-            "zero one zero and nine nine one zero, at the right position. <bookmark mark='c'/> The receiver "
-            "decrypts and pays Alice nine thousand nine hundred and ten dollars instead of ten. No key was needed. Counter mode, CBC and "
-            "the one-time pad are all malleable like this. <bookmark mark='d'/> Protection needs a different tool: "
-            "a message authentication code. The sender attaches a tag computed with a key, and the requirement is "
-            "that without the key nobody can produce a valid tag for any message they have not seen tagged, even "
-            "after seeing many."
+            
+            "Here's what happens without the wax. <bookmark mark='a'/> This is an order to pay somebody, "
+            "encrypted with a counter. The attacker can't read it. But they know what these orders look like. "
+            "<bookmark mark='b'/> Flip a bit here, and exactly that bit flips in the message. So they work out "
+            "how to turn zero zero one zero into nine nine one zero, and flip those bits. <bookmark mark='c'/> "
+            "The bank opens it, and pays Alice nine thousand nine hundred and ten dollars instead of ten. No key "
+            "was needed. The perfect one-time pad has the same weakness. <bookmark mark='d'/> So you need digital "
+            "wax: a tag, worked out from the message and a key. Without the key, nobody can make a good tag for a "
+            "new message, even after seeing many real ones."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rows[0]), FadeIn(rows[1]))
             vo.wait_until("a")
@@ -118,18 +135,16 @@ class Integrity(WatchScene):
                   color=YES),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The first MACs were built from block ciphers. <bookmark mark='a'/> CBC-MAC runs CBC encryption with a "
-            "zero starting value and keeps only the last block as the tag. For messages of one fixed length, it is "
-            "provably secure if the cipher is a pseudorandom permutation. <bookmark mark='b'/> But allow different "
-            "lengths, and here is what an attacker can do with two tagged one-block messages. <bookmark mark='c'/> "
-            "Append to the first message the second message XORed with the first tag. Running the chain, the first "
-            "tag cancels, and the chain is back to encrypting the second message alone: the tag of the new, "
-            "two-block message is the second tag. <bookmark mark='d'/> Our forgery verifies. Prefixing the length "
-            "fixes it; the standard mode, CMAC, fixes it by treating the last block specially. <bookmark mark='e'/> The other "
-            "standard is HMAC, from 1996: hash the key with the message, then hash the key with that result. It "
-            "supports variable-length messages under appropriate assumptions on the hash construction, and is "
-            "widely used for web APIs' signed "
-            "requests and tokens."
+            
+            "How do you make one? The first idea was to chain the blocks as before, and keep only the last. "
+            "<bookmark mark='a'/> That's the tag. If all your messages have the same length, it's provably as "
+            "safe as the cipher. <bookmark mark='b'/> But suppose they don't, and an attacker has seen two short "
+            "messages with their tags. <bookmark mark='c'/> They join them, and mix the first tag into the second "
+            "message. Halfway along, the first tag cancels itself out, and the chain ends exactly as it did for "
+            "the second message. So they already know the tag. <bookmark mark='d'/> Our forgery gets through. "
+            "Putting the length at the front would stop it. <bookmark mark='e'/> The other way is HMAC, from "
+            "1996: hash the key with the message, then hash the key again with what you got. It signs millions of "
+            "web requests."
         ) as vo:
             self.play(FadeIn(head), FadeIn(es), FadeIn(ms), FadeIn(xs), FadeIn(wires), FadeIn(tag))
             vo.wait_until("a")
@@ -148,20 +163,16 @@ class Integrity(WatchScene):
     def aead(self):
         d = load("mac")
         with self.voiceover(
-            "Combine encryption and a MAC, and in which order? <bookmark mark='a'/> Mihir Bellare and Chanathip "
-            "Namprempre proved a composition theorem in 2000: combine IND-CPA encryption and a strongly "
-            "unforgeable MAC with independent keys. Authenticate the complete ciphertext, including its IV, "
-            "then verify the tag before decrypting. Other orders can fail, as the padding oracle illustrated. "
-            "Receivers check the tag first and "
-            "never decrypt a forgery. <bookmark mark='b'/> Modern modes do both at once: authenticated encryption. "
-            "Galois counter mode, GCM, encrypts in counter mode and computes its tag with a polynomial: the "
-            "ciphertext blocks are the coefficients, evaluated at a secret point H of the field with two to the one "
-            "hundred and twenty-eight elements. Part 28's algebra again. TLS 1.3 allows only modes like this. "
-            "<bookmark mark='c'/> Ours matches the standard's test vectors. <bookmark mark='d'/> The polynomial "
-            "makes nonces critical. Two messages tagged with the same nonce give an equation whose roots include H, "
-            "and additional transcripts or attempts can resolve candidates and enable forgeries. <bookmark mark='e'/> A 2016 survey found a hundred and eighty-four "
-            "HTTPS servers repeating GCM nonces. <bookmark mark='f'/> ChaCha20 pairs with Poly1305, the same idea "
-            "with a polynomial modulo the prime two to the hundred and thirty minus five."
+            
+            "You want both, a secret and a seal. Which goes first? <bookmark mark='a'/> In 2000 Mihir Bellare and "
+            "Chanathip Namprempre gave the answer. Encrypt, then put the seal on the outside. The other side "
+            "checks the seal first, and never opens a fake. <bookmark mark='b'/> Today one tool does both. The "
+            "most used is GCM. It encrypts with a counter, and its tag is a polynomial: your encrypted blocks are "
+            "the coefficients, worked out at one secret place. <bookmark mark='c'/> Ours gives the standard's "
+            "answers. <bookmark mark='d'/> But use a starting number twice, and an attacker gets an equation for "
+            "that secret place, and may soon be able to forge. <bookmark mark='e'/> A survey in 2016 found a "
+            "hundred and eighty-four web servers doing just that. <bookmark mark='f'/> ChaCha20 has a partner of "
+            "the same kind, called Poly1305."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(pix.box(r"encrypt", DATA, 72), pix.math("+", GREY_A, 120), pix.box(r"tag", YES, 72), pix.math("?", HEAD, 180), buff=0.6), r"secret and untampered: in which order?", HEAD),

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load
 
@@ -40,10 +42,27 @@ def bowl_paths(A, e0, steps=12):
 class Krylov(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.downhill()
         self.krylov()
         self.rate()
         self.precondition()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're on a hillside in fog, looking for the lake at the bottom of a long, narrow valley. <bookmark "
+            "mark='a'/> So you go straight downhill. Soon you're across the floor and climbing the other side. "
+            "Turn round, downhill again. <bookmark mark='b'/> To and fro, and hardly any nearer. <bookmark "
+            "mark='c'/> Each step was the steepest there was. What should you remember, so that the next step "
+            "doesn't undo the last?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("cloud > ?"), r"somewhere down there is a lake"),
+                B.Panel(B.plot((lambda x: 1 - 3.4 * x * (1 - x), '#5AC8FA')), r"straight down, and up again"),
+                B.Panel(picture("random_walk"), r"to and fro, hardly any nearer"),
+                B.Panel(picture("compass + brain"), r"what should you remember?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Conjugate gradients", r"How do we solve a million equations without factoring?", lit=(1950, 1952, 1986), extra=((1950, r"Lanczos"),
@@ -146,14 +165,14 @@ class Krylov(WatchScene):
         foot = wrapped_label(r"in exact arithmetic it ends in at most $n$ steps; \ in practice it is an iteration, "
                              r"\ stopped far sooner", 12.4, font_size=20, color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Why two steps? The conjugate gradient method of Magnus Hestenes and Eduard Stiefel, from 1952, does "
-            "more than go downhill. <bookmark mark='a'/> After k steps, the only vectors it can have built from b "
-            "are combinations of b, A b, A squared b, and so on: the Krylov space. <bookmark mark='b'/> Conjugate "
-            "gradients picks the best point in that whole space, in the bowl's own norm, not just the best along "
-            "one line. <bookmark mark='c'/> It can, because its search directions are conjugate, orthogonal in "
-            "A's inner product, so a new step never spoils the old ones. <bookmark mark='d'/> The loop is short: "
-            "one product with A, two inner products, four vectors of memory. In exact arithmetic it ends within n "
-            "steps; in practice, far sooner."
+            
+            "Why two steps? Because this method, from 1952, remembers. <bookmark mark='a'/> After k steps it has "
+            "only ever seen b, A b, A squared b, and so on. All the mixtures of those make up the Krylov space. "
+            "<bookmark mark='b'/> Conjugate gradients picks the best point in that whole space, not just the best "
+            "along one line. <bookmark mark='c'/> It can, because its directions are conjugate. They're chosen so "
+            "that a new step never spoils an old one. <bookmark mark='d'/> And it's short. Each round takes one "
+            "product with A, two inner products, and four vectors of memory. With exact arithmetic it ends within "
+            "n steps, and in practice far sooner."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

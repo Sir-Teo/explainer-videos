@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, big, grid_table, load, mono, words)
 
@@ -12,9 +15,25 @@ POS = {0: (-5.6, 0.0), 1: (-3.8, 1.2), 2: (-2.0, 2.0), 8: (-0.2, 2.0), 9: (1.6, 
 class AhoCorasick(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.trie()
         self.build()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a bingo hall, every number is called only once. <bookmark mark='a'/> With one card in front of "
+            "you, that's easy to follow. <bookmark mark='b'/> Now you have a thousand cards. You can't ask for "
+            "the numbers to be read out again for each of them. <bookmark mark='c'/> How do you listen once, and "
+            "miss nothing on any card?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("megaphone > ear"), r"every number is called once"),
+                B.Panel(B.row(pix.grid([[1,0,1],[0,1,0],[1,0,0]], side=0.8)), r"one card is easy"),
+                B.Panel(B.row(*[pix.grid([[1,0,1],[0,1,0],[1,0,0]], side=0.3) for _ in range(6)], B.say_('1,000', '#FF7A7A', 90), buff=0.25), r"a thousand cards?"),
+                B.Panel(picture("ear > ?"), r"listen once, miss nothing"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Many patterns at once", r"How do you look for a thousand words in one pass?", lit=(1975,), extra=((1975, r"Aho--Corasick"),), part=PART, said="Chapter five. Many patterns at once.")
@@ -41,14 +60,15 @@ class AhoCorasick(WatchScene):
         if side.get_right()[0] > 6.9:
             side.shift(LEFT * (side.get_right()[0] - 6.9))
         with self.voiceover(
-            "Often we want many patterns at once: every virus signature, every banned word, every name in a list. "
-            "Running one search per pattern reads the text again and again. <bookmark mark='a'/> In 1975 Alfred Aho "
-            "and Margaret Corasick put all the patterns into one trie, a tree of their prefixes. <bookmark "
-            "mark='b'/> Reading the text, we walk down the trie while characters match. On a mismatch, we follow a "
-            "failure link to the longest proper suffix of what we've read that is still in the trie: from s h, "
-            "the link goes to h. <bookmark mark='c'/> And each state lists every pattern that ends there: reaching "
-            "s h e reports she, and also he. <bookmark mark='d'/> This is Knuth, Morris and Pratt's failure "
-            "function, generalized from a line to a tree, and it reads the text exactly once."
+            
+            "Suppose you have a whole list of words to watch for: viruses, or banned names. Searching once for "
+            "each would mean reading the text again and again. <bookmark mark='a'/> In 1975 Alfred Aho and "
+            "Margaret Corasick put all the words into one tree, where words that start alike share a branch. "
+            "<bookmark mark='b'/> Read the text, and walk down the tree while the letters fit. When one doesn't, "
+            "jump to the longest ending of what you've read that's also in the tree. From s h, you jump to h. "
+            "<bookmark mark='c'/> And every state knows which words end there. Reach s h e, and you've found she, "
+            "and he as well. <bookmark mark='d'/> It's the same trick as before, on a tree in place of a line. "
+            "The text is still read only once."
         ) as vo:
             self.play(FadeIn(head), FadeIn(pats))
             vo.wait_until("a")
@@ -94,7 +114,15 @@ class AhoCorasick(WatchScene):
                 k += 1
         e12 = next(e for e, (s_, ch, t) in zip(edges, d["edges"]) if (s_, t) == (1, 2))
         with self.voiceover(
-            "How are the failure links found? <bookmark mark='a'/> Breadth-first, level by level from the root. A failure link always points to a shallower state, so by the time we reach a state, every state its link could need has been done. <bookmark mark='b'/> For a child t of state s, reached by character c, start from s's own failure link and keep following links until reaching a state that has a c child; <bookmark mark='c'/> t's link is that child. <bookmark mark='d'/> For s h e: s h links to h, and h has an e child, so s h e links to h e. <bookmark mark='e'/> Each state also inherits the outputs of the state it links to, which is how she reports he. <bookmark mark='f'/> Linear construction bounds need a specified transition and output representation. Our sparse teaching implementation follows fallback links and copies inherited output lists, so those costs must be counted explicitly."
+            
+            "How do you find those jumps? <bookmark mark='a'/> Work down the tree, one level at a time. A jump "
+            "always goes to a shorter word, so it's ready by the time you need it. <bookmark mark='b'/> Say you "
+            "step from s to t with the letter c. Follow the jumps from s, until you come to a state that also has "
+            "a step with c. <bookmark mark='c'/> Where that step leads is where t should jump. <bookmark "
+            "mark='d'/> For s h e: s h jumps to h, and h has a step with e, so s h e jumps to h e. <bookmark "
+            "mark='e'/> It also takes over the words found there. That's how she reports he. <bookmark mark='f'/> "
+            "Is that fast? It depends on how you store the steps and the lists. Ours are simple, and copying the "
+            "lists costs something."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tree))
             vo.wait_until("a")

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load
 
@@ -26,12 +28,28 @@ def sci(v: float, digits: int = 1) -> str:
 class Odes(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.steps()
         self.control()
         self.stiffness()
         self.regions()
         self.symplectic()
         self.drift()
+
+    def way_in(self):
+        with self.voiceover(
+            "Cross a field with your eyes shut. You may look for a second, and then walk ten steps blind. "
+            "<bookmark mark='a'/> On a straight path that works beautifully. <bookmark mark='b'/> On a bend, each "
+            "ten steps leave you a little further out, in the grass. <bookmark mark='c'/> You could look more "
+            "often, but that takes all day. Is there a cleverer way to look?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("eye_crossed > steps"), r"one look, then ten blind steps"),
+                B.Panel(picture("straight"), r"fine, while it's straight"),
+                B.Panel(picture("tangent"), r"on a bend you drift off"),
+                B.Panel(picture("eye > hourglass"), r"look more, and it takes all day"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Differential equations", r"How do we step through time and stay on course?", lit=(1895, 1901, 1963), extra=((1895, r"Runge"), (1901, r"Kutta"),
@@ -131,14 +149,15 @@ class Odes(WatchScene):
         foot = wrapped_label(r"the same method is SciPy's default, \ \texttt{RK45}, \ and MATLAB's \texttt{ode45}",
                              6.0, font_size=19, color=WHITE).next_to(cg, DOWN, buff=0.4).align_to(cg, LEFT)
         with self.voiceover(
-            "How large a step? Let the method decide. <bookmark mark='a'/> The formulas of John Dormand "
-            "and Peter Prince, from 1980, give two answers from the same seven slopes, of fifth and "
-            "fourth order. Their difference estimates the error, which grows like h to the fifth. "
-            "<bookmark mark='b'/> Ask for the next step's error to equal the tolerance. <bookmark "
-            "mark='c'/> Divide, and the constant cancels: scale h by the fifth root of tolerance over "
-            "error. <bookmark mark='d'/> Add a safety factor, and retry any step that fails. <bookmark "
-            "mark='e'/> That is our instrument's loop, and the method behind SciPy's default solver and "
-            "MATLAB's ode45."
+            
+            
+            "How big should a step be? Let the method decide. <bookmark mark='a'/> This one, by Dormand and "
+            "Prince, looks at the slope seven times, and gets two answers out of it, one of fifth order and one "
+            "of fourth. The gap between them tells you the error, and it grows like h to the fifth. <bookmark "
+            "mark='b'/> Ask for the next error to be exactly what you can tolerate. <bookmark mark='c'/> Divide, "
+            "and the unknown constant is gone. Scale h by the fifth root of tolerance over error. <bookmark "
+            "mark='d'/> Be a little careful, and if a step fails, try it again. <bookmark mark='e'/> That's our "
+            "loop. It's also SciPy's default, and MATLAB's ode45."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -346,13 +365,14 @@ class Odes(WatchScene):
         ocap = label(rf"orbits {kp['orbits'] - 2}--{kp['orbits']}, \ $e = {e:g}$, \ {kp['steps_per_orbit']} steps "
                      rf"per orbit, \ computed", font_size=17, color=GREY_A).move_to([3.4, 2.3, 0])
         with self.voiceover(
-            "Some problems care less about one moment than about what is conserved over millions of "
-            "steps: planets, molecules, particle beams. <bookmark mark='a'/> Leapfrog, which Loup Verlet "
-            "used for molecules in 1967, gives the momentum half a kick, lets the position drift a full "
-            "step, then finishes the kick. <bookmark mark='b'/> Each part is a shear of phase space, "
-            "which keeps areas exactly: the step is symplectic. <bookmark mark='c'/> We ran an orbit of "
-            "eccentricity one half for a thousand revolutions, a hundred steps each. <bookmark mark='d'/>"
-            " Runge–Kutta four's orbit has shrunk. Leapfrog's has the right size, but has turned."
+            
+            "Sometimes one moment matters less than what stays true over millions of steps. Think of planets, or "
+            "molecules. <bookmark mark='a'/> Leapfrog, which Loup Verlet used for molecules in 1967, gives the "
+            "speed half a kick, lets things drift for a full step, and then gives the other half. <bookmark "
+            "mark='b'/> Each part slides the picture sideways, which never changes an area. A step like that is "
+            "called symplectic. <bookmark mark='c'/> We ran an orbit of eccentricity one half for a thousand "
+            "turns, with a hundred steps in each. <bookmark mark='d'/> Runge–Kutta's orbit has shrunk. Leapfrog's "
+            "is still the right size, but it has turned."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -410,14 +430,13 @@ class Odes(WatchScene):
                            r"almost exactly \ (Hairer, \ Lubich and Wanner)", 4.4, font_size=18, color=HEAD).next_to(
             why, DOWN, buff=0.35).align_to(why, LEFT)
         with self.voiceover(
-            "Here is the energy after every orbit. <bookmark mark='a'/> Runge–Kutta four starts out more "
-            "accurate, but its error grows steadily, to three percent after a thousand orbits. <bookmark "
-            "mark='b'/> Leapfrog's is about one percent, and never grows. <bookmark mark='c'/> After "
-            "about three hundred and seventy orbits leapfrog is ahead, and the gap only widens. <bookmark"
-            " mark='d'/> The reason is a theorem: a symplectic method almost exactly conserves a slightly"
-            " different energy, a modified Hamiltonian, so the true energy can only wobble around it. "
-            "<bookmark mark='e'/> It is chapter two's backward error analysis again: the method solves a "
-            "nearby problem, nearly exactly."
+            
+            "Here's the energy after every turn. <bookmark mark='a'/> Runge–Kutta starts out more accurate, but "
+            "its error keeps growing, to three percent after a thousand orbits. <bookmark mark='b'/> Leapfrog's "
+            "is about one percent, and never grows. <bookmark mark='c'/> After about three hundred and seventy "
+            "orbits leapfrog is ahead, and it stays ahead. <bookmark mark='d'/> There's a theorem behind that. "
+            "Leapfrog almost exactly keeps a slightly different energy, so the true one can only wobble around "
+            "it. <bookmark mark='e'/> That's backward error again: it solves a nearby problem, nearly exactly."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl), Create(zero))
             vo.wait_until("a")

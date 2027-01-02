@@ -18,6 +18,54 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "That ends Act Seven, Many Machines. Next time, Part 40 opens Act Eight, Building Software, with software engineering:":
+        "第七幕“众多机器”到此结束。下一次，第40部分开启第八幕“构建软件”，从软件工程讲起：<bookmark mark='a'/>Parnas 的信息隐藏，契约与子类型；<bookmark mark='b'/>测试，以及时好时坏的测试；<bookmark mark='c'/>Brooks 定律和 Conway 定律；<bookmark mark='d'/>还有造出这个系列的这个代码仓库，我们会量一量它自己的依赖图。",
+    "A birthday card goes round the office. Everybody signs it, in any order, and nobody has to wait.":
+        "一张生日贺卡在办公室里传。人人都签个名，先后随便，谁也不用等。<bookmark mark='a'/>然后是蛋糕，只剩最后一块。两只手同时伸了过去。<bookmark mark='b'/>这时就得有人停下来问一句。<bookmark mark='c'/>有些事需要等，有些不需要。能不能在动手造任何东西之前就分清楚？",
+    "A light bulb at home lasts for years, and when it goes, it's an event.":
+        "家里的一只灯泡能用好几年，坏了就是一件大事。<bookmark mark='a'/>大剧院门口的招牌上有一万只灯泡。<bookmark mark='b'/>每天都有人爬在梯子上，而演出照常。<bookmark mark='c'/>一家有十万台机器的公司，过的就是这座剧院的日子。它没法不让东西坏掉。它能做的，是让演出察觉不到。",
+    "A hundred children are going on a trip, and the coach leaves when the last one is aboard.":
+        "一百个孩子要去春游，最后一个上了车，大巴才开。<bookmark mark='a'/>每个人一百天里只迟到一天。<bookmark mark='b'/>那么，大巴有多少次能准时出发？<bookmark mark='c'/>三次里有将近两次会晚点，而没有哪个孩子做了什么反常的事。你打开一个网页时，就坐在这辆大巴上。",
+    "It's election night. Nobody carries all the ballots to one enormous table.":
+        "选举之夜。没有人会把所有选票都搬到一张巨大的桌子上。<bookmark mark='a'/>几百个会堂同时点票，每个会堂再打电话报上总数。<bookmark mark='b'/>有个会堂水管爆了，于是另一个会堂把那些票箱重新点一遍。<bookmark mark='c'/>而最终结果得等最慢的那个会堂。现在，把选票换成三十部小说里的词。",
+    "At a wedding, two people are each asked a question. If both say yes, the registrar declares them married.":
+        "婚礼上，两个人各被问一个问题。如果都说愿意，登记员就宣布他们结为夫妻。<bookmark mark='a'/>假设两人都说了愿意，就在这一刻，登记员晕倒了。<bookmark mark='b'/>他们算结婚了吗？他们说不准，可也不能就这么回家。<bookmark mark='c'/>他们站在那里，直到登记员醒过来。必须就一笔付款达成一致的计算机，也会卡在同样的圣坛前。",
+    "A school shares its pupils among ten teachers, by the last digit of each pupil's number. Simple, and fair.":
+        "一所学校按学号的最后一位把学生分给十位老师。简单又公平。<bookmark mark='a'/>后来来了第十一位老师，于是改成除以十一，取余数。<bookmark mark='b'/>到了星期一早上，几乎每个孩子都换了老师。<bookmark mark='c'/>而大家想要的，只是每个班挪几个人到隔壁去。",
+    "Two flatmates each carry a copy of the shopping list, with no signal.":
+        "两个室友各带着一份购物清单，手机都没有信号。<bookmark mark='a'/>一个加上了牛奶，另一个加上了面包。这好办：两样都留。<bookmark mark='b'/>下一周，一个把鸡蛋划掉了。另一个在别的店里又写上了鸡蛋。<bookmark mark='c'/>清单上到底该不该有鸡蛋？你想要一条规则，不管谁先来问，两部手机给出的答案都一样。",
+    "The party has moved, and you have time to ring only two of your three helpers.":
+        "聚会换了地方，而你只来得及给三个帮手中的两个打电话。<bookmark mark='a'/>一位客人随便问三个人中的两个该去哪儿。<bookmark mark='b'/>不管他挑哪两个，至少有一个听说了。只要每条消息都注明是什么时候发的，客人就知道该信谁。<bookmark mark='c'/>可要是客人赶时间，只问一个呢？",
+    "A baker has two shops, in two towns, with the same price list.":
+        "一位面包师在两座小镇各有一家店，用同一张价目表。<bookmark mark='a'/>一天早上，面包涨价了，面包师给另一家店打电话。在电话打到之前，同一种面包有两个价格。<bookmark mark='b'/>后来，两位店长在同一刻改了同一个价格，改成了不同的数。<bookmark mark='c'/>谁说了算？任何东西只要留了两份，你就有了这个问题。",
+    "In 2012 Google's Spanner ran transactions across several continents as if there were a single copy. It did it with clocks.":
+        "2012年，谷歌的 Spanner 在好几个大洲之间运行事务，就像只有一份副本一样。它靠的是时钟。<bookmark mark='a'/>你问它的时钟几点了，它不会给你一个时刻。它给你一个几毫秒宽的区间，并保证真正的时间就在里面。每个数据中心里的卫星接收器和原子钟让这个区间保持很窄。<bookmark mark='b'/>要提交时，事务把此刻可能的最晚时间当作时间戳。然后它一直等，直到连最早的可能时间也过了这个时间戳，才报告成功。<bookmark mark='c'/>于是，之后才开始的任何事务都必定得到更大的时间戳，时间戳的顺序就是真实的顺序。反正提交本来就要花时间复制，等待就在这期间进行。不确定度是一毫秒或四毫秒时，不花额外的时间。是七毫秒时，要多花六毫秒。",
+    "Inside one datacenter, every machine can hold a table of who owns what. Among millions of computers across the world, it can't. In 2001 Ion Stoica and his colleagues built Chord.":
+        "在一个数据中心里，每台机器都放得下一张“谁管什么”的表。在全世界几百万台计算机之间就不行了。2001年，Ion Stoica 和同事们造出了 Chord。<bookmark mark='a'/>每个节点只记住三十二个别的节点。它们分别管着环上往前一步、两步、四步、八步的位置，每次翻倍。这些就是它的手指。<bookmark mark='b'/>要找一个键，就把问题交给不越过它的最远的那根手指。每一跳至少把剩下的距离减半，所以最多只要 log n 跳。<bookmark mark='c'/>我们造了十六到一万六千个节点的环。一次查找大约要 log n 的一半再加一：一万六千个节点时不到八跳。<bookmark mark='d'/>它的近亲 Kademlia 用异或来衡量距离，直到今天还在替 BitTorrent 寻找同伴。",
+    "A modern datacenter is really one computer, made of tens of thousands of servers. What shapes it is distance. To feel it, slow everything down, so that one tick of the processor takes a second.":
+        "现代的数据中心其实是一台计算机，由几万台服务器组成。决定它模样的是距离。想体会一下，就把一切放慢，让处理器的一个节拍变成一秒。<bookmark mark='a'/>那么，在最近的缓存里找到东西要三秒，在主存里要五分钟。问同一栋楼里的另一台机器，要十七天。从固态硬盘随机读一处要三天半，机械硬盘要一年。从加州到欧洲打个来回，要十五年。如果丢了一条消息，TCP 要等一个世纪才重试。<bookmark mark='b'/>所以这里的每个设计都看它要跑几个来回，每个巧妙的主意都是为了少跑几趟。",
+    "How would you catch a database that breaks its promises? Watch only what its users saw, and look for a contradiction. In general that is NP-complete: no fast method is known.":
+        "怎样抓住一个不守承诺的数据库？只看用户看到了什么，从中找矛盾。一般情况下，这是 NP 完全的：没有已知的快速办法。<bookmark mark='a'/>2020年，Kyle Kingsbury 和 Peter Alvaro 的 Elle 靠精心挑选测试，把它变容易了。每个事务往列表里加入独一无二的数字，并且读取整个列表。所以每次读取都准确显示出哪些写入在它之前，以及先后顺序。<bookmark mark='b'/>然后，只要一个事务必定先于另一个，Elle 就画一个箭头。这里，事务360把350加到键4，事务362紧接着加了351。所以360在先。可是362读键4时，里面还没有350，所以362在先。这就成了一个圈，没有任何顺序能解释它。<bookmark mark='c'/>我们在两个存储上跑了两千个事务。只有一份副本时，没有圈。从落后的副本读取时，有一百四十三个圈，牵涉八百三十五个事务。Elle 用这个办法抓住了一长串真实的数据库。",
+    "Waiting for each other is called coordination, and across an ocean it's expensive. So which problems really need it?":
+        "互相等待叫做协调，隔着大洋，它很贵。那么哪些问题真的需要它？<bookmark mark='a'/>2010年，Joseph Hellerstein 猜到了答案，Tom Ameloot 和同事们证明了它。一个问题不用等待就能解决，当且仅当新的信息永远不会让你收回已经得出的结论。这叫单调。<bookmark mark='b'/>数点赞是单调的，往集合里加东西也是。我们的集合副本在一千次运行里全都一致。从普通集合里删除就不是，只有十五次一致。不能重名的用户名不是，不能低于零的余额也不是。在那些地方，总得有人等。<bookmark mark='c'/>Peter Bailis 把这个想法做成了工具：逐条检查应用的规则。在标准的 TPC-C 基准测试里，大多数规则完全不需要协调，知道这一点的数据库可以快上许多倍。",
+    "Every recovery starts with a decision: this machine has failed. But from outside, a dead machine and a slow one look the same.":
+        "每次恢复都从一个判断开始：这台机器坏了。可从外面看，死的机器和慢的机器一模一样。<bookmark mark='a'/>我们模拟了一台每一百毫秒报一次平安的机器，网络时而通畅，时而拥堵。固定的超时必须长到能应付最糟的时候。设为一百七十五毫秒，每小时大约有一百次误报。要降到几次，就得等四分之一秒以上。<bookmark mark='b'/>phi 累积检测器更聪明。它记住最近的间隔，沉默越反常，它就越怀疑。不用人来调，网络变了它也跟着变。但在我们的数据上，它落在几乎同一条曲线上。不管用哪一种，检测得更快都要用误报来换。<bookmark mark='c'/>两种都永远不可能确定。所以一台被宣布死亡的机器必须被挡在门外，用新的任期或隔离令牌，因为它可能醒过来，接着干活。",
+    "Some requests are slow because the work is unevenly shared, and for that there's a lovely trick.":
+        "有些请求慢，是因为活儿分得不匀，对付它有一个很妙的窍门。<bookmark mark='a'/>把一千个请求随机发给一千台服务器，最忙的那台大约会拿到五个半。现在随机看两台，挑比较闲的那台。最忙的只拿到三个。只多看一眼，就好了指数级。<bookmark mark='b'/>第三个选择没多大帮助。NGINX 和 Envoy 这样的负载均衡器都内置了“两个选择的威力”。",
+    "Real requests pass through one service after another.":
+        "真实的请求要穿过一个又一个服务。<bookmark mark='a'/>假设每个服务通常用十毫秒，一百次里有一次会超过六十五毫秒。把三个排成一串。最慢的百分之一现在从一百二十毫秒开始，而不是相加得到的一百九十二。十个排成一串，是二百六十五，不是六百五十。处处同时倒霉是很少见的，所以这些慢的时间不能简单相加。<bookmark mark='b'/>但重试会相乘。假设最底下的服务挂了，上面三层各重试三次。那么点击一下，就变成对底层的六十四次尝试，而这正是它最承受不起的时候。<bookmark mark='c'/>补救办法很无聊，但有效。每次调用都带上截止时间，免得有人去做没人在等的工作。只在一层重试。并且把重试限制在请求的十分之一以内，这样即使有四层，增加的也不到一半。",
+    "Most of us don't have an atomic clock in every building.":
+        "我们大多数人没有在每栋楼里放一台原子钟。<bookmark mark='a'/>我们运行了四个进程，它们的钟最多相差五毫秒，消息最多走三毫秒。按这些钟来看，五条消息里有一条好像还没发出就已经到了。Lamport 时钟从不犯这种错，但它的数字和时间毫无关系：十秒之后，它显示六千。<bookmark mark='b'/>2014年，Sandeep Kulkarni 和同事们把两者合在一起，成了混合逻辑时钟。它记着自己听说过的最晚时间，不管来自自己的钟还是某条消息，再加一个小计数器来区分先后。<bookmark mark='c'/>它从不弄错因果，偏离真实时间的程度也从不超过那些钟本身。在我们的运行里，计数器一直小于八。CockroachDB 和 MongoDB 就这样给事务盖时间戳。它们没法像 Spanner 那样把不确定等过去，所以读到落在不确定范围里的值时，就换一个更晚的时间戳重来。",
+    "Even a perfect hash spreads out the keys, not the requests. A few things are wildly popular, and most are hardly touched. Zipf's law says the second gets half as much as the first, and so on.":
+        "再完美的哈希，摊匀的也只是键，不是请求。少数东西热门得离谱，大多数几乎没人碰。齐普夫定律说，第二名得到的是第一名的一半，依此类推。<bookmark mark='a'/>我们把针对一百万个键的两百万次请求发给一百个分片，每个分片管一部分键。如果所有键同样热门，最忙的分片和平均值相差不到百分之四。齐普夫指数为一时，单单一个键就占了全部请求的百分之七，它所在的分片比平均忙将近八倍。指数为一点二时，是二十倍。想想一个有几百万粉丝的账号。<bookmark mark='b'/>解法是把热键拆开。把它的写入随机分到二十个小键上，读的人把二十个都取来合并。只拆最热的十个键，就能让最忙的分片在指数为一时降到平均值的两倍以下。对读取来说，在前面放一个缓存也管用。<bookmark mark='c'/>有些系统改为把相邻的键放在一起，这样扫描很便宜。但如果键是时间戳，每次新的写入都会落到最后一个分片上。",
+    "So copies have to be merged. In 2011 Marc Shapiro and his colleagues found a way to make every merge safe: design the data so that merging obeys three laws.":
+        "所以副本必须合并。2011年，Marc Shapiro 和同事们找到了让每次合并都安全的办法：把数据设计成合并时遵守三条定律。<bookmark mark='a'/>顺序无关，所以消息可以互相超车。分组无关。做两次也没有变化，所以重复的消息无害。<bookmark mark='b'/>你可以把各种状态想成一架梯子。更新只会往上爬，合并则走到同时高于两者的最低点。在数学里，这叫并半格。<bookmark mark='c'/>于是，一致就成了一条定理。只要每个更新最终到达每个副本，不管什么顺序、到多少次，所有副本都会停在同一个状态。<bookmark mark='d'/>证明很短。一个副本的状态，就是它见过的所有更新合并的结果，而三条定律允许我们重新排序、重新分组、去掉重复。",
+    "Copies drift apart, and something has to find the differences. Take two replicas of a million keys. Sending one hash, a short fingerprint, for every key costs sixteen megabytes, even when nothing differs.":
+        "副本会慢慢走样，得有办法找出差异。拿两个各有一百万个键的副本来说。给每个键发一个哈希，也就是一个简短的指纹，要花十六兆字节，哪怕根本没有差异。<bookmark mark='a'/>Ralph Merkle 的树做得更好。每片叶子是一小段键的哈希。每个节点是它的子节点的哈希，所以根概括了一切。两个副本先比较根。一样就完事。不一样，就比较子节点，只往哈希不同的地方走下去。<bookmark mark='b'/>一百万个键里有十个不同时，我们的副本只用六次往返、十一千字节，就把它们全找到了。就算有一万处不同，花费也不到笨办法的三分之一。<bookmark mark='c'/>像 Dynamo 这样的存储有三种修复办法。读取时发现了过时的副本，就顺手修好。替宕机的机器保管的写入，等它回来就交给它。还有在后台比较这些树。同样的树也用来检查 Git 仓库和 BitTorrent 的分片。",
+    "What should you get when you read? There's a ladder of answers.":
+        "读的时候应该得到什么？答案排成一架梯子。<bookmark mark='a'/>最上面是线性一致性。系统表现得好像只有一份副本，每件事都发生在某一个瞬间。往下一级，顺序一致性保留唯一的顺序，但不和真实时间挂钩。因果一致性只保证你不会在看到原因之前先看到结果。会话保证是对单个用户的承诺，比如总能看到自己发的东西。最下面是最终一致性，它保证只要不再写入，各个副本最后会变得一样。<bookmark mark='b'/>每往下一级，需要的等待就更少。在最上面，每次操作都要和多数派往返一次。有了因果一致性，任何见过原因的副本都可以回答。",
+    "With more than one leader, two regions can change the same thing at the same moment.":
+        "有不止一个领导者时，两个地区可能在同一刻改同一样东西。<bookmark mark='a'/>这里，欧洲往购物车里放了一本书，同时美国放了一支笔。每次写入要五十毫秒才能传到对岸，所以谁也没看见谁。它们是并发的，总得有个办法来裁决。<bookmark mark='b'/>最简单的规则是最后写入者胜：留下时间戳较晚的，悄悄扔掉另一个。可时间戳来自时钟。<bookmark mark='c'/>假设美国的钟快了一百毫秒。欧洲看到了美国的写入，然后把它替换掉。欧洲的时间戳仍可能更小，于是较新的值被扔掉，留下了较旧的。<bookmark mark='d'/>我们模拟了一个繁忙的键，每个地区每秒写五次。最后写入者胜丢掉了十分之一的写入。当时钟相差四分之一秒时，丢掉了将近四分之一。<bookmark mark='e'/>版本向量做得更好。它就是每个副本一个计数器的向量时钟，能分清“更晚”和“并发”。更晚的写入替换更早的。并发的写入两个都留着，并排放好，交给应用去合并。",
     "You change your profile picture. A friend on the other side of the world opens your page, and sees the old one. You look again, and see the new one.":
         "你换了头像。世界另一头的朋友打开你的主页，看到的还是旧的。你再看一眼，是新的。<bookmark mark='a'/>你们俩谁看的是真正的页面？<bookmark mark='b'/>都是。它有很多副本，分布在很多国家，消息在它们之间传开需要时间。<bookmark mark='c'/>你可以让所有人都等到每个副本一致为止。可是只要断一根电缆，谁也什么都看不到。<bookmark mark='d'/>你在网上用的每样东西，都不得不在这两者之间选择。",
     # ------------------------------------------------------------------ s01_hook

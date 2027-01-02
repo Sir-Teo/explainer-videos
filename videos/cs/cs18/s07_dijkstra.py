@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, draw_graph,
                                    load, mono, words)
@@ -10,9 +14,25 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Dijkstra(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.small()
         self.invariant()
         self.wavefront()
+
+    def way_in(self):
+        with self.voiceover(
+            "Lay a fuse along every road on a map, as long as the road itself, and light it at your front door. "
+            "<bookmark mark='a'/> The flame runs down every road at once. <bookmark mark='b'/> Whichever flame "
+            "reaches a town first has come by the shortest way. <bookmark mark='c'/> You don't really need the "
+            "matches. You only need to know, again and again, which town burns next."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.flame(1.3), pix.graph({'s': (-3.0, 0), 'a': (-1.0, 1.1), 'b': (-1.0, -1.1), 'c': (1.0, 1.1), 'd': (1.0, -1.1), 't': (3.0, 0)}, ['sa', 'sb', 'ac', 'bd', 'ct', 'dt', 'ab', 'cd'], r=0.3, names={k: '' for k in 'sabcdt'}, ), buff=0.4), r"a fuse along every road"),
+                B.Panel(pix.graph({'s': (-3.0, 0), 'a': (-1.0, 1.1), 'b': (-1.0, -1.1), 'c': (1.0, 1.1), 'd': (1.0, -1.1), 't': (3.0, 0)}, ['sa', 'sb', 'ac', 'bd', 'ct', 'dt', 'ab', 'cd'], r=0.3, names={k: '' for k in 'sabcdt'}, lit=('s', 'a', 'b')), r"it burns down all of them at once"),
+                B.Panel(picture("flame > trophy"), r"first to arrive took the shortest way"),
+                B.Panel(pix.graph({'s': (-3.0, 0), 'a': (-1.0, 1.1), 'b': (-1.0, -1.1), 'c': (1.0, 1.1), 'd': (1.0, -1.1), 't': (3.0, 0)}, ['sa', 'sb', 'ac', 'bd', 'ct', 'dt', 'ab', 'cd'], r=0.3, names={'s': '', 'a': '', 'b': '', 'c': '', 'd': '?', 't': ''}, lit=('s', 'a', 'b', 'c')), r"which town burns next?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Dijkstra's algorithm", r"How do you find the shortest road?", lit=(1959,), extra=((1956, r"designed in twenty minutes, \ at a caf\'e"), (1959, r"published")), part=PART, said="Chapter six. Dijkstra's algorithm.")

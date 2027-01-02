@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right)
 
@@ -11,8 +12,24 @@ from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_rig
 class Ladner(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.theorem()
         self.candidates()
+
+    def way_in(self):
+        with self.voiceover(
+            "Think of a muddy pool. Every spot anyone has measured is either ankle-deep or very deep. <bookmark "
+            "mark='a'/> So you might guess there's a cliff down the middle, with nothing in between. <bookmark "
+            "mark='b'/> But a few spots nobody has ever measured, <bookmark mark='c'/> and one of them guards "
+            "secret messages all over the internet. Is there a slope down there after all?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r"ankle-deep","#4ADE80",64),B.pic("river",2.6),B.say_(r"very deep","#FF7A7A",64),buff=0.6), r"shallow or deep"),
+                B.Panel(B.plot((lambda x: 0.85 if x<0.5 else 0.1,"#5AC8FA"),w=7,h=3.0), r"a cliff in the middle?"),
+                B.Panel(picture("head_ruler > ?"), r"never measured"),
+                B.Panel(picture("lock + envelope"), r"one of them guards secrets"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Between P and NP-complete", r"If P $\ne$ NP, \ is every problem easy or complete?", lit=(1975,), extra=((1975, r"Ladner"),), part=PART, said="Chapter twelve. Between P and NP-complete.")
@@ -46,7 +63,15 @@ class Ladner(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 3.5 + DOWN * 0.1)
         fit_right(lines)
         with self.voiceover(
-            "Suppose P differs from NP. <bookmark mark='a'/> Ladner's theorem then supplies languages in NP that are neither in P nor NP-complete under polynomial-time many-one reductions. <bookmark mark='b'/> One proof uses a carefully controlled restriction or padding of satisfiability. This is a proof sketch, not a claim that ordinary padding makes SAT trivial. <bookmark mark='c'/> Delayed diagonalization chooses the growth rate slowly enough that the resulting language remains in NP. <bookmark mark='d'/> It defeats polynomial-time deciders and candidate completeness reductions in successive stages, under the assumption P differs from NP. <bookmark mark='e'/> The construction is artificial. Proving that a familiar natural candidate is intermediate remains a separate challenge."
+            
+            "Suppose P and NP really are different. <bookmark mark='a'/> Then Richard Ladner proved that there "
+            "are problems in between: not in P, and not NP-complete either. <bookmark mark='b'/> His way is to "
+            "take SAT and spoil it at certain lengths, so that there the answers are easy. <bookmark mark='c'/> "
+            "The lengths are chosen very slowly, while the construction watches itself. Spoil too much, and it's "
+            "in P. Spoil too little, and it's still complete. <bookmark mark='d'/> One after another, it defeats "
+            "every fast method and every possible reduction. <bookmark mark='e'/> The result is a real problem "
+            "that nobody would ever want to solve. So the next question is: does anything natural live in "
+            "between?"
         ) as vo:
             self.play(FadeIn(head), FadeIn(np_), FadeIn(p_), FadeIn(npc), FadeIn(labs[0]), FadeIn(labs[1]),
                       FadeIn(labs[3]))
@@ -65,7 +90,15 @@ class Ladner(WatchScene):
             return VGroup(*[Line(pts[k], pts[(k + 2) % 5], stroke_width=5, color=GREY_B) for k in range(5)],
                           *[Circle(radius=0.3, color=LAM, stroke_width=4, fill_color=BLACK, fill_opacity=1).move_to(p) for p in pts])
         with self.voiceover(
-            "Several natural problems motivate the question. <bookmark mark='a'/> Suitable decision versions of factoring and discrete logarithm lie in NP intersect coNP. RSA inversion and Diffie-Hellman assumptions are related to those searches, but should not be described as proved equivalent to them. <bookmark mark='b'/> Graph isomorphism has a quasipolynomial algorithm and cannot be NP-complete under standard reductions unless the polynomial hierarchy collapses. <bookmark mark='c'/> The minimum circuit size problem is another candidate: given a full truth table, is there a small circuit computing it? <bookmark mark='d'/> None of these is proved intermediate; each might still be in P. Their possible NP-completeness has different known consequences. <bookmark mark='e'/> In contrast, Bulatov and Zhuk proved a dichotomy for each FIXED finite constraint language over a finite domain: its decision CSP is in P or NP-complete. The fixed-template condition matters."
+            
+            "There are a few suspects. <bookmark mark='a'/> One is breaking a number into its factors. Much of "
+            "today's secrecy online leans on that being hard, or on its cousin, the discrete logarithm. <bookmark "
+            "mark='b'/> Another is telling whether two networks are the same. It has a nearly fast method, and if "
+            "it were NP-complete, the tower of classes would fall. <bookmark mark='c'/> A third is this: given a "
+            "full table of answers, what's the smallest circuit that produces it? <bookmark mark='d'/> Nobody has "
+            "placed any of them. They could all still be in P. <bookmark mark='e'/> One large family never lands "
+            "in between, though. Those are puzzles built from a fixed set of rules over a few values. In 2017 "
+            "Andrei Bulatov and Dmitriy Zhuk proved that each one is either in P or NP-complete."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(pix.box(r"P", YES, 80), pix.math(r"?", HEAD, 200), pix.box(r"NP-complete", NO, 70), buff=0.9), r"the suspects in between", HEAD),

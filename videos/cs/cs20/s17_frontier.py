@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -11,10 +12,26 @@ from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.derandomized()
         self.hardness()
         self.sketches()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody hands you two long strings of heads and tails. <bookmark mark='a'/> One came from a real "
+            "coin. The other came from a short program that only looks random. <bookmark mark='b'/> You study "
+            "them all night, and you can't tell which is which. <bookmark mark='c'/> If nobody could ever tell, "
+            "would it matter that one of them is fake? And would anyone still need the coin?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(pix.bits('1101000110'), pix.bits('0110101001')).arrange(DOWN, buff=0.6), r"two strings of coin tosses"),
+                B.Panel(picture("coin vs code_page"), r"one real, one from a program"),
+                B.Panel(picture("magnifier > ?"), r"you can't tell which"),
+                B.Panel(picture("!coin > ?"), r"then who needs the coin?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ does randomness help?", r"Is every coin flip removable?", lit=(1997, 2002, 2016), extra=((1997, r"hardness against randomness"),
@@ -42,13 +59,12 @@ class Frontier(WatchScene):
                       ).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             (
-            "Several problems now have deterministic alternatives. <bookmark mark='a'/> AKS gave polynomial-time "
-            'primality in 2002. Reingold gave logarithmic-space undirected connectivity in 2005. Kawarabayashi and '
-            'Thorup gave a deterministic near-linear minimum-cut result for simple graphs in 2015; Henzinger, Li, '
-            "Rao and Wang reported the weighted-graph extension in 2024. Fenner, Gurjar and Thierauf's 2016 "
-            'bipartite perfect-matching result is quasi-NC squared: quasi-polynomial size and polylogarithmic depth,'
-            " not an NC algorithm. <bookmark mark='b'/> These are different models and individual achievements. Is "
-            'there a general route for bounded-error decision algorithms?'
+            
+            "Some famous coins have been removed. <bookmark mark='a'/> In 2002 came a test for primes that needs "
+            "no luck. In 2005, a way to find your way through a network with almost no memory. In 2015, a quick "
+            "way to find the smallest cut of a simple graph, and in 2024 one for graphs with weights. And in "
+            "2016, for pairing people up in parallel, a result that comes close. <bookmark mark='b'/> Each took a "
+            "new idea of its own. Is there one idea that would work for all of them?"
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
@@ -85,19 +101,17 @@ class Frontier(WatchScene):
                                 max_tip_length_to_length_ratio=0.18) for a,b in zip(boxes,boxes[1:])])
         with self.voiceover(
             (
-            "There is a conditional route. <bookmark mark='a'/> BPP consists of decision problems solvable in "
-            "polynomial time with error at most one third on every input. <bookmark mark='b'/> For an input length, "
-            'imagine an efficiently computable generator with logarithmic seed length that fools every circuit of '
-            'the required polynomial size to sufficiently small additive advantage. Its output supplies the '
-            "algorithm's polynomially many random bits. <bookmark mark='c'/> Enumerate all seeds and take the "
-            'majority of acceptance decisions. The seed count is polynomial, and fooling preserves the acceptance '
-            'gap. This is a decision simulation, not a promise to reproduce arbitrary sampling or search tasks. '
-            "<bookmark mark='d'/> Nisan–Wigderson and Impagliazzo–Wigderson connect such generators to circuit "
-            "hardness. <bookmark mark='e'/> The 1997 sufficient premise is a language in E, deterministic time two "
-            'to order n, requiring exponential-size Boolean circuits. Under that premise, P equals BPP. Arbitrary '
-            "exponential-time hardness is not the same stated premise. <bookmark mark='f'/> Hard functions can "
-            'produce pseudorandom bits for bounded computations. The unconditional equality P equals BPP remains '
-            'open.'
+            
+            "There may be, if a certain guess is right. <bookmark mark='a'/> Call BPP the yes-or-no questions "
+            "that a quick program with coins gets right at least two times in three. <bookmark mark='b'/> Now "
+            "suppose a generator can stretch a very short random seed into a long string, and no small circuit "
+            "can tell it from real coins. Feed that to the program. <bookmark mark='c'/> The seed is so short "
+            "that you can simply try every one, and take a vote. No luck is left. <bookmark mark='d'/> Nisan, "
+            "Wigderson and Impagliazzo showed how to build such a generator from a problem that's hard enough. "
+            "<bookmark mark='e'/> In 1997 Impagliazzo and Wigderson made it precise. If some problem that takes "
+            "exponential time also needs circuits of exponential size, then P equals BPP, and coins never make a "
+            "real difference to questions like these. <bookmark mark='f'/> So hard problems can stand in for "
+            "luck. Whether there really is one that's hard enough, nobody has proved."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes), FadeIn(arrows))
@@ -128,15 +142,14 @@ class Frontier(WatchScene):
                     color=HEAD).to_edge(DOWN, buff=0.6)
         with self.voiceover(
             (
-            "Streaming space bounds require a model. <bookmark mark='a'/> For insertion-only distinct counting over "
-            "a universe of size n, Kane, Nelson and Woodruff's 2010 result uses order epsilon to the minus two plus "
-            'log n bits, with a fixed constant success probability such as two thirds. Raising confidence has '
-            'additional cost. Bounds for other moments and point queries depend on the moment, update model, '
-            'approximation and failure probability. Exact unrestricted top-item recovery can require space growing '
-            "with the input universe; no theorem here makes our candidate heap exact. <bookmark mark='b'/> "
-            'Communication reductions explain many lower bounds: if a tiny sketch solved the streaming problem, two '
-            'parties could exchange it to solve a communication problem with a proved larger cost. Part 27 develops '
-            'this argument.'
+            
+            "How small can a sketch be? <bookmark mark='a'/> For counting different items, the answer is known. "
+            "In 2010 Kane, Nelson and Woodruff got down to about one over epsilon squared bits, plus log n, when "
+            "you want to be right at least two times in three. Being surer costs more. Other questions have other "
+            "limits. Getting the exact top twenty can need far more, and nothing here proves that ours will "
+            "always be right. <bookmark mark='b'/> And how do you prove that less won't do? Imagine that you stop "
+            "halfway, and send the sketch to a friend, who carries on. If it were too small, the two of you could "
+            "solve a problem with fewer messages than it's known to need."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
@@ -155,13 +168,13 @@ class Frontier(WatchScene):
             return VGroup(*[Line(p[i], p[j], stroke_width=6, color=NO if (i, j) in red else DATA) for i in range(6) for j in range(i + 1, 6)], *[Dot(q, radius=0.18) for q in p])
         with self.voiceover(
             (
-            "Here is where things stand. <bookmark mark='a'/> Does P equal BPP, and can that be proved without first"
-            " proving circuit lower bounds? <bookmark mark='b'/> Is there a deterministic polynomial-time test for "
-            "polynomial identities? <bookmark mark='c'/> Can anyone write down a colouring of a complete graph that "
-            'is as good as a random one? Explicit constructions improved dramatically after 2016, with two-source '
-            "extractors, but still fall short. <bookmark mark='d'/> And can perfect matchings be found fast in "
-            "parallel without coins, for every graph? <bookmark mark='e'/> This part's research problem takes the "
-            'second.'
+            
+            "Here's what nobody knows. <bookmark mark='a'/> Do coins ever really help with a yes-or-no question, "
+            "or does P equal BPP? <bookmark mark='b'/> Can you check whether two formulas are equal, quickly, and "
+            "without coins? <bookmark mark='c'/> Can anyone write down a colouring as good as a random one? "
+            "There's been great progress since 2016, but not enough. <bookmark mark='d'/> And can you pair people "
+            "up quickly in parallel, without coins, in every network? <bookmark mark='e'/> The research problem "
+            "in the notes is the second one."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [

@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block
 from videos.cs.cs51.common import EYE, SPH, X1, Y0, Y1, P, box2d, cos_dir, end_of, path_mob, random_path
@@ -29,11 +31,27 @@ def hemi(p, n, r=0.42, color=GREY_B):
 class Pathtrace(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.estimator()
         self.cosine()
         self.roulette()
         self.nee()
         self.mis()
+
+    def way_in(self):
+        with self.voiceover(
+            "What did a whole country have for breakfast? You can't ask everybody. <bookmark mark='a'/> So you "
+            "ask a thousand people, picked at random, and you're close. <bookmark mark='b'/> Ask only your "
+            "neighbours, and you could be badly wrong. <bookmark mark='c'/> Between a lamp and your eye, light "
+            "can take endlessly many ways round a room. Could we ask a few, picked by chance?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("teacup > p40"), r"what did they all have?"),
+                B.Panel(picture("dice > p10/4"), r"ask a few, picked at random"),
+                B.Panel(picture("house + house"), r"not just the neighbours"),
+                B.Panel(picture("light_bulb > maze > eye"), r"endless ways for light to go"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Path tracing", r"How do we sample an infinite sum of integrals?", lit=(1986, 1990, 1997), extra=((1986, r"Kajiya: \ path tracing"),
@@ -208,14 +226,14 @@ class Pathtrace(WatchScene):
             (r2, r"the price: \ a little more variance per path, \ for far fewer rays")], buff=0.45)
         blk.to_edge(RIGHT, buff=0.4).set_y(0.3)
         with self.voiceover(
-            "When should a path stop? Cutting every path at a fixed length drops the later terms of the series: a "
-            "bias. <bookmark mark='a'/> A path's throughput shrinks at each bounce, so its later terms matter less "
-            "and less. <bookmark mark='b'/> Russian roulette, brought to graphics by James Arvo and David Kirk in "
-            "1990, stops paths at random instead: keep the path with probability q, and if it survives, divide its "
-            "weight by q. <bookmark mark='c'/> The proof is one line. The expected contribution is q times X over q,"
-            " plus one minus q times zero: X. <bookmark mark='d'/> The price is some extra variance, growing as q "
-            "falls. <bookmark mark='e'/> Our tracer plays from the third bounce, with q equal to the throughput, "
-            "capped at nought point nine five: dim paths usually die, and survivors return to full weight."
+            
+            "When should a path stop? Cut them all at the same length, and you always lose the same bit of light. "
+            "That's a bias. <bookmark mark='a'/> But a path carries less at each bounce, so what's left matters "
+            "less and less. <bookmark mark='b'/> So play Russian roulette. Keep the path with probability q, and "
+            "if it survives, divide what it carries by q. <bookmark mark='c'/> On average nothing is lost: q "
+            "times X over q, plus one minus q times nothing, is X. <bookmark mark='d'/> The price is a little "
+            "more noise, and it grows as q falls. <bookmark mark='e'/> Ours plays from the third bounce on. Dim "
+            "paths usually die, and the survivors go on at full weight."
         ) as vo:
             self.play(FadeIn(head), Create(axis), FadeIn(klab), FadeIn(xl), FadeIn(ill))
             vo.wait_until("a")
@@ -337,15 +355,15 @@ class Pathtrace(WatchScene):
                               r"(measured in chapter 12)", 5.0, font_size=18, color=YES)
         VGroup(blk, veach).arrange(DOWN, aligned_edge=LEFT, buff=0.4).to_edge(RIGHT, buff=0.35).set_y(0.0)
         with self.voiceover(
-            "Light sampling is not always best. <bookmark mark='a'/> With a small light and a broad lobe it is "
-            "ideal: every sample lands where the integrand lives. <bookmark mark='b'/> But with a large light and a "
-            "narrow, shiny lobe, most light samples land where the BRDF is nearly zero, and sampling the BRDF is far"
-            " better. <bookmark mark='c'/> Eric Veach and Leonidas Guibas showed in 1995 how to use both: draw "
-            "samples from each strategy, and weight every sample. <bookmark mark='d'/> If the weights sum to one in "
-            "every direction, the combination is unbiased, whatever they are. <bookmark mark='e'/> The balance "
-            "heuristic weights a sample by its own strategy's density over the sum of all of them, so each region is"
-            " handled mostly by the strategy that samples it best, and Veach proved it is never much worse than the "
-            "best single strategy."
+            
+            "Aiming at the light isn't always best. <bookmark mark='a'/> With a small lamp and a matte surface "
+            "it's ideal. <bookmark mark='b'/> But with a big lamp and a shiny surface, most of those samples land "
+            "where the surface reflects almost nothing. Then it's far better to follow the shine. <bookmark "
+            "mark='c'/> In 1995 Veach and Guibas showed how to do both. Take samples each way, and give every "
+            "sample a weight. <bookmark mark='d'/> As long as the weights add up to one in every direction, the "
+            "answer is right on average. <bookmark mark='e'/> Their balance heuristic gives more weight to "
+            "whichever way was likelier to choose that direction. Veach proved that it's never much worse than "
+            "the best single way."
         ) as vo:
             self.play(FadeIn(head), FadeIn(leg), FadeIn(ill))
             vo.wait_until("a")

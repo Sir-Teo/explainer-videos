@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, cells_row, load, mono)
 
@@ -7,10 +10,27 @@ from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, cells_r
 class PrefixSums(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sums()
         self.diffs()
         self.image()
         self.scan()
+
+    def way_in(self):
+        with self.voiceover(
+            "A motorway has a small sign every kilometre, counting from where the road begins. <bookmark "
+            "mark='a'/> You join at sign forty and leave at sign one hundred and twelve. How far did you drive? "
+            "<bookmark mark='b'/> You don't measure the road again. You take one number from the other. <bookmark "
+            "mark='c'/> Somebody walked that road once with a measuring wheel, and every question after that "
+            "became easy."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("toll_road"), r"a sign every kilometre"),
+                B.Panel(B.row(B.say_(r'40', '#5AC8FA', 130), D.car(2.6), B.say_(r'112', '#FFD166', 130), buff=0.7), r"how far did you drive?"),
+                B.Panel(B.row(B.say_(r'112 - 40 = 72', '#4CD98A', 130)), r"one subtraction"),
+                B.Panel(picture("ruler > toll_road"), r"measured once, used for ever"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Prefix sums", r"How do you answer a range question with one subtraction?", lit=(1984, 2001), extra=((1984, r"Crow's summed-area tables"), (2001, r"Viola--Jones")), part=PART, said="Chapter one. Prefix sums.")
@@ -139,13 +159,13 @@ class PrefixSums(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.2).next_to(eq, DOWN, buff=0.35)
         with self.voiceover(
-            "Prefix sums work in two dimensions. <bookmark mark='a'/> Here is a small image. <bookmark mark='b'/> Its "
-            "integral image stores, at each position, the sum of every pixel above and to the left. One pass builds "
-            "it. <bookmark mark='c'/> Then the sum over any rectangle is four lookups: the corner below and to the "
-            "right, minus the two strips we do not want, plus the corner we subtracted twice. <bookmark mark='d'/> "
-            "Paul Viola and Michael Jones built real-time face detection on this in 2001: thousands of rectangle "
-            "features per window, each in constant time, as the AI series showed. Frank Crow had used the same "
-            "tables in 1984 to blur textures in computer graphics."
+            
+            "It works on pictures too. <bookmark mark='a'/> Here is a small one. <bookmark mark='b'/> Beside it, "
+            "each place stores the sum of every pixel above and to the left. One pass fills it in. <bookmark "
+            "mark='c'/> Now any rectangle takes four lookups: the big corner, minus the two strips we don't want, "
+            "plus the piece we took away twice. <bookmark mark='d'/> In 2001, Paul Viola and Michael Jones used "
+            "this to find faces in live video, checking thousands of rectangles at every spot. Frank Crow had "
+            "used the same tables in 1984, to blur textures in computer graphics."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -193,13 +213,13 @@ class PrefixSums(WatchScene):
                   color=LAM),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "One more property makes prefix sums a workhorse: they parallelize, although each total seems to depend "
-            "on the one before. <bookmark mark='a'/> In the first round, every element adds its left neighbour. "
-            "<bookmark mark='b'/> In the second, every element adds the value two places to its left; in the third, "
-            "four places. <bookmark mark='c'/> After log n rounds every position holds its prefix sum, and each round "
-            "is done by all elements at once. Daniel Hillis and Guy Steele ran this on the Connection Machine, and "
-            "Guy Blelloch made it work-efficient. <bookmark mark='d'/> Graphics cards use scans to compact streams, "
-            "to sort, and to handle sparse matrices."
+            
+            "Each total seems to need the one before it. Yet many hands can build them together. <bookmark "
+            "mark='a'/> In the first round, everyone adds the number to their left. <bookmark mark='b'/> In the "
+            "second, they add the one two places to the left, and in the third, four places. <bookmark mark='c'/> "
+            "After log n rounds every total is right, and in each round everybody works at once. Daniel Hillis "
+            "and Guy Steele did this on a machine called the Connection Machine. Guy Blelloch's version wastes no "
+            "additions. <bookmark mark='d'/> Graphics cards use it all the time, to sort and to squeeze out gaps."
         ) as vo:
             self.play(FadeIn(head), FadeIn(grid[0]))
             vo.wait_until("a")

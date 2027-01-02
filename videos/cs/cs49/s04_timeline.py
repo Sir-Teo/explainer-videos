@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
 
@@ -31,10 +33,26 @@ def post_chip(text, color, w=1.3, h=0.4, size=17):
 class Timeline(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.readpath()
         self.ranking()
         self.paging()
         self.ryw()
+
+    def way_in(self):
+        with self.voiceover(
+            "You come home to two weeks of post on the mat. The newest is on top: a pizza leaflet. <bookmark "
+            "mark='a'/> Somewhere underneath is a card from your best friend. <bookmark mark='b'/> So you start "
+            "sorting, best first. While you sort, more drops through the door, onto your tidy pile. <bookmark "
+            "mark='c'/> What should come first, and how do you keep your place?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("door + envelope*9"), r"two weeks of post"),
+                B.Panel(picture("magnifier > heart"), r"the good one is underneath"),
+                B.Panel(picture("envelope > envelope*9"), r"more arrives while you sort"),
+                B.Panel(picture("envelope*9 > ?"), r"where was I?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"A news feed: \ ranking and reading", r"Which posts come first, \ and how do you page through a moving list?", lit=(2010, 2016), extra=((2010, r"EdgeRank described"),
@@ -137,14 +155,14 @@ class Timeline(WatchScene):
                              r"candidates, \ a heavy one orders the survivors", 12.4, font_size=19,
                              color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "The newest post is rarely the one a reader most wants. <bookmark mark='a'/> Here are six candidates, "
-            "newest first, with made-up numbers. <bookmark mark='b'/> Facebook's EdgeRank, described in 2010, "
-            "scored each one as a product: the reader's affinity with the author, a weight for the kind of post, "
-            "and a decay with age. <bookmark mark='c'/> Sorted by score, the order changes completely: the top is no longer the newest post, and a close "
-            "friend's photo from sixteen hours ago outranks a stranger's from an hour ago. <bookmark mark='d'/> "
-            "Modern feeds replace the hand-made product with learned models that predict each action a reader "
-            "might take, Part 47's learning to rank, in two stages: a cheap one to choose candidates, and an "
-            "expensive one to order the survivors."
+            
+            "The newest post is rarely the one you most want. <bookmark mark='a'/> Here are six, newest first, "
+            "with made-up numbers. <bookmark mark='b'/> In 2010 Facebook described a score called EdgeRank. It "
+            "multiplies three things: how close you are to the author, what kind of post it is, and how fresh it "
+            "is. <bookmark mark='c'/> Sort by that, and everything changes. The newest post is no longer on top, "
+            "and a close friend's photo from sixteen hours ago beats a stranger's from an hour ago. <bookmark "
+            "mark='d'/> Today the score is learned instead of made by hand. Models predict what you might do with "
+            "each post. A cheap one picks the candidates, and an expensive one puts them in order."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ill))
             vo.wait_until("a")
@@ -253,14 +271,14 @@ class Timeline(WatchScene):
         foot = wrapped_label(r"only the writer needs this; \ everyone else may see the post a second late", 12.4,
                              font_size=19, color=GREY_A).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "One more anomaly, from Part 39's replication. <bookmark mark='a'/> You post. The write goes to the "
-            "leader, and replicas catch up a moment later. <bookmark mark='b'/> You open your timeline at once, "
-            "the read lands on a replica that has not caught up, and your post is not there. So you post it again. "
-            "<bookmark mark='c'/> There are three cures. Read from the leader for a minute after you write. Or carry "
-            "the position of your last write, and have a replica answer only once it has applied that position, "
-            "one of Part 39's session guarantees. Or let the app show your own post itself. "
-            "<bookmark mark='d'/> Only the writer needs the guarantee. Everyone else can see the post a second "
-            "late, and the feed stays cheap."
+            
+            "One more thing can go wrong. <bookmark mark='a'/> You post. It goes to the leader, and the copies "
+            "catch up a moment later. <bookmark mark='b'/> You open your timeline at once, and happen to read "
+            "from a copy that hasn't caught up. Your post isn't there, so you post it again. <bookmark mark='c'/> "
+            "There are three cures. Read from the leader for a minute after you write. Or remember how far the "
+            "log had got when you wrote, and read only from a copy that has reached that point. Or let the app "
+            "show you your own post. <bookmark mark='d'/> Only you need this. Everyone else can see your post a "
+            "second late, and the feed stays cheap."
         ) as vo:
             self.play(FadeIn(head), FadeIn(user), FadeIn(leader), FadeIn(replica), GrowArrow(rep), FadeIn(lag),
                       FadeIn(tl), FadeIn(tlt))

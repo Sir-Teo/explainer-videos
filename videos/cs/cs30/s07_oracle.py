@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono)
 
@@ -7,8 +10,25 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Oracle(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.padding()
         self.attack()
+
+    def way_in(self):
+        with self.voiceover(
+            "Did you ever play battleships? You call out a square, and the other player says hit, or miss. That's "
+            "all you ever get. <bookmark mark='a'/> The first few are wasted. Then there's a hit, and you know "
+            "where to look next. <bookmark mark='b'/> Twenty questions later you've got the whole fleet, and your "
+            "opponent never told you where anything was. <bookmark mark='c'/> Now suppose a server will play that "
+            "game with you, as often as you like."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.grid([[0]*6 for _ in range(6)],on="#FF7A7A",side=0.5),picture("ship").scale_to_fit_height(2.2),buff=0.9), r"hit, or miss?"),
+                B.Panel(pix.grid([[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,1,0,0,0],[0,0,0,0,0,0]],on="#FF7A7A",side=0.6), r"one hit, and you have a lead"),
+                B.Panel(pix.grid([[1,1,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,0,1],[1,1,1,1,0,1],[0,0,0,0,0,1]],on="#FF7A7A",side=0.6), r"soon you see them all"),
+                B.Panel(picture("server_rack + speech"), r"a server that plays along"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Bleichenbacher's oracle", r"Can one bit of feedback reveal a whole message?", lit=(1998, 2017), extra=((1998, r"Bleichenbacher"), (2017, r"ROBOT")), part=PART, said="Chapter six. Bleichenbacher's oracle.")
@@ -39,15 +59,15 @@ class Oracle(WatchScene):
                   font_size=22, color=YES),
         ).arrange(DOWN, buff=0.22).next_to(boxes, DOWN, buff=0.6)
         with self.voiceover(
-            "For twenty years, TLS used RSA to send the session key, with a padding format called PKCS one version "
-            "one point five. <bookmark mark='a'/> The padded message starts with the bytes zero and two, then random "
-            "nonzero bytes, a zero, and the message. <bookmark mark='b'/> A server decrypting a ciphertext checks "
-            "this format, and early servers sent a different error when it was wrong. That is an oracle, like Part "
-            "29's padding oracle. <bookmark mark='c'/> Combine it with malleability. Multiply the ciphertext by s to "
-            "the e, and the server is checking m times s. <bookmark mark='d'/> Whenever it says the padding is valid, "
-            "the attacker learns that m times s, modulo n, lies in a narrow window. <bookmark mark='e'/> Each answer "
-            "cuts down the set of possible messages. Daniel Bleichenbacher showed in 1998 how to choose the s values "
-            "so the set shrinks to a single number."
+            
+            "For twenty years, secure websites played exactly that game. <bookmark mark='a'/> A message was "
+            "filled up to full length like this: nought, two, some random bytes, a nought, and then the message. "
+            "<bookmark mark='b'/> When a server opened one, it checked that pattern. Early servers sent back a "
+            "different error if it was wrong. That's your hit or miss. <bookmark mark='c'/> Now use the "
+            "multiplying trick, and the server will check m times s, for any s you like. <bookmark mark='d'/> "
+            "When it says yes, you've learned that m times s starts with nought, two. That puts it in a narrow "
+            "window. <bookmark mark='e'/> Every yes rules out more. In 1998 Daniel Bleichenbacher showed how to "
+            "choose each shot, until there's only one number left."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -92,15 +112,16 @@ class Oracle(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "We built a server that answers only valid or invalid, and ran the attack. <bookmark mark='a'/> The curve "
-            "shows how many bits of uncertainty remain about the message. For a two-hundred-and-fifty-six-bit key it "
-            "falls slowly while the attacker searches for the first valid s, then steeply, about a bit per query. "
-            "<bookmark mark='b'/> Thirty-three thousand queries in all; for a three-hundred-and-eighty-four-bit key, a "
-            "hundred and twenty-nine thousand. <bookmark mark='c'/> Out comes the message, with no key and no "
-            "factoring. <bookmark mark='d'/> Against real key sizes the attack takes around a million queries, which "
-            "gave it its name. <bookmark mark='e'/> Servers kept leaking the bit, through error messages and timing: "
-            "in 2017 the ROBOT study found it still working against major websites. <bookmark mark='f'/> TLS 1.3 "
-            "removed RSA key transport altogether, and uses only Diffie-Hellman."
+            
+            "We built a server that says only valid or invalid, and played. <bookmark mark='a'/> The curve shows "
+            "how much we still don't know. It falls slowly, until there's a first hit. Then it drops, by about "
+            "one bit per question. <bookmark mark='b'/> It took thirty-three thousand questions for a small key, "
+            "and a hundred and twenty-nine thousand for a bigger one. <bookmark mark='c'/> And there's the "
+            "message. We had no key, and we never found the primes. <bookmark mark='d'/> For real keys you need "
+            "about a million, so people call it the million message attack. <bookmark mark='e'/> Servers went on "
+            "leaking for years, sometimes only through their timing. In 2017 a study called ROBOT found it still "
+            "worked on famous websites. <bookmark mark='f'/> The newest version of the web's security, TLS 1.3, "
+            "threw this whole method out."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

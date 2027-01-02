@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, code_block, grid_table, load,
                                    mono, tag_box)
@@ -37,10 +40,27 @@ def mini_call(kind, w=2.0, h=1.9):
 class Styles(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rest()
         self.methods()
         self.paging()
         self.graphql()
+
+    def way_in(self):
+        with self.voiceover(
+            "Press the button for the lift. It's slow, so you press it again. Nothing bad happens: one lift "
+            "comes. <bookmark mark='a'/> Now press the button on a drinks machine. It's slow too, so you press "
+            "again, and out come two cans. <bookmark mark='b'/> The buttons look just the same. <bookmark "
+            "mark='c'/> If you were making the buttons, for strangers you'll never meet, you'd want them to know "
+            "which kind they're pressing."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hand > elevator"), r"press twice: one lift"),
+                B.Panel(picture("hand > can + can"), r"press twice: two cans"),
+                B.Panel(B.row(pix.box('press', '#5AC8FA', 64, w=2.6, h=1.4), B.say_('=', '#9AA4B2', 110), pix.box('press', '#5AC8FA', 64, w=2.6, h=1.4), buff=0.6), r"they look the same"),
+                B.Panel(picture("hand > ?"), r"which kind are you pressing?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"API styles", r"What shape should a remote interface take?", lit=(2000, 2015, 2022), extra=((2000, r"Fielding: \ REST"), (2015, r"gRPC, \ GraphQL"),
@@ -72,13 +92,14 @@ class Styles(WatchScene):
         rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).to_edge(RIGHT, buff=0.5).align_to(left, UP)
         VGroup(left, ill, rows).shift(DOWN * 0.55)
         with self.voiceover(
-            "Roy Fielding, one of the authors of HTTP's specification, named the web's architecture in his doctoral "
-            "dissertation of 2000: representational state transfer, or REST. <bookmark mark='a'/> Everything the "
-            "server knows about is a resource with a name, a URL, like book forty-two. <bookmark mark='b'/> A "
-            "client receives only a representation of it, here in JSON, which links to other resources, like the "
-            "book's author. <bookmark mark='c'/> Every resource answers the same few methods, so a cache or a proxy "
-            "can understand any request. <bookmark mark='d'/> And each request is stateless: it carries everything "
-            "needed to answer it, so any replica can reply."
+            
+            "In 2000 Roy Fielding, one of the authors of HTTP's specification, gave the web's design a name in "
+            "his doctoral dissertation: representational state transfer, or REST. <bookmark mark='a'/> Everything "
+            "the server knows about is a resource with its own address, like book forty-two. <bookmark mark='b'/> "
+            "What you get is a representation of it, here in JSON, with links to others, like the book's author. "
+            "<bookmark mark='c'/> Every resource answers to the same few methods, so a cache in between can "
+            "understand any request. <bookmark mark='d'/> And each request carries all that's needed to answer "
+            "it, so any copy of the server can reply. That's called stateless."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rl), FadeIn(req), FadeIn(ill))
             vo.wait_until("a")
@@ -123,14 +144,14 @@ class Styles(WatchScene):
                              r"intended effect of one; \ every safe method is idempotent \ (RFC 9110, \ 2022; \ "
                              r"PATCH is RFC 5789)", 12.6, font_size=19, color=GREY_B).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "RFC 9110, the definition of HTTP's semantics published in 2022, sorts its methods by two properties. "
-            "<bookmark mark='a'/> A safe method asks for no change at all: GET, HEAD and OPTIONS only "
-            "read. <bookmark mark='b'/> An idempotent method may change things, but sending it twice has the same "
-            "intended effect as sending it once: PUT replaces a resource, DELETE removes it, "
-            "however often you repeat them. POST is neither, and PATCH need not be. <bookmark mark='c'/> This is "
-            "what makes retries safe. A client whose request timed out cannot know whether it was applied. "
-            "Repeating the PUT leaves the cart as intended. <bookmark mark='d'/> Repeating the POST may place a "
-            "second order: the next chapter's problem."
+            
+            "HTTP's rules, last written down in 2022 as RFC 9110, sort its methods by two questions. <bookmark "
+            "mark='a'/> Does it only look? GET, HEAD and OPTIONS do. They're called safe. <bookmark mark='b'/> Is "
+            "doing it twice the same as doing it once? Then it's idempotent. PUT replaces a resource and DELETE "
+            "removes it, however often you repeat them. POST is neither, and PATCH need not be. <bookmark "
+            "mark='c'/> This is what makes it safe to try again. If a PUT timed out, just send it again, and the "
+            "cart is as you meant it to be. <bookmark mark='d'/> Send a POST again, and you may order twice. "
+            "That's the next chapter's problem."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), Create(tab.rule), FadeIn(foot))
             vo.wait_until("a")

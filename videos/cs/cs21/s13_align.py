@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import strings as SA
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
@@ -12,10 +13,26 @@ from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Align(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.global_()
         self.local()
         self.affine()
         self.scale()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two witnesses tell you the same story. One of them leaves something out. The other adds a detail, "
+            "and uses different words. <bookmark mark='a'/> You can still tell which parts belong together. "
+            "<bookmark mark='b'/> You slide one story along the other, and leave a gap where something's missing. "
+            "<bookmark mark='c'/> How would you teach that to a machine, and have it find the best fit?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 + speech vs speech + p1"), r"the same story, told twice"),
+                B.Panel(picture("two_docs > links"), r"you can see what belongs together"),
+                B.Panel(VGroup(pix.cells(list('abcde'), side=0.95), pix.cells(['a','b','','d','e'], lit=(2,), side=0.95)).arrange(DOWN, buff=0.15), r"leave a gap where something's missing"),
+                B.Panel(picture("robot_head > ?"), r"can a machine find the best fit?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Alignment", r"How do you line up two texts that almost agree?", lit=(1970, 1981), extra=((1970, r"Needleman--Wunsch"), (1981, r"Smith--Waterman")), part=PART, said="Chapter twelve. Alignment.")
@@ -66,13 +83,14 @@ class Align(WatchScene):
         aln = _aligned_rows(list(zip(top_s, bot_s)), 40, 22)[0]
         aln.next_to(VGroup(grid, left), DOWN, buff=0.35).align_to(left, LEFT)
         with self.voiceover(
-            "Part 19's edit distance becomes, in biology, an alignment. <bookmark mark='a'/> Saul Needleman and "
-            "Christian Wunsch, in 1970, filled the same table, but with scores to maximize: a reward for matching "
-            "letters, penalties for mismatches and gaps. <bookmark mark='b'/> Each cell is the best of three: "
-            "extend the alignment by a pair, or by a gap on either side. <bookmark mark='c'/> Here intention "
-            "against execution, the example of Part 19. <bookmark mark='d'/> Real biology scores amino acids with "
-            "substitution matrices learned from evolution, and charges more to open a gap than to extend one, "
-            "because one long insertion is likelier than many short ones."
+            
+            "Biologists ask this about genes and proteins. <bookmark mark='a'/> In 1970 Saul Needleman and "
+            "Christian Wunsch filled in the table you know from edit distance, with one change. Now there are "
+            "points to win: for letters that match, and points to lose for a mismatch or a gap. <bookmark "
+            "mark='b'/> Each cell takes the best of three: match up two letters, or leave a gap on one side or "
+            "the other. <bookmark mark='c'/> Here are intention and execution again. <bookmark mark='d'/> Real "
+            "biology has finer scores, learned from evolution. And one long gap costs less than many short ones, "
+            "because a single event often adds or removes a whole stretch."
         ) as vo:
             self.play(FadeIn(head), FadeIn(top), FadeIn(left))
             vo.wait_until("a")
@@ -151,7 +169,15 @@ class Align(WatchScene):
             g = VGroup(*[B.named(pix.grid([[1 if k == lit else 0] * 5] * 4, on=c, side=0.42), t, c, 60) for k, (t, c) in enumerate((("$M$", LAM), ("$X$", DATA), ("$Y$", YES)))])
             return g.arrange(RIGHT, buff=1.0)
         with self.voiceover(
-            "This screen illustrates affine scoring; our measured alignments use constant gap penalties. <bookmark mark='a'/> Biology, and diff, prefer one long gap to many short ones, so a gap of length l costs an opening charge plus a small charge per character. <bookmark mark='b'/> A single table can't price that, because a cell doesn't know whether its neighbour was already inside a gap. <bookmark mark='c'/> Osamu Gotoh's solution keeps three tables: M for alignments ending in a pair of characters, <bookmark mark='d'/> X for those ending in a gap in one string, <bookmark mark='e'/> and Y for a gap in the other. Moving within X or Y costs only the extension; entering them from M pays opening plus the first extension, matching the displayed o plus e times length convention. <bookmark mark='f'/> The time is still the product of the lengths, and Hirschberg's divide-and-conquer trick from Part 19 brings the memory down to linear."
+            
+            "How do you make one long gap cheaper than many short ones? <bookmark mark='a'/> Charge a lot to open "
+            "a gap, and a little for each letter in it. <bookmark mark='b'/> But then one table isn't enough. A "
+            "cell doesn't know whether it's already inside a gap. <bookmark mark='c'/> Osamu Gotoh's answer is to "
+            "keep three tables. M is for endings where two letters meet. <bookmark mark='d'/> X is for a gap on "
+            "one side, <bookmark mark='e'/> and Y for a gap on the other. Going from M into a gap costs the "
+            "opening. Staying in it costs only the small charge. <bookmark mark='f'/> The time still grows as one "
+            "length times the other. The memory can be brought right down, with the trick of Hirschberg's from "
+            "Part 19. Our own measurements here use simple gaps."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(three(), r"three tables instead of one", HEAD),
@@ -166,7 +192,14 @@ class Align(WatchScene):
 
     def scale(self):
         with self.voiceover(
-            "Full pairwise tables are quadratic. <bookmark mark='a'/> Two genomes of billions of bases require on the order of ten to the nineteen cells. <bookmark mark='b'/> BLAST-style seed-and-extend filters candidate regions, which can miss an optimum. <bookmark mark='c'/> FM-indexes help find candidate seeds in read aligners. <bookmark mark='d'/> The conditional lower bound concerns exact unit-cost edit distance in the worst case; it does not rule out fast structured instances. <bookmark mark='e'/> With a valid edit-distance bound k, unit-cost dynamic programming restricted to the corresponding band is exact, in order N times the quantity k plus one work. These are scaling strategies; our measured examples use complete tables. The next chapter uses Myers' distinct insertion-and-deletion distance."
+            
+            "What about whole genomes? <bookmark mark='a'/> Two of them, with billions of letters each, would "
+            "need about ten to the nineteen cells. Nobody can fill that in. <bookmark mark='b'/> So BLAST looks "
+            "for short exact matches first, and only works outwards from those. It can miss the very best answer. "
+            "<bookmark mark='c'/> FM-indexes find such starting points quickly. <bookmark mark='d'/> For the "
+            "exact edit distance in the worst case, there's good reason to think that no really fast method "
+            "exists. Real data is often kinder. <bookmark mark='e'/> And if you know that the two differ in at "
+            "most k places, you only need a narrow band of the table, and the answer is still exact."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("helix", 2.6), pix.math(r"\leftrightarrow", GREY_A, 130), B.pic("helix", 2.6), buff=0.9), r"line up two whole genomes", HEAD),

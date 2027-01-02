@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, mono, tag_box
 
@@ -13,10 +17,27 @@ def cell(color, w=0.34, h=0.34, opacity=0.85):
 class Tenancy(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.neighbours()
         self.sidechannel()
         self.domains()
         self.placement()
+
+    def way_in(self):
+        with self.voiceover(
+            "The walls of your flat are thin. When the neighbour plays the drums, you can't work. <bookmark "
+            "mark='a'/> When they're out, you know that too. You've never spied on them. You just can't help "
+            "hearing. <bookmark mark='b'/> And when the lights go out in the building, they go out for both of "
+            "you. <bookmark mark='c'/> A program in the cloud has neighbours like that, and it can't see who they "
+            "are."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.0, '#5AC8FA'), pix.path([(0, 1.3), (0, -1.3)], '#9AA4B2', 12), B.pic('speaker', 1.6), D.person(2.0, '#FFD166'), buff=0.5), r"the drums come through the wall"),
+                B.Panel(picture("ear > door"), r"you hear when he's out"),
+                B.Panel(picture("power_cut"), r"one power cut, both in the dark"),
+                B.Panel(picture("server_rack > p3"), r"who shares your machine?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Neighbours, \ regions and failure domains", r"Who shares your machine, \ and what fails with it?", lit=(2009, 2020), extra=((2009, r"Ristenpart et al.: \ co-residence in a cloud"), (2020, r"Schrems II")), part=PART, said="Chapter eleven. Neighbours, regions and failure domains.")
@@ -198,14 +219,15 @@ class Tenancy(WatchScene):
         rack = racks[1][2]
         zone = zones[2]
         with self.voiceover(
-            "Clouds are built around failures that come together. <bookmark mark='a'/> A region is a metropolitan "
-            "area with several availability zones. Amazon describes its zones as separate buildings with their own "
-            "power and networking, many kilometres apart but within a hundred kilometres of each other: far enough "
-            "not to fail together, near enough to replicate synchronously. <bookmark mark='b'/> Each level is a "
-            "failure domain, a set of things that fail together. <bookmark mark='c'/> A host loses a disk, or panics. "
-            "<bookmark mark='d'/> A rack shares a power feed and a switch. <bookmark mark='e'/> A zone can lose power "
-            "or cooling. <bookmark mark='f'/> And in February 2017 a mistyped command took Amazon S3 in Northern "
-            "Virginia down for about four hours."
+            
+            "Clouds are built around things that fail together. <bookmark mark='a'/> A region is one metropolitan "
+            "area with several availability zones. Amazon says that its zones are separate buildings with their "
+            "own power and networking, many kilometres apart, but within a hundred of each other. That's far "
+            "enough not to fail together, and near enough to keep copies in step. <bookmark mark='b'/> Each level "
+            "is called a failure domain. <bookmark mark='c'/> A host loses a disk, or panics. <bookmark "
+            "mark='d'/> A rack shares a power feed and a switch. <bookmark mark='e'/> A zone can lose its power "
+            "or its cooling. <bookmark mark='f'/> And in February 2017 a mistyped command took Amazon S3 in "
+            "Northern Virginia down for about four hours."
         ) as vo:
             self.play(FadeIn(head), FadeIn(region), FadeIn(rt))
             vo.wait_until("a")

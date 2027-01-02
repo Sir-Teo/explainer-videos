@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, mono)
 
@@ -11,8 +12,24 @@ from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, mono)
 class Rice(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.theorem()
         self.consequences()
+
+    def way_in(self):
+        with self.voiceover(
+            "You want to try a free game. But will it ever send your photos to a stranger? <bookmark mark='a'/> "
+            "You can weigh the program, count its lines, and search it for a word. <bookmark mark='b'/> What you "
+            "really want is a scanner. In goes any program, and out comes yes or no. <bookmark mark='c'/> Could "
+            "anyone build it, even for one single question?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > envelope"), r"will it send your photos?"),
+                B.Panel(picture("code_page + ruler"), r"how it looks is easy to check"),
+                B.Panel(picture("code_page > scanner > ?"), r"what will it do?"),
+                B.Panel(picture("gear > scanner"), r"could anyone build it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Rice's theorem", r"Which questions about programs can be answered?", lit=(1953,), extra=((1953, r"Rice"),), part=PART, said="Chapter three. Rice's theorem.")
@@ -36,7 +53,16 @@ class Rice(WatchScene):
                   r"complement.)", font_size=22, color=NO),
         ).arrange(DOWN, buff=0.27).next_to(head, DOWN, buff=0.45)
         with self.voiceover(
-            "Rice's theorem concerns partial computable input-output functions in an effective universal programming system. <bookmark mark='a'/> A property is extensional if equal partial functions always agree on it. Faults and divergence both count as undefined under this convention. <bookmark mark='b'/> Nontrivial means that some computed functions have the property and some lack it. <bookmark mark='c'/> Defined on zero, total, computes sorting, or equals a fixed partial computable function are examples. Never dividing by zero is not an extensional example under these observations. <bookmark mark='d'/> Suppose the nowhere-defined function lacks P and some program Y has it. <bookmark mark='e'/> Construct M prime to simulate M on w, then run Y on its own input if the simulation halts. <bookmark mark='f'/> If M halts, M prime computes Y's function; otherwise it computes the nowhere-defined function. <bookmark mark='g'/> A decider for P would decide halting. If the nowhere-defined function has P, apply the argument to its complement."
+            
+            "Henry Rice answered that in 1953. Nobody can build it. <bookmark mark='a'/> We mean questions about "
+            "what a program does. If two programs always behave alike, the answer must be the same for both. "
+            "<bookmark mark='b'/> And it's a yes for some programs and a no for others. <bookmark mark='c'/> Does "
+            "it ever answer on zero? Does it always answer? Does it sort? <bookmark mark='d'/> Here's the proof. "
+            "A program that never answers anything gets, say, a no. Another, Y, gets a yes. <bookmark mark='e'/> "
+            "Now build a mixture. It runs M on w, and only if that stops does it behave like Y. <bookmark "
+            "mark='f'/> So if M stops, the mixture gets a yes. If it doesn't, the mixture never answers, and gets "
+            "a no. <bookmark mark='g'/> A scanner for this one question would tell us whether M stops, and "
+            "nothing can. If the silent program gets a yes, turn the question round."
         ) as vo:
             self.play(FadeIn(head))
             for mk, ln in zip("abcdefg", lines):
@@ -47,7 +73,14 @@ class Rice(WatchScene):
 
     def consequences(self):
         with self.voiceover(
-            "These limits guide software design under unbounded semantics. <bookmark mark='a'/> Exact detection of a specified nontrivial extensional malicious behaviour is undecidable. The behaviour and observation model must be stated. <bookmark mark='b'/> Detecting all dead code is impossible in general; optimization impossibility claims likewise require a particular objective and model. <bookmark mark='c'/> No terminating analyzer decides every instance of such an undecidable property both without missed cases and without false alarms. <bookmark mark='d'/> Practical tools use conservative approximations or incomplete searches. <bookmark mark='e'/> Restrictions can make particular questions decidable. Totality alone does not make all semantic questions decidable: even equality of total primitive recursive programs is problematic. <bookmark mark='f'/> Syntactic questions about a finite program description remain decidable by inspection."
+            
+            "So what does this mean for the tools you use? <bookmark mark='a'/> No virus scanner can recognize "
+            "every program that does one particular bad thing. <bookmark mark='b'/> No compiler can find every "
+            "line that will never run. <bookmark mark='c'/> No checker can catch every case without ever raising "
+            "a false alarm, and always finish. <bookmark mark='d'/> So real tools are allowed to say maybe. They "
+            "warn too often, or they miss something. <bookmark mark='e'/> Or we write in a simpler language, "
+            "where some of these questions can be settled. <bookmark mark='f'/> And questions about how a program "
+            "looks are always easy. Does it contain a loop? Just read it."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(B.pic("code_page", 2.4), D.magnifier(0.9), pix.math("?", HEAD, 170), buff=0.8), r"what can no tool decide?", HEAD),

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load,
                                    module_box, mono, tag_box)
@@ -8,10 +10,26 @@ from videos.cs.cs46.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, cod
 class Cdc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.dual()
         self.wal()
         self.outbox()
         self.fold()
+
+    def way_in(self):
+        with self.voiceover(
+            "You change your phone number. You tell your mum, your school, the bank and the doctor. <bookmark "
+            "mark='a'/> Then the doorbell rings, and you forget the dentist. <bookmark mark='b'/> Nothing goes "
+            "wrong that day. A year later the dentist rings a number that isn't yours. <bookmark mark='c'/> What "
+            "if you had changed it in one place only, and everybody who needs it read it from there?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > house + bank_building + hospital"), r"a new number: tell everyone"),
+                B.Panel(picture("bell_ring"), r"interrupted, and one is missed"),
+                B.Panel(picture("desk_phone > !phone"), r"a year later: the wrong number"),
+                B.Panel(picture("p5 > clipboard"), r"change it once, in one place"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Changes as events", r"Can a database's history become everyone's input?", lit=(2005,), extra=((2005, r"Fowler: \ event sourcing"),), part=PART, said="Chapter three. Changes as events.")
@@ -108,14 +126,14 @@ class Cdc(WatchScene):
         for w in wl:
             w.set_opacity(0)
         with self.voiceover(
-            "And the database already writes that order down. <bookmark mark='a'/> Every committed change goes first "
-            "into its write-ahead log, from Part 35. Change data capture reads that log and publishes each change as "
-            "an event. <bookmark mark='b'/> An update, an insert and a delete become three events in a topic keyed by"
-            " the row's id, so each row's changes stay in order, as in chapter one. <bookmark mark='c'/> An event "
-            "carries the row before and after, and its position in the log. PostgreSQL exposes its log through "
-            "logical decoding, MySQL through its binary log, and Debezium turns both into streams. "
-            "<bookmark mark='d'/> To begin, the connector snapshots the table, then follows the log from exactly the "
-            "position the snapshot saw."
+            
+            "And the database already writes that order down. <bookmark mark='a'/> Every committed change goes "
+            "first into its write-ahead log. So read that log, and publish each change as an event. This is "
+            "called change data capture. <bookmark mark='b'/> An update, an insert and a delete become three "
+            "events, keyed by the row's id, so each row's changes stay in order. <bookmark mark='c'/> An event "
+            "holds the row before, the row after, and its place in the log. The big databases let you read their "
+            "logs, and a tool called Debezium turns them into streams. <bookmark mark='d'/> To begin, it takes a "
+            "snapshot of the table, and then follows the log from exactly the point the snapshot saw."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(t_title), FadeIn(illus), Create(w_frame), FadeIn(w_title),
                       FadeIn(parts), FadeIn(p_title))
@@ -168,14 +186,14 @@ class Cdc(WatchScene):
                           r"exactly once comes in chapter 5", 12.4, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Raw change capture has one drawback: it publishes the database's internal tables, and every reader comes"
-            " to depend on their columns. Part 43's outbox fixes that. <bookmark mark='a'/> In the transaction that "
-            "marks order forty-two as paid, the service also inserts a row into an outbox table, describing the "
-            "event. Both commit, or neither does. <bookmark mark='b'/> Change data capture follows only the outbox, "
-            "and publishes its rows to a topic. <bookmark mark='c'/> The event is a designed contract, order paid, "
-            "not a copy of a table, and the table can now change shape freely. <bookmark mark='d'/> Delivery is still"
-            " at least once: a connector that crashes before recording its position publishes again, so readers drop "
-            "duplicates by the event's identifier."
+            
+            "There's one drawback. It publishes the database's private tables, and soon every reader depends on "
+            "their columns. A table called an outbox fixes that. <bookmark mark='a'/> In the same transaction "
+            "that marks order forty-two as paid, the service writes a line in the outbox saying so. Both happen, "
+            "or neither does. <bookmark mark='b'/> Only the outbox is captured and published. <bookmark "
+            "mark='c'/> So what readers get is a message designed for them, order paid, and the private table can "
+            "change shape freely. <bookmark mark='d'/> A message may still come twice, if the connector crashes "
+            "before noting its place. So each has an identifier, and readers drop the ones they've seen."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sql), Create(frame), FadeIn(f_l), FadeIn(illus))
             vo.wait_until("a")
@@ -229,13 +247,14 @@ class Cdc(WatchScene):
         res = wrapped_label(rf"chapter 1's compacted topic: \ {c['events']:,} updates folded to {c['keys']} rows, "
                             r"\ the same table", 3.8, font_size=18, color=GREY_A).next_to(dual, RIGHT, buff=0.35)
         with self.voiceover(
-            "Now turn the picture around. If every change is an event, the current state is a summary of the events "
-            "so far. <bookmark mark='a'/> An account is opened, fifty is deposited, twenty withdrawn, ten deposited, "
-            "and the balance runs zero, fifty, thirty, forty. <bookmark mark='b'/> The state is a fold: an apply "
-            "function run over the events, starting from empty. The same events always give the same state. "
-            "<bookmark mark='c'/> So streams and tables are two views of one thing. Folding a stream of changes gives"
-            " a table; recording each change to a table gives a stream. Chapter one's compacted topic is exactly "
-            "this: two thousand updates folded into fifty rows."
+            
+            "Now turn the picture around. If every change is an event, then the present is a summary of the past. "
+            "<bookmark mark='a'/> An account is opened, fifty goes in, twenty comes out, ten goes in, and the "
+            "balance runs zero, fifty, thirty, forty. <bookmark mark='b'/> To get the state, start from empty and "
+            "apply the events one by one. That's called a fold, and the same events always give the same state. "
+            "<bookmark mark='c'/> So streams and tables are two views of one thing. Fold a stream of changes and "
+            "you have a table. Record each change to a table and you have a stream. Our compacted topic was "
+            "exactly that: two thousand updates folded into fifty rows."
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes[0]), FadeIn(illus))
             vo.wait_until("a")

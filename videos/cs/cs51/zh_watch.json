@@ -34,5 +34,6 @@
  "A neural radiance field stores a scene. As what?": "一个神经辐射场存储一个场景。用什么形式？",
  "A small network mapping a point and a direction to colour and density, rendered by marching rays.": "一个小网络，把一个点和一个方向映射成颜色和密度，再沿光线步进来渲染。",
  "Last checkpoint. What does next-event estimation do? And why is Russian roulette unbiased?": "最后一个检查点。下一事件估计做什么？为什么俄罗斯轮盘赌是无偏的？",
- "At each bounce it samples the light directly. And each surviving path is divided by its chance of surviving, so the expectation is unchanged.": "在每次反弹时，直接对光源采样。而每一条存活下来的路径都除以它存活的概率，所以期望不变。"
+ "At each bounce it samples the light directly. And each surviving path is divided by its chance of surviving, so the expectation is unchanged.": "在每次反弹时，直接对光源采样。而每一条存活下来的路径都除以它存活的概率，所以期望不变。",
+ "Next time, Part 52: computing with real numbers. With rounding in every operation, <bookmark mark='a'/> which answers can we trust? <bookmark mark='b'/> The answer separates how hard a problem is from how good an algorithm is, <bookmark mark='c'/> and leads to the algorithms that power all of scientific computing.": "下一次，第52部分：用实数计算。每次运算都有舍入， <bookmark mark='a'/> 哪些答案可以相信？ <bookmark mark='b'/> 答案把问题有多难和算法有多好分开， <bookmark mark='c'/> 并引向支撑整个科学计算的那些算法。"
 }

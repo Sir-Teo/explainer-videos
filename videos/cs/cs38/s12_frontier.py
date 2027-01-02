@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -11,9 +12,25 @@ from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.checking()
         self.bounds()
         self.open()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your car makes a strange noise. At the garage, of course, it purrs. <bookmark mark='a'/> The "
+            "mechanic drives round the block ten times, and hears nothing. <bookmark mark='b'/> It turns out the "
+            "noise needs a cold morning, a full tank and a left turn, all at once. <bookmark mark='c'/> The worst "
+            "faults in a group of computers hide like that. How would you ever find them all?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car + wrench"), r"at the garage, it purrs"),
+                B.Panel(picture("car > repeat"), r"ten times round the block"),
+                B.Panel(B.row(B.pic('thermometer', 2.3), B.pic('fuel_pump', 2.3), B.arrow().rotate(PI), buff=1.1), r"cold, full, and turning left"),
+                B.Panel(picture("bug + magnifier"), r"where else does one hide?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Frontier: \ proving and breaking", r"How do we know a distributed system is correct?", lit=(2013, 2022), extra=((2015, r"Newcombe et al.: \ TLA$^+$ at Amazon"),
@@ -26,27 +43,29 @@ class Frontier(WatchScene):
                  say="Can an implementation of a replicated system be proved correct, machine-checked, all the way down?",
                  reveal="Yes. Verdi and IronFleet did it in 2015.")
         with self.voiceover(
-            "How does anyone know a distributed system is correct? There are three answers, and the field uses "
-            "all of them. <bookmark mark='a'/> Check a model. Engineers at Amazon wrote specifications of S3, "
-            "DynamoDB and other systems in Lamport's TLA plus, and the model checker found bugs that design "
-            "reviews and testing had missed, one needing a precise sequence of thirty-five steps. "
-            "<bookmark mark='b'/> Test the real thing. Kyle Kingsbury's Jepsen partitions real databases and checks "
-            "the histories against linearizability, the property of Part 33, and it has found lost writes and stale "
-            "reads in a long list of systems whose documentation promised otherwise. <bookmark mark='c'/> Or prove "
-            "the implementation itself. In 2015 the Verdi project, in Coq, and IronFleet, in Dafny, verified "
-            "working implementations of Raft and Paxos, at the cost of several lines of proof for every line of "
-            "code. <bookmark mark='d'/> Our own campaign shows why the first two are hard: the Figure 8 bug "
-            "surfaced once in a thousand random storms, and the forgotten vote never, until one well-aimed fault "
-            "exposed it in eighty-seven."
+            
+            
+            
+            "There are three ways to look for a fault like that, and people use all of them. <bookmark mark='a'/> "
+            "Check a model. Engineers at Amazon described S3, DynamoDB and other systems in a language called TLA "
+            "plus, and let a program search through what could happen. It found bugs that reviews and tests had "
+            "missed. One needed thirty-five steps in exactly the right order. <bookmark mark='b'/> Test the real "
+            "thing. Kyle Kingsbury's Jepsen cuts the network under real databases and checks what they answer. It "
+            "has found lost writes and stale reads in a long list of systems whose documentation promised "
+            "otherwise. <bookmark mark='c'/> Or prove the program itself. In 2015 the Verdi and IronFleet "
+            "projects verified working versions of Raft and Paxos, with several lines of proof for every line of "
+            "code. <bookmark mark='d'/> Our own tests show why the first two are hard. The Figure 8 bug surfaced "
+            "once in a thousand random storms. The forgotten vote never did, until we aimed one fault well, and "
+            "eighty-seven runs exposed it."
         ) as vo:
-            B.storyboard(self, vo, ["a", "the model checker found", "b", "c", "d", "and the forgotten vote"], [
+            B.storyboard(self, vo, ["a", "It found bugs that reviews", "b", "c", "d", "The forgotten vote never did"], [
                 B.Panel(B.pair(D.server_rack(2.2), D.server_rack(2.2), B.say_(r"?", "#5AC8FA"), h=2.2, w=3.0, buff=0.6), r"how would anyone know it's right?"),
                 B.Panel(B.pair(D.blueprint(2.4), D.magnifier(), h=2.6, w=3.6, buff=0.7), r"one: check a model"),
                 B.Panel(B.named(B.pair(B.say_(r"35", "#4CD98A"), h=2.9, w=5.0), r"steps to one bug", size=40), r"what no review had seen"),
                 B.Panel(B.pair(B.pic("cable_cut"), D.server_rack(2.2), h=2.6, w=3.6, buff=0.7), r"two: cut the wires and watch"),
                 B.Panel(B.pair(D.book(1.8), B.pic("shield_check"), h=2.6, w=3.6, buff=0.7), r"three: prove the code itself"),
                 B.Panel(B.row(D.storm(2.2), B.named(B.pair(B.say_(r"1", "#48D6C8")), r"in 1,000 storms", size=40), buff=0.9), r"our Figure 8 bug"),
-                B.Panel(B.row(B.pic("target"), B.named(B.pair(B.say_(r"87", "#FF7AC6")), r"tries, aimed well", size=40), buff=0.9), r"the forgotten vote: never, then found"),
+                B.Panel(B.row(B.pic("target"), B.named(B.pair(B.say_(r"87", "#FF7AC6")), r"runs, aimed well", size=40), buff=0.9), r"the forgotten vote: never, then found"),
             ])
         self.clear_scene()
 

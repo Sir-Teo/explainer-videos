@@ -152,12 +152,12 @@ class History(WatchScene):
                           r"standards", 5.3, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(code, DOWN, buff=0.45).align_to(code, LEFT)
         with self.voiceover(
-            "The web spread when it became pleasant to look at. <bookmark mark='a'/> In 1993 Marc Andreessen and Eric"
-            " Bina, at the National Center for Supercomputing Applications, released Mosaic, whose image tag put "
-            "pictures in the page itself, among the words. <bookmark mark='b'/> That April, CERN put the web's "
-            "software in the public domain. <bookmark mark='c'/> In 1994 Andreessen co-founded Netscape, whose "
-            "Navigator soon dominated, and Berners-Lee founded the World Wide Web Consortium, the W3C, to write the "
-            "standards."
+            
+            "The web spread when it became nice to look at. <bookmark mark='a'/> In 1993 Marc Andreessen and Eric "
+            "Bina released Mosaic. Its image tag put pictures right in the page, among the words. <bookmark "
+            "mark='b'/> That April, CERN gave the web's software to everyone, free. <bookmark mark='c'/> In 1994 "
+            "Andreessen helped to found Netscape, whose Navigator soon led the field. And Berners-Lee founded the "
+            "World Wide Web Consortium, the W3C, to write the standards."
         ) as vo:
             self.play(FadeIn(head), *self.years_to([], 1992.5))
             vo.wait_until("a")
@@ -197,13 +197,14 @@ class History(WatchScene):
                              r"Navigator; \ each invented its own tags and scripting, \ and pages said which browser "
                              r"they were ``best viewed in''", 12.6, font_size=20, color=NO).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Two more languages joined HTML. <bookmark mark='a'/> In October 1994 Håkon Wium Lie proposed cascading "
-            "style sheets, so that how a page looks could be written apart from what it says. CSS level one became a "
-            "W3C recommendation in December 1996. <bookmark mark='b'/> In May 1995, at Netscape, Brendan Eich wrote "
-            "the first JavaScript in about ten days. It was standardized as ECMAScript in 1997, and some of its hasty"
-            " decisions are with us still. <bookmark mark='c'/> Microsoft answered with Internet Explorer, bundled "
-            "with Windows. In the browser wars each side invented its own tags, and by the early two-thousands "
-            "Internet Explorer had most of the market, and its development slowed."
+            
+            "Two more languages joined HTML. <bookmark mark='a'/> In October 1994 Håkon Wium Lie proposed style "
+            "sheets, so that how a page looks could be written apart from what it says. That became CSS, a "
+            "standard from December 1996. <bookmark mark='b'/> In May 1995 Brendan Eich, at Netscape, wrote the "
+            "first JavaScript in about ten days. It was made a standard in 1997, and some of its hasty decisions "
+            "are with us still. <bookmark mark='c'/> Microsoft answered with Internet Explorer, which came with "
+            "Windows. In the browser wars each side made up its own tags. By the early two-thousands Internet "
+            "Explorer had most of the market, and it all but stopped changing."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g[0]))
             vo.wait_until("a")

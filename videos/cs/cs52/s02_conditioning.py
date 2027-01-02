@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -16,11 +18,27 @@ def sci(v: float, digits: int = 1) -> str:
 class Conditioning(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.scalar()
         self.examples()
         self.matrix()
         self.hilbert()
         self.stability()
+
+    def way_in(self):
+        with self.voiceover(
+            "Point a torch at the wall in front of you. Your hand shakes a little, and the spot hardly moves. "
+            "<bookmark mark='a'/> Now point it at a tower across the valley, and the spot jumps about by metres. "
+            "<bookmark mark='b'/> It's the same hand, with the same small shake. <bookmark mark='c'/> Some "
+            "targets make every small mistake large. Before you blame a computer, ask which kind it was given."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hand > light_bulb"), r"a steady spot, close by"),
+                B.Panel(picture("hand > skyline"), r"far away, it jumps about"),
+                B.Panel(picture("hand = hand"), r"the same small shake"),
+                B.Panel(picture("target + ?"), r"which kind of target is it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Conditioning and stability", r"How far can the answer move when the data moves?", lit=(1948,), extra=((1948, r"Turing: \ the condition number"),), part=PART, said="Chapter one. Conditioning and stability.")
@@ -188,14 +206,15 @@ class Conditioning(WatchScene):
                             font_size=18, color=GREY_A).next_to(VGroup(circ, ell), DOWN, buff=0.3)
         ill = note(r"illustrative", font_size=16).next_to(cap, DOWN, buff=0.1)
         with self.voiceover(
-            "For a linear system A x equals b, perturb the right-hand side. <bookmark mark='a'/> Subtract the two "
-            "equations: A times delta x equals delta b. <bookmark mark='b'/> So delta x is A inverse times delta "
-            "b, and its size is at most the norm of A inverse times the size of delta b. <bookmark mark='c'/> "
-            "Since b is A x, x is at least as large as b over the norm of A. Divide: the relative change in x is at "
-            "most the norm of A, times the norm of A inverse, times the relative change in b. <bookmark mark='d'/> "
-            "That product is the matrix's condition number, a name Alan Turing gave it in 1948. "
-            "<bookmark mark='e'/> Geometrically, A turns the unit circle into an ellipse, and kappa is its longest "
-            "axis over its shortest."
+            
+            "Now take a whole system of equations, A x equals b, and nudge the right-hand side. <bookmark "
+            "mark='a'/> Subtract the old equations from the new, and A times delta x equals delta b. <bookmark "
+            "mark='b'/> So delta x is A inverse times delta b. Its size is at most the norm of A inverse, times "
+            "the size of delta b. <bookmark mark='c'/> And x itself is at least b over the norm of A. Divide the "
+            "two. The relative change in x is at most the norm of A, times the norm of A inverse, times the "
+            "relative change in b. <bookmark mark='d'/> That product is the matrix's condition number. Alan "
+            "Turing gave it the name in 1948. <bookmark mark='e'/> In a picture, A turns a circle into an "
+            "ellipse, and kappa is the longest axis over the shortest."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -305,14 +324,14 @@ class Conditioning(WatchScene):
                   r"times the algorithm's stability", font_size=21, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Conditioning is the problem's share of the error. Stability is the algorithm's. "
-            "<bookmark mark='a'/> The exact map f takes data x to the answer f of x. The algorithm, f tilde, "
-            "rounds at every step and lands somewhere else. <bookmark mark='b'/> James Wilkinson's question was: is "
-            "there nearby data, x tilde, for which that wrong answer is exactly right? If there always is, within a "
-            "small multiple of machine epsilon, the algorithm is called backward stable. <bookmark mark='c'/> A "
-            "backward stable algorithm commits no more error than rounding the data once would, and conditioning "
-            "turns that into the answer's error. The hook's two equations were well conditioned; elimination "
-            "without row swaps was simply unstable."
+            
+            "Conditioning is the problem's share of the error. Stability is the algorithm's. <bookmark mark='a'/> "
+            "The exact map f takes the data x to the right answer. The algorithm, f tilde, rounds at every step, "
+            "and lands somewhere else. <bookmark mark='b'/> James Wilkinson asked: is there some data close by, x "
+            "tilde, for which that wrong answer is exactly right? If there always is, within a few roundings, we "
+            "call the algorithm backward stable. <bookmark mark='c'/> Then it does no more harm than rounding the "
+            "data once would have done. The two equations we began with were an easy problem. Doing them without "
+            "swapping was simply an unstable algorithm."
         ) as vo:
             self.play(FadeIn(head), FadeIn(X), FadeIn(Y), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

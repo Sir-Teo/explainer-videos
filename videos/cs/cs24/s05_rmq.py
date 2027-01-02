@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, cells_row, gnode, load, mono)
 
@@ -29,9 +32,26 @@ def tree_pos(parent, origin, dx=0.75, dy=0.95):
 class RangeMin(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sparse()
         self.lca()
         self.cartesian()
+
+    def way_in(self):
+        with self.voiceover(
+            "You want the lowest point on a long mountain trail, between two huts. <bookmark mark='a'/> One "
+            "friend knows the first part of that stretch. Another knows the last part, and their parts overlap. "
+            "<bookmark mark='b'/> Is that a problem? If you were adding up distances, it would be: you'd count "
+            "the middle twice. <bookmark mark='c'/> But the lowest point is the lowest point, however often you "
+            "hear about it. That's a small piece of luck, and the next trick lives on it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.house(1.8), VGroup(VMobject(stroke_color='#8FD3A6', stroke_width=9).set_points_smoothly([np.array([x, y, 0.0]) for x, y in ((-2, 0), (-1.2, 0.9), (-0.4, -0.7), (0.5, 1.2), (1.2, -0.2), (2, 0.3))])), D.house(1.8), buff=0.4), r"where is the lowest point?"),
+                B.Panel(picture("p1 + p1"), r"two friends, overlapping parts"),
+                B.Panel(picture("!ruler"), r"bad for adding up distances"),
+                B.Panel(picture("pin"), r"fine for the lowest point"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Range minimum and lowest common ancestors", r"Can a range minimum take constant time?", lit=(1984, 2000), extra=((1984, r"Harel--Tarjan"), (2000, r"Bender--Farach-Colton")), part=PART, said="Chapter four. Range minimum, and lowest common ancestors.")
@@ -118,15 +138,15 @@ class RangeMin(WatchScene):
             label('rooted-tree ancestors: taxonomies and phylogenies; \\\\ version histories are DAGs and may have several merge bases', font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            'In a rooted tree, the lowest common ancestor is the deepest node above both query nodes. <bookmark '
-            "mark='a'/> An Euler tour records nodes and depths on entry and after returning from each child. "
-            "<bookmark mark='b'/> Between the first occurrences of seven and four, the minimum depth identifies "
-            "their ancestor, node one. <bookmark mark='c'/> Our implementation uses a sparse table, with n log n "
-            'preprocessing and constant-time queries. The linear-preprocessing theorem cited later uses a '
-            "different construction. <bookmark mark='d'/> Binary lifting instead stores ancestors at powers of "
-            'two and answers in logarithmic time. These statements concern a rooted tree. A version-control '
-            'history is generally a directed acyclic graph and can have several merge bases; it requires the '
-            'broader treatment in Part 41.'
+            
+            "In a family tree, who is the closest shared ancestor of two cousins? In a tree of nodes, that's "
+            "called the lowest common ancestor. <bookmark mark='a'/> Walk all the way round the tree, and write "
+            "down each node you pass, and how deep it is. <bookmark mark='b'/> Now look between your first visit "
+            "to seven and your first visit to four. The shallowest node in that stretch is the answer: node one. "
+            "<bookmark mark='c'/> So the question has become a range minimum, and the two-window table answers it "
+            "in constant time. <bookmark mark='d'/> Another way is to let every node remember its ancestors one, "
+            "two, four and eight steps up, and jump. Both need a true tree, where each node has one parent. The "
+            "history of a software project can have several."
         ) as vo:
             self.play(FadeIn(head), Create(edges), FadeIn(nodes))
             vo.wait_until("a")
@@ -166,14 +186,14 @@ class RangeMin(WatchScene):
             label('cited: linear preprocessing and constant queries; \\\\ implemented here: sparse-table $O(n\\log n)$ preprocessing', font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The reduction runs the other way as well. <bookmark mark='a'/> Recursively put an interval's "
-            'leftmost minimum at its Cartesian-tree root. Equal values are ordered by their array indices, so '
-            "parent values need only be no larger than child values. <bookmark mark='b'/> A monotone stack "
-            "builds this tree in linear time. <bookmark mark='c'/> The lowest common ancestor of two array "
-            "positions is their interval's leftmost minimum. Our checks cover every illustrated range and node "
-            "pair. <bookmark mark='d'/> Bender and Farach-Colton give a linear-preprocessing, constant-query "
-            'construction. Succinct results can encode the static query structure in two n plus lower-order '
-            'bits; this is an index-space theorem, not the memory use of our Python sparse table.'
+            
+            "It works the other way round too: a list of numbers can be turned into a tree. <bookmark mark='a'/> "
+            "Put the smallest number at the top, the leftmost one if there's a tie. Then do the same with "
+            "everything to its left, and everything to its right. That is called a Cartesian tree. <bookmark "
+            "mark='b'/> One pass with a stack builds it in linear time. <bookmark mark='c'/> Now the smallest "
+            "number between two positions is exactly their lowest common ancestor. We checked every range in the "
+            "picture. So the two problems are one problem. <bookmark mark='d'/> With a cleverer construction, by "
+            "Bender and Farach-Colton, even the preparation takes only linear time. Ours takes n log n."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

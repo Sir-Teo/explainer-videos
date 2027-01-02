@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (BG, DATA, HEAD, NO, PART, YES, grid_table, load, mono)
 
@@ -7,8 +9,25 @@ from videos.cs.cs29.common import (BG, DATA, HEAD, NO, PART, YES, grid_table, lo
 class HashUses(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.merkle()
         self.passwords()
+
+    def way_in(self):
+        with self.voiceover(
+            "You've forgotten your password, so you click the link, and a minute later the site sends it to you. "
+            "There it is, in plain letters. How helpful! <bookmark mark='a'/> But think about what that means. "
+            "They've kept it. It's sitting in a list, next to everybody else's. <bookmark mark='b'/> One bad "
+            "night, one thief, and the whole list is gone. <bookmark mark='c'/> A careful site can't tell you "
+            "your password, because it doesn't know it. So how does it let you in?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope + key"), r"here is your password!"),
+                B.Panel(picture("clipboard + key*4"), r"they kept everybody\textquotesingle s"),
+                B.Panel(picture("mask > clipboard"), r"one thief takes the lot"),
+                B.Panel(picture("door + ?"), r"how does it know you?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Hashes at work", r"What can a fingerprint prove?", lit=(1979, 2005, 2013), extra=((1979, r"Merkle's trees"), (2005, r"git"), (2013, r"Certificate Transparency"),
@@ -67,17 +86,16 @@ class HashUses(WatchScene):
                   r"(Part 38)", font_size=21, color=DATA),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Collision resistance turns a hash into a commitment: whoever publishes a hash is bound to the data "
-            "behind it. Ralph Merkle's trees, from 1979, extend this to many items. <bookmark mark='a'/> Hash each "
-            "item; then hash the hashes in pairs; and so on up to a single root. The root fixes every item below it: "
-            "changing any one would change the root, unless you can find a collision. <bookmark mark='b'/> Now a "
-            "server holding the tree can prove that one item, the commit that fixed an overflow, is in it, by "
-            "sending only the three sibling hashes along its path. The verifier, who knows only the root, rehashes "
-            "upward and compares. <bookmark mark='c'/> The proof is the logarithm of the number of items. Ours "
-            "verifies; change one character of the commit, and the rebuilt root no longer matches. <bookmark "
-            "mark='d'/> This structure is everywhere later in the series: git names every commit by such a hash, "
-            "Certificate Transparency logs every web certificate in one, file systems like ZFS checksum every block "
-            "with one, and blockchains chain them."
+            
+            "Here's one good use. Publish a hash, and you can't change your mind about what's behind it. In 1979 "
+            "Ralph Merkle did that for a whole pile of things at once. <bookmark mark='a'/> Hash each item. Then "
+            "hash those in pairs, and again, until there's only one left at the top. It pins down everything "
+            "below it. <bookmark mark='b'/> Now you can prove that one item is in the pile, here the commit that "
+            "fixed an overflow, by showing just three other hashes. The other side only knows the top one. They "
+            "work their way up, and compare. <bookmark mark='c'/> Ours checks out. Change one letter, and it "
+            "doesn't. For a million items you'd show only twenty. <bookmark mark='d'/> You'll see this tree "
+            "again: git keeps track of code like that, file systems guard your disks with it, and blockchains are "
+            "built on it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(leaves), Create(lw), FadeIn(VGroup(*nodes[0])))
             vo.wait_until("a")
@@ -133,17 +151,16 @@ class HashUses(WatchScene):
                   r"each", font_size=21, color=YES),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Hashes also guard passwords, and here the danger is not a clever attack but a fast one. <bookmark "
-            "mark='a'/> A server should never store passwords, only a random salt and a deliberately slow hash of the "
-            "salt and password. <bookmark mark='b'/> The salt means each guess must be hashed separately for each "
-            "user, and makes precomputed tables useless. In 2012 LinkedIn lost six and a half million unsalted SHA-1 "
-            "hashes, and most were cracked. <bookmark mark='c'/> Slowness is a dial. We measured: one SHA-256 takes "
-            "under half a microsecond, so every lowercase eight-letter password can be tried in about a day on one "
-            "core. PBKDF2, which iterates a hash six hundred thousand times as current guidance recommends, takes a "
-            "sixth of a second per guess: imperceptible at login, and over a thousand years for that search. "
-            "<bookmark mark='d'/> But attackers use graphics cards with thousands of cores. Memory-hard functions, "
-            "scrypt and the competition winner Argon2, need megabytes of memory per guess, which those cores do not "
-            "have. Use one."
+            
+            "So how does a careful site let you in? <bookmark mark='a'/> It keeps only a hash of your password, "
+            "with some random salt, and it uses a hash that's slow on purpose. When you log in, it does the same "
+            "sum and compares. <bookmark mark='b'/> The salt is different for everyone, so a thief has to guess "
+            "for each person separately. In 2012 LinkedIn lost six and a half million hashes without salt, and "
+            "most of them were cracked. <bookmark mark='c'/> Why slow? We measured it. With a quick hash, one "
+            "processor core tries every password of eight small letters in about a day. With a slow one, each "
+            "guess takes a sixth of a second. You won't notice that when you log in. The thief would need more "
+            "than a thousand years. <bookmark mark='d'/> But thieves buy graphics cards, and those do thousands "
+            "of guesses at once. So the best ones, like Argon2, also need a lot of memory for each guess."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             vo.wait_until("b")

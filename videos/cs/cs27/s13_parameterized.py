@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, sci, words)
 
@@ -11,8 +12,25 @@ from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Parameterized(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.search()
         self.theory()
+
+    def way_in(self):
+        with self.voiceover(
+            "A museum wants a guard at one end or the other of every corridor. There are thousands of corridors, "
+            "and money for only ten guards. <bookmark mark='a'/> Take any corridor. The guard stands at this end "
+            "or that end. That's two cases. <bookmark mark='b'/> Then take one that's still unguarded, and do it "
+            "again. <bookmark mark='c'/> Ten guards make about a thousand cases, however big the museum is. Does "
+            "one small number always save you?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bank_building + person*3"), r"ten guards, many corridors"),
+                B.Panel(B.row(D.person(2.2),B.say_(r"or","#9CA3AF",80),D.person(2.2),buff=1.2), r"this end, or that end?"),
+                B.Panel(picture("multiply_tree"), r"two cases, again and again"),
+                B.Panel(B.say_(r"$2 \times 2 \times \cdots \approx 1000$","#4ADE80",100), r"however big the museum is"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Parameterized complexity", r"Can hardness be confined to one small number?", lit=(1992, 1999), extra=((1993, r"Buss's kernel"), (1999, r"Downey--Fellows")), part=PART, said="Chapter twelve. Parameterized complexity.")
@@ -43,7 +61,13 @@ class Parameterized(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.22).next_to(tl, DOWN, buff=0.35)
         with self.voiceover(
-            "Parameterized algorithms separate dependence on a small parameter from dependence on the input size. <bookmark mark='a'/> For vertex cover of budget k, choose an uncovered edge. Every valid cover contains at least one endpoint, so branch on the two choices. <bookmark mark='b'/> The search tree has at most two to the k-plus-one minus one nodes. Each node still performs graph work; a small parameter does not by itself promise a practical runtime on arbitrarily large inputs. <bookmark mark='c'/> Buss’s rule forces a vertex whose degree exceeds the remaining budget. After applying it, too many remaining edges certify failure; otherwise an equivalent quadratic-size kernel remains. <bookmark mark='d'/>"
+            
+            "So here are the museum's guards on a network. <bookmark mark='a'/> Pick a line that nobody guards. "
+            "One of its two ends needs a guard, so try both. <bookmark mark='b'/> With k guards, there are at "
+            "most about two to the k-plus-one cases. Each one still takes a look at the network, so a huge museum "
+            "isn't free. <bookmark mark='c'/> And there's a short cut. A point with more than k lines must get a "
+            "guard, or else each of its lines would need one at the far end, and that's too many. Do that first, "
+            "and only a small puzzle is left, or you know it can't be done. <bookmark mark='d'/>"
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(tl))
             for mk, ln in zip("abcd", lines):
@@ -58,7 +82,15 @@ class Parameterized(WatchScene):
             m = {t: pix.box(" ".join(t), DATA, 56, w=2.6, h=1.2).move_to([x, y, 0]) for t, (x, y) in at.items()}
             return VGroup(*[Line(m["abc"].get_bottom(), m[t].get_top(), stroke_width=7, color=GREY_B) for t in ("bcd", "ace")], *m.values())
         with self.voiceover(
-            "Fixed-parameter tractability has a precise runtime definition. <bookmark mark='a'/> FPT means time f of k times n to a constant exponent independent of k. <bookmark mark='b'/> Vertex cover is FPT; the displayed one-point-two-seven-three-eight-to-the-k bound is a dated 2010 algorithmic example, not a verified current-record claim. <bookmark mark='c'/> Parameterized clique is W-one-hard. An FPT algorithm would collapse FPT and W-one; this does not rule out every improvement to the naive n-to-the-k enumeration. Stronger exponent barriers require stronger assumptions such as ETH. <bookmark mark='d'/> Treewidth measures how a graph can be decomposed into a tree of small overlapping bags. <bookmark mark='e'/> Courcelle’s theorem gives linear input-size dependence for each fixed monadic-second-order formula and fixed treewidth bound, with parameter-dependent constants and decomposition conditions. <bookmark mark='f'/> Colouring with a fixed palette, Hamiltonicity and independent-set variants illustrate this structural approach. Arbitrary formulas and unbounded treewidth are outside that fixed-parameter statement."
+            
+            "When does one small number save you? <bookmark mark='a'/> When the explosion depends only on k, and "
+            "the rest is a fixed power of n. That's called fixed-parameter tractable. <bookmark mark='b'/> The "
+            "guards are like that. By 2010 the two to the k had come down to about one point two seven to the k. "
+            "<bookmark mark='c'/> Finding k mutual friends seems not to be. There the k appears to sit up in the "
+            "exponent of n. <bookmark mark='d'/> Another good small number measures how close a network is to "
+            "being a tree. <bookmark mark='e'/> When it's small, a remarkable theorem by Bruno Courcelle solves "
+            "whole families of problems in linear time. The constants can be frightful. <bookmark mark='f'/> "
+            "Colouring a map or finding a round trip are two of them."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(pix.math(r"n", DATA, 230), pix.math(r"k", HEAD, 230), buff=2.0), r"two sizes: the input, and a parameter", HEAD),

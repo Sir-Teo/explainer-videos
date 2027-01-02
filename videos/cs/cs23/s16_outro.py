@@ -24,14 +24,12 @@ class Outro(WatchScene):
         head = label(rf"Part {PART}: \ Optimization", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
-            'What we built: linear programs with exact primal-dual certificates; a feasible-basis simplex whose '
-            'budget status is explicit; and Klee-Minty instances checked in exact arithmetic. A separate '
-            'shadow-vertex theorem explains one specified perturbation model. Ellipsoids, residual-certified '
-            'barrier points and total unimodularity show where polynomial methods and integrality apply. Exact '
-            'knapsack bounds expose why a nearly integral relaxation still needs a valid branch. Covers, metric '
-            'tours and hyperplane rounding distinguish general guarantees from finite local measurements. '
-            'Discrete ski rental, unit-cost paging and multiplicative weights keep their adversary and '
-            'expected-loss models explicit.'
+            
+            "So that's choosing the best. A field of wheat and potatoes, and the one corner that earns most. A "
+            "walk uphill, and a building made to slow it down. Prices that prove you can't do better. Treasure "
+            "hunts, and a road through the middle. Dances that come out whole, and a television that doesn't. "
+            "Street lamps within double, a tour of thirteen sights, and children on a globe. And when you can't "
+            "see the future: rules for a late bus, and ten friends you learn to trust."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
@@ -62,13 +60,12 @@ class Outro(WatchScene):
             (r"online learning, \ regret and boosting, \ with proofs", [57]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 27 builds the PCP theorem behind this part's hardness results, and the "
-            "unique games conjecture. Part 32's kernel replaces pages with CLOCK, a cheap approximation of least "
-            "recently used. Part 45's cloud packs virtual machines onto servers, an integer program solved by "
-            "heuristics every second, and Part 48 balances load online. Part 52 explains why linear programming "
-            "solvers fight floating point. And Part 57 turns multiplicative weights into a theory of learning. The AI "
-            "series used this part's tools throughout: gradient descent and Newton's method, boosting, and the "
-            "convex losses that make training tractable."
+            
+            "Where this comes back. Part 27 shows how a proof can be checked by reading a few letters. Part 32 "
+            "decides what to throw out of memory, with a cheap trick called CLOCK. Part 45 packs virtual machines "
+            "onto servers, and Part 48 spreads work as it arrives. Part 52 asks what rounding does to a linear "
+            "program. And Part 57 turns the ten friends into a theory of learning. If you've seen the AI series, "
+            "you've met much of this already: rolling downhill is how the models there are trained."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -85,10 +82,11 @@ class Outro(WatchScene):
             (r"learning", r"convex losses, \ SGD and Adam, \ boosting, \ online learning to rank"),
         ])
         with self.voiceover(
-            "In practice. HiGHS, Gurobi, CPLEX and OR-Tools run simplex, barrier and branch and cut on problems with "
-            "millions of variables. Airlines schedule crews, carriers route vehicles, and supply chains plan with "
-            "integer programs. Power grids and kidney exchanges are cleared by optimization, with dual prices. Every "
-            "cache makes online decisions, and every model is trained by the descendants of gradient descent."
+            
+            "All this is at work right now. Programs called HiGHS, Gurobi, CPLEX and OR-Tools solve problems with "
+            "millions of unknowns. They schedule airline crews and plan lorry routes. They decide which power "
+            "stations run, and match kidney donors with patients. Every cache makes choices without knowing the "
+            "future. And most AI models are trained by some descendant of gradient descent."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -109,12 +107,11 @@ class Outro(WatchScene):
         ], font_size=22)
         with self.voiceover(
             (
-            'Six exercises in the notes have worked guidance. The fifth designs a bounded three-by-three '
-            'rational simplex port in Pebble; prove intermediate word bounds and verify it on the emulator '
-            'before claiming a working build. The last is a finite '
-            'reproducible study of certified bounded polytopes and routing rules, with independent '
-            'breadth-first-search references. Its deliverable is measured evidence and explicit limits, not a '
-            'solution to the polynomial Hirsch conjecture.'
+            
+            "There are six problems in the notes, with help for each one. The fifth puts a small simplex into "
+            "Pebble, the machine we made. Show first that its numbers can't overflow, and then run it. The last "
+            "is a little piece of research: make solids, walk along their edges, and report honestly what you "
+            "find."
         )
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)

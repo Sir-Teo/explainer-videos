@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono, tag_box
 
@@ -19,11 +21,28 @@ def cell(w=0.62, h=0.5, color=GREY_B, fill=None, text=None, size=16):
 class Partitioned(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.segments()
         self.keys()
         self.groups()
         self.retention()
         self.replicas()
+
+    def way_in(self):
+        with self.voiceover(
+            "One secretary writes down everything that's said in a meeting, word after word, in perfect order. "
+            "<bookmark mark='a'/> Now there are a thousand people in the hall, all talking at once. One pen can't "
+            "keep up. <bookmark mark='b'/> So you hire ten secretaries, each with a notebook. <bookmark "
+            "mark='c'/> But nobody can tell any more whose sentence came first. Which order do you really need to "
+            "keep?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > clipboard"), r"one pen, perfect order"),
+                B.Panel(picture("p40 > clipboard"), r"everyone talks at once"),
+                B.Panel(picture("clipboard*9"), r"ten notebooks keep up"),
+                B.Panel(B.row(B.note_(r'yes', '#4CD98A', 90), B.say_(r'?', '#FFD166', 130), B.note_(r'no', '#FF7A7A', 90), buff=0.9), r"but who spoke first?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The partitioned log", r"How does one log carry a whole company's events?", lit=(2011,), extra=((2011, r"Kreps, \ Narkhede and Rao: \ Kafka"),), part=PART, said="Chapter one. The partitioned log.")
@@ -73,13 +92,15 @@ class Partitioned(WatchScene):
                           r"which it commits back to the broker", 12.4, font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(segs, DOWN, buff=1.75).set_x(0)
         with self.voiceover(
-            "Kafka was built at LinkedIn by Jay Kreps, Neha Narkhede and Jun Rao, and described in 2011. "
-            "<bookmark mark='a'/> A topic, a named stream such as page views, is split into partitions, and each "
-            "partition is a log: records appended at the end, numbered by offset, and never changed. "
-            "<bookmark mark='b'/> On disk a partition is a run of segment files, each named by its first offset, with"
-            " a sparse index into it. Only the last segment is written; by default a new one starts every gigabyte. "
-            "<bookmark mark='c'/> A consumer's whole state is one number per partition, the next offset to read, "
-            "which it commits back to the broker and resumes from after a crash."
+            
+            "Kafka was built at LinkedIn, and described in 2011. <bookmark mark='a'/> A named stream, such as "
+            "page views, is called a topic. It's split into partitions, and each partition is a log of its own. "
+            "Records go on the end, each gets a number, its offset, and nothing is ever changed. <bookmark "
+            "mark='b'/> On disk a partition is a run of files called segments, each named by its first offset, "
+            "with a sparse index to find your way. Only the last one is being written. By default a new one "
+            "starts every gigabyte. <bookmark mark='c'/> And a reader needs to remember just one number per "
+            "partition: the next offset to read. It saves that number with the broker, and after a crash it picks "
+            "up from there."
         ) as vo:
             self.play(FadeIn(head), FadeIn(segs), FadeIn(illus))
             vo.wait_until("a")
@@ -204,13 +225,15 @@ class Partitioned(WatchScene):
                 anims.append(sq[p][0].animate.set_stroke(OWNER[b[p]]).set_fill(OWNER[b[p]], opacity=0.55))
             return anims, [sq[p] for p in range(N) if a[p] != b[p]]
         with self.voiceover(
-            "Readers share the work through a consumer group. <bookmark mark='a'/> Each partition is read by exactly "
-            "one member, so a group can grow to as many members as there are partitions, and another group reads the "
-            "same log independently. Here three members hold four partitions each. <bookmark mark='b'/> A fourth "
-            "member joins, and the group rebalances. Range assignment recuts four contiguous runs and moves six "
-            "partitions. A sticky assignor moves only three, the fewest possible, since the newcomer needs three. "
-            "<bookmark mark='c'/> Then member two leaves: range moves four partitions, sticky just the three that "
-            "member two owned. Each moved partition pauses while its new owner resumes from the committed offset."
+            
+            "Readers can share the work. A team of them is called a consumer group. <bookmark mark='a'/> Each "
+            "partition is read by exactly one member, so there can be as many members as partitions. Another "
+            "group can read the same log without disturbing them. Here three members hold four partitions each. "
+            "<bookmark mark='b'/> A fourth member joins, and the partitions are dealt out again. Range assignment "
+            "cuts four fresh runs, and moves six partitions. A sticky assignor moves only three, the fewest "
+            "possible, since the newcomer needs three. <bookmark mark='c'/> Then member two leaves. Range moves "
+            "four, and sticky just the three that member two owned. It matters, because each partition that moves "
+            "pauses while its new owner finds the place."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rows), FadeIn(legend[:3]), FadeIn(stage))
             vo.wait_until("a")
@@ -329,14 +352,16 @@ class Partitioned(WatchScene):
                           r"leaders from the ISR", 12.4, font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Finally, a partition must survive losing a machine, so it is replicated. <bookmark mark='a'/> One broker"
-            " leads each partition and takes every write; followers fetch from it as consumers do. A record is "
-            "committed, and shown to consumers, once every replica in the in-sync set has it; that point is the high "
-            "watermark. <bookmark mark='b'/> A follower that falls behind is dropped from the set, so one slow disk "
-            "cannot stall the topic, and the watermark moves on. With acknowledgements from all and at least two in "
-            "sync, every acknowledged write has two copies. <bookmark mark='c'/> This is Part 39's single-leader "
-            "replication, not Raft's majority: f plus one replicas survive f failures, and a controller, itself now a"
-            " Raft log, picks new leaders only from the in-sync set."
+            
+            
+            "Finally, a partition must survive losing a machine, so there are copies of it. <bookmark mark='a'/> "
+            "One broker leads, and takes every write. The others follow, and fetch from it just as readers do. A "
+            "record counts as committed once every copy that is in sync has it, and only then do readers see it. "
+            "That point is called the high watermark. <bookmark mark='b'/> A follower that falls behind is "
+            "dropped from the set, so one slow disk can't hold everyone up. If a write waits for the whole set, "
+            "and the set must have at least two, then every acknowledged write has two copies. <bookmark "
+            "mark='c'/> So two machines are enough to survive losing one, where a majority vote would need three. "
+            "New leaders come only from the set that kept up."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rows), FadeIn(status), FadeIn(illus))
             vo.wait_until("a")

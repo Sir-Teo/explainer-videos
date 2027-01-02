@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, mono, module_box
 
@@ -17,10 +19,27 @@ def chip(text, color, w=None, font=19):
 class Verified(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.compcert()
         self.csmith()
         self.sel4()
         self.square()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your letter is going to Japan. One friend puts it into English, another turns the English into "
+            "Korean, and a third turns that into Japanese. <bookmark mark='a'/> You can't read what comes out. "
+            "<bookmark mark='b'/> But suppose each of them could prove that they'd changed nothing. Then you "
+            "could trust the whole chain. <bookmark mark='c'/> Every program you run was translated like that, "
+            "step by step. Who promised?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope > p1 > p1 > p1"), r"a letter through three hands"),
+                B.Panel(picture("two_docs + ?"), r"is it still what you wrote?"),
+                B.Panel(picture("seal + seal + seal"), r"three promises make a chain"),
+                B.Panel(picture("code_page > chip_package"), r"who promised for this one?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Verified systems", r"Can a whole compiler, \ or a kernel, \ be proved?", lit=(2006, 2009), extra=((2006, r"Leroy: \ CompCert's back end"),
@@ -186,13 +205,15 @@ class Verified(WatchScene):
                               r"\ the compiler leaves the list", 6.2, font_size=19, color=YES).next_to(
             trust, DOWN, buff=0.3).align_to(trust, LEFT)
         with self.voiceover(
-            "In 2009 Gerwin Klein and his colleagues at NICTA in Sydney proved the seL4 microkernel correct. "
-            "<bookmark mark='a'/> An abstract specification says what each system call does. <bookmark mark='b'/> An "
-            "executable specification, translated from a Haskell prototype, refines it. <bookmark mark='c'/> The C "
-            "code, about eight thousand seven hundred lines, refines that, in a proof of about two hundred thousand "
-            "lines of Isabelle. <bookmark mark='d'/> The 2009 proof assumed the compiler, about six hundred lines of "
-            "assembly, the boot code and the hardware. <bookmark mark='e'/> In 2013 the compiled binary was checked "
-            "against the C, taking the compiler off that list, by a technique chapter fourteen returns to."
+            
+            
+            "In 2009 Gerwin Klein's team in Sydney proved seL4, the heart of an operating system, correct. "
+            "<bookmark mark='a'/> At the top, a specification says what each system call does. <bookmark "
+            "mark='b'/> A second one says how, and it was translated from a Haskell prototype. <bookmark "
+            "mark='c'/> Below that is the C code, about eight thousand seven hundred lines. The proof takes about "
+            "two hundred thousand. <bookmark mark='d'/> It took some things on trust: the compiler, about six "
+            "hundred lines of assembly, the boot code and the hardware. <bookmark mark='e'/> In 2013 the compiled "
+            "program itself was checked against the C, and that took the compiler off the list."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (DATA, HEAD, NO, PART, YES, fit_right, letter_bars, load, mono)
 
@@ -16,9 +18,26 @@ def letter_row(s, color=WHITE, font=22, dx=0.42):
 class Substitution(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.keys()
         self.counting()
         self.climbing()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two girls pass notes in class. They've swapped every letter for a little drawing: a star, a moon, a "
+            "fish. The teacher picks one up and can't read a word. <bookmark mark='a'/> But there's a star in "
+            "nearly every word. <bookmark mark='b'/> And one fish always stands alone, with a space on each side. "
+            "In English, only two letters do that. <bookmark mark='c'/> By break the teacher is laughing at their "
+            "jokes. What gave them away?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("star + moon + fish"), r"a secret alphabet"),
+                B.Panel(picture("star*5"), r"one sign keeps coming back"),
+                B.Panel(B.row(B.pic("fish",2.2),B.say_(r"= I","#4ADE80",110),B.say_(r"or","#9CA3AF",70),B.say_(r"A?","#4ADE80",110),buff=0.6), r"a letter on its own"),
+                B.Panel(picture("envelope + magnifier"), r"what gave them away?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Substitution and frequency analysis", r"Can you read a cipher without the key?", lit=(1843,), extra=((1843, r"Poe's \textit{The Gold-Bug}"),), part=PART, said="Chapter one. Substitution, and frequency analysis.")
@@ -94,14 +113,14 @@ class Substitution(WatchScene):
             label(r"wrong in most places, \ but a start: \ the rest is search", font_size=22, color=GREY_A),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The method was written down in Baghdad in the ninth century by the philosopher al-Kindi, in a "
-            "manuscript on deciphering cryptographic messages. <bookmark mark='a'/> Count how often each letter "
-            "appears in the ciphertext, and compare with how often letters appear in the language. A substitution "
-            "moves the bars around, but cannot change their heights. <bookmark mark='b'/> Here the commonest "
-            "ciphertext letter is W, at almost thirteen percent, and the commonest English letter is E, at almost "
-            "thirteen percent. W is probably E. <bookmark mark='c'/> Matching every letter by rank gives a first "
-            "guess at the key. <bookmark mark='d'/> It is wrong in most places, because six hundred letters do not "
-            "rank the rarer letters reliably. But it is a start, and the rest is search."
+            
+            "The teacher's trick is more than a thousand years old. Al-Kindi, a philosopher in Baghdad, wrote it "
+            "down in the ninth century. <bookmark mark='a'/> Count how often each letter turns up in the secret "
+            "text, then do the same for ordinary writing. Swapping letters moves the bars about, but it can't "
+            "change their heights. <bookmark mark='b'/> Here the commonest letter is W, at almost thirteen per "
+            "cent. In English it's E, also at almost thirteen. So W is probably E. <bookmark mark='c'/> Match up "
+            "all the letters like that, and you have a first guess. <bookmark mark='d'/> Most of it is wrong, "
+            "because six hundred letters aren't enough to put the rare ones in order. But it's a start."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cb), FadeIn(ct), FadeIn(eb), FadeIn(et), FadeIn(lines[0]))
             vo.wait_until("b")
@@ -152,15 +171,16 @@ class Substitution(WatchScene):
         ).arrange(DOWN, buff=0.17).to_edge(DOWN, buff=0.3)
         fit_right(rows)
         with self.voiceover(
-            "To search, we need a way to score a guess. <bookmark mark='a'/> We count every run of four letters in "
-            "six million letters of other novels, and score a candidate text by how likely its own runs are. "
-            "English scores high; gibberish scores low. <bookmark mark='b'/> Then climb: swap two letters of the "
-            "key, and keep the swap if the score improves. Watch the text sharpen. Common short words appear first, "
-            "then longer ones, and then: Call me Ishmael. Some years ago, never mind how long precisely. <bookmark "
-            "mark='c'/> A climb can get stuck on a false peak, as our first attempt did, so we restart a few times "
-            "from jiggled starting keys; the other five all reached the same, higher score. <bookmark mark='d'/> "
-            "Six hundred letters, every one correct, in a few seconds of Python. Edgar Allan Poe knew this in "
-            "1843: a substitution cipher hides nothing from someone willing to count."
+            
+            "Next we need to tell a good guess from a bad one. <bookmark mark='a'/> We went through six million "
+            "letters of other novels and counted every run of four. A guess that gives common runs scores high, "
+            "and gibberish scores low. <bookmark mark='b'/> Now climb. Swap two letters of the key, and keep the "
+            "swap if the score goes up. Watch it sharpen: short words first, then longer ones, and then: Call me "
+            "Ishmael. Some years ago, never mind how long precisely. <bookmark mark='c'/> You can get stuck on a "
+            "hill that isn't the top. Our first try did. So we shook up the key and started again, and the other "
+            "five all reached the same, higher score. <bookmark mark='d'/> Six hundred letters, all correct, in a "
+            "few seconds. Edgar Allan Poe knew it in 1843: this cipher hides nothing from someone who is willing "
+            "to count."
         ) as vo:
             self.play(FadeIn(head), FadeIn(hdr), FadeIn(rows[0]))
             vo.wait_until("a")

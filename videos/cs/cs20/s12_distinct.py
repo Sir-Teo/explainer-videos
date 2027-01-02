@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -9,8 +12,24 @@ from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Distinct(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.zeros()
         self.registers()
+
+    def way_in(self):
+        with self.voiceover(
+            "A game at a fair: toss a coin until it lands on heads, and count the tails. <bookmark mark='a'/> "
+            "Somebody has been playing all day, and says the best run was ten tails in a row. <bookmark "
+            "mark='b'/> You didn't watch. But you can guess how often they played: about a thousand times. "
+            "<bookmark mark='c'/> One small number, and it knows how busy the day was."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[D.coin(0.55, '#8B95A5') for _ in range(4)], D.coin(0.55), buff=0.25), r"tails until the first heads"),
+                B.Panel(B.row(*[D.coin(0.4, '#8B95A5') for _ in range(10)], D.coin(0.4), buff=0.14), r"the record: ten in a row"),
+                B.Panel(B.row(B.say_(r'10', '#FFD166', 110), B.arrow(), B.say_(r'$2^{10}\approx 1{,}000$', '#4CD98A', 110), buff=0.7), r"so about a thousand games"),
+                B.Panel(picture("coin > crowd"), r"one number knows the crowd"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Counting distinct things: \ HyperLogLog", r"How many different words, \ with small registers?", lit=(1985, 2007), extra=((1985, r"Flajolet--Martin"), (2007, r"HyperLogLog")), part=PART, said='Chapter eleven. Counting distinct things: HyperLogLog.')
@@ -46,15 +65,15 @@ class Distinct(WatchScene):
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.45)
         with self.voiceover(
             (
-            'How many different words are in the novels? An exact general-purpose set can grow with the distinct '
-            "items. <bookmark mark='a'/> Flajolet and Martin proposed a much smaller randomized summary in 1985: "
-            'hash each item to random-looking bits and examine its leading zeros. Repeated items reuse their hash '
-            "and do not change the maximum. <bookmark mark='b'/> In an ideal independent-bit model, a rank of rho, "
-            'meaning rho minus one zeros followed by a one, has probability two to the minus rho. The largest '
-            "observed rank therefore gives a noisy scale for cardinality. <bookmark mark='c'/> Remember the largest "
-            'rank. Its storage is logarithmic in the hash bit width; finite hashes eventually saturate and collide. '
-            "Five bits do not cover every possible stream. <bookmark mark='d'/> A single extreme hash makes the "
-            'estimate unstable, so we use many registers.'
+            
+            "How many different words are in the novels? You could remember each one, but that takes room. "
+            "<bookmark mark='a'/> In 1985 Flajolet and Martin suggested the coin game. Turn each word into "
+            "random-looking bits, and count the zeros at the front. The same word always gives the same bits, so "
+            "repeats change nothing. <bookmark mark='b'/> A rank of rho means rho minus one zeros and then a one. "
+            "In an ideal hash, that has a chance of two to the minus rho. So the highest rank hints at how many "
+            "different words there were. <bookmark mark='c'/> And all you keep is that one small number. It can't "
+            "grow without end, since a hash only has so many bits. <bookmark mark='d'/> But one lucky word would "
+            "throw it off. So we'll use many counters."
         )
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[FadeIn(r) for r in rows], lag_ratio=0.25))
@@ -92,14 +111,14 @@ class Distinct(WatchScene):
         side.to_edge(RIGHT, buff=0.4).shift(DOWN * 0.1)
         with self.voiceover(
             (
-            "The cure uses many registers. <bookmark mark='a'/> The leading hash bits choose one of m registers. "
-            'Store the largest rank of the remaining suffix in that register. Here are sixty-four registers after '
-            "hashing the novel vocabulary. <bookmark mark='b'/> HyperLogLog, from Flajolet and colleagues in 2007, "
-            "combines powers of those ranks through a bias-corrected harmonic estimate. <bookmark mark='c'/> The "
-            'familiar one point zero four over root m is a leading relative standard-error scale under the hashing '
-            "model, not a guaranteed relative-error interval. <bookmark mark='d'/> When many registers are zero, our"
-            ' implementation switches to the small-range empty-register correction. The actual register vector is '
-            'checked against an independent scalar implementation.'
+            
+            "Here's the cure. <bookmark mark='a'/> The first few bits of the hash send each word to one of m "
+            "registers, and each register keeps its own record. These are sixty-four registers, after all the "
+            "novels. <bookmark mark='b'/> HyperLogLog, by Flajolet and his colleagues in 2007, combines the "
+            "records with a kind of average that isn't fooled by a few lucky ones. <bookmark mark='c'/> The "
+            "typical error is about one point zero four over the root of m. That's what's typical, and not a "
+            "promise. <bookmark mark='d'/> When there are only a few words, many registers are still empty. Then "
+            "it's better to count the empty ones. We checked every register with a second program."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(bars), FadeIn(cap))
@@ -113,4 +132,3 @@ class Distinct(WatchScene):
             self.play(FadeIn(side[4]))
         self.wait(0.3)
         self.clear_scene()
-

@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, trace
 
@@ -11,11 +15,27 @@ NAMES = ("data", "here", "true", "false", "lambda", "kernel")
 class Colour(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.light()
         self.gamma()
         self.perceptual()
         self.deficiency()
         self.contrast()
+
+    def way_in(self):
+        with self.voiceover(
+            "In February 2015, a photo of a dress split the internet. Some people saw blue and black. <bookmark "
+            "mark='a'/> Others, looking at the very same picture, saw white and gold. Families argued about it. "
+            "<bookmark mark='b'/> The dress in the shop was blue and black. <bookmark mark='c'/> But the screens "
+            "weren't wrong, and nor were the eyes. So where is a colour: in the light, in the numbers, or in you?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.box('blue', '#4C7DFF', 76, w=2.9, h=1.7), pix.box('black', '#7B8494', 76, w=2.9, h=1.7), buff=0.3), r"some saw this"),
+                B.Panel(B.row(pix.box('white', '#FFFFFF', 76, w=2.9, h=1.7), pix.box('gold', '#FFD166', 76, w=2.9, h=1.7), buff=0.3), r"others saw this"),
+                B.Panel(B.row(D.shop(2.6), D.tshirt(2.2, '#4C7DFF'), buff=0.8), r"in the shop: blue and black"),
+                B.Panel(picture("photo > eye > ?"), r"so where is the colour?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Colour", r"How do three numbers become a colour, \ and for whom?", lit=(1931, 1976, 2020), extra=((1931, r"CIE XYZ"), (1976, r"CIELAB"),
@@ -59,14 +79,14 @@ class Colour(WatchScene):
                           r"in XYZ", W, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([3.75, 0.2, 0])
         with self.voiceover(
-            "Light is a spectrum, energy spread across wavelengths. <bookmark mark='a'/> The eye measures it with "
-            "three kinds of cone, sensitive to short, medium and long wavelengths. <bookmark mark='b'/> Whatever "
-            "the spectrum, it is reduced to three responses. <bookmark mark='c'/> Two spectra with the "
-            "same three responses look identical: metamers, which is why three primaries can imitate most colours "
-            "we see. <bookmark mark='d'/> In 1931 the CIE fixed a "
-            "standard observer from colour-matching experiments, the XYZ space. The sRGB standard, from HP and "
-            "Microsoft in 1996, defines three primaries and a white in XYZ, and almost every screen and web page "
-            "assumes it."
+            
+            "Light comes as a mix of wavelengths, a spectrum. <bookmark mark='a'/> Your eye has three kinds of "
+            "cone to measure it: for short, medium and long waves. <bookmark mark='b'/> So any mix at all is "
+            "boiled down to three numbers. <bookmark mark='c'/> Two different mixes with the same three numbers "
+            "look identical. They're called metamers, and they're why three little lights can imitate most of the "
+            "colours we see. <bookmark mark='d'/> In 1931 the CIE measured an average observer, and called the "
+            "result XYZ. The sRGB standard of 1996, from HP and Microsoft, picks its three primaries and its "
+            "white there, and almost every screen and web page relies on it."
         ) as vo:
             self.play(FadeIn(head), Create(g), FadeIn(strip), FadeIn(tag))
             vo.wait_until("a")
@@ -189,14 +209,15 @@ class Colour(WatchScene):
                           font_size=18, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([5.0, 0.1, 0])
         with self.voiceover(
-            "Code values say nothing about how different two colours look. "
-            "<bookmark mark='a'/> Every colour a screen can show sits in this cube of red, green and blue. "
-            "<bookmark mark='b'/> Perceptual spaces bend that cube so that distance means difference. CIELAB, from "
-            "1976, gives lightness and two opponent axes, green to red and blue to yellow. <bookmark mark='c'/> "
-            "OKLab, published by Björn Ottosson in 2020, is refitted so that equal distances look more nearly equal "
-            "and hues stay put as colours lighten. Here is this series' own palette in it, and the cube's red "
-            "corner. <bookmark mark='d'/> Our conversions pass the checks: white has lightness one hundred in "
-            "CIELAB and one in OKLab, and sRGB red lands on the published value."
+            
+            "Those numbers don't tell you how different two colours look. <bookmark mark='a'/> Every colour a "
+            "screen can show is somewhere in this cube of red, green and blue. <bookmark mark='b'/> A perceptual "
+            "space bends the cube, until distance means difference. CIELAB, from 1976, has one axis for "
+            "lightness, one from green to red, and one from blue to yellow. <bookmark mark='c'/> OKLab, by Björn "
+            "Ottosson in 2020, keeps equal steps looking more nearly equal, and a blue stays blue as it gets "
+            "lighter. Here's this series' own palette in it, with the cube's red corner. <bookmark mark='d'/> Our "
+            "conversions pass the checks: white has a lightness of one hundred in CIELAB and one in OKLab, and "
+            "red lands on the published value."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

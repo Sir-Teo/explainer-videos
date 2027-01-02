@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -7,9 +9,25 @@ from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Entropy(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.whole_bits()
         self.ans()
         self.models()
+
+    def way_in(self):
+        with self.voiceover(
+            "A weather station in the desert sends one message a day: rain, or no rain. <bookmark mark='a'/> It's "
+            "nearly always no. <bookmark mark='b'/> You can't send less than one yes or no in a day, and so a "
+            "year costs three hundred and sixty-five of them. Or can you? <bookmark mark='c'/> You almost knew "
+            "the answer already. Surely that should be worth something."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("cell_tower > rain"), r"rain today, or not?"),
+                B.Panel(picture("sun*11 + cloud"), r"nearly always, no"),
+                B.Panel(picture("calendar > ?"), r"one answer every day. Or fewer?"),
+                B.Panel(picture("crystal > !coin"), r"you almost knew it already"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Compression, \ II: \ coding the symbols", r"Can a symbol cost less than a bit?", lit=(2009,), extra=((2009, r"Duda's ANS"),), part=PART, said="Chapter eleven. Compression, part two: coding the symbols.")
@@ -38,15 +56,15 @@ class Entropy(WatchScene):
                    rf"{d['rans']:.3f} bits each: \ there, \ whole bits cost under 1\%", font_size=21, color=HEAD
                    ).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "Lempel–Ziv finds the repetition; then the symbols must be written in bits. <bookmark mark='a'/> "
-            "Shannon says a symbol of probability p is worth log of one over p bits, and the average is the "
-            "entropy. <bookmark mark='b'/> Huffman's code from Part 19 gives each symbol a whole number of bits, "
-            "which is within one bit of that. <bookmark mark='c'/> Usually that is fine. But take a source where "
-            "one symbol has probability ninety-five percent: its entropy is under three tenths of a bit per symbol, "
-            "and Huffman still spends a whole bit on every symbol, more than three times too much. <bookmark "
-            "mark='d'/> The last column, rANS, gets to within a fraction of a percent of the entropy, at every "
-            "skew. <bookmark mark='e'/> On the bytes of Moby-Dick, where no symbol dominates, Huffman's whole bits "
-            "cost less than one percent."
+            
+            "The repetition is gone. Now each symbol has to be written in bits. <bookmark mark='a'/> Shannon says "
+            "that a symbol with probability p is worth log of one over p bits. The average is the entropy. "
+            "<bookmark mark='b'/> Huffman's code gives every symbol a whole number of bits, so it can be off by "
+            "up to one. <bookmark mark='c'/> Usually that's fine. But say one symbol comes ninety-five percent of "
+            "the time. It's worth less than a tenth of a bit, and the average is under three tenths. Huffman "
+            "still spends a whole bit, more than three times too much. <bookmark mark='d'/> The last column, "
+            "called rANS, gets within a fraction of a percent every time. <bookmark mark='e'/> In Moby-Dick no "
+            "letter is that common, and Huffman loses less than one percent."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -122,7 +140,14 @@ class Entropy(WatchScene):
             label('zstd \\ (Collet, \\ 2016): \\ LZ77 + Huffman + ANS \\\\ used in the Linux kernel and Meta infrastructure', font_size=20, color=DATA),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "The model determines which events the coder can predict. <bookmark mark='a'/> For these Moby-Dick bytes, empirical entropy falls from about four point four bits with no context, to three point five with one previous byte, and two point eight with two. <bookmark mark='b'/> Better prediction can reduce payload cost. <bookmark mark='c'/> PPM, context mixing and language models supply richer predictions. Comparing complete compressors also requires their model descriptions, framing and computation; this part runs no language-model compression benchmark. <bookmark mark='d'/> zstd combines LZ parsing with Huffman and ANS coding, tuned for practical speed and compression tradeoffs."
+            
+            "How well you can pack depends on how well you can guess. <bookmark mark='a'/> In Moby-Dick, a letter "
+            "on its own costs about four point four bits. Knowing the letter before, it's three point five. "
+            "Knowing two, two point eight. <bookmark mark='b'/> A better guess means fewer bits. <bookmark "
+            "mark='c'/> Language models guess better still, and some of the best packers use ideas like theirs. "
+            "But then the model has to be counted too, and it takes time to run. We haven't tested one here. "
+            "<bookmark mark='d'/> zstd finds the copies first, then uses Huffman and ANS. It's built to be fast, "
+            "and it's used in Linux."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cap))
             vo.wait_until("a")

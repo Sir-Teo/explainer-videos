@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load)
 
@@ -11,11 +12,27 @@ from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, g
 class Flp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.valency()
         self.explored()
         self.proof()
         self.around()
         self.benor()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three friends vote by post: the sea, or the mountains? <bookmark mark='a'/> You've sent off your "
+            "vote, and one of the others has come. It's one each. <bookmark mark='b'/> The third is late. Decide "
+            "without it, and a friend who did get it may decide the other way. <bookmark mark='c'/> Wait, and it "
+            "may never come. Surely some clever rule gets you out of this?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'sea', '#5AC8FA', 130), B.say_(r'or', '#9AA4B2', 80), B.say_(r'mountains?', '#4CD98A', 130), buff=0.6), r"three friends, three letters"),
+                B.Panel(B.row(B.pic('envelope', 1.9), B.say_(r'1 : 1', '#FFD166', 170), B.pic('envelope', 1.9), buff=0.9), r"one vote each so far"),
+                B.Panel(picture("p1 vs p1"), r"decide now, and disagree?"),
+                B.Panel(picture("hourglass > envelope > ?"), r"or wait for ever?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"FLP", r"Why can't asynchronous machines guarantee agreement?", lit=(1983, 1985), extra=((1983, r"Ben-Or: \ randomized consensus"),
@@ -46,13 +63,14 @@ class Flp(WatchScene):
                  label(r"0-valent", font_size=18, color=DATA).next_to(l, LEFT, buff=0.15),
                  label(r"1-valent", font_size=18, color=YES).next_to(r, RIGHT, buff=0.15))
         with self.voiceover(
-            "The proof of Fischer, Lynch and Paterson rests on one idea. <bookmark mark='a'/> A configuration is "
-            "a snapshot of everything: every process's state and every message in flight. "
-            "<bookmark mark='b'/> Call it zero-valent if every way the run can continue ends in the decision zero, "
-            "one-valent if every way ends in one, and bivalent if both outcomes are still possible. "
-            "<bookmark mark='c'/> A correct protocol must, at some step, pass from bivalent to univalent: that step "
-            "is where the decision is really made. The theorem shows that an adversary who controls only the order "
-            "of message delivery, and may crash one process, can always avoid that step."
+            
+            "The proof rests on one idea. <bookmark mark='a'/> Freeze everything at one moment: what every "
+            "process knows, and every message still on its way. That's called a configuration. <bookmark "
+            "mark='b'/> From there, perhaps every possible future ends in zero. Or every future ends in one. Or "
+            "both are still possible, and then the configuration is called bivalent: still undecided. <bookmark "
+            "mark='c'/> A protocol that works must at some step go from undecided to decided. The theorem "
+            "imagines an opponent who controls only the order in which messages arrive, and may crash one "
+            "process. It shows that this opponent can always dodge that step."
         ) as vo:
             self.play(FadeIn(head), FadeIn(defs[0]))
             vo.wait_until("b")
@@ -115,17 +133,17 @@ class Flp(WatchScene):
 
     def proof(self):
         with self.voiceover(
-            "The proof has two lemmas. <bookmark mark='a'/> The first says some starting configuration is "
-            "bivalent. Line up the inputs from all zeros to all ones, changing one process at a time. The first is "
-            "zero-valent and the last one-valent, so somewhere two neighbours differ. They differ only in one "
-            "process's input, and if that process crashes at the very start, no one can tell them apart, so they "
-            "cannot have opposite valencies after all: one of them must be bivalent. We saw three such "
-            "configurations in our table. <bookmark mark='b'/> The second lemma says that from a bivalent "
-            "configuration, whatever message is pending, the adversary can deliver it and still land somewhere "
-            "bivalent. Otherwise there would be a critical step, and a case analysis shows that steps on "
-            "different processes commute, while a step on the same process can be hidden by crashing that process. "
-            "<bookmark mark='c'/> Now start bivalent and keep delivering the oldest message, staying bivalent each "
-            "time. Every message arrives eventually; no one is ever silenced; and no one ever decides."
+            
+            "The proof has two steps. <bookmark mark='a'/> First: some starting point is undecided. Line up the "
+            "inputs, from all zeros to all ones, changing one process at a time. The first must end in zero and "
+            "the last in one, so somewhere two neighbours differ. But they differ in one process's input only. "
+            "Crash that process at the very start, and nobody can tell the two apart. So at least one of them was "
+            "undecided after all. We saw three of those in our table. <bookmark mark='b'/> Second: from an "
+            "undecided point, whichever message is waiting, the opponent can deliver it and still be somewhere "
+            "undecided. If not, there would be one critical step. But steps on different processes can be swapped "
+            "without changing the result, and a step on one process can be hidden by crashing it. <bookmark "
+            "mark='c'/> So start undecided, and keep delivering the oldest message. Every message arrives. Nobody "
+            "is silenced. And nobody ever decides."
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(pix.box("0", DATA, 90, w=1.7, h=1.7), B.arrow().rotate(PI), pix.box("?", HEAD, 90, w=1.7, h=1.7), B.arrow(), pix.box("1", NO, 90, w=1.7, h=1.7), buff=0.5), r"bivalent: either decision is still possible", HEAD),
@@ -178,14 +196,15 @@ class Flp(WatchScene):
                           r"round", 5.2, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.8, -0.3, 0])
         with self.voiceover(
-            "Here is Ben-Or's protocol at work. <bookmark mark='a'/> In each phase every process reports its "
-            "value. If a majority reports the same value, a process proposes it; if more than f processes "
-            "propose the same value, it decides; if it sees any proposal it adopts that value, and otherwise it "
-            "flips a coin. Once enough coins agree, the next phase decides. <bookmark mark='b'/> With five "
-            "processes, two of them crashed, and random delays, we ran it two thousand times. On average it decided "
-            "in four rounds, three quarters of the time within five, and the longest run took twenty-seven. "
-            "<bookmark mark='c'/> It never disagreed. It always terminated, eventually, but no bound on the number "
-            "of rounds holds in every run, exactly as FLP requires."
+            
+            "Here is Ben-Or's protocol at work. <bookmark mark='a'/> In each phase, every process says which "
+            "value it has. If a majority say the same one, that value is proposed. If more than f processes "
+            "propose it, it's decided. If you see even one proposal, you switch to it. And if you see none, you "
+            "toss a coin. Once enough coins happen to agree, the next phase decides. <bookmark mark='b'/> We ran "
+            "it two thousand times, with five processes, two of them crashed, and random delays. On average it "
+            "took four rounds. Three quarters of the runs were done within five, and the longest took "
+            "twenty-seven. <bookmark mark='c'/> It never disagreed, and it always finished. But nobody can name a "
+            "number of rounds that is always enough, exactly as FLP says."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")

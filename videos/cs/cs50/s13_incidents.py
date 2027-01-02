@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono
 
@@ -16,10 +18,26 @@ def role(title, body, col, w=3.6, h=1.3):
 class Incidents(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.timeline()
         self.blameless()
         self.cheese()
         self.cook()
+
+    def way_in(self):
+        with self.voiceover(
+            "A pan of oil catches fire on the stove. Nobody asks whose idea it was to make chips. <bookmark "
+            "mark='a'/> You turn off the heat, and put the lid on. <bookmark mark='b'/> The questions come later. "
+            "Why was the lid in another room? Why didn't the alarm go off? <bookmark mark='c'/> And if you start "
+            "by shouting at the cook, then next time nobody will tell you."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("flame"), r"first, put it out"),
+                B.Panel(picture("hand > !flame"), r"heat off, lid on"),
+                B.Panel(picture("p2 + ?"), r"then ask how it could happen"),
+                B.Panel(picture("megaphone > mask"), r"shout, and people hide things"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Incidents and post-mortems", r"When it breaks, \ who does what, \ and what do we "

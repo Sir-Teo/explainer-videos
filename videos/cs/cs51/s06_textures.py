@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, image, load
 
@@ -33,11 +35,28 @@ def lod_colours(lod: np.ndarray, top: float) -> np.ndarray:
 class Textures(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.alias()
         self.floor()
         self.pyramid()
         self.level()
         self.msaa()
+
+    def way_in(self):
+        with self.voiceover(
+            "In old films, the wheels of a racing wagon often turn slowly backwards. <bookmark mark='a'/> The "
+            "wheel is fine. The camera looks only twenty-four times a second. <bookmark mark='b'/> Between two "
+            "looks, each spoke has almost reached the place of the one before it. So it seems to have crept back. "
+            "<bookmark mark='c'/> Look too rarely, and you don't just miss things. You see things that aren't "
+            "there."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("film_roll > repeat"), r"wheels that turn backwards"),
+                B.Panel(B.row(B.pic('eye', 2.6), B.say_(r'24', '#FFD166', 150), buff=1.0), r"24 looks a second"),
+                B.Panel(picture("repeat > ?"), r"almost one spoke further"),
+                B.Panel(picture("eye > wave"), r"seeing what isn't there"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Textures and sampling", r"How do you draw a pattern finer than a pixel?", lit=(1974, 1983), extra=((1974, r"Catmull: \ texture mapping"),
@@ -249,14 +268,15 @@ class Textures(WatchScene):
         fwd = wrapped_label(r"a GPU gets the derivatives by differencing neighbouring pixels: \ the next chapter",
                             6.0, font_size=19, color=KERN).to_edge(DOWN, buff=0.4).set_x(-3.2)
         with self.voiceover(
-            "Which level should a pixel read? The one whose texels match the pixel's footprint. <bookmark mark='a'/> "
-            "Step one pixel right, or one down, and measure how far the texture coordinates move, in texels; call "
-            "the larger rho. <bookmark mark='b'/> If a step crosses four texels, then two levels down a texel is four "
-            "times wider: the level is the logarithm, base two, of rho. <bookmark mark='c'/> Lambda is rarely whole, "
-            "so trilinear filtering reads the two nearest levels, four texels each, and blends them: the eight "
-            "reads. <bookmark mark='d'/> Here is the level our renderer chose at each pixel: zero near the camera, "
-            "rising to seven, the single grey texel, at the horizon. <bookmark mark='e'/> On real hardware the "
-            "derivatives come from neighbouring pixels, as the next chapter shows."
+            
+            "Which level should a pixel read? The one whose texels are about as big as the pixel. <bookmark "
+            "mark='a'/> Step one pixel right, or one down, and see how far you've moved across the texture, in "
+            "texels. Call the larger one rho. <bookmark mark='b'/> If a step crosses four texels, go two levels "
+            "down, where a texel is four times wider. So the level is the logarithm, base two, of rho. <bookmark "
+            "mark='c'/> It's rarely a whole number, so read the two nearest levels, four texels each, and blend. "
+            "Those are the eight reads. <bookmark mark='d'/> Here's the level our renderer chose: zero near the "
+            "camera, rising to seven, one grey texel, at the horizon. <bookmark mark='e'/> A real chip measures "
+            "the step by looking at the pixels next door."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -327,14 +347,15 @@ class Textures(WatchScene):
                           font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Mipmaps fix the inside of a triangle, but edges alias too, into staircases. <bookmark mark='a'/> The "
-            "brute-force cure is supersampling: sixteen samples per pixel, each shaded, then averaged, for sixteen "
-            "times the cost. <bookmark mark='b'/> Multisample antialiasing, MSAA, sees that a staircase is a "
-            "coverage problem. It tests coverage and depth at four points per pixel, <bookmark mark='c'/> but runs "
-            "the shader once per pixel per triangle and copies the colour to the covered samples. "
-            "<bookmark mark='d'/> Averaging the samples softens the edge. <bookmark mark='e'/> Inside a triangle all "
-            "four samples agree, so textures still need mipmaps. <bookmark mark='f'/> On our floor, sixteen samples "
-            "beat the mipmap only slightly, for sixteen times the work. Good sampling is cheaper than more sampling."
+            
+            "That fixes the inside of a triangle. Its edges still turn into staircases. <bookmark mark='a'/> You "
+            "could take sixteen samples in each pixel, colour every one, and average. That's sixteen times the "
+            "work. <bookmark mark='b'/> But a staircase is only about what's covered. So multisampling, or MSAA, "
+            "tests four points in each pixel for that, <bookmark mark='c'/> and works out the colour just once, "
+            "for every sample the triangle covers. <bookmark mark='d'/> The average softens the edge. <bookmark "
+            "mark='e'/> Inside a triangle all four samples agree, so textures still need their mipmaps. <bookmark "
+            "mark='f'/> On our floor, sixteen samples beat the mipmap only slightly, for sixteen times the work. "
+            "Good sampling is cheaper than more sampling."
         ) as vo:
             self.play(FadeIn(head), FadeIn(pix), FadeIn(tri), Create(edge), FadeIn(ill))
             vo.wait_until("a")

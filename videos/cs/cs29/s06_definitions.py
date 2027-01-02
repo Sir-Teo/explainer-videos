@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (CTRL, DATA, HEAD, NO, PART, YES, flow_box)
 
@@ -7,9 +9,26 @@ from videos.cs.cs29.common import (CTRL, DATA, HEAD, NO, PART, YES, flow_box)
 class Definitions(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bounded()
         self.game()
         self.reductions()
+
+    def way_in(self):
+        with self.voiceover(
+            "A man sells you a lock. Nobody has ever opened it, he says. <bookmark mark='a'/> Fine, but who "
+            "tried? For how long? And did they have to open it, or was it enough to feel one pin move? <bookmark "
+            "mark='b'/> So you make him an offer. Anyone can have the lock for as long as they like, and practise "
+            "on a hundred others just like it. If they can learn anything at all about what's inside, you get "
+            "your money back. <bookmark mark='c'/> Now a promise means something."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("person + lock"), r"nobody has ever opened it"),
+                B.Panel(picture("lock + hourglass + ?"), r"who tried, and for how long?"),
+                B.Panel(picture("lock*6"), r"practise as much as you like"),
+                B.Panel(picture("clipboard > seal"), r"a promise you can test"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"What secure means", r"What can we promise if keys are short?", lit=(1883, 1982), extra=((1883, r"Kerckhoffs's principles"), (1982, r"Goldwasser--Micali: \ semantic "
@@ -41,16 +60,16 @@ class Definitions(WatchScene):
                   r"burns out", font_size=21, color=YES),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Shannon's theorem is final: with keys shorter than messages, a ciphertext always leaks something to an "
-            "attacker with unlimited time. So modern cryptography limits the attacker. <bookmark mark='a'/> First, "
-            "a rule from Auguste Kerckhoffs in 1883: assume the enemy knows how your system works. Only the key is "
-            "secret, because algorithms leak, get published, get stolen. <bookmark mark='b'/> Second, the attacker "
-            "is an efficient algorithm: one that may flip coins, and runs in time polynomial in the key length. "
-            "<bookmark mark='c'/> Third, its advantage over blind guessing must be negligible: smaller than one over "
-            "any polynomial, like two to the minus n. <bookmark mark='d'/> In concrete numbers: trying every key of "
-            "DES took a special machine fifty-six hours in 1998. Every Bitcoin miner together computes about two to "
-            "the ninety-four hashes a year. Two to the hundred and twenty-eight is seventeen billion times more. "
-            "That is the margin AES is built to."
+            
+            "Shannon leaves no way round: a short key always tells an attacker something, if they have for ever. "
+            "So let's say they don't. <bookmark mark='a'/> First, a rule from Auguste Kerckhoffs, in 1883. Assume "
+            "the enemy knows exactly how your system works. Designs get published, leaked and stolen. Only the "
+            "key is secret. <bookmark mark='b'/> Second, the attacker is a fast algorithm. It may toss coins, but "
+            "it can't run for ever. <bookmark mark='c'/> Third, it may do better than guessing, but only by a "
+            "hair, so small that you can forget about it. <bookmark mark='d'/> What does that mean in numbers? In "
+            "1998 a special machine tried every key of an old cipher, DES, in fifty-six hours. All the Bitcoin "
+            "miners in the world do about two to the ninety-four sums a year. Trying every AES key would take "
+            "seventeen billion times more."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             vo.wait_until("b")
@@ -92,19 +111,18 @@ class Definitions(WatchScene):
                   r"correct nonce management", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "What should the attacker be unable to do? Shafi Goldwasser and Silvio Micali answered in 1982 with a "
-            "game. <bookmark mark='a'/> A challenger holds a secret key. The adversary may ask for the encryption of "
-            "any messages it likes: chosen plaintexts. <bookmark mark='b'/> Then it hands over two messages of its "
-            "choice. The challenger secretly flips a coin and returns the encryption of one of them. <bookmark "
-            "mark='c'/> The adversary may ask more questions, and finally guesses which one it got. <bookmark "
-            "mark='d'/> The scheme is secure if no efficient adversary guesses right noticeably more than half the "
-            "time. If you cannot even tell which of two messages you chose was encrypted, you learn nothing useful "
-            "about any message: Goldwasser and Micali proved this equivalent to semantic security, and it won them "
-            "the Turing Award. <bookmark mark='e'/> One consequence is immediate. If encryption is deterministic, "
-            "the adversary simply asks for the encryption of m-zero in advance and compares. Secure encryption must "
-            "use fresh randomness in this stateless game. A stateful scheme can instead manage unique nonces, "
-            "with a security definition that enforces the nonce rules. CBC needs unpredictable IVs; CTR needs "
-            "nonrepeating counters under each key."
+            
+            "Here's that offer to lock-pickers, as a game. Shafi Goldwasser and Silvio Micali wrote it down in "
+            "1982. <bookmark mark='a'/> One side holds the key. The attacker may ask it to encrypt anything, as "
+            "often as they like. <bookmark mark='b'/> Then the attacker hands over two messages. The other side "
+            "tosses a coin, and encrypts one of them. <bookmark mark='c'/> After more questions, the attacker has "
+            "to say which. <bookmark mark='d'/> If nobody fast can beat a coin toss by any real margin, the "
+            "scheme is secure. You can't even tell apart two messages you chose yourself, so you've learned "
+            "nothing useful. That work helped win them the Turing Award. <bookmark mark='e'/> And one thing "
+            "follows at once. If the same message always looks the same, the attacker asks for both beforehand "
+            "and compares. So you have to add something new every time: fresh randomness, or a number you never "
+            "use twice. Different schemes have different rules for it, and breaking those rules is how things go "
+            "wrong."
         ) as vo:
             self.play(FadeIn(head), FadeIn(L), FadeIn(R), Create(vl), Create(vr))
             vo.wait_until("a")
@@ -149,15 +167,14 @@ class Definitions(WatchScene):
                   color=WHITE),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "How do you prove a scheme wins this game? Not directly: nobody knows how. Instead, by reduction, the "
-            "method of Part 26. <bookmark mark='a'/> Suppose some adversary A breaks the scheme. Build a new "
-            "algorithm B that attacks a simpler primitive, say a pseudorandom generator, by running A inside it, "
-            "simulating the scheme for A with the primitive it was handed. <bookmark mark='b'/> If A wins with some "
-            "advantage, B wins with nearly as much. <bookmark mark='c'/> So if the primitive is secure, the scheme "
-            "is. <bookmark mark='d'/> Why not prove the primitive secure too? Because a proof that any efficient "
-            "algorithm fails against it would separate P from NP. <bookmark mark='e'/> So cryptography is a tower: "
-            "schemes reduced to primitives, primitives reduced to a few hard problems, and the hard problems attacked "
-            "by everyone, for decades. The next two chapters build the primitives."
+            
+            "How do you prove that a scheme wins? Nobody can do it directly. So we make a bargain. <bookmark "
+            "mark='a'/> Suppose somebody, call them A, can break the scheme. Then build a second attacker, B, "
+            "that goes after one small part of it, and uses A as a tool. <bookmark mark='b'/> If A succeeds, B "
+            "nearly always does too. <bookmark mark='c'/> So as long as that small part holds, the whole scheme "
+            "holds. <bookmark mark='d'/> Why not prove the small part as well? Because that would settle P versus "
+            "NP. <bookmark mark='e'/> So it's a tower. Big schemes stand on small parts, and those stand on a few "
+            "hard problems that everyone has been attacking for decades. Let's build the small parts."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -23,11 +23,13 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Error-Correcting Codes", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. The noisy channel and the repetition code. Hamming distance, and Hamming's "
-            "code, whose syndrome names the bad bit. The bounds on how good any code can be, and the perfect Golay "
-            "code, enumerated. The field of bytes, Reed-Solomon codes decoded by Berlekamp and Welch, and our own QR "
-            "code, scratched three ways. CRCs from Part 5's shift registers. Shannon's theorem, watched in random "
-            "codes. And the codes that reach his limit: Viterbi's trellis, an LDPC waterfall, and polarization."
+            
+            "Here's what we built. We started by shouting everything three times. Hamming distance showed why "
+            "words should stand far apart, and Hamming's code names the bad bit. The bounds say how good any code "
+            "can be. The field of bytes gave us curves that heal themselves, and our own QR code survived two "
+            "scratches out of three. Checksums notice what they can't repair. Shannon's theorem says how fast you "
+            "can go through noise. And Viterbi's trellis, the crossword and the umbrella trick showed how people "
+            "finally got there."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -57,10 +59,11 @@ class Outro(WatchScene):
             (r"quantum error correction and the surface code", [53]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 29 builds AES, whose S-box is inversion in the field of bytes. Part 30's "
-            "secret sharing splits a key with exactly a Reed-Solomon code. Part 34 puts RAID and checksums into "
-            "file systems, Part 36 puts a CRC on every Ethernet frame, and Part 45 computes how long erasure-coded "
-            "cloud storage survives. And Part 53 needs codes to make quantum computers work at all."
+            
+            "You'll meet these again. The field of bytes sits at the heart of the cipher in Part 29. In Part 30 a "
+            "curve splits a secret among friends. Parts 34 and 36 put checksums into file systems and networks, "
+            "and Part 45 works out how long your data really lasts in the cloud. And in Part 53, quantum "
+            "computers can't do without any of this."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -76,11 +79,12 @@ class Outro(WatchScene):
             (r"never roll your own", r"use a tested library: \ the field arithmetic is easy to get subtly wrong"),
         ])
         with self.voiceover(
-            "In practice. Detect errors everywhere, with a CRC or checksum, and retry when it fails. Correct them "
-            "where retrying is impossible or too slow: memory, deep space, broadcast. Prefer erasures: if you know "
-            "what is missing, a code repairs twice as much. Choose replication when repairs must be fast, and "
-            "erasure codes when storage costs dominate. And use a tested library: the arithmetic is easy to get "
-            "subtly wrong, which is why we checked ours against zlib and a QR library."
+            
+            "If you build things, here's the short version. Check for damage everywhere, and ask again when you "
+            "find it. Repair it on the spot only where you can't ask again: in memory, from space, in a "
+            "broadcast. Find out what's missing if you can, because known gaps cost half as much. Keep copies if "
+            "repairs must be quick, and use a code if space is what costs you. And use a library that's been "
+            "tested. These sums are easy to get slightly wrong, which is why we checked ours against two of them."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -113,10 +117,11 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            "Next time: secrets. Codes in this part fought random noise. <bookmark mark='a'/> Part 29 faces an adversary. <bookmark mark='b'/> From frequency "
-            "analysis and the Enigma <bookmark mark='c'/> to Shannon's perfect secrecy, <bookmark mark='d'/> and then AES, built from scratch on the same "
-            "field of bytes, with the modes, hashes and message authentication codes that make it safe to use. Part "
-            "29, Secrets."
+            
+            "Next time, secrets. So far the noise was blind. <bookmark mark='a'/> Now somebody is trying to fool "
+            "you. <bookmark mark='b'/> We'll go from counting letters, and the Enigma, <bookmark mark='c'/> to a "
+            "cipher that provably gives nothing away. <bookmark mark='d'/> Then we build AES, the one that "
+            "protects your messages, on the same field of bytes."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.bits("10110", size=100), B.pic("stream", 1.9), buff=0.8), r"so far: codes against random noise", HEAD),

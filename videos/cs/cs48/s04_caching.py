@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs48.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, module_box, tag_box, trace
 
@@ -13,10 +15,27 @@ def pct(x: float, d: int = 0) -> str:
 class Caching(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.patterns()
         self.evict()
         self.che()
         self.curve()
+
+    def way_in(self):
+        with self.voiceover(
+            "The salt lives next to the cooker. The fondue set lives in the attic. <bookmark mark='a'/> The "
+            "worktop is small, and whatever stands there is quick to reach. <bookmark mark='b'/> Then someone "
+            "gives you a toaster, and something has to go. The thing you've used least? The thing you haven't "
+            "touched for longest? <bookmark mark='c'/> Choose badly, and you'll be climbing to the attic for "
+            "salt."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("salt > hand"), r"close, because you need it often"),
+                B.Panel(picture("shelf"), r"quick to reach, but small"),
+                B.Panel(picture("? > shelf"), r"something new: what has to go?"),
+                B.Panel(B.row(B.pic('steps', 2.8), B.arrow(), B.pic('salt', 2.2), buff=0.7), r"the attic, for salt"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Caching: \ where, \ and what to keep", r"Which few answers deserve the fast memory?", lit=(1966, 2017), extra=((1966, r"Belady: \ the optimal replacement"),
@@ -62,14 +81,15 @@ class Caching(WatchScene):
                     dashed=True)
         grid = VGroup(aside, through_r, through_w, back)
         with self.voiceover(
-            "There are four common ways to connect a cache to the data behind it. <bookmark mark='a'/> In "
-            "cache-aside, the commonest, the application asks the cache, and on a miss reads the database and "
-            "fills the cache itself; on a write it updates the database and deletes the cached copy. "
-            "<bookmark mark='b'/> In read-through, the cache does the loading itself. <bookmark mark='c'/> "
-            "Write-through sends each write through the cache to the database "
-            "before acknowledging it: never stale, but every write is slower. <bookmark mark='d'/> Write-back "
-            "acknowledges at once and writes the database later, as Part 9's processor caches do: fast, but what "
-            "it has not yet written is lost if it fails."
+            
+            "There are four common ways to join a cache to the data behind it. <bookmark mark='a'/> In the "
+            "commonest, cache-aside, the application asks the cache, and if it's not there, reads the database "
+            "and fills the cache itself. On a write, it updates the database and deletes the cached copy. "
+            "<bookmark mark='b'/> In read-through, the cache does the fetching. <bookmark mark='c'/> In "
+            "write-through, each write passes through the cache to the database before anyone says done. It's "
+            "never out of date, but every write is slower. <bookmark mark='d'/> In write-back, the cache says "
+            "done at once, and writes to the database later. That's fast, but if it fails, what it hadn't written "
+            "is lost."
         ) as vo:
             self.play(FadeIn(head))
             for mk, g in zip("abcd", grid):
@@ -127,14 +147,16 @@ class Caching(WatchScene):
                              rf"{pct(s['tinylfu'], 1)}\%; \ the scan's own misses explain nearly all of both drops "
                              r"\ (computed)", 12.4, font_size=18, color=GREY_B).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "When the cache is full, something must go. <bookmark mark='a'/> LRU evicts the entry used least "
-            "recently. It adapts quickly, but one pass over cold data flushes it. <bookmark mark='b'/> LFU evicts "
-            "the entry used least often: good for steady popularity, slow to forget yesterday's favourites. "
-            "<bookmark mark='c'/> W-TinyLFU, by Einziger, Friedman and Manes, combines them. New entries land in a "
-            "small LRU window; one leaving it enters the main cache only if it has been used more than the main "
-            "cache's victim, as counted by Part 20's Count-Min sketch, halved now and then so that it forgets. "
-            "<bookmark mark='d'/> When we ran a one-off scan of cold keys, LRU's hot entries came straight back: "
-            "nearly all the damage was the scan's own misses."
+            
+            
+            "When the cache is full, something must go. <bookmark mark='a'/> LRU throws out whatever was used "
+            "longest ago. It adapts quickly, but one pass over things nobody wants again flushes it. <bookmark "
+            "mark='b'/> LFU throws out whatever is used least often. It's slow to forget yesterday's favourites. "
+            "<bookmark mark='c'/> W-TinyLFU combines them. A newcomer waits in a small LRU window. It gets into "
+            "the main cache only if it's been used more often than the entry it would push out. The counts are "
+            "kept in a small sketch, and halved now and then, so that it forgets. <bookmark mark='d'/> We ran a "
+            "one-off scan of cold keys, and LRU's favourites came straight back. Nearly all the damage was the "
+            "scan's own misses."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ill))
             vo.wait_until("a")
@@ -204,13 +226,14 @@ class Caching(WatchScene):
                              rf"{pct(r1k['che'], 1)}\% \ (computed)", 12.4, font_size=20, color=YES).to_edge(
             DOWN, buff=0.4)
         with self.voiceover(
-            "How large must a cache be? In 2002 Che, Tung and Wang gave LRU a formula. <bookmark mark='a'/> An LRU "
-            "cache of C entries holds exactly the items of the most recent stretch of requests in which C "
-            "different items appear. Call its length T, and assume that it hardly varies: that is the "
-            "approximation. <bookmark mark='b'/> If item i is a fraction p i of requests, it was missed by all T "
-            "with probability one minus p i to the T, about e to the minus p i T. <bookmark mark='c'/> The cache "
-            "holds C items, so the chances of being cached add up to C, which fixes T. <bookmark mark='d'/> A "
-            "request hits when its item is cached, so the hit rate is the sum of p i times that chance."
+            
+            "How large must a cache be? In 2002 Che, Tung and Wang found a formula for LRU. <bookmark mark='a'/> "
+            "A cache with room for C things holds exactly the last C different things anyone asked for. Call the "
+            "stretch of requests they came in T. It hardly varies, so treat it as fixed. That's the "
+            "approximation. <bookmark mark='b'/> If something is a fraction p of requests, the chance that all T "
+            "missed it is one minus p to the T, about e to the minus p T. <bookmark mark='c'/> The cache holds C "
+            "things, so the chances of being cached must add up to C, and that fixes T. <bookmark mark='d'/> A "
+            "request hits when its item is there. So the hit rate is the sum of p times that chance."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tl), LaggedStart(*[FadeIn(b) for b in boxes], lag_ratio=0.05))
             vo.wait_until("a")

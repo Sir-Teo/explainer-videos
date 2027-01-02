@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -11,10 +12,27 @@ from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.learned()
         self.predictions()
         self.gap()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "Look up the word tiger in a paper dictionary. You don't open it in the middle. You open it near the "
+            "end. <bookmark mark='a'/> Nobody gave you that rule. You've seen so many words that you can guess "
+            "where one will be. <bookmark mark='b'/> And when the guess is a little off, you turn a few pages. "
+            "<bookmark mark='c'/> Could a computer learn to guess like that? And what protects it on the day it "
+            "guesses badly?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4), B.say_(r'tiger', '#FFD166', 120), buff=0.9), r"where do you open it?"),
+                B.Panel(picture("brain"), r"you've learned where words are"),
+                B.Panel(B.row(B.pic('hand', 2.0), B.arrow(), D.book(2.0), buff=0.6), r"a little off? turn a few pages"),
+                B.Panel(picture("robot_head > umbrella"), r"and if the guess is bad?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ learned indexes and predictions", r"Can an algorithm learn its input?", lit=(2018, 2020), extra=((2018, r"Kraska et al.; \ Lykouris--Vassilvitskii"),
@@ -43,16 +61,14 @@ class Frontier(WatchScene):
                   font_size=21, color=YES),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            "A learned index predicts positions from keys. <bookmark mark='a'/> Our keys are the corpus's "
-            "word-start byte offsets; their storage is reported separately. <bookmark mark='b'/> This teaching "
-            'implementation greedily fits lines anchored at segment starts. It evaluates every stored-key error, '
-            "then certifies each query's predicted search bracket and falls back to full binary search if "
-            "needed. Every actual query is independently checked with NumPy searchsorted. <bookmark mark='c'/> "
-            'Kraska and colleagues developed learned-index systems, while the PGM work provides stronger '
-            'indexing constructions; our floating-point anchored fit is not its optimal segmentation algorithm. '
-            "<bookmark mark='d'/> The table counts native segment structs and separator keys, including padding. "
-            'It also records peak requested model storage. Lookup clocks exclude fitting and validation, and a '
-            'smaller model can still incur segment-search and fallback costs.'
+            
+            "Here is a guessing index at work. <bookmark mark='a'/> The keys are the places where words begin in "
+            "our novels, all in order. <bookmark mark='b'/> The program lays straight lines along them. Each line "
+            "says roughly where a key should be, and we know how wrong it can be, so we search only that small "
+            "stretch. If the guess still fails, it falls back on ordinary search. <bookmark mark='c'/> Tim Kraska "
+            "and colleagues proposed this in 2018, and the PGM index of 2020 does it better than our small "
+            "version. <bookmark mark='d'/> The guide is tiny compared with the keys, and the table shows both "
+            "sizes and speeds. But small isn't always fast: you still have to find the right line."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -87,17 +103,15 @@ class Frontier(WatchScene):
                   r"online problems", font_size=21, color=LAM),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            "Predictions can also guide an online decision. <bookmark mark='a'/> In discrete ski rental, buying "
-            'costs B and each rental day costs one. If the forecast is at least B, buy at the start of day '
-            'ceiling lambda B; otherwise use day ceiling B over lambda. Lambda lies above zero and at most one. '
-            "<bookmark mark='b'/> The literature's one plus lambda consistency and one plus one over lambda "
-            'robustness are upper bounds. Our table gives the tighter exact discrete worst case, attained at one '
-            "of the two buy-day witnesses. <bookmark mark='c'/> With B ten and lambda one tenth, a short "
-            'forecast and a hundred-day season cost a hundred and nine against optimum ten: ratio ten point '
-            'nine. Synthetic Gaussian forecast experiments provide means, not worst-case proofs or trained-model '
-            "performance. <bookmark mark='d'/> This deterministic policy illustrates the tradeoff studied by "
-            'Purohit, Svitkina and Kumar. A forecast can help, while the guarantee must cover forecasts that are '
-            'completely wrong.'
+            
+            "Guesses can guide decisions too. You start skiing. Rent each day, or buy? <bookmark mark='a'/> "
+            "Buying costs as much as B days of renting. If the forecast promises a long season, buy early. If it "
+            "says short, buy late. A dial called lambda says how much you trust it. <bookmark mark='b'/> Trust it "
+            "more, and you do better when it's right, and worse when it's wrong. Both are limited, and the table "
+            "shows the exact worst case. <bookmark mark='c'/> Say buying costs ten, and you trust the forecast "
+            "almost completely. It says short, and the season lasts a hundred days. You pay a hundred and nine, "
+            "when ten would have done. <bookmark mark='d'/> So a guarantee has to cover the day the forecast is "
+            "completely wrong."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -114,17 +128,14 @@ class Frontier(WatchScene):
 
     def gap(self):
         with self.voiceover(
-            "Cost models describe selected resources. <bookmark mark='a'/> Our four searches share a lower-bound "
-            'specification while performing different scalar comparisons, vector work and memory accesses. '
-            "<bookmark mark='b'/> The word-RAM model counts bounded-width operations under its assumptions, not "
-            "elapsed host nanoseconds. <bookmark mark='c'/> External-memory analysis instead counts transfers "
-            "between memory levels with a specified block size and capacity. <bookmark mark='d'/> In an "
-            'ideal-cache model, suitable cache-oblivious search layouts can achieve logarithmic-in-block-base '
-            "transfer bounds without encoding the block size. Optimality requires the model's cache, block and "
-            "problem assumptions; it is not a blanket statement about every real cache. <bookmark mark='e'/> "
-            'Prefetching, SIMD, branches and shared-host interference call for additional modeling or controlled '
-            'experiments. The research task is to specify a useful model and test its predictions on held-out '
-            'workloads.'
+            
+            "Why can't theory simply tell us which search is fastest? <bookmark mark='a'/> We had one search, "
+            "written four ways, with the same big O. <bookmark mark='b'/> The usual theory counts operations. It "
+            "doesn't count nanoseconds. <bookmark mark='c'/> Another theory counts trips to slow memory, one "
+            "block at a time. <bookmark mark='d'/> There are even layouts that are good for every block size, "
+            "without being told what it is, as long as memory behaves as the theory assumes. <bookmark mark='e'/> "
+            "But a real machine also fetches ahead, guesses at branches and shares itself with others. What's "
+            "wanted is a theory that looks at a new program, on a new job, and names the winner in advance."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(pix.math(r"O(\log n)", GREY_A, 130), pix.math(r"\neq", NO, 130), B.pic("clock", 2.2), buff=0.8), r"theory counts one thing, the clock another", HEAD),
@@ -153,17 +164,15 @@ class Frontier(WatchScene):
         star = label(r"$\bigstar$ \ the part's research problem takes the third", font_size=22, color=GREY_A
                      ).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            "Here are three concrete research directions. <bookmark mark='a'/> Specify a cost model and evaluate "
-            "whether it ranks unseen implementations and workloads. <bookmark mark='b'/> Dynamic learned indexes "
-            'with worst-case guarantees already exist, including the PGM work. Reproduce an existing baseline '
-            'before asking a narrower question about update patterns, adversarial keys or resource tradeoffs. '
-            "<bookmark mark='c'/> For the segment experiment, separate a finite corpus fit from the "
-            'probabilistic theorem. Under positive independent identically distributed gaps with finite nonzero '
-            'variance, the paper analyzes a fixed-slope mean-exit-time construction in a suitable large-epsilon '
-            "regime. Our anchored greedy fit is a different procedure. <bookmark mark='d'/> First reproduce that "
-            'baseline on generated independent gaps. Then compare real, shuffled and correlated gaps across '
-            'scales and seeds. A slope through a few corpus points is a descriptive statistic, not a new '
-            'asymptotic law or a contradiction of the theorem.'
+            
+            "Here are three things you could work on. <bookmark mark='a'/> Build a model that ranks programs it "
+            "has never seen, and test it. <bookmark mark='b'/> Learned indexes that can be updated, with a "
+            "guarantee, already exist. So rebuild one first, and then ask where it struggles. <bookmark "
+            "mark='c'/> There's a theorem about how many lines a learned index needs, when the gaps between keys "
+            "are random and independent. Words in a novel aren't random like that, and our program isn't the one "
+            "in the theorem. <bookmark mark='d'/> So start where the theorem holds, and see its numbers appear. "
+            "Then try real gaps, shuffled gaps and linked ones. A few points on our chart are a description, and "
+            "not yet a law."
         ) as vo:
             self.play(FadeIn(head))
             for mk, q in zip("abc", qs):

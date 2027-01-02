@@ -23,6 +23,345 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Nobody tests a new bridge by driving heavier and heavier lorries over it until it falls.":
+        "没人会用越来越重的卡车去压一座新桥，直到它塌掉，这样来检验它。<bookmark mark='a'/>工程师先算出它能承受多少，然后才动手造。<bookmark mark='b'/>对程序，我们大多是先让卡车开过去，哪里坏了再修。<bookmark mark='c'/>做游戏，这没关系。可如今程序在开飞机、管钱。谁已经先算清楚了，还有谁也可以这样做？",
+    # ------------------------------------------------------------------ the opening
+    "You have a long column of numbers to add, and nobody knows the answer. So you give it to two friends.":
+        "你有一长列数字要加，可没人能告诉你正确答案。于是你分别交给两个朋友。<bookmark mark='a'/>他们带回同样的总数，你就信了。<bookmark mark='b'/>如果总数不同，至少有一个人错了。你不知道答案，却发现了错误。<bookmark mark='c'/>如果你要检查的是一台翻译程序的机器，这就很管用。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody has read through your essay and found no mistakes. Is that good news? It depends on the reader.":
+        "有人把你的作文看了一遍，没发现错误。这是好消息吗？要看是谁看的。<bookmark mark='a'/>有个妙招。故意放进十个错误，请他再看一遍。<bookmark mark='b'/>他找出了三个。<bookmark mark='c'/>一个通过的测试，就像有人说：我看挺好。怎样才能知道它当时醒着没有？",
+    # ------------------------------------------------------------------ the opening
+    "Four friends want to go to the cinema, but only if everybody comes. Three have said yes. The fourth hasn't answered.":
+        "四个朋友想去看电影，但要所有人都去才去。三个说好。第四个还没回。<bookmark mark='a'/>时间不早了，有人说：唉，会来的，我先把票买了。<bookmark mark='b'/>然后消息来了：抱歉，我去不了。<bookmark mark='c'/>规矩本来清清楚楚。那么到底哪里错了，错在哪一步？在计算机那里，这个问题可能关系到钱。",
+    # ------------------------------------------------------------------ the opening
+    "Your letter is going to Japan. One friend puts it into English, another turns the English into Korean, and a third turns that into Japanese.":
+        "你的信要寄到日本。一位朋友把它译成英文，另一位把英文译成韩文，第三位再译成日文。<bookmark mark='a'/>最后出来的，你一个字也看不懂。<bookmark mark='b'/>可假如每个人都能证明自己什么也没改变，你就能信任整条链。<bookmark mark='c'/>你运行的每个程序，都是这样一步步翻译过来的。是谁保证的？",
+    # ------------------------------------------------------------------ the opening
+    "A parcel office takes in thousands of parcels a day, from anybody. Strangers, cheats, people in a hurry.":
+        "一个包裹站每天收几千个包裹，谁都可以送来。陌生人，骗子，赶时间的人。<bookmark mark='a'/>但只有一个人掌管印章，而且盖章之前什么都要检查。<bookmark mark='b'/>所以你不用信任所有那些陌生人。看到印章就够了。<bookmark mark='c'/>你只要盯紧一张桌子。能不能为数学也造这样一张桌子？",
+    # ------------------------------------------------------------------ the opening
+    "Three metres plus four kilograms makes seven what?":
+        "三米加四公斤，等于七个什么？<bookmark mark='a'/>老师当场就划掉了。甚至不用看数字。<bookmark mark='b'/>单位错了，答案就一定没有意义。<bookmark mark='c'/>这种检查非常便宜，却能抓住很多错误。要是程序的每一行在运行之前都这样检查一遍呢？",
+    # ------------------------------------------------------------------ the opening
+    "You're at the till with ten euros. Is it enough?":
+        "你站在收银台前，手里有十欧元。够吗？<bookmark mark='a'/>面包绝不超过三块。奶酪不到五块。苹果顶多两块。<bookmark mark='b'/>所以不管真实价格是多少，总共不超过十块。<bookmark mark='c'/>估得太小心，也许会白担心一场，但绝不会钱不够。计算机能不能这样检查一个程序？",
+    # ------------------------------------------------------------------ the opening
+    "Write down every even number below a million. You'd fill a fat book, and most of a month.":
+        "把一百万以下的偶数全写出来。你会写满厚厚一本书，花掉大半个月。<bookmark mark='a'/>或者你可以写：一百万以下的偶数。一句话，一个数也没漏。<bookmark mark='b'/>清单会随着上面的东西一起变长。描述却不一定。<bookmark mark='c'/>那么，当东西多得列不完时，我们能不能只跟描述打交道？",
+    # ------------------------------------------------------------------ the opening
+    "A farmer must ferry a fox, a goose and some corn across a river, one at a time. Left alone, fox eats goose, or goose eats corn.":
+        "农夫要把一只狐狸、一只鹅和一袋玉米运过河，每次只能带一样。没人看着，狐狸会吃鹅，鹅会吃玉米。<bookmark mark='a'/>你可以苦想一个小时。<bookmark mark='b'/>也可以把两岸可能出现的情形全写下来。一共才十六种。<bookmark mark='c'/>划掉坏的，在其余的之间连线，答案就是一条路。",
+    # ------------------------------------------------------------------ the opening
+    "Going on holiday, you ask your brother to water the plant by the window, and your sister the one from Grandma.":
+        "去度假之前，你请哥哥给窗边的那盆花浇水。又请妹妹给外婆送的那盆花浇水。<bookmark mark='a'/>你回到家，花淹死了。<bookmark mark='b'/>那是同一盆花。它有两个名字，却没人注意到。<bookmark mark='c'/>在程序里，许多名字也可以指向同一样东西。怎样才能说清楚，两样东西真的是两样？",
+    # ------------------------------------------------------------------ the opening
+    "School starts at half past eight. The bus takes twenty minutes, the walk to the stop five, and breakfast fifteen. When must you get up?":
+        "学校八点半上课。公交车要二十分钟，走到车站五分钟，吃早饭十五分钟。你最晚几点得起床？<bookmark mark='a'/>你从校门口开始，一样一样往回减。<bookmark mark='b'/>八点十分上车。八点零五分出门。七点五十分吃早饭。<bookmark mark='c'/>这就是还来得及的最晚时间。从目标出发，倒着走。",
+    # ------------------------------------------------------------------ the opening
+    "An old car counts its kilometres on five little wheels. For years it's right.":
+        "一辆老汽车用五个小转轮记公里数。多少年来，它每天都对。<bookmark mark='a'/>谁来检查，都会说没毛病。<bookmark mark='b'/>后来它走到了九万九千九百九十九。再走一公里，这条街上最老的车就成了全新的。<bookmark mark='c'/>毛病从一开始就在里面，用了好多年也没发现。那什么能发现？",
+    # ------------------------------------------------------------------ the opening
+    "Think of a number. Double it. Add ten. Halve it. Now take away the number you first thought of.":
+        "想一个数。乘以二。加十。除以二。再减去你最初想的那个数。<bookmark mark='a'/>你得到五。<bookmark mark='b'/>我不知道你的数，也不需要知道。它在路上自己消掉了。<bookmark mark='c'/>我没有试过。一行中学代数就说明，它对每一个数都成立。对一个程序，我们也能这样做吗？",
+    # ------------------------------------------------------------------ the opening
+    "King Midas was granted one wish. Let everything I touch turn to gold, he said.":
+        "国王弥达斯可以许一个愿。让我碰到的一切都变成金子，他说。<bookmark mark='a'/>杯子变成了金子，桌子也是。<bookmark mark='b'/>手里的面包也是。<bookmark mark='c'/>魔法丝毫不差地照办了。错在那个愿望。所以，在问一个程序对不对之前，我们最好想清楚自己许的是什么愿。",
+    # ------------------------------------------------------------------ the opening
+    "Try to cheat, and you're refused.":
+        "想作弊，就会被拒绝。<bookmark mark='a'/>凭空造一个定理。<bookmark mark='b'/>对错误的前提用肯定前件。<bookmark mark='c'/>拆开一个其实是蕴含的合取。<bookmark mark='d'/>消去双重否定，可它只有一重。<bookmark mark='e'/>或者改掉一个已完成定理的结论。内核每次都拦下来，并说明原因。<bookmark mark='f'/>说句公道话，Python 不能像 ML 那样把类型封死，所以我们的能拦住无心的错误，拦不住存心的伪造者。严肃的系统更进一步：可以用一个独立的小程序再检查一遍它们的证明。",
+    # ------------------------------------------------------------------ the opening
+    "Jim Gray and Leslie Lamport wrote down what commit means. They called it TCommit.":
+        "吉姆·格雷和莱斯利·兰波特写下了提交的含义。他们叫它 TCommit。<bookmark mark='a'/>每个管理器开始工作，可以准备，然后提交或中止。<bookmark mark='b'/>只有当所有人都已准备或提交时，才可以提交；只有没人提交时，才可以中止。<bookmark mark='c'/>我们要的是：绝不会一个提交、另一个中止。<bookmark mark='d'/>可能有多少个状态？如果没人提交，每个要么在工作，要么已准备，要么已中止：三的n次方。<bookmark mark='e'/>如果有人提交了，全都是已准备或已提交：二的n次方减一。<bookmark mark='f'/>我们的检查器对两到五个管理器都得出同样的数。",
+    # ------------------------------------------------------------------ the opening
+    "In 1990 Barton Miller's students fed random characters to Unix programs, and crashed or hung about a quarter to a third of them.":
+        "1990年，巴顿·米勒的学生把随机字符喂给 Unix 程序，大约四分之一到三分之一崩溃或卡死。<bookmark mark='a'/>但纯靠运气很难走到深处。要碰到这个崩溃，得一次猜中三个字节：大约一千七百万分之一的机会。<bookmark mark='b'/>2013年，米哈乌·扎莱夫斯基的 American Fuzzy Lop 会观察每个输入走了哪些分支。<bookmark mark='c'/>输入到了新地方，就留下它，再改动一点。于是它先找到F，再找到U，再找到Z，每个几百次。<bookmark mark='d'/>2016年以来，谷歌日夜不停地对开源项目运行这样的模糊测试。",
+    # ------------------------------------------------------------------ the opening
+    "In 1991 Tim Freeman and Frank Pfenning made types sharper.":
+        "1991年，蒂姆·弗里曼和弗兰克·芬宁让类型变得更锋利。<bookmark mark='a'/>精化类型就是普通类型加一个条件。Int 是所有整数。<bookmark mark='b'/>加上v至少为零，就是自然数。<bookmark mark='c'/>再加上v小于n，就是长度为n的数组里的位置。<bookmark mark='d'/>凡是满足p的也满足q，小的类型就在大的里面。<bookmark mark='e'/>所以每个下标都是自然数。检查类型变成了逻辑，而逻辑可以交给求解器。",
+    # ------------------------------------------------------------------ the opening
+    "Widening makes it finish.":
+        "加宽让它能结束。<bookmark mark='a'/>边界没动，就不管它。动了，就让它直接跳到无穷大。<bookmark mark='b'/>第一轮，x的上界从零变成一，于是它跳走了。<bookmark mark='c'/>下一轮得到零到一百，装得进去。可以停了。<bookmark mark='d'/>可无穷大太大了，所以现在来收窄。再跑一遍循环，只让那个无穷的边界退回来：零到一百。<bookmark mark='e'/>一共两轮加两步收窄，代替了一百零一轮。在有两个计数器的循环上，原来的方法根本停不下来。",
+    # ------------------------------------------------------------------ the opening
+    "The third way is to be roughly right, and never wrong in the dangerous direction. Patrick and Radhia Cousot worked it out in 1977.":
+        "第三条路是大致正确，而且绝不往危险的方向错。帕特里克和拉迪亚·库索在1977年把它建立起来。<bookmark mark='a'/>这个循环有两个计数器，到达十一个状态，都在一条线上。<bookmark mark='b'/>不留精确的集合。只留一个围住它的盒子，每个变量一个区间。<bookmark mark='c'/>每个真实的状态都在盒子里。所以盒子碰不到坏状态，程序也就碰不到：这就是证明。<bookmark mark='d'/>更大的盒子可能碰到它们，白白报警。错误绝不会漏掉，代价是误报。",
+    # ------------------------------------------------------------------ the opening
+    "Nobody tests a new bridge by driving heavier and heavier lorries over it until it falls down.":
+        "没人会用越来越重的卡车去压一座新桥，直到它塌掉，这样来检验它。<bookmark mark='a'/>工程师先算出它能承受多少，然后才动手造。<bookmark mark='b'/>对程序，我们大多是先让卡车开过去，哪里坏了再修。<bookmark mark='c'/>做游戏，这没关系。可如今程序在开飞机、管钱。谁已经先算清楚了，还有谁也可以这样做？",
+    # ------------------------------------------------------------------ the opening
+    "You have a long column of numbers to add, and nobody can tell you the right answer. So you give it to two friends, separately.":
+        "你有一长列数字要加，可没人能告诉你正确答案。于是你分别交给两个朋友。<bookmark mark='a'/>他们带回同样的总数，你就信了。<bookmark mark='b'/>如果总数不同，至少有一个人错了。你不知道答案，却发现了错误。<bookmark mark='c'/>如果你要检查的是一台翻译程序的机器，这就很管用。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody has read through your essay and found no mistakes. Is that good news? It depends on the reader.":
+        "有人把你的作文看了一遍，没发现错误。这是好消息吗？要看是谁看的。<bookmark mark='a'/>有个妙招。故意放进十个错误，请他再看一遍。<bookmark mark='b'/>他找出了三个。<bookmark mark='c'/>一个通过的测试，就像有人说：我看挺好。怎样才能知道它当时醒着没有？",
+    # ------------------------------------------------------------------ the opening
+    "Four friends want to go to the cinema, but only if everybody comes. Three have said yes. The fourth hasn't answered.":
+        "四个朋友想去看电影，但要所有人都去才去。三个说好。第四个还没回。<bookmark mark='a'/>时间不早了，有人说：唉，会来的，我先把票买了。<bookmark mark='b'/>然后消息来了：抱歉，我去不了。<bookmark mark='c'/>规矩本来清清楚楚。那么到底哪里错了，错在哪一步？在计算机那里，这个问题可能关系到钱。",
+    # ------------------------------------------------------------------ the opening
+    "Your letter is going to Japan. One friend puts it into English, another turns the English into Korean, and a third turns that into Japanese.":
+        "你的信要寄到日本。一位朋友把它译成英文，另一位把英文译成韩文，第三位再译成日文。<bookmark mark='a'/>最后出来的，你一个字也看不懂。<bookmark mark='b'/>可假如每个人都能证明自己什么也没改变，你就能信任整条链。<bookmark mark='c'/>你运行的每个程序，都是这样一步步翻译过来的。是谁保证的？",
+    # ------------------------------------------------------------------ the opening
+    "A parcel office takes in thousands of parcels a day, from anybody. Strangers, cheats, people in a hurry.":
+        "一个包裹站每天收几千个包裹，谁都可以送来。陌生人，骗子，赶时间的人。<bookmark mark='a'/>但只有一个人掌管印章，而且盖章之前什么都要检查。<bookmark mark='b'/>所以你不用信任所有那些陌生人。看到印章就够了。<bookmark mark='c'/>你只要盯紧一张桌子。能不能为数学也造这样一张桌子？",
+    # ------------------------------------------------------------------ the opening
+    "Three metres plus four kilograms makes seven what?":
+        "三米加四公斤，等于七个什么？<bookmark mark='a'/>老师当场就划掉了。甚至不用看数字。<bookmark mark='b'/>单位错了，答案就一定没有意义。<bookmark mark='c'/>这种检查非常便宜，却能抓住很多错误。要是程序的每一行在运行之前都这样检查一遍呢？",
+    # ------------------------------------------------------------------ the opening
+    "You're at the till with ten euros. Is it enough? You don't add up every cent.":
+        "你站在收银台前，手里有十欧元。够吗？你不会一分一分地加。<bookmark mark='a'/>面包绝不超过三块。奶酪不到五块。苹果顶多两块。<bookmark mark='b'/>所以不管真实价格是多少，总共不超过十块。<bookmark mark='c'/>估得太小心，也许会白担心一场，但绝不会钱不够。计算机能不能这样检查一个程序？",
+    # ------------------------------------------------------------------ the opening
+    "Write down every even number below a million. You'd fill a fat book, and most of a month.":
+        "把一百万以下的偶数全写出来。你会写满厚厚一本书，花掉大半个月。<bookmark mark='a'/>或者你可以写：一百万以下的偶数。一句话，一个数也没漏。<bookmark mark='b'/>清单会随着上面的东西一起变长。描述却不一定。<bookmark mark='c'/>那么，当东西多得列不完时，我们能不能只跟描述打交道？",
+    # ------------------------------------------------------------------ the opening
+    "A farmer has to take a fox, a goose and a sack of corn across a river, one at a time. Left alone, the fox eats the goose, or the goose eats the corn.":
+        "农夫要把一只狐狸、一只鹅和一袋玉米运过河，每次只能带一样。没人看着，狐狸会吃鹅，鹅会吃玉米。<bookmark mark='a'/>你可以苦想一个小时。<bookmark mark='b'/>也可以把两岸可能出现的情形全写下来。一共才十六种。<bookmark mark='c'/>划掉坏的，在其余的之间连线，答案就是一条路。",
+    # ------------------------------------------------------------------ the opening
+    "Going on holiday, you ask your brother to water the plant by the window, and your sister to water the one Grandma gave you.":
+        "去度假之前，你请哥哥给窗边的那盆花浇水。又请妹妹给外婆送的那盆花浇水。<bookmark mark='a'/>你回到家，花淹死了。<bookmark mark='b'/>那是同一盆花。它有两个名字，却没人注意到。<bookmark mark='c'/>在程序里，许多名字也可以指向同一样东西。怎样才能说清楚，两样东西真的是两样？",
+    # ------------------------------------------------------------------ the opening
+    "School starts at half past eight. The bus takes twenty minutes, the walk to the stop five, and breakfast fifteen. When must you get up?":
+        "学校八点半上课。公交车要二十分钟，走到车站五分钟，吃早饭十五分钟。你最晚几点得起床？<bookmark mark='a'/>你从校门口开始，一样一样往回减。<bookmark mark='b'/>八点十分上车。八点零五分出门。七点五十分吃早饭。<bookmark mark='c'/>这就是还来得及的最晚时间。从目标出发，倒着走。",
+    # ------------------------------------------------------------------ the opening
+    "An old car counts its kilometres on five little wheels. For years it's right every single day.":
+        "一辆老汽车用五个小转轮记公里数。多少年来，它每天都对。<bookmark mark='a'/>谁来检查，都会说没毛病。<bookmark mark='b'/>后来它走到了九万九千九百九十九。再走一公里，这条街上最老的车就成了全新的。<bookmark mark='c'/>毛病从一开始就在里面，用了好多年也没发现。那什么能发现？",
+    # ------------------------------------------------------------------ the opening
+    "Think of a number. Double it. Add ten. Halve it. Now take away the number you first thought of.":
+        "想一个数。乘以二。加十。除以二。再减去你最初想的那个数。<bookmark mark='a'/>你得到五。<bookmark mark='b'/>我不知道你的数，也不需要知道。它在路上自己消掉了。<bookmark mark='c'/>我没有试过。一行中学代数就说明，它对每一个数都成立。对一个程序，我们也能这样做吗？",
+    # ------------------------------------------------------------------ the opening
+    "King Midas was granted one wish. Let everything I touch turn to gold, he said, and that's exactly what he got.":
+        "国王弥达斯可以许一个愿。让我碰到的一切都变成金子，他说。他得到的正是这个。<bookmark mark='a'/>杯子变成了金子，桌子也是。<bookmark mark='b'/>手里的面包也是。<bookmark mark='c'/>魔法丝毫不差地照办了。错在那个愿望。所以，在问一个程序对不对之前，我们最好想清楚自己许的是什么愿。",
+    # ------------------------------------------------------------------ the opening
+    "Or check every translation as it's made. That's translation validation, from 1998.":
+        "或者每翻译一次，就检查一次。这叫翻译验证，始于1998年。<bookmark mark='a'/>证明编译器对每个程序都对，是 CompCert 走的那条难路。<bookmark mark='b'/>这里由验证器检查每个结果和输入的意思是不是一样，只有验证器需要信任。<bookmark mark='c'/>对我们的错误，它会按 Pebble 的规则重新算一遍除法。负七除以256是零，不是负一，所以结果被拒绝。<bookmark mark='d'/>没有验证器能判定每种情形。所以每个只管一件事，还可以回答：不知道。CompCert 的寄存器分配就是这样检查的，验证器本身也被证明是正确的。",
+    # ------------------------------------------------------------------ the opening
+    "In 1994 Leslie Lamport showed how to describe a system in ordinary mathematics. It's called TLA, the temporal logic of actions.":
+        "1994年，莱斯利·兰波特说明了怎样用普通的数学描述一个系统。它叫 TLA，动作时序逻辑。<bookmark mark='a'/>一个状态说明每个变量是什么。一个行为是一排没有尽头的状态。<bookmark mark='b'/>规约是一个公式，对正确的行为为真。它从一个初始状态开始。<bookmark mark='c'/>之后每一步都遵守下一状态规则，<bookmark mark='d'/>或者什么也不变。这叫口吃步，它给更详细的版本留出余地，去走自己的小步。<bookmark mark='e'/>公平性再加上一条：好事最终会发生。TLA 加是建立在这个公式上的语言，TLC 是它的检查器。",
+    # ------------------------------------------------------------------ the opening
+    "In 2009 Gerwin Klein's team in Sydney proved seL4, the heart of an operating system, correct.":
+        "2009年，悉尼的格温·克莱因团队证明了操作系统的核心 seL4 是正确的。<bookmark mark='a'/>最上面，一份规约说明每个系统调用做什么。<bookmark mark='b'/>下面一份说明怎么做，是从一个 Haskell 原型翻译来的。<bookmark mark='c'/>再下面是C代码，大约八千七百行。证明大约有二十万行。<bookmark mark='d'/>有些东西只能先信任：编译器、大约六百行汇编、启动代码和硬件。<bookmark mark='e'/>2013年，编译出来的程序本身也和C代码核对过了，编译器就从名单上去掉了。",
+    # ------------------------------------------------------------------ the opening
+    "Why is this so cheap? <bookmark mark='a'/> Because the checker runs the program with types in place of values. It's the same trick as in the last chapter. <bookmark mark='b'/> The types flow up the tree. x plus one is an int. Both branches of the if are ints. So the whole thing is an int. <bookmark mark='c'/> Patrick Cousot made the link exact in 1997. <bookmark mark='d'/> And, as with ranges, something gets lost. This expression never goes wrong, because its condition is always true. But its two branches have different types, so it's refused. A bad program never gets through, and some good ones don't either.":
+        "为什么这么便宜？<bookmark mark='a'/>因为检查器用类型代替值来运行程序。和上一章是同一招。<bookmark mark='b'/>类型沿着树往上流。x加一是 int。if 的两个分支都是 int。所以整个就是 int。<bookmark mark='c'/>帕特里克·库索在1997年把这个联系说得精确了。<bookmark mark='d'/>而且和区间一样，会丢掉一些东西。这个表达式绝不会出错，因为它的条件永远为真。但它的两个分支类型不同，所以被拒绝。坏程序绝对过不去，有些好程序也过不去。",
+    # ------------------------------------------------------------------ the opening
+    "SAT solvers come at it from the other side.":
+        "SAT 求解器从另一边进攻。<bookmark mark='a'/>只问一个问题：有没有一段k步的运行，最后大家都卡住？解就是那个错误。这叫有界模型检测，出自1999年。<bookmark mark='b'/>七位哲学家，我们试k等于零、一、二，一直往上。每个“没有”都比上一个更难证明。六步花了2598次冲突。<bookmark mark='c'/>到七就有解了，它把死锁一步步写了出来。<bookmark mark='d'/>叉子按顺序拿时，直到七的每个k都说没有。每个可达状态都在五步以内，所以这里它就是证明。<bookmark mark='e'/>不知道这样的界限时，k归纳和 IC3 仍然能证明，用的是同样的求解器。",
+    # ------------------------------------------------------------------ the opening
+    "Now we describe whole sets of states with formulas.":
+        "现在我们用公式描述一整个状态集合。<bookmark mark='a'/>给每位哲学家两个比特：拿着第一把叉子，以及正在吃。<bookmark mark='b'/>三位哲学家就是六个比特。一个状态集合就是关于这些比特的一个是非题，恰好对它的成员回答是。<bookmark mark='c'/>一步动作也是公式，讲的是现在的比特和表示下一步的另一份。零号哲学家可以拿零号叉子，如果自己没拿着它，而和自己共用它的二号没在吃。<bookmark mark='d'/>之后就拿着它了。<bookmark mark='e'/>其他每个比特保持不变。<bookmark mark='f'/>把所有动作用或连起来，就是整个系统。",
+    # ------------------------------------------------------------------ the opening
+    "Nobody tests a new bridge by driving heavier and heavier lorries over it until it falls down.":
+        "没人会用越来越重的卡车去压一座新桥，直到它塌掉，这样来检验它。<bookmark mark='a'/>工程师先算出它能承受多少，然后才动手造。<bookmark mark='b'/>对程序，我们大多是先让卡车开过去，哪里坏了再修。<bookmark mark='c'/>做游戏，这没关系。可如今程序在开飞机、管钱。谁已经先算清楚了，还有谁也可以这样做？",
+    # ------------------------------------------------------------------ the opening
+    "You have a long column of numbers to add, and nobody can tell you the right answer. So you give it to two friends, separately.":
+        "你有一长列数字要加，可没人能告诉你正确答案。于是你分别交给两个朋友。<bookmark mark='a'/>他们带回同样的总数，你就信了。<bookmark mark='b'/>如果总数不同，至少有一个人错了。你不知道答案，却发现了错误。<bookmark mark='c'/>如果你要检查的是一台翻译程序的机器，这就很管用。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody has read through your essay and found no mistakes. Is that good news? It depends on the reader.":
+        "有人把你的作文看了一遍，没发现错误。这是好消息吗？要看是谁看的。<bookmark mark='a'/>有个妙招。故意放进十个错误，请他再看一遍。<bookmark mark='b'/>他找出了三个。<bookmark mark='c'/>一个通过的测试，就像有人说：我看挺好。怎样才能知道它当时醒着没有？",
+    # ------------------------------------------------------------------ the opening
+    "Four friends want to go to the cinema, but only if everybody comes. Three have said yes. The fourth hasn't answered.":
+        "四个朋友想去看电影，但要所有人都去才去。三个说好。第四个还没回。<bookmark mark='a'/>时间不早了，有人说：唉，会来的，我先把票买了。<bookmark mark='b'/>然后消息来了：抱歉，我去不了。<bookmark mark='c'/>规矩本来清清楚楚。那么到底哪里错了，错在哪一步？在计算机那里，这个问题可能关系到钱。",
+    # ------------------------------------------------------------------ the opening
+    "Your letter is going to Japan. One friend puts it into English, another turns the English into Korean, and a third turns that into Japanese.":
+        "你的信要寄到日本。一位朋友把它译成英文，另一位把英文译成韩文，第三位再译成日文。<bookmark mark='a'/>最后出来的，你一个字也看不懂。<bookmark mark='b'/>可假如每个人都能证明自己什么也没改变，你就能信任整条链。<bookmark mark='c'/>你运行的每个程序，都是这样一步步翻译过来的。是谁保证的？",
+    # ------------------------------------------------------------------ the opening
+    "A parcel office takes in thousands of parcels a day, from anybody. Strangers, cheats, people in a hurry.":
+        "一个包裹站每天收几千个包裹，谁都可以送来。陌生人，骗子，赶时间的人。<bookmark mark='a'/>但只有一个人掌管印章，而且盖章之前什么都要检查。<bookmark mark='b'/>所以你不用信任所有那些陌生人。看到印章就够了。<bookmark mark='c'/>你只要盯紧一张桌子。能不能为数学也造这样一张桌子？",
+    # ------------------------------------------------------------------ the opening
+    "Three metres plus four kilograms makes seven what?":
+        "三米加四公斤，等于七个什么？<bookmark mark='a'/>老师当场就划掉了。甚至不用看数字。<bookmark mark='b'/>单位错了，答案就一定没有意义。<bookmark mark='c'/>这种检查非常便宜，却能抓住很多错误。要是程序的每一行在运行之前都这样检查一遍呢？",
+    # ------------------------------------------------------------------ the opening
+    "You're at the till with ten euros. Is it enough? You don't add up every cent.":
+        "你站在收银台前，手里有十欧元。够吗？你不会一分一分地加。<bookmark mark='a'/>面包绝不超过三块。奶酪不到五块。苹果顶多两块。<bookmark mark='b'/>所以不管真实价格是多少，总共不超过十块。<bookmark mark='c'/>估得太小心，也许会白担心一场，但绝不会钱不够。计算机能不能这样检查一个程序？",
+    # ------------------------------------------------------------------ the opening
+    "Write down every even number below a million. You'd fill a fat book, and most of a month.":
+        "把一百万以下的偶数全写出来。你会写满厚厚一本书，花掉大半个月。<bookmark mark='a'/>或者你可以写：一百万以下的偶数。一句话，一个数也没漏。<bookmark mark='b'/>清单会随着上面的东西一起变长。描述却不一定。<bookmark mark='c'/>那么，当东西多得列不完时，我们能不能只跟描述打交道？",
+    # ------------------------------------------------------------------ the opening
+    "A farmer has to take a fox, a goose and a sack of corn across a river, one at a time. Left alone, the fox eats the goose, or the goose eats the corn.":
+        "农夫要把一只狐狸、一只鹅和一袋玉米运过河，每次只能带一样。没人看着，狐狸会吃鹅，鹅会吃玉米。<bookmark mark='a'/>你可以苦想一个小时。<bookmark mark='b'/>也可以把两岸可能出现的情形全写下来。一共才十六种。<bookmark mark='c'/>划掉坏的，在其余的之间连线，答案就是一条路。",
+    # ------------------------------------------------------------------ the opening
+    "Going on holiday, you ask your brother to water the plant by the window, and your sister to water the one Grandma gave you.":
+        "去度假之前，你请哥哥给窗边的那盆花浇水。又请妹妹给外婆送的那盆花浇水。<bookmark mark='a'/>你回到家，花淹死了。<bookmark mark='b'/>那是同一盆花。它有两个名字，却没人注意到。<bookmark mark='c'/>在程序里，许多名字也可以指向同一样东西。怎样才能说清楚，两样东西真的是两样？",
+    # ------------------------------------------------------------------ the opening
+    "School starts at half past eight. The bus takes twenty minutes, the walk to the stop five, and breakfast fifteen. When must you get up?":
+        "学校八点半上课。公交车要二十分钟，走到车站五分钟，吃早饭十五分钟。你最晚几点得起床？<bookmark mark='a'/>你从校门口开始，一样一样往回减。<bookmark mark='b'/>八点十分上车。八点零五分出门。七点五十分吃早饭。<bookmark mark='c'/>这就是还来得及的最晚时间。从目标出发，倒着走。",
+    # ------------------------------------------------------------------ the opening
+    "An old car counts its kilometres on five little wheels. For years it's right every single day.":
+        "一辆老汽车用五个小转轮记公里数。多少年来，它每天都对。<bookmark mark='a'/>谁来检查，都会说没毛病。<bookmark mark='b'/>后来它走到了九万九千九百九十九。再走一公里，这条街上最老的车就成了全新的。<bookmark mark='c'/>毛病从一开始就在里面，用了好多年也没发现。那什么能发现？",
+    # ------------------------------------------------------------------ the opening
+    "Think of a number. Double it. Add ten. Halve it. Now take away the number you first thought of.":
+        "想一个数。乘以二。加十。除以二。再减去你最初想的那个数。<bookmark mark='a'/>你得到五。<bookmark mark='b'/>我不知道你的数，也不需要知道。它在路上自己消掉了。<bookmark mark='c'/>我没有试过。一行中学代数就说明，它对每一个数都成立。对一个程序，我们也能这样做吗？",
+    # ------------------------------------------------------------------ the opening
+    "King Midas was granted one wish. Let everything I touch turn to gold, he said, and that's exactly what he got.":
+        "国王弥达斯可以许一个愿。让我碰到的一切都变成金子，他说。他得到的正是这个。<bookmark mark='a'/>杯子变成了金子，桌子也是。<bookmark mark='b'/>手里的面包也是。<bookmark mark='c'/>魔法丝毫不差地照办了。错在那个愿望。所以，在问一个程序对不对之前，我们最好想清楚自己许的是什么愿。",
+    # ------------------------------------------------------------------ the opening
+    "You check this backwards, with whole sets of states.":
+        "这要倒着检查，用整个整个的状态集合。<bookmark mark='a'/>我们能到达q吗？能，如果现在就在，或者走一步就到了能到达的地方。<bookmark mark='b'/>这是一个方程，未知数是一个集合，我们要它的最小解。<bookmark mark='c'/>所以从q为真的状态开始。把一步能走进集合的状态都加进来，再来一遍。集合沿着箭头往回长。<bookmark mark='d'/>四轮之后不再变化，死胡同始终没进来。<bookmark mark='e'/>其他问题也一样处理，而时间只和结构的大小成正比。克拉克、爱默生和西斯特拉在1986年证明了这一点。",
+    # ------------------------------------------------------------------ the opening
+    "The rules are small. <bookmark mark='a'/> To store into the cell at x, you need exactly that cell. Reading, allocating and freeing are just as local. <bookmark mark='b'/> The rest comes back through the frame rule. If c takes P to Q, it takes P star R to Q star R, as long as c changes none of R's variables. <bookmark mark='c'/> What c touches is its footprint. The rest is the frame. <bookmark mark='d'/> So our store gives x points to three. <bookmark mark='e'/> Put y points to two beside it. The star already says they're two different cells, so there are no cases to check. O'Hearn calls this local reasoning.":
+        "规则很小。<bookmark mark='a'/>往x处的单元存值，只需要那一个单元。读取、分配、释放也一样局部。<bookmark mark='b'/>其他的一切通过框架规则回来。如果c把P变成Q，那它就把P星R变成Q星R，只要c不改变R的变量。<bookmark mark='c'/>c碰到的是它的足迹。其余是框架。<bookmark mark='d'/>所以我们的存值得到x指向三。<bookmark mark='e'/>把y指向二放在旁边。星号已经说明它们是两个不同的单元，所以没有情形要分。奥赫恩把这叫做局部推理。",
+    # ------------------------------------------------------------------ the opening
+    "How can a SAT solver judge a claim about whole numbers?":
+        "SAT 求解器怎么能判断关于整数的断言？<bookmark mark='a'/>把它反过来。断言永远为真，恰好就是它的反面永不为真。所以去找一个让它失败的情形。<bookmark mark='b'/>每个十六位数变成十六个是非变量。加法变成一串小加法器，把进位往下传。<bookmark mark='c'/>每个门变成一个新变量和几个子句。与门要三个。<bookmark mark='d'/>对交换来说，一共425个变量，1239个子句。不到一秒，我们的求解器就证明没有这样的情形。所以对每一对十六位的值，交换都是对的。",
+    # ------------------------------------------------------------------ the opening
+    "Our checker looks only at the bones of the loop.":
+        "我们的检查器只看循环的骨架。<bookmark mark='a'/>和数组的比较变成一个未知的c，每一轮都是新的。所以我们证明的东西，对每个数组、每个目标都成立。<bookmark mark='b'/>里面的断言是：中间下标在范围内。<bookmark mark='c'/>我们给出不变式：low 在零和 high 之间。还给出一个变式：high 减 low。<bookmark mark='d'/>出来五个条件。我们的 SAT 求解器在十六位整数上检查，五个都成立。最难的花了一两秒。至于它找到的是不是正确的元素，需要对数组推理，这个小检查器没有包括。",
+    # ------------------------------------------------------------------ the opening
+    "The idea is as old as the computers themselves.":
+        "这个想法和计算机本身一样老。<bookmark mark='a'/>1949年6月，在剑桥，艾伦·图灵做了一个简短的报告，叫《检查一个大型例程》。他的例子是在一台不会做乘法的机器上，靠一遍遍相加算出n的阶乘。这是一个类似的例程。<bookmark mark='b'/>图灵在流程图旁边写下断言。每当经过这里，u等于r的阶乘。在内层循环里，u是s乘r的阶乘。<bookmark mark='c'/>到停止框，断言就是规约本身。<bookmark mark='d'/>我们取n等于五运行，每次经过，断言都成立。而论证覆盖了每一个n。",
+    # ------------------------------------------------------------------ the opening
+    "Nobody tests a new bridge by driving heavier and heavier lorries over it until it falls down.":
+        "没人会用越来越重的卡车去压一座新桥，直到它塌掉，这样来检验它。<bookmark mark='a'/>工程师先算出它能承受多少，然后才动手造。<bookmark mark='b'/>对程序，我们大多是先让卡车开过去，哪里坏了再修。<bookmark mark='c'/>做游戏，这没关系。可如今程序在开飞机、管钱。谁已经先算清楚了，还有谁也可以这样做？",
+    # ------------------------------------------------------------------ the opening
+    "You have a long column of numbers to add, and nobody can tell you the right answer. So you give it to two friends, separately.":
+        "你有一长列数字要加，可没人能告诉你正确答案。于是你分别交给两个朋友。<bookmark mark='a'/>他们带回同样的总数，你就信了。<bookmark mark='b'/>如果总数不同，至少有一个人错了。你不知道答案，却发现了错误。<bookmark mark='c'/>如果你要检查的是一台翻译程序的机器，这就很管用。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody has read through your essay and found no mistakes. Is that good news? It depends on the reader.":
+        "有人把你的作文看了一遍，没发现错误。这是好消息吗？要看是谁看的。<bookmark mark='a'/>有个妙招。故意放进十个错误，请他再看一遍。<bookmark mark='b'/>他找出了三个。<bookmark mark='c'/>一个通过的测试，就像有人说：我看挺好。怎样才能知道它当时醒着没有？",
+    # ------------------------------------------------------------------ the opening
+    "Four friends want to go to the cinema, but only if everybody comes. Three have said yes. The fourth hasn't answered.":
+        "四个朋友想去看电影，但要所有人都去才去。三个说好。第四个还没回。<bookmark mark='a'/>时间不早了，有人说：唉，会来的，我先把票买了。<bookmark mark='b'/>然后消息来了：抱歉，我去不了。<bookmark mark='c'/>规矩本来清清楚楚。那么到底哪里错了，错在哪一步？在计算机那里，这个问题可能关系到钱。",
+    # ------------------------------------------------------------------ the opening
+    "Your letter is going to Japan. One friend puts it into English, another turns the English into Korean, and a third turns that into Japanese.":
+        "你的信要寄到日本。一位朋友把它译成英文，另一位把英文译成韩文，第三位再译成日文。<bookmark mark='a'/>最后出来的，你一个字也看不懂。<bookmark mark='b'/>可假如每个人都能证明自己什么也没改变，你就能信任整条链。<bookmark mark='c'/>你运行的每个程序，都是这样一步步翻译过来的。是谁保证的？",
+    # ------------------------------------------------------------------ the opening
+    "A parcel office takes in thousands of parcels a day, from anybody. Strangers, cheats, people in a hurry.":
+        "一个包裹站每天收几千个包裹，谁都可以送来。陌生人，骗子，赶时间的人。<bookmark mark='a'/>但只有一个人掌管印章，而且盖章之前什么都要检查。<bookmark mark='b'/>所以你不用信任所有那些陌生人。看到印章就够了。<bookmark mark='c'/>你只要盯紧一张桌子。能不能为数学也造这样一张桌子？",
+    # ------------------------------------------------------------------ the opening
+    "Three metres plus four kilograms makes seven what?":
+        "三米加四公斤，等于七个什么？<bookmark mark='a'/>老师当场就划掉了。甚至不用看数字。<bookmark mark='b'/>单位错了，答案就一定没有意义。<bookmark mark='c'/>这种检查非常便宜，却能抓住很多错误。要是程序的每一行在运行之前都这样检查一遍呢？",
+    # ------------------------------------------------------------------ the opening
+    "You're at the till with ten euros. Is it enough? You don't add up every cent.":
+        "你站在收银台前，手里有十欧元。够吗？你不会一分一分地加。<bookmark mark='a'/>面包绝不超过三块。奶酪不到五块。苹果顶多两块。<bookmark mark='b'/>所以不管真实价格是多少，总共不超过十块。<bookmark mark='c'/>估得太小心，也许会白担心一场，但绝不会钱不够。计算机能不能这样检查一个程序？",
+    # ------------------------------------------------------------------ the opening
+    "Write down every even number below a million. You'd fill a fat book, and most of a month.":
+        "把一百万以下的偶数全写出来。你会写满厚厚一本书，花掉大半个月。<bookmark mark='a'/>或者你可以写：一百万以下的偶数。一句话，一个数也没漏。<bookmark mark='b'/>清单会随着上面的东西一起变长。描述却不一定。<bookmark mark='c'/>那么，当东西多得列不完时，我们能不能只跟描述打交道？",
+    # ------------------------------------------------------------------ the opening
+    "A farmer has to take a fox, a goose and a sack of corn across a river, one at a time. Left alone, the fox eats the goose, or the goose eats the corn.":
+        "农夫要把一只狐狸、一只鹅和一袋玉米运过河，每次只能带一样。没人看着，狐狸会吃鹅，鹅会吃玉米。<bookmark mark='a'/>你可以苦想一个小时。<bookmark mark='b'/>也可以把两岸可能出现的情形全写下来。一共才十六种。<bookmark mark='c'/>划掉坏的，在其余的之间连线，答案就是一条路。",
+    # ------------------------------------------------------------------ the opening
+    "Going on holiday, you ask your brother to water the plant by the window, and your sister to water the one Grandma gave you.":
+        "去度假之前，你请哥哥给窗边的那盆花浇水。又请妹妹给外婆送的那盆花浇水。<bookmark mark='a'/>你回到家，花淹死了。<bookmark mark='b'/>那是同一盆花。它有两个名字，却没人注意到。<bookmark mark='c'/>在程序里，许多名字也可以指向同一样东西。怎样才能说清楚，两样东西真的是两样？",
+    # ------------------------------------------------------------------ the opening
+    "School starts at half past eight. The bus takes twenty minutes, the walk to the stop five, and breakfast fifteen. When must you get up?":
+        "学校八点半上课。公交车要二十分钟，走到车站五分钟，吃早饭十五分钟。你最晚几点得起床？<bookmark mark='a'/>你从校门口开始，一样一样往回减。<bookmark mark='b'/>八点十分上车。八点零五分出门。七点五十分吃早饭。<bookmark mark='c'/>这就是还来得及的最晚时间。从目标出发，倒着走。",
+    # ------------------------------------------------------------------ the opening
+    "An old car counts its kilometres on five little wheels. For years it's right every single day.":
+        "一辆老汽车用五个小转轮记公里数。多少年来，它每天都对。<bookmark mark='a'/>谁来检查，都会说没毛病。<bookmark mark='b'/>后来它走到了九万九千九百九十九。再走一公里，这条街上最老的车就成了全新的。<bookmark mark='c'/>毛病从一开始就在里面，用了好多年也没发现。那什么能发现？",
+    # ------------------------------------------------------------------ the opening
+    "Think of a number. Double it. Add ten. Halve it. Now take away the number you first thought of.":
+        "想一个数。乘以二。加十。除以二。再减去你最初想的那个数。<bookmark mark='a'/>你得到五。<bookmark mark='b'/>我不知道你的数，也不需要知道。它在路上自己消掉了。<bookmark mark='c'/>我没有试过。一行中学代数就说明，它对每一个数都成立。对一个程序，我们也能这样做吗？",
+    # ------------------------------------------------------------------ the opening
+    "King Midas was granted one wish. Let everything I touch turn to gold, he said, and that's exactly what he got.":
+        "国王弥达斯可以许一个愿。让我碰到的一切都变成金子，他说。他得到的正是这个。<bookmark mark='a'/>杯子变成了金子，桌子也是。<bookmark mark='b'/>手里的面包也是。<bookmark mark='c'/>魔法丝毫不差地照办了。错在那个愿望。所以，在问一个程序对不对之前，我们最好想清楚自己许的是什么愿。",
+    # ------------------------------------------------------------------ the opening
+    "There's another way. Check every translation, as it's made. It's called translation validation, and it dates from 1998.":
+        "还有一个办法。每翻译一次，就检查一次。这叫翻译验证，始于1998年。<bookmark mark='a'/>证明编译器对每个程序都对，是 CompCert 走的那条难路。<bookmark mark='b'/>这里由另一个程序，验证器，来看每个结果，检查它和输入的意思是不是一样。这样你只需要信任验证器。<bookmark mark='c'/>对我们的错误，它会按 Pebble 的规则重新算一遍除法。负七除以256是零，不是负一，所以结果被拒绝。<bookmark mark='d'/>没有验证器能判定每种情形。所以每个只管一件事，还可以回答：不知道。CompCert 有一部分就是这样检查的，验证器本身也被证明是正确的。",
+    # ------------------------------------------------------------------ the opening
+    "Would the tests notice a bug? Put some in and see. That's mutation testing, and it dates from 1978.":
+        "测试会注意到错误吗？放几个进去看看。这叫变异测试，始于1978年。<bookmark mark='a'/>对正确的程序做些小改动。每一个都是变异体。<bookmark mark='b'/>让扫描早停一个，单元测试照样通过。它正是它们漏掉的那个错误。<bookmark mark='c'/>小于等于也通过，但没有测试能抓住它，因为不管怎样，列表都一样。这叫等价变异体。<bookmark mark='d'/>大于被两个测试抓住。<bookmark mark='e'/>每次走两步，没被抓住。<bookmark mark='f'/>在抓得住的里面数一数抓住了几个：三个里一个。测试很弱，而现在我们知道弱在哪里。",
+    # ------------------------------------------------------------------ the opening
+    "Does the protocol really do what the specification says? In TLA that's a question of implication.":
+        "协议真的做到了规约所说的吗？在 TLA 里，这是一个蕴含的问题。<bookmark mark='a'/>取协议的每个状态，只看资源管理器，其余的都忘掉。<bookmark mark='b'/>那么每一步要么是规约允许的一步，要么让管理器原样不动。准备和提交是允许的步骤。协调者自己的文书工作是口吃步，TLA 允许口吃正是为了这个。<bookmark mark='c'/>我们的检查器对两个、三个、四个管理器试了每一个可达的步骤，都成立。<bookmark mark='d'/>所以规约有什么安全性质，协议也就有。",
+    # ------------------------------------------------------------------ the opening
+    "In 1994 Leslie Lamport showed how to describe a system in ordinary mathematics. It's called TLA, the temporal logic of actions.":
+        "1994年，莱斯利·兰波特说明了怎样用普通的数学描述一个系统。它叫 TLA，动作时序逻辑。<bookmark mark='a'/>一个状态说明每个变量是什么。一个行为是一排没有尽头的状态。<bookmark mark='b'/>规约是一个公式，对正确的行为为真。它从一个初始状态开始。<bookmark mark='c'/>之后每一步都遵守下一状态规则，<bookmark mark='d'/>或者什么也不变。这叫口吃步，它给更详细的版本留出余地，去走自己的小步。<bookmark mark='e'/>公平性再加上一条：好事最终会发生。TLA 加是建立在这个公式上的语言，TLC 是它的检查器。",
+    # ------------------------------------------------------------------ the opening
+    "In 2009 Gerwin Klein and his colleagues in Sydney proved the heart of an operating system correct. It's called seL4.":
+        "2009年，悉尼的格温·克莱因和同事证明了一个操作系统的核心是正确的。它叫 seL4。<bookmark mark='a'/>最上面，一份规约说明每个系统调用做什么。<bookmark mark='b'/>下面一份说明怎么做，是从一个 Haskell 原型翻译来的。<bookmark mark='c'/>再下面是C代码，大约八千七百行。证明它们一致的证明大约有二十万行。<bookmark mark='d'/>有些东西只能先信任：编译器、大约六百行汇编、启动代码和硬件。<bookmark mark='e'/>2013年，编译出来的程序本身也和C代码核对过了，编译器就从名单上去掉了。",
+    # ------------------------------------------------------------------ the opening
+    "Programs like this now check real mathematics.":
+        "这样的程序如今在检查真正的数学。<bookmark mark='a'/>1976年，肯尼斯·阿佩尔和沃尔夫冈·哈肯让计算机逐一检查许多情形，证明了四色定理，很多数学家心里不安。<bookmark mark='b'/>2005年，乔治·贡蒂埃和本杰明·维尔纳有了一个从头到尾都经过检查的证明。<bookmark mark='c'/>托马斯·黑尔斯关于开普勒猜想的证明，讲的是堆球的最好办法，也依靠了计算机。他的团队在2014年完成了形式化证明。<bookmark mark='d'/>2012年，贡蒂埃的团队检查了奇数阶定理。2022年，Lean 的用户完成了彼得·舒尔策提出的挑战，那是关于他自己的一个证明。",
+    # ------------------------------------------------------------------ the opening
+    "In 1972 Robin Milner built LCF, a program that checks proofs, and you didn't have to trust most of it.":
+        "1972年，罗宾·米尔纳做了 LCF，一个检查证明的程序，而它的大部分你都不必信任。<bookmark mark='a'/>定理是一种特别的值，只有规则才能造出来。规则全都放在一个小小的内核里。<bookmark mark='b'/>其他一切都可以调用规则，但伪造不了结果。<bookmark mark='c'/>这是我们自己内核里的一条规则。肯定前件会看第二个前提是不是第一个所需要的，不是就拒绝。我们的内核有六十九行，十一条规则。<bookmark mark='d'/>为了爱丁堡 LCF，米尔纳的小组设计了一种语言来写证明脚本。它叫 ML，OCaml 是它的后代之一。",
+    # ------------------------------------------------------------------ the opening
+    "Why is this so cheap? <bookmark mark='a'/> Because the checker runs the program with types in place of values. It's the same trick as in the last chapter. <bookmark mark='b'/> The types flow up the tree. x plus one is an int. Both branches of the if are ints. So the whole thing is an int. <bookmark mark='c'/> Patrick Cousot made the link exact in 1997. <bookmark mark='d'/> And, as with ranges, something gets lost. This expression never goes wrong, because its condition is always true. But its two branches have different types, so it's refused. The checker never passes a bad program, and the price is that it turns away some good ones.":
+        "为什么这么便宜？<bookmark mark='a'/>因为检查器用类型代替值来运行程序。和上一章是同一招。<bookmark mark='b'/>类型沿着树往上流。x加一是 int。if 的两个分支都是 int。所以整个就是 int。<bookmark mark='c'/>帕特里克·库索在1997年把这个联系说得精确了。<bookmark mark='d'/>而且和区间一样，会丢掉一些东西。这个表达式绝不会出错，因为它的条件永远为真。但它的两个分支类型不同，所以被拒绝。检查器绝不放过坏程序，代价是也会把一些好程序拒之门外。",
+    # ------------------------------------------------------------------ the opening
+    "Ranges have a blind spot.":
+        "区间有个盲点。<bookmark mark='a'/>这里i数到十，j每次加二。所以j总是i的两倍，最后是二十。<bookmark mark='b'/>循环的测试管住了i。没有什么管住j，它的区间每一轮往上爬二，没完没了。<bookmark mark='c'/>加宽把j送到无穷大，收窄也带不回来。<bookmark mark='d'/>所以工具证明不了j是二十。这是误报，程序本来是对的。<bookmark mark='e'/>丢掉的是两者之间的关系。更丰富的方法会记住j等于二i，于是答案又是二十。",
+    # ------------------------------------------------------------------ the opening
+    "For one variable the simple sets are ranges, and they can be put in order.":
+        "对一个变量，简单的集合就是区间，它们可以排出次序。<bookmark mark='a'/>最底下是空区间，留给永远到不了的代码。最上面是所有整数。每个区间都在包含它的区间下面。<bookmark mark='b'/>两个分支汇合的地方，取能盖住两者的最小区间。它会带进一些两个分支都没有的值。<bookmark mark='c'/>从集合到它的最小区间叫抽象化。回到那些数叫具体化。两者合起来给出最好的区间，可还是多出了一些数。<bookmark mark='d'/>而且这幅图里有些链会永远往上爬。",
+    # ------------------------------------------------------------------ the opening
+    "SAT solvers come at it from the other side.":
+        "SAT 求解器从另一边进攻。<bookmark mark='a'/>只问一个问题：有没有一段k步的运行，最后大家都卡住？写成公式，解就是那个错误。这叫有界模型检测，出自1999年。<bookmark mark='b'/>七位哲学家，我们试k等于零、一、二，一直往上。每个“没有”都比上一个更难证明。六步花了2598次冲突。<bookmark mark='c'/>到七就有解了，它把死锁一步步写了出来。<bookmark mark='d'/>叉子按顺序拿时，直到七的每个k都说没有。每个可达状态都在五步以内，所以这里它就是证明。<bookmark mark='e'/>不知道这样的界限时，k归纳和 IC3 仍然能证明，用的是同样的求解器。",
+    # ------------------------------------------------------------------ the opening
+    "Up to now we listed states one at a time. Now we describe whole sets of them with formulas.":
+        "到现在我们都是一个一个地列状态。现在用公式描述一整个集合。<bookmark mark='a'/>给每位哲学家两个比特：拿着第一把叉子，以及正在吃。<bookmark mark='b'/>三位哲学家就是六个比特。一个状态集合就是关于这些比特的一个是非题，恰好对它的成员回答是。<bookmark mark='c'/>一步动作也是公式，讲的是现在的比特和表示下一步的另一份。零号哲学家可以拿零号叉子，如果自己没拿着它，而和自己共用它的二号没在吃。<bookmark mark='d'/>之后就拿着它了。<bookmark mark='e'/>其他每个比特保持不变。<bookmark mark='f'/>把所有动作用或连起来，就是整个系统。",
+    # ------------------------------------------------------------------ the opening
+    "You check this backwards, with whole sets of states.":
+        "这要倒着检查，用整个整个的状态集合。<bookmark mark='a'/>我们能到达q吗？能，如果现在就在，或者走一步就到了能到达的地方。<bookmark mark='b'/>这是一个方程，未知数是一个集合，我们要它的最小解。<bookmark mark='c'/>所以从q为真的状态开始。把一步能走进集合的状态都加进来，再来一遍。集合沿着箭头往回长。<bookmark mark='d'/>四轮之后不再变化，死胡同始终没进来。<bookmark mark='e'/>其他问题也一样处理，而时间只和结构的大小成正比。克拉克、爱默生和西斯特拉在1986年证明了这一点。",
+    # ------------------------------------------------------------------ the opening
+    "One invariant does it. <bookmark mark='a'/> There are two lists, alpha from i and beta from j, and the star keeps them apart. Alpha reversed, followed by beta, is always the original list reversed. <bookmark mark='b'/> Start a pass. i isn't nil, so its list has a first node, a. <bookmark mark='c'/> Unfold it, and call the rest k. <bookmark mark='d'/> The store into i dot next touches one cell. The small rule deals with that, and the frame rule carries both lists through untouched. <bookmark mark='e'/> Now i heads a new list: a, followed by beta. <bookmark mark='f'/> Rename, and the invariant is back. <bookmark mark='g'/> At the end alpha is empty, and j holds the whole list, reversed.":
+        "一个不变式就够了。<bookmark mark='a'/>有两条链表，从i开始的 alpha 和从j开始的 beta，星号把它们隔开。alpha 反过来，后面接上 beta，始终等于原链表反过来。<bookmark mark='b'/>开始一轮。i不是 nil，所以它的链表有第一个节点a。<bookmark mark='c'/>把它展开，其余的叫k。<bookmark mark='d'/>往 i 点 next 存值只碰一个单元。小规则处理它，框架规则把两条链表原样带过去。<bookmark mark='e'/>现在i领着一条新链表：a，后面是 beta。<bookmark mark='f'/>改个名，不变式又回来了。<bookmark mark='g'/>最后 alpha 空了，j装着整条反过来的链表。",
+    # ------------------------------------------------------------------ the opening
+    "The rules are small. <bookmark mark='a'/> To store into the cell at x, you need exactly that cell, and nothing else. Reading, allocating and freeing are just as local. <bookmark mark='b'/> Everything else comes back through the frame rule. If c takes P to Q, then it takes P star R to Q star R, as long as c doesn't change R's variables. <bookmark mark='c'/> What c touches is its footprint. The rest is the frame, and it stays as it was. <bookmark mark='d'/> So our store gives x points to three. <bookmark mark='e'/> Put y points to two beside it. The star already says they're two different cells, so there are no cases to check. O'Hearn calls this local reasoning.":
+        "规则很小。<bookmark mark='a'/>往x处的单元存值，只需要那一个单元，别的都不要。读取、分配、释放也一样局部。<bookmark mark='b'/>其他的一切通过框架规则回来。如果c把P变成Q，那它就把P星R变成Q星R，只要c不改变R的变量。<bookmark mark='c'/>c碰到的是它的足迹。其余是框架，原样不动。<bookmark mark='d'/>所以我们的存值得到x指向三。<bookmark mark='e'/>把y指向二放在旁边。星号已经说明它们是两个不同的单元，所以没有情形要分。奥赫恩把这叫做局部推理。",
+    # ------------------------------------------------------------------ the opening
+    "How can a SAT solver judge a claim about whole numbers?":
+        "SAT 求解器怎么能判断关于整数的断言？<bookmark mark='a'/>把它反过来。断言永远为真，恰好就是它的反面永不为真。所以我们问：有没有一个让它失败的情形？<bookmark mark='b'/>每个十六位数变成十六个是非变量。加法变成一串小加法器，把进位往下传，就像芯片里的电路。<bookmark mark='c'/>每个门变成一个新变量和几个子句。与门要三个。<bookmark mark='d'/>对交换来说，一共425个变量，1239个子句。不到一秒，我们的求解器就证明没有这样的情形。所以对每一对十六位的值，交换都是对的。",
+    # ------------------------------------------------------------------ the opening
+    "Each rule becomes a small calculation.":
+        "每条规则都变成一次小小的计算。<bookmark mark='a'/>赋值，就代入。两条语句，先做后面那条。条件语句，两个分支都做。断言多加一个要求，未知的值意味着对每个值都要成立。<bookmark mark='b'/>这是我们的工具在高斯那个循环的开头，循环要求它的不变式成立。<bookmark mark='c'/>往上越过 s 赋零，就把s写成零。越过 i 赋零，就把i写成零。<bookmark mark='d'/>剩下的必须能从n至少为零推出来，这显然成立。第一个条件就完成了。",
+    # ------------------------------------------------------------------ the opening
+    "So far we've proved nothing about a loop that never ends. For that we need a variant.":
+        "对于永不结束的循环，到现在我们什么也没证明。为此需要一个变式。<bookmark mark='a'/>找一个绝不低于零、每一轮都变小的数。这里是 high 减 low。<bookmark mark='b'/>把 low 移到 mid 加一，差距缩小，因为 mid 至少是 low。把 high 移到 mid，也缩小，因为 mid 小于 high。<bookmark mark='c'/>两者都需要中点在范围内。用教科书那一行，求解器表明这一条也不成立。<bookmark mark='d'/>每一轮差距都在缩小，而一个自然数不可能永远缩小下去。",
+    # ------------------------------------------------------------------ the opening
+    "Now put the textbook line back: add low and high, and halve.":
+        "现在把教科书上那一行放回来：low 加 high，再除以二。<bookmark mark='a'/>求解器找到一个失败的情形。low 是15072，high 是25558。<bookmark mark='b'/>它们的和，40630，十六位装不下。它绕回到负24906。<bookmark mark='c'/>除以二，得到负12453。数组里没有这样的位置。<bookmark mark='d'/>乔恩·本特利在《编程珠玑》里证明过正确的版本，也有同样的一行。他的证明对数学里的数来说是对的，对机器来说是错的。",
+    # ------------------------------------------------------------------ the opening
+    "Our checker looks only at the bones of the loop.":
+        "我们的检查器只看循环的骨架。<bookmark mark='a'/>和数组的比较变成一个未知的c，每一轮都是新的。所以我们证明的东西，对每个数组、每个目标都成立。<bookmark mark='b'/>里面的断言是：中间下标在范围内。<bookmark mark='c'/>我们给出不变式：low 在零和 high 之间。还给出一个变式：high 减 low。<bookmark mark='d'/>出来五个条件。我们的 SAT 求解器在十六位整数上检查，五个都成立。最难的花了一两秒。至于它找到的是不是正确的元素，需要对数组推理，这个小检查器没有包括。",
+    # ------------------------------------------------------------------ the opening
+    "The idea is as old as the computers themselves.":
+        "这个想法和计算机本身一样老。<bookmark mark='a'/>1949年6月，在剑桥，艾伦·图灵做了一个简短的报告，叫《检查一个大型例程》。他的例子是在一台不会做乘法的机器上，靠一遍遍相加算出n的阶乘。这是一个同样风格的例程。<bookmark mark='b'/>图灵在流程图旁边写下断言。每当经过这里，u等于r的阶乘。在内层循环里，u是s乘r的阶乘。<bookmark mark='c'/>到停止框，断言就是规约本身。<bookmark mark='d'/>我们取n等于五运行，每次经过，断言都成立。而论证覆盖了每一个n。",
+    # ------------------------------------------------------------------ the opening
+    "Nobody tests a new bridge by driving heavier and heavier lorries over it until it falls down.":
+        "没人会用越来越重的卡车去压一座新桥，直到它塌掉，这样来检验它。<bookmark mark='a'/>工程师先算出它能承受多少，然后才动手造。<bookmark mark='b'/>对程序，我们大多反着来。先让卡车开过去，哪里坏了再修。<bookmark mark='c'/>做游戏，这没关系。可如今程序在开飞机、管钱。谁已经先算清楚了，还有谁也可以这样做？",
+    # ------------------------------------------------------------------ the opening
+    "You have a long column of numbers to add, and nobody can tell you the right answer. So you give it to two friends, separately.":
+        "你有一长列数字要加，可没人能告诉你正确答案。于是你分别交给两个朋友。<bookmark mark='a'/>他们带回同样的总数，你就信了。<bookmark mark='b'/>他们带回不同的总数，那么有一件事可以肯定：至少有一个人错了。你不知道答案，却发现了错误。<bookmark mark='c'/>如果你要检查的是一台翻译程序的机器，这就很管用。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody has read through your essay and found no mistakes. Is that good news? It depends on the reader.":
+        "有人把你的作文看了一遍，没发现错误。这是好消息吗？要看是谁看的。<bookmark mark='a'/>有个妙招。故意放进十个错误，请他再看一遍。<bookmark mark='b'/>他找出了三个。<bookmark mark='c'/>现在你对作文有了点了解，对看的人了解得更多。一个通过的测试，就像有人说：我看挺好。怎样才能知道它当时醒着没有？",
+    # ------------------------------------------------------------------ the opening
+    "Four friends want to go to the cinema, but only if everybody comes. Three have said yes. The fourth hasn't answered.":
+        "四个朋友想去看电影，但要所有人都去才去。三个说好。第四个还没回。<bookmark mark='a'/>时间不早了，好座位快没了，有人说：唉，会来的，我先把票买了。<bookmark mark='b'/>一小时后消息来了：抱歉，我去不了。<bookmark mark='c'/>规矩本来清清楚楚。那么到底哪里错了，错在哪一步？在计算机那里，这个问题关系到钱。",
+    # ------------------------------------------------------------------ the opening
+    "Your letter is going to Japan. One friend puts it into English, another turns the English into Korean, and a third turns that into Japanese.":
+        "你的信要寄到日本。一位朋友把它译成英文，另一位把英文译成韩文，第三位再译成日文。<bookmark mark='a'/>最后出来的，你一个字也看不懂。<bookmark mark='b'/>可假如每个人都能向你证明，自己什么也没改变呢？三个小小的保证，你就能信任整条链。<bookmark mark='c'/>你运行的每个程序，都是这样一步步从人写的东西翻译过来的。是谁保证的？",
+    # ------------------------------------------------------------------ the opening
+    "A parcel office takes in thousands of parcels a day, from anybody. Strangers, cheats, people in a hurry.":
+        "一个包裹站每天收几千个包裹，谁都可以送来。陌生人，骗子，赶时间的人。<bookmark mark='a'/>但只有一个人掌管印章，而且盖章之前什么都要检查。<bookmark mark='b'/>所以你不用信任所有那些陌生人。看到印章就够了。<bookmark mark='c'/>你只要盯紧一张桌子。能不能为数学也造这样一张桌子？",
+    # ------------------------------------------------------------------ the opening
+    "Three metres plus four kilograms makes seven what?":
+        "三米加四公斤，等于七个什么？<bookmark mark='a'/>老师当场就划掉了。不用检查加法，甚至不用看数字。<bookmark mark='b'/>单位错了，所以不管数字是多少，答案都没有意义。<bookmark mark='c'/>这是整个科学里最便宜的检查，却能抓住多得惊人的错误。要是程序的每一行在运行之前都这样检查一遍呢？",
+    # ------------------------------------------------------------------ the opening
+    "You're at the till with ten euros. Is it enough? You don't add up every cent.":
+        "你站在收银台前，手里有十欧元。够吗？你不会一分一分地加。<bookmark mark='a'/>面包绝不超过三块。奶酪不到五块。苹果顶多两块。<bookmark mark='b'/>所以不管真实价格是多少，总共不超过十块，你可以放心了。<bookmark mark='c'/>当然，如果估得太小心，也会白担心一场。但你绝不会钱不够。计算机能不能这样检查一个程序？",
+    # ------------------------------------------------------------------ the opening
+    "Write down every even number below a million. You'd fill a fat book, and most of a month.":
+        "把一百万以下的偶数全写出来。你会写满厚厚一本书，花掉大半个月。<bookmark mark='a'/>或者你可以写：一百万以下的偶数。一句话，一个数也没漏。<bookmark mark='b'/>清单会随着上面的东西一起变长。描述却不一定。<bookmark mark='c'/>那么，当东西多得列不完时，我们能不能只跟描述打交道，根本不去看那些东西？",
+    # ------------------------------------------------------------------ the opening
+    "A farmer has to take a fox, a goose and a sack of corn across a river, and the boat holds only one of them at a time. Leave the fox with the goose, and there's no goose. Leave the goose with the corn, and there's no corn.":
+        "农夫要把一只狐狸、一只鹅和一袋玉米运过河，船每次只能带一样。把狐狸和鹅留在一起，鹅就没了。把鹅和玉米留在一起，玉米就没了。<bookmark mark='a'/>你可以苦想一个小时。<bookmark mark='b'/>也可以把两岸可能出现的情形全写下来。一共才十六种。<bookmark mark='c'/>划掉坏的，在其余的之间连线，答案就是一条路。",
+    # ------------------------------------------------------------------ the opening
+    "Before you leave on holiday you ask your brother to water the plant by the window. You ask your sister to water the one Grandma gave you.":
+        "去度假之前，你请哥哥给窗边的那盆花浇水。又请妹妹给外婆送的那盆花浇水。<bookmark mark='a'/>两个人都很可靠。你回到家，花淹死了。<bookmark mark='b'/>那是同一盆花。它有两个名字，却没人注意到。<bookmark mark='c'/>他们各自把一盆花照顾得好好的。在程序里，许多名字可以指向同一样东西。怎样才能说清楚，两样东西真的是两样？",
+    # ------------------------------------------------------------------ the opening
+    "School starts at half past eight. The bus takes twenty minutes, the walk to the stop five, and breakfast fifteen. When must you get up?":
+        "学校八点半上课。公交车要二十分钟，走到车站五分钟，吃早饭十五分钟。你最晚几点得起床？<bookmark mark='a'/>没人会从床边往后算。你从校门口开始，一样一样往回减。<bookmark mark='b'/>八点十分上车。八点零五分出门。七点五十分吃早饭。<bookmark mark='c'/>这就是还来得及的最晚时间。从目标出发，倒着走，答案自己就出来了。",
+    # ------------------------------------------------------------------ the opening
+    "An old car counts its kilometres on five little wheels. For years it's right every single day.":
+        "一辆老汽车用五个小转轮记公里数。多少年来，它每天都对。<bookmark mark='a'/>谁来检查，都会说没毛病。<bookmark mark='b'/>后来它走到了九万九千九百九十九。再走一公里，这条街上最老的车就成了全新的。<bookmark mark='c'/>毛病从造好那天起就在里面。天天用、用了好多年，也没能发现它。那什么能发现？",
+    # ------------------------------------------------------------------ the opening
+    "Think of a number. Double it. Add ten. Halve it. Now take away the number you first thought of.":
+        "想一个数。乘以二。加十。除以二。再减去你最初想的那个数。<bookmark mark='a'/>你得到五。<bookmark mark='b'/>我不知道你的数，也不需要知道。不管是几，它在路上自己消掉了。<bookmark mark='c'/>这不是拿几个碰巧的数试出来的。对每一个数都成立，一行中学代数就能说明。对一个程序，我们也能这样做吗？",
+    # ------------------------------------------------------------------ the opening
+    "King Midas was granted one wish. Let everything I touch turn to gold, he said, and that's exactly what he got.":
+        "国王弥达斯可以许一个愿。让我碰到的一切都变成金子，他说。他得到的正是这个。<bookmark mark='a'/>杯子变成了金子，桌子也是。<bookmark mark='b'/>手里的面包也是。<bookmark mark='c'/>魔法没有出错。它丝毫不差地照办了。错在那个愿望。所以，在问一个程序对不对之前，我们最好想清楚自己许的是什么愿。",
     # ------------------------------------------------------------------ s01_hook
     "Three bugs. <bookmark mark='a'/> In 1996 the first Ariane 5":
         "三个错误。<bookmark mark='a'/>1996年，第一枚阿丽亚娜5型火箭在发射37秒后自毁，原因是一段重用的代码把一个64位浮点数转换成16位整数，结果溢出了。"

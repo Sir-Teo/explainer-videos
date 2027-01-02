@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -11,9 +12,25 @@ from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Hilbert(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pell()
         self.dprm()
         self.primes()
+
+    def way_in(self):
+        with self.voiceover(
+            "An old puzzle has soldiers standing in equal square blocks. One general joins them, and together "
+            "they form one big square. <bookmark mark='a'/> With two blocks it's easy. Four and four, plus one, "
+            "is nine. <bookmark mark='b'/> With three blocks it's easier still. <bookmark mark='c'/> Now make it "
+            "sixty-one blocks. You try for hours, and nothing fits. Do you keep going, or is there no answer?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(VGroup(*[Circle(radius=0.15, stroke_width=0).set_fill('#5AC8FA', 1) for _ in range(9)]).arrange_in_grid(3, 3, buff=0.1), VGroup(*[Circle(radius=0.15, stroke_width=0).set_fill('#5AC8FA', 1) for _ in range(9)]).arrange_in_grid(3, 3, buff=0.1), B.say_('+ 1', '#FFD166', 110), B.arrow(), B.say_('?', '#FFD166', 150), buff=0.5), r"squares, and one general"),
+                B.Panel(B.row(VGroup(*[Circle(radius=0.15, stroke_width=0).set_fill('#5AC8FA', 1) for _ in range(4)]).arrange_in_grid(2, 2, buff=0.1), VGroup(*[Circle(radius=0.15, stroke_width=0).set_fill('#5AC8FA', 1) for _ in range(4)]).arrange_in_grid(2, 2, buff=0.1), B.say_('+ 1 =', '#FFD166', 100), VGroup(*[Circle(radius=0.15, stroke_width=0).set_fill('#4CD98A', 1) for _ in range(9)]).arrange_in_grid(3, 3, buff=0.1), buff=0.5), r"4 + 4 + 1 = 9"),
+                B.Panel(B.row(VGroup(*[Circle(radius=0.15, stroke_width=0).set_fill('#5AC8FA', 1) for _ in range(1)]).arrange_in_grid(1, 1, buff=0.1), VGroup(*[Circle(radius=0.15, stroke_width=0).set_fill('#5AC8FA', 1) for _ in range(1)]).arrange_in_grid(1, 1, buff=0.1), VGroup(*[Circle(radius=0.15, stroke_width=0).set_fill('#5AC8FA', 1) for _ in range(1)]).arrange_in_grid(1, 1, buff=0.1), B.say_('+ 1 =', '#FFD166', 100), VGroup(*[Circle(radius=0.15, stroke_width=0).set_fill('#4CD98A', 1) for _ in range(4)]).arrange_in_grid(2, 2, buff=0.1), buff=0.5), r"1 + 1 + 1 + 1 = 4"),
+                B.Panel(B.row(B.say_(r'61 $\times$', '#FF7A7A', 130), VGroup(*[Circle(radius=0.15, stroke_width=0).set_fill('#5AC8FA', 1) for _ in range(9)]).arrange_in_grid(3, 3, buff=0.1), B.say_('+ 1 = ?', '#FFD166', 120), buff=0.5), r"keep trying, or give up?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Hilbert's tenth problem", r"Can you decide whether an equation has whole-number "
@@ -40,7 +57,16 @@ class Hilbert(WatchScene):
                   color=WHITE),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            "Hilbert asked for an algorithm deciding integer polynomial solvability. <bookmark mark='a'/> Pell's equation illustrates distant witnesses: take positive nonsquare D and require y positive. Continued fractions give least solutions, including the thirty-digit x for D equal to nine hundred and ninety-one. <bookmark mark='b'/> Our deterministic brute search finds D thirteen in one hundred and eighty attempts and D twenty-nine in one thousand, eight hundred and twenty. A million attempts for sixty-one find none. <bookmark mark='c'/> For positive nonsquare D, Lagrange's theorem ensures a positive solution. We retain every convergent through the least one, check its exact identity, and record nine timing repetitions. <bookmark mark='d'/> A cutoff only excludes the searched range. General no-solution claims require a proof, not merely a search that has not yet found a witness."
+            
+            
+            "In 1900 David Hilbert asked for such a method, for every equation in whole numbers. Here's why it's "
+            "hard. <bookmark mark='a'/> These are the smallest answers to the soldiers' puzzle, for different "
+            "numbers of blocks. For nine hundred and ninety-one, x has thirty digits. <bookmark mark='b'/> Trying "
+            "numbers one by one, thirteen takes a hundred and eighty tries. Twenty-nine takes one thousand, eight "
+            "hundred and twenty. And for sixty-one, a million tries find nothing. <bookmark mark='c'/> For this "
+            "puzzle there's a cleverer way, and there's always an answer unless the number is itself a square. "
+            "<bookmark mark='d'/> But for equations in general, an empty search proves nothing. The answer may be "
+            "one step further on."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -54,7 +80,16 @@ class Hilbert(WatchScene):
 
     def dprm(self):
         with self.voiceover(
-            "The answer took seventy years and four people. <bookmark mark='a'/> Call a set of numbers Diophantine if, over natural-number parameters and auxiliary variables, an integer-coefficient polynomial vanishes exactly for its members. Integer-variable solvability is equivalent by standard encodings, such as sums of four squares for nonnegativity. <bookmark mark='b'/> In 1961 Martin Davis, Hilary Putnam and Julia Robinson proved that every recognizable set is Diophantine, provided that exponentiation is. <bookmark mark='c'/> In 1970 Yuri Matiyasevich, aged twenty-two, closed the gap: the relation y equals two to the x is Diophantine, with a construction built on the Fibonacci numbers. <bookmark mark='d'/> So the recognizable sets and the Diophantine sets are the same. <bookmark mark='e'/> In particular there is a polynomial that has a solution exactly when machine number n halts on itself. <bookmark mark='f'/> A process for Hilbert's problem would decide halting. There is none."
+            
+            "The answer took seventy years and four people. <bookmark mark='a'/> Say that an equation describes a "
+            "set of numbers, if putting a number in gives an equation with a solution exactly when the number "
+            "belongs. <bookmark mark='b'/> In 1961 Martin Davis, Hilary Putnam and Julia Robinson came within one "
+            "step. If some equation could describe powers, then equations could describe everything a machine can "
+            "recognize. <bookmark mark='c'/> In 1970 Yuri Matiyasevich, aged twenty-two, found one, hidden in the "
+            "Fibonacci numbers. <bookmark mark='d'/> So equations can describe whatever programs can confirm. "
+            "<bookmark mark='e'/> In particular, there's an equation that has a solution exactly when machine "
+            "number n stops on itself. <bookmark mark='f'/> A method for Hilbert's equations would solve the "
+            "halting problem. So there isn't one."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(pix.math(r"p(x, y, z) = 0\,?", HEAD, 130), B.pic("hourglass", 2.3), buff=1.0), r"seventy years, four people", HEAD),
@@ -69,7 +104,14 @@ class Hilbert(WatchScene):
 
     def primes(self):
         with self.voiceover(
-            "Recognizable sets are Diophantine, including the primes. <bookmark mark='a'/> Jones, Sato, Wada and Wiens wrote a twenty-six-variable polynomial of degree twenty-five. <bookmark mark='b'/> Over nonnegative integer inputs, its positive values are exactly the primes. <bookmark mark='c'/> It is k plus two times one minus a sum of fourteen squares. Positivity forces every square to vanish. For each prime k plus two, THERE EXISTS an auxiliary tuple satisfying those equations. An arbitrary auxiliary tuple need not satisfy them. <bookmark mark='d'/> This is a representation theorem, not an efficient prime generator or a measured assertion about random inputs. The existential auxiliary variables carry the computation."
+            
+            "So there has to be an equation for the primes. Somebody wrote it down. <bookmark mark='a'/> Jones, "
+            "Sato, Wada and Wiens found a formula with twenty-six letters in it. <bookmark mark='b'/> Put whole "
+            "numbers, zero or more, in for all the letters. Whenever the result is positive, it's a prime, and "
+            "every prime turns up. <bookmark mark='c'/> Here's the secret. It's k plus two, times one minus "
+            "fourteen squares. It can only be positive if all fourteen squares are zero, and those fourteen "
+            "conditions together say that k plus two is prime. <bookmark mark='d'/> Don't try to find primes with "
+            "it. It only says what prime means."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(pix.cells(("2", "3", "5", "7", "11", "13", "17"), color=YES, side=1.3, size=64), r"a polynomial whose positive values are the primes", HEAD),

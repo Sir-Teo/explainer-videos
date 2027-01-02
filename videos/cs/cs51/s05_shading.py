@@ -4,6 +4,9 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, image, load
 
@@ -25,10 +28,26 @@ def vec(o, deg, length, color, tex, side=RIGHT, width=5):
 class Shading(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cosine()
         self.phong()
         self.blinn()
         self.normals()
+
+    def way_in(self):
+        with self.voiceover(
+            "Draw a circle. It could be a coin. <bookmark mark='a'/> Now darken one side. Suddenly it's a ball. "
+            "<bookmark mark='b'/> Add a small white spot near the top, and it's a polished ball, perhaps a "
+            "billiard ball. <bookmark mark='c'/> The outline never changed. All of that, the roundness and the "
+            "shine, is in how bright each place is. How would a computer know where to put the dark?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(Circle(radius=1.4, color='#C9D3E0', fill_opacity=1)), r"a coin"),
+                B.Panel(B.row(VGroup(*[Circle(radius=1.5 - 0.1 * k, fill_opacity=1, stroke_width=0, color=interpolate_color(ManimColor('#1B2431'), ManimColor('#DCE6F2'), k / 12)).shift((UP + LEFT) * 0.05 * k) for k in range(13)])), r"darken one side: a ball"),
+                B.Panel(B.row(VGroup(*[Circle(radius=1.5 - 0.1 * k, fill_opacity=1, stroke_width=0, color=interpolate_color(ManimColor('#1B2431'), ManimColor('#DCE6F2'), k / 12)).shift((UP + LEFT) * 0.05 * k) for k in range(13)], Circle(radius=0.16, fill_opacity=1, stroke_width=0, color=WHITE).shift((UP + LEFT) * 0.68))), r"a white spot: it shines"),
+                B.Panel(B.row(D.sun(), B.arrow(), VGroup(*[Circle(radius=1.5 - 0.1 * k, fill_opacity=1, stroke_width=0, color=interpolate_color(ManimColor('#1B2431'), ManimColor('#DCE6F2'), k / 12)).shift((UP + LEFT) * 0.05 * k) for k in range(13)]), B.say_(r'?'), buff=0.7), r"where does the dark go?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Shading", r"How bright is a surface, \ seen from here?", lit=(1971, 1975, 1977), extra=((1971, r"Gouraud shading"), (1975, r"Phong"), (1977, r"Blinn")), part=PART, said="Chapter four. Shading.")
@@ -269,14 +288,15 @@ class Shading(WatchScene):
                              r"squashed; \ engines pass a separate normal matrix to their shaders", 5.0, font_size=19,
                              color=WHITE).next_to(whys[3], DOWN, buff=0.35).align_to(rows, LEFT)
         with self.voiceover(
-            "One last trap, back in chapter one's matrices. <bookmark mark='a'/> Normals are directions, so they "
-            "are not translated. But squash a circle into an ellipse and move its normals with the same matrix, "
-            "and they tilt: they are no longer perpendicular to the surface, and the lighting is wrong. "
-            "<bookmark mark='b'/> Why? A normal is defined by being perpendicular to every tangent. "
-            "<bookmark mark='c'/> Slip the identity, M inverse times M, between them. <bookmark mark='d'/> The "
-            "tangents move by M, so to keep the product zero, normals must move by the inverse transpose. "
-            "<bookmark mark='e'/> For rotations the two are the same matrix, which is why the mistake hides until "
-            "an object is stretched, and why engines hand their shaders a separate normal matrix."
+            
+            "One last trap. <bookmark mark='a'/> A normal is an arrow that sticks straight out of a surface. "
+            "Squash a circle into an ellipse, move its normals with the same matrix, and they tilt. They no "
+            "longer stick straight out, and the light comes out wrong. <bookmark mark='b'/> What makes a normal a "
+            "normal? It's perpendicular to every tangent. <bookmark mark='c'/> Slip M inverse times M between "
+            "them, which changes nothing. <bookmark mark='d'/> The tangents move by M, so to keep the product "
+            "zero, the normals must move by the inverse transpose. <bookmark mark='e'/> For plain turns the two "
+            "are the same. So the mistake hides until somebody stretches something, and that's why engines hand "
+            "their shaders a separate normal matrix."
         ) as vo:
             self.play(FadeIn(head), FadeIn(shape), FadeIn(ml), FadeIn(ill))
             vo.wait_until("a")

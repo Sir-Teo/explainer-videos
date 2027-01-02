@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs48.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -16,7 +19,24 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.learned()
+
+    def way_in(self):
+        with self.voiceover(
+            "Look up zebra in a dictionary. You don't open it in the middle. You open it near the end, because "
+            "you know how words are spread. <bookmark mark='a'/> For aardvark, you'd hardly open it at all. "
+            "<bookmark mark='b'/> An ordinary index knows nothing like that. It's always asking: bigger or "
+            "smaller, bigger or smaller. <bookmark mark='c'/> Could a data structure learn what you know about a "
+            "dictionary?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4), B.arrow(), B.say_(r'zebra', '#FFD166', 120), buff=0.8), r"open it near the end"),
+                B.Panel(B.row(B.say_(r'aardvark', '#5AC8FA', 120), B.arrow(), B.say_(r'p. 1', '#C9D3E0', 100), buff=0.8), r"hardly open it at all"),
+                B.Panel(B.row(B.say_(r'$<$', '#FF7A7A', 170), B.say_(r'$>$', '#4CD98A', 170), B.say_(r'$<$', '#FF7A7A', 170), buff=1.2), r"smaller, bigger, smaller"),
+                B.Panel(picture("brain > btree"), r"can an index learn the spread?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ design as a science", r"Can a design be predicted, \ not just argued?", lit=(2018, 2021), extra=((2018, r"learned index structures"),

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -40,10 +42,26 @@ def sci(v: float, digits: int = 1) -> str:
 class Quadrature(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rules()
         self.gauss()
         self.measured()
         self.montecarlo()
+
+    def way_in(self):
+        with self.voiceover(
+            "How salty is the soup? You don't drink the whole pot to find out. <bookmark mark='a'/> If it's been "
+            "stirred, one spoon is enough. If it hasn't, you dip at the top, in the middle, and near the bottom. "
+            "<bookmark mark='b'/> Each spoon costs something, so you want as few as you can. <bookmark mark='c'/> "
+            "Where should they go in, and how much should you trust each one?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("teacup > ?"), r"how salty is it?"),
+                B.Panel(B.row(B.pic('teacup', 2.2), B.pic('teacup', 2.2), B.pic('teacup', 2.2), buff=0.8), r"top, middle, bottom"),
+                B.Panel(picture("euro > teacup"), r"every spoon costs something"),
+                B.Panel(picture("target + scales"), r"where, and how much to trust?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Quadrature", r"How few samples does an integral need?", lit=(1814, 1949), extra=((1814, r"Gauss: \ optimal nodes"),
@@ -152,14 +170,15 @@ class Quadrature(WatchScene):
         cap = label(r"Gauss--Legendre nodes for $n = 2, \dots, 8$; \ dot size: \ weight", font_size=17,
                     color=GREY_A).next_to(lines, UP, buff=0.25)
         with self.voiceover(
-            "Both rules fix the sample points and choose only the weights. In 1814 Carl Friedrich Gauss chose the "
-            "points too. <bookmark mark='a'/> With two points there are four unknowns, two nodes and two weights, "
-            "<bookmark mark='b'/> so we may demand the right answer for one, x, x squared and x cubed. "
-            "<bookmark mark='c'/> Solving gives weights of one at plus and minus one over root three: two samples, "
-            "exact for every cubic. <bookmark mark='d'/> With n points the rule is exact up to degree two n minus "
-            "one. The nodes are the roots of Legendre polynomials, crowded towards the ends like chapter eleven's "
-            "Chebyshev points. <bookmark mark='e'/> Gene Golub and John Welsch showed in 1969 that they are the "
-            "eigenvalues of a symmetric tridiagonal matrix, so chapter six's QR algorithm computes them."
+            
+            "Both rules fix where to sample, and choose only how much each sample counts. In 1814 Gauss chose the "
+            "places as well. <bookmark mark='a'/> With two points that gives four unknowns: two places and two "
+            "weights. <bookmark mark='b'/> So we can ask for the right answer on four things: one, x, x squared "
+            "and x cubed. <bookmark mark='c'/> Solve, and the places are plus and minus one over root three, with "
+            "weights of one. Two samples, exact for every cubic. <bookmark mark='d'/> With n points it's exact up "
+            "to degree two n minus one. The places are roots of Legendre polynomials, and they crowd towards the "
+            "ends. <bookmark mark='e'/> In 1969 Golub and Welsch showed that they're also the eigenvalues of a "
+            "small matrix, so the QR algorithm can find them."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

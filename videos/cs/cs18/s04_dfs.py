@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, load,
                                    mono, words)
@@ -13,9 +16,25 @@ POS = {"a": (-5.2, 1.4), "b": (-3.6, 1.4), "c": (-4.4, 0.0), "d": (-5.2, -1.4), 
 class Dfs(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.times()
         self.parentheses()
         self.classes()
+
+    def way_in(self):
+        with self.voiceover(
+            "You look up volcanoes in an encyclopedia, and the page mentions Iceland. So you keep a finger there, "
+            "and turn. <bookmark mark='a'/> That mentions Vikings, so another finger goes in. <bookmark "
+            "mark='b'/> When a page has nothing new, you go back to your last finger. <bookmark mark='c'/> And "
+            "the order in which the fingers come out turns out to matter."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4), B.pic('hand', 2.0), buff=0.5), r"one page leads to another"),
+                B.Panel(B.row(D.book(1.8), B.arrow(), D.book(1.8), B.arrow(), D.book(1.8), buff=0.4), r"deeper, a finger in each page"),
+                B.Panel(B.row(D.book(1.8), B.pic('repeat', 2.0), D.book(1.8), buff=0.5), r"nothing new? one step back"),
+                B.Panel(B.row(B.say_(r'3', '#FFD166', 130), B.arrow(), B.say_(r'2', '#FFD166', 130), B.arrow(), B.say_(r'1', '#FFD166', 130), buff=0.5), r"the order they came out"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Depth-first search", r"What does a thread through a maze remember?", lit=(1972,), extra=((1882, r"Tr\'emaux: \ maze solving"), (1972, r"Tarjan: \ DFS and its uses")), part=PART, said="Chapter three. Depth-first search.")

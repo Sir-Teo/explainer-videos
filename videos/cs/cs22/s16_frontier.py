@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono, words)
 
@@ -11,10 +12,26 @@ from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, m
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.exact()
         self.threesum()
         self.neighbours()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "Here's a list of numbers. Can you find three that add up to nothing? <bookmark mark='a'/> With a "
+            "dozen, it takes you a minute or two. <bookmark mark='b'/> With a million, even a fast computer has a "
+            "long job, and nobody knows a really better way. <bookmark mark='c'/> It looks like a toy. But dozens "
+            "of questions about points and lines are stuck behind this very one."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'$-$7', '#FFD166', 100), B.say_(r'12', '#5AC8FA', 100), B.say_(r'3', '#FFD166', 100), B.say_(r'$-$5', '#5AC8FA', 100), B.say_(r'4', '#FFD166', 100), B.say_(r'9', '#5AC8FA', 100), buff=0.6), r"which three make zero?"),
+                B.Panel(B.row(*[B.say_(t, '#4CD98A', 110) for t in (r'$-$7', '+', '3', '+', '4', '=', '0')], buff=0.35), r"found it"),
+                B.Panel(picture("server_rack > hourglass"), r"a million numbers take long"),
+                B.Panel(picture("lock + graph"), r"many questions behind one door"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ exactness, \ 3SUM \ and nearest neighbours", r"What can geometry still not do fast, \ or right?", lit=(1995, 2015), extra=((1995, r"Gajentaan--Overmars"), (2015, r"Andoni--Razenshteyn")), part=PART, said="Chapter fifteen. Frontier: exactness, three-sum, and nearest neighbours.")
@@ -26,7 +43,16 @@ class Frontier(WatchScene):
             p = [np.array(q, float) for q in ((-1.4, -0.7, 0), (0, e, 0), (1.4, 0.7, 0))]
             return VGroup(DashedLine(p[0], p[2], color=GREY_C, stroke_width=4), *[Dot(q, radius=0.17, color=HEAD if k == 1 else LAM) for k, q in enumerate(p)])
         with self.voiceover(
-            "Robustness requires more than one exact determinant. <bookmark mark='a'/> Exact predicates support correct combinatorial decisions when the algorithm's invariants, constructions and degeneracy conventions are also correct. Our underflow witness showed why a filter must certify its arithmetic conditions. <bookmark mark='b'/> The displayed rational-to-float timing ratio comes from this Python implementation on these near-collinear inputs. It is not a universal price of exactness. Raw repetitions and matching outputs are retained. <bookmark mark='c'/> Adaptive filters use a cheap certified case and fall back when necessary. Our fallback uses Python rationals; Shewchuk's expansion arithmetic is a different implementation. <bookmark mark='d'/> Symbolic perturbation consistently selects a combinatorial convention for degenerate inputs. It does not repair already-rounded constructed coordinates. <bookmark mark='e'/> Intersections can increase coordinate complexity, especially through repeated constructions. Exact constructions, interval methods and snap-rounding techniques make different precision and topology tradeoffs. We do not infer a general three-dimensional impossibility or open problem from this example."
+            
+            "Can geometry be right every time? <bookmark mark='a'/> Getting one sign right is only the start. The "
+            "rest of the program has to be right as well, and have a rule for ties. Our tiny triangle showed how "
+            "easily a test can fool itself. <bookmark mark='b'/> Exact sums are much slower. This is how much, in "
+            "our program, on points that are nearly in line. <bookmark mark='c'/> So use the quick way when you "
+            "can, and the slow one when you must. <bookmark mark='d'/> For ties, you can pretend that every point "
+            "has moved by a hair. That settles each tie the same way every time. It doesn't repair numbers that "
+            "were already rounded. <bookmark mark='e'/> And when new points are built from old ones, and more "
+            "from those, the exact numbers get longer and longer. Sooner or later you have to round, and the art "
+            "is to do it without tying the map in knots."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(pix.mono("0.1 + 0.2", DATA, 76), label(r"$\neq$", font_size=130, color=NO), pix.mono("0.3", DATA, 76), buff=0.6), r"exact geometric computation", HEAD),
@@ -78,7 +104,15 @@ class Frontier(WatchScene):
             lines.width = 6.6
             lines.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "Three-sum asks whether three distinct input positions sum to zero. We use distinct numerical values for this geometric reduction. <bookmark mark='a'/> Sorting and two pointers give a quadratic algorithm in the arithmetic model. <bookmark mark='b'/> Map each value a to a, a cubed. For distinct a, b and c, the collinearity determinant factors into pairwise differences times a plus b plus c. <bookmark mark='c'/> Our fourteen values are distinct, so the factorization applies. <bookmark mark='d'/> Exhaustively checking all triples finds the same two zero sums and two collinear triples. <bookmark mark='e'/> Gajentaan and Overmars developed reductions connecting three-sum to families of geometric decision problems. Those are conditional hardness relationships. <bookmark mark='f'/> The cited 2014 and 2018 real-RAM results improve logarithmic factors. A conjecture excluding n to the two minus epsilon algorithms requires a specified model and number domain; it is not a proved lower bound or a statement about every restricted integer instance."
+            
+            "Back to the list of numbers. <bookmark mark='a'/> Sort them, and then work inwards from both ends. "
+            "That takes about n squared steps. <bookmark mark='b'/> Now the surprise. Turn each number a into the "
+            "point a, a cubed. Three of these points lie on one line exactly when their numbers add up to zero. "
+            "<bookmark mark='c'/> Here are our fourteen numbers. <bookmark mark='d'/> Two triples add up to zero, "
+            "and the same two lie on lines. We checked them all. <bookmark mark='e'/> Gajentaan and Overmars "
+            "found many problems like this. If you could solve one of them much faster, you could solve this "
+            "puzzle much faster too. <bookmark mark='f'/> In 2014 and 2018 people shaved a little off the n "
+            "squared. Whether you can do much better, nobody has proved either way."
         ) as vo:
             self.play(FadeIn(head), FadeIn(axes))
             vo.wait_until("a")
@@ -108,7 +142,15 @@ class Frontier(WatchScene):
             at = {"a": (0, 0), "b": (1.2, 0.8), "c": (1.2, -0.8), "d": (2.4, 0.1), "e": (4.0, 0.1)}
             return pix.graph(at, ["ab", "ac", "bd", "cd", "bc"] + ([] if stuck else ["de"]), names={k: "" for k in at}, colors={"e": YES, "a": HEAD}, r=0.28, hot=[] if stuck else ["ab", "bd", "de"])
         with self.voiceover(
-            "Approximate near-neighbour theory needs a precise problem. <bookmark mark='a'/> Exact-search lower bounds depend on dimension, metric, storage and the cell-probe model; they do not prohibit every small fast index on structured data. <bookmark mark='b'/> For the randomized Euclidean near-neighbour task at a chosen radius, with constant success probability and approximation c greater than one, data-independent hashing has an exponent approaching one over c squared under its standard asymptotic assumptions. <bookmark mark='c'/> Andoni and Razenshteyn's 2015 data-dependent scheme attains rho equal to one over two c squared minus one, with dimension and space factors shown here. Its optimality comparison concerns a hashing model, not every possible index. <bookmark mark='d'/> Indyk and Xu's 2023 paper already gives hard instances for HNSW, NSG and fast-preprocessing DiskANN. <bookmark mark='e'/> The paper also proves low-intrinsic-dimension guarantees for slow-preprocessing DiskANN, a distinct construction. An algorithm name alone does not transfer a theorem between those variants."
+            
+            "And finding neighbours in many dimensions? <bookmark mark='a'/> In the worst case, getting the exact "
+            "answer seems to need either a huge index or a long search. That doesn't rule out doing well on real "
+            "data. <bookmark mark='b'/> If a neighbour up to c times further away will do, hashing helps. The "
+            "cost is n to a power, about one over c squared. <bookmark mark='c'/> In 2015 Andoni and Razenshteyn "
+            "made it smaller, by letting the hash adapt to the data. Among methods of this kind, that's as good "
+            "as it gets. <bookmark mark='d'/> In 2023 Indyk and Xu built inputs on which several popular networks "
+            "fail badly, HNSW among them. <bookmark mark='e'/> And for one version, a slowly built DiskANN, they "
+            "proved a promise that holds when the data is simple enough. So the details matter."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(near(), r"nearest neighbours: what is possible?", HEAD),
@@ -126,7 +168,14 @@ class Frontier(WatchScene):
             ls = [((-1.9, -0.95), (1.9, 0.95)), ((-1.9, 0.95), (1.9, -0.95)), ((0, -1.4), (0, 1.7)), ((-1.4, -1.4), (-1.4, 1.5))]
             return VGroup(*[Line([*a, 0], [*b, 0], stroke_width=5, color=DATA) for a, b in ls], *[Dot([*q, 0], radius=0.15, color=HEAD) for q in p])
         with self.voiceover(
-            "Here are three research exercises with a dated starting point. <bookmark mark='a'/> For three-sum, write down the computational model before claiming a conditional barrier. <bookmark mark='b'/> For planar point-line incidences, Chan and Zheng in 2022 obtained an n to the four thirds counting algorithm, removing an extra iterated-logarithm factor from earlier bounds. Model-specific lower bounds do not prove unrestricted optimality. <bookmark mark='c'/> For graph search, published hard instances already exist. Reproduce one, specify the construction and query rules, then test what a proposed change actually guarantees. <bookmark mark='d'/> The starred exercise follows that last route. It is a reproducible research extension, not a claim that nobody has constructed a bad input."
+            
+            "Three places to start, if you'd like to do research. <bookmark mark='a'/> The three numbers. First "
+            "say exactly what your computer may do in one step. The answer depends on it. <bookmark mark='b'/> "
+            "Points on lines. In 2022 Chan and Zheng could count them in about n to the four thirds steps. Is "
+            "that the end of it? Only for some kinds of computer do we know. <bookmark mark='c'/> And the "
+            "networks that fail. Take one of the nasty inputs, and build it. Then change the network, and see "
+            "what you can promise. <bookmark mark='d'/> The starred problem in the notes does that. Bad inputs "
+            "are known already. What a repair can guarantee is for you to find out."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"three research exercises", HEAD),

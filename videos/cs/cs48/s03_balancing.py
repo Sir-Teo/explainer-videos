@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs48.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, module_box, mono
 
@@ -29,10 +31,27 @@ def maglev_fill(prefs, M):
 class Balancing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.layers()
         self.policies()
         self.ring()
         self.maglev()
+
+    def way_in(self):
+        with self.voiceover(
+            "You come to the tills with a full basket. There are twenty of them. Which queue? <bookmark "
+            "mark='a'/> Pick one blindly, and you may stand behind somebody's monthly shop. <bookmark mark='b'/> "
+            "Walk along all twenty to find the shortest, and by the time you're back, ten others have joined it. "
+            "<bookmark mark='c'/> There's a lazy trick that's almost as good as checking them all, and it takes "
+            "two glances."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("cart > terminal*9"), r"which queue?"),
+                B.Panel(picture("p1 > cart*6"), r"bad luck: a very long one"),
+                B.Panel(picture("p10 > terminal"), r"everyone had the same idea"),
+                B.Panel(picture("eye + eye"), r"two glances are nearly enough"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Load balancing", r"Which server should take the next request?", lit=(1997, 2016), extra=((1997, r"Karger et al.: \ consistent hashing"),
@@ -65,13 +84,14 @@ class Balancing(WatchScene):
                           font_size=19, color=YES),
         ).arrange(RIGHT, buff=0.6, aligned_edge=UP).to_edge(DOWN, buff=0.7)
         with self.voiceover(
-            "A load balancer stands in front of many servers and decides which one gets each piece of work. It can "
-            "decide at two levels. <bookmark mark='a'/> A layer-four balancer reads only addresses and ports, and "
-            "forwards whole TCP connections; it never sees the request inside. Google's Maglev and Linux's IPVS work "
-            "this way, and they are cheap. <bookmark mark='b'/> A layer-seven balancer, like NGINX, Envoy or "
-            "HAProxy, ends the connection, decrypts it and reads each HTTP request, so it can route by path, retry "
-            "a failed request on another server, and balance request by request rather than connection by "
-            "connection. <bookmark mark='c'/> That control costs work on every request."
+            
+            "A load balancer stands in front of many servers, and decides who gets each piece of work. It can "
+            "look at more or at less. <bookmark mark='a'/> A layer-four balancer reads only the addresses on the "
+            "outside. It passes on whole connections, and never sees the request inside. Google's Maglev works "
+            "this way, and it's cheap. <bookmark mark='b'/> A layer-seven balancer opens the envelope. It "
+            "decrypts the connection and reads each request, so it can choose by path, try a failed request on "
+            "another server, and balance request by request. <bookmark mark='c'/> That control costs work on "
+            "every one."
         ) as vo:
             self.play(FadeIn(head), FadeIn(packet), FadeIn(pl))
             vo.wait_until("a")
@@ -185,12 +205,13 @@ class Balancing(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([3.6, -0.2, 0])
         ill = note(r"illustrative", font_size=16).next_to(circle, DOWN, buff=0.55)
         with self.voiceover(
-            "Sometimes the same key must reach the same server: a user's session, or a shard of a cache. "
-            "<bookmark mark='a'/> Hashing the key modulo the number of servers does that, until a server leaves; "
-            "then most keys move. <bookmark mark='b'/> Part 39's consistent hashing puts servers and keys on a "
-            "ring. A key belongs to the next server clockwise, and each server sits at many points, virtual nodes, "
-            "to even out the arcs. <bookmark mark='c'/> Remove a server, and only its own keys move, each to its "
-            "clockwise neighbour. Everything else stays where it was."
+            
+            "Sometimes the same key must reach the same server, because that's where its data is. <bookmark "
+            "mark='a'/> You could divide the key's hash by the number of servers and take the remainder. But when "
+            "a server leaves, most keys move. <bookmark mark='b'/> Consistent hashing puts servers and keys on a "
+            "ring. A key belongs to the next server clockwise, and each server sits at many points, to even "
+            "things out. <bookmark mark='c'/> Remove a server, and only its own keys move, each to the next one "
+            "along."
         ) as vo:
             self.play(FadeIn(head), Create(circle), FadeIn(ill), Create(arc), FadeIn(cw))
             vo.wait_until("a")
@@ -252,15 +273,16 @@ class Balancing(WatchScene):
                               r"of keys must move; \ the ring has 100 virtual nodes each; \ computed", 6.2,
                               font_size=18, color=GREY_B).next_to(res, DOWN, buff=0.35).align_to(res, LEFT)
         with self.voiceover(
-            "Google's Maglev balancer, described by Eisenbud and colleagues in 2016, replaces the ring with a "
-            "lookup table. <bookmark mark='a'/> Each backend derives, from two hashes of its name, its own order of "
-            "preference over the table's slots. <bookmark mark='b'/> The backends take turns, each claiming its most "
-            "preferred slot still free, until the table is full. A packet's hash picks a slot, and the slot names "
-            "the backend. <bookmark mark='c'/> With twenty backends and sixty-five thousand "
-            "five hundred and thirty-seven slots, every backend owns three thousand two hundred and seventy-six "
-            "slots, or one more. <bookmark mark='d'/> Then we removed one. Its five percent of the keys must move; "
-            "Maglev also moved a third of a percent of the others, which the ring did not. In return, "
-            "its busiest backend carried three percent more than the mean, against the ring's thirteen."
+            
+            "Google's balancer, Maglev, uses a table instead of a ring. It was described in 2016. <bookmark "
+            "mark='a'/> Each server has its own order of preference over the slots of the table, worked out from "
+            "its name. <bookmark mark='b'/> They take turns, like captains picking teams, and each claims its "
+            "favourite slot that's still free, until the table is full. Hash a packet to a slot, and the slot "
+            "names the server. <bookmark mark='c'/> With twenty servers and sixty-five thousand five hundred and "
+            "thirty-seven slots, each gets three thousand two hundred and seventy-six, or one more. <bookmark "
+            "mark='d'/> Then we removed one. Its five percent of the keys must move, and a third of a percent of "
+            "the others moved too, which the ring avoids. In return, the busiest server carried three percent "
+            "more than the mean, against the ring's thirteen."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

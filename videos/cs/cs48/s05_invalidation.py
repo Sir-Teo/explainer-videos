@@ -3,6 +3,8 @@ from __future__ import annotations
 import inspect
 import math
 
+from explainer import storyboard as SB
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.design import blocks as B
 from videos.cs.cs48.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, module_box,
@@ -15,10 +17,26 @@ SP = {k: v.default for k, v in inspect.signature(B.stampede).parameters.items()}
 class Invalidation(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.race()
         self.ttl()
         self.herd()
         self.leases()
+
+    def way_in(self):
+        with self.voiceover(
+            "You take a photo of the bus timetable, to save walking to the stop. <bookmark mark='a'/> In "
+            "September the timetable changes. The photo doesn't. <bookmark mark='b'/> You could take a new one "
+            "every Monday, and be wrong for a week at most. <bookmark mark='c'/> But if everyone in the village "
+            "does that on Monday at eight, there's quite a crowd at the bus stop."
+        ) as vo:
+            SB.storyboard(self, vo, "abc", [
+                SB.Panel(picture("bus > phone"), r"a photo saves the walk"),
+                SB.Panel(picture("calendar /= phone"), r"the real one changed"),
+                SB.Panel(picture("phone > repeat"), r"a new photo every Monday"),
+                SB.Panel(picture("p40 > bus"), r"all at once, on Monday at eight"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Caching: \ staleness and stampedes", r"How does a copy stay honest, \ and survive "
@@ -228,14 +246,15 @@ class Invalidation(WatchScene):
                           font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(panels, DOWN, buff=0.7)
         with self.voiceover(
-            "The first remedy is to rebuild once. <bookmark mark='a'/> Request coalescing, sometimes called single "
-            "flight, lets the first miss start the rebuild and makes every other request for that key wait for its "
-            "result: one query instead of hundreds. <bookmark mark='b'/> Facebook's memcache, described by Rajesh "
-            "Nishtala and colleagues in 2013, does this with leases. On a miss, the cache hands out a token, at most "
-            "once every ten seconds for each key, and other clients wait briefly and try again. "
-            "<bookmark mark='c'/> Only the holder of the token may set the value, and a delete in the meantime voids "
-            "it, which closes the race we began with. <bookmark mark='d'/> They reported that leases cut the peak "
-            "rate of database queries from seventeen thousand a second to thirteen hundred."
+            
+            "The first remedy is to rebuild once. <bookmark mark='a'/> The first request that misses starts the "
+            "work, and everyone else who wants that key waits for the result. One query instead of hundreds. It's "
+            "called request coalescing. <bookmark mark='b'/> Facebook described its version in 2013, and calls it "
+            "a lease. On a miss, the cache hands out a token, at most one every ten seconds for each key. The "
+            "others wait a moment and try again. <bookmark mark='c'/> Only the holder of the token may set the "
+            "value. If the key is deleted in the meantime, the token is void, which closes the race we began "
+            "with. <bookmark mark='d'/> They reported that leases cut the peak rate of database queries from "
+            "seventeen thousand a second to thirteen hundred."
         ) as vo:
             self.play(FadeIn(head), FadeIn(left[0]), FadeIn(left[1]), FadeIn(right[0]), FadeIn(right[1]))
             self.play(LaggedStart(*[GrowArrow(a) for a in left[2]], lag_ratio=0.1),

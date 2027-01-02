@@ -32,5 +32,6 @@
  "An eavesdropper measures the key's qubits in randomly chosen bases. What fraction of checked bits come out wrong?": "一个窃听者在随机选择的基下测量密钥的量子比特。被检查的比特里有多大比例出错？",
  "About a quarter, and Alice and Bob see her.": "大约四分之一，于是爱丽丝和鲍勃发现了她。",
  "Last checkpoint. Why can't search beat Grover? And why does quantum error correction have a threshold?": "最后一个检查点。为什么搜索不能胜过格罗弗？为什么量子纠错有一个阈值？",
- "Every algorithm needs about root N queries, by the hybrid argument. And below a physical error rate, each increase in code distance lowers the logical error.": "根据混合论证，每个算法都需要大约根号N次查询。而在某个物理错误率之下，码距每增加一次，逻辑错误就降低一些。"
+ "Every algorithm needs about root N queries, by the hybrid argument. And below a physical error rate, each increase in code distance lowers the logical error.": "根据混合论证，每个算法都需要大约根号N次查询。而在某个物理错误率之下，码距每增加一次，逻辑错误就降低一些。",
+ "Next time, Part 54: proving programs correct. <bookmark mark='a'/> Testing can show the presence of bugs but never their absence. <bookmark mark='b'/> Floyd and Hoare turned programs into logical formulas, <bookmark mark='c'/> and today whole compilers and operating system kernels come with machine-checked proofs.": "下一次，第54部分：证明程序正确。 <bookmark mark='a'/> 测试能说明有错误，却永远不能说明没有错误。 <bookmark mark='b'/> 弗洛伊德和霍尔把程序变成了逻辑公式， <bookmark mark='c'/> 如今，整个编译器和操作系统内核都带着机器检查过的证明。"
 }

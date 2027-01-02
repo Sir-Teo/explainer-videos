@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, tag_box
 
@@ -13,10 +16,26 @@ def _button(text, color=DATA, w=1.5):
 class Access(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.who()
         self.assistive()
         self.motor()
         self.cognitive()
+
+    def way_in(self):
+        with self.voiceover(
+            "At the corner of the street, the kerb dips down to the road. It was put there for people in "
+            "wheelchairs. <bookmark mark='a'/> Now watch who uses it: a pram, a suitcase, a child on a scooter. "
+            "<bookmark mark='b'/> Hardly any of them knows who it was made for. <bookmark mark='c'/> Think of "
+            "somebody the designer forgot, and you often help everybody. Who have today's screens forgotten?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.path([(-4, 0.9), (-1.2, 0.9), (1.2, 0), (4, 0)], '#FFD166', 12), r"a dip in the kerb, for wheelchairs"),
+                B.Panel(picture("cart + briefcase + sack"), r"now look who uses it"),
+                B.Panel(picture("crowd > ?"), r"few know who it was for"),
+                B.Panel(picture("phone > ?"), r"who have screens forgotten?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Accessibility", r"Who is the interface for?", lit=(1999, 2023), extra=((1999, r"WCAG 1.0"), (2023, r"WCAG 2.2")), part=PART, said="Chapter six. Accessibility.")
@@ -92,14 +111,14 @@ class Access(WatchScene):
                           r"accessible name \ (WCAG 2.5.3)", 5.6, font_size=19, color=KERN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.6, 0.0, 0])
         with self.voiceover(
-            "Each kind of assistive technology asks something different of software. <bookmark mark='a'/> A screen "
-            "reader speaks the accessibility tree that Part 42 built from the page: this is a button, named Buy. "
-            "<bookmark mark='b'/> Someone who can press only one or two switches, with a hand, a foot or a breath, "
-            "steps a highlight through the controls, so every action must be reachable in that order. "
-            "<bookmark mark='c'/> Magnifiers enlarge the screen; the guidelines ask that text resize to twice its "
-            "size, and that a page still work at three hundred and twenty pixels wide. <bookmark mark='d'/> Voice "
-            "control acts on names: say click Buy, and it must find a control whose accessible name contains the "
-            "visible word."
+            
+            "Different people need different things from the same page. <bookmark mark='a'/> A screen reader "
+            "speaks the accessibility tree that Part 42 built: this is a button, named Buy. <bookmark mark='b'/> "
+            "Somebody may be able to press only one or two switches, with a hand, a foot or a breath. They step a "
+            "highlight from control to control, so everything has to be on its route. <bookmark mark='c'/> Others "
+            "enlarge the screen. Text should grow to twice its size, and the page still work at three hundred and "
+            "twenty pixels wide. <bookmark mark='d'/> And some people speak. Say click Buy, and there must be a "
+            "control whose name contains the word they can see."
         ) as vo:
             self.play(FadeIn(head), FadeIn(frame), FadeIn(btns), Create(body))
             vo.wait_until("a")

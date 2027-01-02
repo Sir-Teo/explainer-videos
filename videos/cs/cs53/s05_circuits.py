@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono
 
@@ -96,10 +98,26 @@ def circuit(columns, nq, x0, dx, y0, dy, wire_len=None, size=26, box=0.5):
 class Circuits(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.reading()
         self.exact()
         self.dense()
         self.simulator()
+
+    def way_in(self):
+        with self.voiceover(
+            "With tubs of red, yellow, blue, black and white, a painter can mix the green of a leaf. <bookmark "
+            "mark='a'/> Never exactly, perhaps, but as close as anybody could wish. <bookmark mark='b'/> A "
+            "quantum computer needs turns of every size, endlessly many. Nobody can build a button for each. "
+            "<bookmark mark='c'/> So how many buttons are enough, to get as close as you like to all the rest?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("paint_can > leaf"), r"five tubs, any green"),
+                B.Panel(picture("target"), r"as close as you could wish"),
+                B.Panel(picture("compass > ?"), r"endlessly many turns"),
+                B.Panel(B.row(B.note_(r'H', '#FFD166', 120), B.note_(r'T', '#5AC8FA', 120), B.say_(r'?', '#FFFFFF', 150), buff=0.7), r"how many buttons will do?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Circuits and universality", r"Which gates are enough?", lit=(1989, 1995, 1997), extra=((1989, r"Deutsch: \ quantum circuits"),
@@ -249,13 +267,14 @@ class Circuits(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(whys[2], DOWN, buff=0.4).align_to(rows, LEFT)
         src = note(r"dots: \ the first 160 powers of $R$ applied to $|0\rangle$", font_size=16).to_corner(DL, buff=0.3)
         with self.voiceover(
-            "Can two fixed gates, H and T, approximate every rotation? <bookmark mark='a'/> Take the product T H T "
-            "H. <bookmark mark='b'/> H T H is an eighth of a turn about x, and T an eighth of a turn about z. "
-            "<bookmark mark='c'/> Together they make one rotation, by an angle that is an irrational fraction of a "
-            "turn. <bookmark mark='d'/> So its powers never return to the start: applied again and again to zero, "
-            "the points fill a circle around its axis densely. Conjugating by H gives a second axis, and products of "
-            "the two approach any rotation. <bookmark mark='e'/> T is essential: without it, circuits of H, S and "
-            "CNOT can be simulated efficiently on an ordinary computer. That is the Gottesman–Knill theorem."
+            
+            "Can two fixed buttons, H and T, get close to every turn? <bookmark mark='a'/> Press them in the "
+            "order T, H, T, H. <bookmark mark='b'/> H T H is an eighth of a turn about x, and T is an eighth of a "
+            "turn about z. <bookmark mark='c'/> Together they make one turn, by an angle that never fits a whole "
+            "number of times into a circle, or into any number of circles. <bookmark mark='d'/> So repeating it "
+            "never comes back to the start. The points fill a whole ring, as densely as you like. H gives you a "
+            "second axis, and with both you can get close to any turn. <bookmark mark='e'/> It's T that matters. "
+            "With H, S and CNOT alone, an ordinary computer can keep up. That's the Gottesman–Knill theorem."
         ) as vo:
             self.play(FadeIn(head), Create(B), FadeIn(start), FadeIn(src))
             vo.wait_until("a")
@@ -319,14 +338,15 @@ class Circuits(WatchScene):
                           r"memory-bound, \ held up by Part 9's memory hierarchy", 12.4, font_size=19, color=KERN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Every result in this part comes from a simulator of about a hundred lines. <bookmark mark='a'/> It "
-            "keeps all two to the n amplitudes in one array. To apply a gate it views the array as a cube with one "
-            "axis per qubit, moves the gate's axes to the front, multiplies by the small matrix, and moves them "
-            "back. <bookmark mark='b'/> A gate on one qubit mixes amplitudes in pairs whose indices differ only in "
-            "that qubit's bit. <bookmark mark='c'/> On the first qubit the partners are four apart: one stage of "
-            "Part 19's FFT butterfly, back in chapter seven. <bookmark mark='d'/> Every gate streams through all the "
-            "amplitudes, sixteen bytes each, doing little arithmetic on each: memory-bound, waiting on "
-            "Part 9's memory hierarchy."
+            
+            "Every result here comes from a simulator of about a hundred lines. <bookmark mark='a'/> It keeps all "
+            "two to the n amplitudes in one array. To apply a gate, it views the array as a cube with one axis "
+            "per qubit, brings the gate's axes to the front, multiplies by the small matrix, and puts them back. "
+            "<bookmark mark='b'/> A gate on one qubit mixes the amplitudes in pairs that differ only in that "
+            "qubit's bit. <bookmark mark='c'/> On the first qubit the partners are four apart. It's the same "
+            "pattern as in the fast Fourier transform. <bookmark mark='d'/> And every gate has to walk through "
+            "every amplitude, sixteen bytes each, doing very little with any of them. So the processor mostly "
+            "waits for memory."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cap), FadeIn(code))
             vo.wait_until("a")

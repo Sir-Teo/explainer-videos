@@ -2,6 +2,9 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, code_block, load, mono, trace)
 
@@ -22,11 +25,27 @@ def clock_face(color, r=0.95):
 class Time(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.clocks()
         self.dst()
         self.leap()
         self.y2038()
         self.skew()
+
+    def way_in(self):
+        with self.voiceover(
+            "A nurse works from ten at night until six in the morning. That's eight hours, by the clock on the "
+            "wall. <bookmark mark='a'/> But tonight the clocks go back. <bookmark mark='b'/> The hour from one to "
+            "two happens twice, and the nurse works it twice. <bookmark mark='c'/> The clock says eight hours, "
+            "and the feet say nine. Which should the computer that pays them believe?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'10 pm', '#5AC8FA', 96), B.arrow(), B.say_(r'6 am', '#FFD166', 96), buff=0.6), r"eight hours, says the wall"),
+                B.Panel(picture("moon > clock"), r"the night the clocks go back"),
+                B.Panel(B.row(*[pix.box(t, c, 60, w=1.9, h=1.3) for t, c in (('12--1', '#9AA4B2'), ('1--2', '#FFD166'), ('1--2', '#FFD166'), ('2--3', '#9AA4B2'))], buff=0.25), r"one hour, twice"),
+                B.Panel(B.row(B.say_(r'8', '#5AC8FA', 170), B.say_('or', '#9AA4B2', 80), B.say_(r'9?', '#FFD166', 170), buff=0.8), r"which one gets paid?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Time in APIs", r"What time is it, \ and how long did that take?", lit=(1972, 2022), extra=((1972, r"the first leap second"),
@@ -310,12 +329,13 @@ class Time(WatchScene):
                           r"clocks that are assumed to agree", 12.4, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Clocks also meet chapter five's idempotency keys. <bookmark mark='a'/> A key is kept for a limited time,"
-            " here ten minutes, and a request that arrives after it expires is treated as new. <bookmark mark='b'/> "
-            "If the service that checks the key runs two minutes fast, the key expires early, and a retry at nine "
-            "minutes is charged a second time. <bookmark mark='c'/> So let one clock decide expiry, keep keys far "
-            "longer than any client retries, and where order across machines matters, use Part 39's hybrid logical "
-            "clocks rather than trusting wall clocks to agree."
+            
+            "Clocks matter to chapter five's idempotency keys too. <bookmark mark='a'/> A key is kept for a "
+            "limited time, here ten minutes. After that, the same request looks new. <bookmark mark='b'/> If the "
+            "service that checks the keys has a clock two minutes fast, the key expires early, and a retry at "
+            "nine minutes is charged again. <bookmark mark='c'/> So let one clock decide, and keep keys far "
+            "longer than any client retries. Where order across machines matters, use Part 39's hybrid logical "
+            "clocks, and don't count on wall clocks to agree."
         ) as vo:
             self.play(FadeIn(head), Create(axis), FadeIn(tk), FadeIn(unit), FadeIn(ill), FadeIn(na), FadeIn(nb))
             vo.wait_until("a")

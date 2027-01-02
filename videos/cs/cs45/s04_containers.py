@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import hashlib
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, mono, tag_box
 
@@ -23,10 +25,26 @@ APP_V2 = "app/main.py, version 2"
 class Containers(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.walls()
         self.limits()
         self.layers()
         self.overlay()
+
+    def way_in(self):
+        with self.voiceover(
+            "In April 1956 a ship left Newark with fifty-eight big metal boxes on its deck. <bookmark mark='a'/> "
+            "Until then, every sack and barrel was carried aboard by hand, and a ship could lie in port for days. "
+            "<bookmark mark='b'/> Now a crane lifted one box, and nobody needed to know what was in it. <bookmark "
+            "mark='c'/> One box fits the ship, the lorry and the train. Programmers took the idea, and the word."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("ship"), r"April 1956: fifty-eight boxes"),
+                B.Panel(picture("sack + barrel + person"), r"before: everything by hand"),
+                B.Panel(picture("quay_crane > container"), r"one lift, and no questions"),
+                B.Panel(picture("container > ship or truck or tram"), r"one box fits them all"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Containers", r"What is in a container, \ and what holds it in?", lit=(2008, 2015), extra=((2008, r"cgroups in Linux"), (2013, r"Docker"),
@@ -132,15 +150,16 @@ class Containers(WatchScene):
                              r"\ (io.max); \ a throttled container shows nothing wrong inside, \ only a slower tail "
                              r"\ (Part 39)", 12.4, font_size=19, color=GREY_A).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Control groups turn limits into arithmetic. <bookmark mark='a'/> This group may "
-            "use fifty thousand microseconds of processor time in every period of a hundred thousand: half a "
-            "processor. <bookmark mark='b'/> A busy process inside runs for fifty milliseconds, and then the "
-            "scheduler stops it until the next period begins. <bookmark mark='c'/> A request that arrives just then "
-            "waits, for no reason visible inside the container: a limit has become a tail latency, as in Part 39. "
-            "<bookmark mark='d'/> Memory is harsher. The group may hold two hundred and fifty-six mebibytes. When it "
-            "needs more and the kernel cannot reclaim enough, the out-of-memory killer ends a process in the group, "
-            "and chapter four's orchestrator restarts it. <bookmark mark='e'/> The same files limit the number "
-            "of processes and the rate of disk traffic."
+            
+            "A control group turns a limit into a sum. <bookmark mark='a'/> This one may use fifty thousand "
+            "microseconds of processor time in every hundred thousand: half a processor. <bookmark mark='b'/> A "
+            "busy process runs for fifty milliseconds, and then it's stopped until the next period. <bookmark "
+            "mark='c'/> A request that arrives just then has to wait, and from inside the container nobody can "
+            "see why. That's how a limit becomes one of Part 39's slow tails. <bookmark mark='d'/> Memory is "
+            "harsher. This group may have two hundred and fifty-six mebibytes. If it needs more, and the kernel "
+            "can't find any to take back, something in the group is killed, and chapter four's orchestrator "
+            "starts it again. <bookmark mark='e'/> The same files limit how many processes there are, and how "
+            "fast they use the disk."
         ) as vo:
             self.play(FadeIn(head), FadeIn(files), FadeIn(ticks), FadeIn(ms))
             vo.wait_until("a")

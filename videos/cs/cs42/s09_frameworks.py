@@ -3,6 +3,9 @@ from __future__ import annotations
 import bisect
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, module_box, mono,
                                    tag_box, trace, data_mono)
@@ -20,11 +23,27 @@ def _row(text, w=2.3, ticked=False, color=GREY_B):
 class Frameworks(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.vdom()
         self.exact()
         self.keyed()
         self.moves()
         self.signals()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a name card at every seat of a long table. Then one more guest arrives, and sits at the "
+            "head. <bookmark mark='a'/> You could rub out every card and write it again, one place along. "
+            "<bookmark mark='b'/> Or you could slide the cards along, and write one new one. <bookmark mark='c'/> "
+            "Both tables look right in the end. Which did your program do, and how would it know?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[pix.box(t, c, 54, w=1.9, h=1.3) for t, c in (('?', '#FFD166'), ('Ana', '#5AC8FA'), ('Ben', '#5AC8FA'), ('Cleo', '#5AC8FA'))], buff=0.3), r"one more guest, at the front"),
+                B.Panel(picture("quill*6"), r"write every card again?"),
+                B.Panel(B.row(pix.box('New', '#4CD98A', 54, w=1.9, h=1.3), B.arrow(), *[pix.box(t, '#9AA4B2', 54, w=1.9, h=1.3) for t in ('Ana', 'Ben', 'Cleo')], buff=0.3), r"or write just one"),
+                B.Panel(picture("two_docs > ?"), r"what really changed?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"UI frameworks", r"How do you redraw only what changed?", lit=(1989, 2024), extra=((1989, r"Zhang and Shasha: \ tree edit distance"), (2013, r"React"),
@@ -126,14 +145,14 @@ class Frameworks(WatchScene):
                           font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([3.9, -0.1, 0])
         with self.voiceover(
-            "How should two trees be compared? <bookmark mark='a'/> Exactly, by tree edit distance: the "
-            "fewest insertions, deletions and relabellings that turn one into the other. Zhang and "
-            "Shasha's algorithm of 1989 is dynamic programming, as in Part 19, and general algorithms are"
-            " still about cubic. <bookmark mark='b'/> On lists with one row changed, ours takes three "
-            "hundred milliseconds at a hundred and twenty rows. <bookmark mark='c'/> React instead uses "
-            "two rules: an element of a different type replaces its whole subtree, and children are "
-            "matched by key or by position. That is linear, a third of a millisecond here, and it finds "
-            "the same single edit."
+            
+            "How do you find what changed between two trees? <bookmark mark='a'/> There's an exact answer: the "
+            "fewest insertions, deletions and changes that turn one into the other. Zhang and Shasha showed how "
+            "to find it in 1989. But it's slow, and the best general methods still take about the cube of the "
+            "size. <bookmark mark='b'/> With a hundred and twenty rows and one change, ours takes three hundred "
+            "milliseconds. <bookmark mark='c'/> React uses two simple rules instead. If an element's type is "
+            "different, replace it and everything inside it. And match up children by a key, or else by their "
+            "position. Here that takes a third of a millisecond, and finds the same single edit."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")
@@ -261,14 +280,14 @@ class Frameworks(WatchScene):
                           font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Keys say which rows survive, not how to move them. <bookmark mark='a'/> Swap the first and "
-            "last of six rows. React walks the new order once, remembering the furthest old position "
-            "placed so far. Row five comes first, so every later row, coming from further left, is moved:"
-            " five moves. <bookmark mark='b'/> The fewest moves keep the longest run already in "
-            "increasing order, one to four, and move only two. A longest increasing subsequence is a "
-            "classic of Part 19, and Inferno and Vue 3 use it. <bookmark mark='c'/> On a hundred rows, "
-            "reversing needs ninety-nine moves either way, but swapping two costs React's pass ninety-"
-            "nine, against two: an honest weakness, rarely hit in practice."
+            
+            "Keys tell you which rows are still there, but not how to move them. <bookmark mark='a'/> Swap the "
+            "first and the last of six rows. React goes through the new order once. Row five comes first. Every "
+            "row after it used to be further left, so React moves each of them: five moves. <bookmark mark='b'/> "
+            "You could do it with two. Find the longest run of rows that are already in the right order, one to "
+            "four, leave them alone, and move the rest. Inferno and Vue 3 do that. <bookmark mark='c'/> With a "
+            "hundred rows turned round completely, both need ninety-nine moves. But if only two are swapped, "
+            "React still makes ninety-nine, against two. It's a real weakness, though you'll rarely meet it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(old), FadeIn(lab[0]))
             vo.wait_until("a")

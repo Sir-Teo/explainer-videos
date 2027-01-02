@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, load
 
@@ -27,10 +29,26 @@ def stat(value, text, color, w=2.9, h=1.05):
 class Feed(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.graph()
         self.two()
         self.celebrity()
         self.hybrid()
+
+    def way_in(self):
+        with self.voiceover(
+            "A school newsletter comes out. You could push a copy into every locker. <bookmark mark='a'/> Or you "
+            "could pin up one copy by the door, and let everyone walk there to read it. <bookmark mark='b'/> The "
+            "lockers are more work now. The noticeboard is none, and the corridor is packed every morning. "
+            "<bookmark mark='c'/> So it depends: how often do people write, and how often do they read?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("newspaper > newspaper*9"), r"one in every locker"),
+                B.Panel(picture("p10 > newspaper"), r"or one by the door"),
+                B.Panel(picture("hand vs p15"), r"work now, or a crowd later"),
+                B.Panel(B.row(B.pic('quill', 2.8), B.say_(r'vs'), B.pic('eye', 2.8), buff=0.9), r"how often written, how often read?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"A news feed: \ fan-out", r"Should a post travel to its readers, \ or readers to it?", lit=(2006, 2010), extra=((2006, r"Facebook's News Feed"),

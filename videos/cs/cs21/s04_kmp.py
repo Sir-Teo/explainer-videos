@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -9,9 +12,25 @@ from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Kmp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.borders()
         self.automaton()
         self.amortized()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a secret knock: long, short, long, short, long, long. <bookmark mark='a'/> Your friend gets "
+            "as far as the fifth knock, and then taps a short one by mistake. <bookmark mark='b'/> Do they have "
+            "to start again from nothing? Not if you've been listening. <bookmark mark='c'/> The last four knocks "
+            "are also how the secret begins. So what does a mistake really cost?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('door', 2.5), pix.cells(['–','·','–','·','–','–'], side=0.95), buff=0.8), r"a secret knock"),
+                B.Panel(B.row(pix.cells(['–','·','–','·','–','·'], lit=(5,), hue='#FF7A7A', side=1.2)), r"the sixth one is wrong"),
+                B.Panel(picture("ear > ?"), r"start again from nothing?"),
+                B.Panel(B.row(pix.cells(['–','·','–','·','–','·'], lit=(2,3,4,5), hue='#4CD98A', side=1.2)), r"four of them still count"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Knuth, \ Morris and Pratt: \ never look back", r"What does a mismatch teach us?", lit=(1977,), extra=((1977, r"Knuth--Morris--Pratt"),), part=PART, said='Chapter three. Knuth, Morris and Pratt: never look back.')
@@ -54,16 +73,15 @@ class Kmp(WatchScene):
         ptr = Arrow(T[5].get_top() + UP * 0.45, T[5].get_top(), buff=0.02, color=HEAD, stroke_width=3,
                     max_tip_length_to_length_ratio=0.35)
         with self.voiceover(
-            "Suppose j characters of the pattern have matched, and the next one fails. <bookmark mark='a'/> The "
-            "naive method slides one place and re-reads text it has already seen. But those j characters of text "
-            "are exactly the first j characters of the pattern, so we know them without looking. <bookmark "
-            "mark='b'/> The only useful question is how far the pattern can shift so that what we have seen still "
-            "matches. The answer is the longest proper prefix of those j characters that is also a suffix of them, "
-            "called a border. <bookmark mark='c'/> Shift the pattern so the border lines up, and carry on comparing "
-            "from the same text position. The text is read once, left to right, and never backed up. <bookmark "
-            "mark='d'/> For the pattern a b a b a c a, after a b a b a the border is a b a, so we continue as if "
-            "three characters had matched. The table is computed from the pattern alone, in linear time, by running "
-            "the same idea on the pattern against itself."
+            
+            "You've matched the first few letters, and then one is wrong. <bookmark mark='a'/> The simple method "
+            "slides along by one, and reads the same letters again. But you already know those letters. They're "
+            "the start of your own word. <bookmark mark='b'/> So ask: how far can the word slide, and still fit "
+            "what you've seen? Look for the longest piece that's both the beginning and the end of what has "
+            "matched. It's called a border. <bookmark mark='c'/> Slide until the beginning sits where the end "
+            "was, and carry on from the same place in the text. You never go back. <bookmark mark='d'/> Take a b "
+            "a b a c a. After a b a b a, the border is a b a, so you go on as if three letters had matched. You "
+            "can work all this out from the word alone, before you start."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells), FadeIn(idx))
             self.play(FadeIn(lines[0]), FadeIn(T), FadeIn(Pp), FadeIn(tl), FadeIn(pl), FadeIn(ptr))
@@ -129,12 +147,13 @@ class Kmp(WatchScene):
         states = VGroup(*[mono(str(s), 16, YES).next_to(c, DOWN, buff=0.1) for s, c in zip(tr, tcells)])
         tok = Dot(nodes[0].get_center(), radius=0.12, color=HEAD)
         with self.voiceover(
-            "The failure table is really a finite automaton, the kind Part 12 built from regular expressions. "
-            "<bookmark mark='a'/> State q means: the last q characters read match the first q of the pattern. "
-            "Each matching character moves one state right. <bookmark mark='b'/> A mismatch follows the border "
-            "back: from state five, a b means the last characters read are a b a b, state four. Every other "
-            "transition returns to the start. <bookmark mark='c'/> Now feed it text, one character at a time, "
-            "with no backtracking at all. When it reaches state seven, the pattern has just ended."
+            
+            "You can draw that as a little machine with a row of states. <bookmark mark='a'/> State five means: "
+            "the last five letters were the first five of my word. Each right letter moves you one step on. "
+            "<bookmark mark='b'/> A wrong letter sends you back, but only as far as it must. From state five, a b "
+            "means that the last four letters still fit, so you go to state four. All the other arrows go back to "
+            "the start. <bookmark mark='c'/> Now feed it some text, one letter at a time. It never looks back. "
+            "When it reaches state seven, it has found the word."
         ) as vo:
             self.play(FadeIn(head), FadeIn(nodes), FadeIn(fwd))
             vo.wait_until("a")

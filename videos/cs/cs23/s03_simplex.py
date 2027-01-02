@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import optim as O
 from fractions import Fraction
@@ -24,10 +25,26 @@ def frac_tex(s):
 class Simplex(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.walk()
         self.tableau()
         self.budget()
         self.rules()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're on a hill in thick fog, and want to get to the top. <bookmark mark='a'/> So at every "
+            "junction, take a path that goes up. <bookmark mark='b'/> When all of them go down, stop. <bookmark "
+            "mark='c'/> On a real hill you may be standing on the wrong summit, with a higher one hidden in the "
+            "mist. On the hills we're about to climb, that can't happen."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(VGroup(FunctionGraph(lambda x: 1.9*np.exp(-(x-1.2)**2/0.9)+1.0*np.exp(-(x+1.6)**2/0.5)-1.1, x_range=[-3.4,3.4], color='#4CD98A', stroke_width=8), Dot([-2.6,-0.78,0], radius=0.17, color='#FFD166')), B.pic('cloud', 1.8), buff=0.5), r"a hill in the fog"),
+                B.Panel(B.row(pix.graph({'a':(-2,-1),'b':(0,0),'c':(1.8,1.2),'d':(1.8,-1)},['ab','bc','bd'],hot=('ab','bc'))), r"always take a path up"),
+                B.Panel(picture("stop_sign"), r"all paths go down: stop"),
+                B.Panel(VGroup(FunctionGraph(lambda x: 1.9*np.exp(-(x-1.2)**2/0.9)+1.0*np.exp(-(x+1.6)**2/0.5)-1.1, x_range=[-3.4,3.4], color='#4CD98A', stroke_width=8), Dot([-1.6,0.05,0], radius=0.17, color='#FFD166')), r"is there a higher one?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"The simplex method", r"How do you walk to the best corner?", lit=(1947,), extra=((1947, r"Dantzig's simplex"),), part=PART, said="Chapter two. The simplex method.")
@@ -69,15 +86,15 @@ class Simplex(WatchScene):
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             (
-            "Dantzig's simplex method walks from vertex to vertex. <bookmark mark='a'/> Our implementation "
-            'begins at the origin, a feasible slack basis because every right-hand side is nonnegative. Finding '
-            'an initial feasible basis for arbitrary data needs a separate Phase One, which this teaching code '
-            "does not implement. <bookmark mark='b'/> Inspect the reduced costs for a feasible improving pivot. "
-            "<bookmark mark='c'/> Move until a constraint blocks further travel. Here the objective goes from "
-            "zero to twelve and a half, then thirteen. <bookmark mark='d'/> Nonnegative reduced costs certify "
-            'global optimality for this maximization tableau. Degenerate bases can require zero-length pivots; '
-            "merely seeing no immediate positive movement is insufficient. <bookmark mark='e'/> This example "
-            'reaches an exact primal and dual certificate after two pivots.'
+            
+            "Dantzig's simplex method walks from corner to corner, always uphill. <bookmark mark='a'/> Ours "
+            "starts at the origin, where you make nothing at all. In some problems even finding a place to start "
+            "takes work, and our little program doesn't do that. <bookmark mark='b'/> Look at the edges, and pick "
+            "one that goes up. <bookmark mark='c'/> Follow it until a wall stops you. Here the profit goes from "
+            "zero to twelve and a half, and then to thirteen. <bookmark mark='d'/> When the numbers say that no "
+            "direction helps, you've reached the best corner anywhere. Just not moving isn't enough, because at "
+            "some corners you can take a step and stay where you are. <bookmark mark='e'/> Two steps, and we have "
+            "the best plan, and a proof of it."
         )
         ) as vo:
             poly.wide_shot = True           # the solid turns: the camera stands back and lets it
@@ -141,17 +158,16 @@ class Simplex(WatchScene):
             return VGroup(SurroundingRectangle(col, color=LAM, buff=0.05),
                           SurroundingRectangle(row, color=HEAD, buff=0.05))
         with self.voiceover(
-            "In algebra, the walk is a sequence of pivots. <bookmark mark='a'/> Add a slack variable to each "
-            "inequality, the unused amount of each resource, and the constraints become equations. The slacks "
-            "themselves form the first basis: the origin, where all resources are unused. <bookmark mark='b'/> "
-            "The bottom row holds the objective. A negative entry means increasing that variable raises the profit; "
-            "Dantzig's rule picks the most negative, here the first product. <bookmark mark='c'/> How far can it "
-            "rise? The ratio test divides each right-hand side by the column's entry and takes the smallest: the "
-            "first resource runs out first, at two and a half. <bookmark mark='d'/> The pivot is one step of "
-            "Gaussian elimination, making that column a unit vector. <bookmark mark='e'/> One more pivot brings in "
-            "the third product, and now the bottom row has no negative entries. The profit is thirteen, and the "
-            "numbers under the slack columns, one, zero and one, are the prices of the resources, which the next "
-            "chapter shows are a proof."
+            
+            "On paper, the walk is a table of numbers. <bookmark mark='a'/> For each resource, add one more "
+            "unknown: how much of it is left over. These are called slacks. At the start everything is left over. "
+            "<bookmark mark='b'/> The bottom row is about profit. A negative number there means that making more "
+            "of that product pays. Dantzig takes the most negative one, which here is product one. <bookmark "
+            "mark='c'/> How far can you go? For each resource, divide what you have by what you use. The smallest "
+            "answer runs out first: here it's two and a half. <bookmark mark='d'/> Then tidy the table with one "
+            "step of Gaussian elimination. <bookmark mark='e'/> Do it once more for product three, and nothing in "
+            "the bottom row is negative. The profit is thirteen. And look at the numbers under the slacks: one, "
+            "zero and one. Those are prices for the resources. The next chapter shows that they're a proof."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tbs[0]))
             vo.wait_until("a")
@@ -186,15 +202,14 @@ class Simplex(WatchScene):
             return g
         with self.voiceover(
             (
-            "Which pivot should the walk take? <bookmark mark='a'/> Dantzig chooses the largest improving "
-            "reduced-cost coefficient; this is not a normalized geometric slope. <bookmark mark='b'/> At a "
-            'degenerate vertex a pivot can change the basis without moving, and unsuitable choices can cycle. '
-            "<bookmark mark='c'/> Bland's smallest eligible index rule prevents cycling in exact arithmetic. "
-            "<bookmark mark='d'/> Our full tableau updates all m times n plus m entries at each pivot. "
-            'Production revised simplex maintains basis factorizations. Its normalized steepest-edge rules '
-            'differ from our selector called greatest improvement, which tests the whole gain of each candidate '
-            "pivot. <bookmark mark='e'/> A small number of pivots in one example gives no polynomial worst-case "
-            'guarantee; the next chapters examine that distinction.'
+            
+            "At a corner, which way should you go? <bookmark mark='a'/> Dantzig takes the edge with the largest "
+            "number in the bottom row. That isn't always the steepest one. <bookmark mark='b'/> And at some "
+            "corners you can go round in circles for ever, without moving. <bookmark mark='c'/> Robert Bland "
+            "found a cure: among the edges that help, always take the first one on the list. With exact numbers, "
+            "it never goes round in circles. <bookmark mark='d'/> Our program rewrites the whole table at every "
+            "step. Real solvers keep a compact version, and measure how steep each edge is. <bookmark mark='e'/> "
+            "Here it was quick. But one quick example promises nothing, and the next chapters show why."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [
@@ -229,7 +244,13 @@ class Simplex(WatchScene):
             label('one pivot: feasible pair and equal objectives certify 1',font_size=22,color=YES),
         ).arrange(DOWN,buff=.33).move_to(RIGHT*2.5)
         if rows.width>7.3:rows.width=7.3;rows.set_x(2.5)
-        with self.voiceover("Here is an executed stopping-status example. Maximize x between zero and one. <bookmark mark='a'/> With a zero pivot budget our code returns the feasible origin and reports iteration limit, not optimal. The incumbent earns zero, while the true optimum is one. <bookmark mark='b'/> Its zero dual multiplier does not cover the objective coefficient one. A feasible primal answer alone cannot certify optimality. <bookmark mark='c'/> Allow one pivot. The returned primal x and dual y both equal one; both are feasible, and their equal objectives certify the optimum. The budget status and the certificate now agree.") as vo:
+        with self.voiceover(
+            "What if you stop too early? Say x lies between zero and one, and you want it as large as possible. "
+            "<bookmark mark='a'/> Allow our program no steps at all. It gives you zero, and says honestly that it "
+            "ran out of steps. Zero is allowed, but the best is one. <bookmark mark='b'/> The price it gives is "
+            "zero too, and that doesn't cover what x is worth. So nothing has been proved. An allowed answer "
+            "isn't always the best one. <bookmark mark='c'/> Now allow one step. Both x and the price come out as "
+            "one. The two sides agree, and that's the proof.") as vo:
             self.play(FadeIn(head),Create(line),FadeIn(start),FadeIn(names[0]),FadeIn(rows[0]))
             vo.wait_until('a');self.play(FadeIn(rows[1]))
             vo.wait_until('b');self.play(FadeIn(rows[2]),FadeIn(rows[3]))

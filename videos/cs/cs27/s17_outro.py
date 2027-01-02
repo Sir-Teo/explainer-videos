@@ -23,7 +23,13 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Proofs and Randomness", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            'This part built executable examples of amplification, fingerprints, random restrictions, interactive proofs and sum-check; checked salted-hash commitments and opened-colour marginals; explored PCP and approximation theorems, unique games, fine-grained and parameterized algorithms; and compared exact counting with average-case experiments. Full finite inputs, models and transcripts support the measurements. A marginal simulator histogram and a small hash-challenge demonstration do not independently establish cryptographic security.'
+            
+            "Let's look back. We used amplification, fingerprints and fake coins to keep a gamble safe. We taped "
+            "down switches with random restrictions. In interactive proofs, a few questions were enough. With "
+            "salted-hash commitments we proved a colouring and gave nothing away. We explored PCP, where three "
+            "glances check a whole proof. Then came fine-grained and parameterized algorithms, counting, and "
+            "puzzles that are hard every day. We checked the small cases completely. Real systems need more than "
+            "that."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -53,7 +59,10 @@ class Outro(WatchScene):
             (r"the hardness of learning", [57]),
         ], font_size=23)
         with self.voiceover(
-            'Where this returns: Part 28 develops error-correcting codes and local testing; Part 29 studies pseudorandom generators and one-way functions; Part 30 develops suitable identification, signature, lattice and succinct-argument constructions with their assumptions. Part 53 studies quantum entanglement; Part 56 returns to expanders; Part 57 connects learning hardness with specified computational assumptions. Each connection uses a precise construction rather than a universal conversion between proof systems.'
+            
+            "Here's where these ideas go next. The same polynomials repair damaged data in Part 28. Parts 29 and "
+            "30 turn hard problems into ciphers, signatures and short proofs. Quantum entanglement comes back in "
+            "Part 53, and in Part 57 we ask what it's hard for a machine to learn."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -69,7 +78,12 @@ class Outro(WatchScene):
             (r"small parameters", r"exponential in $k$, \ not $n$: \ kernels first, \ then search"),
         ])
         with self.voiceover(
-            'In practice, choose the object and guarantee first. Fingerprints need a length, field or hash model and an error bound. Succinct verification needs a specified computation and proof-system assumptions. Zero knowledge needs a simulator-based definition for the full verifier view. Fine-grained lower bounds apply conditionally to their exact input and machine models. Parameterized methods trade parameter dependence against input-size work; a small kernel and measured implementation costs help decide whether that trade is useful.'
+            
+            "If you use any of this at work, start with what you need to be sure of. To compare big files, a "
+            "short fingerprint will do, and you can work out the chance of a mistake. To check somebody else's "
+            "computation, look for a proof system, and read what it asks you to trust. Secrecy is a separate "
+            "promise, so check for it by name. If you've spent weeks trying to beat n squared, find out whether "
+            "there's a reason. And look for a number that's small in your own problem. It may save you."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -91,7 +105,12 @@ class Outro(WatchScene):
             r"\ $\delta$, \ and the known bounds.",
         ], font_size=22)
         with self.voiceover(
-            'Six exercises connect the definitions with complete finite checks. Prove amplification and the deterministic equality lower bound. Prove sum-check soundness using conditional probabilities, and verify Buss’s kernel argument. Build the transcript-bound hash-challenge demonstration for the structured twenty-variable formula, with canonical serialization, domain separation, uniform challenges and explicit mutation checks; it is not a general security proof. Finally compare all sixty-five thousand five hundred and thirty-six four-bit Boolean functions with the exact BLR minima and inspect witnesses before proposing a higher-dimensional theorem.'
+            
+            "There are six exercises, with help in the notes. You'll prove that voting works, that two copies "
+            "can't be compared cheaply without luck, and that sum-check catches liars. You'll find the small "
+            "puzzle inside the museum. In the build exercise you turn a conversation into a proof that stands on "
+            "its own. And in the last one you go through all sixty-five thousand five hundred and thirty-six "
+            "functions of four bits, and look for a pattern nobody has proved."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -105,10 +124,12 @@ class Outro(WatchScene):
             pts = VGroup(*[Dot([x, f(x), 0], radius=0.14, color=HEAD) for x in (-2.2, -1.3, -0.5, 1.2, 2.2)], *[pix.cross(0.35).move_to([x, f(x), 0]) for x in (0.4, 1.8)])
             return VGroup(c, pts).scale(1.35)
         with self.voiceover(
-            "Next time: errors. <bookmark mark='a'/> In 1947 Richard Hamming's weekend jobs kept dying on bad bits, so he taught the "
-            "machine to fix them. <bookmark mark='b'/> Polynomials, the same ones that powered sum-check, become codes that survive "
-            "scratches. <bookmark mark='c'/> Claude Shannon proved how much noise costs, and it took fifty years to reach his limit. "
-            "<bookmark mark='d'/> We will scratch a QR code and recover its message. Part 28, Error-Correcting Codes."
+            
+            "Next time, errors. <bookmark mark='a'/> In 1947 Richard Hamming's weekend jobs kept dying on bad "
+            "bits, so he taught the machine to fix them. <bookmark mark='b'/> Polynomials, the same ones that "
+            "caught our liar, become codes that survive scratches. <bookmark mark='c'/> Claude Shannon proved how "
+            "much noise really costs, and it took fifty years to get there. <bookmark mark='d'/> And we'll "
+            "scratch a QR code and get its message back."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.bits("1011010", size=110), buff=0), r"next: Part 28, Error-Correcting Codes", HEAD),

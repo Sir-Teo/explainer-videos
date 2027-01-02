@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, trace
 
@@ -16,10 +18,26 @@ def node(text, col, w=2.5, h=0.9, size=19):
 class Failure(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.models()
         self.cascade()
         self.metastable()
         self.loop()
+
+    def way_in(self):
+        with self.voiceover(
+            "At eight o'clock two cars bump into each other on the motorway. By half past, both have been towed "
+            "away. <bookmark mark='a'/> At ten, you're standing still in a jam that's kilometres long. <bookmark "
+            "mark='b'/> When you finally reach the place, there's nothing there but a bit of glass. <bookmark "
+            "mark='c'/> The cause went away long ago. So what is keeping everybody stuck?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car + explosion + car"), r"eight o'clock: a bump"),
+                B.Panel(picture("car*9 > hourglass"), r"ten o'clock: still stuck"),
+                B.Panel(picture("eye > ?"), r"and nothing there to see"),
+                B.Panel(picture("car*9 > repeat"), r"what keeps it going?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"How systems fail", r"Why can an overload outlast its cause?", lit=(1983, 2021), extra=((1983, r"Schlichting and Schneider: \ fail-stop"),
@@ -53,14 +71,14 @@ class Failure(WatchScene):
                           r"users \ (Huang et al., \ 2017; \ chapter 15)", 5.4, font_size=19, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.85, -0.35, 0])
         with self.voiceover(
-            "Failures come in kinds, and each kind contains the ones before it. <bookmark mark='a'/> The kindest is "
-            "fail-stop: a machine halts, and everyone else can tell that it has. Fault-tolerant protocols love it. "
-            "<bookmark mark='b'/> A plain crash halts without announcing it. Omission loses some messages and not "
-            "others. <bookmark mark='c'/> A timing failure answers, but too late: a slow disk, a long pause. "
-            "<bookmark mark='d'/> And an arbitrary failure may do anything at all, even send wrong answers. "
-            "<bookmark mark='e'/> The failures that hurt most in practice are gray: partial, intermittent, and seen "
-            "differently by the health check, which reports all is well, and by the users, who are timing out. "
-            "Chapter fifteen returns to them."
+            
+            "Failures come in kinds, and each kind contains the ones before it. <bookmark mark='a'/> The kindest "
+            "is when a machine stops, and everybody can tell. That's fail-stop. <bookmark mark='b'/> A plain "
+            "crash stops without telling anyone. Omission loses some messages and not others. <bookmark "
+            "mark='c'/> A timing failure answers, but too late. <bookmark mark='d'/> And an arbitrary failure may "
+            "do anything at all, even give wrong answers. <bookmark mark='e'/> The ones that hurt most in "
+            "practice are gray. They're partial, they come and go, and they look different from different sides. "
+            "The health check says all is well, while the users wait for nothing."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -264,15 +282,16 @@ class Failure(WatchScene):
                              r"this pattern in the incident reports of many large services", 12.6, font_size=18,
                              color=WHITE).to_edge(DOWN, buff=0.2)
         with self.voiceover(
-            "Nathan Bronson and colleagues named this a metastable failure, in 2021. <bookmark mark='a'/> A system "
-            "is stable at low load. At high load it becomes vulnerable: still working, but a trigger can push it "
-            "into a bad state, <bookmark mark='b'/> and the bad state sustains itself. <bookmark mark='c'/> Here is "
-            "the loop. The queue is long, so requests wait past their timeout. Their clients retry, so there is more "
-            "load than capacity, so the queue stays long. <bookmark mark='d'/> Meanwhile the server is fully busy, "
-            "with work for clients who have already given up. Removing the trigger does nothing, because the loop no "
-            "longer needs it; only cutting the load breaks it. <bookmark mark='e'/> Huang and colleagues, in 2022, "
-            "found this pattern in the incident reports of many large services. The next chapter is about retrying "
-            "without feeding the loop."
+            
+            
+            "This was given a name in 2021: a metastable failure. <bookmark mark='a'/> At low load, a system is "
+            "stable. At high load it's vulnerable. It still works, but a trigger can tip it into a bad state, "
+            "<bookmark mark='b'/> and the bad state sustains itself. <bookmark mark='c'/> Here's the loop. The "
+            "queue is long, so requests time out. Their clients try again, so there's more work than the server "
+            "can do, and the queue stays long. <bookmark mark='d'/> And the server is busy all the time, "
+            "answering people who have already given up. Taking away the trigger changes nothing. Only cutting "
+            "the load breaks the loop. <bookmark mark='e'/> A year later, another team found this pattern in the "
+            "incident reports of many large services. So how do you retry without feeding it?"
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

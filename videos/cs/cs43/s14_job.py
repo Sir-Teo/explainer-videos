@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -15,10 +18,27 @@ def service(name, color, w=2.6, h=1.0):
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.flow()
         self.drift()
         self.keys()
         self.end_to_end()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three friends count birds from a windy cliff. One has the telescope, and shouts what she sees. One "
+            "keeps the tally. One works out which bird is winning. <bookmark mark='a'/> The wind swallows some "
+            "shouts, so she repeats herself until she gets a wave. <bookmark mark='b'/> But sometimes it's the "
+            "wave that's missed, and one bird is counted twice. <bookmark mark='c'/> How do you get an exact "
+            "count in that wind?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(D.person(2.0, '#5AC8FA'), 'spots', '#5AC8FA', 44), B.arrow(), B.named(D.person(2.0, '#FFD166'), 'counts', '#FFD166', 44), B.arrow(), B.named(D.person(2.0, '#4CD98A'), 'ranks', '#4CD98A', 44), buff=0.5), r"three friends, one count"),
+                B.Panel(picture("speaker > cloud > ?"), r"the wind eats a shout"),
+                B.Panel(picture("pigeon = pigeon"), r"one bird, counted twice"),
+                B.Panel(picture("clipboard > seal"), r"can it ever be exact?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"The Job as three services", r"Can counts stay exact on a network that lies?", lit=(1981, 1984), extra=((1981, r"TCP's sequence numbers"),

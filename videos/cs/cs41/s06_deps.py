@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, module_box)
 
@@ -11,6 +12,7 @@ from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Deps(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.diamond()
         self.semver()
         self.reduction()
@@ -19,6 +21,21 @@ class Deps(WatchScene):
         self.solvers()
         self.ecosystems()
         self.supply()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're planning a dinner. Ana will come only if there's fish. Ben can't be in the same room as fish. "
+            "<bookmark mark='a'/> Cleo comes only if Ben does, and Dan only if Ana or Cleo is there. <bookmark "
+            "mark='b'/> With four friends, you can work that out on the back of an envelope. <bookmark mark='c'/> "
+            "With four thousand, could any computer do it? Your programs are full of guests like these."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('fish', 2.4), B.say_(r'yes', '#4CD98A', 110), B.say_(r'or', '#9AA4B2', 80), B.say_(r'no', '#FF7A7A', 110), buff=0.6), r"one wants fish, one can't"),
+                B.Panel(picture("links"), r"each has a condition"),
+                B.Panel(picture("p4 > envelope"), r"four friends: easy"),
+                B.Panel(picture("crowd_dots > ?"), r"and four thousand?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Dependencies", r"Which versions of everything can be installed together?", lit=(2006, 2018), extra=((2006, r"Di Cosmo et al.: \ EDOS, \ NP-complete"),
@@ -103,15 +120,17 @@ class Deps(WatchScene):
                           rf"\texttt{{{xs}}}, \ which satisfies the formula", 12.4, font_size=20, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "How hard is this in general? As hard as anything in Part 26. <bookmark mark='a'/> Take any formula in "
-            "three-variable clauses. <bookmark mark='b'/> For each variable, publish a package with two versions, "
-            "zero and one. For each clause, publish a package with one version per literal, and let version k "
-            "require the variable package at whichever value makes literal k true. Finally let the root require "
-            "every clause package, in any version. <bookmark mark='c'/> A consistent installation chooses, in every "
-            "clause, a literal that its variable choices make true: it is a satisfying assignment, and every "
-            "satisfying assignment gives one. So deciding whether a set of packages can be installed is "
-            "NP-complete, as Roberto Di Cosmo and colleagues showed in 2006. Our resolver, given the packages for "
-            "this formula, returns an assignment that satisfies it."
+            
+            "How hard is this in general? As hard as anything in the class called NP. Here's why. <bookmark "
+            "mark='a'/> Take a logic puzzle: a list of clauses, each with three conditions, and at least one of "
+            "the three has to be true. <bookmark mark='b'/> Turn it into packages. Every variable becomes a "
+            "package with two versions, zero and one. Every clause becomes a package with one version for each of "
+            "its conditions, and each version requires the variable to have the value that makes its condition "
+            "true. The root requires every clause. <bookmark mark='c'/> If you can install it all, every clause "
+            "has found a condition that's true, so you've solved the puzzle. And any solution to the puzzle gives "
+            "an installation. So deciding whether a set of packages can be installed is NP-complete, as Roberto "
+            "Di Cosmo and his colleagues showed in 2006. We gave our resolver the packages for this puzzle, and "
+            "it came back with a solution."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -146,15 +165,15 @@ class Deps(WatchScene):
                           r"``at least''", 12.4, font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "NP-completeness is about the worst case. <bookmark mark='a'/> Write random hard formulas as packages, at "
-            "Part 26's threshold of four point two six clauses per variable, and our CDCL solver's work climbs "
-            "steeply: six conflicts at twenty variables, over four hundred at eighty. <bookmark mark='b'/> Real "
-            "package universes are far kinder: most constraints are loose, the newest version usually works, and "
-            "conflicts are rare. Natalie Weizenbaum's PubGrub, written for Dart and now also used by Python's uv, "
-            "learns from each conflict as CDCL does, and can explain in plain words why no solution "
-            "exists. <bookmark mark='c'/> Go chose to remove the problem instead. Its minimal version selection "
-            "allows only lower bounds, and takes the oldest version that satisfies all of them, which is "
-            "computable in polynomial time."
+            
+            "But that's about the worst case. <bookmark mark='a'/> We wrote random puzzles of the hardest kind as "
+            "packages, and our solver's work climbs steeply. With twenty variables it runs into six conflicts, "
+            "and with eighty, over four hundred. <bookmark mark='b'/> Real packages are much kinder. Most "
+            "conditions are loose, the newest version usually works, and conflicts are rare. Natalie Weizenbaum's "
+            "PubGrub, written for Dart and now used by Python's uv as well, learns from each conflict it meets. "
+            "And when there's no solution, it can tell you why in plain words. <bookmark mark='c'/> Go took the "
+            "problem away. There you may only ask for this version or later, and you get the oldest one that "
+            "suits everybody. That can always be worked out quickly."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             vo.wait_until("a")

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (BG, DATA, HEAD, NO, PART, YES, flow_box, grid_table, load, mono)
 
@@ -7,8 +10,25 @@ from videos.cs.cs29.common import (BG, DATA, HEAD, NO, PART, YES, flow_box, grid
 class Prf(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ggm()
         self.feistel()
+
+    def way_in(self):
+        with self.voiceover(
+            "You need a different password for every website, and you can only remember one. <bookmark mark='a'/> "
+            "Suppose you had a little machine. Give it your one secret and the name of a site, and it prints a "
+            "wild string of letters. Same site, same string, every time. <bookmark mark='b'/> And somebody who "
+            "has seen a hundred of them still can't guess the next. <bookmark mark='c'/> You'd never have to "
+            "store a thing. Can a machine like that be built?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("key > browser*3"), r"one secret, many sites"),
+                B.Panel(B.row(B.pic("key",1.5),picture("gear").scale_to_fit_height(2.0),B.arrow(),pix.cells(('x', '7', 'Q', 'm', '2'),color="#4ADE80",lit=(),hue="#FF7A7A",side=1.0,size=56),buff=0.45), r"same site, same string"),
+                B.Panel(picture("magnifier > !key"), r"a hundred give nothing away"),
+                B.Panel(picture("gear > ?"), r"can it be built?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Pseudorandom functions and permutations", r"Can a key choose a random-looking "
@@ -51,17 +71,17 @@ class Prf(WatchScene):
                   r"swap is invisible if $G$ is a PRG", font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.17).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "A generator gives one long random-looking string. Often we need more: a function that gives a "
-            "random-looking answer for any input we ask about, the same answer each time. <bookmark mark='a'/> A "
-            "pseudorandom function is a keyed function that no efficient attacker can tell from a truly random one, "
-            "even choosing the inputs. <bookmark mark='b'/> Oded Goldreich, Shafi Goldwasser and Silvio Micali built "
-            "one from any generator in 1986. Take a generator that doubles its input, and split the output into a "
-            "left half and a right half. Start from the key at the root, and walk down a tree, following the bits of "
-            "the input: zero means take the left half, one the right. <bookmark mark='c'/> With SHA-256 as the "
-            "generator, input one, zero, one leads here, and this leaf is the output. <bookmark mark='d'/> The proof "
-            "is a hybrid argument. Replace the top level with true randomness; then the next; and so on, one level "
-            "at a time. If any step could be noticed, that would break the generator. After n steps the function is "
-            "truly random."
+            
+            "Now the password machine. Ask it anything, and it gives a wild answer, always the same one for the "
+            "same question. <bookmark mark='a'/> The rule is that nobody fast can tell it from a machine that "
+            "answers with fresh coin tosses and remembers them, even if they choose the questions. <bookmark "
+            "mark='b'/> In 1986 Oded Goldreich, Shafi Goldwasser and Silvio Micali built one from any "
+            "bit-stretcher. Take one that turns a key into two keys, a left one and a right one. Start at the top "
+            "of a tree. For each bit of the question, zero means go left, and one means go right. <bookmark "
+            "mark='c'/> With SHA-256 doing the stretching, the question one, zero, one brings you here, and this "
+            "leaf is the answer. <bookmark mark='d'/> Why is it safe? Swap the top level for real randomness, "
+            "then the next, and so on. Nobody can notice any one of those steps. And at the end, everything is "
+            "random."
         ) as vo:
             self.play(FadeIn(head), FadeIn(mobs[""]), FadeIn(seed))
             vo.wait_until("a")
@@ -114,17 +134,16 @@ class Prf(WatchScene):
             label(r"DES: \ 16 Feistel rounds \ (IBM, 1977)", font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.17).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "A block cipher must be a permutation: every ciphertext must decrypt to one plaintext. A random-looking "
-            "function need not be invertible. Horst Feistel, at IBM, found the bridge. <bookmark mark='a'/> Split the "
-            "block into halves. The right half goes through any function f, the result is XORed into the left half, "
-            "and the halves swap. Whatever f is, the round can be undone: you know R, so you can compute f of R again "
-            "and XOR it back off. <bookmark mark='b'/> How many rounds make it look random? Two are not enough. Feed "
-            "in two inputs with the same right half: the left halves of the outputs always differ by exactly the "
-            "difference of the inputs. Our test catches one and two rounds every time. <bookmark mark='c'/> Michael "
-            "Luby and Charles Rackoff proved in 1988 that three rounds with pseudorandom round functions give a "
-            "pseudorandom permutation, and four give one that stays secure even when the attacker can also ask for "
-            "decryptions. On three rounds, our test never fires. <bookmark mark='d'/> The Data Encryption Standard "
-            "of 1977 is sixteen Feistel rounds."
+            
+            "A cipher has to be undone, and wild answers can't be. Horst Feistel, at IBM, found a way through. "
+            "<bookmark mark='a'/> Cut the block in two halves. Put the right half through any function you like, "
+            "mix the result into the left half, and swap them. You can always undo that, because you still have "
+            "the right half, so you can work out the same mess again and take it off. <bookmark mark='b'/> How "
+            "often do you have to do it? Twice isn't enough. Take two inputs with the same right half, and the "
+            "difference between their left halves comes straight through. Our test spots it every time. <bookmark "
+            "mark='c'/> In 1988 Michael Luby and Charles Rackoff proved that three rounds are enough, and four if "
+            "the attacker can also ask for decryptions. With three, our test never fires. <bookmark mark='d'/> "
+            "DES, the American standard of 1977, is sixteen of these rounds."
         ) as vo:
             self.play(FadeIn(head), FadeIn(top))
             vo.wait_until("a")
@@ -139,4 +158,3 @@ class Prf(WatchScene):
             self.play(FadeIn(lines[3]))
         self.wait(0.3)
         self.clear_scene()
-

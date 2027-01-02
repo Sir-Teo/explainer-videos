@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -32,10 +34,26 @@ def window(img, meta, c, w, color=WHITE):
 class Roots(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bisection()
         self.newton()
         self.race()
         self.fractal()
+
+    def way_in(self):
+        with self.voiceover(
+            "I'm thinking of a number from one to a hundred. Fifty? Too low. Seventy-five? Too high. <bookmark "
+            "mark='a'/> Play it like that, and you never need more than seven guesses. <bookmark mark='b'/> But "
+            "what if I also told you how badly you missed, and how fast you were getting closer? <bookmark "
+            "mark='c'/> You'd jump, and land almost on top of it. How few guesses could it take then?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.bubble(r'50?', '#FFD166', 84), B.bubble(r'too low', '#FF7A7A', 72), buff=0.8), r"guess my number"),
+                B.Panel(B.row(B.say_(r'100 $\rightarrow$ 50 $\rightarrow$ 25 $\rightarrow \cdots \rightarrow$ 1', '#5AC8FA', 90)), r"half of it goes each time"),
+                B.Panel(picture("gauge_face + ruler"), r"now you know how far off"),
+                B.Panel(picture("target"), r"so jump"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Roots and Newton's fractal", r"How fast can we find where a function is zero?", lit=(1690, 1879), extra=((1690, r"Raphson: \ Newton's method as we write it"),

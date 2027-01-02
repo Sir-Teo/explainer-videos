@@ -21,6 +21,71 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Next time, Part 45, and the start of Act Nine: the cloud.":
+        "下一次，第45部分，也是第九幕的开始：云。<bookmark mark='a'/>现代应用按秒租用计算机，<bookmark mark='b'/>它们在一座体育场那么大的建筑里。<bookmark mark='c'/>底下是电力和冷却的预算，<bookmark mark='d'/>缩小成微型虚拟机的虚拟机，<bookmark mark='e'/>按装箱问题摆放的容器，<bookmark mark='f'/>还有让现状不断向目标靠拢的控制循环。",
+    "At a football match, one person stands up to see better. It works!":
+        "足球比赛上，有个人站起来想看得清楚些。真管用！<bookmark mark='a'/>于是你做个测试。一半观众站起来，视野好极了。还坐着的那些人说糟透了。<bookmark mark='b'/>差别很大。于是你让所有人都站起来。<bookmark mark='c'/>现在谁也没比原来看得更清楚，腿倒是都酸了。测试做得很规范。它漏掉了什么？",
+    "You have a week by a lake, and two places to fish. On Monday you catch two at the jetty and one at the rocks.":
+        "你在湖边度假一周，有两个地方可以钓鱼。星期一，你在码头钓到两条，在岩石边钓到一条。<bookmark mark='a'/>一天说明不了什么。<bookmark mark='b'/>可你每多花一天去弄清楚，就有一天耗在较差的地方。<bookmark mark='c'/>而最后要紧的是晚饭，不是笔记。这一周该怎么分？",
+    "In the summer of 2010, an octopus called Paul picked the winners of eight World Cup matches, and got every one right.":
+        "2010年夏天，一只叫 Paul 的章鱼预测了八场世界杯比赛的赢家，全部猜对。<bookmark mark='a'/>全世界的新闻都在报道它。<bookmark mark='b'/>可那年夏天，也有人去问了别的动物。猜错的那些，谁还记得？<bookmark mark='c'/>问的动物够多，总会有一只看起来像先知。你自己的结果，会不会也是一只章鱼？",
+    "Two teachers try two ways to teach reading. In June both classes take a test, and one does better.":
+        "两位老师用两种方法教阅读。六月里两个班都参加了测验，有一个班考得更好。<bookmark mark='a'/>可有些孩子来之前就会读了。<bookmark mark='b'/>所以别看分数，要看每个孩子从九月以来进步了多少。<bookmark mark='c'/>他们原来就会的部分被去掉了，而两位老师之间那一点差别，一直被遮着，现在立了起来。",
+    "Your friend tosses a coin for the last slice of pie. You win.":
+        "最后一块馅饼，朋友抛硬币决定归谁。你赢了。<bookmark mark='a'/>三局两胜，朋友说。你又赢了。那就五局三胜。<bookmark mark='b'/>他会一直抛到自己领先，然后停下来，说这很公平。<bookmark mark='c'/>每一次抛都是诚实的。作弊的是什么时候停。而人们每天早上都在这么干，自己却毫无察觉。",
+    "You buy new running shoes, and that evening you run your fastest mile ever. Good shoes!":
+        "你买了双新跑鞋，当晚就跑出了有史以来最快的一英里。好鞋！<bookmark mark='a'/>可那天是顺风，你也睡得好。<bookmark mark='b'/>于是每次跑步前你抛一枚硬币：正面穿新的，反面穿旧的。<bookmark mark='c'/>次数够多，风和睡眠就会均匀地落在两边。现在，鞋可以自己说话了。",
+    "You've written a story, and you ask a friend to look for mistakes. They find a lot.":
+        "你写了一篇故事，请一个朋友帮忙挑错。他找出来一大堆。<bookmark mark='a'/>第二个朋友找到的大多是同样的，再加几个新的。<bookmark mark='b'/>问到第五个，几乎已经没有你不知道的了。<bookmark mark='c'/>那么什么时候可以不再问了？这取决于错误。有的谁都一眼看见，有的却几乎躲过了所有人。",
+    "At the corner of the street, the kerb dips down to the road. It was put there for people in wheelchairs.":
+        "街角的路缘石在那里斜着低下去，接到马路。当初是为坐轮椅的人修的。<bookmark mark='a'/>现在看看是谁在用它：婴儿车、行李箱、骑滑板车的孩子。<bookmark mark='b'/>几乎没有人知道它是为谁修的。<bookmark mark='c'/>想到被设计者忘掉的那个人，常常就帮了所有人。今天的屏幕，又忘掉了谁？",
+    "Try to sew your name onto graph paper, one square at a time.":
+        "试着照着方格纸绣你的名字，一次一格。<bookmark mark='a'/>直的字母很容易。然后轮到 S，绣出来像楼梯。<bookmark mark='b'/>于是你耍个花招：曲线只擦过一角的格子，就用浅一点的线。<bookmark mark='c'/>退后几步，楼梯不见了。你在屏幕上读到的字母，大多就是这样绣出来的。",
+    "In February 2015, a photo of a dress split the internet. Some people saw blue and black.":
+        "2015年2月，一张裙子的照片把互联网分成了两派。有些人看到的是蓝和黑。<bookmark mark='a'/>另一些人看着同一张照片，看到的却是白和金。一家人为它争了起来。<bookmark mark='b'/>店里的那条裙子是蓝黑的。<bookmark mark='c'/>可屏幕没有错，眼睛也没有错。那么，颜色到底在哪儿：在光里，在数字里，还是在你身上？",
+    "Slip a banana into somebody's empty bag, and they'll notice at once. Slip it into a full sack, and they won't.":
+        "往别人的空包里塞一根香蕉，他马上就会察觉。塞进装满的麻袋，就不会。<bookmark mark='a'/>电话线路不好时，你自己的声音晚一点点传回来，你就几乎没法说话。<bookmark mark='b'/>在灰扑扑的人群里，你还没开始找，就看见了朋友的红外套。<bookmark mark='c'/>这些不由谁来选择。它们就长在我们身上。",
+    "Think of a number between one and a hundred. I can find it in seven questions, if you'll say higher or lower.":
+        "在一到一百之间想一个数。只要你回答大了还是小了，我七个问题就能猜到。<bookmark mark='a'/>每个回答都扔掉剩下的一半。<bookmark mark='b'/>现在改成一千：数多了十倍，我却只要多问三个问题。<bookmark mark='c'/>你在菜单里挑选时，脑子里好像也有什么在这样数数。",
+    "An advert covers your screen, and there's a tiny cross in the corner to close it. You aim, you miss, and the advert opens.":
+        "一则广告盖住了屏幕，角上有个小小的叉可以关掉它。你瞄准，没按中，广告打开了。<bookmark mark='a'/>这不是碰巧，也不怪你的手指。<bookmark mark='b'/>同样的距离，要是一扇门，你半闭着眼睛也碰得到。<bookmark mark='c'/>有多远，有多小：有了这两个数，就能算出你需要多少时间。",
+    "In practice. Make the things people use most big and close, and use the edges of the screen. Answer within a tenth of a second, show progress after one, and after ten let people do something else. Give text a contrast of at least four and a half to one, never rely on colour alone, and look at your design as a colour-blind person sees it. Test with a few users, often. And fix the size of an experiment before it starts, or use a sequential test, and always check the split.":
+        "在实践中。把人们最常用的东西做得又大又近，并利用屏幕边缘。十分之一秒内给出回应，超过一秒就显示进度，超过十秒就让人去做别的。文字对比度至少四点五比一，绝不只靠颜色，并用色盲者的眼光看一看你的设计。经常找几个用户来测。实验开始前就定好规模，或者用序贯检验，并且永远检查分流比例。",
+    "Where this comes back. Parts 45 and 50 experiment on the machines themselves, with canaries and staged rollouts. Part 46 builds the pipelines that log all these events. Part 47 ranks search results, and measures whether it helps. Part 51 draws letters and colour on the GPU. And Part 57 asks the deeper question: when does what we saw in some people hold for everyone else?":
+        "这些以后还会回来。第45和第50部分在机器本身上做实验，用金丝雀和分阶段发布。第46部分建造记录所有这些事件的管道。第47部分给搜索结果排序，并测量有没有帮助。第51部分在 GPU 上画字母和颜色。第57部分问的是更深的问题：在一些人身上看到的，什么时候对其他人也成立？",
+    "What we built. Fitts's law, out of a hand that corrects itself, and Hick's law, out of the entropy of a choice. Colour as formulas, with this series' own palette put to the test. The number of users a study needs, and why five can be too few. The A/B test, the false winners that come from looking every day, and a test that's safe to look at. And CUPED, which takes away what the past already explains. One idea runs through it: you can measure people, if you take the care that any experiment deserves.":
+        "我们造了些什么。Fitts 定律，来自一只不断自我修正的手；Hick 定律，来自一次选择的熵。写成公式的颜色，并拿本系列自己的配色来检验。一项研究需要多少用户，以及为什么五个可能太少。A/B 测试，天天查看带来的假赢家，和一种可以放心查看的检验。还有 CUPED，它去掉过去已经能解释的部分。贯穿其中的是一个想法：人是可以测量的，只要拿出任何实验都应有的细心。",
+    "Every A/B test is an experiment on people, though usually a harmless one.":
+        "每个 A/B 测试都是在人身上做的实验，尽管通常无害。<bookmark mark='a'/>2014年，Adam Kramer、Jamie Guillory 和 Jeffrey Hancock 报告了2012年1月的一周。大约六十八万九千名 Facebook 用户看到的积极帖子变少了，或者消极帖子变少了。<bookmark mark='b'/>他们自己发的帖子也朝同一方向略微移动。<bookmark mark='c'/>人们很生气。没有人被问过，期刊也发表了编辑关切声明。<bookmark mark='d'/>1979年的《贝尔蒙报告》要求研究人的人做到尊重、善意和公正。很少有产品测试会送到伦理委员会，但这些原则仍然适用。<bookmark mark='e'/>能不能不盯着任何人就完成测量？这留给前沿一章。",
+    "A second limit is time. <bookmark mark='a'/> A test runs for two weeks. But will people still be here next year? That takes a year to see, and a short test can point the wrong way. <bookmark mark='b'/> One answer, from Susan Athey, Raj Chetty, Guido Imbens and Hyunseung Kang, is the surrogate index: learn from many past experiments how early signs predict the later result, and use that prediction as your metric. <bookmark mark='c'/> Another is a holdout: keep a few users on the old product for months, and compare. <bookmark mark='d'/> When can you trust a surrogate, and how wrong can it be? Those are open questions.":
+        "第二个局限是时间。<bookmark mark='a'/>一次测试跑两周。可人们明年还会在吗？这要一年才看得出来，而短测试可能指错方向。<bookmark mark='b'/>Susan Athey、Raj Chetty、Guido Imbens 和 Hyunseung Kang 的答案是替代指数：从过去的许多实验里学会早期信号怎样预示后来的结果，再把这个预测当作指标。<bookmark mark='c'/>另一种是长期保留组：让少数用户几个月都用旧产品，再来比较。<bookmark mark='d'/>替代指标什么时候可信，又可能错得多离谱？这些都是未解的问题。",
+    "How much does it help? <bookmark mark='a'/> Write out the variance of the adjusted metric: the variance of Y, minus twice theta times the covariance, plus theta squared times the variance of X. <bookmark mark='b'/> As theta changes, that's a parabola. Its lowest point is the covariance over the variance of X, which is just the slope of the regression line. <bookmark mark='c'/> Put that back in, and the variance is the plain one times one minus rho squared, where rho is the correlation of past and present. <bookmark mark='d'/> And the answer itself doesn't move. X was measured before the coin was tossed, so on average both groups have the same past. That gives the one rule: never adjust by anything the change could have touched.":
+        "这能帮多大的忙？<bookmark mark='a'/>把调整后指标的方差写开：Y 的方差，减去两倍 theta 乘协方差，再加上 theta 平方乘 X 的方差。<bookmark mark='b'/>随着 theta 变化，这是一条抛物线。最低点是协方差除以 X 的方差，正好就是回归线的斜率。<bookmark mark='c'/>代回去，方差就是原来的乘以一减 rho 平方，rho 是过去与现在的相关系数。<bookmark mark='d'/>而答案本身并不移动。X 是在抛硬币之前测的，所以平均来说两组的过去是一样的。由此得到唯一的规矩：绝不要用改动可能碰过的东西来调整。",
+    "The cure is a test that's made to be watched.":
+        "解法是一种本来就为反复查看而设计的检验。<bookmark mark='a'/>Abraham Wald 比较了在有效应和无效应时，数据各有多大可能出现。1970年，Herbert Robbins 把这个比值在一系列合理的效应上取平均。<bookmark mark='b'/>它到二十就停，也就是 alpha 分之一。<bookmark mark='c'/>为什么这样安全？没有效应时，这个比值是一场公平的赌局。不管玩多久，你预期手里的还是开始时那么多，而 Ville 不等式说，你能碰到二十的机会至多二十分之一。<bookmark mark='d'/>画成 z 的单位，你要越过的那条线起初很高，再慢慢降下来。<bookmark mark='e'/>Ramesh Johari、Pete Koomen、Leonid Pekelis 和 David Walsh 把它变成了始终有效的 p 值，每天早上看都行。",
+    "A test can go wrong in two ways.":
+        "检验会以两种方式出错。<bookmark mark='a'/>假设改动毫无作用。你测得的差别仍会在零附近散开，大约一个标准误。超过一点九六个标准误我们就宣布赢家，所以一百次里有五次会上当。这就是 alpha。<bookmark mark='b'/>再假设改动确实有用，幅度是 delta。这时散布以 delta 为中心，每次落在线的这一侧，我们就错过了真东西。这就是 beta，一减 beta 就是功效。<bookmark mark='c'/>要有百分之八十的功效，delta 必须在线外零点八四个标准误处。",
+    "So be careful with the rule of five.":
+        "所以，对五个人的规则要小心。<bookmark mark='a'/>L 是许多项目的平均。产品、任务和人一变，它也跟着变。<bookmark mark='b'/>要是二十个用户里只有一个会碰上某个问题，那么不管它多严重，五个用户找到它的机会还不到四分之一。这种问题要靠日志、客服电话，还有下一章的实验。<bookmark mark='c'/>这条曲线真正告诉你的是：再来一轮。一次请十五个用户，几乎能找出今天这个设计里的一切，但前五个已经找到大部分。改好它，接下来的五个就会找到原先被遮住的。Nielsen 自己的建议是三轮，每轮五个人。",
+    "Different people need different things from the same page.":
+        "面对同一个网页，不同的人需要不同的东西。<bookmark mark='a'/>屏幕阅读器念出第42部分建好的无障碍树：这是一个按钮，名叫 Buy。<bookmark mark='b'/>有的人也许只能按一两个开关，用手、用脚或者用一口气。他们让高亮从一个控件走到下一个，所以每样东西都得在这条路线上。<bookmark mark='c'/>另一些人把屏幕放大。文字应当能放大到两倍，网页在三百二十像素宽时也还能用。<bookmark mark='d'/>还有人用说的。说一声点击 Buy，就必须有一个控件，名字里包含他们看得见的那个词。",
+    "Greys alone don't make small text sharp.":
+        "光靠灰度，小字还是不够清晰。<bookmark mark='a'/>这里有三根一样的竖笔，像 m 的三条腿，每根宽一点四个像素。一根糊在两个像素上，一根一边是实的，一根摊到了三个像素。明明相同，看上去却不一样。<bookmark mark='b'/>字体微调来纠正它。TrueType 字体里带着小程序，在每个字号下把轮廓轻轻推到像素边界上，让每根竖笔都是清清楚楚的一个像素宽。<bookmark mark='c'/>它在八到十二像素时最要紧，在如今的高密度屏幕上就没那么重要了。",
+    "A letter begins as a shape, not as pixels.":
+        "字母起初是一个形状，不是像素。<bookmark mark='a'/>字体存的是它的轮廓：由贝塞尔曲线连成的闭合圈，被曲线上的点固定住，又被曲线外的点拉过去。<bookmark mark='b'/>1991年苹果的 TrueType 用二次曲线，PostScript 用三次曲线。不管哪种，一份轮廓就够所有大小用。<bookmark mark='c'/>要画它，就在上面铺一张像素网格，对每个像素问一句：中心在里面吗？从中心射出一条线，用第22部分的定向测试数它穿过轮廓几次。奇数就是在里面。第51部分填三角形用的也是这个办法。",
+    "Those numbers don't tell you how different two colours look.":
+        "这些数说明不了两种颜色看起来差多少。<bookmark mark='a'/>屏幕能显示的每种颜色，都在这个红绿蓝的立方体里。<bookmark mark='b'/>感知空间把立方体弯一弯，直到距离就代表差别。1976年的 CIELAB 有一条明度轴，一条从绿到红的轴，一条从蓝到黄的轴。<bookmark mark='c'/>Björn Ottosson 2020年的 OKLab 让相等的步子看起来更接近相等，蓝色变浅时也还是蓝色。这是本系列自己的配色在其中的样子，还有立方体的红色角。<bookmark mark='d'/>我们的换算通过了检验：白色的明度在 CIELAB 里是一百，在 OKLab 里是一，红色落在公布的数值上。",
+    "Light comes as a mix of wavelengths, a spectrum.":
+        "光是各种波长的混合，也就是光谱。<bookmark mark='a'/>你的眼睛有三种视锥细胞来测量它：分别对短波、中波和长波敏感。<bookmark mark='b'/>所以任何混合都被浓缩成三个数。<bookmark mark='c'/>两种不同的混合，只要三个数相同，看起来就一模一样。它们叫同色异谱，正因如此，三盏小灯就能模仿我们看到的大多数颜色。<bookmark mark='d'/>1931年，CIE 测量了一位平均的观察者，结果就是 XYZ 空间。HP 和微软1996年的 sRGB 标准在其中选定了三原色和白色，几乎每块屏幕、每个网页都依赖它。",
+    "When you drag something, a tenth of a second is far too slow.":
+        "拖动东西的时候，十分之一秒就太慢了。<bookmark mark='a'/>任何延迟都会显现为手指和东西之间的空隙。2012年，微软研究院的 Albert Ng 和同事造了一块几乎没有延迟的触摸屏，发现人们连几毫秒都能察觉。<bookmark mark='b'/>每次触摸都要走一条线：传感器、操作系统、应用、绘制、合成，再到显示屏。每个要等下一帧的环节都可能加上十六点七毫秒，也就是第42部分的帧预算。延迟会累加，所以每个环节都得有自己的限额。",
+    "Some movements have to stay on a path.":
+        "有些动作得一直待在一条路上。<bookmark mark='a'/>要打开子菜单，你得沿着打开它的那一项滑过去。一滑出去，它就关了。<bookmark mark='b'/>1997年，Johnny Accot 和 Shumin Zhai 证明，穿过一条隧道所需的时间与长度除以宽度成正比。没有对数来缓和，所以隧道比目标贵得多。<bookmark mark='c'/>菜单套菜单，就是一条接一条的隧道。把选项做宽，把菜单做浅，并允许人们抄近道。",
+    "What does a hand have to do with Shannon? Part 28 measured what a noisy channel can carry.":
+        "手和 Shannon 有什么关系？第28部分量过一条有噪声的信道能装多少。<bookmark mark='a'/>比特数随一加信噪比的对数增长。<bookmark mark='b'/>在指点时，距离是信号，宽度是允许你有的噪声。所以，距离除以宽度再加一，取对数，就数出了一个动作必须送出多少比特。这是它的难度指数，用的是 Scott MacKenzie 1992年的形式，比 Fitts 自己的拟合得更好，也不会变成负数。<bookmark mark='c'/>时间就是一个常数，用于起步和停下，再加上每比特若干秒。倒过来，就是一只手的带宽。",
+    "In 1954 the psychologist Paul Fitts asked people to tap back and forth between two metal plates, as fast as they could without missing.":
+        "1954年，心理学家 Paul Fitts 请人用最快的速度在两块金属板之间来回敲，同时不能敲空。<bookmark mark='a'/>每块板有宽度，两块之间有距离。<bookmark mark='b'/>把板移远，或者做窄，敲得就慢了。距离加倍，代价和宽度减半差不多。所以要紧的只是两者的比，而时间随它的对数增长。Fitts 一直在读 Shannon，他把论文题为《人类运动系统的信息容量》。",
     # ------------------------------------------------------------------ s01_hook
     "On the ninth of December 1968, in San Francisco, Douglas":
         "1968年12月9日，在旧金山，Douglas Engelbart 坐在一个舞台上，面前是一块屏幕、一个键盘，还有一个底下装着轮子的小木盒。<bookmark mark='a'/>在九十分钟里，"

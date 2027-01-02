@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, mono)
 
@@ -7,9 +9,25 @@ from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Np(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.verifiers()
         self.equivalence()
         self.examples()
+
+    def way_in(self):
+        with self.voiceover(
+            "You've forgotten the code of your bike lock. There are ten thousand to try. <bookmark mark='a'/> "
+            "Then your sister says, try one nine eight seven. It takes two seconds to see that she's right. "
+            "<bookmark mark='b'/> Finding it was hard, and checking it is easy. A jigsaw is like that too. "
+            "<bookmark mark='c'/> What exactly do all these puzzles have in common?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic("lock",2.6),B.say_(r"????","#FF7A7A",130),buff=0.9), r"ten thousand codes"),
+                B.Panel(B.row(B.say_(r"1987","#4ADE80",130),B.arrow(),B.pic("lock",2.6),buff=0.7), r"two seconds to check"),
+                B.Panel(picture("puzzle"), r"hard to find, easy to check"),
+                B.Panel(picture("lock + puzzle > ?"), r"what do they share?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"NP: \ problems with checkable answers", r"What does it mean that an answer is easy to "
@@ -53,7 +71,13 @@ class Np(WatchScene):
                   color=NO),
         ).arrange(DOWN, buff=0.25).next_to(boxes, DOWN, buff=0.55)
         with self.voiceover(
-            "Here is the definition behind finding and checking. <bookmark mark='a'/> A decision language is in NP when each yes-instance has a certificate whose bit length is polynomial in the input length. <bookmark mark='b'/> One deterministic polynomial-time verifier accepts exactly the valid input-certificate pairs, with no accepting certificate for a no-instance. <bookmark mark='c'/> A graph colouring, a satisfying assignment or a Hamiltonian path can supply such a certificate for the corresponding decision problem. <bookmark mark='d'/> NP does not require short certificates for no-instances. That is a statement about the class definition, not a claim that individual no-instances cannot have short proofs."
+            
+            "Here's the idea made exact. <bookmark mark='a'/> A question is in NP if every yes comes with a short "
+            "piece of evidence, called a certificate. Short means polynomial in the size of the question. "
+            "<bookmark mark='b'/> One fast checker reads the question and the evidence. When the true answer is "
+            "no, nothing ever passes. <bookmark mark='c'/> For a colouring, the evidence is the colours. For a "
+            "formula, it's the values that make it true. For a tour, it's the route. <bookmark mark='d'/> NP "
+            "promises nothing about the noes. Some of them may have short proofs as well."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -104,14 +128,16 @@ class Np(WatchScene):
             lines.width = 7.4
             lines.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "The N in NP stands for nondeterministic, and the two views agree. <bookmark mark='a'/> A "
-            "nondeterministic machine branches at every choice, and accepts if any branch does. Given such a machine, "
-            "the certificate is simply the list of choices along an accepting branch, <bookmark mark='b'/> and a "
-            "verifier replays that single branch in polynomial time. <bookmark mark='c'/> Conversely, given a "
-            "verifier, a nondeterministic machine guesses the certificate one bit at a time and then runs the "
-            "verifier. <bookmark mark='d'/> So NP is exactly nondeterministic polynomial time. <bookmark mark='e'/> "
-            "Every problem in P is in NP, since the verifier can ignore the certificate. And NP sits inside "
-            "polynomial space, since one machine can try every certificate in turn, reusing the same cells."
+            
+            
+            "The N in NP stands for nondeterministic. Picture a machine that guesses. <bookmark mark='a'/> At "
+            "every choice it splits and follows all the branches, and it says yes if any branch does. Then the "
+            "evidence is just the list of choices along a winning branch. <bookmark mark='b'/> A checker can "
+            "replay that one branch quickly. <bookmark mark='c'/> It works the other way round too. If you have a "
+            "checker, a guessing machine can guess the evidence one bit at a time, and then check it. <bookmark "
+            "mark='d'/> So it's the same class. <bookmark mark='e'/> Everything in P is also in NP: the checker "
+            "can just solve it. And NP needs only polynomial memory, since you can try every piece of evidence in "
+            "the same space."
         ) as vo:
             self.play(FadeIn(head), Create(tree), FadeIn(leaves), FadeIn(tl))
             vo.wait_until("a")
@@ -143,7 +169,14 @@ class Np(WatchScene):
             label('unknown = polynomial-time decision is unknown; binary input size and problem-specific bounds matter', font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Consider six decision problems. <bookmark mark='a'/> SAT, clique, Hamiltonian cycle and binary-encoded subset sum have polynomially checkable yes-certificates. For these general problems, polynomial-time algorithms remain unknown. This is not a claim that every best known algorithm has the same exponential bound. <bookmark mark='b'/> Graph isomorphism asks for an adjacency-preserving bijection. Babai's quasipolynomial upper bound is faster than a general exponential bound, while polynomial time remains open. <bookmark mark='c'/> Primality is in P by the AKS theorem, so it needs no extra certificate for polynomial-time decision. <bookmark mark='d'/> A verifier can always exhaust all polynomial-length certificates using exponential time."
+            
+            "Here are six questions with easily checked answers. <bookmark mark='a'/> The first four ask for "
+            "values that satisfy a formula, a group of mutual friends, a tour, and numbers with an exact total. "
+            "Nobody knows a fast method for any of them. <bookmark mark='b'/> The fifth asks whether two networks "
+            "are the same, drawn differently. László Babai came very close to a fast method. <bookmark mark='c'/> "
+            "The sixth asks whether a number is prime, and that one fell in 2002. It's in P, so you need no "
+            "evidence at all. <bookmark mark='d'/> If all else fails, try every possible piece of evidence. That "
+            "always works, in exponential time."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

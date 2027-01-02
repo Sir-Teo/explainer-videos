@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import geometry as G
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, grid_table, load, mono, words)
@@ -10,9 +12,25 @@ from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit, gr
 class Incremental(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.insertion()
         self.backwards()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're playing against somebody who knows all your habits. They decide which card you get next, and "
+            "it's always the worst one for you. <bookmark mark='a'/> There's nothing clever you can do about it. "
+            "<bookmark mark='b'/> But you could shuffle the cards first. Now they have nothing to plan with. "
+            "<bookmark mark='c'/> How much does a shuffle help? To find out, run the film backwards."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("four_cards > p1"), r"always the worst card next"),
+                B.Panel(picture("brain > stop_sign"), r"being clever won't help"),
+                B.Panel(picture("shuffle"), r"so shuffle first"),
+                B.Panel(picture("film_roll > ?"), r"now run the film backwards"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Random order \ and backwards analysis", r"Why insert the points in random order?", lit=(1989, 1993), extra=((1989, r"Clarkson--Shor"), (1993, r"Seidel's backwards analysis")), part=PART, said="Chapter eight. Random order and backwards analysis.")
@@ -97,7 +115,17 @@ class Incremental(WatchScene):
                   font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.45)
         with self.voiceover(
-            "An adversarial insertion order can require quadratic update work. <bookmark mark='a'/> Random order gives an expected bound, not a guarantee for every shuffle. <bookmark mark='b'/> Condition on the i sites present. The last inserted site is uniform among them. <bookmark mark='c'/> Its expected final degree is twice the number of edges divided by i. <bookmark mark='d'/> Euler bounds that below six for a nondegenerate planar triangulation with at least three vertices. <bookmark mark='e'/> This controls the final insertion star and leads to an expected linear update history. Our implementation also counts destroyed triangles, flip intermediates and artificial outer vertices; its counter is not this final degree and has no asserted strict nine n plus one bound. <bookmark mark='f'/> Suitable conflict lists give expected n log n point location. Our simpler triangle walk is measured separately and has no such proven bound here. <bookmark mark='g'/> Seidel called this backwards analysis: condition on the set, then randomize which object came last. We will use the same idea for linear programming."
+            
+            "If your opponent picks the order, the work can grow like n squared. <bookmark mark='a'/> Shuffle, "
+            "and on average it doesn't. <bookmark mark='b'/> Here's the trick. Say i points are in. Which of them "
+            "came last? After a shuffle, it could be any of them, all equally likely. <bookmark mark='c'/> So the "
+            "last one has, on average, as many lines as any other point: twice the number of lines, divided by i. "
+            "<bookmark mark='d'/> In a flat net of triangles, that's always below six. <bookmark mark='e'/> So "
+            "each new point changes only a few things, and the total is in proportion to n. Our counter also "
+            "includes the steps in between, so its numbers are higher. <bookmark mark='f'/> You also have to find "
+            "the triangle where the new point lands. Done well, that gives n log n. Ours simply walks there. "
+            "<bookmark mark='g'/> Raimund Seidel called this backwards analysis: look at the finished thing, and "
+            "ask who came last."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             for mk, ln in zip("abcdefg", lines):
@@ -126,7 +154,12 @@ class Incremental(WatchScene):
         note = label(r"the bad set: \ a flat convex chain, \ then points above its middle inserted from the top down: "
                      r"\ each new one is joined to the whole chain", font_size=20, color=GREY_A).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "These tables count all triangle objects created by this implementation, including intermediate and artificial ones. <bookmark mark='a'/> On the sampled random sets and random orders, that count stays roughly proportional to n. It is not a measurement of the final degree below six. <bookmark mark='b'/> The adversarial set combines a shallow convex chain with points inserted above its middle. Its chosen order produces quadratic growth in the displayed counts. <bookmark mark='c'/> Shuffling that same set sharply reduces this run's work. The expected update bound concerns randomness in the order for a fixed admissible set; a single successful shuffle is an illustration, not a worst-case runtime proof for our walking implementation."
+            
+            "Does it work? These tables count every triangle we ever made, even the ones thrown away again. "
+            "<bookmark mark='a'/> With random points in random order, the count grows along with n. <bookmark "
+            "mark='b'/> Now a nasty case: points along a shallow curve, and then others above its middle, in the "
+            "worst order. The count grows like n squared. <bookmark mark='c'/> The same points, shuffled, and the "
+            "work drops sharply. That's one lucky shuffle out of many, of course. The proof is about the average."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, code_block, grid_table, load,
                                    module_box, mono, tag_box)
@@ -33,11 +37,28 @@ def _ratio(a: str, b: str) -> float:
 class Access(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tree()
         self.keyboard()
         self.contrast()
         self.palette()
         self.radio()
+
+    def way_in(self):
+        with self.voiceover(
+            "Try to buy a train ticket with your eyes closed. <bookmark mark='a'/> A voice reads you the page: "
+            "button, button, button. Which of them buys the ticket? <bookmark mark='b'/> Try it with your wrist "
+            "in plaster, and no mouse. <bookmark mark='c'/> Try it in bright sunshine, with pale grey words on "
+            "white. For you that's one bad afternoon. For a great many people it's every day, and it can be "
+            "fixed."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("eye_crossed + ticket"), r"with your eyes closed"),
+                B.Panel(picture("speaker > ?"), r"button, button, button"),
+                B.Panel(picture("!hand"), r"with no mouse"),
+                B.Panel(B.row(D.sun(1.3), pix.box('can you read this?', '#4A5260', 60), buff=0.9), r"pale words in the sun"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Accessibility and mobile", r"Who else must be able to use the page, and on what?", lit=(2008, 2012, 2023), extra=((2008, r"WCAG 2.0"),
@@ -196,13 +217,14 @@ class Access(WatchScene):
         ex = VGroup(tab, VGroup(res, bgnote).arrange(DOWN, aligned_edge=LEFT, buff=0.15)).arrange(RIGHT, buff=0.7)
         ex.to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Text must also be readable, and the Web Content Accessibility Guidelines, WCAG, make readable a number. "
-            "<bookmark mark='a'/> sRGB values are gamma-encoded, so first undo it: a short straight piece near black, "
-            "then a power of two point four. <bookmark mark='b'/> Weight the linear channels by how bright each "
-            "primary looks, mostly green, to get the relative luminance. <bookmark mark='c'/> The contrast ratio is "
-            "the lighter luminance plus five hundredths, over the darker plus five hundredths: one for equal colours, "
-            "twenty-one for black on white. <bookmark mark='d'/> Our blue, on our background: point three seven "
-            "against point zero zero eight six, a ratio of seven point one."
+            
+            "Words have to be readable too, and the Web Content Accessibility Guidelines, WCAG, turn that into a "
+            "number. <bookmark mark='a'/> Start with the colour's values and undo their gamma: a short straight "
+            "piece near black, then a power of two point four. <bookmark mark='b'/> Weight red, green and blue by "
+            "how bright each one looks to us, mostly green, and you have the luminance. <bookmark mark='c'/> Add "
+            "five hundredths to both colours, and divide the lighter by the darker. Two equal colours give one. "
+            "Black on white gives twenty-one. <bookmark mark='d'/> Our blue on our background is point three "
+            "seven against point zero zero eight six: a ratio of seven point one."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

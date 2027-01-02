@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import geometry as G
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
@@ -20,10 +21,26 @@ def S(p):
 class KdTree(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.build()
         self.boundary()
         self.measured()
         self.others()
+
+    def way_in(self):
+        with self.voiceover(
+            "You drag the map to a new part of town, and a dozen cafés pop up at once. <bookmark mark='a'/> There "
+            "are millions of cafés in the world. Nobody checked them all to see whether they were on your screen. "
+            "<bookmark mark='b'/> So how did the map know which ones to leave out, <bookmark mark='c'/> without "
+            "even looking at them?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > teacup*6"), r"a dozen cafés, at once"),
+                B.Panel(picture("world + teacup*16"), r"out of millions"),
+                B.Panel(picture("!teacup*8"), r"how did it skip the rest?"),
+                B.Panel(picture("eye_crossed > ?"), r"without looking at them?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Range searching", r"Which points lie in this rectangle?", lit=(1975, 1978), extra=((1975, r"Bentley's kd-tree"), (1978, r"range trees")), part=PART, said="Chapter ten. Range searching.")
@@ -57,16 +74,15 @@ class KdTree(WatchScene):
             side.width = 5.4
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "A database of shops, each with a position, is asked for every shop in a rectangle on the map. Checking "
-            "every shop is linear; we want the answer in time close to its size. <bookmark mark='a'/> Jon Bentley's "
-            "kd-tree, from 1975, splits the points at their median x, then each half at its median y, then each "
-            "quarter at its median x again, alternating, until every cell holds one point. <bookmark mark='b'/> It "
-            "takes n log n to build and linear space. <bookmark mark='c'/> To answer a query, descend from the root "
-            "into every cell that meets the rectangle, and report the points inside. <bookmark mark='d'/> Here the "
-            "query visits forty-six of the hundred and nineteen nodes. <bookmark mark='e'/> Why is that cheap? A "
-            "vertical line crosses only the cells along one path in every two levels, about the square root of n "
-            "of them, so the query costs root n for the rectangle's boundary plus the k points reported. "
-            "<bookmark mark='f'/> Bentley invented it as an undergraduate at Stanford."
+            
+            "Which cafés are on the screen? Checking each one takes too long. <bookmark mark='a'/> In 1975 Jon "
+            "Bentley cut the map in a clever way. Split the cafés into a left half and a right half. Split each "
+            "half into top and bottom, then left and right again, until every box holds one. <bookmark mark='b'/> "
+            "That takes n log n steps, once. <bookmark mark='c'/> To answer a question, start from the whole map, "
+            "and only go into boxes that touch the screen. <bookmark mark='d'/> Here we visit forty-six boxes out "
+            "of a hundred and nineteen. <bookmark mark='e'/> Why so few? The extra work is only along the edge of "
+            "the screen. That edge crosses about the square root of n boxes. Then add one step for every café you "
+            "show. <bookmark mark='f'/> Bentley thought of it while he was still an undergraduate at Stanford."
         ) as vo:
             self.play(FadeIn(head), FadeIn(frame), FadeIn(pts))
             vo.wait_until("a")
@@ -107,7 +123,13 @@ class KdTree(WatchScene):
                   color=NO),
         ).arrange(DOWN, buff=0.3).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "For each size up to three hundred thousand seeded random points, we checked all forty closed-rectangle queries against a full NumPy scan after timing. <bookmark mark='a'/> The table reports mean output size and node visits. These samples fall below root n plus k, but big O does not promise a leading constant of one. Node visits do not directly measure latency, and the last column times construction only. <bookmark mark='b'/> A balanced kd-tree's standard orthogonal-reporting bound in fixed dimension is n to the one minus one over d, plus output size. Ties need consistent closed-boundary handling, as the previous witness showed. The dimension dependence warns us that pruning may deteriorate as dimension grows."
+            
+            "Here it is on up to three hundred thousand random points, with forty questions for each size. Every "
+            "answer was checked against a full search. <bookmark mark='a'/> The number of boxes visited stays "
+            "below the square root of n plus the points found. The theory would allow a few times more. We count "
+            "boxes here, and not seconds. The last column is the time to build. <bookmark mark='b'/> In more "
+            "dimensions, the square root becomes a higher and higher power of n. So the more directions there "
+            "are, the less it helps."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
                       LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.3))
@@ -130,14 +152,16 @@ class KdTree(WatchScene):
             return VGroup(*[Rectangle(width=w, height=h, stroke_width=4, color=DATA, fill_opacity=0.3).move_to([*c, 0]) for c, w, h in small],
                           *[Rectangle(width=w, height=h, stroke_width=6, color=HEAD).move_to([*c, 0]) for c, w, h in (((-2.55, 0.0), 2.4, 2.6), ((1.95, 0.05), 2.6, 2.7))])
         with self.voiceover(
-            "If we can afford more space, queries get faster. <bookmark mark='a'/> A range tree is a balanced tree "
-            "on x in which every node also keeps its points sorted by y. <bookmark mark='b'/> It uses n log n space "
-            "and answers in log squared n plus k. <bookmark mark='c'/> Bernard Chazelle and Leonidas Guibas removed "
-            "a log with fractional cascading: each sorted list keeps pointers into its children's lists, so a "
-            "single binary search at the root serves the whole path down. <bookmark mark='d'/> Interval trees and "
-            "segment trees answer the other common question, which stored intervals contain a given point. "
-            "<bookmark mark='e'/> Databases use R-trees, which pack nearby rectangles into the pages of a B-tree; "
-            "they sit under PostGIS, SQLite's spatial index and most map servers."
+            
+            
+            "If you can spare the memory, you can be faster still. <bookmark mark='a'/> A range tree sorts the "
+            "points from left to right, and every part also keeps its own points sorted from bottom to top. "
+            "<bookmark mark='b'/> It takes n log n space, and answers in about log squared n steps, plus one for "
+            "each point. <bookmark mark='c'/> Chazelle and Guibas saved one of the logs. They added shortcuts "
+            "from each list to the next, so you only search once. <bookmark mark='d'/> Other trees answer a "
+            "different question: which of these time slots include three o'clock? <bookmark mark='e'/> And "
+            "databases use R-trees, which pack things that are close together into one box. Most map servers rest "
+            "on them."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(D.server_rack(2.6), B.arrow(), B.pic("clock", 2.2), buff=0.9), r"spend space to save time", HEAD),
@@ -172,7 +196,12 @@ class KdTree(WatchScene):
             label('returned records: 0, 1, 2',font_size=26,color=YES),
         ).arrange(DOWN,buff=.4).move_to(RIGHT*2.8)
         if notes.width>7.:notes.width=7.;notes.set_x(2.8)
-        with self.voiceover("A closed rectangle has a boundary, and that boundary matters. <bookmark mark='a'/> Query x equal to one and y between zero and one, including both endpoints. There are three records on this line, because two records share one position. <bookmark mark='b'/> Median partitioning can put equal split coordinates in either child. When the lower query bound equals the split, skipping the left child can lose a valid record. Visit it too. <bookmark mark='c'/> The executed query returns records zero, one and two. Geometry includes the boundary; the implementation must preserve that convention.") as vo:
+        with self.voiceover(
+            "A detail that catches many programmers. <bookmark mark='a'/> Ask for everything at x equal to one, "
+            "with y from zero to one, ends included. There are three records there, and two of them are at the "
+            "very same spot. <bookmark mark='b'/> When we split the points in half, equal values can land on "
+            "either side. So if the edge of the question is right on the split, you have to look on both sides. "
+            "Skip one, and you lose a record. <bookmark mark='c'/> Ours finds all three: zero, one and two.") as vo:
             self.play(FadeIn(head),Create(split),FadeIn(dots),FadeIn(labels),FadeIn(notes[0]))
             vo.wait_until('a');self.play(Create(query),Create(duplicate),FadeIn(notes[1]))
             vo.wait_until('b');self.play(FadeIn(notes[2]),FadeIn(notes[3]))

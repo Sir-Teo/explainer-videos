@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono)
 
@@ -11,9 +12,25 @@ from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Pcp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.theorem()
         self.linearity()
         self.dinur()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody has knitted an enormous blanket, and perhaps dropped one stitch. To find it, you'd have to "
+            "look at every stitch there is. <bookmark mark='a'/> Now suppose it were knitted so cleverly that one "
+            "dropped stitch makes holes all over. <bookmark mark='b'/> Then you'd glance at three places, and "
+            "you'd know. <bookmark mark='c'/> Could anybody write a mathematical proof like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.grid([[0]*12 if r!=3 else [0]*8+[1]+[0]*3 for r in range(6)],on="#FF7A7A",side=0.42),D.magnifier(1.3),buff=0.7), r"one dropped stitch, somewhere"),
+                B.Panel(B.row(pix.grid([[1 if (5*r+3*c+r*c)%4==0 else 0 for c in range(12)] for r in range(6)],on="#FF7A7A",side=0.42),buff=0.7), r"now there are holes everywhere"),
+                B.Panel(picture("eye + eye + eye"), r"three glances will do"),
+                B.Panel(B.row(D.book(2.6),B.pic("eye",1.8),B.say_(r"?","#FFD166",140),buff=0.7), r"a proof like that?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"The PCP theorem", r"How few bits of a proof must you read?", lit=(1992, 2005), extra=((1992, r"Arora--Safra; \ ALMSS"), (2005, r"Dinur")), part=PART, said="Chapter eight. The PCP theorem.")
@@ -40,7 +57,15 @@ class Pcp(WatchScene):
                   color=LAM),
         ).arrange(DOWN, buff=0.25).next_to(bl, DOWN, buff=0.4)
         with self.voiceover(
-            "The PCP theorem is a statement about specially encoded proofs and precise acceptance probabilities. <bookmark mark='a'/> A polynomial-time verifier uses logarithmically many random bits and queries a constant number of bits of a polynomial-length proof. <bookmark mark='b'/> For each true input there exists a proof accepted with probability one. <bookmark mark='c'/> For each false input every purported proof is accepted with probability at most one half. This does not promise to detect every isolated changed bit. <bookmark mark='d'/> Arora and Safra, and Arora, Lund, Motwani, Sudan and Szegedy established the theorem; later work refined its parameters. <bookmark mark='e'/> Håstad’s three-query refinement has completeness arbitrarily close to one and soundness just above one half. The near-perfect completeness qualifier matters; it cannot simply inherit the preceding perfect-completeness statement."
+            
+            "The blanket exists. It's called the PCP theorem. <bookmark mark='a'/> Any proof can be rewritten so "
+            "that the checker tosses a few coins and reads only a fixed number of bits, however long the proof "
+            "is. <bookmark mark='b'/> If the claim is true, there's a proof that always passes. <bookmark "
+            "mark='c'/> If it's false, every proof you could write fails at least half the time. One small typo "
+            "in a good proof may still go unnoticed. A false claim won't. <bookmark mark='d'/> It was finished in "
+            "1992, by Arora, Safra, Lund, Motwani, Sudan and Szegedy. <bookmark mark='e'/> Later Håstad got the "
+            "reading down to three bits. Then a good proof passes almost always, and a false claim only slightly "
+            "more than half the time."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bits), FadeIn(bl))
             vo.wait_until("a")
@@ -84,7 +109,15 @@ class Pcp(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "The BLR test provides an executable local-testing example, rather than a complete PCP construction. <bookmark mark='a'/> The target is a linear Boolean function: parity of a subset of the input bits, including the zero function. A constant-one offset is not linear in this convention. <bookmark mark='b'/> Draw x and y independently and uniformly, then test whether f of x plus f of y equals f of x exclusive-or y, with output addition in the field of two elements. <bookmark mark='c'/> Linear functions always pass. <bookmark mark='d'/> Independent Walsh-spectrum identities check both results. <bookmark mark='e'/> The curve three delta minus six delta squared is a lower bound in its stated distance range, not an asserted exact value for every corrupted function. Our exercise exhaustively determines all four-bit minima. <bookmark mark='f'/> Local robustness is a component used in PCP constructions; this experiment does not by itself establish the PCP theorem."
+            
+            "Here's a small piece of that which you can run. <bookmark mark='a'/> I give you a long table of "
+            "answers and say it's a simple function: the parity of some of the inputs. Is it? <bookmark "
+            "mark='b'/> Pick x and y at random. Look up three answers: at x, at y, and at x plus y. The first two "
+            "should add up to the third. <bookmark mark='c'/> A true parity always passes. <bookmark mark='d'/> "
+            "Here we spoiled the table in more and more places, and worked out exactly how often it's caught. "
+            "<bookmark mark='e'/> The curve is a proven minimum: real tables fail at least that often, in this "
+            "range. <bookmark mark='f'/> So three glances tell you about the whole table. Proofs you can check at "
+            "a glance are built from pieces like this."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl), FadeIn(ticks), FadeIn(notes[0]))
             for mk, n_ in zip("bcd", notes[1:4]):
@@ -102,7 +135,15 @@ class Pcp(WatchScene):
         def cons(bad):
             return pix.ring(9, 1.7, chords=[(0, 3), (2, 6), (4, 7), (1, 5), (3, 8)], edge=YES, color=DATA) if not bad else VGroup(*[g for g in (pix.ring(9, 1.7, chords=[(0, 3), (2, 6), (4, 7), (1, 5), (3, 8)], edge=GREY_D, color=DATA, hot=bad, hue=NO),)])
         with self.voiceover(
-            "Dinur’s combinatorial PCP proof amplifies a constraint-satisfaction gap. <bookmark mark='a'/> A constraint graph represents a verifier: an assignment to its labels must satisfy all constraints in a yes-instance. <bookmark mark='b'/> Initially, a no-instance may force only an inverse-polynomial fraction of constraints to fail. <bookmark mark='c'/> Expander-based powering increases a sufficiently small gap by a controlled constant factor; it also changes the alphabet and graph size. <bookmark mark='d'/> Alphabet reduction and composition control that growth. These steps require careful completeness and size analysis; the gap does not double without limits. <bookmark mark='e'/> After logarithmically many amplification stages, the no-instance has a constant unsatisfied fraction while the total construction remains polynomial. <bookmark mark='f'/> This gives the PCP theorem through a combinatorial route."
+            
+            "In 2005 Irit Dinur found a new way to knit it. <bookmark mark='a'/> Draw the checks as a network: "
+            "each line is a rule about its two ends. <bookmark mark='b'/> If the claim is false, some rule must "
+            "break. But perhaps only one, and you'd hardly ever pick it. <bookmark mark='c'/> So let each point "
+            "answer for its whole neighbourhood. One broken rule is now noticed from many places, and the "
+            "failures about double. The list of possible answers gets longer, though. <bookmark mark='d'/> So "
+            "shrink the answers again, carefully. <bookmark mark='e'/> Do both steps over and over, about log n "
+            "times. In the end a fixed share of the rules breaks, and the network is still a reasonable size. "
+            "<bookmark mark='f'/> That proves the PCP theorem, with hardly any algebra."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(pix.box(r"tiny gap", NO, 50), B.arrow(), pix.box(r"big gap", NO, 100), buff=0.8), r"Dinur's proof: amplify the gap", HEAD),

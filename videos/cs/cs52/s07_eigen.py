@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -64,10 +66,26 @@ def log_ticks(ax, x0, ys, size=20):
 class Eigen(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.noformula()
         self.qralg()
         self.shifts()
         self.cubic()
+
+    def way_in(self):
+        with self.voiceover(
+            "Tap a wine glass, and it sings a note. Tap harder, and it's the same note. <bookmark mark='a'/> A "
+            "bridge has notes too, far too low to hear. <bookmark mark='b'/> If a marching crowd pushes in time "
+            "with one, the bridge can start to sway. <bookmark mark='c'/> Engineers want to know the notes before "
+            "anything is built. They're hidden in a big square of numbers. How do you get them out?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bell_ring > wave"), r"one glass, one note"),
+                B.Panel(picture("bridge + office_tower"), r"bridges have notes as well"),
+                B.Panel(picture("p10 > bridge"), r"push in time, and it sways"),
+                B.Panel(picture("matrix > speaker"), r"the notes are in the numbers"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Eigenvalues: \ the QR algorithm", r"How do we find eigenvalues when no formula exists?", lit=(1824, 1961), extra=((1824, r"Abel: \ no formula for degree five"),
@@ -115,14 +133,14 @@ class Eigen(WatchScene):
         cap2 = note(r"signed log scale; \ the dots are its computed eigenvalues", font_size=16).next_to(
             ax, DOWN, buff=0.45)
         with self.voiceover(
-            "An eigenvector is a direction that a matrix only stretches: A v equals lambda v. "
-            "<bookmark mark='a'/> Move everything to one side. A minus lambda I sends v to zero, so it is singular, "
-            "and its determinant vanishes. <bookmark mark='b'/> That determinant is a polynomial of degree n, and "
-            "the eigenvalues are its roots: here, the eight roots for a random symmetric eight by eight matrix. "
-            "<bookmark mark='c'/> Niels Henrik Abel proved in 1824 that no formula in radicals solves the general "
-            "polynomial of degree five. <bookmark mark='d'/> And every polynomial is the characteristic polynomial "
-            "of some matrix, its companion matrix. So no finite recipe finds eigenvalues in general: every "
-            "eigenvalue algorithm must iterate."
+            
+            "An eigenvector is a direction that a matrix only stretches: A v equals lambda v. <bookmark "
+            "mark='a'/> Move everything to one side. A minus lambda I sends v to zero, so its determinant must be "
+            "zero. <bookmark mark='b'/> That determinant is a polynomial of degree n, and its roots are the "
+            "eigenvalues. Here are the eight of a random symmetric matrix. <bookmark mark='c'/> But Niels Henrik "
+            "Abel proved in 1824 that from degree five on, no formula with roots solves every polynomial. "
+            "<bookmark mark='d'/> And every polynomial belongs to some matrix. So no fixed recipe can find "
+            "eigenvalues in general. Every method has to guess, improve, and guess again."
         ) as vo:
             self.play(FadeIn(head), Write(rows[0]), FadeIn(whys[0]))
             vo.wait_until("a")

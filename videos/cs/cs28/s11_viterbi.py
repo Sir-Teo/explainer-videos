@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono)
 
@@ -15,8 +17,24 @@ def step(state, bit):
 class Viterbi(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.trellis()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "You go for a walk, and your phone draws your path. Some of the dots are in the river. <bookmark "
+            "mark='a'/> You weren't swimming, of course. You kept to the footpaths, and they only meet in certain "
+            "places. <bookmark mark='b'/> So which route fits the dots best? There are millions of them. "
+            "<bookmark mark='c'/> Do you have to try them all?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > river"), r"did you really swim?"),
+                B.Panel(picture("two_paths"), r"paths only meet in places"),
+                B.Panel(picture("map_dots > ?"), r"which route fits best?"),
+                B.Panel(picture("!maze"), r"must you try them all?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Convolutional codes and Viterbi", r"Can a code be decoded as it streams?", lit=(1955, 1967), extra=((1955, r"Elias"), (1966, r"Forney: \ concatenation"),
@@ -65,15 +83,14 @@ class Viterbi(WatchScene):
                   font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Hamming and Reed-Solomon codes work on fixed blocks. Peter Elias's convolutional codes of 1955 work on "
-            "streams. <bookmark mark='a'/> Each input bit is shifted into a small register, and two parity bits of "
-            "the register come out: rate one half. This message, one zero one one zero zero, produces these pairs. "
-            "<bookmark mark='b'/> The register has four states, and drawing them over time gives a trellis: every "
-            "possible message is a path through it. <bookmark mark='c'/> Decoding means finding the path whose "
-            "outputs are closest to what arrived. Andrew Viterbi saw in 1967 that at each step you need to keep only "
-            "the best path into each state; any path through a state that loses there can never win later. "
-            "<bookmark mark='d'/> It is dynamic programming, Part 19's idea: eight comparisons per bit, however long "
-            "the message."
+            
+            "Here's a code for a stream that never ends. Peter Elias invented the idea in 1955. <bookmark "
+            "mark='a'/> Each bit goes into a small memory, and two check bits come out. <bookmark mark='b'/> The "
+            "memory can be in four states. Draw them over time, and every message is a path through this map. "
+            "<bookmark mark='c'/> What arrived is a trail of dots, a few of them wrong. Andrew Viterbi saw in "
+            "1967 how to find the best path. When two routes meet, keep the better one and forget the other for "
+            "good. Whatever comes next, it can't catch up. <bookmark mark='d'/> So it's only eight comparisons "
+            "for each bit, however long the walk is."
         ) as vo:
             self.play(FadeIn(head), FadeIn(nodes), FadeIn(slabels))
             vo.wait_until("a")
@@ -124,14 +141,14 @@ class Viterbi(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "We sent twenty thousand random bits through the code at each noise level. <bookmark mark='a'/> With two "
-            "percent of the channel bits flipped, Viterbi's decoder leaves about six and a half errors per ten "
-            "thousand data bits, instead of two hundred. At half a percent, none at all. <bookmark mark='b'/> Real "
-            "systems use registers with sixty-four states, and soft decisions: the receiver passes on how confident "
-            "it is in each bit, not just a zero or a one. <bookmark mark='c'/> David Forney showed in 1966 how to "
-            "combine codes: an inner convolutional code, and an outer Reed-Solomon code to clean up the short bursts "
-            "of errors a Viterbi decoder leaves behind. <bookmark mark='d'/> That pairing flew on Voyager, and "
-            "convolutional codes ran GSM, early Wi-Fi and 4G's control channel."
+            
+            "We sent twenty thousand random bits at each level of noise. <bookmark mark='a'/> When two per cent "
+            "of the bits flip, this leaves about six and a half errors in ten thousand, instead of two hundred. "
+            "At half a per cent, it left none. <bookmark mark='b'/> Real systems use sixty-four states. And they "
+            "don't just ask: one or zero? They ask how sure the receiver is. <bookmark mark='c'/> When this "
+            "decoder slips, its errors come in short bursts. In 1966 David Forney saw what to do about that: wrap "
+            "a Reed-Solomon code around it. <bookmark mark='d'/> That pair flew on Voyager. Codes like this one "
+            "ran your first mobile phone, and early Wi-Fi."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(notes[0]))
             self.play(Create(raw), FadeIn(keys[0]))

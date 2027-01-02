@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, code_block, grid_table, load, mono, trace)
 
@@ -11,6 +12,7 @@ from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, c
 class Builds(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.make()
         self.lies()
         self.recursive()
@@ -20,6 +22,21 @@ class Builds(WatchScene):
         self.parallel()
         self.hermetic()
         self.nix()
+
+    def way_in(self):
+        with self.voiceover(
+            "The birthday cake is ready, and the candles are the wrong colour. <bookmark mark='a'/> You don't "
+            "bake the cake again. You change the candles. <bookmark mark='b'/> But if the flour had gone off, the "
+            "sponge, the filling and the icing all have to be done again. <bookmark mark='c'/> You knew at once "
+            "how far back to go. How does a computer know, when the cake is a program with thousands of files?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.cylinder(2.0) if 0 else B.pic('pie', 2.3), D.flame(1.8), buff=0.7), r"the candles are wrong"),
+                B.Panel(B.row(D.flame(1.9), B.arrow(), D.flame(1.9), buff=0.8), r"so change only the candles"),
+                B.Panel(picture("wheat > loaf > pie"), r"bad flour: start again"),
+                B.Panel(picture("clock > ?"), r"how far back must you go?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Build systems", r"What is the least work that brings everything up to date?", lit=(1976, 2018), extra=((1976, r"Feldman: \ Make"), (2006, r"Dolstra: \ Nix"),
@@ -129,15 +146,15 @@ class Builds(WatchScene):
                           font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "In 2018 Andrey Mokhov, Neil Mitchell and Simon Peyton Jones showed that the whole zoo of build systems "
-            "comes from two independent choices. <bookmark mark='a'/> A scheduler decides the order in which tasks "
-            "are visited: in topological order, or by starting a task and restarting or suspending it when it "
-            "discovers a dependency it did not declare. A rebuilder decides whether a task must run again: a dirty "
-            "bit, verifying traces like ours, or constructive traces. <bookmark mark='b'/> Constructive traces store "
-            "the outputs too, keyed by the hash of the inputs, which turns the build into a shared cache: a file "
-            "compiled on one machine is downloaded by everyone else. <bookmark mark='c'/> And Excel is a build "
-            "system: cells are targets and formulas are rules, with dependencies that are only discovered while "
-            "computing."
+            
+            "In 2018 three researchers showed that the whole zoo of build tools comes down to two choices. "
+            "<bookmark mark='a'/> First, the order. You can list the tasks in order before you begin. Or you can "
+            "start one, and if it turns out to need something else, put it aside and do that first. Second, how "
+            "do you know a task has to run again? You can mark it as changed, or compare hashes as we did, or "
+            "keep what it produced. <bookmark mark='b'/> Keep the results too, filed under the hash of everything "
+            "that went in, and you have a shared cache. What one machine has compiled, everyone else just "
+            "downloads. <bookmark mark='c'/> And a spreadsheet is a build tool. The cells are the targets and the "
+            "formulas are the rules, and sometimes it finds out what a cell needs only while working it out."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -193,15 +210,16 @@ class Builds(WatchScene):
 
     def hermetic(self):
         with self.voiceover(
-            "Hash-based building only works if the hashes are honest. <bookmark mark='a'/> A hermetic build runs each "
-            "task in a sandbox that sees only its declared inputs, so that the hash of those inputs really names "
-            "everything the result depends on. <bookmark mark='b'/> A reproducible build produces bit-identical "
-            "outputs from the same inputs, which means banishing timestamps, absolute paths and random orders from "
-            "the files it writes. <bookmark mark='c'/> Eelco Dolstra's Nix stores every package under the hash of "
-            "all its inputs; Google's Bazel distributes execution and caching across machines. "
-            "<bookmark mark='d'/> The payoff goes beyond speed: if builds are reproducible, anyone can rebuild a "
-            "released program and check that it matches, which defends against a build machine that has been "
-            "compromised."
+            
+            "All this works only if the hashes are honest. <bookmark mark='a'/> So run each task in a closed "
+            "room, where it can see only the inputs it has declared. Then the hash of those inputs covers "
+            "everything the result depends on. That's a hermetic build. <bookmark mark='b'/> A reproducible build "
+            "goes further: the same inputs give the same output, bit for bit. So the files it writes mustn't "
+            "contain the time, or the name of your folder, or anything in random order. <bookmark mark='c'/> Nix "
+            "stores every package under the hash of all its inputs. Google's Bazel spreads the work and the cache "
+            "over many machines. <bookmark mark='d'/> And there's more to gain than speed. If a build is "
+            "reproducible, anyone can rebuild a released program and check that it matches, and so catch a build "
+            "machine that somebody has broken into."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.box(r"inputs", DATA, 54), B.arrow(), B.pic("hash", 2.2), B.arrow(), pix.box(r"output", YES, 54), buff=0.5), r"it works only if the hash is honest", HEAD),

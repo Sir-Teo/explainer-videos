@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import re
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -15,10 +18,26 @@ def clean(s, n):
 class Bwt(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.matrix()
         self.invert()
         self.runs()
         self.context()
+
+    def way_in(self):
+        with self.voiceover(
+            "Take a novel, and put all its letters in order: first every a, then every b. It packs beautifully, "
+            "and the story is gone for ever. <bookmark mark='a'/> Now here's something that sounds impossible. "
+            "<bookmark mark='b'/> There's another way to sort the letters of a book. It packs nearly as well, "
+            "<bookmark mark='c'/> and from the sorted letters alone you can get the whole story back."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.3), B.arrow(), B.say_('aaaabbbccd', '#5AC8FA', 90), buff=0.7), r"sorted, and the story is gone"),
+                B.Panel(picture("? > light_bulb"), r"is there a better way to sort?"),
+                B.Panel(B.row(B.say_('annb\\$aa', '#FFD166', 120), B.arrow(), picture('parcel').scale_to_fit_height(2.2), buff=0.7), r"sorted, and it packs well"),
+                B.Panel(B.row(B.say_('annb\\$aa', '#FFD166', 110), B.arrow(), B.say_('banana', '#4CD98A', 110), buff=0.7), r"and it all comes back"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"The Burrows--Wheeler transform", r"Can sorting make a book more compressible?", lit=(1994,), extra=((1994, r"Burrows--Wheeler"),), part=PART, said="Chapter eight. The Burrows–Wheeler transform.")
@@ -51,14 +70,15 @@ class Bwt(WatchScene):
             side.width = 6.2
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "In 1994 Michael Burrows and David Wheeler published a transform that Wheeler had found years earlier. "
-            "<bookmark mark='a'/> Write down every rotation of the text, here banana with an end marker. <bookmark "
-            "mark='b'/> Sort the rotations. The first column is now just the letters of the text in order. "
-            "<bookmark mark='c'/> The last column is the transform: a n n b, end marker, a a. <bookmark mark='d'/> "
-            "Each character in the last column is the one that comes just before its row in the text. Rows "
-            "that begin alike are sorted next to each other, <bookmark mark='e'/> so the characters before them "
-            "cluster too. <bookmark mark='f'/> In Moby-Dick, nearly three in four of the rows beginning h e end "
-            "in t, so the sorted text has long runs of the same letter."
+            
+            "In 1994 Michael Burrows and David Wheeler published a transform that Wheeler had found years before. "
+            "<bookmark mark='a'/> Take banana with an end marker, and write down every rotation of it. <bookmark "
+            "mark='b'/> Sort them. The first column is now just the letters in order. <bookmark mark='c'/> Keep "
+            "the last column: a n n b, end marker, a a. That's the transform. <bookmark mark='d'/> Each letter in "
+            "it is the one that came just before its row in the text. <bookmark mark='e'/> Rows that begin alike "
+            "sit together, so the letters before them often match too. <bookmark mark='f'/> In Moby-Dick, take "
+            "all the rows that begin with h e. Nearly three in four end in t. So long runs of the same letter "
+            "appear, and runs are easy to pack."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -116,14 +136,14 @@ class Bwt(WatchScene):
             side.to_edge(RIGHT, buff=0.4)
         out = VGroup()
         with self.voiceover(
-            "Sorting threw away the order of the text, or seemed to. <bookmark mark='a'/> The key fact: the "
-            "k-th a in the last column and the k-th a in the first column are the same character of the text. "
-            "<bookmark mark='b'/> Rows that start with a are sorted by what follows the a, and so are the rows "
-            "that end with a, because the text after that a is the rest of each rotation. <bookmark mark='c'/> So "
-            "start at the row ending with the end marker, which is the text itself. Read its last character, then "
-            "jump along the arrow to the row that begins with that same character, and repeat. <bookmark mark='d'/> "
-            "The text comes out backwards, one character per jump. <bookmark mark='e'/> We inverted the transform of "
-            "all of Moby-Dick this way and got the novel back exactly."
+            
+            "Sorting seems to throw the story away. It doesn't. <bookmark mark='a'/> Here's the key. The third a "
+            "in the last column and the third a in the first column are the same a in the text. And so on for "
+            "every letter. <bookmark mark='b'/> That's because both columns list the a's in the same order, by "
+            "what follows them. <bookmark mark='c'/> So start at the row with the end marker. Read its last "
+            "letter, jump to the same letter in the first column, and repeat. <bookmark mark='d'/> The text comes "
+            "out backwards, one letter for each jump. <bookmark mark='e'/> We did this for all of Moby-Dick, and "
+            "got the novel back exactly."
         ) as vo:
             self.play(FadeIn(head), FadeIn(colF), FadeIn(colL), FadeIn(hF), FadeIn(hL))
             vo.wait_until("a")
@@ -188,7 +208,15 @@ class Bwt(WatchScene):
             groups.add(VGroup(name, bar, pct).arrange(RIGHT, buff=0.25))
         groups.arrange(DOWN, buff=0.28, aligned_edge=LEFT).move_to(DOWN * 0.15)
         with self.voiceover(
-            "Why does sorting help a later coder? <bookmark mark='a'/> Rows are sorted by what follows a position; the last column holds what precedes it. <bookmark mark='b'/> Characters before similar right contexts are grouped together: before he, before hi, and so on. <bookmark mark='c'/> Within those groups some characters dominate. Before he, t dominates here. <bookmark mark='d'/> The transform itself is a reversible permutation, so its zero-order histogram and entropy are unchanged. Compression comes from coding the resulting local structure. <bookmark mark='e'/> The lower-order conditional entropies shown below illustrate the value of context; they are not promised final file sizes. <bookmark mark='f'/> Manzini's 2001 analysis gives high-order entropy bounds for specified coding pipelines, with constants and overhead terms. Those terms matter for short texts and large context orders."
+            
+            "Why is the sorted version easier to pack? <bookmark mark='a'/> Rows are sorted by what comes next, "
+            "and the last column holds what came before. <bookmark mark='b'/> So all the letters that stand "
+            "before h e end up side by side, and so do all those before h i. <bookmark mark='c'/> In each group, "
+            "a few letters win. Before h e, it's mostly t. <bookmark mark='d'/> The transform itself saves "
+            "nothing. It has the same letters as before, in another order. The saving comes when you pack what's "
+            "now lying together. <bookmark mark='e'/> These numbers show how much it helps to know a letter's "
+            "neighbours. They're not file sizes. <bookmark mark='f'/> In 2001 Giovanni Manzini proved how well "
+            "such a packer must do. For short texts, the extra costs still matter."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

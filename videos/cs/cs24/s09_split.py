@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, big, load, mono, words)
 
@@ -7,8 +10,24 @@ from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, big, lo
 class Splitting(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.mitm()
         self.roots()
+
+    def way_in(self):
+        with self.voiceover(
+            "A bicycle lock has six wheels, so there are a million codes to try. <bookmark mark='a'/> Now suppose "
+            "it clicked as soon as the first three wheels were right. <bookmark mark='b'/> A thousand tries for "
+            "the first half, a thousand for the second, and it's open. Two thousand instead of a million. "
+            "<bookmark mark='c'/> Most puzzles don't click. Can you still win by cutting one down the middle?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('lock', 2.4), B.say_(r'1{,}000{,}000', '#FF7A7A', 110), buff=0.9), r"six wheels, a million codes"),
+                B.Panel(B.row(pix.cells(tuple('407'), color='#4CD98A', lit=(0,1,2), side=1.1, size=60), pix.cells(tuple('???'), color='#9AA4B2', side=1.1, size=60), buff=0.3), r"click! the first half is right"),
+                B.Panel(B.row(B.say_(r'1{,}000 + 1{,}000', '#4CD98A', 130)), r"two thousand tries"),
+                B.Panel(picture("snip > maze"), r"can you cut any puzzle in half?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Meet in the middle and square roots", r"What do you gain by cutting a problem in "
@@ -42,16 +61,15 @@ class Splitting(WatchScene):
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.24).next_to(VGroup(L, R), DOWN, buff=0.5)
         with self.voiceover(
-            "Meet in the middle reduces the exponent of some exhaustive searches. <bookmark mark='a'/> Subset "
-            'sum asks whether selected numbers total a target. The brute-force routine here enumerates all '
-            "subsets. <bookmark mark='b'/> Generate the sums of each half, sort one list, then search it for the "
-            'complement of each sum in the other. The sorting and searches contribute additional factors; the '
-            'displayed work counter counts generated sums and search calls, not every comparison or bit '
-            "operation. <bookmark mark='c'/> The twenty-item example agrees with brute force; both have three "
-            "retained timing trials. <bookmark mark='d'/> At forty items, two million generated sums replace a "
-            'trillion full subsets, but sorting, exponential storage and the bit lengths of sums still matter. '
-            "<bookmark mark='e'/> Bidirectional search uses a related meet-in-the-middle idea, with its own "
-            'graph and stopping conditions.'
+            
+            "Here is a puzzle with no click. From a pile of numbers, can you pick some that add up to exactly "
+            "this total? <bookmark mark='a'/> The plain way is to try every possible handful. <bookmark "
+            "mark='b'/> Instead, split the pile in two. Write down every total the first half can make, and every "
+            "total the second half can make, and sort one list. Then for each total on the left, look for the one "
+            "on the right that completes it. <bookmark mark='c'/> With twenty numbers, both ways agree. <bookmark "
+            "mark='d'/> With forty, two million totals replace a trillion handfuls. You pay in memory, because "
+            "those lists have to be stored. <bookmark mark='e'/> Searching a maze from both ends at once uses the "
+            "same idea."
         ) as vo:
             self.play(FadeIn(head), FadeIn(notes[0]))
             vo.wait_until("a")
@@ -95,16 +113,15 @@ class Splitting(WatchScene):
                   font_size=22, color=YES),
         ).arrange(DOWN, buff=0.24).next_to(blocks, DOWN, buff=0.5)
         with self.voiceover(
-            "Square-root decomposition divides work another way. <bookmark mark='a'/> Store totals for blocks of "
-            "about square root n elements. <bookmark mark='b'/> A query scans boundary fragments and uses "
-            'whole-block totals in the middle; the displayed example counts every touched element or block. '
-            "<bookmark mark='c'/> Its update and query costs depend on the stored summary; not every operation "
-            "admits an equally cheap merge. <bookmark mark='d'/> Mo's algorithm instead reorders offline queries "
-            'by endpoint blocks and maintains a moving answer. It needs efficient add and remove operations for '
-            "that statistic. <bookmark mark='e'/> For all twenty thousand distinct-count queries, we retain the "
-            'deterministic input specification and output hash, and check every answer with an independent '
-            'last-occurrence sweep using a sum tree. Pointer moves are an abstract work count, separate from '
-            'Python wall time.'
+            
+            "There's a rougher way to cut. <bookmark mark='a'/> Divide a long row into blocks, about square root "
+            "of n in each, and keep the total of every block. <bookmark mark='b'/> To add up a range, take the "
+            "whole blocks in the middle and the loose ends one by one. <bookmark mark='c'/> It isn't as fast as a "
+            "tree, but it's easy to write, and it can handle questions that a tree can't. <bookmark mark='d'/> If "
+            "all the questions are known in advance, you can also answer them in a clever order, so that each is "
+            "close to the one before. That's called Mo's algorithm. <bookmark mark='e'/> We tried it on twenty "
+            "thousand questions of the form: how many different values are in this range? A separate method "
+            "confirmed every answer."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells))
             vo.wait_until("a")

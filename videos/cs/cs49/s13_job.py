@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -7,9 +10,25 @@ from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.napkin()
         self.result()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "Suppose you counted the words of a novel by hand, two words a second, with no breaks. A hundred "
+            "thousand words would take you about fourteen hours. <bookmark mark='a'/> Now imagine a million books "
+            "arriving every day. <bookmark mark='b'/> How many machines would you have to rent? <bookmark "
+            "mark='c'/> And what would it cost to count one book? Have a guess."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4), B.arrow(), B.pic('clock', 2.6), buff=0.8), r"by hand: fourteen hours"),
+                B.Panel(picture("bookshelf*9"), r"a million books a day"),
+                B.Panel(picture("server_rack*9 > ?"), r"how many machines?"),
+                B.Panel(picture("price_tag > ?"), r"what does one book cost?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"The Job at a million books a day", r"What does the series' program cost at scale?", lit=(1965, 2006), extra=((1965, r"Moore's observation"),

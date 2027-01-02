@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -23,10 +25,26 @@ def sci(v: float, digits: int = 1) -> str:
 class Speed(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.levels()
         self.measured()
         self.blocking()
         self.refinement()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're baking, and you need four eggs. You cycle to the shop, buy one, cycle home and crack it. Then "
+            "back for the next. <bookmark mark='a'/> However fast you crack, all the time goes on the road. "
+            "<bookmark mark='b'/> So bring everything home in one trip, and then stay in the kitchen. <bookmark "
+            "mark='c'/> A processor cracks billions of eggs a second, and its shop is the memory."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house <> shop"), r"one egg at a time"),
+                B.Panel(picture("clock > swap"), r"all the time is on the road"),
+                B.Panel(picture("carton*6 > house"), r"bring it all in one trip"),
+                B.Panel(picture("chip_package <> server_rack"), r"its shop is the memory"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Speed: \ BLAS, \ LAPACK and mixed precision", r"Why is the fastest code always matrix multiplication?", lit=(1979, 1990, 1992, 1993), extra=((1979, r"BLAS level 1; \ LINPACK"),
@@ -69,15 +87,14 @@ class Speed(WatchScene):
         foot = label(rf"$n = {b['n']}$: \ {b['axpy_intensity']:.3f}, \ {b['gemv_intensity']:.2f} and "
                      rf"{b['gemm_intensity']:.1f} flops per byte", font_size=20, color=HEAD).to_edge(DOWN, buff=0.2)
         with self.voiceover(
-            "Almost every algorithm in this part spends its time in a few kernels, standardized as the "
-            "Basic Linear Algebra Subprograms, the BLAS. <bookmark mark='a'/> Level one, from 1979, works"
-            " on vectors: a times x plus y does two operations per element and moves twenty-four bytes, "
-            "one twelfth of an operation per byte. <bookmark mark='b'/> Level two, from 1988, multiplies "
-            "a matrix by a vector, and uses each matrix entry once: a quarter per byte. <bookmark "
-            "mark='c'/> Level three, from 1990, multiplies matrices: two n cubed operations on three n "
-            "squared numbers, an intensity of n over twelve, growing with n. <bookmark mark='d'/> That is"
-            " the memory hierarchy of Part 9 in one line: only level three does enough arithmetic per byte to keep a "
-            "processor busy."
+            
+            "Almost everything in this film comes down to three kinds of work. They're collected in a library "
+            "called the BLAS. <bookmark mark='a'/> Level one adds vectors. It does two operations for every "
+            "twenty-four bytes it moves: a twelfth of an operation a byte. <bookmark mark='b'/> Level two "
+            "multiplies a matrix by a vector, and uses each number in the matrix once: a quarter a byte. "
+            "<bookmark mark='c'/> Level three multiplies two matrices: two n cubed operations on only three n "
+            "squared numbers. That's n over twelve a byte, and it grows with n. <bookmark mark='d'/> So only "
+            "level three does enough with each byte to keep a processor busy."
         ) as vo:
             self.play(FadeIn(head))
             for mk, p, nm, (g, fin) in zip("abc", pics, names, maths):

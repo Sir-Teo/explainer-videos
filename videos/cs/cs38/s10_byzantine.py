@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load)
 
@@ -11,11 +12,27 @@ from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, gr
 class Byzantine(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.three()
         self.om()
         self.bound()
         self.pbft_flow()
         self.pbft()
+
+    def way_in(self):
+        with self.voiceover(
+            "You were ill, so you ask two classmates when the essay is due. <bookmark mark='a'/> One says "
+            "Tuesday. The other says Thursday, and swears that's what the teacher said. <bookmark mark='b'/> Is "
+            "one of your friends making it up? <bookmark mark='c'/> Or did the teacher tell them different "
+            "things? You can't find out. How many people must you ask before one liar stops mattering?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > p1 + p1"), r"when is the essay due?"),
+                B.Panel(B.row(B.say_(r'Tuesday', '#5AC8FA', 120), B.say_(r'Thursday', '#FF7A7A', 120), buff=1.1), r"two friends, two answers"),
+                B.Panel(picture("mask"), r"is a friend lying?"),
+                B.Panel(picture("chalkboard > ?"), r"or is it the teacher?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Byzantine generals", r"Can loyal machines agree when some of them lie?", lit=(1980, 2019), extra=((1982, r"Lamport, Shostak \\ and Pease"),
@@ -124,15 +141,15 @@ class Byzantine(WatchScene):
                 out.add(VGroup(m, pix.cross(0.9).move_to(m)) if s == "n" else m)
             return out.arrange(RIGHT, buff=gap)
         with self.voiceover(
-            "The bound is exact. <bookmark mark='a'/> Necessary: if three f generals or fewer could tolerate f "
-            "traitors, divide them into three groups of at most f, and let each of three generals simulate a "
-            "whole group. That would solve the three-general problem with one traitor, which we just proved "
-            "impossible. <bookmark mark='b'/> Sufficient: OM of f works whenever there are at least three f plus "
-            "one generals, though its messages grow as n to the power f plus one. <bookmark mark='c'/> Signatures "
-            "change everything: a traitor cannot forge what the commander signed, and with the digital signatures "
-            "of Part 30, agreement is possible with any number of traitors. <bookmark mark='d'/> In an asynchronous "
-            "network, the three f plus one bound holds for every Byzantine protocol. To survive one liar you need "
-            "four machines; to survive two, seven."
+            
+            "The limit is exact. <bookmark mark='a'/> Why not three f generals with f traitors? Split them into "
+            "three groups, and let one general stand in for each group. That would solve the case of three "
+            "generals and one traitor, and we've just seen that nobody can. <bookmark mark='b'/> With three f "
+            "plus one, our algorithm always works, though the number of messages grows as n to the power f plus "
+            "one. <bookmark mark='c'/> Signatures change everything. A traitor can't forge what the commander "
+            "signed, so agreement is possible with any number of traitors. <bookmark mark='d'/> When messages can "
+            "take any time at all, three f plus one holds for every protocol. To survive one liar you need four "
+            "machines. To survive two, seven."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(pix.math(r"n \ge 3f + 1", HEAD, 220), r"the bound is exact", HEAD),
@@ -218,15 +235,14 @@ class Byzantine(WatchScene):
                           r"several blockchains.", 12.4, font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Practical Byzantine protocols came much later. <bookmark mark='a'/> Miguel Castro and Barbara "
-            "Liskov's PBFT, in 1999, ran a file system that tolerated lying replicas at nearly the speed of an "
-            "unreplicated one. A primary orders the requests, and each passes three phases, pre-prepare, prepare "
-            "and commit, each waiting for two f plus one matching signed messages, so that any two such quorums "
-            "share a loyal replica. If the primary misbehaves, a view change replaces it. Every replica talks to "
-            "every other, so the messages grow as n squared. <bookmark mark='b'/> HotStuff, in 2019, sends votes "
-            "only to the leader, which combines them into a single threshold signature: linear messages per phase. "
-            "For a hundred replicas, OM would need ten to the sixty-sixth messages, PBFT about twenty thousand, "
-            "HotStuff six hundred."
+            
+            "Protocols fast enough to use came much later. <bookmark mark='a'/> In 1999 Miguel Castro and Barbara "
+            "Liskov's PBFT ran a file system that put up with lying replicas, at nearly the speed of an ordinary "
+            "one. It is the one we just followed. If the primary misbehaves, a view change replaces it. But "
+            "everyone talks to everyone, so the messages grow as n squared. <bookmark mark='b'/> In HotStuff, "
+            "from 2019, everyone sends their vote to the leader, who combines them into one signature, so the "
+            "messages grow only as n. For a hundred replicas, OM would need ten to the sixty-sixth messages, PBFT "
+            "about twenty thousand, and HotStuff six hundred."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             vo.wait_until("a")

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table)
 
@@ -11,8 +12,25 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, gri
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.breaks()
         self.lattice_doubt()
+
+    def way_in(self):
+        with self.voiceover(
+            "A skydiver wears two parachutes. The second one isn't there because the first is bad. It's there "
+            "because nobody can be quite sure. <bookmark mark='a'/> Now suppose the old parachute has worked for "
+            "forty years, but it will fail on one day that's coming. The new one has hardly ever been used. "
+            "<bookmark mark='b'/> Which would you jump with? <bookmark mark='c'/> The people who protect the "
+            "internet had to answer that, and so they've strapped on both."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.shield(2.4) if hasattr(D,"shield") else B.pic("shield_check",2.4),B.say_("+","#9CA3AF",100),B.pic("shield_check",2.4),buff=0.6), r"one, and one to spare"),
+                B.Panel(B.row(B.named(B.pic("shield_check",2.2),r"old",size=50),B.named(B.pic("light_bulb",2.0),r"new",size=50),buff=1.4), r"proven, or hardly tried"),
+                B.Panel(B.row(picture("person").scale_to_fit_height(2.0),B.say_("?","#FFD166",165),buff=0.8), r"which would you trust?"),
+                B.Panel(B.row(B.pic("world",2.4),B.pic("lock",1.8),B.pic("lock",1.8),buff=0.6), r"the internet wears both"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ post-quantum and beyond", r"What is still unknown about public keys?", lit=(2022, 2024, 2025), extra=((2022, r"SIKE and Rainbow broken"),
@@ -20,9 +38,9 @@ class Frontier(WatchScene):
                                                            (2025, r"HQC chosen")), part=PART, said="Chapter sixteen. The frontier: post-quantum, and beyond.")
 
     def breaks(self):
-        self.ask(r"SIKE, a post-quantum finalist, fell in 2022. \\ Broken by...", [r"a quantum computer",
+        self.ask(r"SIKE, a post-quantum candidate, fell in 2022. \\ Broken by...", [r"a quantum computer",
                  r"a laptop, in about an hour"], 1,
-                 say="SIKE was a finalist in the post-quantum contest. In 2022 it was broken. By what?",
+                 say="SIKE was still in the running in the post-quantum contest. In 2022 it was broken. By what?",
                  reveal="By a classical computer, in about an hour.")
         head = label(r"New assumptions, \ new breaks", font_size=34).to_edge(UP, buff=0.3)
         tab = grid_table([r"family", r"example", r"status"], [
@@ -44,14 +62,15 @@ class Frontier(WatchScene):
                   r"\textbf{hybrids}, \ and keep a diverse backup", font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Post-quantum cryptography rests on younger assumptions, and some have not survived. <bookmark mark='a'/> "
-            "Lattices and hash functions became standards in 2024. In 2025 a code-based scheme, HQC, built on Part 28's "
-            "mathematics, was chosen as a backup with a different foundation. <bookmark mark='b'/> But in 2022 two "
-            "leading candidates fell. Ward Beullens broke the Rainbow signature scheme with a weekend on a laptop. Wouter "
-            "Castryck and Thomas Decru broke SIKE, based on maps between elliptic curves, in about an hour on one core, "
-            "using a theorem from 1997 that nobody had connected to it. <bookmark mark='c'/> The lesson is old: an "
-            "assumption earns trust only by surviving years of attack. That is why new systems combine a classical "
-            "and a post-quantum algorithm, and why the standards keep backups built on different mathematics."
+            
+            "The new parachutes really are new, and some have already torn. <bookmark mark='a'/> Lattices and "
+            "hashes became standards in 2024. In 2025 a third kind, HQC, was chosen as a backup. It's built on "
+            "the codes from Part 28. <bookmark mark='b'/> But look at 2022. Ward Beullens broke one of the "
+            "favourites, a signature scheme called Rainbow, in a weekend on a laptop. Then Wouter Castryck and "
+            "Thomas Decru broke another, SIKE, in about an hour on a single core. They used a theorem from 1997 "
+            "that nobody had thought of trying. <bookmark mark='c'/> You can only trust a lock that people have "
+            "attacked for years. So new systems use an old one and a new one together, and keep spares made in "
+            "another way."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -67,13 +86,15 @@ class Frontier(WatchScene):
         def lattice():
             return VGroup(*[Dot([0.85 * i + 0.3 * j, 0.75 * j, 0], radius=0.1, color=HEAD if (i, j) == (0, 0) else LAM) for i in range(-3, 4) for j in range(-2, 3)])
         with self.voiceover(
-            "Even lattices carry uncertainty. <bookmark mark='a'/> Their security levels are estimates: the best known "
-            "reduction attacks, extrapolated to hundreds of dimensions. <bookmark mark='b'/> Those estimates have moved, "
-            "as better sieving algorithms took bits off the security of every scheme. <bookmark mark='c'/> In April 2024 "
-            "a preprint claimed a quantum algorithm solving learning with errors in polynomial time, which would have "
-            "broken the new standards before they were published. <bookmark mark='d'/> Within ten days, readers found "
-            "a bug, and the claim was withdrawn. <bookmark mark='e'/> Nothing proves that lattice problems resist "
-            "quantum computers. As with factoring before Shor, we know only that nobody has found a way."
+            
+            
+            "And how sure are we about lattices? Not entirely. <bookmark mark='a'/> We take the best attacks we "
+            "know, and work out how they'd do in hundreds of dimensions. <bookmark mark='b'/> Those sums have "
+            "moved, because the attacks got better and took a little off every scheme. <bookmark mark='c'/> Then, "
+            "in April 2024, a paper claimed that a quantum computer could break them outright. The new standards "
+            "weren't even out yet. <bookmark mark='d'/> Within ten days they'd found a mistake, and the claim was "
+            "withdrawn. <bookmark mark='e'/> So there's no proof that lattices are safe from quantum computers. "
+            "All we know is that nobody has found a way. Before Shor, that was true of RSA."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(lattice(), label("?", font_size=170, color=HEAD), buff=0.8), r"how hard are lattices, really?", HEAD),
@@ -84,4 +105,3 @@ class Frontier(WatchScene):
                 B.Panel(B.row(B.pic("shield_check", 2.2), label("?", font_size=170, color=GREY_A), buff=0.8), r"no proof: only that nobody has found the way", GREY_A),
             ])
         self.clear_scene()
-

@@ -3,6 +3,10 @@ from __future__ import annotations
 import math
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, code, grid_table, load, mono,
                                    words)
@@ -11,8 +15,25 @@ from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, code, g
 class Walks(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.two_sat()
         self.ruin()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody has had far too much to drink, and is trying to walk home. Each step goes left or right, as "
+            "if a coin decided. <bookmark mark='a'/> There's a wall at one end of the street, and home is at the "
+            "other. <bookmark mark='b'/> Will they get there? Always, in the end. <bookmark mark='c'/> The "
+            "question is how long it takes. And it turns out that a computer can solve a logic puzzle by "
+            "staggering about in just this way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bottle + p1 > coin"), r"left or right? A coin decides"),
+                B.Panel(B.row(pix.box(' ', color='#FF7A7A', w=0.4, h=2.4), D.person(1.8), picture('house').scale_to_fit_height(2.2), buff=1.5), r"a wall here, home there"),
+                B.Panel(picture("random_walk > house"), r"in the end, always home"),
+                B.Panel(picture("random_walk > puzzle"), r"and it solves puzzles?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Random walks that solve SAT", r"Can a drunkard find a satisfying assignment?", lit=(1991, 1999), extra=((1991, r"Papadimitriou's walk"), (1999, r"Sch\"oning's walk")), part=PART, said='Chapter six. Random walks that solve SAT.')
@@ -39,11 +60,13 @@ class Walks(WatchScene):
                       r"structure at all", font_size=20, color=GREY_A).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             (
-            'A 2-SAT formula is an and of clauses, each an or of two literals. Part 18 solved it exactly, with '
-            "strongly connected components of the implication graph. <bookmark mark='a'/> Christos Papadimitriou "
-            'analyzed a much dumber method in 1991. Start anywhere. While some clause fails, pick one, and flip one '
-            "of its two variables, chosen by a coin. <bookmark mark='b'/> It uses no structure at all. Why should it"
-            ' ever finish?'
+            
+            "Here's the puzzle. There's a list of demands, and each offers two options: this one or that one. At "
+            "least one of the two must hold. Last time we solved it with clever use of a graph. <bookmark "
+            "mark='a'/> In 1991 Christos Papadimitriou studied a much sillier way. Start with any answer at all. "
+            "While some demand isn't met, pick one, toss a coin, and flip one of its two switches. <bookmark "
+            "mark='b'/> It doesn't think ahead. Flipping one switch can break something else. Why should it ever "
+            "finish?"
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(cl))
@@ -119,4 +142,3 @@ class Walks(WatchScene):
             self.play(FadeIn(facts[4]))
         self.wait(0.3)
         self.clear_scene()
-

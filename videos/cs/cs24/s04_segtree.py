@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, cells_row, grid_table, load, mono, words)
 
@@ -20,9 +23,26 @@ def seg_layout(n, top=2.45, width=12.0, dy=0.88):
 class SegmentTrees(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tree()
         self.monoid()
         self.lazy()
+
+    def way_in(self):
+        with self.voiceover(
+            "Sixteen tennis players enter a knockout, and after fifteen matches there's a champion. <bookmark "
+            "mark='a'/> Then one player turns out to have been too ill to play, and a substitute steps in. "
+            "<bookmark mark='b'/> Do you hold the whole tournament again? No. You replay only the matches on that "
+            "player's path to the final: four of them. <bookmark mark='c'/> Every other result still stands. What "
+            "if you kept your data like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("tennis_ball > trophy"), r"16 players, one champion"),
+                B.Panel(picture("p10/1"), r"one player is replaced"),
+                B.Panel(pix.graph({'a': (0, 1.5), 'b': (-2.2, 0.5), 'c': (2.2, 0.5), 'd': (-3.3, -0.6), 'e': (-1.1, -0.6), 'f': (1.1, -0.6), 'g': (3.3, -0.6)}, ['ab', 'ac', 'bd', 'be', 'cf', 'cg'], names={k: '' for k in 'abcdefg'}, r=0.34, lit='abe'), r"replay one path only"),
+                B.Panel(picture("seal"), r"the other results stand"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Segment trees", r"What if the question is not a sum?", lit=(1977,), extra=((1977, r"Bentley's segment trees"),), part=PART, said="Chapter three. Segment trees.")
@@ -135,15 +155,15 @@ class SegmentTrees(WatchScene):
                   r"with updates", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.18).next_to(comb, DOWN, buff=0.35)
         with self.voiceover(
-            "The trick that makes segment trees so flexible is that a node can carry a small record instead of one "
-            "number. <bookmark mark='a'/> Take the maximum-sum stretch of consecutive elements, the problem Bentley "
-            "made famous. For each half, keep four numbers: its total, its best prefix, its best suffix, and its "
-            "best stretch anywhere. <bookmark mark='b'/> Two halves combine in constant time. The total adds. The "
-            "best prefix is either the left's, or the whole left plus the right's best prefix, and the suffix is the "
-            "mirror image. <bookmark mark='c'/> And the best stretch lies in the left half, in the right half, or "
-            "across the middle, where it is the left's best suffix joined to the right's best prefix. Here the "
-            "winner is the one that crosses: six, which brute force confirms. <bookmark mark='d'/> Because this combination is associative, "
-            "the segment tree can answer the maximum subarray of any range, while elements change underneath it."
+            
+            "A node can carry more than one number. <bookmark mark='a'/> Here's a famous puzzle: which stretch of "
+            "these numbers has the largest sum? For each half, remember four things: its total, the best stretch "
+            "from its start, the best stretch up to its end, and the best anywhere. <bookmark mark='b'/> Two "
+            "halves combine in a moment. The totals add. The best start is either the left's own, or the whole "
+            "left plus the right's best start. The best end is the mirror image. <bookmark mark='c'/> And the "
+            "best stretch lies in the left, or in the right, or it crosses the middle. Here the winner crosses: "
+            "six, and brute force agrees. <bookmark mark='d'/> So the tree can answer this for any range, even "
+            "while the numbers change."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -174,15 +194,14 @@ class SegmentTrees(WatchScene):
             label('\\textbf{persistence}: point update copies $O(\\log n)$ path nodes; \\\\ range updates need a consistent lazy-tag copying design', font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "What if updates cover ranges too? <bookmark mark='a'/> At each fully covered segment, change its "
-            "sum by the update times segment length and leave a pending tag. <bookmark mark='b'/> Push that tag "
-            'before a later operation descends below the node. This maintains both stored sums and deferred '
-            "effects. <bookmark mark='c'/> The seeded experiment counts nodes visited by five hundred updates; "
-            'an independent difference-array construction checks every final element after the count is '
-            "captured. <bookmark mark='d'/> Persistence is a related, separate construction. A point update "
-            'copies its logarithmic root-to-leaf path. A persistent lazy range-update tree also needs a '
-            'consistent policy for copying tags and children; that extension is discussed rather than '
-            'implemented here.'
+            
+            "What if an update covers a whole range? Add five to everyone from here to there. <bookmark "
+            "mark='a'/> Be lazy. Stop at the nodes that cover the range, fix their totals, and leave a note "
+            "there: everything below me still needs plus five. <bookmark mark='b'/> Push the note down one level "
+            "only when a later operation has to go below it. <bookmark mark='c'/> We counted the work for five "
+            "hundred random updates. The lazy tree visits a few nodes where the plain method touches every "
+            "element, and both end with the same numbers. <bookmark mark='d'/> Another trick keeps old versions. "
+            "To change one element, copy only the nodes on the path above it, and share the rest with the past."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

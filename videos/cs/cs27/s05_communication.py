@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -12,9 +13,25 @@ from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Communication(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.equality()
         self.lower()
         self.streaming()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people copied the same thousand-page book by hand, in two different cities. Are the copies "
+            "identical? <bookmark mark='a'/> One of them could read the whole thing aloud down the phone. That "
+            "would take weeks. <bookmark mark='b'/> They'd rather say a few words and hang up. <bookmark "
+            "mark='c'/> What's the least they have to tell each other to be sure?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4),B.say_(r"$\stackrel{?}{=}$","#FFD166",130),D.book(2.4),buff=0.8), r"two copies, two cities"),
+                B.Panel(B.row(D.book(2.2),B.arrow(),D.desk_phone(2.2),B.arrow(),B.pic("hourglass",2.2),buff=0.5), r"weeks on the phone"),
+                B.Panel(picture("phone > speech > phone"), r"a few words would be nice"),
+                B.Panel(picture("speech > ?"), r"how little is enough?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Communication complexity", r"How many bits must two people exchange?", lit=(1979,), extra=((1979, r"Yao"),), part=PART, said="Chapter four. Communication complexity.")
@@ -49,7 +66,16 @@ class Communication(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, RIGHT, buff=0.6).align_to(tab, UP)
         fit_right(notes)
         with self.voiceover(
-            "Equality illustrates how randomness can reduce communication. Assume equal-length n-bit strings and a prime field. <bookmark mark='a'/> Alice chooses a uniform field element, evaluates her string polynomial there, and sends the point and value. Bob evaluates his own polynomial at that point. This is a private-coin one-way protocol. <bookmark mark='b'/> Each field element uses the ceiling of log base two of the field size bits. The large-input rows are analytic communication bounds, not experiments on trillion-bit inputs. <bookmark mark='c'/> Equal strings always agree. For unequal strings, the difference polynomial has degree at most n minus one, so the error is at most that degree divided by the field size. <bookmark mark='d'/> Deterministic equality needs linear communication in the standard model. Randomization trades this communication for explicitly bounded one-sided error."
+            
+            
+            "Alice has one copy, and Bob has the other. <bookmark mark='a'/> Alice treats her text as the "
+            "coefficients of a polynomial. She picks a random point, works out the value there, and sends Bob "
+            "just those two numbers. Bob does the same sum with his own text. <bookmark mark='b'/> Each number is "
+            "short: its length grows like the logarithm of the text. For a trillion bits you'd send fewer than "
+            "two hundred. That's arithmetic, and we didn't run it. <bookmark mark='c'/> If the copies match, the "
+            "values match. If they differ, the two polynomials can agree at only a few points, so the chance of "
+            "being fooled is tiny. <bookmark mark='d'/> Without chance, they'd have to send about the whole text. "
+            "Nothing shorter would work for every pair, and we'll see why in a moment."
         ) as vo:
             self.play(FadeIn(head), FadeIn(alice), FadeIn(bob))
             vo.wait_until("b")
@@ -89,15 +115,15 @@ class Communication(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(cells, RIGHT, buff=0.6).align_to(cells, UP)
         fit_right(lines)
         with self.voiceover(
-            "How do you prove that a protocol needs many bits? <bookmark mark='a'/> Write the function as a matrix, "
-            "Alice's input for the row, Bob's for the column. A protocol that exchanges c bits cuts this matrix into "
-            "at most two to the c rectangles, each constant. <bookmark mark='b'/> For equality the matrix is the "
-            "identity. No rectangle can contain two diagonal ones, because a rectangle containing x, x and y, y also "
-            "contains x, y, which is zero. <bookmark mark='c'/> So two to the n rectangles are needed, and n bits. "
-            "<bookmark mark='d'/> Linear algebra gives the same bound through the rank of the matrix. <bookmark "
-            "mark='e'/> Some functions resist even randomness. Deciding whether two sets intersect needs a linear "
-            "number of bits, randomized or not. <bookmark mark='f'/> And whether the logarithm of the rank always "
-            "predicts the true cost, up to a polynomial, is the log-rank conjecture, open since 1988."
+            
+            "How do you prove they can't do better? <bookmark mark='a'/> Draw a table, with Alice's texts down "
+            "the side and Bob's along the top. Every bit they say cuts the table in two, so after c bits there "
+            "are at most two to the c rectangles. In each one the answer is settled. <bookmark mark='b'/> For are "
+            "they equal, the ones lie on the diagonal. No rectangle can hold two of them, because it would also "
+            "hold a zero. <bookmark mark='c'/> So you need two to the n rectangles, which means n bits. <bookmark "
+            "mark='d'/> The rank of the table gives the same answer. <bookmark mark='e'/> Some questions resist "
+            "even with coins, such as whether two lists share anything. <bookmark mark='f'/> Does the rank always "
+            "tell you roughly the true cost? That's been open since 1988."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells), FadeIn(cl))
             for mk, ln in zip("abcdef", lines):
@@ -114,7 +140,15 @@ class Communication(WatchScene):
 
     def streaming(self):
         with self.voiceover(
-            "Communication lower bounds explain some streaming-space limits. <bookmark mark='a'/> In a one-pass protocol, Alice processes the first portion of a stream and sends its memory state to Bob, who processes the rest. A streaming algorithm using s bits therefore yields a one-way communication protocol using s bits. <bookmark mark='b'/> For a suitably encoded disjointness problem over a growing universe, this yields linear worst-case space bounds even with bounded error. <bookmark mark='c'/> Exact distinct counting and higher frequency moments have hard instances in the relevant models. The first frequency moment in an insertion-only stream is simply the stream length and needs only a counter. <bookmark mark='d'/> The Alon–Matias–Szegedy results establish specific approximation and space trade-offs, rather than a universal lower bound for every statistic. <bookmark mark='e'/> HyperLogLog and Count-Min choose approximation to obtain useful small-space guarantees. The pass count, update model, universe size and desired error remain part of each statement."
+            
+            "This tells us something about memory. <bookmark mark='a'/> A program reads a long stream once. "
+            "Halfway through, Alice hands its memory to Bob, and he carries on. So its memory is a message. "
+            "<bookmark mark='b'/> If the message has to be long, so does the memory. And some questions really do "
+            "need long messages, even with coins. <bookmark mark='c'/> Counting the different visitors to a site, "
+            "exactly, is one of them. Counting all the visits is easy: that's just a counter. <bookmark "
+            "mark='d'/> Alon, Matias and Szegedy worked out how much memory you can save if you accept an error. "
+            "<bookmark mark='e'/> So the small counters inside big websites aren't being lazy. They estimate "
+            "because an exact answer wouldn't fit."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("stream", 2.6), pix.box(r"small memory", HEAD, 56), buff=0.9), r"why must a sketch approximate?", HEAD),

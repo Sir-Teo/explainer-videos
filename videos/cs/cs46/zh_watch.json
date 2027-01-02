@@ -34,5 +34,6 @@
  "Can a stream processor ever know for certain that no older event is still on its way?": "一个流处理器能确定地知道，再也没有更早的事件在路上了吗？",
  "No. A watermark is a guess, trading completeness against latency.": "不能。水位线是一个猜测，在完整性和延迟之间权衡。",
  "Last checkpoint. How do lakehouse tables commit atomically on object storage? And why does skew slow a shuffle?": "最后一个检查点。湖仓的表怎样在对象存储上原子地提交？为什么倾斜会拖慢洗牌？",
- "Each commit writes new metadata and swaps one pointer to it. And a hot key sends all of its rows to a single worker.": "每次提交写下新的元数据，再把一个指针换过去指向它。而一个热键会把它所有的行都发给同一个工作节点。"
+ "Each commit writes new metadata and swaps one pointer to it. And a hot key sends all of its rows to a single worker.": "每次提交写下新的元数据，再把一个指针换过去指向它。而一个热键会把它所有的行都发给同一个工作节点。",
+ "Next time, Part 47: search engines. <bookmark mark='a'/> How do you find the ten most relevant pages among billions in a fifth of a second? <bookmark mark='b'/> An inverted index turns search into merging sorted lists, <bookmark mark='c'/> compression keeps them in memory, <bookmark mark='d'/> a probabilistic model of relevance gives BM25, <bookmark mark='e'/> and a random surfer gives PageRank.": "下一次，第47部分：搜索引擎。 <bookmark mark='a'/> 怎样在五分之一秒内，从几十亿个网页中找出最相关的十个？ <bookmark mark='b'/> 倒排索引把搜索变成合并有序列表， <bookmark mark='c'/> 压缩让它们放进内存， <bookmark mark='d'/> 相关性的概率模型给出 BM25， <bookmark mark='e'/> 随机冲浪者给出 PageRank。"
 }

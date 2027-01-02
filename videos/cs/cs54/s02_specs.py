@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, mono
 
@@ -33,10 +35,26 @@ def listing_lines(rows) -> list[str]:
 class Specs(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.contract()
         self.weak()
         self.ghost()
         self.turing()
+
+    def way_in(self):
+        with self.voiceover(
+            "King Midas was granted one wish. Let everything I touch turn to gold, he said. <bookmark mark='a'/> "
+            "The cup turned to gold, and the table. <bookmark mark='b'/> So did the bread in his hand. <bookmark "
+            "mark='c'/> The magic did precisely what it was told. The mistake was in the wish. So before we ask "
+            "whether a program is right, we'd better be careful what we wish for."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("crown + hand"), r"one wish: a golden touch"),
+                B.Panel(picture("teacup > gold_bar"), r"the cup turns to gold"),
+                B.Panel(picture("loaf > gold_bar"), r"and so does his lunch"),
+                B.Panel(picture("quill + ?"), r"what exactly did you wish for?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Specifications, \ and the first program proof", r"What does it mean for a program to be right?", lit=(1949, 1984), extra=((1949, r"Turing: \ Checking a Large Routine"),
@@ -272,14 +290,15 @@ class Specs(WatchScene):
                              r"with no multiplier \ (illustrative)", 4.4, font_size=18, color=GREY_A).next_to(
             side, DOWN, buff=0.4)
         with self.voiceover(
-            "The idea of proving a program is as old as the stored-program computer. <bookmark mark='a'/> In June"
-            " 1949, at a conference in Cambridge, Alan Turing gave a short talk called Checking a Large Routine. "
-            "His example computed n factorial by repeated addition, one loop inside another, on a machine with no"
-            " multiplier. Here is a routine in that spirit. <bookmark mark='b'/> Turing attached assertions to "
-            "points of the flow diagram: whenever control passes here, u equals r factorial; inside the inner "
-            "loop, u is s times r factorial. <bookmark mark='c'/> At the stop box the assertion is the "
-            "specification itself. <bookmark mark='d'/> A run with n equal to five shows the assertion holding at"
-            " every visit; the argument covers every n."
+            
+            
+            "The idea is as old as the computers themselves. <bookmark mark='a'/> In June 1949, in Cambridge, "
+            "Alan Turing gave a short talk called Checking a Large Routine. His example worked out n factorial by "
+            "adding, over and over, on a machine that couldn't multiply. Here's one like it. <bookmark mark='b'/> "
+            "Turing wrote claims beside the flow diagram. Whenever we pass here, u equals r factorial. Inside the "
+            "inner loop, u is s times r factorial. <bookmark mark='c'/> At the stop box, the claim is the "
+            "specification itself. <bookmark mark='d'/> We ran it with n equal to five, and the claims held at "
+            "every visit. But the argument covers every n."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

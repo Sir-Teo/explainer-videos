@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, load,
                                    mono, words)
@@ -10,9 +13,25 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Bfs(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.maze()
         self.why()
         self.bipartite()
+
+    def way_in(self):
+        with self.voiceover(
+            "You tell your friends a secret, and an hour later each of them has told all their friends. <bookmark "
+            "mark='a'/> An hour after that, it has moved on again. <bookmark mark='b'/> Nobody planned a route, "
+            "yet the secret reaches every person by the shortest chain of friends there is. <bookmark mark='c'/> "
+            "So look at when somebody hears it, and you know how far away from you they are."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > speech > p3"), r"you tell your friends"),
+                B.Panel(picture("p1 > p3 > p10"), r"and they tell theirs"),
+                B.Panel(pix.graph({'s': (-3.0, 0), 'a': (-1.0, 1.1), 'b': (-1.0, -1.1), 'c': (1.0, 1.1), 'd': (1.0, -1.1), 't': (3.0, 0)}, ['sa', 'sb', 'ac', 'bd', 'ct', 'dt', 'ab', 'cd'], r=0.3, names={k: '' for k in 'sabcdt'}, lit=('s', 't'), hot=('sa', 'ac', 'ct')), r"by the shortest chain there is"),
+                B.Panel(picture("clock > ruler"), r"when you hear is how far you are"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Breadth-first search", r"What is everything one step away, \ then two?", lit=(1959,), extra=((1945, r"Zuse"), (1959, r"Moore: \ the shortest path through a maze")), part=PART, said="Chapter two. Breadth-first search.")
@@ -96,16 +115,14 @@ class Bfs(WatchScene):
         inl = label(r"joins here", font_size=18, color=GREY_B).move_to([xs[7] + 0.9, -2.55, 0])
         qcap = label(r"the queue", font_size=18, color=GREY_B).next_to(q, UP, buff=0.15).align_to(q, LEFT)
         with self.voiceover(
-            "Why is the first discovered path shortest in edge count? <bookmark mark='a'/> The FIFO queue"
-            " releases vertices in nondecreasing layer order. <bookmark mark='b'/> At any moment it "
-            "contains the remaining vertices of layer k followed by some of layer k plus one. <bookmark "
-            "mark='c'/> A vertex first discovered from layer k gets a path of k plus one edges. Any "
-            "shorter path would have reached it from an earlier layer, which was already processed: a "
-            "contradiction. <bookmark mark='d'/> Each reached vertex enters the queue once. Each directed"
-            " adjacency entry is scanned once; an undirected edge has two such entries. Including "
-            "initialization, the bound is order V plus E. <bookmark mark='e'/> These are unweighted "
-            "distances. The same traversal pattern appears in social-network separation and Part 15's "
-            "copying collector."
+            
+            "Why is the first path found also the shortest? <bookmark mark='a'/> The queue hands out the places "
+            "layer by layer. <bookmark mark='b'/> At any moment it holds what's left of one layer, followed by "
+            "the beginning of the next. <bookmark mark='c'/> So when a place is first found, it's found from the "
+            "nearest layer that touches it. Had there been a shorter way, an earlier layer would have found it "
+            "already. <bookmark mark='d'/> Each place joins the queue once, and each road is looked at once from "
+            "either end. So the work grows with V plus E, the size of the map. <bookmark mark='e'/> This counts "
+            "steps, and treats every road as equally long. We'll fix that soon."
         ) as vo:
             self.play(FadeIn(head), FadeIn(q), FadeIn(outl), FadeIn(inl), FadeIn(qcap), FadeIn(steps[0]))
             vo.wait_until("a")
@@ -147,15 +164,14 @@ class Bfs(WatchScene):
                   r"\ (chapter 12)", font_size=20, color=GREY_B),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Breadth-first layers also test an undirected graph for bipartiteness. <bookmark mark='a'/> "
-            "Start a search in each component and alternate colours by layer. If every edge crosses "
-            "between colours, the two colour classes form a bipartition. <bookmark mark='b'/> Otherwise "
-            "an edge joins equal-depth vertices. Follow their parent paths only as far as their lowest "
-            "common ancestor, then add this edge: that is a simple odd cycle, which cannot be "
-            "two-coloured. <bookmark mark='c'/> The maze uses only horizontal and vertical grid edges, so"
-            " coordinate parity gives a bipartition. <bookmark mark='d'/> The test helps recognize "
-            "two-sided matching instances; a scheduling application also needs its conflicts to have "
-            "exactly this graph interpretation."
+            
+            "Can you split a group into two teams, so that no two people on a team dislike each other? <bookmark "
+            "mark='a'/> Start anywhere, and colour the layers in turn. If every edge joins two different colours, "
+            "you have your teams. A graph like that is called bipartite. <bookmark mark='b'/> If not, some edge "
+            "joins two places in the same layer. Follow both back to where their paths meet, and you've closed a "
+            "loop of odd length. An odd loop can't be coloured with two colours, so that settles it. <bookmark "
+            "mark='c'/> Our maze passes the test, because every step goes from a black square to a white one, as "
+            "on a chessboard. <bookmark mark='d'/> We'll want this later, when we match workers with jobs."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g1), FadeIn(g2))
             vo.wait_until("a")

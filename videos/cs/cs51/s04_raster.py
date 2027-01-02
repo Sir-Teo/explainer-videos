@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, image, load, module_box
 
@@ -14,11 +17,27 @@ def edge_fn(a, b, p):
 class Raster(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.edges()
         self.bary()
         self.whyw()
         self.persp()
         self.zbuffer()
+
+    def way_in(self):
+        with self.voiceover(
+            "Draw a slanted triangle on squared paper. Now colour it in, whole squares only. <bookmark mark='a'/> "
+            "Some are clearly inside. But the ones on the edge? Half in, half out. <bookmark mark='b'/> Then draw "
+            "a second triangle that pokes through the first. Which one do you colour on top? <bookmark mark='c'/> "
+            "A screen is squared paper, and it has to answer both questions two million times."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.grid([[0,0,0,0,1],[0,0,0,1,1],[0,0,1,1,1],[0,1,1,1,1],[1,1,1,1,1]], side=0.6), r"only whole squares"),
+                B.Panel(B.row(pix.grid([[1]], side=2.2), B.say_(r'?', '#FFD166', 170), buff=0.8), r"half in, half out"),
+                B.Panel(B.row(Polygon([-2, -1.2, 0], [1.6, -0.9, 0], [0.2, 1.5, 0], color='#5AC8FA', fill_opacity=0.9), Polygon([-1.4, 0.9, 0], [2, 1.2, 0], [0.6, -1.5, 0], color='#FF7A7A', fill_opacity=0.9), buff=-2.2), r"which one is on top?"),
+                B.Panel(picture("laptop"), r"two million squares"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Rasterization and the z-buffer", r"Which pixels does a triangle cover, \ and which "
@@ -295,13 +314,14 @@ class Raster(WatchScene):
                           .replace(",", "{,}"), 12.4, font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Now visibility: which of two overlapping triangles do we see? <bookmark mark='a'/> These two pass "
-            "through each other, so each is in front over part of the overlap. <bookmark mark='b'/> The painter's "
-            "algorithm sorts whole triangles from back to front. The blue one is farther on average, so it is "
-            "painted first and covered everywhere: four hundred and seventy-two pixels wrong. No order of whole "
-            "triangles can be right. <bookmark mark='c'/> Ed Catmull's answer, in 1974, was a depth for every "
-            "pixel: a fragment is written only if it is nearer than what is there. <bookmark mark='d'/> The result "
-            "is right in any drawing order, for one number per pixel, a price steep in 1974 and trivial today."
+            
+            "Now, which of two overlapping triangles do we see? <bookmark mark='a'/> These two pass through each "
+            "other, so each is in front somewhere. <bookmark mark='b'/> A painter would start with what's "
+            "farthest away. The blue one is farther on average, so it's painted first and covered everywhere: "
+            "four hundred and seventy-two pixels wrong. No order of whole triangles can be right. <bookmark "
+            "mark='c'/> In 1974 Ed Catmull gave every pixel a depth of its own. A new colour is written only if "
+            "it's nearer than what's there. <bookmark mark='d'/> Now any order works, for one extra number per "
+            "pixel. That was expensive in 1974, and it costs next to nothing today."
         ) as vo:
             self.play(FadeIn(head), FadeIn(notes[0]))
             vo.wait_until("a")

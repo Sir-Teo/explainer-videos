@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -11,10 +12,26 @@ from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.repetitive()
         self.rindex()
         self.lower()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a thousand versions of one document. In each of them, somebody moved a comma. <bookmark "
+            "mark='a'/> That fills a thousand files. <bookmark mark='b'/> But how much is really there? One "
+            "document, and a thousand commas. <bookmark mark='c'/> So could you keep it all in the space of one, "
+            "and still find any word in any version?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("code_page > repeat"), r"a thousand versions"),
+                B.Panel(picture("folder*20"), r"a thousand files"),
+                B.Panel(B.row(B.pic('code_page', 2.4), B.say_('+', '#FFFFFF', 110), B.say_(r', , , , ,', '#FFD166', 130), buff=0.6), r"one document, and some commas"),
+                B.Panel(picture("code_page + magnifier > ?"), r"one file's space, and searchable?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ indexes as small as the information", r"How small can a searchable "
@@ -74,7 +91,17 @@ class Frontier(WatchScene):
 
     def rindex(self):
         with self.voiceover(
-            "A run-length index stores structure proportional to r. <bookmark mark='a'/> Rank at any queried row combines counts before its run with the partial run; predecessor search finds that run. <bookmark mark='b'/> Periodic suffix-array samples alone cost n over s, so locating needs a different representation to fit run-bounded space. <bookmark mark='c'/> Gagie, Navarro and Prezza's 2018 work, published in 2020, uses run-boundary samples with additional structures. On their word-RAM model, order r words support locating at log log n per occurrence after the pattern-search cost. <bookmark mark='d'/> Later move structures support constant-time LF within order r space. These are theoretical results, not implementations measured in this part. <bookmark mark='e'/> Kempa and Kociumaka's 2020 result bounds r by order z times log squared n. Here z uses the paper's unbounded LZ77 convention, not our fixed-window parser's token count. <bookmark mark='f'/> Delta, attractors, macro schemes and LZ give one hierarchy. But r and z are incomparable; they do not form the simple ladder z less than or equal to r."
+            
+            "If the transform is mostly long runs, store only the runs. Call their number r. <bookmark mark='a'/> "
+            "To count, add up the whole runs before your row, and the part of the run you're in. <bookmark "
+            "mark='b'/> But finding the places is harder. Our noted places were spread over the whole text, and "
+            "now that's far too many. <bookmark mark='c'/> In 2018 Gagie, Navarro and Prezza found a way to note "
+            "them only at the ends of runs. So the whole index needs space in proportion to r, and each place "
+            "still comes out fast. <bookmark mark='d'/> Later work made the steps themselves as quick as they can "
+            "be. We haven't built these. <bookmark mark='e'/> And in 2020 Kempa and Kociumaka showed that if "
+            "Lempel and Ziv can pack a text well, it never has too many runs. <bookmark mark='f'/> There are "
+            "several ways to measure how repetitive a text is. Most of them line up in order, but runs and "
+            "Lempel–Ziv don't: either can be the smaller."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(pix.mono("aaaabbbbbbaa", GREY_B, 72), B.arrow(), pix.cells((r"$a^4$", r"$b^6$", r"$a^2$"), colors=[DATA, LAM, DATA], side=1.4, size=60), buff=0.6), r"the r-index: store runs, not letters", HEAD),
@@ -89,7 +116,15 @@ class Frontier(WatchScene):
 
     def lower(self):
         with self.voiceover(
-            "Here are selected dated results, rather than a complete current frontier. <bookmark mark='a'/> Backurs and Indyk's 2015 conditional lower bound concerns exact unit-cost edit distance in the worst case. It is not a lower bound for every biological score or every compressible input. <bookmark mark='b'/> Compression can speed up alignment on structured instances. <bookmark mark='c'/> Andoni and Nosatzki's 2020 randomized approximation takes n to the one plus eta, for each fixed positive eta, with an approximation constant depending on eta. That is not a claim of n times polylog n time. <bookmark mark='d'/> Our implemented distance-sensitive method is Myers: order N times the quantity D plus one for insertion-and-deletion distance. Unit-cost Levenshtein distance also allows substitutions, so it is a different problem."
+            
+            "And what about comparing two texts? <bookmark mark='a'/> In 2015 Backurs and Indyk gave strong "
+            "evidence that the exact edit distance can't be found much faster than n squared in the worst case. "
+            "It rests on a guess about logic puzzles. It doesn't cover every kind of text or score. <bookmark "
+            "mark='b'/> Texts that pack well can go faster. <bookmark mark='c'/> If a rough answer is enough, "
+            "there's a lot to gain. In 2020 Andoni and Nosatzki came as close to n as you like. The closer you "
+            "come, the rougher the answer. <bookmark mark='d'/> And our own method, from Myers, is fast when the "
+            "two are nearly the same. It counts only added and deleted lines, and edit distance also allows a "
+            "change, so they're different questions."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.grid([[1] * 8] * 8, on=NO, side=0.4), pix.math(r"n^2", NO, 180), buff=1.1), r"the quadratic wall", HEAD),
@@ -102,7 +137,13 @@ class Frontier(WatchScene):
 
     def open_(self):
         with self.voiceover(
-            "A useful research project begins with precise questions. <bookmark mark='a'/> Compare space and construction costs, then count and locate separately, on fixed text families. <bookmark mark='b'/> For any approximation result, record its factor, running-time exponent, randomness and success probability. <bookmark mark='c'/> For repetitive indexes, fix sentinels, parsing conventions and whether space means bits, machine words or allocated bytes. <bookmark mark='d'/> The starred exercise asks for a reproducible tradeoff study and a dated literature review. Before declaring a question open, check newer primary work; the historical results in this chapter are not a claim about the latest boundary."
+            
+            "Want to try some research? It starts with a clear question. <bookmark mark='a'/> Take a few kinds of "
+            "text, and compare indexes: their size, the time to build them, and then counting and finding, one by "
+            "one. <bookmark mark='b'/> If an answer is only rough, say how rough, how fast, and how sure. "
+            "<bookmark mark='c'/> And say what you're counting. A size in bits, in words or in bytes can look "
+            "very different. <bookmark mark='d'/> The starred problem in the notes is a study like this. Before "
+            "you call a question open, look for newer papers. This film has a date on it too."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("light_bulb", 2.8), pix.math("?", HEAD, 180), buff=0.7), r"research begins with a precise question", HEAD),

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load,
                                    module_box, mono, tag_box)
@@ -28,11 +30,27 @@ def on_ring(g, deg, extra=0.0):
 class Kv(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.requirements()
         self.ring_()
         self.quorums()
         self.failures()
         self.conflicts()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three people in a flower shop each keep a copy of the order book. <bookmark mark='a'/> Today one is "
+            "ill, and a customer wants roses for Saturday. Do you send them away because the third book can't be "
+            "filled in? <bookmark mark='b'/> Of course not. You write it in two, and leave a note for the third. "
+            "<bookmark mark='c'/> But until the note is read, the books disagree."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clipboard + clipboard + clipboard"), r"three copies of the orders"),
+                B.Panel(picture("clipboard + clipboard + !clipboard"), r"one is off sick"),
+                B.Panel(B.row(B.pic('clipboard', 2.4), B.pic('clipboard', 2.4), B.note_(r'roses, Sat.', '#FFD166', 60), buff=0.8), r"write two, leave a note"),
+                B.Panel(picture("clipboard /= clipboard + hourglass"), r"for a while, they disagree"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"A Dynamo-style key-value store", r"How does a store stay writable while machines fail?", lit=(1997, 2007), extra=((1997, r"Karger et al.: \ consistent hashing"),
@@ -195,13 +213,15 @@ class Kv(WatchScene):
                              r"2012; \ Part 39)", 6.2, font_size=17, color=GREY_B)
         VGroup(tt, tab, common_note, foot).arrange(DOWN, buff=0.28).move_to([3.5, -0.15, 0])
         with self.voiceover(
-            "How many replies are enough? <bookmark mark='a'/> If a write waits for W copies and a read for R, and R "
-            "plus W exceeds N, every read set overlaps every write set, so a read always meets the latest write. "
-            "Three, two, two is the setting the Dynamo paper reports as common. <bookmark mark='b'/> With R and W "
-            "both one, the sets can miss. <bookmark mark='c'/> We simulated reads with Part 39's model of "
-            "replication delays. Right after a write is acknowledged, with N three and R and W one, a read returns "
-            "the old value fifty-three percent of the time; ten milliseconds later, nineteen percent. "
-            "<bookmark mark='d'/> With overlapping quorums, never. Small quorums buy speed with staleness."
+            
+            
+            "How many replies are enough? <bookmark mark='a'/> There are N copies. A write waits for W of them, "
+            "and a read asks R. If R plus W is more than N, the two groups, called quorums, must share a copy, so "
+            "a read always meets the latest write. Three, two, two is the setting the Dynamo paper reports as "
+            "common. <bookmark mark='b'/> If R and W are both one, they can miss each other. <bookmark mark='c'/> "
+            "We simulated that. Right after a write, a read returns the old value fifty-three percent of the "
+            "time. Ten milliseconds later, nineteen percent. <bookmark mark='d'/> When the groups overlap, never. "
+            "Small groups buy speed, and pay with old answers."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -331,14 +351,15 @@ class Kv(WatchScene):
                              r"design; \ a payment ledger \ (Chapter 8) \ could not", 12.4, font_size=20,
                              color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Because any node can accept a write, two clients can update one cart while the network is split. "
-            "<bookmark mark='a'/> Dynamo tags every version with a version vector, Part 38's vector clock, one "
-            "counter per coordinating node. <bookmark mark='b'/> Here two versions descend from the second through "
-            "different nodes, and neither has seen the other. <bookmark mark='c'/> A get returns both, as siblings, "
-            "and the cart merges them by union; as the paper notes, a removed item can come back. "
-            "<bookmark mark='d'/> The quorum sizes are a dial, from fast and always writable but sometimes stale, to "
-            "fresh but slower. <bookmark mark='e'/> Dynamo chose availability, and Cassandra and Riak followed. A "
-            "payment ledger, from chapter eight, could not."
+            
+            "Because any node can take a write, two people can change one cart while the network is split. "
+            "<bookmark mark='a'/> So every version carries a little set of counters, one for each node that has "
+            "written it. That's a version vector. <bookmark mark='b'/> Here two versions grew from the second one "
+            "through different nodes, and neither has seen the other. <bookmark mark='c'/> A read returns both, "
+            "and the cart joins them. The paper admits that something you removed can come back. <bookmark "
+            "mark='d'/> The sizes of the groups are a dial. At one end, fast and always open, but sometimes out "
+            "of date. At the other, fresh but slower. <bookmark mark='e'/> Dynamo chose to stay open. A payment "
+            "ledger could not."
         ) as vo:
             self.play(FadeIn(head), FadeIn(vs[0]))
             vo.wait_until("a")

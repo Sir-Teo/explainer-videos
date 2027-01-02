@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import geometry as G
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
@@ -63,9 +66,25 @@ def voronoi_edges(sites, tris):
 class Voronoi(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.diagram()
         self.fortune()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Every house in town gets its pizza from the nearest pizzeria. Where do the borders run? <bookmark "
+            "mark='a'/> Halfway between two of them, clearly. <bookmark mark='b'/> But with twenty pizzerias, the "
+            "borders get in each other's way. <bookmark mark='c'/> And then a new one opens. Which streets does "
+            "it take, and from whom?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house > ? > shop"), r"which pizzeria is nearest?"),
+                B.Panel(B.row(D.shop(1.9), DashedLine([0,-1.5,0],[0,1.5,0], color='#FFD166', stroke_width=7), D.shop(1.9), buff=1.0), r"the border runs halfway"),
+                B.Panel(picture("shop*12"), r"and with many of them?"),
+                B.Panel(picture("shop > house*8"), r"a new one: whose customers?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Voronoi diagrams", r"Which post office is nearest?", lit=(1908, 1986), extra=((1908, r"Vorono\"i"), (1986, r"Fortune's sweep")), part=PART, said="Chapter five. Voronoi diagrams.")
@@ -96,7 +115,15 @@ class Voronoi(WatchScene):
         qd = Dot(S(q), radius=0.08, color=WHITE)
         ql = DashedLine(S(q), S(sites[near]), color=WHITE, stroke_width=1.5)
         with self.voiceover(
-            "Scatter n distinct sites over the plane. Which site is nearest to each point? <bookmark mark='a'/> The Voronoi regions answer that question. <bookmark mark='b'/> A shared edge lies on two sites' perpendicular bisector. <bookmark mark='c'/> In general position, a vertex is the centre of an empty circle through three sites. Cocircular and collinear inputs need separate conventions. <bookmark mark='d'/> For at least three noncollinear sites, Euler gives at most two n minus five finite vertices and three n minus six edges. <bookmark mark='e'/> Dirichlet and Voronoi studied this partition. Nearest-pump regions also offer a geometric interpretation of Snow's cholera investigation; the historical map itself is not a computed Voronoi diagram."
+            
+            "Scatter some pizzerias over a map. For every point, which is the nearest? <bookmark mark='a'/> The "
+            "answer cuts the map into regions. It's called a Voronoi diagram. <bookmark mark='b'/> A border lies "
+            "exactly halfway between two shops. <bookmark mark='c'/> Where three borders meet, three shops are "
+            "equally far away. Draw a circle through them from there, and no other shop is inside. <bookmark "
+            "mark='d'/> With n shops, there are at most two n minus five such corners, and three n minus six "
+            "borders. So the map stays simple. <bookmark mark='e'/> Dirichlet and Voronoi studied these regions "
+            "long ago. John Snow's map of cholera in London is often explained in this way, by the nearest pump. "
+            "Snow didn't draw this diagram, though."
         ) as vo:
             self.play(FadeIn(head), FadeIn(frame), FadeIn(sd))
             self.play(FadeIn(qd), Create(ql))
@@ -189,18 +216,17 @@ class Voronoi(WatchScene):
             side.to_edge(RIGHT, buff=0.3)
         ymin = min(min(e for _, _, e in vev), min(s[1] for s in sites)) - 0.3
         with self.voiceover(
-            "Steven Fortune found, in 1986, a way to build the diagram with a sweep. The difficulty is that a line "
-            "sweeping down meets a Voronoi region before it meets the region's site, so it cannot know yet what lies "
-            "below. <bookmark mark='a'/> Fortune's answer: consider the points that are as close to a site above the "
-            "line as to the line itself. For each site, they form a parabola. <bookmark mark='b'/> The lowest of "
-            "these parabolas form the beach line. Any point above it is closer to some site than to the sweep line, "
-            "so no site still below the line can claim it: above the beach line, the diagram is final. <bookmark "
-            "mark='c'/> As the line moves, the breakpoints where arcs meet slide along Voronoi edges and draw them. "
-            "<bookmark mark='d'/> When the line reaches a site, a new arc is born, a thin spike that widens. "
-            "<bookmark mark='e'/> When an arc shrinks to nothing between its neighbours, three sites are equally far "
-            "from one point and from the line: that point is a Voronoi vertex, and the line touches the bottom of "
-            "the empty circle through the three sites. <bookmark mark='f'/> Those are the only two events, so with "
-            "a balanced tree for the beach line the sweep takes n log n."
+            
+            "In 1986 Steven Fortune found a way to draw it with one sliding line. There's a snag. The line "
+            "reaches a shop's region before it reaches the shop, so it can't yet know what's coming. <bookmark "
+            "mark='a'/> His answer: for each shop above the line, mark the points that are as close to the shop "
+            "as to the line. They form a curve, a parabola. <bookmark mark='b'/> The lowest pieces of these "
+            "curves make a beach. Above the beach, everything is settled. Any shop still to come is further away "
+            "than one you've already seen. <bookmark mark='c'/> As the line moves down, the corners of the beach "
+            "slide along, and they draw the borders. <bookmark mark='d'/> When the line meets a new shop, a new "
+            "curve is born, thin at first. <bookmark mark='e'/> When a curve is squeezed out between its "
+            "neighbours, three shops are equally near. That's where three borders meet. <bookmark mark='f'/> "
+            "Nothing else ever happens. With good bookkeeping it takes n log n steps."
         ) as vo:
             self.play(FadeIn(head), FadeIn(frame), FadeIn(sd))
             self.add(sl)
@@ -242,7 +268,13 @@ class Voronoi(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.28).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Our finite-precision sweep keeps the beach line in a plain list. We ran it on seeded random sites up to two thousand. <bookmark mark='a'/> On these nondegenerate inputs, circle events match two n minus two minus h, with h hull sites. <bookmark mark='b'/> Cancelled event predictions count as false alarms. <bookmark mark='c'/> Every output triangle set agrees with a separate Qhull construction after timing. This is full numerical agreement on these inputs, not an exact-arithmetic proof for all inputs. <bookmark mark='d'/> The list implementation can take quadratic time. The balanced-tree Fortune algorithm has the n log n bound under its event and arithmetic assumptions."
+            
+            "We ran our own version on up to two thousand random shops. <bookmark mark='a'/> On these, the number "
+            "of corners is exactly what the formula says: two n minus two, minus the shops on the outer fence. "
+            "<bookmark mark='b'/> Some curves look as if they're about to vanish, and then something gets in "
+            "between. Those are the false alarms. <bookmark mark='c'/> Every result matches a second program that "
+            "works in a different way. Ours rounds its numbers, so that's good evidence, and not a proof. "
+            "<bookmark mark='d'/> Ours also keeps the beach in a plain list, and that can take n squared steps."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
                       LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.3))

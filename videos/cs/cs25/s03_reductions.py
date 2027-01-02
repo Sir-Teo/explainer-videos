@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, mono)
 
@@ -7,8 +9,24 @@ from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Reductions(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.mapping()
         self.table()
+
+    def way_in(self):
+        with self.voiceover(
+            "An inventor wants to sell you a clever new water pump. <bookmark mark='a'/> You look at the plans, "
+            "and you notice something. If this pump worked as promised, you could join it to a wheel and have a "
+            "machine that runs for ever. <bookmark mark='b'/> And that can't exist. <bookmark mark='c'/> So you "
+            "don't need to find the flaw in the pump. You already know there is one."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > water_pump"), r"a wonderful new pump"),
+                B.Panel(picture("water_pump + gear > repeat"), r"it would run for ever"),
+                B.Panel(picture("!repeat"), r"which can't exist"),
+                B.Panel(picture("!water_pump"), r"so neither can the pump"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Mapping reductions", r"How do you prove a new problem impossible?", lit=(1944,), extra=((1944, r"Post's reducibilities"),), part=PART, said="Chapter two. Mapping reductions.")
@@ -72,7 +90,14 @@ class Reductions(WatchScene):
             label(r"next: \ one theorem that handles all such questions at once", font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.24).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Here is the catalogue. <bookmark mark='a'/> Acceptance is recognizable and undecidable. To reduce K to acceptance, wrap M so that it simulates M on its own description and ACCEPTS after any halt, including rejection. Emptiness is co-recognizable; equivalence and totality are neither. <bookmark mark='b'/> A standard construction ignores the new machine's input and simulates a chosen computation. <bookmark mark='c'/> Make M prime accept everything if M accepts w, and nothing otherwise. Then M prime has an empty language exactly when M does NOT accept w. A decider for emptiness would decide acceptance by reversing its answer. The exercises give both reductions needed for equivalence. <bookmark mark='d'/> Rice's theorem handles many nontrivial semantic questions together."
+            
+            "Here are four questions about programs, and how each one falls. <bookmark mark='a'/> Does it say yes "
+            "to this input? Does it ever say yes to anything? Do these two agree? Does it always stop? None of "
+            "them can be decided, and the last two can't even be half-answered. <bookmark mark='b'/> One trick "
+            "does the work. Build a new machine that ignores what it's given, and runs the hard case instead. "
+            "<bookmark mark='c'/> Say the new machine accepts everything if M accepts w, and nothing if it "
+            "doesn't. Then asking whether it accepts nothing is asking about M and w. <bookmark mark='d'/> And "
+            "one theorem does this for whole families of questions at once."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

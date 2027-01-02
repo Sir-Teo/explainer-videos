@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.compute import load as load34
 from videos.cs.cs35.compute import load as load35
@@ -19,10 +21,26 @@ def cells(rows, cols, w=0.34, h=0.2, color=GREY_B, head=True):
 class Storage(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shapes()
         self.columns()
         self.engine()
         self.indexes()
+
+    def way_in(self):
+        with self.voiceover(
+            "A family photo album is in order of date. Ask for last summer, and you have it in seconds. <bookmark "
+            "mark='a'/> Ask for every picture of Grandma, and you turn all the pages. <bookmark mark='b'/> A "
+            "second album, one page per person, makes Grandma quick, but each new photo has to be stuck in twice. "
+            "<bookmark mark='c'/> No album is best. It depends on what people will ask for."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("calendar > photo"), r"by date: last summer is easy"),
+                B.Panel(picture("photo*9 > magnifier"), r"Grandma: turn every page"),
+                B.Panel(picture("photo > photo + photo"), r"a second album: stick it in twice"),
+                B.Panel(B.row(B.pic('face', 2.8), B.say_(r'or'), B.pic('calendar', 2.8), buff=0.9), r"what will people ask?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Choosing storage", r"Which shape of database fits the questions you will ask?", lit=(1970, 2006), extra=((1970, r"Codd: \ the relational model"),
@@ -91,14 +109,14 @@ class Storage(WatchScene):
         ).arrange_in_grid(rows=2, cols=3, buff=(0.2, 0.2)).next_to(head, DOWN, buff=0.25)
         foot = note(r"schematic", font_size=16).to_edge(DOWN, buff=0.12)
         with self.voiceover(
-            "Every design needs somewhere to keep its data, and databases come in a handful of shapes. "
-            "<bookmark mark='a'/> Relational databases keep tables of rows and join them when asked, with "
-            "transactions, and a planner that answers questions nobody anticipated, as Part 35 showed. "
-            "<bookmark mark='b'/> A key-value store answers one question, the value for this key, very fast, and "
-            "scales by splitting the keys. A document store keeps a whole nested record together. "
-            "<bookmark mark='c'/> Wide-column stores, after Google's Bigtable, keep sorted rows of sparse columns, "
-            "built for heavy writes. Graph databases follow edges, hop after hop; and time-series databases append "
-            "timestamped points and summarise them over windows."
+            
+            "Every design needs somewhere to keep its data, and databases come in a handful of shapes. <bookmark "
+            "mark='a'/> Relational databases keep tables of rows, and join them when asked. They can answer "
+            "questions nobody thought of in advance. <bookmark mark='b'/> A key-value store answers one question, "
+            "what's the value for this key, very fast, and it's easy to split. A document store keeps a whole "
+            "nested record together. <bookmark mark='c'/> Wide-column stores keep sorted rows of sparse columns, "
+            "built for heavy writing. Graph databases follow links, hop after hop. Time-series databases add "
+            "points as time goes by, and sum them up over windows."
         ) as vo:
             self.play(FadeIn(head), FadeIn(foot))
             vo.wait_until("a")
@@ -214,14 +232,15 @@ class Storage(WatchScene):
             note(rf"Part 34's simulation: \ {L['n']:,} writes over {L['keys']:,} keys", font_size=16),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, DOWN, buff=0.5).align_to(tab, LEFT)
         with self.voiceover(
-            "Under the shape sits an engine, and it matters as much. <bookmark mark='a'/> A B-tree updates pages "
-            "in place. In Part 34's simulation, with little of the tree cached, each byte the application wrote "
-            "cost about forty bytes of disk writes, and still eighteen with over half the tree in memory. "
-            "<bookmark mark='b'/> A log-structured merge tree buffers writes and merges sorted runs: about twelve "
-            "with levelled compaction, about two with tiering. <bookmark mark='c'/> The price is paid on reads. "
-            "Tiering leaves nineteen runs to probe for a key that is not there, until a Bloom filter of ten bits "
-            "per key cuts that to a sixth of one. <bookmark mark='d'/> That is why write-heavy stores such as "
-            "Cassandra and RocksDB are built on LSM trees."
+            
+            "Under the shape sits an engine, and it matters as much. <bookmark mark='a'/> A B-tree changes its "
+            "pages in place. In our simulation, with little of the tree in memory, each byte written cost about "
+            "forty bytes of disk writes, and still eighteen with over half of it in memory. <bookmark mark='b'/> "
+            "A log-structured merge tree saves writes up, and merges them in sorted runs. That costs about twelve "
+            "with levelled compaction, and about two with tiering. <bookmark mark='c'/> You pay when you read. "
+            "Tiering leaves nineteen runs to search for a key that isn't there, until a Bloom filter, at ten bits "
+            "a key, cuts that to a sixth of one. <bookmark mark='d'/> That's why stores with heavy writing, such "
+            "as Cassandra and RocksDB, are built on LSM trees."
         ) as vo:
             self.play(FadeIn(head), Create(axis), FadeIn(names), FadeIn(ttl), FadeIn(notes[0]))
             vo.wait_until("a")

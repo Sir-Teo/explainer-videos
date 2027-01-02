@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -18,9 +21,25 @@ def sci(v: float, digits: int = 1) -> str:
 class Backward(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.picture()
         self.residual()
+
+    def way_in(self):
+        with self.voiceover(
+            "You bake a cake from a friend's recipe, and it comes out a little too sweet. How wrong is it? "
+            "<bookmark mark='a'/> Your friend tastes it. A perfect cake, they say, for a recipe with five more "
+            "grams of sugar. <bookmark mark='b'/> Suddenly the mistake has a size. And five grams is less than "
+            "your scales can see. <bookmark mark='c'/> Could we judge a computer's wrong answer like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(D.book(2.4), r"a friend's recipe"),
+                B.Panel(picture("sack > seal"), r"right, for five grams more"),
+                B.Panel(picture("scales"), r"too small for the scales to see"),
+                B.Panel(picture("calculator > ?"), r"judge a computer like that?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Backward error analysis", r"Is the computed answer the exact answer to a nearby question?", lit=(1963, 1970), extra=((1963, r"Wilkinson: \ \textit{Rounding Errors in Algebraic Processes}"),
@@ -58,14 +77,14 @@ class Backward(WatchScene):
         bound = label(r"with $\dfrac{|\hat a - a|}{|a|} \le 2u + u^2$: \ a \textbf{backward error} of about two "
                       r"roundings", font_size=21, color=DATA).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "James Wilkinson learned his trade beside Turing at the National Physical Laboratory, and he analysed "
-            "rounding with one simple model. <bookmark mark='a'/> Every floating-point operation returns the exact "
-            "result times one plus delta, where delta is at most the unit roundoff, about ten to the minus sixteen "
-            "in double precision. <bookmark mark='b'/> Add three numbers. Each addition rounds once. "
-            "<bookmark mark='c'/> Multiply it out, and each input picks up its own small factor. "
-            "<bookmark mark='d'/> So the computed sum is the exact sum of slightly different numbers, each changed "
-            "by about two roundings. That is a backward error: not how wrong the answer is, but how far the data "
-            "must move to make it exactly right."
+            
+            "James Wilkinson started out as Turing's assistant, and he studied rounding with one simple rule. "
+            "<bookmark mark='a'/> Every operation gives the exact result times one plus delta. That delta is "
+            "tiny, at most about ten to the minus sixteen in double precision. <bookmark mark='b'/> Add three "
+            "numbers. Each addition rounds once. <bookmark mark='c'/> Multiply it out, and each number picks up "
+            "its own small factor. <bookmark mark='d'/> So the sum you get is the exact sum of slightly different "
+            "numbers, each moved by about two roundings. That's a backward error. It doesn't say how wrong the "
+            "answer is. It says how far the data would have to move to make it right."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -186,14 +205,14 @@ class Backward(WatchScene):
             w.align_to([x0, 0, 0], LEFT)
         box = SurroundingRectangle(rows[4][4], color=KERN, buff=0.12, stroke_width=2)
         with self.voiceover(
-            "For linear systems the rule is exact, and the backward error can be measured. "
-            "<bookmark mark='a'/> Given a computed solution x hat, form the residual: b minus A x hat. "
-            "<bookmark mark='b'/> Add to A the rank-one matrix r times x hat transposed, over the size of x hat "
-            "squared, and x hat solves the changed system exactly. <bookmark mark='c'/> That change, relative to A, "
-            "has size the norm of r over the norm of A times the norm of x hat. Call it eta: it is computed after "
-            "the fact, from things we have. <bookmark mark='d'/> Meanwhile the true error, x minus x hat, is A "
-            "inverse times r. <bookmark mark='e'/> Take norms, and the relative error is at most kappa times eta, "
-            "with no approximation at all."
+            
+            "For systems of equations you can measure this backward error. <bookmark mark='a'/> Take the computed "
+            "solution, x hat, and see what it leaves over: b minus A x hat. That's the residual, r. <bookmark "
+            "mark='b'/> Add to A the matrix r times x hat transposed, over the size of x hat squared. Now x hat "
+            "solves the changed system exactly. <bookmark mark='c'/> How big was that change, next to A? The norm "
+            "of r, over the norm of A times the norm of x hat. Call it eta. You can work it out from things you "
+            "already have. <bookmark mark='d'/> The true error is A inverse times r. <bookmark mark='e'/> Take "
+            "norms, and the relative error is at most kappa times eta, with no approximation at all."
         ) as vo:
             self.play(FadeIn(head))
             for i, mk in enumerate("abcde"):

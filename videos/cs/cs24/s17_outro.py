@@ -23,12 +23,12 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Algorithms in Practice", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            'What we built in this part. Prefix sums, difference arrays and integral images; Fenwick and segment '
-            'trees with explicit range contracts; static range minima and rooted-tree ancestors; monotone '
-            'frontiers and answer search; word packing and exponential-search reductions. We then measured '
-            'concrete native implementations with retained sources, raw trials and complete output checks. Their '
-            "timings describe this workload and host. The Job's measured comparison and the modeled Pebble "
-            'ledger remain separate kinds of evidence.'
+            
+            "So, what did we build? Prefix sums, which answer a question with one subtraction. Fenwick and "
+            "segment trees, for when the numbers keep changing. Two overlapping windows for a static range. "
+            "Candidates you can safely forget, and word packing, which asks sixty-four questions at once. Then we "
+            "timed concrete native programs, and saw the same big O cost very different amounts. The Job's new "
+            "version is the fastest we've made, and we checked every word it counted."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -58,13 +58,11 @@ class Outro(WatchScene):
             (r"the roofline: \ when memory, \ not arithmetic, \ is the limit", [60]),
         ], font_size=23)
         with self.voiceover(
-            'Where this comes back. Database indexes and query engines use tree layouts, bitmaps and vector '
-            'batches. Version-control histories require ancestor reasoning on directed acyclic graphs. Search '
-            'engines intersect posting lists and decode compressed values with SIMD. Systems work studies '
-            'latency distributions under load, which calls for a sampling plan and controlled comparisons. The '
-            'roofline model later relates arithmetic intensity to resource ceilings under stated assumptions. '
-            'Together these topics show why choosing an operation count, memory model or empirical benchmark '
-            'depends on the question.'
+            
+            "Where this comes back. Databases lay out their trees and bitmaps like this. Version control looks "
+            "for shared ancestors. Search engines skip through lists and unpack numbers many at a time. Large "
+            "services care about the slowest requests, and have to measure them honestly. And one day the limit "
+            "won't be arithmetic at all, but how fast memory can feed it."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -81,11 +79,11 @@ class Outro(WatchScene):
                                   r"algorithms"),
         ])
         with self.voiceover(
-            "In practice. Interviews test the patterns of chapter thirteen, with their costs and edge cases. Databases "
-            "and search engines are built from B-plus trees, bitmaps, galloping intersections and vector scans. "
-            "Games and exchanges keep leaderboards and order books in Fenwick and segment trees. And performance "
-            "work on a hot path starts with a profiler and an honest benchmark, and usually ends with a better "
-            "memory layout."
+            
+            "In practice, interviews test these patterns. Databases and search engines are built from wide trees, "
+            "bitmaps and vector scans. Games and stock exchanges keep their rankings in Fenwick and segment "
+            "trees. And making a program faster starts with a profiler and an honest benchmark, and usually ends "
+            "with a better memory layout."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -106,12 +104,11 @@ class Outro(WatchScene):
             r"compare real and shuffled gaps across scales. \ A finite anchored-fit slope is not a new asymptotic law.",
         ], font_size=22)
         with self.voiceover(
-            'Six exercises have worked guidance in the notes. Pause to attempt one before reading its solution. '
-            'The fifth asks for a bounded Fenwick design for Pebble: specify the vocabulary size, word-length '
-            'limits and counter width before implementation. The notes include an independently checked '
-            'arithmetic trace; they do not claim that a new Pebble port was executed. The last exercise is an '
-            'experimental research plan. Reproduce the cited independent-gap baseline before interpreting a '
-            'finite corpus slope, and record negative results as well as matches.'
+            
+            "Six exercises are in the notes, each with guidance. Try one before you read it. The fifth asks you "
+            "to design a Fenwick tree that would fit on Pebble, our own computer. The last is a small research "
+            "project: make a known result appear first, then test real data, and write down what fails as well as "
+            "what works."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -119,11 +116,13 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            "Next time, Act Five begins, with limits. Part 1 proved that one problem cannot be solved. <bookmark mark='a'/> Part 25 finds "
-            "the same impossibility everywhere: in every non-trivial question about what programs do, in equations "
-            "over the integers, <bookmark mark='b'/> in tilings of the plane, and in <bookmark mark='c'/> Gödel's theorem, all from the fact that a program "
-            "can print its own source. <bookmark mark='d'/> And the busy beaver marks the place where proof itself runs out. Part 25, "
-            "Undecidable."
+            
+            "Next time, we meet the limits. There's one problem no program can solve. <bookmark mark='a'/> And it "
+            "isn't alone. The same wall stands in front of almost every question about what a program does, in "
+            "front of equations in whole numbers, <bookmark mark='b'/> in front of tilings of the plane, and in "
+            "<bookmark mark='c'/> Gödel's theorem. It all comes from one small fact: a program can print its own "
+            "source. <bookmark mark='d'/> And the busy beaver marks the place where proof itself runs out. Part "
+            "25, Undecidable."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("maze", 2.4), pix.cross(1.2), buff=0.9), r"next: limits", HEAD),

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, module_box, trace
 
@@ -9,11 +11,27 @@ from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes
 class Warehouse(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.building()
         self.power()
         self.proportional()
         self.pue()
         self.failure()
+
+    def way_in(self):
+        with self.voiceover(
+            "Work your laptop hard, and it gets warm on your knees. <bookmark mark='a'/> Now put fifty thousand "
+            "of them in one hall. Somebody has to get the heat out again, day and night. <bookmark mark='b'/> "
+            "Your laptop might break once in a few years. In here, something breaks before lunch. <bookmark "
+            "mark='c'/> So it isn't really a room full of computers any more. What is it, then?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("laptop > flame"), r"warm on your knees"),
+                B.Panel(B.row(B.say_('50,000', '#FFD166', 120), B.say_(r'$\times$', '#9AA4B2', 80), picture('laptop').scale_to_fit_height(1.9), buff=0.5), r"a hall full of little heaters"),
+                B.Panel(picture("!server_rack + clock"), r"something breaks before lunch"),
+                B.Panel(picture("warehouse = ?"), r"so what is it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The warehouse-scale computer", r"What is a computer, when the computer is a building?", lit=(2007, 2009), extra=((2007, r"The Green Grid: \ PUE"),
@@ -65,13 +83,14 @@ class Warehouse(WatchScene):
                           5.2, font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([4.15, 0.0, 0])
         with self.voiceover(
-            "In 2009 Luiz Barroso and Urs Hölzle gave the modern datacentre its name: a warehouse-scale computer. "
-            "<bookmark mark='a'/> The building is one computer: tens of thousands of servers, one owner, a few very "
-            "large services programmed as a whole. <bookmark mark='b'/> Its unit is the rack, a few dozen servers "
-            "under a switch, sharing a power feed, and racks stand in long rows. <bookmark mark='c'/> The rows face "
-            "each other in pairs. Cold air is delivered between their fronts; the servers' fans pull it through, "
-            "and hot air leaves from the backs into a separate, contained aisle that returns it to the cooling "
-            "units."
+            
+            "In 2009 Luiz Barroso and Urs Hölzle gave the modern datacentre a name: a warehouse-scale computer. "
+            "<bookmark mark='a'/> The building is the computer. It has tens of thousands of servers and one "
+            "owner, and it runs a few very large services. <bookmark mark='b'/> It's built out of racks. Each "
+            "holds a few dozen servers, which share a switch and a power feed, and the racks stand in long rows. "
+            "<bookmark mark='c'/> The rows face each other in pairs. Cold air is blown between their fronts, the "
+            "servers' fans pull it through, and the hot air comes out at the back into an aisle of its own, and "
+            "goes off to be cooled."
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[FadeIn(r) for r in racks], lag_ratio=0.03, run_time=2))
             vo.wait_until("a")
@@ -116,15 +135,15 @@ class Warehouse(WatchScene):
                           r"moments the total comes too close", 12.4, font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(gen, DOWN, buff=0.7).set_x(0)
         with self.voiceover(
-            "Under the floor plan is a power plan. <bookmark mark='a'/> Electricity from the grid is stepped down "
-            "by transformers, then passes through an uninterruptible power supply, power distribution units, the "
-            "rack, and each server's own supply. Every conversion loses a little as heat. <bookmark mark='b'/> If "
-            "the grid fails, batteries carry the load for the seconds until diesel generators start. "
-            "<bookmark mark='c'/> A building is designed for a fixed power, and its transformers, generators and "
-            "cooling all scale with it, so the scarce resource is watts, not floor space. <bookmark mark='d'/> And "
-            "because thousands of servers almost never peak at once, as Xiaobo Fan, Wolf-Dietrich Weber and Luiz "
-            "Barroso measured in 2007, operators install more servers than the ratings allow, and cap power when "
-            "the total comes too close."
+            
+            "Now follow the electricity. <bookmark mark='a'/> It comes in from the grid, and passes through "
+            "transformers, an uninterruptible power supply, distribution units, the rack, and each server's own "
+            "supply. Every step loses a little as heat. <bookmark mark='b'/> If the grid fails, batteries hold on "
+            "for the seconds it takes to start the diesel generators. <bookmark mark='c'/> The building is "
+            "designed for so many watts and no more, so what runs out first is power, not space. <bookmark "
+            "mark='d'/> But thousands of servers hardly ever peak together. Xiaobo Fan, Wolf-Dietrich Weber and "
+            "Luiz Barroso measured that in 2007. So operators put in more servers than the ratings allow, and "
+            "hold them back when the total comes too close."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

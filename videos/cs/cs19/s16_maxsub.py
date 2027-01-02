@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table, load,
                                    mono, words)
@@ -14,9 +17,25 @@ def t(s):
 class MaxSub(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.four()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Every evening you write down whether you won or lost money that day. Which stretch of days was your "
+            "best? <bookmark mark='a'/> You could try every first day with every last day. <bookmark mark='b'/> "
+            "In a year that's nearly sixty-seven thousand stretches. <bookmark mark='c'/> Or could you read the "
+            "diary once, from front to back, and simply know when you reach the last page?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'+4', '#4CD98A', 110), B.say_(r'$-$2', '#FF7A7A', 110), B.say_(r'+7', '#4CD98A', 110), B.say_(r'$-$9', '#FF7A7A', 110), B.say_(r'+3', '#4CD98A', 110), buff=0.6), r"which stretch was best?"),
+                B.Panel(picture("calendar + calendar > ?"), r"every start with every end?"),
+                B.Panel(B.row(B.say_(r'365', '#FFD166', 130), B.arrow(), B.say_(r'66{,}795', '#FF7A7A', 130), buff=0.7), r"stretches in a year"),
+                B.Panel(B.row(D.book(2.4), B.arrow(), B.pic('light_bulb', 2.4), buff=0.8), r"or read it once, and know?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"One problem, \ four paradigms", r"How fast can the best stretch be found?", lit=(1984,), extra=((1977, r"Grenander's question"), (1984, r"Bentley's column")), part=PART, said="Chapter fifteen. One problem, four paradigms.")
@@ -40,12 +59,13 @@ class MaxSub(WatchScene):
                   font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            "Choose a nonempty contiguous subarray of maximum sum. <bookmark mark='a'/> The checked example "
-            'highlights the first six values, totaling eighteen. Requiring nonempty matters: for an all-negative '
-            "input the answer is the largest element, not zero. <bookmark mark='b'/> The problem arose in work on "
-            "locating bright regions of digitized images. <bookmark mark='c'/> Bentley's Programming Pearls presents "
-            'several algorithms for it. Comparing the same objective across these methods lets us see how reusing '
-            'information changes the amount of work.'
+            
+            "You want the stretch in a row with the largest sum. <bookmark mark='a'/> Here it's the first six "
+            "numbers, and they add up to eighteen. You have to pick at least one. So if every number is negative, "
+            "the answer is the least bad of them. <bookmark mark='b'/> The question came from people looking for "
+            "the brightest patch in a digital picture. <bookmark mark='c'/> Jon Bentley made it famous in his "
+            "book Programming Pearls, because one small problem has four good answers, each much faster than the "
+            "last."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells))
             vo.wait_until("a")
@@ -87,14 +107,15 @@ class MaxSub(WatchScene):
                          widths=[1.9]+[.58]*6,row_h=.44,font_size=17,mono_cols=()).move_to([3.5,1.3,0])
         negative=MathTex(r"[-5,-2,-7]\quad\longrightarrow\quad -2",font_size=24,color=HEAD).next_to(kad,DOWN,buff=.35)
         with self.voiceover(
-            "The four. <bookmark mark='a'/> Brute force tries every start and every end, and adds up each stretch: "
-            "cubic. <bookmark mark='b'/> Keeping a running sum while the end moves avoids re-adding: quadratic. "
-            "<bookmark mark='c'/> Divide and conquer, Michael Shamos's: the best stretch lies in the left half, in "
-            "the right half, or across the middle, and the best crossing one is found by scanning outwards in "
-            "linear time. n log n, the recurrence of the closest pair. <bookmark mark='d'/> And dynamic "
-            "programming, found by the statistician Jay Kadane, as Bentley tells it, within a minute of hearing "
-            "the problem at a seminar: the best stretch ending at each position is either the number there alone, "
-            "or the best stretch ending one earlier, extended. One pass, four lines."
+            
+            "Here are the four. <bookmark mark='a'/> Brute force tries every start and every end, and adds up "
+            "each stretch. That's n cubed. <bookmark mark='b'/> Keep a running total as the end moves, and you "
+            "never add the same numbers twice: n squared. <bookmark mark='c'/> Or split it in two. The best "
+            "stretch is in the left half, in the right half, or across the middle, and for that one you look "
+            "outwards from the centre. That's n log n, like the closest pair. <bookmark mark='d'/> And then Jay "
+            "Kadane, a statistician. Bentley says it took him a minute, at a seminar. At each position, the best "
+            "stretch ending there is either that number alone, or the one before it, extended. One pass, four "
+            "lines."
         ) as vo:
             self.play(FadeIn(head), FadeIn(trace), FadeIn(algs[0]))
             for mk, a_ in zip("abcd", algs):
@@ -121,13 +142,12 @@ class MaxSub(WatchScene):
             label('same arrays at each size; independent prefix-minimum checks outside every timer', font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "All executed methods use the same array at a given size. <bookmark mark='a'/> Cubic runs stop at four "
-            'hundred elements; the million-element cubic number is an unexecuted growth-model projection, not a '
-            "runtime measurement. <bookmark mark='b'/> Quadratic, divide-and-conquer and Kadane runs stop at the "
-            'limits shown. Every timed answer agrees with a separate prefix-minimum formulation, checked after the '
-            "stopwatch stops. Raw repeats and minima are recorded. <bookmark mark='c'/> The measured gaps depend on "
-            'this implementation and host. The asymptotic difference follows from their work, not from fitting a few '
-            'timing rows or assigning a hardware cause.'
+            
+            "Now race them, on the same numbers. <bookmark mark='a'/> The slowest stops at four hundred numbers. "
+            "Its figure for a million is worked out from how it grows, and was never run. <bookmark mark='b'/> "
+            "The others go as far as the table shows. Every answer was checked by a separate method, with the "
+            "clock stopped. <bookmark mark='c'/> The exact seconds belong to this machine. The order doesn't. It "
+            "comes from how much work each one has to do."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, p in zip("abc", pts):

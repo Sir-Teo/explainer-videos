@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer import storyboard as B
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load)
@@ -8,10 +11,27 @@ from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_bl
 class Mutation(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.result()
         self.survivors()
         self.criteria()
+
+    def way_in(self):
+        with self.voiceover(
+            "A museum has a night guard, and a log that shows the guard walked past every door. <bookmark "
+            "mark='a'/> But did they look? A log can't tell you that. <bookmark mark='b'/> So one evening the "
+            "director leaves a window open, on purpose, and says nothing. <bookmark mark='c'/> If the morning "
+            "report says all well, you've learned something about the guard. You could test your tests the same "
+            "way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.3), B.arrow(), B.pic('door', 1.8), B.pic('door', 1.8), B.pic('door', 1.8), buff=0.5), r"past every door"),
+                B.Panel(picture("eye > ?"), r"but did the guard look?"),
+                B.Panel(B.row(pix.grid([[0, 0], [0, 1]], on='#FFD166', off='#33415C', side=1.1), buff=0), r"one window, left open on purpose"),
+                B.Panel(picture("clipboard > ?"), r"all well, says the report?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Testing the tests", r"How good is a test suite?", lit=(1978, 2011), extra=((1978, r"DeMillo, Lipton and Sayward: \ mutation testing"),
@@ -175,15 +195,15 @@ class Mutation(WatchScene):
                           font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Coverage criteria form a ladder. <bookmark mark='a'/> Take one line with three conditions. Statement "
-            "coverage needs a single test that runs it. Branch coverage needs the decision to go both ways: two "
-            "tests. All combinations of the conditions would need eight, and in general two to the n. "
-            "<bookmark mark='b'/> Between them sits MC/DC, modified condition and decision coverage: for each "
-            "condition, a pair of tests in which only that condition changes and the decision changes with it. That "
-            "needs only n plus one tests, here four, yet shows that every condition matters. Aviation's standard "
-            "requires it for the most critical flight software. <bookmark mark='c'/> Coverage says what ran; "
-            "mutation says what was checked. Use the first to find code nobody tested, and the second to find "
-            "tests that check nothing."
+            
+            "So how much testing is enough? There's a ladder. <bookmark mark='a'/> Take one line with three "
+            "conditions in it. If it only has to run, one test will do. If the decision has to go both ways, two. "
+            "If you want every combination of the conditions, eight, and in general two to the n. <bookmark "
+            "mark='b'/> In between is a clever one, called MC/DC. For each condition, you need a pair of tests "
+            "where only that condition changes, and the decision changes with it. That takes only n plus one "
+            "tests, here four, and it shows that every condition matters. The most critical flight software has "
+            "to pass it. <bookmark mark='c'/> Coverage tells you what ran. Mutation tells you what was checked. "
+            "Use the first to find code nobody tested, and the second to find tests that check nothing."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code))
             vo.wait_until("a")

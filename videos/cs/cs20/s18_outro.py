@@ -23,11 +23,12 @@ class Outro(WatchScene):
         head = label(rf"Part {PART}: \ Randomness as a Resource", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
-            "What we built in this part. Las Vegas and Monte Carlo, and amplification. Freivalds' check and the "
-            "Schwartz–Zippel lemma, with perfect matchings and fingerprints. Karger's random contractions. "
-            'Miller–Rabin. Random walks for satisfiability, balls in bins and the power of two choices. Bloom '
-            'filters, reservoirs, Misra–Gries and Count-Min, and the Job in eighteen kilobytes. HyperLogLog, the AMS'
-            ' sketch and MinHash. The probabilistic method, and the ways to remove the coins.'
+            
+            "So what did the coins buy us? A way to check a product without doing it again, and to compare two "
+            "enormous files with sixteen bytes. The weakest spot in a network, found with our eyes shut. Primes. "
+            "A drunkard who solves puzzles. The power of a second glance. Sets that forget their members. The top "
+            "twenty words of thirty novels, in eighteen kilobytes. And proofs that things exist which nobody has "
+            "seen, along with ways to take the coins back out."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
@@ -60,12 +61,11 @@ class Outro(WatchScene):
         ], font_size=23)
         with self.voiceover(
             (
-            "Where this comes back. Part 21 turns fingerprints into Rabin and Karp's string search, and Part 22 uses"
-            ' locality-sensitive hashing for nearest neighbours. Part 23 rounds linear programs at random, including'
-            " MAX-CUT's famous 0.878. Part 27 develops BPP, hardness against randomness and the lower bounds for "
-            "streams. Part 29 builds cryptographic generators, and Part 30 needs the big primes. Part 34's storage "
-            'engines keep a Bloom filter per file; Parts 46 and 47 run sketches and SimHash in production; and Part '
-            "48's load balancers use two choices, while Part 56 builds the expanders."
+            
+            "Where this comes back. Fingerprints search text in Part 21, and Part 22 uses these ideas to find "
+            "close neighbours. Part 23 rounds its answers with coins. Part 27 asks whether coins help at all. "
+            "Parts 29 and 30 need randomness and big primes for secret codes. And in Parts 34, 46, 47 and 48, "
+            "Bloom filters, sketches and the two choices go to work in real systems. Part 56 builds expanders."
         )
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
@@ -91,11 +91,11 @@ class Outro(WatchScene):
         ], font_size=22)
         with self.voiceover(
             (
-            'Six problems, with worked arguments in the notes. The fifth is a design exercise: a Pebble HyperLogLog '
-            'sketch using repeated halving, with finite-hash limitations. Its pseudocode has not been compiled or '
-            'benchmarked as a finished program. The last is a research problem, marked with a star: general '
-            'deterministic polynomial identity testing. Its solution is unknown, and the notes give a starting '
-            'point.'
+            
+            "There are six problems in the notes, five of them worked out in full. The fifth is to design "
+            "HyperLogLog for Pebble, the machine we built. We give a plan, and haven't run it as a finished "
+            "program. The sixth has a star: checking whether two formulas are equal, without coins. Nobody knows "
+            "the answer, but the notes show where to start."
         )
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)

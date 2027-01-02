@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.zh_text import verbatim
 from videos.cs.cs42.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono, tag_box
@@ -66,12 +69,28 @@ class _Setter:
 class Layout(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.flow()
         self.flexbox()
         self.grid()
         self.breaking()
         self.graph()
         self.relayout()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three people share a sofa. <bookmark mark='a'/> Give them a bigger one. Who gets the extra room? You "
+            "could share it equally, or give it all to the one who likes to stretch out. <bookmark mark='b'/> "
+            "Give them a smaller one. Somebody has to squeeze up, and it's only fair that the biggest gives up "
+            "most. <bookmark mark='c'/> A web page has this argument every time the window changes size."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.people(1, c, 1.5).add(pix.box('', c, 40, w=w, h=2.0)) for c, w in (('#5AC8FA', 1.6), ('#FFD166', 2.6), ('#4CD98A', 2.1))], buff=0.1), r"three on a sofa"),
+                B.Panel(B.row(*[B.people(1, c, 1.5).add(pix.box('', c, 40, w=w, h=2.0)) for c, w in (('#5AC8FA', 2.4), ('#FFD166', 4.2), ('#4CD98A', 2.1))], buff=0.1), r"more room: who gets it?"),
+                B.Panel(B.row(*[B.people(1, c, 1.5).add(pix.box('', c, 40, w=w, h=2.0)) for c, w in (('#5AC8FA', 1.1), ('#FFD166', 1.7), ('#4CD98A', 1.4))], buff=0.1), r"less room: who squeezes up?"),
+                B.Panel(picture("phone + laptop + tv"), r"every window is a new sofa"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Layout", r"Where does every box go, and where does every line break?", lit=(1981, 2017), extra=((1981, r"Knuth and Plass: \ total-fit line breaking"),
@@ -329,15 +348,15 @@ class Layout(WatchScene):
         src.set_x(0)
         assert len(words) == 114
         with self.voiceover(
-            "How should a paragraph break into lines? <bookmark mark='a'/> The greedy rule, which browsers "
-            "have traditionally used, puts each word on the current line if it fits. Here is Darcy's letter "
-            "from Pride and Prejudice at three hundred and sixty pixels; red bars show each line's shortfall."
-            " <bookmark mark='b'/> Knuth and Plass, in 1981, for TeX, chose all the breaks at once, "
-            "minimising the sum of the lines' cubed shortfalls. <bookmark mark='c'/> Both use seventeen lines"
-            " and differ on three. Greedy's worst line is seventy-seven point eight pixels short, against "
-            "fifty-four point eight, and badness falls from two point four to one point eight six. <bookmark "
-            "mark='d'/> Over three hundred paragraphs of the novel, total fit wins on two hundred and "
-            "eighty-four."
+            
+            "Where should each line of a paragraph end? <bookmark mark='a'/> Browsers have traditionally been "
+            "greedy: if the next word fits, put it on this line. Here is Darcy's letter from Pride and Prejudice, "
+            "in a narrow column. The red bars show how much of each line is left empty. <bookmark mark='b'/> In "
+            "1981 Knuth and Plass looked at the whole paragraph at once, and chose all the breaks together, so "
+            "that no line is left very short. <bookmark mark='c'/> Both use seventeen lines, and they differ on "
+            "three. Greedy's worst line is seventy-seven point eight pixels short, and theirs fifty-four point "
+            "eight. The total badness falls from two point four to one point eight six. <bookmark mark='d'/> Over "
+            "three hundred paragraphs of the novel, the patient method wins on two hundred and eighty-four."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -417,13 +436,15 @@ class Layout(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([4.4, -2.2, 0])
         src = note(r"the novel's opening sentence at a 190 px line", font_size=16).to_corner(DR, buff=0.15)
         with self.voiceover(
-            "Knuth and Plass saw this as a graph. <bookmark mark='a'/> Put a node between every two words of "
-            "the novel's opening sentence, and an edge wherever the words between two nodes fit on a line of "
-            "one hundred and ninety pixels: eighty-seven edges, each weighted by its line's badness. "
-            "<bookmark mark='b'/> The best paragraph is the cheapest path from first node to last, found by "
-            "the dynamic programming of Part 19: the best cost to each node from the best costs before it. "
-            "Its total is five point four one. <bookmark mark='c'/> Greedy squeezes that a onto line two and "
-            "is left with a third line far too short: eight point five three. Locally best is globally worse."
+            
+            "How do you look at a whole paragraph at once? As a map. <bookmark mark='a'/> Put a dot between every "
+            "two words of the novel's opening sentence. Join two dots whenever the words between them fit on one "
+            "line. That gives eighty-seven possible lines, each with a price for how badly it fills the column. "
+            "<bookmark mark='b'/> Now find the cheapest path from the first dot to the last, by dynamic "
+            "programming: the best way to each dot is built from the best ways to the dots before it. Its total "
+            "is five point four one. <bookmark mark='c'/> Greedy squeezes the words that a onto line two, and is "
+            "left with a third line that's far too short. It pays eight point five three. The best choice here "
+            "and now was the worse one overall."
         ) as vo:
             self.play(FadeIn(head), FadeIn(row), FadeIn(src))
             vo.wait_until("a")

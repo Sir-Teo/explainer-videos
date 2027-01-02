@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -8,9 +10,25 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Heaps(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.interface()
         self.fibonacci()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "In an emergency room, nobody is seen in the order they arrived. <bookmark mark='a'/> The nurse calls "
+            "whoever needs help most. <bookmark mark='b'/> Meanwhile the door keeps opening, and somebody who was "
+            "fine an hour ago has just got worse. <bookmark mark='c'/> The whole queue needn't be in order. All "
+            "that matters is who's next. How little work is enough?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hospital"), r"not first come, first served"),
+                B.Panel(picture("stethoscope > p10/1"), r"the most urgent goes first"),
+                B.Panel(picture("door > p3"), r"and people keep coming"),
+                B.Panel(picture("p10/1 > ?"), r"only one question: who's next?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Priority queues", r"How cheap can ``decrease a key'' be?", lit=(1987,), extra=((1987, r"Fredman and Tarjan: \ Fibonacci heaps"),), part=PART, said="Chapter ten. Priority queues.")
@@ -34,16 +52,15 @@ class Heaps(WatchScene):
                     r"heap}", font_size=30, color=YES),
         ).arrange(DOWN, buff=0.25).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
-            "A priority queue supports a precise operation set. <bookmark mark='a'/> Binary heaps have "
-            "logarithmic worst-case insert, delete-min and decrease-key with handles. Lazy binomial "
-            "variants and Fibonacci heaps offer amortized bounds. Fibonacci decrease-key is constant "
-            "amortized time in the pointer model. Pairing-heap bounds depend on the exact variant and "
-            "allowed operations; this table avoids combining them into one generic claim. <bookmark "
-            "mark='b'/> On nonnegative-weight graphs, Dijkstra can perform a delete-min per reached "
-            "vertex and relax many edges. <bookmark mark='c'/> Including isolated vertices and "
-            "initialization, the usual bounds are order m plus n times log n with a binary heap, and m "
-            "plus n log n with Fibonacci heaps. A dense graph makes the asymptotic difference more "
-            "significant."
+            
+            "A priority queue has three jobs: add something, take out the smallest, and make something smaller "
+            "than it was. <bookmark mark='a'/> A binary heap does each of them in about log n steps. A Fibonacci "
+            "heap does the last one in constant time, averaged over a long run, and that is its selling point. A "
+            "pairing heap is simpler, and for that last job the answer depends on the version. <bookmark "
+            "mark='b'/> Who needs it? Dijkstra's shortest-path method takes out the smallest once for every place "
+            "it reaches, and may lower a number for every road. <bookmark mark='c'/> With m roads and n places, a "
+            "binary heap needs about m plus n, times log n. A Fibonacci heap needs about m, plus n log n. The "
+            "more roads there are for each place, the more that matters."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -84,18 +101,16 @@ class Heaps(WatchScene):
             label(r"theoretical time assumes constant-time pointer cuts; \ our Python lists count key comparisons", font_size=19, color=GREY_B),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.28)
         with self.voiceover(
-            "The Fibonacci heap delays work, while marks limit damage to its trees. <bookmark mark='a'/> "
-            "Insert adds a singleton root. Delete-min eventually links roots of equal degree. <bookmark "
-            "mark='b'/> Here node four is marked because it lost one child earlier. Lower seven's key to "
-            "zero: heap order is violated, so cut that node into the root list. <bookmark mark='c'/> Four"
-            " has now lost its second child, so cut four too and clear its mark. Cuts can cascade upward."
-            " A decrease that preserves heap order does not need a cut. <bookmark mark='d'/> The "
-            "potential is the number of roots plus twice the number of marked nodes. In this example it "
-            "stays three: two extra roots replace one mark. The invariant forces a degree-k subtree, "
-            "including its root, to contain at least Fibonacci k plus two nodes. <bookmark mark='e'/> "
-            "Logarithmic degrees and the potential yield the theoretical bounds with constant-time "
-            "pointer operations. Our educational Python implementation uses lists; its key-comparison "
-            "counts do not certify those time bounds."
+            
+            
+            "The Fibonacci heap is lazy: it puts work off until it has to be done. <bookmark mark='a'/> A new "
+            "item simply joins the row of roots. Only taking out the smallest makes it tidy up. <bookmark "
+            "mark='b'/> Here, seven drops to zero, so it's now smaller than its parent. Cut it off, and let it be "
+            "a root. <bookmark mark='c'/> But its parent, four, was marked, which means it had already lost a "
+            "child. Losing a second one costs it its place, so four is cut off too. <bookmark mark='d'/> The "
+            "marks keep the trees bushy, so a node with many children always heads a big tree. And this sum, "
+            "roots plus twice the marks, pays for the cuts. <bookmark mark='e'/> So lowering a number takes "
+            "constant time, averaged over a long run. Our own version counts comparisons, and doesn't prove that."
         ) as vo:
             self.play(FadeIn(head), FadeIn(before))
             vo.wait_until("a"); self.play(FadeIn(rules[0]))
@@ -125,13 +140,11 @@ class Heaps(WatchScene):
                   r"inputs that need it", font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
-            "What do these three graphs show? <bookmark mark='a'/> We count key comparisons inside each "
-            "educational heap and verify all shortest-path distances independently with a heapq "
-            "implementation. The displayed comparison savings depend on the graph. <bookmark mark='b'/> "
-            "Comparisons are not time. Published native heap "
-            "studies also report workload-dependent outcomes; no universal fastest heap follows. "
-            "<bookmark mark='c'/> Use theoretical bounds to understand scaling, then measure complete "
-            "equivalent tasks on the workload and implementation that matter."
+            
+            "Does theory win in practice? <bookmark mark='a'/> On these three graphs, here are the comparisons "
+            "each heap makes. We checked every shortest path against a separate program. <bookmark mark='b'/> But "
+            "comparisons aren't time. When people measure real heaps, the winner changes with the task. <bookmark "
+            "mark='c'/> So use the theory to see how a method grows, and the clock to choose."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

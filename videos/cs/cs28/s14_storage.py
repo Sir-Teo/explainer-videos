@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono, words)
 
@@ -15,9 +18,26 @@ def disk(name, data, color, w=1.25):
 class Storage(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.raid()
         self.cloud()
         self.fountain()
+
+    def way_in(self):
+        with self.voiceover(
+            "All your photos are on one disk, and disks die. You could keep three copies, and pay for three "
+            "disks. <bookmark mark='a'/> Or try this. Write down two numbers, and put their sum on a third card. "
+            "<bookmark mark='b'/> Lose any one of the cards, and the other two tell you what it said. <bookmark "
+            "mark='c'/> One spare card looks after two. How far could you push that, in a building where disks "
+            "die every day?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("photo > disc"), r"every photo on one disk"),
+                B.Panel(B.row(pix.cells(("7",),color="#5AC8FA",side=1.5,size=80),B.say_(r"+","#9CA3AF",90),pix.cells(("5",),color="#5AC8FA",side=1.5,size=80),B.say_(r"=","#9CA3AF",90),pix.cells(("12",),color="#4ADE80",side=1.5,size=80),buff=0.4), r"two numbers and their sum"),
+                B.Panel(B.row(pix.cells(("7",),color="#5AC8FA",side=1.5,size=80),B.say_(r"+","#9CA3AF",90),pix.cells(("?",),color="#FF7A7A",side=1.5,size=80),B.say_(r"=","#9CA3AF",90),pix.cells(("12",),color="#4ADE80",side=1.5,size=80),buff=0.4), r"lose any one of them"),
+                B.Panel(picture("data_hall"), r"disks die here every day"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Codes for storage", r"How do data centres survive losing whole machines?", lit=(1988, 2012), extra=((1988, r"RAID"), (2002, r"LT codes"), (2012, r"Azure LRC")), part=PART, said="Chapter thirteen. Codes for storage.")
@@ -91,14 +111,14 @@ class Storage(WatchScene):
                   font_size=22, color=GREY_A),
         ).arrange(DOWN, buff=0.25).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "At data-centre scale, machines fail every day. <bookmark mark='a'/> The simple defence is three "
-            "copies of everything, which triples the disks. <bookmark mark='b'/> A Reed-Solomon code that splits "
-            "each block into ten pieces and adds four checks survives any four losses using only one point four "
-            "times the space. Facebook's f4 warm storage and Hadoop's file system use exactly this. <bookmark "
-            "mark='c'/> The price is repair: rebuilding one lost piece means reading ten others over the network. "
-            "<bookmark mark='d'/> Microsoft's Azure storage adds a little more parity, one per local group of six, "
-            "so the common single repair reads only six pieces. <bookmark mark='e'/> How little you must read to "
-            "repair, for a given amount of storage, became a research field of its own."
+            
+            "In a big data centre, something breaks every day. <bookmark mark='a'/> The simple defence is three "
+            "copies of everything. <bookmark mark='b'/> A Reed-Solomon code is much cheaper. Cut the data into "
+            "ten pieces and add four check pieces. Any four can die, and you've stored only one point four times "
+            "as much. Facebook has kept older photos like this. <bookmark mark='c'/> But when one piece is lost, "
+            "you have to read ten others to rebuild it. <bookmark mark='d'/> Microsoft adds a little extra check "
+            "for each small group. So the usual repair, a single lost piece, reads only six. <bookmark mark='e'/> "
+            "How little can you get away with reading? That's a whole field of research now."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             for i, mk in enumerate("abc"):
@@ -136,15 +156,15 @@ class Storage(WatchScene):
                   r"links", font_size=22, color=LAM),
         ).arrange(DOWN, buff=0.25).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "One more storage and broadcast trick. <bookmark mark='a'/> Michael Luby's LT codes, from 2002, make "
-            "each output block the exclusive or of a random handful of source blocks. <bookmark mark='b'/> The "
-            "sender can produce outputs forever, like a fountain, and a receiver just collects enough of them, "
-            "from any source, in any order, whichever ones arrive. <bookmark mark='c'/> Decoding peels: any output "
-            "with a single unknown source reveals it, which is substituted everywhere, and the process repeats. "
-            "<bookmark mark='d'/> With Luby's robust soliton distribution of degrees, we needed about thirty percent "
-            "extra blocks for a hundred source blocks, eighteen percent for a thousand, and nine percent for ten "
-            "thousand. <bookmark mark='e'/> Amin Shokrollahi's Raptor codes add a precode and bring the overhead to a "
-            "few percent; they carry broadcast video and multimedia in mobile networks."
+            
+            "What if a million people are all listening, and each one misses something different? <bookmark "
+            "mark='a'/> Michael Luby's answer, from 2002, is to send mixtures. Each packet is the exclusive-or of "
+            "a random handful of pieces. <bookmark mark='b'/> The sender never stops, like a fountain. You hold "
+            "out your cup until it's full, and it doesn't matter which drops you catch. <bookmark mark='c'/> To "
+            "unmix them, find a packet with only one unknown piece. Now you know that piece, so take it out of "
+            "all the others, and look again. <bookmark mark='d'/> We needed about thirty per cent extra for a "
+            "hundred pieces, and only nine per cent for ten thousand. <bookmark mark='e'/> A later version, "
+            "Raptor codes, needs just a few per cent. It's used to broadcast to mobile phones."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, ln in zip("abcde", lines):

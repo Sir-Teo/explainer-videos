@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load, mono)
 
@@ -13,9 +14,26 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class DiscreteLogs(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bsgs()
         self.pohlig()
         self.index()
+
+    def way_in(self):
+        with self.voiceover(
+            "A friend is lost somewhere on a straight trail, ten thousand steps long. You could walk all of it. "
+            "Or you could be clever. <bookmark mark='a'/> Put a hundred people at the start, one step apart. "
+            "<bookmark mark='b'/> Then ask your friend to come back towards them in strides of a hundred steps. "
+            "Nobody can stride over a line of people that long. <bookmark mark='c'/> So within a hundred strides, "
+            "they bump into someone. Two hundred moves, and not ten thousand."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(picture("person").scale_to_fit_height(1.9),B.arrow(6.0),B.say_("?","#FFD166",150),buff=0.5), r"ten thousand steps long"),
+                B.Panel(B.people(12,"#5AC8FA",h=1.3,cols=12), r"a hundred people in a line"),
+                B.Panel(B.row(B.people(4,"#5AC8FA",h=1.2,cols=4),B.VGroup(*[B.arrow(1.5).rotate(PI) for _ in range(3)]).arrange(B.RIGHT,buff=0.2),picture("person").scale_to_fit_height(1.6),buff=0.4), r"strides of a hundred"),
+                B.Panel(B.say_(r"$100 + 100$","#4ADE80",150), r"not ten thousand"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Discrete logarithms", r"How hard is it to undo $g^x$?", lit=(1971, 1978, 2015), extra=((1971, r"Shanks: \ baby-step giant-step"), (1978, r"Pohlig--Hellman; \ rho"),
@@ -59,14 +77,15 @@ class DiscreteLogs(WatchScene):
         note = label(r"$m = \lceil\sqrt{n}\rceil$: \ about $2\sqrt{n}$ work and $\sqrt{n}$ memory: \ every 2 bits of $p$ "
                      r"double the time", font_size=21, color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Chapter three left a question: how fast can g to the x be undone? Trying every x takes p steps. Daniel "
-            "Shanks found a square root in 1971. <bookmark mark='a'/> Write the unknown x as i times m plus j, with m "
-            "about the square root of p. First take baby steps: store g to the j for every j below m. <bookmark "
-            "mark='b'/> Then take giant steps from the target: h, h divided by g to the m, by g to the two m, and so "
-            "on, looking each one up in the table. <bookmark mark='c'/> When one matches, x is read off. About two "
-            "square roots of p operations, and a square root's worth of memory. <bookmark mark='d'/> Our runs: each "
-            "four more bits of p multiply the time by about five, close to the four a square root predicts. Pollard's rho does the same "
-            "with almost no memory."
+            
+            
+            "That's really how you count the jumps. Daniel Shanks found it in 1971. <bookmark mark='a'/> The line "
+            "of people are the baby steps: write down where the first few jumps take you, up to about the square "
+            "root of p. <bookmark mark='b'/> The strides are the giant steps. Start from the place you were given "
+            "and jump back a whole line at a time. After every stride, look in your list. <bookmark mark='c'/> "
+            "When you find it, you know how many strides you took and who you bumped into, and that's the answer. "
+            "<bookmark mark='d'/> In our runs, every four extra bits made it about five times slower, which is "
+            "close to what a square root predicts. Pollard's rho can do it with almost no memory."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -84,14 +103,14 @@ class DiscreteLogs(WatchScene):
         d = load("dlog")
         fac = r" \cdot ".join(sorted(d["smooth_factors"], key=int))
         with self.voiceover(
-            "The square root is of the group's order, and the order's structure matters. <bookmark mark='a'/> Stephen "
-            "Pohlig and Martin Hellman showed in 1978 that a discrete logarithm splits into one smaller logarithm for "
-            "each prime factor of p minus one, glued back together by the Chinese remainder theorem. <bookmark "
-            "mark='b'/> Here is an eighty-four-bit prime whose p minus one is a product of small primes. <bookmark "
-            "mark='c'/> The largest is a hundred and nine, so every piece is tiny, and the whole logarithm takes under "
-            "a millisecond. <bookmark mark='d'/> A safe prime is twice a prime plus one. Then p minus one has a huge "
-            "prime factor, and nothing beats the full square root. <bookmark mark='e'/> So Diffie-Hellman groups are "
-            "built from safe primes, or work in a subgroup of large prime order."
+            
+            "But watch out which prime you choose. <bookmark mark='a'/> In 1978 Stephen Pohlig and Martin Hellman "
+            "showed this: if p minus one breaks into small factors, the big puzzle breaks into small puzzles too, "
+            "one for each. <bookmark mark='b'/> Here's a prime of eighty-four bits. Take away one, and it's "
+            "nothing but small primes. <bookmark mark='c'/> The biggest is a hundred and nine, so every piece is "
+            "tiny, and the whole thing takes less than a millisecond. <bookmark mark='d'/> So choose a prime "
+            "that's one more than twice another prime. Then one of the factors is enormous. <bookmark mark='e'/> "
+            "That's how real systems do it, or they work in a part of the ring whose size is a large prime."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(pix.math(r"\sqrt{q}", HEAD, 200), label(r"of what?", font_size=80, color=GREY_A), buff=0.9), r"the group's structure matters", HEAD),
@@ -108,19 +127,18 @@ class DiscreteLogs(WatchScene):
             f = [ParametricFunction(lambda t, s=s: np.array([t, s * np.sqrt(max(t ** 3 - 2 * t + 2, 0)), 0]), t_range=[-1.7692, 1.9, 0.01], stroke_width=8, color=LAM) for s in (1, -1)]
             return VGroup(*f, *[Dot([x, s * np.sqrt(x ** 3 - 2 * x + 2), 0], radius=0.13, color=HEAD) for x, s in ((-1.2, 1), (0.4, 1), (1.5, -1))]).scale_to_fit_height(3.4)
         with self.voiceover(
-            "For the numbers modulo p there is something better than square roots, because numbers can be factored. "
-            "<bookmark mark='a'/> If some power of g happens to factor into small primes, its exponent is a linear "
-            "combination of the logarithms of those primes. <bookmark mark='b'/> Collect enough such smooth powers and "
-            "solve the linear system, and you know the logarithm of every small prime. <bookmark mark='c'/> Then "
-            "multiply the target by random powers of g until the product is smooth, and its logarithm falls out. Ours "
-            "works on a thirty-bit prime in a tenth of a second. <bookmark mark='d'/> Index calculus is "
-            "sub-exponential, like the sieves, which is why Diffie-Hellman over integers needs primes of two thousand "
-            "bits. <bookmark mark='e'/> Worse, the expensive first stage depends only on the prime, not on the "
-            "exchange. <bookmark mark='f'/> In 2015 the Logjam researchers showed that servers still accepting old "
-            "five-hundred-and-twelve-bit export groups could be broken in minutes after one precomputation, and that a "
-            "handful of shared thousand-bit primes were within reach of a national agency. <bookmark mark='g'/> "
-            "Elliptic curve points cannot be factored into small pieces. There, only the generic square-root attacks "
-            "are known."
+            
+            "For ordinary numbers there's a better trick, because numbers come apart. <bookmark mark='a'/> Some "
+            "jumps land on a number made only of small primes, like sixty. That tells you something about the "
+            "jumps for two, three and five. <bookmark mark='b'/> Collect enough of those, and you know the jumps "
+            "for every small prime. <bookmark mark='c'/> Then shake your target until it comes apart as well, and "
+            "you can read off the answer. Ours does a prime of thirty bits in a tenth of a second. <bookmark "
+            "mark='d'/> That's why these systems need primes of two thousand bits. <bookmark mark='e'/> And the "
+            "slow part depends only on the prime. Do it once, and every conversation that uses that prime is "
+            "cheap to break. <bookmark mark='f'/> In 2015 a team showed what that means. Old keys of five hundred "
+            "and twelve bits, still in use, fell within minutes. And a big spy agency could afford a few of the "
+            "thousand-bit primes that everyone shares. <bookmark mark='g'/> Points on a curve don't come apart. "
+            "That's why we go there next."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.row(pix.math("60", DATA, 150), label("=", font_size=120), pix.math(r"2^2 \cdot 3 \cdot 5", YES, 150), buff=0.6), r"numbers can be factored: use it", HEAD),

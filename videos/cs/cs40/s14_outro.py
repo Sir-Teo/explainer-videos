@@ -53,14 +53,14 @@ class Outro(WatchScene):
         card = payoff_card([
             (r"version control, \ builds and dependency graphs", [41]),
             (r"interfaces between services; \ one team per service", [43]),
-            (r"continuous delivery, \ deployment and its metrics", [44]),
+            (r"continuous delivery, \ deployment and its metrics", [41]),
             (r"incidents, \ post-mortems and blameless review", [50]),
             (r"static analysis, \ types and proofs of programs", [54]),
         ], font_size=23)
         with self.voiceover(
             "Where this comes back. Part 41 builds version control and build systems, which are this part's "
-            "dependency graphs made into machines. Part 43 designs the interfaces between services and the teams "
-            "behind them. Part 44 delivers software continuously and measures it. Part 50 handles incidents, and "
+            "dependency graphs made into machines, and delivers software continuously. Part 43 designs the interfaces between services and the teams "
+            "behind them. Part 50 handles incidents, and "
             "Part 54 replaces tests with proofs where proofs are affordable."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],

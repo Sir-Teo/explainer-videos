@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -7,9 +9,25 @@ from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Online(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ski()
         self.paging()
         self.lower()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're at the bus stop, and the bus is late. You could walk home, and that takes half an hour. "
+            "<bookmark mark='a'/> If you set off, the bus may come round the corner a minute later. <bookmark "
+            "mark='b'/> If you wait, it may never come. <bookmark mark='c'/> You don't know, and you can't know. "
+            "Is there still a rule you won't regret too badly?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clock + bus"), r"the bus is late"),
+                B.Panel(picture("bus > p1"), r"set off, and here it comes"),
+                B.Panel(picture("p1 > hourglass"), r"wait, and it never does"),
+                B.Panel(picture("coin > ?"), r"is there a rule for this?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Online: \ deciding without the future", r"How well can you do if you can't see "
@@ -56,16 +74,16 @@ class Online(WatchScene):
             side.to_edge(RIGHT, buff=0.35)
         with self.voiceover(
             (
-            "Online decisions arrive before their future is known. <bookmark mark='a'/> Rent skis for one per "
-            'day or buy for ten. The discrete convention charges rental only on days before purchase. <bookmark '
-            "mark='b'/> Compare cost with the clairvoyant optimum, the smaller of season length and ten. For "
-            "randomized rules the season must be fixed independently of the random buy day. <bookmark mark='c'/> "
-            "Rent nine days, then buy: the worst ratio is nineteen over ten. <bookmark mark='d'/> A "
-            'deterministic lower-bound adversary ends the season on the purchase day. This gives the required '
-            "ratio even for a rule that buys early. <bookmark mark='e'/> For our buy-day distribution the exact "
-            'discrete ratio is one over one minus nine tenths to the tenth power, about one point five three '
-            'five. The familiar e over e minus one is the continuous or large-buy-price limit, about one point '
-            'five eight two. The sampled curve estimates the separately calculated exact expectation.'
+            
+            "The bus stop has a famous twin. You go skiing, and don't know how often. <bookmark mark='a'/> "
+            "Renting skis costs one a day. Buying them costs ten. <bookmark mark='b'/> We compare you with "
+            "somebody who knows the future. They pay one per day, or ten, whichever is less. And the season "
+            "doesn't change to spite you. <bookmark mark='c'/> Here's a rule: rent for nine days, and then buy. "
+            "At worst you pay nineteen where ten would have done. <bookmark mark='d'/> Can a fixed rule do "
+            "better? No. Whenever you buy, the season can end that very day. <bookmark mark='e'/> But if you pick "
+            "the day at random, in just the right way, the worst case drops to about one point five three five "
+            "times, on average. And if skis cost very much more than a day's rent, it's e over e minus one, about "
+            "one point five eight two."
         )
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl))
@@ -103,16 +121,17 @@ class Online(WatchScene):
         ).arrange(DOWN, buff=0.24).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
             (
-            "We replay only the Job's data accesses, excluding instruction fetches. <bookmark mark='a'/> Its one "
-            'hundred fifty-five thousand two hundred sixty-six accesses map to ninety-two distinct '
-            'sixty-four-byte lines. The model is an initially empty fully associative cache with unit miss cost, '
-            "not a hardware latency simulation. <bookmark mark='b'/> Belady evicts the page whose next use lies "
-            'furthest ahead; offline next-use preprocessing is separate from online policy work. An independent '
-            "full-trace simulator checks every displayed result. <bookmark mark='c'/> The table shows finite "
-            'outcomes for these capacities and seeds, including least recently used, first in first out and '
-            "random policies. <bookmark mark='d'/> Marking clears marks at a new phase and evicts a random "
-            'unmarked resident. Its two-H-k expected competitive theorem assumes an oblivious request sequence '
-            'and allows an additive initial term. These particular random outcomes establish no universal winner.'
+            
+            
+            "A computer's cache faces this all day. It's small. When something new has to go in, what do you "
+            "throw out? <bookmark mark='a'/> Here are the hundred and fifty-five thousand two hundred and "
+            "sixty-six times our Job touched its data. They fall on just ninety-two blocks of memory. <bookmark "
+            "mark='b'/> If you knew the future, it would be easy. Throw out what you won't need for the longest "
+            "time. That's László Bélády's rule, from 1966. <bookmark mark='c'/> Real caches don't know the "
+            "future. So they throw out whatever was used longest ago, or came in first, or something at random. "
+            "The table shows how each did, for several sizes. <bookmark mark='d'/> And there's one called "
+            "marking. It protects what you've used lately, and throws out one of the others at random. On "
+            "average, it's never far behind the one who knows the future. That doesn't make it the winner here."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
@@ -150,15 +169,15 @@ class Online(WatchScene):
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "A cyclic trace exposes one weakness of least recently used. <bookmark mark='a'/> Cycle over five "
-            "pages with capacity four: every request misses under LRU. <bookmark mark='b'/> Offline OPT misses "
-            'roughly once per four requests after its initial fills; the exact finite counts appear here. '
-            "<bookmark mark='c'/> This fixed cycle alone does not defeat every deterministic policy. The general "
-            "lower bound uses an adaptive request to a page absent from that policy's cache. LRU and FIFO are "
-            "k-competitive with the usual additive constant. Randomized marking's expected two-H-k upper bound "
-            "concerns oblivious sequences, not that adaptive adversary. <bookmark mark='d'/> Locality, capacity, "
-            'associativity and replacement cost determine which model helps explain a real cache. This unit-cost '
-            'trace study isolates only one part of that behavior.'
+            
+            "Here's how to fool a cache. <bookmark mark='a'/> It has room for four pages. Ask for five of them, "
+            "round and round. The one used longest ago is always the one you need next. So it's gone, every "
+            "single time. <bookmark mark='b'/> Somebody who knows the future misses only about once in four. The "
+            "exact numbers are here. <bookmark mark='c'/> You can do this to any fixed rule: just ask for the "
+            "page it has thrown away. So with room for k pages, no fixed rule can promise to be better than k "
+            "times as bad. Two common ones keep that promise. With random choices you can promise much more, as "
+            "long as nobody is watching your dice. <bookmark mark='d'/> Real programs are kinder than this. They "
+            "tend to come back to the same things."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells))

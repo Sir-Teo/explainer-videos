@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace)
 
@@ -11,11 +12,28 @@ from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, g
 class Storage(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.packs()
         self.sizes()
         self.window()
         self.monorepo()
         self.patches()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your grandmother's soup recipe has changed forty times, and you'd like to keep every version. "
+            "<bookmark mark='a'/> You could copy it all out each time. That fills a notebook. <bookmark "
+            "mark='b'/> Or you could write: same as last time, but with two onions. <bookmark mark='c'/> But to "
+            "read version forty, must you now start at version one and follow every note? Git has to strike that "
+            "balance for millions of files."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(D.book(2.4), r"forty versions of one soup"),
+                B.Panel(picture("two_docs*6"), r"copy it all out, every time"),
+                B.Panel(B.row(B.say_(r'$+1$ onion', '#4CD98A', 150), buff=0), r"or write only the change"),
+                B.Panel(B.row(pix.graph({k: (1.5 * k, 0) for k in range(5)}, [(k + 1, k) for k in range(4)], directed=True, names={k: '' for k in range(5)}), B.say_(r'?', '#FFD166', 150), buff=0.7), r"then how do you read the last?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Storing history", r"How can every version of everything fit?", lit=(2005, 2016), extra=((2005, r"packfiles"), (2016, r"Potvin and Levenberg: \ Google's monorepo")), part=PART, said="Chapter three. Storing history.")
@@ -154,14 +172,14 @@ class Storage(WatchScene):
 
     def window(self):
         with self.voiceover(
-            "Which object should each delta be taken against? <bookmark mark='a'/> Any object could serve as the "
-            "base for any other, so the best packing is a search problem, and git uses a heuristic. "
-            "<bookmark mark='b'/> It sorts objects by type, by a hash of the end of their path, so that versions of "
-            "the same file sit together, and by size, largest first; then tries each object against the ten before "
-            "it, its window, and keeps the smallest delta. <bookmark mark='c'/> Chains have a bounded depth, fifty "
-            "by default, so that reading any object applies at most fifty deltas: deeper chains are smaller on disk "
-            "and slower to read. <bookmark mark='d'/> The same packs travel over the network. A fetch sends only "
-            "the objects the other side lacks, found by the walk of the merging chapter."
+            
+            "Same as last time, but: which last time? <bookmark mark='a'/> Any object could be described as a "
+            "change from any other, so finding the best choice is a huge search. Git takes a shortcut. <bookmark "
+            "mark='b'/> It sorts the objects so that versions of the same file sit together, largest first. Then "
+            "it compares each one with the ten before it, and keeps the smallest change. <bookmark mark='c'/> And "
+            "it never lets the chain grow longer than fifty by default, so reading any object means following at "
+            "most fifty changes. Longer chains would save space, and be slower to read. <bookmark mark='d'/> The "
+            "same packs travel over the network. When you fetch, git sends only the objects you don't have."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.box(r"version 7", DATA, 48), label("=", font_size=90), pix.box(r"version ?", HEAD, 48), label("+", font_size=90), pix.box(r"delta", YES, 48), buff=0.4), r"a delta against which object?", HEAD),

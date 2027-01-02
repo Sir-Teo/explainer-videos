@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -156,10 +158,27 @@ def tree_mobs(nodes, pos):
 class Bvh(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.brute()
         self.boxes()
         self.traversal()
         self.sah()
+
+    def way_in(self):
+        with self.voiceover(
+            "A letter is posted in Brazil, for a small flat in Oslo. <bookmark mark='a'/> Nobody checks that "
+            "address against every door on Earth. <bookmark mark='b'/> First they look at the country, then the "
+            "town, the street, and the door. <bookmark mark='c'/> Four easy questions, and nearly every door on "
+            "Earth was never looked at. A ray of light is looking for its triangle. Could it ask questions like "
+            "that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope > world"), r"one flat, somewhere on Earth"),
+                B.Panel(B.crossed(B.many(lambda k: B.door(1.2), 15, 5)), r"nobody tries every door"),
+                B.Panel(picture("world > pin > house"), r"country, town, street, door"),
+                B.Panel(picture("sun > ?"), r"can a ray ask like that?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Acceleration structures", r"Must every ray test every triangle?", lit=(1980, 1986, 1990), extra=((1980, r"Rubin and Whitted: \ boxes in boxes"),
@@ -269,14 +288,14 @@ class Bvh(WatchScene):
                           font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tlab, DOWN, buff=0.4).set_x(3.6)
         with self.voiceover(
-            "Here is the idea built on our forty triangles. <bookmark mark='a'/> Put one box around everything: the "
-            "root. <bookmark mark='b'/> Sort the triangles along the box's wider side and split them at the median, "
-            "boxing each half. <bookmark mark='c'/> Repeat inside each half, <bookmark mark='d'/> and again, until a "
-            "box holds at most three triangles. Each box is a node of a binary tree, the leaves hold the triangles. "
-            "<bookmark mark='e'/> The boxes of two children may overlap. A bounding volume hierarchy divides the "
-            "objects, not space, so every triangle lives in exactly one leaf, and a box can be refitted cheaply when "
-            "its triangles move. <bookmark mark='f'/> Halving at every level, the depth grows like the logarithm of "
-            "the number of triangles."
+            
+            "Here's the idea on our forty triangles. <bookmark mark='a'/> Put one box round everything. That's "
+            "the root. <bookmark mark='b'/> Sort the triangles along its wider side, split them in the middle, "
+            "and box each half. <bookmark mark='c'/> Do the same inside each half, <bookmark mark='d'/> and "
+            "again, until no box holds more than three. The boxes make a tree, with the triangles in its leaves. "
+            "<bookmark mark='e'/> Two boxes may overlap, because we're dividing up the things, not the space. So "
+            "every triangle lives in exactly one leaf, and when things move, a box is easy to adjust. <bookmark "
+            "mark='f'/> Each level halves the work, so even a huge scene needs only a few levels."
         ) as vo:
             self.play(FadeIn(head), FadeIn(fr), FadeIn(tm), FadeIn(ill))
             vo.wait_until("a")
@@ -433,16 +452,16 @@ class Bvh(WatchScene):
         VGroup(*[VGroup(r, wy) for r, wy in zip(rows, whys)]).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(
             [3.6, 0.5, 0])
         with self.voiceover(
-            "The median split ignores where the triangles are. Here, nine are bunched at the left and three spread "
-            "to the right. Where should the box be cut? <bookmark mark='a'/> Price a split by its expected cost: "
-            "one box test, plus each child's triangles, weighted by the chance that a ray entering the parent "
-            "enters that child. <bookmark mark='b'/> For random rays that chance is the child's surface area over "
-            "the parent's, a classical result of integral geometry. <bookmark mark='c'/> With both unit costs one, "
-            "as in our builder, this is the surface area heuristic of MacDonald and Booth, 1990. "
-            "<bookmark mark='d'/> Sweep a candidate plane across, as Part 22 swept lines, and evaluate the cost at "
-            "each position. <bookmark mark='e'/> The median cuts through the cluster and leaves a wide box of six. "
-            "The cheapest plane puts the whole cluster in one compact box, the three stragglers in another. "
-            "<bookmark mark='f'/> And if no split beats testing every triangle, make a leaf."
+            
+            "Splitting in the middle ignores where the triangles are. Here nine are bunched on the left, and "
+            "three are scattered on the right. Where would you cut? <bookmark mark='a'/> Put a price on each cut: "
+            "one box test, plus the triangles in each half, weighted by the chance that a ray goes in there. "
+            "<bookmark mark='b'/> For random rays that chance is simply the half's surface area, over the whole "
+            "box's. <bookmark mark='c'/> It's called the surface area heuristic, and it dates from 1990. Here "
+            "both tests cost one. <bookmark mark='d'/> Slide the cut across, and work out the price at each "
+            "place. <bookmark mark='e'/> The middle slices through the bunch, and leaves a wide box of six. The "
+            "cheapest cut puts the bunch in one small box, and the three stragglers in another. <bookmark "
+            "mark='f'/> And if no cut beats testing everything, stop."
         ) as vo:
             self.play(FadeIn(head), Create(parent), FadeIn(tm), Create(ax), FadeIn(ill))
             vo.wait_until("a")

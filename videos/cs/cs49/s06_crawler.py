@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, module_box,
                                    mono, tag_box)
@@ -12,10 +14,26 @@ def _path(points):
 class Crawler(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.napkin()
         self.design()
         self.frontier()
         self.dedup()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a thousand questions for one person at an information desk. Ask them all at once, and "
+            "you'll be shown the door. <bookmark mark='a'/> One question, then a pause, is polite. It also takes "
+            "all day. <bookmark mark='b'/> Unless there are hundreds of desks. Ask one here, walk on, ask one "
+            "there, and come back later. <bookmark mark='c'/> That's quick and polite at once."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("speech*9 > p1"), r"a thousand questions at once"),
+                B.Panel(picture("speech > hourglass"), r"one, then wait"),
+                B.Panel(B.row(B.pic('speech', 1.9), B.arrow(), B.people(12, cols=6, h=1.0), buff=0.7), r"or visit many desks"),
+                B.Panel(picture("repeat > heart"), r"quick and polite"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"A web crawler", r"How do you fetch a billion pages, \ politely, \ once each?", lit=(1999, 2007), extra=((1999, r"Heydon and Najork: \ Mercator"),
@@ -45,14 +63,14 @@ class Crawler(WatchScene):
         note_ = note(r"assumptions illustrative; \ the arithmetic is the crawler instrument's", font_size=16).to_edge(
             DOWN, buff=0.3)
         with self.voiceover(
-            "Requirements first. A search engine, like the one of Part 47, wants a billion pages fetched every month, "
-            "politely, and never the same page twice. <bookmark mark='a'/> A billion pages in thirty days is about "
-            "three hundred and eighty-six pages a second. <bookmark mark='b'/> If a fetch takes half a second, about "
-            "a hundred and ninety-three are in flight at once; at a hundred kilobytes a page, that is about a third "
-            "of a gigabit a second, and one machine could carry it. "
-            "<bookmark mark='c'/> What makes the crawler hard is manners. A polite crawler asks any one host for at "
-            "most one page a second, so to keep its rate it must be busy with at least three hundred and eighty-six "
-            "different hosts at once. And it must remember every URL it has seen: a billion of them."
+            
+            "A search engine wants a billion pages a month, politely, and never the same page twice. <bookmark "
+            "mark='a'/> That's about three hundred and eighty-six pages a second. <bookmark mark='b'/> If each "
+            "takes half a second, about a hundred and ninety-three are on their way at once. At a hundred "
+            "kilobytes a page, one machine could carry it. <bookmark mark='c'/> What makes it hard is manners. A "
+            "polite crawler asks any one site for at most one page a second, so it must keep at least three "
+            "hundred and eighty-six sites busy at once. And it must remember every address it has seen: a billion "
+            "of them."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.rule), FadeIn(VGroup(*tab.cells[0])), FadeIn(note_))
             vo.wait_until("a")
@@ -202,14 +220,15 @@ class Crawler(WatchScene):
         ill = note(r"times illustrative", font_size=16).next_to(heap_box, DOWN, buff=0.15)
         fetched = tag_box(r"fetch c.example/...", color=HEAD, size=14).next_to(heap_box, DOWN, buff=0.6)
         with self.voiceover(
-            "The frontier is the heart of a crawler, and Mercator's design of it is still the textbook one. "
-            "<bookmark mark='a'/> New URLs are first sorted by priority, by importance or how often a page changes, "
-            "into a few front queues. <bookmark mark='b'/> Behind them sit back queues, one for each host, "
-            "each holding only that host's URLs. <bookmark mark='c'/> A heap, the priority queue of Part 17, keyed "
-            "by the earliest time each host may be visited again, decides what is fetched next. Pop the host whose "
-            "time has come, fetch the URL at the head of its queue, and push the host back with a new time. "
-            "<bookmark mark='d'/> The new time is the politeness rule: here one request a second; a common heuristic "
-            "waits several times as long as the last fetch took, so a struggling server is asked less often."
+            
+            "The list of pages still to fetch is called the frontier, and it's the heart of a crawler. This "
+            "design comes from Mercator. <bookmark mark='a'/> New addresses go first into a few queues by "
+            "priority: how important a page is, or how often it changes. <bookmark mark='b'/> Behind those, every "
+            "site has a queue of its own. <bookmark mark='c'/> A heap remembers the earliest time each site may "
+            "be asked again. Take the site whose time has come, fetch the first page in its queue, and put the "
+            "site back with a new time. <bookmark mark='d'/> That new time is the politeness rule. Here it's one "
+            "request a second. Many crawlers wait several times as long as the last fetch took, so a struggling "
+            "server is asked less often."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -272,17 +291,18 @@ class Crawler(WatchScene):
                           r"differing, \ over 8 billion pages", 12.4, font_size=19, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).next_to(tab, DOWN, buff=0.3)
         with self.voiceover(
-            "And the crawler must not fetch a page twice. <bookmark mark='a'/> The seen set is a Bloom filter, from "
-            "Part 20: each URL sets a few bits, chosen by independent hashes. <bookmark mark='b'/> A new URL whose "
-            "bits are all set is reported as seen, sometimes wrongly: these three were set by two other URLs. "
-            "<bookmark mark='c'/> We measured our filter: two hundred thousand URLs at nine point six bits each and "
-            "seven hashes gave one point zero zero five percent false positives, against zero point nine nine seven "
-            "from the formula. <bookmark mark='d'/> For a billion URLs that is one point two gigabytes, in memory. A "
-            "false positive costs a page never fetched; there are no false negatives, so nothing is fetched twice. "
-            "<bookmark mark='e'/> Different URLs often serve the same text, so crawlers also fingerprint content. "
-            "With Moses Charikar's SimHash, similar pages get fingerprints a few bits apart, and Gurmeet Manku and "
-            "colleagues at Google reported in 2007 that sixty-four bits, at most three differing, worked across "
-            "eight billion pages."
+            
+            
+            "And the crawler mustn't fetch a page twice. <bookmark mark='a'/> A Bloom filter remembers what it "
+            "has seen. Each address sets a few bits, chosen by hashing. <bookmark mark='b'/> If all the bits of a "
+            "new address are already set, it's reported as seen, and sometimes that's wrong. These three were set "
+            "by two other addresses. <bookmark mark='c'/> We measured ours. Two hundred thousand addresses, at "
+            "nine point six bits each and seven hashes, gave one point zero zero five percent false alarms, "
+            "against zero point nine nine seven from the formula. <bookmark mark='d'/> For a billion addresses "
+            "that's one point two gigabytes. A false alarm costs one page never fetched, and nothing is ever "
+            "fetched twice. <bookmark mark='e'/> But different addresses often show the same text. A method "
+            "called SimHash gives similar pages fingerprints only a few bits apart, and in 2007 Google reported "
+            "that sixty-four bits, at most three differing, worked across eight billion pages."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bits), FadeIn(vals), FadeIn(ill))
             vo.wait_until("a")

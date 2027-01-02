@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, draw_graph,
                                    grid_table, load, mono, words)
@@ -12,9 +13,25 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class AllPairs(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.floyd()
         self.johnson()
         self.minplus()
+
+    def way_in(self):
+        with self.voiceover(
+            "In the front of a road atlas there's a table: every city down the side, every city along the top, "
+            "and a distance in each box. <bookmark mark='a'/> Somebody had to fill it in. <bookmark mark='b'/> "
+            "One trip at a time? <bookmark mark='c'/> If you know the way to Paris, and the way on from Paris, "
+            "some of the work is already done."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.table_(4.4, 2.9, 7, 7)), r"every city to every city"),
+                B.Panel(picture("quill > calculator"), r"somebody had to fill it in"),
+                B.Panel(picture("car*9"), r"one trip at a time?"),
+                B.Panel(B.row(B.pic('pin', 1.6), B.arrow(), B.say_(r'Paris', '#FFD166', 110), B.arrow(), B.pic('pin', 1.6), buff=0.5), r"trips share their roads"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"All pairs", r"Every distance, \ between every pair?", lit=(1962,), extra=((1962, r"Floyd; \ Warshall"), (1977, r"Johnson: \ reweighting")), part=PART, said="Chapter eight. All pairs.")
@@ -92,17 +109,16 @@ class AllPairs(WatchScene):
                                                                                buff=0.12) for v in pos])
         new_w = VGroup(*[mono(str(Wp[e]), 15, YES).move_to(g.weights[i]) for i, e in enumerate(W)])
         with self.voiceover(
-            "For a sparse graph without negative cycles, Johnson reweights before running Dijkstra. "
-            "<bookmark mark='a'/> Repeated binary-heap searches can exploit sparsity, while the initial "
-            "Bellman-Ford computation still has its own cost. <bookmark mark='b'/> Add a genuinely fresh "
-            "source, joined to every vertex by zero-weight edges, and compute its distances p. A negative"
-            " cycle aborts this construction. <bookmark mark='c'/> Reweight u-to-v by w plus p of u minus"
-            " p of v. <bookmark mark='d'/> The shortest-path triangle inequality makes every reweighted "
-            "edge nonnegative. <bookmark mark='e'/> Along a path, potentials telescope: every path with "
-            "the same endpoints changes by the same constant, preserving its shortest choices. <bookmark "
-            "mark='f'/> Our potential-generated test graph keeps its original negative edges. Every "
-            "finite distance and every unreachable pair agrees with Floyd-Warshall; no fallback changes "
-            "the input."
+            
+            "What if there are few roads, and some have negative lengths? <bookmark mark='a'/> You'd like to run "
+            "Dijkstra from every place, which is fast on such a map, but Dijkstra can't stand negative lengths. "
+            "<bookmark mark='b'/> Donald Johnson found a way round. Add one new place, with a free road to "
+            "everywhere, and use Bellman-Ford once. That gives every place a height. <bookmark mark='c'/> Then "
+            "change each road's length: add the height where it starts, and take away the height where it ends. "
+            "<bookmark mark='d'/> No road is negative any more. <bookmark mark='e'/> And no answer changes. On "
+            "any trip, the heights in the middle cancel, so all routes between the same two places shift by the "
+            "same amount. <bookmark mark='f'/> On our test graph, this agreed with Floyd-Warshall for every "
+            "single pair."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")
@@ -122,15 +138,15 @@ class AllPairs(WatchScene):
 
     def minplus(self):
         with self.voiceover(
-            "All-pairs distances also have an algebraic form. <bookmark mark='a'/> Define the i-j entry "
-            "of a product as the minimum over k of a i-k plus b k-j. <bookmark mark='b'/> This is the "
-            "min-plus product. <bookmark mark='c'/> With a zero diagonal, the k-th min-plus power "
-            "describes walks of at most k edges. Without negative cycles, V minus one edges suffice for "
-            "shortest paths, so repeated squaring reaches the answer. <bookmark mark='d'/> Fast ordinary "
-            "matrix multiplication does not automatically transfer: subtraction is not available in "
-            "min-plus arithmetic. <bookmark mark='e'/> The general weighted APSP conjecture rules out a "
-            "fixed polynomial improvement below cubic time in its stated model. Restricted weight ranges "
-            "and graph classes have different algorithms and are not ruled out by this broad slogan."
+            
+            "There's another way to see all this: as arithmetic with tables. <bookmark mark='a'/> To get from i "
+            "to j in two legs, try every stop k in the middle, add the two legs, and keep the smallest. <bookmark "
+            "mark='b'/> That's matrix multiplication, with adding in place of multiplying, and taking the minimum "
+            "in place of adding. <bookmark mark='c'/> Square the table, and it knows all trips of two roads. "
+            "Square it again, and it's four. A few more squarings give you every distance. <bookmark mark='d'/> "
+            "Ordinary matrix multiplication has famous shortcuts. They don't work here, because they need to "
+            "subtract, and you can't undo a minimum. <bookmark mark='e'/> Is there a method for any map that's "
+            "truly faster than V cubed? The conjecture says no."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(pix.graph({"a": (-1.3, 0.9), "b": (1.3, 0.9), "c": (0, -1.2)}, ["ab", "bc", "ac"], r=0.42), B.arrow(), pix.grid([[0, 1, 1], [1, 0, 1], [1, 1, 0]], on=YES, side=0.8), buff=0.9), r"every distance, as a matrix", HEAD),

@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, grid_table,
                                    load, mono, words)
@@ -8,9 +12,25 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Splay(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.steps()
         self.potential()
         self.sequences()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a pile of papers on your desk. When you've used one, you put it back on top. <bookmark "
+            "mark='a'/> The papers you need every day stay near the top. <bookmark mark='b'/> The ones you never "
+            "touch sink. Then one day you need the one at the bottom, and you dig for ages. <bookmark mark='c'/> "
+            "Over a whole year, is that pile any worse than a proper filing cabinet?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('hand', 2.2), B.arrow(), B.many(lambda k: pix.box(' ', w=3.0, h=0.35), 6, 1, 0.08), buff=0.6), r"used it? back on top"),
+                B.Panel(picture("calendar > two_docs"), r"daily papers stay near"),
+                B.Panel(picture("hourglass"), r"the bottom one takes ages"),
+                B.Panel(B.row(B.many(lambda k: pix.box(' ', w=3.0, h=0.35), 6, 1, 0.08), B.say_(r'vs'), D.folder(2.4), buff=0.7), r"over a year, which one wins?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Splay trees", r"Can a tree learn what you look up?", lit=(1985,), extra=((1985, r"Sleator and Tarjan"),), part=PART, said="Chapter eight. Splay trees.")
@@ -106,18 +126,18 @@ class Splay(WatchScene):
                   font_size=19, color=GREY_B),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.28)
         with self.voiceover(
-            "The proof uses actual work plus a change in potential. <bookmark mark='a'/> Give every node "
-            "a strictly positive weight. Subtree weight is s, rank is its logarithm, and potential is the"
-            " sum of those ranks. <bookmark mark='b'/> Revisit the five-node example with unit weights. "
-            "Before splaying, subtree sizes multiply to one hundred and twenty. Afterward they multiply "
-            "to forty. Four rotations therefore cost four minus log base two of three in amortized units,"
-            " about two point four. <bookmark mark='c'/> For a double rotation, the case analysis bounds "
-            "amortized cost by three times the accessed node's rank increase. A final single zig needs an"
-            " extra one. <bookmark mark='d'/> Telescoping gives the access lemma: at most three times the"
-            " initial root-to-node rank difference, plus one. With unit weights, arbitrary initial "
-            "potential adds an n log n term to the total bound. <bookmark mark='e'/> Weights belong to "
-            "the proof, so frequency-based positive weights yield static optimality with setup costs "
-            "included. Never assign weight zero and take its logarithm."
+            
+            "How can a tree that's sometimes slow be fast overall? The proof keeps a savings account. <bookmark "
+            "mark='a'/> Give every node a weight. A node's rank is the logarithm of all the weight at or below "
+            "it, and the savings are the ranks added up. <bookmark mark='b'/> In our five-node example, the "
+            "subtree sizes multiply to one hundred and twenty before, and to forty afterwards. So the savings "
+            "fell, and they paid for part of the four rotations. What's left to pay is about two point four. "
+            "<bookmark mark='c'/> Look at each kind of double step, and none costs more than three times the rank "
+            "that the node gains. A last single zig costs one extra. <bookmark mark='d'/> Add up the steps, and "
+            "everything in the middle cancels. An access costs at most three times the climb in rank to the root, "
+            "plus one. Even from a badly shaped start, m accesses to n keys take about m plus n, times log n. "
+            "<bookmark mark='e'/> The weights live only in the proof, so you can choose any that aren't zero. "
+            "Give the popular keys more, and the same argument shows that popular keys cost less."
         ) as vo:
             self.play(FadeIn(head), FadeIn(premise))
             vo.wait_until("a"); self.play(FadeIn(phi))
@@ -153,16 +173,13 @@ class Splay(WatchScene):
                   r"of \textit{every} BST algorithm? \ Open.", font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.18).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Here are four finite access workloads on the same two thousand keys. <bookmark mark='a'/> "
-            "Repeated sorted scans are inexpensive for the splay tree, consistent with the "
-            "sequential-access theorem. <bookmark mark='b'/> On this uniform random workload it does more"
-            " logical node work than AVL. That is a measured workload, not the worst possible sequence. "
-            "<bookmark mark='c'/> Skewed and hot-key workloads favor adaptation. The table's splay "
-            "counter counts node visits and rotations, whereas AVL counts visited nodes; neither is a "
-            "count of every Python predicate or a wall-clock benchmark. <bookmark mark='d'/> Dynamic "
-            "optimality asks for a constant comparison to the best offline binary-search-tree execution "
-            "on every sequence, with model and setup conventions. Selected 2026 progress appears in the "
-            "frontier chapter; it does not settle constant competitiveness."
+            
+            "Here are four ways of using the same two thousand keys. <bookmark mark='a'/> Go through them in "
+            "order, again and again, and the splay tree is very cheap. <bookmark mark='b'/> Pick keys at random, "
+            "and it does more work than an AVL tree. That's the price of adapting. <bookmark mark='c'/> But when "
+            "a few keys are popular, it pulls them to the top, and comes out ahead. These are counts of steps, "
+            "not times. <bookmark mark='d'/> Could it be nearly as good as any search tree at all, on every "
+            "sequence? That's the dynamic optimality question, and nobody knows."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

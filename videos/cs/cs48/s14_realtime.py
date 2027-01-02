@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.compute import load as load39
 from videos.cs.cs42.compute import load as load42
@@ -18,10 +20,26 @@ def arrow(a, b, color=GREY_B, buff=0.08, width=2.0):
 class Realtime(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.transports()
         self.connections()
         self.notifications()
         self.presence()
+
+    def way_in(self):
+        with self.voiceover(
+            "Are we there yet? <bookmark mark='a'/> Ten minutes later: are we there yet? Most of the answers are "
+            "no. <bookmark mark='b'/> And if you do arrive just after the question, nobody in the back knows for "
+            "ten minutes. <bookmark mark='c'/> It would be so much easier if the driver simply spoke up. But on "
+            "the web, servers were made to answer, never to speak first."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car > ?"), r"are we there yet?"),
+                B.Panel(picture("speech*9"), r"no, no, no, no"),
+                B.Panel(picture("house + hourglass"), r"there, and nobody knows"),
+                B.Panel(picture("server_rack > megaphone"), r"could the server speak first?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Real-time blocks", r"How does the server speak first?", lit=(2006, 2011), extra=((2006, r"``Comet'': \ long polling named"),
@@ -153,14 +171,18 @@ class Realtime(WatchScene):
                           color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([-3.2, -2.55, 0])
         with self.voiceover(
-            "Open connections are state. <bookmark mark='a'/> Connection servers each hold many thousands of sockets."
-            " To reach a user, look up their server in a registry, and forward the message there. <bookmark "
-            "mark='b'/> When a server dies, all its clients reconnect at once, to the others. <bookmark mark='c'/> "
-            "Part 43 measured that shape: a service down for ten seconds, with clients retrying every second, was "
-            "offered nine hundred and ninety requests a second against a capacity of a hundred, and recovered only at"
-            " second a hundred and nineteen. With exponential backoff and jitter, the peak was three hundred and "
-            "eighty-one, and recovery came at sixty-nine. <bookmark mark='d'/> So clients reconnect with jitter, and "
-            "servers are drained before they stop."
+            
+            
+            
+            "Open connections have to be remembered. <bookmark mark='a'/> Each connection server holds many "
+            "thousands of them. To reach a user, look up which server they're on, and send the message there. "
+            "<bookmark mark='b'/> When a server dies, all its clients come back at once, to the others. <bookmark "
+            "mark='c'/> We measured it, with a service down for ten seconds and clients that retry every second. "
+            "They sent nine hundred and ninety requests a second at something built for a hundred, and it "
+            "recovered only at second a hundred and nineteen. With backoff and jitter, waiting longer each time "
+            "by a random amount, the peak was three hundred and eighty-one, and it recovered at sixty-nine. "
+            "<bookmark mark='d'/> So clients come back at random moments, and a server empties itself before it "
+            "stops."
         ) as vo:
             self.play(FadeIn(head), FadeIn(reg), FadeIn(servers), Create(links))
             vo.wait_until("a")
@@ -216,14 +238,14 @@ class Realtime(WatchScene):
         nt = wrapped_label(r"delivery is at least once: \ the idempotency key \ (Part 43) \ lets the phone drop "
                            r"a repeat", 12.4, font_size=19, color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Notifications reach people who are not looking. <bookmark mark='a'/> An event enters a notification "
-            "service, which checks the user's preferences, applies chapter five's rate limits, and stamps an "
-            "idempotency key. A queue feeds a worker per channel: push, email, text. <bookmark mark='b'/> Push goes "
-            "through Apple's or Google's service, because a phone keeps one connection for all its apps. <bookmark "
-            "mark='c'/> Apps that poll on their own keep waking the radio. In Part 42's model, ten requests twenty "
-            "seconds apart cost about a hundred and thirty joules; the same ten together, sixteen and a half, nearly "
-            "eight times less. <bookmark mark='d'/> Delivery is at least once, so the idempotency key lets the phone "
-            "drop a repeat."
+            
+            "Notifications reach people who aren't looking. <bookmark mark='a'/> An event goes to a service that "
+            "checks what the user wants, limits how many, and stamps each with a one-time key. A queue feeds a "
+            "worker for each channel: push, email, text. <bookmark mark='b'/> Push goes through Apple's or "
+            "Google's service, because a phone keeps one connection for all its apps. <bookmark mark='c'/> Apps "
+            "that ask on their own keep waking the radio. In our model, ten requests twenty seconds apart cost "
+            "about a hundred and thirty joules. The same ten together cost sixteen and a half. <bookmark "
+            "mark='d'/> A message may arrive twice, and the key lets the phone drop the repeat."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ev))
             vo.wait_until("a")
@@ -285,13 +307,13 @@ class Realtime(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(store, DOWN, buff=0.35).align_to(rail, LEFT)
         foot = note(r"the heartbeat timeline and key are illustrative", font_size=16).to_edge(DOWN, buff=0.12)
         with self.voiceover(
-            "Presence, the green dot beside a name, is a failure detector. <bookmark mark='a'/> Each heartbeat renews"
-            " a key that otherwise expires; when the heartbeats stop, the key expires, and the user is offline. "
-            "<bookmark mark='b'/> The timeout is Part 39's trade-off. With heartbeats every tenth of a second, "
-            "delayed at random, a timeout that notices a crash in about a hundred milliseconds raises hundreds of "
-            "false alarms an hour; one that raises none takes three seconds. Phi accrual adapts to the delays it has "
-            "seen. <bookmark mark='c'/> And every change is news for every friend, a fan-out like Part 49's feeds, so"
-            " many apps fetch presence only for the people on screen."
+            
+            "The green dot beside a name is a failure detector. <bookmark mark='a'/> Each heartbeat renews a key "
+            "that otherwise runs out. When the heartbeats stop, so does the dot. <bookmark mark='b'/> And we've "
+            "met this trade-off. With heartbeats every tenth of a second, a timeout that notices in about a "
+            "hundred milliseconds raises hundreds of false alarms an hour. One that raises none takes three "
+            "seconds. A detector called phi accrual adapts to the delays it has seen. <bookmark mark='c'/> And "
+            "every change is news for every friend, so many apps fetch the dot only for the people on screen."
         ) as vo:
             self.play(FadeIn(head), Create(rail), FadeIn(foot))
             self.play(LaggedStart(*[FadeIn(b) for b in beats], lag_ratio=0.2), FadeIn(hl), run_time=1.5)

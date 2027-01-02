@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -12,10 +13,27 @@ from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Space(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tqbf()
         self.geography()
         self.games()
         self.logspace()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're playing noughts and crosses, and you say: I can't lose. What do you mean? <bookmark "
+            "mark='a'/> That you have a move, so that whatever I do, you have another move, and so on to the end. "
+            "<bookmark mark='b'/> To check, we could play out every possible game. That takes ages, but one small "
+            "board is enough, rubbed out and used again. <bookmark mark='c'/> So what can be done with little "
+            "room and plenty of time?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.over(*[pix.cells(tuple(r),color="#5AC8FA",side=0.75,size=44) for r in ("XO ","OX "," X")],buff=0) if 0 else pix.grid([[1,0,0],[0,1,0],[0,0,1]],on="#FFD166",side=0.9),D.person(2.6),buff=0.9), r"``I can't lose''"),
+                B.Panel(B.row(B.say_(r"my move","#4ADE80",64),B.arrow(),B.say_(r"any move","#FF7A7A",64),B.arrow(),B.say_(r"my move","#4ADE80",64),buff=0.5), r"an answer to everything"),
+                B.Panel(B.row(D.chalkboard(3.0),B.pic("repeat",2.0),buff=0.8), r"one board, used again"),
+                B.Panel(picture("chalkboard + hourglass"), r"little room, much time"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Space: \ games and alternation", r"What can you do with polynomial memory?", lit=(1973, 1988), extra=((1973, r"Stockmeyer--Meyer"), (1988, r"NL = coNL")), part=PART, said="Chapter ten. Space: games and alternation.")
@@ -44,14 +62,15 @@ class Space(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, RIGHT, buff=0.7).align_to(tab, UP)
         fit_right(notes)
         with self.voiceover(
-            "Polynomial space has its own complete problem. <bookmark mark='a'/> Take a formula with quantifiers in "
-            "front, alternating: there exists x one, for all x two, there exists x three, and so on. Is the whole "
-            "thing true? <bookmark mark='b'/> Evaluate it by recursion: try both values of the first variable, and "
-            "evaluate the rest for each. <bookmark mark='c'/> The recursion only needs one assignment and a stack, so "
-            "the space is polynomial. <bookmark mark='d'/> The time can be exponential, although on our random "
-            "formulas early answers prune most of the tree. <bookmark mark='e'/> Larry Stockmeyer and Albert Meyer "
-            "proved in 1973 that this problem is complete for polynomial space. <bookmark mark='f'/> Satisfiability "
-            "is the special case with only existential quantifiers."
+            
+            "Here's a formula with a game hidden in it. <bookmark mark='a'/> There's a value for x one, such that "
+            "for every value of x two, there's a value for x three, and so on. Is the whole thing true? <bookmark "
+            "mark='b'/> To find out, try both values of the first variable, and work out the rest for each. "
+            "<bookmark mark='c'/> You only have to remember one line of choices at a time, so it needs little "
+            "memory. <bookmark mark='d'/> It can take exponential time, though on our random formulas most of the "
+            "tree gets skipped. <bookmark mark='e'/> In 1973 Larry Stockmeyer and Albert Meyer proved that this "
+            "is the hardest kind of problem for polynomial memory. <bookmark mark='f'/> And if every variable "
+            "says there is, it's plain old SAT."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ex))
             vo.wait_until("b")
@@ -82,7 +101,14 @@ class Space(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         fit_right(notes)
         with self.voiceover(
-            "Quantifier alternation also describes games. <bookmark mark='a'/> Generalized geography moves a token along a directed edge to a vertex not visited before; a player unable to move loses. Here player one places the starting token, and player two moves next. <bookmark mark='b'/> The displayed winner and position count follow that initial-placer convention. A separate recursive set search checks the result. Our actual instrument memoizes positions and can use exponential storage. <bookmark mark='c'/> For the PSPACE membership proof, traverse possible plays depth first, keeping only the current path of at most the number of vertices. Generalized geography is PSPACE-complete under the standard rules. That theorem and the storage cost of our finite memoized implementation are distinct claims."
+            
+            "Here's a real game on a map. <bookmark mark='a'/> The players take turns to move one token along an "
+            "arrow, never to a place it has been. If you can't move, you lose. Player one puts the token down, "
+            "and player two moves first. <bookmark mark='b'/> Here's who wins, and how many positions we had to "
+            "look at. Our program remembers the positions it has seen, so it can use a lot of memory. <bookmark "
+            "mark='c'/> It doesn't have to. Play the games out one after another, and remember only the path "
+            "you're on. That's enough to put the game in polynomial space, and it's among the hardest problems "
+            "there."
         ) as vo:
             self.play(FadeIn(head), Create(edges), FadeIn(nodes))
             self.play(FadeIn(notes[0]))
@@ -112,7 +138,15 @@ class Space(WatchScene):
             label(r"one of the few natural problems we \textbf{know} to be hard", font_size=21, color=YES),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Generalized games require precise rules. <bookmark mark='a'/> Hex winner decision is PSPACE-complete. Results for Go depend on the ko and repetition rules, while suitable generalized chess and checkers rules yield EXPTIME-complete problems. These statements concern growing boards and formal move conventions. <bookmark mark='b'/> A polynomially bounded play length gives a depth-first polynomial-space upper bound when positions and legal moves are efficiently represented. Exponentially long play requires a separate configuration or game-graph analysis; length alone proves no completeness result. <bookmark mark='c'/> EXPTIME-complete problems are outside P by the time hierarchy. PSPACE versus P remains open. <bookmark mark='d'/> Offline Tetris concerns achieving a stated one-player objective with known pieces, rather than a two-player winner question. A fixed everyday board is a finite instance of a generalized family."
+            
+            "What about games people really play, on boards that can grow? <bookmark mark='a'/> Deciding who wins "
+            "at Hex needs polynomial memory, and it's as hard as anything there. For Go it depends on the exact "
+            "rules about repeating a position. Chess and draughts on growing boards can need exponential time. "
+            "<bookmark mark='b'/> It comes down to how long a game can last. If it's over in a polynomial number "
+            "of moves, you can search it with little memory. <bookmark mark='c'/> And here's something rare. The "
+            "exponential-time games are proved to be outside P. For the others, nobody knows. <bookmark "
+            "mark='d'/> Tetris was different, since there's only one player. And all of this is about boards that "
+            "grow, not the one on your table."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -134,15 +168,15 @@ class Space(WatchScene):
                 g.add(e, t)
             return g
         with self.voiceover(
-            "Space also matters at the bottom. <bookmark mark='a'/> Logarithmic space allows a read-only input and "
-            "a handful of counters and pointers. <bookmark mark='b'/> Its nondeterministic version, NL, has a "
-            "natural complete problem: is there a path from s to t in a directed graph? <bookmark mark='c'/> In 1987 "
-            "and 1988 Róbert Szelepcsényi and Neil Immerman independently proved a surprise: NL is closed under "
-            "complement. The trick is to count the reachable vertices, layer by layer, nondeterministically but "
-            "verifiably. So for space, unlike what we expect for time, guessing a no is as easy as guessing a yes. "
-            "<bookmark mark='d'/> In 2005 Omer Reingold showed that reachability in undirected graphs needs no "
-            "guessing at all. <bookmark mark='e'/> Whether logarithmic space equals polynomial time is as open as "
-            "P versus NP."
+            
+            "Now go to the other extreme, with hardly any memory. <bookmark mark='a'/> You can read the input as "
+            "often as you like, and remember a few counters. That class is called L. <bookmark mark='b'/> Add "
+            "guessing, and it's NL. Its typical question: can you get from s to t in a network of one-way "
+            "streets? <bookmark mark='c'/> Then, in the late nineteen-eighties, a surprise. Róbert Szelepcsényi "
+            "and Neil Immerman each showed that proving you can't get there is as easy as proving you can. The "
+            "trick is to count the places you can reach, layer by layer. <bookmark mark='d'/> In 2005 Omer "
+            "Reingold showed that with two-way streets you don't need to guess at all. <bookmark mark='e'/> Is L "
+            "the same as P? That's as open as P versus NP."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(nest((r"L", HEAD), (r"NL", DATA), (r"P", YES)), r"below P: hardly any memory", HEAD),

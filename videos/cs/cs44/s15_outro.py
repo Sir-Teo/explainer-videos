@@ -23,13 +23,13 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ People and Products", font_size=34).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Fitts's law, out of a noisy channel of corrected movements, and Hick's "
-            "law, out of the entropy of a choice. Predictions of task time from a few operators. Colour as "
-            "formulas, and this series' own palette checked for contrast and for colour-blind viewers. The number "
-            "of users a usability study needs, and why the famous five can be too few. The A/B test and its "
-            "sample size, the false winners that come from looking every day, a sequential test that is safe to "
-            "look at, and CUPED, which removes the variance a user's past already explains. One idea runs through "
-            "it: people can be measured, but measuring them well takes the same care as any other experiment."
+            
+            "What we built. Fitts's law, out of a hand that corrects itself, and Hick's law, out of the entropy "
+            "of a choice. Colour as formulas, with this series' own palette put to the test. The number of users "
+            "a study needs, and why five can be too few. The A/B test, the false winners that come from looking "
+            "every day, and a test that's safe to look at. And CUPED, which takes away what the past already "
+            "explains. One idea runs through it: you can measure people, if you take the care that any experiment "
+            "deserves."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -58,11 +58,11 @@ class Outro(WatchScene):
             (r"learning theory's view of generalization", [57]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Parts 45 and 50 run experiments on infrastructure itself, as canaries and "
-            "staged rollouts. Part 46 builds the pipelines that log every event these experiments analyse. Part 47 "
-            "ranks search results and measures whether the ranking helps. Part 51 draws glyphs and colour on the "
-            "GPU. And Part 57 asks the deeper version of this part's statistical questions: when does what we "
-            "measured on some people generalize to the rest?"
+            
+            "Where this comes back. Parts 45 and 50 experiment on the machines themselves, with canaries and "
+            "staged rollouts. Part 46 builds the pipelines that log all these events. Part 47 ranks search "
+            "results, and measures whether it helps. Part 51 draws letters and colour on the GPU. And Part 57 "
+            "asks the deeper question: when does what we saw in some people hold for everyone else?"
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -78,12 +78,12 @@ class Outro(WatchScene):
             (r"experiments", r"fix the sample size in advance, \ or use a sequential test; \ check the split"),
         ])
         with self.voiceover(
-            "In practice. Make frequent targets big and close, and use the screen's edges and corners. Respond "
-            "within a tenth of a second, show progress after a second, and let people do something else after "
-            "ten. Give text a contrast of at least four and a half to one, never use colour as the only signal, "
-            "and look at your design through a colour-blind simulation. Test with a few users, often, fixing what "
-            "they find between rounds. And fix an experiment's sample size before it starts, or use a sequential "
-            "test, and always check that the split is the one you asked for."
+            
+            "In practice. Make the things people use most big and close, and use the edges of the screen. Answer "
+            "within a tenth of a second, show progress after one, and after ten let people do something else. "
+            "Give text a contrast of at least four and a half to one, never rely on colour alone, and look at "
+            "your design as a colour-blind person sees it. Test with a few users, often. And fix the size of an "
+            "experiment before it starts, or use a sequential test, and always check the split."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)

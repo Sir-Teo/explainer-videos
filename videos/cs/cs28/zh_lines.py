@@ -22,6 +22,163 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Somebody finds a scratched disc with a thousand hours of music on it. You only want one song.":
+        "有人找到一张划伤的光盘，上面有一千小时的音乐。你只想听一首歌。<bookmark mark='a'/>非得先把整张盘修好吗？<bookmark mark='b'/>也许只要瞟两三个地方，答案就有了。<bookmark mark='c'/>听起来像作弊。可关于受损消息的一些最新想法，正是从这里来的。",
+    # ------------------------------------------------------------------ the opening
+    "All your photos are on one disk, and disks die. You could keep three copies, and pay for three disks.":
+        "你所有的照片都在一块硬盘上，而硬盘会坏。你可以存三份，花三块硬盘的钱。<bookmark mark='a'/>或者试试这样：写下两个数，把它们的和写在第三张卡片上。<bookmark mark='b'/>随便丢哪一张，另外两张都能告诉你上面写了什么。<bookmark mark='c'/>一张备用卡片照看两张。在一栋每天都有硬盘坏掉的楼里，这办法能用到什么程度？",
+    # ------------------------------------------------------------------ the opening
+    "You have a box of half-broken umbrellas. Take two of them. Move the good parts into one and the bad parts into the other.":
+        "你有一箱半坏的雨伞。拿两把，把好零件装到一把上，坏零件换到另一把上。<bookmark mark='a'/>现在一把更好，一把更坏。<bookmark mark='b'/>对整箱伞反复这样做，最后你会得到一些完好的伞，和一堆废铁。<bookmark mark='c'/>零件一个也没多，可你知道该信哪几把了。对有噪声的电话线，这办法管用吗？",
+    # ------------------------------------------------------------------ the opening
+    "Somebody has spilled tea on your crossword. You can't quite read a letter in the word across.":
+        "有人把茶洒在你的填字游戏上。横着的词里有个字母看不清。<bookmark mark='a'/>可是竖着的词告诉你，那是 R。这下横着的词通了，又定下两个字母。<bookmark mark='b'/>每个词都在帮它的邻居，一轮又一轮，直到整张格子都清楚了。<bookmark mark='c'/>一条受损的消息，能不能也这样把自己清理干净？",
+    # ------------------------------------------------------------------ the opening
+    "You go for a walk, and your phone draws your path. Some of the dots are in the river.":
+        "你出去散步，手机画下你的路线。有几个点落在河里。<bookmark mark='a'/>你当然没有游泳。你一直走在小路上，而小路只在某些地方相交。<bookmark mark='b'/>那么哪条路线和这些点最吻合？可能的路线有几百万条。<bookmark mark='c'/>难道要每一条都试？",
+    # ------------------------------------------------------------------ the opening
+    "Two people are trying to talk at a party. The louder the music, the more they have to repeat.":
+        "派对上，两个人想说话。音乐越响，他们重复得越多。<bookmark mark='a'/>要想真有把握，似乎得越说越慢，慢到几乎什么也没说。<bookmark mark='b'/>可是在1948年，有一个人证明并非如此。每一种噪声都有一个限速。只要不超过它，你想要多大的把握都行。<bookmark mark='c'/>这怎么可能？",
+    # ------------------------------------------------------------------ the opening
+    "You're typing in a long card number, and the page says it's wrong before you've even pressed pay. It hasn't asked your bank.":
+        "你正在输入一长串卡号，还没点付款，页面就说错了。它并没有去问银行。<bookmark mark='a'/>最后一位是由其他各位算出来的，而你输入的对不上。<bookmark mark='b'/>它说不出你错在哪一位，只说：再试一次。<bookmark mark='c'/>这样很便宜，而且往往就够了。怎样才能发现几乎每一个错误？",
+    # ------------------------------------------------------------------ the opening
+    "A band prints its poster with a QR code, and puts its logo right over the middle. Part of the code has simply gone.":
+        "一支乐队在海报上印了二维码，还把标志直接盖在正中间。码的一部分就这么没了。<bookmark mark='a'/>你拿手机一照，网页照样打开。谁也没告诉手机那里有个标志。<bookmark mark='b'/>用手遮住一半，它就不灵了。<bookmark mark='c'/>那么能遮掉多少？缺的那部分又是从哪里来的？",
+    # ------------------------------------------------------------------ the opening
+    "Somebody draws a straight line and reads you five points on it. Four of them lie in a row, and the fifth is somewhere else.":
+        "有人画了一条直线，把上面的五个点念给你听。四个点排成一行，第五个却在别处。<bookmark mark='a'/>你一眼就知道错的是哪个，也知道它本来该在哪里。<bookmark mark='b'/>两个点就能定下一条直线，另外三个是保险。<bookmark mark='c'/>那么，如果一条消息就是一条曲线呢？",
+    # ------------------------------------------------------------------ the opening
+    "On a clock, nine plus five is two. Adding works, and so does taking away.":
+        "在钟面上，九加五等于二。加法行得通，减法也行。<bookmark mark='a'/>现在试试除法。几乘以二等于一点钟？你转上一整天，也落不到一上。<bookmark mark='b'/>所以在这只钟上，没法做除法。<bookmark mark='c'/>换成七个小时的钟，就总能做。为什么是七？修复受损数据的人，又为什么在乎这个？",
+    # ------------------------------------------------------------------ the opening
+    "It's a hot day, and people are putting towels on a beach. Everybody wants some space around them.":
+        "天很热，大家在沙滩上铺毛巾。每个人都想在周围留点空地。<bookmark mark='a'/>要的空地越多，能铺的毛巾就越少。<bookmark mark='b'/>你可以量一量沙滩，然后说：再多也不会超过这么多条。<bookmark mark='c'/>可真实的人群总会留下空隙。那么怎么铺最好？对消息来说，人们已经找了七十年。",
+    # ------------------------------------------------------------------ the opening
+    "Think of a day of the week, and don't tell me. I'll find it with three questions, and you only say yes or no.":
+        "心里想一个星期几，别告诉我。我问三个问题就能猜中，你只说是或不是。<bookmark mark='a'/>三个回答有八种可能。七天够用，还剩一种，留给“我没选”。<bookmark mark='b'/>现在假设要找的不是星期几，而是七位里坏掉的那一位。<bookmark mark='c'/>你会问哪三个问题？",
+    # ------------------------------------------------------------------ the opening
+    "You get a message that says: I saw an elephent. One letter is wrong, and you don't even slow down, because no other word is close.":
+        "你收到一条消息：I saw an elephent。错了一个字母，你连停都没停，因为附近没有别的词。<bookmark mark='a'/>再看这一句：I saw a bat。还是 cat？<bookmark mark='b'/>错一个字母，就换了一种动物，而且谁也看不出来。<bookmark mark='c'/>所以，彼此离得远的词能自己保护自己。要离多远才够？",
+    # ------------------------------------------------------------------ the opening
+    "A friend shouts a phone number across a windy beach, and the wind takes one of the digits. Again, you shout.":
+        "风很大的海滩上，朋友朝你喊一个电话号码，有一位数字被风吹走了。你喊：再说一遍。<bookmark mark='a'/>喊了三遍，你相信听到次数最多的那个。<bookmark mark='b'/>这管用，可是要花三倍的时间。<bookmark mark='c'/>要是风再大些，你们得喊到天黑。除了重复，还有更好的办法吗？",
+    # ------------------------------------------------------------------ the opening
+    "Next time, secrets. So far the noise was blind.":
+        "下一部，讲秘密。到目前为止，噪声是盲目的。<bookmark mark='a'/>现在有人存心要骗你。<bookmark mark='b'/>我们会从数字母和恩尼格玛讲起，<bookmark mark='c'/>讲到一种可以证明什么都不泄露的密码。<bookmark mark='d'/>然后在同一个字节的域上，搭起 AES，也就是保护你消息的那个密码。",
+    # ------------------------------------------------------------------ the opening
+    "If you build things, here's the short version. Check for damage everywhere, and ask again when you find it. Repair it on the spot only where you can't ask again: in memory, from space, in a broadcast. Find out what's missing if you can, because known gaps cost half as much. Keep copies if repairs must be quick, and use a code if space is what costs you. And use a library that's been tested. These sums are easy to get slightly wrong, which is why we checked ours against two of them.":
+        "如果你是动手做东西的人，要点是这些。处处检查有没有损坏，发现了就要求重发。只有没法重发的地方才当场修复：内存里、太空来的信号、广播。能弄清缺了什么就弄清，因为已知的空缺代价减半。修复必须快，就多存副本；空间花钱，就用编码。还有，用经过测试的库。这些计算很容易出点小错，所以我们拿自己的和两个库核对过。",
+    # ------------------------------------------------------------------ the opening
+    "You'll meet these again. The field of bytes sits at the heart of the cipher in Part 29. In Part 30 a curve splits a secret among friends. Parts 34 and 36 put checksums into file systems and networks, and Part 45 works out how long your data really lasts in the cloud. And in Part 53, quantum computers can't do without any of this.":
+        "这些你还会再遇到。字节组成的域，是第29部分那个密码的核心。在第30部分，一条曲线把秘密分给几个朋友。第34和第36部分把校验和放进文件系统和网络，第45部分算出你的数据在云里究竟能存多久。到了第53部分，量子计算机一样也离不开它们。",
+    # ------------------------------------------------------------------ the opening
+    "Here's what we built. We started by shouting everything three times. Hamming distance showed why words should stand far apart, and Hamming's code names the bad bit. The bounds say how good any code can be. The field of bytes gave us curves that heal themselves, and our own QR code survived two scratches out of three. Checksums notice what they can't repair. Shannon's theorem says how fast you can go through noise. And Viterbi's trellis, the crossword and the umbrella trick showed how people finally got there.":
+        "我们搭起了这些。一开始，我们把什么都喊三遍。汉明距离说明了词与词为什么该站得远一些，汉明码能点出坏掉的那一位。各种界限说明一个码最好能有多好。字节组成的域给了我们能自己愈合的曲线，我们自己的二维码，三次划伤挺过了两次。校验和能发现自己修不好的错误。香农定理说明穿过噪声最快能有多快。而 Viterbi 的网格、填字游戏和雨伞把戏，展示了人们最后是怎样走到那里的。",
+    # ------------------------------------------------------------------ the opening
+    "Here's what's still open.":
+        "还没有答案的是这些。<bookmark mark='a'/>有没有哪种很长的二进制码能胜过随机挑选？<bookmark mark='b'/>沙滩上的那道缺口里，真相究竟在哪里？<bookmark mark='c'/>我们能不能写出一个哪怕和随机一样好的码？<bookmark mark='d'/>如果可以看三处来恢复一位，码能有多短？<bookmark mark='e'/>对短消息，就像你的手机整天在发的那些，快速解码器能做到多好？<bookmark mark='f'/>在极限附近，有没有快速解码 Reed–Muller 码的方法？<bookmark mark='g'/>这部影片的研究题，取的是第五个问题的一个小例子，你可以动手跑一跑。",
+    # ------------------------------------------------------------------ the opening
+    "In 2021 two breakthroughs came at once.":
+        "2021年，两个突破同时到来。<bookmark mark='a'/>假设你只想知道一张盘有没有损坏，而且只看几个随机的地方。<bookmark mark='b'/>几十年来没人知道，能不能做到这一点又不付出代价，比如更长的长度，或者更差的抗损能力。<bookmark mark='c'/>能。两个团队各自找到了这样的码，用的是处处都连得很紧的网络。<bookmark mark='d'/>其中一个构造，还带来了第一批真正好的量子计算机用的码，这个问题悬了二十年。<bookmark mark='e'/>没有纠错，那些机器根本没法工作。<bookmark mark='f'/>而瞟一眼就能检验的码，正是那些瞟一眼就能检查的证明的材料。",
+    # ------------------------------------------------------------------ the opening
+    "Here's how to get one song off the scratched disc.":
+        "从划伤的光盘上取出一首歌，办法是这样的。<bookmark mark='a'/>把你那些位的每一种可能组合的奇偶性都存下来。想知道第i位，就随机挑一种组合，查两个答案：带上这一位的，和不带的。两者不同，这一位就是1。<bookmark mark='b'/>单看每个答案，都在随机的地方。所以只坏了一小部分时，你几乎总是对的，还可以问十五次再投票。<bookmark mark='c'/>这叫局部可解码的码。<bookmark mark='d'/>不过代价极其巨大：每多一位，长度就翻倍。只看两处，这躲不掉。看三处呢，没人知道能短到什么程度。",
+    # ------------------------------------------------------------------ the opening
+    "Some of the newest results are about the oldest codes.":
+        "一些最新的结果，说的是最老的码。<bookmark mark='a'/>Reed–Muller 码可以追溯到1954年。还是多项式，只是这次有许多变量。<bookmark mark='b'/>它们能达到香农极限吗？对丢失的位，答案在2016年到来：能，靠的是它们的对称性。<bookmark mark='c'/>对翻转的位，Emmanuel Abbe 和 Colin Sandon 在2023年证明了，离这些码的发明将近七十年。<bookmark mark='d'/>还有一个想法。损坏太多、给不出唯一答案时，就交出一份短名单。<bookmark mark='e'/>Madhu Sudan 在1997年证明，这能远远超过通常的界限。<bookmark mark='f'/>Venkatesan Guruswami 和 Atri Rudra 则把它推到了任何方法都无法再超过的地步。",
+    # ------------------------------------------------------------------ the opening
+    "What if a million people are all listening, and each one misses something different?":
+        "要是有一百万人在听，而每个人漏掉的都不一样呢？<bookmark mark='a'/>Michael Luby 在2002年的答案是：发送混合物。每个包都是随机几块的异或。<bookmark mark='b'/>发送方从不停下，像一座喷泉。你把杯子伸过去，接满为止，接到哪几滴都无所谓。<bookmark mark='c'/>要分开它们，就找一个只含一块未知内容的包。这一块现在知道了，把它从其他包里去掉，再找一遍。<bookmark mark='d'/>一百块时，我们大约多要百分之三十；一万块时，只多要百分之九。<bookmark mark='e'/>后来的版本叫 Raptor 码，只多要百分之几。它被用来向手机广播。",
+    # ------------------------------------------------------------------ the opening
+    "In a big data centre, something breaks every day.":
+        "在大型数据中心里，每天都有东西坏。<bookmark mark='a'/>简单的办法是什么都存三份。<bookmark mark='b'/>Reed–Solomon 码便宜得多。把数据切成十块，再加四块校验。任意四块都可以坏，而你只存了一点四倍。Facebook 就这样保存过较旧的照片。<bookmark mark='c'/>可是丢了一块，要读另外十块才能重建。<bookmark mark='d'/>微软给每个小组多加了一点校验。所以最常见的修复，也就是只丢一块时，只要读六块。<bookmark mark='e'/>最少读多少就行？如今这已经是一整个研究领域。",
+    # ------------------------------------------------------------------ the opening
+    "How do you read it back? <bookmark mark='a'/> One bit at a time, and each decision helps the next. It's about as quick as sorting. <bookmark mark='b'/> When there's plenty of room below the limit, the longer code does better. Near the limit, both fall over. <bookmark mark='c'/> For messages of a practical size, this is a bit too trusting. So Tal and Vardy keep a few candidates alive, and let a small checksum choose between them. <bookmark mark='d'/> In 2016 these codes were picked for the control channels of 5G. From Arıkan's paper to billions of phones took about ten years.":
+        "怎么把它读回来？<bookmark mark='a'/>一次一位，每个决定都帮到下一个。速度和排序差不多。<bookmark mark='b'/>离极限还有很大余地时，长的码更好。接近极限时，两个都垮了。<bookmark mark='c'/>对实际大小的消息，这样有点太轻信了。所以 Tal 和 Vardy 同时保留几个候选，再让一个小小的校验和来挑。<bookmark mark='d'/>2016年，这种码被选进了5G的控制信道。从 Arıkan 的论文到几十亿部手机，大约用了十年。",
+    # ------------------------------------------------------------------ the opening
+    "In 2009 Erdal Arıkan found a way to do the umbrella trick with noisy lines.":
+        "2009年，Erdal Arıkan 找到了对有噪声的线路玩“雨伞把戏”的办法。<bookmark mark='a'/>拿一条线路，每一位有一半机会丢失。<bookmark mark='b'/>现在用它两次。第一次发两位的混合，第二次单发第二位。第一位要两次都到才行，所以更吃亏。可一旦知道了它，第二位就有两次机会，所以更占便宜。<bookmark mark='c'/>反复这样做。这是最多到六十四条时得到的全部线路，它们越分越开。<bookmark mark='d'/>到一千零二十四条，三分之一几乎完美，三分之一几乎没用。<bookmark mark='e'/>总量从不改变。所以最后变得完美的比例，恰好就是香农的容量。把数据放在那里，其余的都发零。",
+    # ------------------------------------------------------------------ the opening
+    "Its history is strange. <bookmark mark='a'/> In the 1960s no computer could run it, and it was forgotten for thirty years. <bookmark mark='b'/> Then in 1993 three people in France, Berrou, Glavieux and Thitimajshima, presented turbo codes. Two simple decoders pass their beliefs to each other, over and over. <bookmark mark='c'/> They said they'd got almost to Shannon's limit, and many people assumed they'd made a mistake. They hadn't. And it turned out to be Gallager's idea in another form. <bookmark mark='d'/> In 1996 David MacKay and Radford Neal found the old codes again, and they were just as good. <bookmark mark='e'/> Today they're in Wi-Fi, in satellite television, in 5G and in the drive inside your laptop. <bookmark mark='f'/> Turbo codes carried 3G and 4G, and they still talk to spacecraft.":
+        "它的历史很奇怪。<bookmark mark='a'/>上世纪六十年代没有计算机跑得动它，它被遗忘了三十年。<bookmark mark='b'/>到1993年，法国的三个人，Berrou、Glavieux 和 Thitimajshima，提出了Turbo码。两个简单的解码器一遍又一遍地互相交换看法。<bookmark mark='c'/>他们说自己几乎到了香农极限，许多人以为他们弄错了。并没有错。而且它其实是 Gallager 的想法换了个样子。<bookmark mark='d'/>1996年，David MacKay 和 Radford Neal 重新发现了那些老码，它们同样好。<bookmark mark='e'/>今天它们在 Wi-Fi 里，在卫星电视里，在5G里，也在你笔记本的固态硬盘里。<bookmark mark='f'/>Turbo码承载了3G和4G，至今还在和航天器通话。",
+    # ------------------------------------------------------------------ the opening
+    "We built one with four thousand eight hundred bits, half of them checks, and sent a hundred noisy blocks at each level.":
+        "我们造了一个四千八百位的码，其中一半是校验，在每种噪声下发了一百个块。<bookmark mark='a'/>噪声小时，一百块全都回来了。再大一点，突然几乎一块也回不来。就像一脚踏下瀑布。<bookmark mark='b'/>Richardson 和 Urbanke 算出了这类很长的码的边缘在哪里：大约百分之八点四。真正的极限是十一。<bookmark mark='c'/>对丢失的位，同样的计算一行就写得下，得到大约百分之四十三，而最好也只能到五十。<bookmark mark='d'/>要更接近，就让有些位参加更多的规则。2001年，一个团队设计出的码，离香农极限只差一根头发丝。",
+    # ------------------------------------------------------------------ the opening
+    "Robert Gallager thought of the crossword in 1960, in his thesis.":
+        "Robert Gallager 在1960年的论文里就想到了这种“填字游戏”。<bookmark mark='a'/>一边是位，另一边是规则。每条规则只管六个位，每个位只在三条规则里。<bookmark mark='b'/>各个位先从听到的出发，说出自己有多大把握。<bookmark mark='c'/>每条规则看看它的其他位，然后回答：那么你应该是1。<bookmark mark='d'/>它们来回交谈，直到每条规则都满意。这叫置信传播。因为每条规则都很小，所以哪怕消息很长，一轮也很快。",
+    # ------------------------------------------------------------------ the opening
+    "We sent twenty thousand random bits at each level of noise.":
+        "每种噪声水平，我们都发了两万个随机位。<bookmark mark='a'/>百分之二的位翻转时，一万位里大约剩下六个半错误，而不是两百个。到百分之零点五时，一个也没剩。<bookmark mark='b'/>真实的系统用六十四种状态。它们不只问“是1还是0”，还问接收方有多大把握。<bookmark mark='c'/>这种解码器失手时，错误会扎堆出现。1966年，David Forney 看出了对策：在外面再包一层 Reed–Solomon 码。<bookmark mark='d'/>这对搭档随旅行者号上了天。这类码也跑在早期的手机和早期的 Wi-Fi 里。",
+    # ------------------------------------------------------------------ the opening
+    "Here's a code for a stream that never ends. Peter Elias invented the idea in 1955.":
+        "这是给永不结束的数据流用的码。想法来自 Peter Elias，1955年。<bookmark mark='a'/>每一位进入一个小小的存储器，再出来两个校验位。<bookmark mark='b'/>存储器有四种状态。沿时间画出来，每条消息就是穿过这张地图的一条路。<bookmark mark='c'/>收到的是一串点，其中几个是错的。1967年，Andrew Viterbi 看出了怎样找到最好的路。两条路相遇时，留下较好的那条，另一条永远忘掉。不管后面发生什么，它都追不上来了。<bookmark mark='d'/>所以每一位只要八次比较，不管路有多长。",
+    # ------------------------------------------------------------------ the opening
+    "Shannon's proof is about room again.":
+        "香农的证明讲的又是地方够不够。<bookmark mark='a'/>发送n位，大约有pn位翻转，所以收到的离发出的大致就是这么远。<bookmark mark='b'/>于是每个码字周围有一团“可能收到的字”的云。云有多大，由熵决定。<bookmark mark='c'/>现在随机挑选码字，收到东西时，看它在谁的云里。<bookmark mark='d'/>危险在于它同时落在两团云里。如果码字够少，n越大，这个机会就越小。<bookmark mark='e'/>“够少”的意思是：低于容量。平均来看，随机码管用，所以至少有一个管用。<bookmark mark='f'/>高于容量，就根本放不下。<bookmark mark='g'/>这是个奇怪的证明。它告诉你好码到处都是，却从不拿出一个给你看。",
+    # ------------------------------------------------------------------ the opening
+    "You can watch the theorem begin to work.":
+        "你可以看着这条定理开始起作用。<bookmark mark='a'/>我们完全随机地造码，并用最好的方式解码。<bookmark mark='b'/>翻转百分之五时，还有余地。码越长，失败越少，从百分之十一的块降到百分之五。<bookmark mark='c'/>翻转百分之十五时，噪声太大，码越长反而越糟。<bookmark mark='d'/>正好在界限上，几乎没什么变化。<bookmark mark='e'/>可是有个难处，花了五十年才解决。解码一个随机的码，需要一张极其巨大的表。香农证明了好码存在。他没说怎么用。",
+    # ------------------------------------------------------------------ the opening
+    "Claude Shannon settled it in 1948, before Hamming had even published.":
+        "克劳德·香农在1948年就解决了，那时汉明还没有发表。<bookmark mark='a'/>每个有噪声的信道都有一个数，叫容量。只要发得比它慢，就有错误想多少就多少的码，只是码必须很长。<bookmark mark='b'/>发得比它快，什么码都救不了你。<bookmark mark='c'/>所以噪声只拿走固定的一份，不会更多。如果每十位翻转一位，你仍能用上信道的百分之五十三，几乎没有错误。<bookmark mark='d'/>失去的，恰好是噪声里的不确定性，也就是它的熵。<bookmark mark='e'/>重复的办法把我们压到了百分之四，而且还是没有十足把握。",
+    # ------------------------------------------------------------------ the opening
+    "What does this catch? <bookmark mark='a'/> The damage is a pattern of flips, and that's a polynomial too. It gets through only if it divides exactly. <bookmark mark='b'/> A short burst never does. Our eight-bit check caught every burst of up to eight bits, and we tried thirty thousand of each length. <bookmark mark='c'/> Bursts of nine get past about once in a hundred and twenty-eight, and random rubbish once in two hundred and fifty-six. <bookmark mark='d'/> With thirty-two bits, every burst up to that length is caught, and random damage gets through once in four billion. <bookmark mark='e'/> But it's no protection against a person. Anybody can change your message and then fix the check.":
+        "它能抓住什么？<bookmark mark='a'/>损坏是一种翻转的花样，这也是一个多项式。只有恰好能除尽，它才会漏过去。<bookmark mark='b'/>短的突发错误从不会。我们的八位校验抓住了长度不超过八的每一次突发，每种长度试了三万次。<bookmark mark='c'/>长度为九的，大约一百二十八次漏过一次；随机的乱码，二百五十六次漏一次。<bookmark mark='d'/>用三十二位，不超过这个长度的突发全能抓住，随机损坏四十亿次才漏一次。<bookmark mark='e'/>但它防不住人。谁都可以改掉你的消息，再把校验补上。",
+    # ------------------------------------------------------------------ the opening
+    "A network can usually just ask again, so it only has to notice. Here's the card trick for data.":
+        "网络通常可以要求重发，所以只要能发现就行。这就是卡号那一招，用在数据上。<bookmark mark='a'/>把这些位读成一个由1和0组成的多项式。<bookmark mark='b'/>在末尾添几个零，再除以一个固定的多项式。这里的长除法用的是异或，不用借位。<bookmark mark='c'/>把余数接在消息后面发出去。现在整个就能除尽了。<bookmark mark='d'/>接收方再除一次。有余数，就说明有东西变了。<bookmark mark='e'/>在硬件里，这只是排成一行的几个单元，每个时钟吃进一位。<bookmark mark='f'/>三十二位的版本守护着每个以太网帧、每个zip文件和每张PNG图片。我们的结果和标准的一样。",
+    # ------------------------------------------------------------------ the opening
+    "Now we damage it, three ways.":
+        "现在用三种方式弄坏它。<bookmark mark='a'/>一道小划痕毁掉八个字节。解码器自己最多能找出十一个，所以文字回来了。<bookmark mark='b'/>更长的一块污渍毁掉十五个。太多了，解码器宁可放弃，也不乱猜。可是扫描器看得见油漆在哪里。告诉解码器它碰到了哪十八个字节，这没有超出它能填补的二十二个。文字又回来了。<bookmark mark='c'/>现在是整整一条，碰到二十四个字节。什么办法都没用，解码器也如实说了。",
+    # ------------------------------------------------------------------ the opening
+    "Here's where each byte lives.":
+        "每个字节住在这里。<bookmark mark='a'/>每一个占八个小方格，两格宽的一块，从右下角开始蜿蜒上下。<bookmark mark='b'/>前二十二个是消息：类型、长度和文字，再加一点填充。<bookmark mark='c'/>后二十二个是校验。用消息除以某个多项式，留下余数。<bookmark mark='d'/>所以，把整个码看作一个多项式，它在二十二个特殊的地方等于零。解码器先看那里。全是零，就没有问题。不是零，就是哪里受损的线索。",
+    # ------------------------------------------------------------------ the opening
+    "Masahiro Hara's team at Denso Wave designed the QR code in 1994, to keep track of car parts. Here's how to read one.":
+        "1994年，Denso Wave 公司原昌宏的团队设计了二维码，用来追踪汽车零件。读法是这样的。<bookmark mark='a'/>三个大方块告诉相机它在哪里、哪边朝上。<bookmark mark='b'/>点线和小方块让网格在弯曲的表面上也保持端正。<bookmark mark='c'/>十五个位说明其余部分是怎么写的，存了两遍。<bookmark mark='d'/>剩下的都是数据，四十四个字节排成之字形。上面再盖一层图案，免得出现大片空白。<bookmark mark='e'/>其中一半是校验字节。这足以修好任意十一个错误字节，或者二十二个已知位置的缺失字节。<bookmark mark='f'/>我们的码和标准库一格不差，所以你的手机能读。",
+    # ------------------------------------------------------------------ the opening
+    "You've used these codes all your life.":
+        "这些码你用了一辈子。<bookmark mark='a'/>它们在光盘上，一道划痕能抹掉几千位。它们随旅行者号的照片一起回家。它们在二维码里，在数字电视里，也在大型磁盘阵列里。<bookmark mark='b'/>它们按字节工作，所以一道长划痕只毁掉几个符号。<bookmark mark='c'/>而且当你知道丢的是什么，比如一块坏掉的硬盘，每个空缺只花一个校验符号，而不是两个。",
+    # ------------------------------------------------------------------ the opening
+    "Let's look at that second case.":
+        "来看第二种情况。<bookmark mark='a'/>九个值没了六个，而你知道是哪些。<bookmark mark='b'/>经过剩下三个点的这种曲线只有一条，而且有公式。<bookmark mark='c'/>每个幸存的点有一条自己的小曲线，在自己那里等于一，在另外两个点等于零。按正确的高度放大，再加起来。<bookmark mark='d'/>得到五、三、二，丢掉的每个值也跟着回来了。<bookmark mark='e'/>所以，修补已知的空缺，代价只有修复隐藏错误的一半。",
+    # ------------------------------------------------------------------ the opening
+    "Now damage it. <bookmark mark='a'/> Three of the nine heights are wrong, and nobody says which. <bookmark mark='b'/> Elwyn Berlekamp and Lloyd Welch had a lovely idea. Invent a second curve, E, that's zero exactly at the bad places. Multiply everything by it, and the bad points can't do any harm. What's left is a set of ordinary linear equations. <bookmark mark='c'/> Solve them, and out come the message, five, three, two, and the three bad places too. The red points jump back onto the curve. <bookmark mark='d'/> With nine values you can repair three errors. <bookmark mark='e'/> If you know which values are missing, you can lose six, because three points fix the curve. <bookmark mark='f'/> Real decoders do the same job with faster methods, and ours does too.":
+        "现在把它弄坏。<bookmark mark='a'/>九个高度里有三个是错的，没人说是哪三个。<bookmark mark='b'/>Elwyn Berlekamp 和 Lloyd Welch 想到一个妙招。造出第二条曲线E，它恰好在坏的地方等于零。把一切都乘上它，坏点就再也捣不了乱。剩下的是一组普通的线性方程。<bookmark mark='c'/>解出来，就得到消息：五、三、二，还有那三个坏的位置。红点跳回了曲线上。<bookmark mark='d'/>九个值能修好三个错误。<bookmark mark='e'/>如果知道缺的是哪些值，丢六个也行，因为三个点就能定下曲线。<bookmark mark='f'/>真正的解码器用更快的方法做同样的事，我们的也是。",
+    # ------------------------------------------------------------------ the opening
+    "In 1960 Irving Reed and Gustave Solomon turned this into a code.":
+        "1960年，Irving Reed 和 Gustave Solomon 把它变成了一种码。<bookmark mark='a'/>消息是三个数。它们决定一条曲线的形状。<bookmark mark='b'/>发出去的，是这条曲线在九个地方的高度。<bookmark mark='c'/>所以三个数进去，九个数出来。<bookmark mark='d'/>两条这样的不同曲线最多相交两次。所以两条不同的消息，九处里至少有七处不一样。<bookmark mark='e'/>用九个数传三个数，没有哪种码能做得更好。<bookmark mark='f'/>其实这些计算是在一只有一千零九个小时的钟上做的。这里的数都没那么大，所以你可以想象成普通的抛物线。",
+    # ------------------------------------------------------------------ the opening
+    "Why that polynomial? <bookmark mark='a'/> There are two hundred and fifty-six to choose from, and thirty of them can't be factored. Any of those gives you the same field, with the names shuffled. <bookmark mark='b'/> For sixteen of them, doubling also runs through every byte. QR codes use one of those. <bookmark mark='c'/> AES, the cipher in the next film, chose one where it doesn't. There you multiply by three instead. <bookmark mark='d'/> We checked every one by brute force, and the old counting formulas agree.":
+        "为什么是那个多项式？<bookmark mark='a'/>可选的有二百五十六个，其中三十个不能分解。这三十个给出的都是同一个域，只是名字打乱了。<bookmark mark='b'/>其中十六个，不断加倍还能走遍每个字节。二维码用的就是其中一个。<bookmark mark='c'/>AES，也就是下一部影片里的密码，选的那个不行。在那里要改成乘以3。<bookmark mark='d'/>每一个我们都用蛮力查过，古老的计数公式也得出同样的数。",
+    # ------------------------------------------------------------------ the opening
+    "Computers like bytes, and there are two hundred and fifty-six of those. That's a power of two, so a field of bytes exists.":
+        "计算机喜欢字节，字节一共二百五十六种。这是2的幂，所以存在一个由字节组成的域。<bookmark mark='a'/>把八个位读成一个多项式的系数。<bookmark mark='b'/>两个字节相加，就做异或。相乘，就把多项式乘起来，再除以一个固定的、不能分解的多项式，留下余数。<bookmark mark='c'/>从1开始不断加倍：2、4，一直到128。再下一个就太大了，余数是29。<bookmark mark='d'/>继续下去，除了零，每个字节都遇到，而且只遇到一次。<bookmark mark='e'/>所以在这个域里，每个字节都是2的某个幂，要相乘，把指数加起来就行。计算尺就是这样工作的。<bookmark mark='f'/>而加倍只是移位，有时再做一次异或。硬件最喜欢这个。",
+    # ------------------------------------------------------------------ the opening
+    "We need numbers we can calculate with, and only a limited supply of them.":
+        "我们需要能拿来计算的数，而且数量有限。<bookmark mark='a'/>域是这样一个集合：可以加、减、乘，还能除以零以外的任何数。<bookmark mark='b'/>小时数是素数的钟就是一个。在这张七的乘法表里，每一行都有一个1，所以每个数都有一个可以用来做除法的搭档。<bookmark mark='c'/>八个小时就不行。二乘四等于零，二没有搭档。<bookmark mark='d'/>替你修复数据的正是这个事实：在域里，d次多项式最多只在d个地方等于零。<bookmark mark='e'/>Évariste Galois 发现，素数的每个幂都对应一个域，此外再没有别的。",
+    # ------------------------------------------------------------------ the opening
+    "Very rarely, the towels fit with no gaps at all.":
+        "极偶尔，毛巾能铺得一点空隙都没有。<bookmark mark='a'/>1949年，Marcel Golay 找到一种码，用二十三位传十二位。<bookmark mark='b'/>我们把全部四千零九十六个码字列了出来。任何两个至少有七处不同，所以它能修好任意三个错误。<bookmark mark='c'/>数一数离一个码字不超过三次翻转的字：两千零四十八个。这些球合起来正好填满整个空间，不重不漏。<bookmark mark='d'/>1973年有人证明，除了重复码和汉明码，完美的二进制码再没有别的尺寸。<bookmark mark='e'/>稍长一点的版本，传回了旅行者号拍的木星和土星彩色照片。<bookmark mark='f'/>它还引出了二十四维空间里堆球的最好方法，这在2017年得到了证明。",
+    # ------------------------------------------------------------------ the opening
+    "Here's the beach for codes.":
+        "这就是编码的沙滩。<bookmark mark='a'/>越往右，码字彼此站得越远。越往上，信道浪费得越少。<bookmark mark='b'/>有些事做不到，这几条曲线就是界限。一条是毛巾的道理：码字周围的球得放得下。更巧妙的一条来自 McEliece、Rodemich、Rumsey 和 Welch。<bookmark mark='c'/>从下面看，Gilbert 和 Varshamov 证明了什么一定做得到。随机挑码字就行。<bookmark mark='d'/>两者之间有一道缺口，近七十年没人合上它。蓝点是短码，而这些曲线只管很长的码。<bookmark mark='e'/>甚至没人知道有哪一族很长的二进制码，能胜过随机挑选。",
+    # ------------------------------------------------------------------ the opening
+    "How much does it help? <bookmark mark='a'/> With no code, the errors are just the errors. Repeating three times helps a lot, and costs two thirds of the channel. Hamming does almost as well and wastes much less. If one bit in a hundred flips, it leaves under nine wrong in ten thousand, instead of a hundred. <bookmark mark='b'/> Our simulations agree with the sums. <bookmark mark='c'/> This code is still at work in servers. Their memory stores eight check bits with every sixty-four. <bookmark mark='d'/> It repairs any single flip and notices any two. That protects you from cosmic rays. Attackers have learned to flip several bits at once, though, and that can get through.":
+        "这能帮上多少？<bookmark mark='a'/>没有编码，错误就原样留着。重复三遍帮助很大，却要花掉三分之二的信道。汉明码几乎一样好，浪费却少得多。如果每一百位翻转一位，它让一万位里的错误从一百个降到不足九个。<bookmark mark='b'/>我们的模拟和计算吻合。<bookmark mark='c'/>这种码今天还在服务器里工作。它们的内存每六十四位就存八个校验位。<bookmark mark='d'/>任何一位翻转都能修好，任何两位都能发现。这能替你挡住宇宙射线。不过攻击者学会了同时翻转好几位，那就可能漏过去。",
+    # ------------------------------------------------------------------ the opening
+    "Here are your three questions, written as a table.":
+        "你的三个问题，写成一张表就是这样。<bookmark mark='a'/>在七个位置的每一个下面，写上它的二进制编号。<bookmark mark='b'/>每一行就是一个圆圈，对完好的字，每一行都是偶数。<bookmark mark='c'/>现在翻转一位。变成奇数的那几行拼出一个二进制数，这个数就是位置。我们的是一零一，也就是五。<bookmark mark='d'/>想做多大都行。有r个校验，就能守住2的r次方减1个位置。<bookmark mark='e'/>而且一点都不浪费。十六个码字，每个周围连自己一共八个字，合起来正好把一百二十八个字填满，不重不漏。这样的码叫做完美码。",
+    # ------------------------------------------------------------------ the opening
+    "The smallest distance between two codewords decides everything. Call it d.":
+        "两个码字之间的最小距离决定一切。把它叫做d。<bookmark mark='a'/>翻转少于d位，不可能把一个码字变成另一个，所以你总能发现。要是翻转的不到d的一半，最近的码字仍然是对的那个。<bookmark mark='b'/>你也可以两样搭配：修好几处，同时还能发现更多。<bookmark mark='c'/>如果知道缺的是哪些位置，就更容易。最多d减一个空缺都能填上，因为只有一个码字和剩下的相符。撕破的二维码就是这样读出来的。",
+    # ------------------------------------------------------------------ the opening
+    "So, say everything several times.":
+        "那就把每样东西都说几遍。<bookmark mark='a'/>每一位发n次，让对方投票。只有超过一半的副本翻转，才会出错。<bookmark mark='b'/>如果每十位翻转一位，三份副本剩下不到百分之三的错误，九份不到千分之一。可每n位里只有一位是真正的新消息。<bookmark mark='c'/>二十五份时，大约六百万位才错一位，而信道只有百分之四在干活。<bookmark mark='d'/>上世纪四十年代的工程师把这当成定律：想越有把握，就得越慢，没有尽头。这是错的，你会看到。不过先看一张图。",
+    # ------------------------------------------------------------------ the opening
     # ------------------------------------------------------------------ Hook
     "In 1947 Richard Hamming was running calculations on a relay computer at Bell Labs.":
         "1947年，Richard Hamming 在贝尔实验室的一台继电器计算机上跑计算。工作日里，出错的作业有操作员重启；到了周末，没有人在。<bookmark "
@@ -160,11 +317,6 @@ ZH = {
         "全零；这些不是。<bookmark mark='b'/>Berlekamp-Massey 算法把伴随式变成一个错误定位多项式，这里是八次：解码器现在认为有八个字节错了。"
         "<bookmark mark='c'/>Chien 搜索逐个位置尝试，找到八个根，<bookmark mark='d'/>恰好就是被涂料改变的那八个字节。<bookmark mark='e'/>Forney "
         "公式给出每处的错误值，异或把它去掉。四十四个字节全部复原。",
-    "Now we damage it, three ways.":
-        "现在用三种方式损坏它。<bookmark mark='a'/>一道小划痕把五十六个模块涂白。八个字节出错。这在码能自己找到的十一个错误之内，文本回来了。"
-        "<bookmark mark='b'/>一块更长的污迹毁了十五个字节。作为未知错误，这太多了：解码器的定位多项式没有自洽的根，它宁可放弃也不乱猜。但扫描器能看到"
-        "损坏在哪里。告诉解码器这块污迹碰到了哪十八个字节，它就把它们当作擦除处理，而二十二个擦除是允许的。文本回来了。<bookmark mark='c'/>涂掉整整"
-        "一条，二十四个字节被碰到：两种方式下都超过了二十二个校验字节能覆盖的范围。什么都救不了，解码器如实报告失败。",
     # ------------------------------------------------------------------ Crc
     "Chapter eight. Cyclic codes and CRCs.": "第8章。循环码与 CRC。",
     "Most of the time a network only needs to notice damage, and ask again.":
@@ -269,12 +421,6 @@ ZH = {
         "广播视频和多媒体。",
     # ------------------------------------------------------------------ Frontier
     "Chapter fourteen. The frontier:": "第14章。前沿：容量与局部性。",
-    "Some of the newest results are about the oldest codes.":
-        "一些最新的结果，关于的是最老的码。<bookmark mark='a'/>Reed-Muller 码始于1954年，它对多元低次多项式求值。<bookmark mark='b'/>它们能达到 "
-        "Shannon 容量吗？在擦除信道上，Shrinivas Kudekar 等人在2016年证明了能，只用到这些码的对称性。<bookmark mark='c'/>对每个二元对称信道，"
-        "Emmanuel Abbe 和 Colin Sandon 在2023年证明了它，距这些码诞生将近七十年。<bookmark mark='d'/>另一个想法：错误多到无法唯一解码时，返回一个短的"
-        "候选列表。<bookmark mark='e'/>Madhu Sudan 在1997年证明，Reed-Solomon 码可以列表解码，远远超过距离的一半。<bookmark mark='f'/>而 Venkatesan "
-        "Guruswami 和 Atri Rudra 找到了折叠 Reed-Solomon 码，能纠正的错误比例逼近一减码率：这是可能的最好结果。",
     "Sometimes you need one bit of a huge encoded file, not all of it.":
         "有时你只需要一个巨大编码文件里的一位，而不是全部。<bookmark mark='a'/>Hadamard 码存储消息的每一种奇偶。要得到第 i 位，就在一个随机位置 a "
         "和把 a 的第 i 位翻转后的位置各读一次码字；两者的异或就是这一位。<bookmark mark='b'/>两次读取各自落在一个均匀随机的位置上，所以如果有 delta "

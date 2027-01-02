@@ -36,5 +36,6 @@
  "Amazon's engineers wrote TLA-plus models of their core protocols. What did they find?": "亚马逊的工程师为他们的核心协议写了TLA+模型。他们发现了什么？",
  "Subtle bugs, some needing dozens of steps, that testing had missed.": "测试漏掉的微妙缺陷，有些需要几十步才会出现。",
  "Last checkpoint. What does a simulation proof show? And why can an LCF-style system be trusted?": "最后一个检查点。模拟证明说明了什么？为什么LCF风格的系统值得信任？",
- "That every concrete step is matched by an abstract one, so behaviours refine the specification. And because only its small kernel can make theorems.": "说明每一个具体的步骤都被一个抽象的步骤匹配，所以行为精化了规约。而信任它，是因为只有它那个小小的内核能造出定理。"
+ "That every concrete step is matched by an abstract one, so behaviours refine the specification. And because only its small kernel can make theorems.": "说明每一个具体的步骤都被一个抽象的步骤匹配，所以行为精化了规约。而信任它，是因为只有它那个小小的内核能造出定理。",
+ "Next time, Part 55, the finale of the degree: trusting trust. <bookmark mark='a'/> Security is a property of the whole tower, <bookmark mark='b'/> and every layer leaks. <bookmark mark='c'/> We build Ken Thompson's backdoored compiler against our own, <bookmark mark='d'/> catch it, <bookmark mark='e'/> and walk the tower one last time, from a NAND gate to a cluster.": "下一次，第55部分，学位课程的终章：信任信任。 <bookmark mark='a'/> 安全是整座塔的性质， <bookmark mark='b'/> 而每一层都会漏。 <bookmark mark='c'/> 我们造出肯·汤普森那个带后门的编译器，和我们自己的对决， <bookmark mark='d'/> 抓住它， <bookmark mark='e'/> 再最后一次走遍整座塔，从一个与非门到一个集群。"
 }

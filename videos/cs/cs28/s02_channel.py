@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono, sci)
 
@@ -9,9 +11,25 @@ from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Channel(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bsc()
         self.repetition()
         self.picture()
+
+    def way_in(self):
+        with self.voiceover(
+            "A friend shouts a phone number across a windy beach, and the wind takes one of the digits. Again, "
+            "you shout. <bookmark mark='a'/> After three goes you trust whatever you heard most often. <bookmark "
+            "mark='b'/> It works, but it takes three times as long. <bookmark mark='c'/> And on a really wild "
+            "day, you'd be there until dark. Is there anything better than saying it again?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("person > speech > ear"), r"a number on the wind"),
+                B.Panel(picture("speech + speech + speech"), r"trust what you hear most"),
+                B.Panel(B.row(B.pic("clock",2.2),B.say_(r"$\times$ 3","#FF7A7A",130),buff=0.7), r"three times as long"),
+                B.Panel(picture("speech > ?"), r"better than repeating?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Noise and repetition", r"How do you send bits through a noisy wire?", lit=(1948, 1950), extra=((1948, r"Shannon"), (1950, r"Hamming")), part=PART, said="Chapter one. Noise and repetition.")
@@ -129,14 +147,14 @@ class Channel(WatchScene):
                   font_size=22, color=YES),
         ).arrange(DOWN, buff=0.25).next_to(tl, DOWN, buff=0.35)
         with self.voiceover(
-            "The obvious code: say everything several times. <bookmark mark='a'/> Send each bit n times and let "
-            "the receiver take a majority vote. It is wrong only if more than half the copies flip. <bookmark "
-            "mark='b'/> With a channel that flips one bit in ten, three copies bring the error down to under three "
-            "percent, nine copies to under one in a thousand. But the rate, the fraction of the channel carrying "
-            "real data, falls as one over n. <bookmark mark='c'/> Twenty-five copies bring the error to about one in "
-            "six million, and then only four percent of the channel carries data. <bookmark mark='d'/> Engineers "
-            "in the 1940s assumed this was a law: more reliability always costs more rate, without limit. Shannon "
-            "proved it false, as chapter nine will show. First, though, a picture."
+            
+            "So, say everything several times. <bookmark mark='a'/> Send each bit n times, and let the other end "
+            "take a vote. It goes wrong only if more than half the copies flip. <bookmark mark='b'/> If one bit "
+            "in ten flips, three copies leave under three per cent wrong, and nine copies under one in a "
+            "thousand. But only one bit in n is real news. <bookmark mark='c'/> With twenty-five copies, about "
+            "one bit in six million is wrong, and four per cent of the channel does any work. <bookmark "
+            "mark='d'/> In the 1940s engineers took this for a law: the surer you want to be, the slower you must "
+            "go, without limit. It's false, as you'll see. First, though, a picture."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(tl))
             for mk, ln in zip("abcd", lines):

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, code_block, image, load, \
     module_box
@@ -19,10 +21,26 @@ def pixel_tri(cols: int, rows: int, cell: float, a, b, c):
 class Gpu(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.stages()
         self.shaders()
         self.simt()
         self.earlyz()
+
+    def way_in(self):
+        with self.voiceover(
+            "A wall is to be painted by numbers, and it has two million squares. One painter would need months. "
+            "<bookmark mark='a'/> So hire thousands, and give them all the same note: read your number, mix the "
+            "colour, paint. <bookmark mark='b'/> Nobody has to ask a neighbour, so nobody waits. <bookmark "
+            "mark='c'/> It only goes wrong when some of them need a ladder, and the rest must stand still."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > paint_can"), r"one painter: months"),
+                B.Panel(picture("paint_can > p40"), r"thousands, one note for all"),
+                B.Panel(picture("p10 > mosaic_cells"), r"nobody has to wait"),
+                B.Panel(picture("steps + p10"), r"unless somebody needs a ladder"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"The GPU pipeline", r"How does a chip run one small program on every pixel?", lit=(1982, 2001, 2005), extra=((1982, r"Clark: \ the Geometry Engine"),
@@ -85,15 +103,16 @@ class Gpu(WatchScene):
                           font_size=21, color=GREY_A).to_edge(DOWN, buff=0.5),
         )
         with self.voiceover(
-            "Everything so far is what a graphics processor does in hardware, organised as a pipeline. "
-            "<bookmark mark='a'/> Vertices are fetched from memory and handed to a small program, the vertex "
-            "shader, which applies the matrices of chapters one and two and outputs each vertex in clip "
-            "coordinates. <bookmark mark='b'/> Fixed hardware clips, divides by w and maps to the screen, "
-            "<bookmark mark='c'/> then rasterizes with chapter three's edge functions, producing fragments: "
-            "candidate pixels carrying interpolated values. <bookmark mark='d'/> A second program, the fragment "
-            "shader, computes each fragment's colour: chapters four and five. <bookmark mark='e'/> Finally the depth "
-            "test and blending write the framebuffer. <bookmark mark='f'/> The green stages are programs you write; "
-            "the orange ones are silicon. OpenGL, Direct3D, Vulkan, Metal and WebGPU all expose this same shape."
+            
+            "A graphics chip does everything so far in hardware, one step after another. <bookmark mark='a'/> "
+            "First a small program runs on every corner of every triangle, and moves it into place. It's called "
+            "the vertex shader. <bookmark mark='b'/> Fixed hardware cuts off what's outside, divides by w, and "
+            "maps the rest to the screen. <bookmark mark='c'/> Then it finds the pixels each triangle covers, and "
+            "blends the corner values across them. Those candidate pixels are called fragments. <bookmark "
+            "mark='d'/> A second small program, the fragment shader, gives each its colour. <bookmark mark='e'/> "
+            "Last comes the depth test, and the picture is written. <bookmark mark='f'/> The green stages are "
+            "programs you write, and the orange ones are built into the silicon. Every graphics system you can "
+            "use today has this shape."
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[FadeIn(b) for b in boxes], lag_ratio=0.15), Create(arrows),
                       FadeIn(flows))
@@ -146,15 +165,15 @@ class Gpu(WatchScene):
                           r"dedicated hardware", 12.4, font_size=19, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Here are the two programs, in the style of OpenGL's shading language. <bookmark mark='a'/> The vertex "
-            "shader runs once per vertex. It multiplies the position by one combined model, view and projection "
-            "matrix, and moves the normal by the normal matrix, chapter four's inverse transpose. "
-            "<bookmark mark='b'/> Whatever it outputs, here the normal and the texture coordinates, the rasterizer "
-            "interpolates across the triangle, perspective-correctly, with chapter three's one over w. "
-            "<bookmark mark='c'/> The fragment shader runs once per fragment: renormalize the normal and take "
-            "Lambert's cosine, <bookmark mark='d'/> then multiply by a texture lookup. That one call is chapter "
-            "five's trilinear filter, in dedicated hardware. <bookmark mark='e'/> Neither program can see any other "
-            "vertex or fragment, and that independence is what lets a GPU run millions of them at once."
+            
+            "Here are the two programs. <bookmark mark='a'/> The vertex shader runs once for each corner. It "
+            "multiplies the position by one combined matrix, and the normal by the normal matrix. <bookmark "
+            "mark='b'/> Whatever it hands on, the hardware blends across the triangle, with the perspective done "
+            "right. <bookmark mark='c'/> The fragment shader runs once for each candidate pixel. It tidies up the "
+            "normal, takes Lambert's cosine, <bookmark mark='d'/> and multiplies by a texture lookup. That one "
+            "call is the whole eight-read filter, in hardware of its own. <bookmark mark='e'/> Neither program "
+            "can see any other corner or pixel. That's the secret: with nothing to wait for, millions of them can "
+            "run at once."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tv), FadeIn(vs))
             vo.wait_until("a")
@@ -263,14 +282,15 @@ class Gpu(WatchScene):
                           r"testing off", 12.4, font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Last, where the depth test sits. <bookmark mark='a'/> Chapter three's two crossing triangles produce "
-            "six thousand five hundred and seventy-six fragments. If every fragment is shaded first and depth-tested "
-            "afterwards, every one of them pays for a fragment shader. <bookmark mark='b'/> GPUs test depth before "
-            "shading whenever the shader cannot change the outcome. In our run, six hundred and ninety-three "
-            "fragments fail the test, and are never shaded. <bookmark mark='c'/> But only five thousand four hundred "
-            "and twelve pixels are visible: four hundred and seventy-one fragments passed, were shaded, and were "
-            "painted over by a nearer one drawn later. <bookmark mark='d'/> So engines draw opaque objects front to "
-            "back, or lay down depth in a first pass, and then shade each visible pixel exactly once."
+            
+            "One more saving. <bookmark mark='a'/> Our two crossing triangles make six thousand five hundred and "
+            "seventy-six fragments. Colour first and test afterwards, and you pay for every one. <bookmark "
+            "mark='b'/> So chips test the depth first, whenever the program can't change the result. In our run, "
+            "six hundred and ninety-three fail, and are never coloured. <bookmark mark='c'/> But only five "
+            "thousand four hundred and twelve pixels are visible. Four hundred and seventy-one fragments were "
+            "coloured, and then painted over by something nearer. <bookmark mark='d'/> So engines draw the "
+            "nearest things first. Or they work out all the depths in a first pass, and then colour each visible "
+            "pixel exactly once."
         ) as vo:
             self.play(FadeIn(head), FadeIn(img), FadeIn(il))
             vo.wait_until("a")

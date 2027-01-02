@@ -22,6 +22,95 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Next time, Part 43: APIs and services.":
+        "下一次，第43部分：API 与服务。<bookmark mark='a'/>当一个程序被拆到多台机器上，每次调用都变成一条消息，<bookmark mark='b'/>可能丢失、重复或迟到。<bookmark mark='c'/>我们推导出承载它们的线上格式，<bookmark mark='d'/>让操作可以安全地重试，<bookmark mark='e'/>用“至少一次”加去重造出“恰好一次”，<bookmark mark='f'/>并且不让服务之间互相压垮。",
+    "You have to wrap a box, so you need its size. But that depends on another box inside it.":
+        "你要包一个盒子，就得知道它多大。可这取决于它里面的另一个盒子。<bookmark mark='a'/>于是你量一量小的，等到包的时候又量一遍。<bookmark mark='b'/>现在把它放进另一个盒子，再放进另一个。每多一层，活儿就翻倍。<bookmark mark='c'/>套到二十层，最小的那个被量的次数，比一个星期的秒数还多。",
+    "A goal goes in, and the crowd roars. It was so quick that hardly anybody could say how it happened.":
+        "球进了，全场沸腾。快得几乎没人说得出是怎么进的。<bookmark mark='a'/>于是用慢动作再放一遍：传球，转身，出脚。<bookmark mark='b'/>网页就像那个进球。你一眨眼，它已经在那儿了。<bookmark mark='c'/>它需要的每个动作，我们都已经造好了。现在把它们拼成一个小浏览器，慢慢回放一遍。",
+    "Try to buy a train ticket with your eyes closed.":
+        "闭上眼睛，试着买一张火车票。<bookmark mark='a'/>一个声音给你念网页：按钮，按钮，按钮。哪一个才是买票的？<bookmark mark='b'/>手腕打着石膏，没有鼠标，试一次。<bookmark mark='c'/>大太阳底下，看着白底上的浅灰字，再试一次。对你来说，这是倒霉的一个下午。对许许多多的人来说，天天如此，而这是可以改好的。",
+    "A plumber, a piano teacher and somebody you've never met are all in your house.":
+        "一个水管工、一个钢琴老师，还有一个你从没见过的人，都在你家里。<bookmark mark='a'/>你乐意让他们各自在一间屋里干活。<bookmark mark='b'/>你可不会让谁看你的信。<bookmark mark='c'/>你打开的每个网站都是这样一个陌生人，在你的计算机上运行自己的代码，旁边的标签页里就是你的银行。谁来把门关好？",
+    "You tap a link, and the screen stays white.":
+        "你点了一个链接，屏幕一直是白的。<bookmark mark='a'/>终于有字了。你找到想按的按钮，手指往下落。<bookmark mark='b'/>就在这一刻，顶上加载出一张图片，整个页面一跳，你按错了地方。<bookmark mark='c'/>你再点一次，又什么反应也没有。一个网页能用三种方式惹恼你，而每一种都可以测量。",
+    "You'd like milk in your tea. The shop is ten minutes away, and the fridge is two steps.":
+        "你想在茶里加点牛奶。商店要走十分钟，冰箱只有两步远。<bookmark mark='a'/>瓶子上写着周五前饮用，今天才周三，直接倒就是了。<bookmark mark='b'/>到了周六，你闻了闻。还是好的，于是放回冰箱。<bookmark mark='c'/>非走不可你才走一趟。浏览器也有一台冰箱，里面每样东西都标着日期。",
+    "There's a name card at every seat of a long table. Then one more guest arrives, and sits at the head.":
+        "长桌上每个座位前都有一张名牌。又来了一位客人，坐在了首位。<bookmark mark='a'/>你可以把每张名牌都擦掉，往后挪一位重写。<bookmark mark='b'/>也可以把名牌往旁边推一推，只写一张新的。<bookmark mark='c'/>最后两张桌子看起来都对。你的程序用的是哪一种？它又怎么会知道？",
+    "In this street, every letterbox is on the left of the door. The postman doesn't look. He just reaches out.":
+        "这条街上，每家的信箱都在门的左边。邮递员看都不看，伸手就投。<bookmark mark='a'/>后来有一家装在右边。他看一眼，记住，几乎一样快。<bookmark mark='b'/>可要是家家都不一样，他就得在每扇门上找。<bookmark mark='c'/>你的代码里也有这样的街道，而浏览器就是邮递员。",
+    "There's one clerk at the post office. Whoever is at the counter gets served to the end, and nobody may push in.":
+        "邮局里只有一名职员。站在柜台前的人会一直办到完，谁也不能插队。<bookmark mark='a'/>办理的时候，职员会给自己写些小纸条，并在叫下一位之前把它们全处理完。<bookmark mark='b'/>这时，有人带着四十个包裹进来了。<bookmark mark='c'/>整条队伍都停住了。每个网页背后的代码，恰好也只有一名职员。",
+    "You're drawing a flip book, and somebody is already flipping it.":
+        "你在画一本翻页动画，而有人已经开始翻了。<bookmark mark='a'/>每一页都得在他的拇指翻到之前画好。<bookmark mark='b'/>要是有一页没画完，上一张画就停在那儿，奔跑的人悬在半空。<bookmark mark='c'/>在屏幕上，这根拇指一秒钟动六十次，而且从不等人。所以诀窍在于：能少画就尽量少画。",
+    "Three people share a sofa.":
+        "三个人坐在一张沙发上。<bookmark mark='a'/>换一张大的。多出来的地方归谁？可以平分，也可以全给喜欢伸开腿的那个。<bookmark mark='b'/>换一张小的。总得有人挤一挤，而块头最大的让得最多，才算公平。<bookmark mark='c'/>每次窗口改变大小，网页里就会有这样一场争论。",
+    "The school says: wear grey.":
+        "学校规定：穿灰色。<bookmark mark='a'/>接着，你们班的通知说：今天穿蓝色。<bookmark mark='b'/>而你的课桌上有张纸条，写着你自己的名字。上面说穿绿色。<bookmark mark='c'/>你会穿绿色，因为那张纸条最明确地指着你。可要是有两张纸条都写着你的名字呢？网页上的每个词，都得了结这样一场争论。",
+    "A letter comes from your grandfather. There are words missing, and one sentence stops in the middle.":
+        "爷爷寄来一封信。有的地方漏了字，有一句话写到一半就停了。<bookmark mark='a'/>你不会退回去，而是琢磨他想说什么。<bookmark mark='b'/>大多数读代码的程序，倒真的会退回去。<bookmark mark='c'/>浏览器不行。它整天收到的都是这样的信，而且每个浏览器都必须把同一封信读成同一个意思。怎么做到？",
+    "In practice. Measure on real people's devices, ship less JavaScript, and keep every task short. Defer scripts, preload what the first paint needs, and size your images. Put a hash in each file's name and cache it for ever, but let the HTML expire soon. Escape everything you insert, set a strict content security policy, and mark cookies SameSite. Use real buttons and links, let the keyboard reach them all, and keep text contrast at four and a half to one or more.":
+        "在实践中。在真实用户的设备上测量，少发 JavaScript，让每个任务都短。推迟脚本，预加载首次绘制要用的东西，给图片定好尺寸。在每个文件名里放进哈希，永久缓存，但让 HTML 很快过期。转义你插入的一切，设置严格的内容安全策略，把 cookie 标为 SameSite。用真正的按钮和链接，让键盘都能到达，并让文字对比度保持在四点五比一以上。",
+    "Where this comes back. Part 43 designs the APIs that a page calls. Part 44 asks whether a faster page changes what people do, and tests it. Parts 45 and 48 stretch caches across the planet. Part 51 opens up the GPU. And Parts 54 and 55 ask what it takes to trust a compiler, even the one inside your browser.":
+        "这些以后还会回来。第43部分设计网页要调用的 API。第44部分问更快的网页会不会改变人们的行为，并去测试。第45和第48部分把缓存铺满整个地球。第51部分打开 GPU。第54和第55部分则问，要怎样才能信任一个编译器，包括你浏览器里的那个。",
+    "What we built. An HTML parser that turns any page into a tree, mistakes and all. A cascade that settles arguments by origin, by specificity as three numbers, and by order. Layout that shares out space, and line breaking as a shortest path. An event loop that runs one task, clears its notes, and draws a frame. Hidden classes, keyed lists and signals. And caches, origins, and a contrast ratio worked out from light itself. One idea runs through it: do as little as you can, as late as you can, inside sixteen milliseconds.":
+        "我们造了些什么。一个 HTML 解析器，把任何网页都变成一棵树，错误也照收。一套层叠规则，按来源、按三个数字的特异性、按先后来了结争论。分配空间的布局，以及把断行当作最短路径。一个事件循环，运行一个任务，清掉纸条，再画一帧。隐藏类、带键的列表和信号。还有缓存、源，以及从光本身推出的对比度。贯穿其中的是一个想法：能少做就少做，能晚做就晚做，并且都在十六毫秒之内。",
+    "Here one file is asked for nine times in seven minutes, and it changes at three hundred seconds.":
+        "这里有一个文件，七分钟里被要了九次，并在第三百秒时改变。<bookmark mark='a'/>它可以保留六十秒。先是一次未命中，再是两次新鲜的命中，然后是几次询问，答复都是三百零四，没变。到三百二十秒，ETag 对不上了，新文件才送来。九次里有七次得等网络。<bookmark mark='b'/>现在加上 stale while revalidate，一百二十秒。旧副本立刻拿出来，在后台再去核对。只有第一次请求要等。<bookmark mark='c'/>代价是：在三百二十秒，用户看到了一次旧版本。",
+    "Words have to be readable too, and the Web Content Accessibility Guidelines, WCAG, turn that into a number.":
+        "文字也得看得清，而《网页内容无障碍指南》WCAG 把这变成了一个数。<bookmark mark='a'/>从颜色的数值开始，去掉伽马：靠近黑色有一小段直线，之后是二点四次方。<bookmark mark='b'/>按我们看起来有多亮，给红、绿、蓝加权，绿色最重，就得到亮度。<bookmark mark='c'/>两种颜色各加零点零五，再用亮的除以暗的。两种相同的颜色得一，白底黑字得二十一。<bookmark mark='d'/>我们的蓝色放在我们的背景上，是零点三七对零点零零八六：比值七点一。",
+    "To read from another origin, you need that server's permission.":
+        "要读另一个源的内容，得有那台服务器的许可。<bookmark mark='a'/>浏览器发出请求，答复回来时，它去找一个写明你网页来源的头。没有的话，你的脚本就永远看不到答复。<bookmark mark='b'/>这里是一家商店网页发出的六个请求。普通的 GET 总会发出去，但只有服务器允许我们，才读得到。<bookmark mark='c'/>PUT，或者自定义的头，可能做出老服务器从没料到的事。所以浏览器先用预检去问，答案是不行，就根本不发请求。而带着 cookie 时，服务器必须点名允许我们，不能用通配符。",
+    "How do you put a number on a jump?":
+        "一次跳动怎么用数字表示？<bookmark mark='a'/>取屏幕上受影响部分的比例，再乘以东西移动的距离。<bookmark mark='b'/>这是一个网页头十秒里的五次跳动。<bookmark mark='c'/>它们被归成几个会话。安静了一秒，或者总共满了五秒，会话就结束。我们的有三个，分别是零点零八五、零点一二五和零点零零二五。<bookmark mark='d'/>最糟的那个就是得分：零点一二五，需要改进。常见的祸首是没写宽高的图片，以及来迟的字体和广告。",
+    "Before a page can show anything, the browser has to fetch everything that stands in the way.":
+        "网页在显示任何东西之前，浏览器得先取来所有挡在前面的文件。<bookmark mark='a'/>最先来的是 HTML。它提到一个样式表和一个脚本，样式表又提到一个字体，所以每个都得等提到自己的那个文件。<bookmark mark='b'/>最长的一串，HTML、CSS、再到字体，就是关键路径：三百四十五毫秒后才有首次绘制。这就是第41部分的构建图，只是标上了时间。<bookmark mark='c'/>现在把脚本推迟，并在 HTML 里就提到字体。字体提前一百毫秒开始，首次绘制在二百四十五毫秒到来。<bookmark mark='d'/>浏览器还会给要取的东西排优先级，样式表和字体高，图片低，而网页可以把最要紧的那张图提上来。",
+    "All those objects have to be cleared away, by Part 15's collectors.":
+        "所有这些对象都得清走，靠的是第15部分的回收器。<bookmark mark='a'/>新对象填进一小块空间的一半，这是新生代。<bookmark mark='b'/>大多数很快就死了。所以清扫只把少数还在用的复制到另一半，代价取决于活着的，与垃圾无关。<bookmark mark='c'/>挺过两次的对象搬进老生代。<bookmark mark='d'/>那里很少回收，用的是标记整理。标记由辅助线程来做，所以 JavaScript 只会看到短暂的停顿，往往就在两帧之间的空闲里。",
+    "The optimizer also places bets.":
+        "优化器也会下注。<bookmark mark='a'/>用小整数调用 add 三次，它就被编译成一条机器加法，外加一个守卫，检查两个参数是否真是小整数。<bookmark mark='b'/>第五次调用传了一个字符串。守卫失败，引擎去优化：退回解释器，在那里接着运行。<bookmark mark='c'/>到第八次调用，add 又被编译，这回适用于整数或字符串。<bookmark mark='d'/>第九次的结果超出了小整数，于是又退回解释器，到第十二次调用，有了三种都能应付的版本。赌注只会越放越宽，所以函数最终会稳定下来。",
+    "Finishing one thing before starting the next is a strong promise.":
+        "做完一件再开始下一件，是个很强的保证。<bookmark mark='a'/>两段脚本从不同时运行，所以第33部分的数据竞争一个也不会有，谁也不需要锁。<bookmark mark='b'/>但每个 await 都会结束一段。快速点两下。每次点击都去问库存，都听说还剩一件，又都下了单。这就是竞态，一个线程都没用到。<bookmark mark='c'/>这个保证也有另一面。一段永不结束的代码会堵住后面的一切，包括绘制和点击。这就是上一章那个冻住的页面。",
+    "And all of it has a deadline.":
+        "而这一切都有期限。<bookmark mark='a'/>六十赫兹的屏幕每十六点七毫秒显示一帧，一百二十赫兹的每八点三毫秒。<bookmark mark='b'/>脚本、样式、布局和绘制都得塞进去。在我们的模拟器里，画一帧要四毫秒，留给其他事的大约十二毫秒半。<bookmark mark='c'/>要和屏幕同步地动，网页就请求 requestAnimationFrame。它的回调只运行一次，就在下一帧的样式和布局之前，并得知那一帧的时间。设成十六毫秒的定时器则会慢慢错开节拍。",
+    "A browser doesn't repaint the whole page for every change.":
+        "浏览器不会为每个改动重画整个页面。<bookmark mark='a'/>它把页面分成几层，像一片片玻璃：这里是页面、一个固定不动的页眉，和一张正在移动的卡片。每层只画一次，合成器再把它们在图形处理器上叠起来。<bookmark mark='b'/>让卡片的宽度变化，每一帧都要经过样式、布局、绘制和合成。改用 transform 或 opacity，盒子就都没变。合成器只是把一片玻璃移一移、淡一淡。<bookmark mark='c'/>它有自己的线程，所以脚本再忙，卡片也照样在动。<bookmark mark='d'/>不过每一层都占内存，层太多就会用光。",
+    "Tags that overlap are harder.":
+        "互相交叠的标签更难办。<bookmark mark='a'/>这里先开粗体，再开斜体，粗体却先关上。我们的建树器把两个都关上，再开一个新的斜体，这样最后几个词仍是斜体，正如作者的本意。真正的浏览器用一套更完整的规则来做这件事。<bookmark mark='b'/>没有东西可关的结束标签，比如这个多余的 span，会被忽略。<bookmark mark='c'/>而不是标签开头的小于号，就只是文字。每个输入都给出一棵树，凡是遵守标准的浏览器，给出的都是同一棵。",
+    "The web spread when it became nice to look at.":
+        "网页变得好看之后，万维网才传开。<bookmark mark='a'/>1993年，Marc Andreessen 和 Eric Bina 发布了 Mosaic。它的图片标签把图画直接放进网页，就在文字中间。<bookmark mark='b'/>那年四月，CERN 把万维网的软件免费交给了所有人。<bookmark mark='c'/>1994年，Andreessen 参与创办了网景，它的 Navigator 很快领先。而 Berners-Lee 创立了万维网联盟 W3C，来编写标准。",
+    "Go one step further, and the server is no longer the home of your data.":
+        "再往前走一步，服务器就不再是你数据的家了。<bookmark mark='a'/>2019年，Martin Kleppmann 和合著者把它叫做本地优先软件。你的数据住在你自己的设备上。一开就有，没有网络也能用，服务器只是帮各台设备互相跟上。<bookmark mark='b'/>这是两台设备上的一份购物清单，两台都离线。手机加上了牛奶。笔记本加上了面包，并勾掉了鸡蛋。<bookmark mark='c'/>重新连上之后，各自告诉对方自己做了什么。<bookmark mark='d'/>一个 CRDT 把两边合起来。消息按什么顺序到，有没有哪条到了两次，都没关系：两边最后是同一份清单。Automerge 和 Yjs 就是为此而做的库。",
+    "In 2020 Google put numbers on all three, measured in real users' browsers.":
+        "2020年，谷歌给这三种都定了数字，在真实用户的浏览器里测量。<bookmark mark='a'/>最大的图片或文字块要多久才出现？这是最大内容绘制，两秒半以内算好。<bookmark mark='b'/>从点一下到下一帧要多久？这是交互到下一次绘制，两百毫秒以内算好。2024年3月，它取代了一个只计量第一次点击等多久才被处理的指标。<bookmark mark='c'/>你读的时候，页面跳动多少？这是累积布局偏移，十分之一以内算好。<bookmark mark='d'/>四次访问里有三次好，网页就算通过。",
+    "Then there's the connection itself.":
+        "然后是连接本身。<bookmark mark='a'/>老的 HTTP 一次只送一个请求，所以浏览器对每个网站要开大约六个连接。2015年的 HTTP/2 在一个 TCP 连接上传送许多条流，把它们的碎片混在一起。<bookmark mark='b'/>但 TCP 严格按顺序交付。丢了一个包，所有的流都得等它，哪怕这个包不属于它们。这叫队头阻塞。<bookmark mark='c'/>HTTP/3 从2022年起成为标准，跑在更新的 QUIC 上，它只在每条流内部保持顺序。丢包现在只耽误自己那条流，而建立安全连接也少了一次往返。",
+    "Keys tell you which rows are still there, but not how to move them.":
+        "键告诉你哪些行还在，但没说怎么移动它们。<bookmark mark='a'/>把六行里的第一行和最后一行对调。React 把新的顺序走一遍。第五行排在最前。它后面的每一行原来都在更左边，所以 React 把它们一一移动：五次。<bookmark mark='b'/>其实两次就够。找出已经按正确顺序排着的最长一串，一到四，别动它们，只移动其余的。Inferno 和 Vue 3 就是这样做的。<bookmark mark='c'/>一百行完全倒过来时，两种都要九十九次。但只对调两行时，React 还是要九十九次，另一种只要两次。这是个真实的弱点，不过你很少会碰上。",
+    "How do you find what changed between two trees?":
+        "怎样找出两棵树之间变了什么？<bookmark mark='a'/>有一个精确的答案：把一棵变成另一棵，最少要多少次插入、删除和改动。Zhang 和 Shasha 在1989年给出了求法。但它很慢，最好的通用方法花的时间仍大约是规模的立方。<bookmark mark='b'/>一百二十行、一处改动，我们的实现要三百毫秒。<bookmark mark='c'/>React 改用两条简单的规则。元素的类型不同，就连同里面的一切整个换掉。子元素则按键配对，没有键就按位置。在这里，它只要三分之一毫秒，找到的是同一处改动。",
+    "The same four steps settle harder cases too.":
+        "同样的四步也能解决更难的情形。<bookmark mark='a'/>这里有两个定时器，还有一个承诺，它的反应又排入另一个。普通代码先运行。然后两个反应都运行，因为清纸条时新添的纸条也会一并清掉。接着是第一个定时器，以及它留下的纸条，然后才是第二个定时器。<bookmark mark='b'/>异步函数正常运行到第一个 await。剩下的部分变成一张纸条，它比下面那个承诺排得早，所以先来。<bookmark mark='c'/>最后是定时器对动画帧。在我们的模型里，下一帧还有十六点七毫秒，所以定时器赢。在真实的浏览器里两种都可能，所以千万别依赖它。",
+    "Every box has its place. Now the browser has to make pixels.":
+        "每个盒子都有了位置。现在浏览器得造出像素。<bookmark mark='a'/>它像一条流水线。样式决定每样东西的样子。布局说明它放在哪儿。绘制写下要画什么。合成把结果拼成一帧。<bookmark mark='b'/>绘制自己并不产生像素。它列出一份绘图命令，顺序由 CSS 规定：先是背景和边框，再是文字，然后是压在上面的东西。<bookmark mark='c'/>把这份清单变成像素，叫做光栅化。它分块进行，通常在图形处理器上完成。",
+    "How do you look at a whole paragraph at once? As a map.":
+        "怎样一次看完整个段落？把它当成一张地图。<bookmark mark='a'/>在小说开篇那句话的每两个词之间放一个点。两点之间的词能放进一行，就把它们连起来。这样有八十七种可能的行，每一行都有个价钱，看它把栏填得多糟。<bookmark mark='b'/>现在用动态规划找出从第一个点到最后一个点最便宜的路：到每个点的最佳走法，都由到它前面各点的最佳走法得来。总价是五点四一。<bookmark mark='c'/>贪心把 that a 挤进了第二行，结果第三行短得离谱。它付出了八点五三。眼前最好的选择，从整体看反而更差。",
+    "Where should each line of a paragraph end?":
+        "一段话的每一行该在哪里结束？<bookmark mark='a'/>浏览器传统上很贪心：下一个词放得下，就放在这一行。这是《傲慢与偏见》里达西的信，排在一个窄栏里。红条显示每行空了多少。<bookmark mark='b'/>1981年，Knuth 和 Plass 一次看完整个段落，把所有断点放在一起选，好让哪一行都不会空得太多。<bookmark mark='c'/>两种都用了十七行，有三行不同。贪心最差的一行空了七十七点八像素，他们的是五十四点八。总的糟糕程度从二点四降到一点八六。<bookmark mark='d'/>在这部小说的三百个段落里，耐心的方法赢了二百八十四个。",
+    "The DOM says what the page contains,":
+        "DOM 说明网页里有什么，<bookmark mark='a'/>样式表读完之后也变成一棵自己的树，CSSOM。<bookmark mark='b'/>把两者对上，每个元素就得到最终的样式。结果就是渲染树，凡是要画出来的，都有一个条目。<bookmark mark='c'/>不显示的元素没有条目。而有些条目，比如标题前面的装饰，DOM 里根本就没有。布局就在这棵树上进行。",
+    "That's only part of the argument.":
+        "这只是争论的一部分。<bookmark mark='a'/>首先看是谁在说话。浏览器自己的默认值最弱，然后是用户的意愿，再然后是网页作者。标为重要的规则，次序正好反过来，所以用户说重要的，胜过网页。<bookmark mark='b'/>然后看规则指向这个元素有多明确，而直接写在元素上的样式胜过所有选择器。<bookmark mark='c'/>再看谁来得更晚。<bookmark mark='d'/>把所有匹配的规则按这三样排序，最后一条胜出。这就是层叠。2022年进入浏览器的“层”多加了一步，但没有新的想法。",
+    "Programming languages have a grammar. So why doesn't HTML?":
+        "编程语言都有语法规则。为什么 HTML 没有？<bookmark mark='a'/>按语法造出来的解析器只会说是或不是。输入错了，它就报告语法错误，然后停下。浏览器不能停。真实的网页满是错误，而如果什么都没显示，读者怪的是浏览器。<bookmark mark='b'/>所以标准用阅读它的步骤来描述 HTML：分词器，再加上一个建树器，它的每一步都取决于自己的栈，以及“在正文里”“在表格里”这样的模式。<bookmark mark='c'/>而且输入在读的过程中还可能变。网页中间的脚本可以在自己后面写入新的字符。所以解析器得暂停，运行脚本，再接着读。",
+    "The second stage is the tree builder. It keeps a stack of the elements that are still open.":
+        "第二个阶段是建树器。它用一个栈记着还开着的元素。<bookmark mark='a'/>开始标签造出一个新元素，挂在栈顶元素的下面，自己再成为栈顶。文字归栈顶的元素所有。<bookmark mark='b'/>现在段落结束了，而粗体还开着。大多数解析器到这里就放弃了。这一个替作者把粗体关上，再关上段落。<bookmark mark='c'/>剩下的就是 DOM，文档对象模型：一棵脚本可以读也可以改的树，浏览器里其他的一切都从它出发。",
+    "Reading a page happens in two stages. The first is the tokenizer, and it takes one character at a time.":
+        "读一个网页分两个阶段。第一个是分词器，一次读一个字符。<bookmark mark='a'/>这里它读到一个带类名的段落、一个词，还有一个从未关闭的粗体词。它总是处在几种状态中的一种。普通字符就是文字。小于号表示标签开始了。接着是标签名、属性和属性值，大于号结束它，并交出一个词元。<bookmark mark='b'/>一共出来五个词元。<bookmark mark='c'/>这里没有什么会失败。对每个状态和每个字符，哪怕那个字符在那里毫无道理，标准都写明了下一步怎么办。标准里的分词器大约有八十个状态。",
+    "Two more languages joined HTML.":
+        "又有两种语言加入了 HTML。<bookmark mark='a'/>1994年10月，Håkon Wium Lie 提出了样式表，让网页的样子和网页的内容可以分开来写。它成了 CSS，1996年12月成为标准。<bookmark mark='b'/>1995年5月，网景公司的 Brendan Eich 用大约十天写出了最初的 JavaScript。它在1997年成为标准，当时一些仓促的决定至今还跟着我们。<bookmark mark='c'/>微软的回应是随 Windows 附送的 Internet Explorer。在浏览器大战里，双方各自发明自己的标签。到了两千年代初，Internet Explorer 占据了大部分市场，也几乎停止了改进。",
     # ------------------------------------------------------------------ s01_hook
     "Type an address into a browser and press enter. In a few":
         "在浏览器里输入一个网址，按下回车。几百毫秒之后，一个页面出现了。<bookmark mark='a'/>从按下按键到像素出现，这个系列搭建过的几乎所有东西都要轮番上场。名字由第36部分的域名系统解析。"
@@ -53,10 +142,7 @@ ZH = {
         "它的图像标签把图片放进了页面本身，夹在文字之间。<bookmark mark='b'/>同年4月，CERN 把 Web 的软件放进了公有领域。<bookmark mark='c'/>1994年，"
         "安德森参与创办了 Netscape，它的 Navigator 很快占据了统治地位；伯纳斯-李则创立了万维网联盟，也就是 W3C，来编写标准。",
     "Two more languages joined HTML. <bookmark mark='a'/> In":
-        "又有两门语言加入了 HTML。<bookmark mark='a'/>1994年10月，Håkon Wium Lie 提出了层叠样式表，让页面的外观可以和它的内容分开来写。"
-        "CSS 第一级在1996年12月成为 W3C 推荐标准。<bookmark mark='b'/>1995年5月，在 Netscape，布兰登·艾克（Brendan Eich）"
-        "用大约10天写出了第一个 JavaScript。它在1997年以 ECMAScript 的名字标准化，它的一些仓促决定至今还跟着我们。<bookmark mark='c'/>微软的回应是 Internet Explore"
-        "r，与 Windows 捆绑在一起。在浏览器大战中，双方各自发明自己的标签；到2000年代初，Internet Explorer 占据了大部分市场，它的开发也随之放缓。",
+        "又有两门语言加入了 HTML。<bookmark mark='a'/>1994年10月，Håkon Wium Lie 提出了样式表，这样页面长什么样，就可以和页面说什么分开来写。它后来成了 CSS，从1996年12月起是一项标准。<bookmark mark='b'/>1995年5月，网景公司的布兰登·艾克用大约十天写出了第一版 JavaScript。它在1997年成为标准，而当时一些仓促的决定，至今还跟着我们。<bookmark mark='c'/>微软的回应是随 Windows 一起提供的 Internet Explorer。在浏览器大战里，双方各自发明自己的标签。到2000年代初，Internet Explorer 占了大部分市场，然后几乎停止了更新。",
     "The next leap came from a feature that almost nobody":
         "下一次飞跃，来自一个几乎没人注意到的功能。<bookmark mark='a'/>经典的页面每点击一次，就向服务器要一整个新页面。<bookmark mark='b'/>1999年，"
         "Internet Explorer 5 带来了一个对象，让脚本不离开页面就能获取数据，其他浏览器以 XMLHttpRequest 的名字照搬了它。现在，页面可以待在原地，"
@@ -112,9 +198,7 @@ ZH = {
         "胜出。<bookmark mark='b'/>所以这个段落是绿色的，它还从 p.lead 那里得到了18像素的字号。<bookmark mark='c'/>里面的粗体元素不匹配任何规则，但颜色和字号是继承的："
         "一个元素自己没有值时，就取父元素的值，所以粗体词也是绿色的。<bookmark mark='d'/>那个普通段落只匹配 p，是灰色的。",
     "The DOM says what the page contains, <bookmark mark='a'/>":
-        "DOM 说明页面包含什么，<bookmark mark='a'/>而解析后的样式表构成 CSS 对象模型，也就是 CSSOM。<bookmark mark='b'/>把两者相互匹配，就给了每个元素它的计算样式，"
-        "结果就是渲染树，Chrome 现在称之为布局树：每个要被绘制的元素都在其中有一项。<bookmark mark='c'/>display 为 none 的元素没有对应的项，而像 ::before 这样的伪元素，"
-        "却有一项 DOM 里所没有的。布局就在这棵树上进行。",
+        "DOM 说的是页面里有什么，<bookmark mark='a'/>而样式表读进来以后，也变成一棵自己的树，叫 CSSOM。<bookmark mark='b'/>把两者对起来，每个元素就有了最终的样式。结果就是渲染树，凡是要画出来的东西，每样一项。<bookmark mark='c'/>不显示的元素没有对应的项。而有些项，比如标题前面的装饰，DOM 里根本没有。布局就在这棵树上进行。",
     'f"Matching rules to elements is the expensive part':
         "把规则和元素匹配起来，是样式计算中代价高的部分，而浏览器是倒着做的。<bookmark mark='a'/>要用 div.nav a 去测试一个链接，就从右边开始：这个元素是 a 吗？是。然后沿着它的祖先往上走，"
         "找一个 class 为 nav 的，再往上，找一个 div。<bookmark mark='b'/>大多数元素在第一项测试就失败了。从左到右的话，就要从每一个 div 出发，"

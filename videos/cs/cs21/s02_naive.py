@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -22,9 +24,25 @@ def cells(s, color=GREY_B, y=0.0, x0=None, font=22):
 class Naive(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.slide()
         self.why()
         self.worst()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a long list of names on the wall, and you run your finger down it, looking for Anna. "
+            "<bookmark mark='a'/> It goes fast. Nearly every name is wrong from its very first letter. <bookmark "
+            "mark='b'/> Now suppose that everybody on the list is called Annabel, Annette or Annika. <bookmark "
+            "mark='c'/> How slow can it get?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clipboard > hand"), r"looking for Anna"),
+                B.Panel(B.row(B.say_(r'Bob', '#FF7A7A', 90), B.say_(r'Tom', '#FF7A7A', 90), B.say_(r'Eve', '#FF7A7A', 90), B.say_(r'Anna', '#4CD98A', 90), buff=0.7), r"wrong from the first letter"),
+                B.Panel(B.row(B.say_(r'Annabel', '#FFD166', 90), B.say_(r'Annette', '#FFD166', 90), B.say_(r'Annika', '#FFD166', 90), buff=0.7), r"and if they're all like this?"),
+                B.Panel(picture("hourglass > ?"), r"how slow can it get?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Matching, \ the obvious way", r"How much work is it to find a word?", part=PART, said="Chapter one. Matching, the obvious way.")
@@ -40,10 +58,11 @@ class Naive(WatchScene):
         cnt = label(r"comparisons: \ 0", font_size=24, color=HEAD).next_to(T, UP, buff=0.35)
         total = 0
         with self.voiceover(
-            "Put the pattern under the text at the first position and compare left to right until a character "
-            "differs. Then slide one place and start again. <bookmark mark='a'/> At most positions the first "
-            "character already fails, so the work is close to one comparison per character of text. When the "
-            "pattern does match, as at positions zero and seven here, we pay its whole length."
+            
+            "Put the word under the text, at the very start, and compare letter by letter until one differs. Then "
+            "slide one place along, and begin again. <bookmark mark='a'/> Most of the time the first letter is "
+            "already wrong. So the work is close to one comparison for each letter of text. When the word does "
+            "match, as it does at zero and seven here, you pay for its whole length."
         ) as vo:
             self.play(FadeIn(head), FadeIn(T), FadeIn(P), FadeIn(cnt))
             for i in range(len(text) - len(pat) + 1):
@@ -95,7 +114,14 @@ class Naive(WatchScene):
         tab.next_to(lines, DOWN, buff=0.45).set_x(0)
         foot = label('check the boundary case: \\ \\texttt{aaaa} / \\texttt{aa}: \\ $3+3=6$ comparisons', font_size=20, color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Why is English kind to this search? <bookmark mark='a'/> A second comparison happens only after the first character matches; a third needs the first two. <bookmark mark='b'/> Count those matching prefixes at complete alignments only, including overlaps. The empty prefix contributes A, where A is n minus m plus one, or zero if the pattern is longer. This is an exact finite count, not an independence assumption. <bookmark mark='c'/> Dividing by the text length gives the table, and the reference and instrument agree exactly before rounding. <bookmark mark='d'/> For aaaa and aa there are three alignments and two comparisons each: six. Counting prefixes beyond the final complete alignment would overcount."
+            
+            "Why is English so easy on this method? <bookmark mark='a'/> You only look at a second letter if the "
+            "first one matched. You only look at a third if the first two did. <bookmark mark='b'/> So count how "
+            "often the start of the word turns up: the first letter, the first two, and so on. Add one for every "
+            "place you try. That's the exact number of comparisons. <bookmark mark='c'/> Divide by the length of "
+            "the text, and you have the table. Two separate programs agree on it. <bookmark mark='d'/> Here's a "
+            "case small enough to count by hand. Look for a a in four a's. There are three places to try, and two "
+            "comparisons at each: six."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             vo.wait_until("a")
@@ -127,7 +153,13 @@ class Naive(WatchScene):
         note_ = label(r"each alignment matches $m - 1$ characters before failing: \ $\Theta((n-m+1)m)$; \ DNA, \ binary "
                       r"files and adversaries find this case", font_size=21, color=WHITE).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "The worst case is easy to build. <bookmark mark='a'/> Search for a run of a's ending in b inside a text of nothing but a's. Every alignment matches m minus one characters before it fails. <bookmark mark='b'/> The count is exactly n minus m plus one, times m: a hundred thousand characters and a thousand-letter pattern take ninety-nine million comparisons. <bookmark mark='c'/> DNA, with its four letters, binary files, and anyone who wants to slow a server down all find this case. KMP removes this worst case; the other matchers need their own assumptions and refinements."
+            
+            "It's easy to build a bad case. <bookmark mark='a'/> Take a text of nothing but a's, and look for a "
+            "long row of a's with a b at the end. Every time, everything matches except the last letter. "
+            "<bookmark mark='b'/> A hundred thousand letters of text, and a pattern of a thousand: that's "
+            "ninety-nine million comparisons. <bookmark mark='c'/> It can really happen. DNA has only four "
+            "letters, and somebody who wants to slow your server down can send exactly this. The next methods are "
+            "about getting rid of it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(T), FadeIn(P))
             vo.wait_until("a")

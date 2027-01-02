@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, bar_chart, grid_table, load,
                                    module_box, mono)
@@ -8,11 +10,27 @@ from videos.cs.cs49.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axe
 class Metrics(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pipeline()
         self.cardinality()
         self.napkin()
         self.downsample()
         self.tiers()
+
+    def way_in(self):
+        with self.voiceover(
+            "At the end of a hospital bed hangs a chart, with the temperature every few hours. One line, one "
+            "patient. <bookmark mark='a'/> Now write down the pulse as well, every ten seconds. <bookmark "
+            "mark='b'/> Do it for a thousand patients. Keep it apart by ward, by nurse, and by machine. <bookmark "
+            "mark='c'/> Nobody planned a mountain of numbers. They only added one more column, several times."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("thermometer > clipboard"), r"one line, one patient"),
+                B.Panel(picture("heart > clock"), r"now every ten seconds"),
+                B.Panel(picture("hospital > clipboard*9"), r"every ward, every machine"),
+                B.Panel(picture("warehouse"), r"just one more column"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"A metrics pipeline", r"How do you keep a number about everything, \ every ten "
@@ -183,15 +201,15 @@ class Metrics(WatchScene):
         ill = note(r"interval and samples illustrative", font_size=16).next_to(cnote, DOWN, buff=0.25).align_to(
             cnote, LEFT)
         with self.voiceover(
-            "Now the napkin. <bookmark mark='a'/> Take those nineteen point two million series and sample each "
-            "every ten seconds: about two million samples a second, a hundred and sixty-six billion a day. "
-            "<bookmark mark='b'/> Stored plainly, eight bytes of time and eight of value, that is over two and a "
-            "half terabytes a day. <bookmark mark='c'/> Facebook's Gorilla, described by Tuomas Pelkonen and "
-            "colleagues in 2015, compressed samples to one point three seven bytes each on average. "
-            "<bookmark mark='d'/> Timestamps arrive at a steady rhythm, so it stores the change in the gap, usually "
-            "zero, in a single bit. <bookmark mark='e'/> Values change slowly, so it stores each value's exclusive or "
-            "with the previous one, again usually zero. That brings our day down to about two hundred and "
-            "twenty-seven gigabytes."
+            
+            "Now the napkin. <bookmark mark='a'/> Take those nineteen point two million series, and sample each "
+            "every ten seconds. That's about two million samples a second, a hundred and sixty-six billion a day. "
+            "<bookmark mark='b'/> At eight bytes for the time and eight for the value, it's over two and a half "
+            "terabytes a day. <bookmark mark='c'/> In 2015 Facebook described Gorilla, which squeezed each sample "
+            "into one point three seven bytes on average. <bookmark mark='d'/> Samples arrive at a steady beat, "
+            "so store how the gap changed. That's usually zero, and takes one bit. <bookmark mark='e'/> Values "
+            "change slowly, so compare each with the one before, bit by bit. Again it's usually zero. Our day "
+            "comes down to about two hundred and twenty-seven gigabytes."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.rule), FadeIn(VGroup(*tab.cells[0])))
             vo.wait_until("a")

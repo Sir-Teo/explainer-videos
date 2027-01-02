@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -11,6 +12,7 @@ from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Crdt(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lattice()
         self.gcounter()
         self.measured()
@@ -18,20 +20,36 @@ class Crdt(WatchScene):
         self.editing()
         self.cost()
 
+    def way_in(self):
+        with self.voiceover(
+            "Two flatmates each carry a copy of the shopping list, with no signal. <bookmark mark='a'/> One adds "
+            "milk. The other adds bread. That's easy: keep both. <bookmark mark='b'/> Next week, one crosses off "
+            "the eggs. The other, in another shop, writes eggs again. <bookmark mark='c'/> Should there be eggs "
+            "on the list? You want a rule that gives both phones the same answer, whoever asks first."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone + phone"), r"two copies of one list"),
+                B.Panel(B.row(B.say_(r'milk', '#5AC8FA', 130), B.say_(r'+', '#9AA4B2', 110), B.say_(r'bread', '#FFD166', 130), buff=0.6), r"keep both"),
+                B.Panel(B.row(B.crossed(B.say_(r'eggs', '#FF7A7A', 140)), B.say_(r'or', '#9AA4B2', 80), B.say_(r'eggs', '#4CD98A', 140), buff=0.9), r"crossed off, and added again"),
+                B.Panel(picture("phone = phone"), r"both must end up the same"),
+            ])
+        self.clear_scene()
+
     def card(self):
         self.chapter(3, r"CRDTs", r"Can replicas accept every write and still agree?", lit=(2011, 2011), extra=((2011, r"Shapiro, Pregui\c{c}a, \\ Baquero and Zawirski"),), part=PART, said="Chapter three. Conflict-free replicated data types.")
 
     def lattice(self):
         with self.voiceover(
-            "Multi-leader and leaderless systems must merge conflicting copies. In 2011 Marc Shapiro and his "
-            "colleagues found a way to make every merge safe: design the data type so that merging is a join. "
-            "<bookmark mark='a'/> Merging must be commutative, so the order of messages does not matter; "
-            "associative, so the grouping does not matter; and idempotent, so receiving the same state twice does "
-            "nothing. <bookmark mark='b'/> Mathematically, the states form a join-semilattice: updates only move "
-            "up, and merge takes the least upper bound. <bookmark mark='c'/> Then convergence is a theorem: if "
-            "every update eventually reaches every replica, in any order and any number of times, all replicas end "
-            "in the same state. <bookmark mark='d'/> The proof is that a replica's state is just the join of the "
-            "updates it has seen, and the three laws let us reorder, regroup and deduplicate them freely."
+            
+            "So copies have to be merged. In 2011 Marc Shapiro and his colleagues found a way to make every merge "
+            "safe: design the data so that merging obeys three laws. <bookmark mark='a'/> The order doesn't "
+            "matter, so messages may overtake each other. The grouping doesn't matter. And doing it twice changes "
+            "nothing, so a repeated message is harmless. <bookmark mark='b'/> You can picture the states as a "
+            "kind of ladder. An update only ever climbs, and a merge goes to the lowest point above both. In "
+            "mathematics that's a join-semilattice. <bookmark mark='c'/> Then agreement is a theorem. If every "
+            "update reaches every replica in the end, in any order and any number of times, all of them end in "
+            "the same state. <bookmark mark='d'/> The proof is short. A replica's state is just the merge of all "
+            "the updates it has seen, and the three laws let us reorder them, regroup them, and drop the repeats."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.cells(("a", "b"), color=DATA, side=1.2, size=64), pix.math(r"\sqcup", HEAD, 150), pix.cells(("b", "c"), color=LAM, side=1.2, size=64), B.arrow(), pix.cells(("a", "b", "c"), color=YES, side=1.2, size=64), buff=0.4), r"make every merge safe", HEAD),

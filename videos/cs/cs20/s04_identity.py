@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, draw_graph, grid_table, load, mono, words)
 
@@ -7,9 +9,25 @@ from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, draw_gr
 class Identity(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lemma()
         self.claim()
         self.fingerprint()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two taxi firms have complicated rules for the price of a ride. Are the rules really the same? "
+            "<bookmark mark='a'/> You could compare the small print, line by line. <bookmark mark='b'/> Or you "
+            "could ring both, and ask what one ride of some odd length would cost. <bookmark mark='c'/> Different "
+            "rules can agree by chance. But how often could that happen?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("taxi vs taxi"), r"do they charge the same?"),
+                B.Panel(picture("two_docs + magnifier"), r"compare the small print"),
+                B.Panel(picture("phone > price_tag vs price_tag"), r"or ask for one odd trip"),
+                B.Panel(picture("dice > ?"), r"how often could chance fool you?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Is this polynomial zero?", r"How do you test an identity you can't expand?", lit=(1979, 1980), extra=((1979, r"Lov\'asz's matchings"), (1980, r"Schwartz--Zippel")), part=PART, said='Chapter three. Is this polynomial zero?')
@@ -37,15 +55,15 @@ class Identity(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.5).shift(DOWN * 1.1)
         with self.voiceover(
             (
-            "Freivalds' check is a special case of a general fact. <bookmark mark='a'/> Let p be a nonzero formal "
-            'polynomial of total degree d over a field. Choose each variable independently and uniformly from the '
-            'same finite subset S of that field. Then the probability that p evaluates to zero is at most d divided '
-            'by the size of S, capped at one. This is the Schwartz–Zippel lemma, also associated with DeMillo and '
-            "Lipton, around 1980. <bookmark mark='b'/> In one variable, a nonzero degree-d polynomial has at most d "
-            "roots. <bookmark mark='c'/> In several variables, write p in the first variable, with highest power k. "
-            'Its leading coefficient has total degree at most d minus k. Inductively that coefficient vanishes with '
-            'probability at most d minus k over the size of S; otherwise the remaining univariate polynomial has at '
-            'most k roots. Adding the two bounds proves the claim.'
+            
+            "The same idea works far beyond tables of numbers. <bookmark mark='a'/> Take any formula built from "
+            "adding and multiplying, a polynomial that isn't zero. Put in random numbers from a set S. The chance "
+            "of getting zero is at most the degree, divided by the size of S. This is the Schwartz–Zippel lemma, "
+            "from around 1980. DeMillo and Lipton found it too. <bookmark mark='b'/> With one unknown, it's what "
+            "you learned at school: a polynomial of degree d has at most d roots. <bookmark mark='c'/> With "
+            "several, take them one at a time. Look at the highest power of the first unknown, k. Either the part "
+            "that multiplies it happens to be zero, which has a chance of at most d minus k over the size of S. "
+            "Or you're left with one unknown, and at most k roots. Add the two, and you get d over the size of S."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(stmt))
@@ -89,16 +107,15 @@ class Identity(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(tab, RIGHT, buff=0.6)
         with self.voiceover(
             (
-            'Here is a claimed identity: the product x minus y, times y minus z, times z minus x, against an '
-            "expansion. <bookmark mark='a'/> Instead of expanding, substitute random numbers and compare. We did "
-            "this twenty thousand times for each size of S. <bookmark mark='b'/> The claim is false: one sign is "
-            'wrong, so the two sides differ by two x z squared, a polynomial of degree three. It vanishes only when '
-            "x or z is zero, which is why the agreement rates sit a little under the lemma's bound of three over S. "
-            'With a thousand values, one test in five hundred is fooled; twenty tests are fooled with probability '
-            "below ten to the minus fifty. <bookmark mark='c'/> The idea scales. The determinant of an eight by "
-            'eight Vandermonde matrix equals a product of differences, a polynomial with forty thousand terms if you'
-            ' expand it. Evaluating both sides at fifty random points modulo a large prime took a fraction of a '
-            'millisecond each, and they agreed every time.'
+            
+            "Somebody claims that these two formulas are the same. <bookmark mark='a'/> We don't multiply it out. "
+            "We put in random numbers and compare, twenty thousand times for each size of S. <bookmark mark='b'/> "
+            "The claim is false. One sign is wrong, and the two sides differ by two x z squared. That only "
+            "vanishes when x or z is zero, so the rates sit a little under the limit of three over S. Pick from a "
+            "thousand values, and one test in five hundred is fooled. Twenty tests in a row are fooled with a "
+            "chance below ten to the minus fifty. <bookmark mark='c'/> It works for monsters too. This "
+            "determinant would have forty thousand terms written out. Checking it at fifty random points took a "
+            "fraction of a millisecond each, and both sides agreed every time."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(claim))
@@ -147,17 +164,16 @@ class Identity(WatchScene):
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "One more fingerprinting idea. <bookmark mark='a'/> Alice and Bob want to compare copies of the novel "
-            "corpus without transmitting it all. <bookmark mark='b'/> Encode the byte string as a big-endian integer"
-            ' with a leading one byte. The sentinel preserves leading zero bytes and makes the encoding injective. '
-            'Alice sends a sixty-one-bit prime p and her residue in sixteen bytes; Bob compares his own residue. The'
-            " displayed experiment uses one fixed prime. <bookmark mark='c'/> Our altered copy flips one bit. Both "
-            'residues are checked against independent blockwise Horner evaluation; the displayed time is a local '
-            "observation. <bookmark mark='d'/> Distinct encodings collide only when p divides their nonzero "
-            'difference. For a uniformly sampled prime in the stated interval, count possible large prime divisors '
-            'and divide by the number of eligible primes. The displayed prime-count approximation is an asymptotic '
-            'heuristic, not a certified finite upper bound. Independent modulus choices multiply their actual '
-            'collision probabilities. Part 21 develops rolling string fingerprints.'
+            
+            "One more use. <bookmark mark='a'/> Alice and Bob each have a copy of the thirty novels. Are they the "
+            "same? They don't want to send the whole text to find out. <bookmark mark='b'/> So read the text as "
+            "one gigantic number. Alice divides it by a large prime, and sends Bob the prime and the remainder: "
+            "sixteen bytes. Bob does the same with his copy. We add a one in front, so that different texts "
+            "always give different numbers. <bookmark mark='c'/> Here Bob's copy has a single bit flipped, and "
+            "the remainders don't match. Each was worked out in two ways. <bookmark mark='d'/> Two different "
+            "texts can have the same remainder only if the prime divides their difference. Very few primes do. So "
+            "if the prime is picked at random, that's extremely unlikely. The figure on the screen is an "
+            "estimate, and not a proven limit. The same idea comes back in the next part, to search text."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(alice), FadeIn(bob))

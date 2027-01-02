@@ -7,6 +7,7 @@ from explainer.cs import pics as pix
 import numpy as np
 from scipy.spatial.transform import Rotation, Slerp
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, draw_graph, grid_table, load, mono, words)
 
@@ -17,9 +18,26 @@ CORNERS = np.array([[(i >> 0) & 1, (i >> 1) & 1, (i >> 2) & 1] for i in range(8)
 class Derand(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.maxcut()
         self.pairwise()
         self.randu()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a maze with gold in it, and at every fork you toss a coin. On average, people come out with "
+            "fifty pieces. <bookmark mark='a'/> You'd like to be sure of fifty, without any luck. <bookmark "
+            "mark='b'/> Suppose that at every fork a sign tells you the average on each side. <bookmark "
+            "mark='c'/> Then put the coin away, and always take the better side. You can't do worse than fifty. "
+            "Why?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("maze + coin > gold_bar"), r"a coin at every fork"),
+                B.Panel(picture("!dice > gold_bar"), r"fifty, without luck?"),
+                B.Panel(B.row(pix.tree(('50', '40', '60'), lit=(2,))), r"a sign at every fork"),
+                B.Panel(picture("!coin > trophy"), r"always take the better side"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Removing the coins, \ and where they come from", r"Can we do without randomness?", lit=(1968,), extra=((1968, r"RANDU's planes"),), part=PART, said='Chapter fifteen. Removing the coins, and where they come from.')
@@ -57,16 +75,16 @@ class Derand(WatchScene):
                     color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Can the coins be removed? Sometimes, mechanically. <bookmark mark='a'/> MAX-CUT splits a graph's "
-            "vertices to maximize crossing edges. Finding the optimum is NP-hard. <bookmark mark='b'/> Independent "
-            'fair sides cut each edge with probability one half, so the expected cut is m over two. The small worked'
-            " graph has five edges and expectation two and a half. <bookmark mark='c'/> Fix vertices one at a time, "
-            'choosing the side with the larger conditional expectation. Edges to unassigned vertices still '
-            "contribute one half each. <bookmark mark='d'/> The two branch values average to the current "
-            'expectation, so the better branch cannot lower it. Our worked trace rises to a deterministic cut of '
-            "four. It does not claim the optimum in general. <bookmark mark='e'/> The separate sixty-vertex "
-            'experiment compares the deterministic result with two thousand sampled random cuts. Its measured values'
-            ' are shown below the worked proof.'
+            
+            "Can we take the coins away again? Sometimes, quite mechanically. <bookmark mark='a'/> Split the "
+            "points of a graph into two teams, so that as many edges as possible run between them. The best split "
+            "is hard to find. <bookmark mark='b'/> Toss a coin for each point, and every edge has an even chance "
+            "to cross. So on average, half of them do. This small graph has five edges, so that's two and a half. "
+            "<bookmark mark='c'/> Now decide the points one by one. For each side, work out the average you'd get "
+            "if the rest were still left to coins. Take the better side. <bookmark mark='d'/> The average can't "
+            "go down, since the two options average out to where you were. Here we end up with four, and no coin "
+            "was tossed. It may not always be the best. <bookmark mark='e'/> On a graph of sixty points, here's "
+            "the result next to two thousand random splits."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(graph), FadeIn(example), FadeIn(trace), FadeIn(trace_caption))
@@ -187,4 +205,3 @@ class Derand(WatchScene):
         cube.clear_updaters()
         self.wait(0.3)
         self.clear_scene()
-

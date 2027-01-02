@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -10,9 +12,25 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class PageRank(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.surfer()
         self.power()
         self.top()
+
+    def way_in(self):
+        with self.voiceover(
+            "Put a tourist in a strange city with no map. At every corner they pick a street at random. <bookmark "
+            "mark='a'/> After a few weeks, they've crossed some squares a hundred times, and some alleys never. "
+            "<bookmark mark='b'/> Nobody told them which places matter. The streets did. <bookmark mark='c'/> "
+            "What if you let somebody loose on the web in the same way?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("random_walk"), r"a random street at every corner"),
+                B.Panel(picture("pin*5"), r"some squares, again and again"),
+                B.Panel(B.city(), r"the streets decide what matters"),
+                B.Panel(picture("p1 > browser > browser > browser"), r"and on the web?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"PageRank", r"Which page matters most?", lit=(1998,), extra=((1998, r"Brin and Page"),), part=PART, said="Chapter fourteen. PageRank.")
@@ -49,16 +67,14 @@ class PageRank(WatchScene):
         if steps.width > 6.0:
             steps.scale_to_fit_width(6.0).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "PageRank assigns a stationary probability in a specified random-surfer model. <bookmark "
-            "mark='a'/> With probability zero point eight five, follow a uniformly chosen outgoing link; "
-            "otherwise jump uniformly to any page. At a page with no outgoing links, distribute its rank "
-            "uniformly too. <bookmark mark='b'/> The equation includes all three contributions: "
-            "teleportation, linked incoming rank, and dangling-page rank. That last term is needed for "
-            "the small graph drawn here. <bookmark mark='c'/> Circle sizes encode the computed stationary"
-            " probabilities, not a direct measurement of human importance. <bookmark mark='d'/> For "
-            "damping strictly below one and uniform teleportation on a nonempty finite graph, the "
-            "stationary vector is unique and power iteration converges. It is a model with a mathematical"
-            " guarantee, rather than a guarantee of ranking quality."
+            
+            "On the web, the tourist is called a random surfer. <bookmark mark='a'/> Most of the time, "
+            "eighty-five percent, they follow a random link. Otherwise they jump to any page at all. They also "
+            "jump when a page has no links. <bookmark mark='b'/> So a page's rank has three parts: a share of the "
+            "jumps, a share from the pages with no links, and whatever flows in from the pages that link to it. "
+            "<bookmark mark='c'/> A big circle is a page where the surfer spends a lot of time. <bookmark "
+            "mark='d'/> It sounds circular, since rank depends on rank. But there's exactly one answer, and you "
+            "can walk to it. That doesn't make it a good ranking. It makes it a well-defined one."
         ) as vo:
             self.play(FadeIn(head), Create(arrows), FadeIn(nodes))
             vo.wait_until("a")
@@ -104,15 +120,13 @@ class PageRank(WatchScene):
             MathTex(r"\|r-r^*\|_1\le\frac{\|T(r)-r\|_1}{1-d}",font_size=27,color=HEAD),
         ).arrange(DOWN,buff=.16).move_to([4.0,-2.65,0])
         with self.voiceover(
-            "Power iteration repeatedly applies the full surfer operator. <bookmark mark='a'/> Start with"
-            " uniform rank, scan every link and redistribute dangling mass in each round. The green curve"
-            " is the L1 change between successive vectors. <bookmark mark='b'/> Damping zero point eight "
-            "five gives an L1 contraction bound: changes are at most zero point eight five times the "
-            "preceding change. The dashed curve is a bound scaled from the first observed change, not an "
-            "exact error trajectory. <bookmark mark='c'/> We check the final vector with a separate "
-            "numerical operator, verify probability mass and compute its stationarity residual. Dividing "
-            "that residual by one minus damping bounds distance to the stationary vector. A small iterate"
-            " change is not itself proof that every pair of pages has a settled ordering."
+            
+            "So how do you find it? <bookmark mark='a'/> Give every page the same rank, apply the rule to all of "
+            "them, and do it again. The green curve shows how much changes each time. <bookmark mark='b'/> Every "
+            "round shrinks the change to at most eighty-five percent of the last. That's the dashed line, and we "
+            "do better than it here. <bookmark mark='c'/> We checked the end result with separate code. It hardly "
+            "moves when the rule is applied once more, and that tells us how far we can still be from the true "
+            "answer."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl), Create(line))
             vo.wait_until("a")
@@ -147,14 +161,13 @@ class PageRank(WatchScene):
         if side.width > 6.0:
             side.scale_to_fit_width(6.0).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "This ranking belongs to a synthetic graph. <bookmark mark='a'/> The reported overlap "
-            "compares its top ten by PageRank with its top ten by incoming-link count. <bookmark "
-            "mark='b'/> Preferential attachment makes old popular pages attractive to new links, so this "
-            "generator naturally couples those two measures. It is not a measurement of today's web. "
-            "<bookmark mark='c'/> PageRank weights links according to the linking page's rank, which "
-            "differs from merely counting incoming links. <bookmark mark='d'/> That difference does not "
-            "make the system immune to manipulation: link farms and other adversarial strategies require "
-            "additional ranking signals and defenses, as Part 47 discusses."
+            
+            "Here are the top pages of our artificial web. <bookmark mark='a'/> How many of the top ten would you "
+            "have found by simply counting links? This many. <bookmark mark='b'/> On this web the two go "
+            "together, because new pages were made to link to popular ones. <bookmark mark='c'/> The difference "
+            "is that a link from an important page is worth more. <bookmark mark='d'/> That's harder to fake, and "
+            "people faked it all the same, by building farms of pages that link to each other. Real search "
+            "engines need many more signals."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, s in zip("abcd", side):

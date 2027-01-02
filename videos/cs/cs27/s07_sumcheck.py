@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono,
                                    words)
@@ -16,10 +17,27 @@ def lit_tex(l):
 class Sumcheck(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.arith()
         self.rounds()
         self.cheat()
         self.ipspace()
+
+    def way_in(self):
+        with self.voiceover(
+            "A charity says it raised exactly a million pounds, in small gifts. You can't add them all up. "
+            "<bookmark mark='a'/> So you ask for the total of each half of the year. The two must add up. "
+            "<bookmark mark='b'/> Then you pick one half and ask for its halves, and so on, down to a single "
+            "receipt. <bookmark mark='c'/> But a lie could be hiding in the half you didn't pick. Could you leave "
+            "it nowhere to hide?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("piggy > ?"), r"a million, in small gifts"),
+                B.Panel(picture("calendar + calendar = piggy"), r"two halves must add up"),
+                B.Panel(B.row(D.stack(1) if 0 else pix.cells(["1/2","1/4","1/8","1/16"],color="#5AC8FA",side=1.4,size=42),B.arrow(),D.invoice(2.4),buff=0.6), r"down to one receipt"),
+                B.Panel(picture("mask > ?"), r"where could a lie hide?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Sum-check and IP = PSPACE", r"How can a verifier check an exponential sum?", lit=(1990,), extra=((1990, r"Lund--Fortnow--Karloff--Nisan; \ Shamir"),), part=PART, said="Chapter six. Sum-check and IP equals PSPACE.")
@@ -46,7 +64,14 @@ class Sumcheck(WatchScene):
             label(r"a sum of $2^n$ terms: \ too many for the verifier to add up", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.2).next_to(rules, DOWN, buff=0.45)
         with self.voiceover(
-            "Arithmetization converts a Boolean formula into a polynomial. <bookmark mark='a'/> Negation becomes one minus the variable; conjunction becomes multiplication; a clause becomes one minus the product of the false-literal indicators. <bookmark mark='b'/> On Boolean points this polynomial equals the formula. Summing over the Boolean cube therefore gives its satisfying-assignment count modulo the field characteristic. <bookmark mark='c'/> We use the prime field of ninety-seven elements. For this formula each variable occurs at most once per clause, so five is a valid individual-degree bound. Our implementation also handles repeated occurrences by enlarging that bound. <bookmark mark='d'/> The example has seven satisfying assignments, smaller than ninety-seven, so no ambiguity from modular counting arises. <bookmark mark='e'/> In general, a modulus larger than the possible count, or additional reconstruction information, is needed to recover the integer count. The protocol itself verifies a field-valued sum."
+            
+            "Now a formula of trues and falses becomes ordinary arithmetic. <bookmark mark='a'/> True is one and "
+            "false is zero. Not x becomes one minus x, and becomes times, and a clause turns into one minus a "
+            "product. <bookmark mark='b'/> Put in zeros and ones, and you get exactly the formula's answer. Add "
+            "that up over every choice, and you've counted the ways to satisfy it. <bookmark mark='c'/> But now "
+            "you can also put in two, or fifty. We count round a clock with ninety-seven numbers, and the degree "
+            "here is at most five. <bookmark mark='d'/> This formula can be satisfied in seven ways. <bookmark "
+            "mark='e'/> Seven fits on that clock. For bigger counts you'd need a bigger clock."
         ) as vo:
             self.play(FadeIn(head), FadeIn(f))
             vo.wait_until("a")
@@ -89,7 +114,13 @@ class Sumcheck(WatchScene):
                   font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.18).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "The verifier reduces the claimed sum one variable at a time. <bookmark mark='a'/> In each round the prover sends a univariate polynomial as six values at distinct field points, fixing a degree-at-most-five polynomial. <bookmark mark='b'/> The values at zero and one must add to the current claim. Only after receiving the message does the verifier draw an independent uniform challenge and update the claim by interpolation. <bookmark mark='c'/> After four rounds, the verifier evaluates the original arithmetized formula at the four challenges and compares it with the final claim. <bookmark mark='d'/> Communication and verifier arithmetic are polynomial in the number of variables, the degree bound and field-element bit length."
+            
+            "Here's how to leave a lie nowhere to hide. <bookmark mark='a'/> The prover sends the whole curve for "
+            "the first variable, described by six numbers. <bookmark mark='b'/> The values at zero and at one are "
+            "the two halves, so they must add up to the claim. Then the checker picks a random point anywhere on "
+            "the curve, and its value becomes the new claim. <bookmark mark='c'/> Do that four times, and every "
+            "variable has a number. The checker puts all four into the formula, just once, and compares. "
+            "<bookmark mark='d'/> So a sum with exponentially many terms is checked with a few small messages."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -123,7 +154,15 @@ class Sumcheck(WatchScene):
                   font_size=22, color=YES),
         ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.55)
         with self.voiceover(
-            "Soundness concerns every prover strategy, including adaptive ones. <bookmark mark='a'/> If the current claim is false, any polynomial that passes the sum-at-zero-and-one check must differ from the true polynomial. <bookmark mark='b'/> Two distinct polynomials of degree at most d agree at no more than d field points. <bookmark mark='c'/> Therefore, conditioned on any earlier transcript where the claim is still false, the next independent uniform challenge repairs that false claim with probability at most d divided by the field size. <bookmark mark='d'/> If no round repairs it, the final direct evaluation rejects. A union bound gives n d divided by the field size; a sequential conditional argument also gives one minus one minus d over p to the n. Independence between success events is unnecessary. <bookmark mark='e'/> Our specific cheating strategy adds a polynomial with chosen roots. Its measured frequency comes from three thousand trials, with ordinary sampling uncertainty. It is not a counterexample when a sample proportion lies above a theoretical probability bound. <bookmark mark='f'/> A larger field lowers the soundness bound."
+            
+            "What can a liar do? <bookmark mark='a'/> If the claim is false, the liar has to send a false curve, "
+            "or the two halves won't add up. <bookmark mark='b'/> But two different curves of low degree can "
+            "cross at only a few points. <bookmark mark='c'/> So the random point almost surely lands where they "
+            "differ, and then the liar has to defend a new lie. <bookmark mark='d'/> In the last round there's "
+            "nothing left to hide behind, because the checker works it out alone. The chance of slipping through "
+            "is at most the number of rounds times the degree, over the size of the clock. <bookmark mark='e'/> "
+            "Here's our best liar, in three thousand tries. <bookmark mark='f'/> With a clock of about a million, "
+            "it never got through."
         ) as vo:
             self.play(FadeIn(head))
             for mk, ln in zip("abcdef", lines):
@@ -137,15 +176,16 @@ class Sumcheck(WatchScene):
             return VGroup(*[Square(side_length=s, stroke_width=0, fill_color=GREY_B if (i + j) % 2 else GREY_D, fill_opacity=1).move_to([j * s, -i * s, 0]) for i in range(n) for j in range(n)],
                           *[Circle(radius=0.16, stroke_width=0, fill_color=c, fill_opacity=1).move_to([j * s, -i * s, 0]) for i, j, c in ((0, 2, NO), (1, 4, NO), (4, 1, YES), (3, 3, YES), (5, 4, YES))])
         with self.voiceover(
-            "This was a breakthrough. <bookmark mark='a'/> Sum-check shows that counting solutions has interactive "
-            "proofs, far beyond NP. <bookmark mark='b'/> Weeks later Adi Shamir extended it to quantified formulas: "
-            "a for-all becomes a product, an exists becomes one minus a product, and the same round-by-round checking "
-            "works. <bookmark mark='c'/> A trick to keep the degree low makes it go through n quantifiers. <bookmark "
-            "mark='d'/> In the other direction, an optimal prover can be simulated in polynomial space. <bookmark "
-            "mark='e'/> So IP equals PSPACE: a polynomial-time verifier with coins can be convinced of anything "
-            "provable in polynomial space, such as who wins a board game from a given position. <bookmark mark='f'/> "
-            "And the proof does not relativize: there are oracles relative to which it is false. It was the first "
-            "major technique to get past Part 26's first barrier."
+            
+            "This was a breakthrough. <bookmark mark='a'/> A conversation can prove how many solutions there are, "
+            "and nobody knows a short written proof for that. <bookmark mark='b'/> Weeks later Adi Shamir went "
+            "further, to formulas with for all and there exists. For all becomes a product, and there exists "
+            "becomes another. <bookmark mark='c'/> One more trick keeps the curves simple. <bookmark mark='d'/> "
+            "In the other direction, a perfect prover can be worked out with a polynomial amount of memory. "
+            "<bookmark mark='e'/> So talking with coins proves exactly what polynomial memory can compute. You "
+            "can be convinced who wins a board game, without ever seeing the winning line in full. <bookmark "
+            "mark='f'/> And it was the first big idea to get past one of the barriers that had stopped people on "
+            "P and NP."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(pix.math(r"\mathrm{IP} = \mathrm{PSPACE}", HEAD, 200), r"Shamir, 1990", HEAD),

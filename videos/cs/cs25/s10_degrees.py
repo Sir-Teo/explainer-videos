@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (fit_right, BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, mono)
 
@@ -7,9 +9,25 @@ from videos.cs.cs25.common import (fit_right, BG, CTRL, DATA, HEAD, LAM, NO, PAR
 class Degrees(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.oracles()
         self.ladder()
         self.post()
+
+    def way_in(self):
+        with self.voiceover(
+            "You find a lamp, and the genie inside knows one thing. Show it any program, and it tells you whether "
+            "that program ever stops. <bookmark mark='a'/> No more waiting. <bookmark mark='b'/> So you write new "
+            "programs, and these ones may ask the genie for help while they run. <bookmark mark='c'/> Will they "
+            "ever stop? The genie looks at them, and shrugs. You need a better genie."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("crystal"), r"it knows what stops"),
+                B.Panel(picture("!hourglass"), r"no more waiting"),
+                B.Panel(picture("code_page > crystal"), r"programs that may ask"),
+                B.Panel(picture("crystal > crystal > ?"), r"you need a better genie"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Oracles and the arithmetic hierarchy", r"Is there anything harder than halting?", lit=(1939, 1957), extra=((1939, r"Turing's oracles"), (1957, r"Friedberg--Muchnik")), part=PART, said="Chapter nine. Oracles and the arithmetic hierarchy.")
@@ -37,7 +55,13 @@ class Degrees(WatchScene):
                   r"\textbf{jumps}", font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.28).next_to(VGroup(m, o), DOWN, buff=0.7).set_x(0)
         with self.voiceover(
-            "An oracle answers a chosen membership query in one abstract step. <bookmark mark='a'/> Turing reducibility permits an algorithm to query the oracle during its computation. <bookmark mark='b'/> A K oracle decides a sigma-one question after a computable reduction to K and one query. <bookmark mark='c'/> The diagonal argument relativizes: machines with a K oracle cannot decide their own halting problem, K prime. <bookmark mark='d'/> Repeating the jump produces an infinite strictly increasing tower of Turing degrees."
+            
+            "Alan Turing imagined that genie in 1939, and called it an oracle. <bookmark mark='a'/> A program may "
+            "ask it a question at any moment, and the answer comes in one step. <bookmark mark='b'/> With an "
+            "oracle for K, one question settles whether an ordinary program stops. <bookmark mark='c'/> But do "
+            "the programs that ask it stop? The old argument works on them word for word, so they can't tell. "
+            "That question is called K prime. <bookmark mark='d'/> Above every question stands a harder one, for "
+            "ever."
         ) as vo:
             self.play(FadeIn(head), FadeIn(m), FadeIn(ml), FadeIn(o), FadeIn(ol))
             vo.wait_until("a")
@@ -77,7 +101,16 @@ class Degrees(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Count alternating quantifier BLOCKS over computable predicate matrices. <bookmark mark='a'/> Delta one means decidable sets. Bounded-formula delta zero is a different syntactic class. <bookmark mark='b'/> A leading existential block gives sigma one: for example there exists a time when M halts. <bookmark mark='c'/> A universal block gives pi one, including the displayed nonhalting formulations. These are upper-level formulations of conjectures, not completeness classifications of individual closed sentences. <bookmark mark='d'/> Finitely many halting inputs, FIN, is sigma-two-complete. <bookmark mark='e'/> Totality, TOT, is pi-two-complete. The other displayed conjectures admit pi-two formulations; that does not make them complete. <bookmark mark='f'/> Cofinitely many halting inputs, COF, is sigma-three-complete. <bookmark mark='g'/> Post's theorem says sigma n plus one is recognizable relative to the n-th jump; pi n plus one is co-recognizable relative to that oracle."
+            
+            "You can measure how hard a question is by how you have to ask it. <bookmark mark='a'/> At the bottom "
+            "are questions a program can simply decide. <bookmark mark='b'/> One step up: there is some moment "
+            "when it stops. One search is enough to confirm it. <bookmark mark='c'/> Or the other way round: for "
+            "every moment, it's still running. Goldbach's conjecture has that shape too. <bookmark mark='d'/> "
+            "Higher still: it stops on only finitely many inputs. There is a limit, and for everything beyond it, "
+            "no stop. <bookmark mark='e'/> Or: for every input, there is a moment when it stops. <bookmark "
+            "mark='f'/> And each new there is, or for every, can make it harder again. <bookmark mark='g'/> Emil "
+            "Post tied this ladder to the oracles. Each rung is what you can confirm, or refute, with the oracle "
+            "from the rung below."
         ) as vo:
             self.play(FadeIn(head))
             for mk, r in zip("abcdef", ladder):
@@ -113,7 +146,14 @@ class Degrees(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).next_to(VGroup(A, B), RIGHT, buff=0.9).shift(DOWN * 0.2)
         fit_right(lines)
         with self.voiceover(
-            "Post asked about the computably enumerable degrees below K. <bookmark mark='a'/> Must a recognizable set be decidable or complete? <bookmark mark='b'/> Friedberg and Muchnik constructed incomparable computably enumerable sets A and B. Both degrees are strictly between the decidable degree and K. <bookmark mark='c'/> Their priority constructions meet infinitely many requirements, each injured only finitely often by higher priorities. <bookmark mark='d'/> Sacks's density theorem inserts a degree between any two DISTINCT COMPARABLE computably enumerable degrees. It does not insert one between the incomparable A and B in this drawing. <bookmark mark='e'/> Finding convincing natural intermediate examples is a research theme, with naturalness an informal criterion. It is not the theorem that every conceivable natural problem is decidable or complete."
+            
+            "Take the questions where a yes can be confirmed. Every one Post knew was decidable, or as hard as "
+            "halting. <bookmark mark='a'/> Is there anything in between? <bookmark mark='b'/> It took until 1956 "
+            "and 1957, when Muchnik and Friedberg, each alone, built two sets, A and B. Both lie strictly "
+            "between, and neither helps you solve the other. <bookmark mark='c'/> They're built to meet an "
+            "endless list of demands, and each may be upset only finitely often. <bookmark mark='d'/> Between any "
+            "two such levels, one above the other, there's always a third. <bookmark mark='e'/> But these sets "
+            "are artificial. Nobody has found a convincing natural problem in between."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lo), FadeIn(hi), FadeIn(lol), FadeIn(hil))
             vo.wait_until("a")

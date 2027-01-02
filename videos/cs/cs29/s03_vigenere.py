@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import crypto as K
 from videos.cs.cs29.common import (BG, DATA, HEAD, NO, PART, YES, fit_right, load, mono)
@@ -18,9 +21,26 @@ def chi2(col, shift):
 class Vigenere(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.many()
         self.coincidence()
         self.columns()
+
+    def way_in(self):
+        with self.voiceover(
+            "Seven friends write a secret letter together. Each has an alphabet of their own, and they take "
+            "turns, one letter each, round and round. <bookmark mark='a'/> Now the same letter can come out in "
+            "seven different ways, so counting tells you nothing. <bookmark mark='b'/> But the first friend wrote "
+            "letter one, and letter eight, and letter fifteen. <bookmark mark='c'/> If only you knew how many "
+            "friends there were."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.people(7,"#5AC8FA",h=1.5,cols=7), r"seven friends, taking turns"),
+                B.Panel(B.row(B.say_("E","#FFD166",120),B.arrow(),pix.cells(('K', 'Q', 'X', 'E', 'V', 'B', 'M'),color="#5AC8FA",lit=(),hue="#FF7A7A",side=1.0,size=56),buff=0.5), r"one letter, seven disguises"),
+                B.Panel(B.row(pix.cells(tuple("1234567"),color="#5AC8FA",lit=(0,),side=0.8,size=44),pix.cells(("8","9","10","11","12","13","14"),color="#5AC8FA",lit=(0,),side=0.8,size=36),buff=0.15), r"the same friend again"),
+                B.Panel(B.row(B.people(3,"#5AC8FA",h=1.9),B.say_("?","#FFD166",180),buff=0.7), r"how many friends?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Vigen\`ere and the index of coincidence", r"What if every letter has its own shift?", lit=(1854, 1863, 1922), extra=((1854, r"Babbage breaks Vigen\`ere"), (1863, r"Kasiski"),
@@ -55,14 +75,14 @@ class Vigenere(WatchScene):
                   r"\ and it falls apart", font_size=22, color=NO),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "The defence against counting is to use many substitutions. <bookmark mark='a'/> Giovan Battista Bellaso "
-            "described it in 1553, and it was later credited to Blaise de Vigenère: shift each letter by the next "
-            "letter of a keyword, here BABBAGE, repeating. A shifts by zero, B by one, G by six. <bookmark mark='b'/> "
-            "Now the same plaintext letter becomes different ciphertext letters. These five E's are enciphered as "
-            "K, E, F, E and K. The letter counts flatten out, and al-Kindi's method has nothing to grip. <bookmark "
-            "mark='c'/> It was called the indecipherable cipher, and trusted for three hundred years. <bookmark "
-            "mark='d'/> Then Charles Babbage, in 1854, and Friedrich Kasiski, in 1863, saw the weakness: once you "
-            "know the length of the keyword, the cipher falls apart into simple shifts."
+            
+            "The seven friends are a keyword. <bookmark mark='a'/> Giovan Battista Bellaso described this in "
+            "1553, though Blaise de Vigenère later got the credit. Shift each letter by the next letter of the "
+            "word, here BABBAGE, over and over. A shifts by nothing, B by one, G by six. <bookmark mark='b'/> "
+            "These five E's come out as K, E, F, E and K. The counts flatten out, and al-Kindi has nothing to "
+            "hold on to. <bookmark mark='c'/> People called it the cipher that can't be read, and trusted it for "
+            "three hundred years. <bookmark mark='d'/> Then Charles Babbage, in 1854, and Friedrich Kasiski, in "
+            "1863, saw the weak spot. Find out how long the keyword is, and it's just a few simple shifts."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rp), FadeIn(tags[0]))
             vo.wait_until("a")
@@ -117,14 +137,15 @@ class Vigenere(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "William Friedman gave the test its modern form in 1922. <bookmark mark='a'/> The index of coincidence "
-            "is the chance that two letters picked at random from a text are the same. English is lumpy, with many "
-            "E's and T's, so it scores about six and a half percent; letters spread evenly score one in twenty-six, "
-            "under four percent. <bookmark mark='b'/> Our whole ciphertext scores four and a half: close to random, "
-            "as the cipher intends. <bookmark mark='c'/> Now guess a key length, and split the ciphertext into that "
-            "many columns: every first letter, every second letter, and so on. If the guess is right, each column was "
-            "shifted by a single letter, and its index jumps back up to English. <bookmark mark='d'/> Try every "
-            "length from one to twenty. Seven stands out, and fourteen, its double. The key has seven letters."
+            
+            "So how many friends are there? William Friedman found a lovely test in 1922. <bookmark mark='a'/> "
+            "Pick two letters of a text at random. What's the chance they're the same? In English, with all its "
+            "E's and T's, it's about six and a half per cent. If all letters were equally common, it would be "
+            "under four. <bookmark mark='b'/> Our whole secret text gives four and a half, which is close to "
+            "random. <bookmark mark='c'/> Now guess a length. Say seven: take every seventh letter. If you're "
+            "right, one friend wrote all of those, and the chance jumps back up to English. <bookmark mark='d'/> "
+            "We tried every length from one to twenty. Seven stands out, and so does fourteen, its double. The "
+            "keyword has seven letters."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(notes[0]))
             vo.wait_until("a")

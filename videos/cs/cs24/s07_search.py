@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, cells_row, grid_table, load, mono, words)
 
@@ -7,9 +10,25 @@ from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, cells_r
 class Searching(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.answer()
         self.pitfalls()
         self.gallop()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're moving house and need to hire a van. How big? <bookmark mark='a'/> Try one in your head. "
+            "Would it all fit in a small van? No. <bookmark mark='b'/> In the largest? Yes, easily. <bookmark "
+            "mark='c'/> And if one van is big enough, every bigger van is too. So try one in the middle, and "
+            "throw away half the choices. You never needed a sorted list for that."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house > carton*3 > ?"), r"how big a van?"),
+                B.Panel(picture("!van"), r"too small"),
+                B.Panel(picture("semi"), r"big enough"),
+                B.Panel(B.row(D.van(1.5), D.van(2.3), D.semi(3.4), buff=0.7), r"try the one in the middle"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Searching for the answer", r"When can you binary-search something that isn't an array?", lit=(1946, 1976), extra=((1946, r"Mauchly's binary search"), (1976, r"Bentley--Yao")), part=PART, said="Chapter six. Searching for the answer.")
@@ -45,16 +64,15 @@ class Searching(WatchScene):
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Binary search works on a monotone predicate, not just a sorted array. <bookmark mark='a'/> These "
-            "nonnegative package weights must be shipped in order within four days. <bookmark mark='b'/> A "
-            'greedy feasibility check fills each day until the next package would exceed capacity. Larger '
-            "capacities remain feasible. <bookmark mark='c'/> Search between the largest weight and the total "
-            'weight. The routine first checks that the upper bound is feasible, and counts that actual predicate '
-            "call along with the search calls. The minimum capacity is eighteen. <bookmark mark='d'/> State the "
-            'monotonicity and feasible-endpoint contract before applying this pattern to other problems. '
-            "<bookmark mark='e'/> The displayed lower-bound implementation has a separate half-open interval "
-            'invariant. Tests cover empty arrays and boundary answers; finite tests support the implementation '
-            'while the invariant explains its correctness.'
+            
+            "So binary search doesn't need a sorted list. It needs a question whose answers go no, no, no, and "
+            "then yes for ever. <bookmark mark='a'/> These packages must be shipped, in order, within four days. "
+            "How big a truck? <bookmark mark='b'/> To test one size, load each day until the next package won't "
+            "fit. Too small, and it takes more than four days. Once a size works, every larger one works. "
+            "<bookmark mark='c'/> So search between the heaviest single package and everything at once. The "
+            "smallest truck that works holds eighteen. <bookmark mark='d'/> The same pattern finds the smallest "
+            "largest load, or the earliest day that works. <bookmark mark='e'/> It sounds easy. Yet the first "
+            "binary search was published in 1946, and the first one that was right for every length in 1960."
         ) as vo:
             self.play(FadeIn(head), FadeIn(pk))
             vo.wait_until("a")
@@ -97,15 +115,15 @@ class Searching(WatchScene):
                   font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.22).next_to(code_, DOWN, buff=0.45)
         with self.voiceover(
-            "Binary search is famous for being easy to get wrong, so here is a version to trust. <bookmark "
-            "mark='a'/> Keep an invariant: everything to the left of lo is smaller than x, and everything from hi "
-            "onwards is at least x. Each step shrinks the gap between them, and when it closes, lo is the answer. "
-            "<bookmark mark='b'/> Use half-open ranges, from lo up to but not including hi, and the plus-or-minus-one "
-            "guesswork disappears: the empty range is simply lo equal to hi. <bookmark mark='c'/> Compute the middle "
-            "as lo plus half the difference. Adding lo and hi first overflows a 32-bit integer once an array has a "
-            "billion elements, a bug Joshua Bloch found in 2006 in Java's own library, where it had sat for nine "
-            "years. <bookmark mark='d'/> And return the boundary, the first position not less than x, rather than "
-            "just found or not found. Lower and upper bounds answer counting and range questions too."
+            
+            "Binary search is famous for being easy to get wrong, so here's a version to trust. <bookmark "
+            "mark='a'/> Everything to the left of lo is too small. Everything from hi onwards isn't. Each step "
+            "shrinks the gap, and when it closes, lo is the answer. <bookmark mark='b'/> Count the range from lo "
+            "up to, but not including, hi. Then an empty range is simply lo equal to hi, and there's no guessing "
+            "about plus or minus one. <bookmark mark='c'/> And find the middle as lo plus half the difference. "
+            "Adding lo and hi first overflows once an array has a billion elements. Joshua Bloch found that bug "
+            "in Java's own library in 2006, where it had sat for nine years. <bookmark mark='d'/> Finally, return "
+            "the boundary, rather than just found or not found. It answers more questions."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code_))
             for mk, n_ in zip("abcd", notes):
@@ -137,16 +155,15 @@ class Searching(WatchScene):
             notes.width = room
             notes.next_to(tab, RIGHT, buff=0.5).align_to(tab, UP)
         with self.voiceover(
-            "Sometimes you know roughly where the answer is. <bookmark mark='a'/> Galloping probes exponentially "
-            'increasing distances, then binary-searches the bracket. This routine searches a sorted suffix '
-            'starting at the supplied index. To obtain the global lower bound, all preceding elements must be '
-            "smaller than the target. <bookmark mark='b'/> Work is logarithmic in the distance plus one. The "
-            'table counts actual key reads for both methods, including bound construction, instead of '
-            "substituting a logarithmic estimate. <bookmark mark='c'/> Close answers can need fewer reads; the "
-            "crossover depends on the exact search loops and target. <bookmark mark='d'/> Merging sorted runs "
-            "and intersecting posting lists often provide a useful starting position. <bookmark mark='e'/> "
-            'Ternary search is a separate pattern for a unimodal objective on a valid finite interval; an '
-            'arbitrary function need not satisfy that premise.'
+            
+            "Sometimes you already know roughly where to look, just ahead of where you are. <bookmark mark='a'/> "
+            "So step one place ahead, then two, then four, then eight. Once you've gone too far, binary-search "
+            "the last gap. That is called galloping. <bookmark mark='b'/> It takes about log of the distance, not "
+            "log of the whole list. The table counts every key that each method reads. <bookmark mark='c'/> When "
+            "the answer is close, galloping reads fewer. When it's far away, plain binary search can win. "
+            "<bookmark mark='d'/> It's used when merging sorted runs, and when a search engine compares two lists "
+            "of pages. <bookmark mark='e'/> A cousin, ternary search, finds the top of a hill: a function that "
+            "rises and then falls. On any other shape it can be fooled."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
                       LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.15))

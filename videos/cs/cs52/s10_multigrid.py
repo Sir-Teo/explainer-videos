@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -32,11 +35,27 @@ def spectrum_bars(vals, half, x0=-5.6, y0=-1.6, width=11.2, height=3.3, top=2.4)
 class Multigrid(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.smoothing()
         self.spectrum()
         self.coarse()
         self.vcycle()
         self.cost()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're making the bed, and the duvet is a mess. You pat it, and the little creases are gone. "
+            "<bookmark mark='a'/> But there's one big, soft hump, and patting does nothing to it. <bookmark "
+            "mark='b'/> So you take two corners and shake the whole thing at once. The hump is gone. <bookmark "
+            "mark='c'/> Small movements for small creases, big for big. Computers get stuck on that hump too."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hand > bed"), r"pat it: small creases go"),
+                B.Panel(B.plot((lambda x: 0.1 + 0.8 * math.exp(-((x - 0.5) / 0.2) ** 2), '#5AC8FA')), r"but the big hump stays"),
+                B.Panel(B.row(B.pic('hand', 2.4), B.say_(r'$\leftarrow$'), D.bed(3.2), B.say_(r'$\rightarrow$'), B.pic('hand', 2.4), buff=0.5), r"so shake the whole thing"),
+                B.Panel(picture("calculator > ?"), r"computers get stuck there too"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Multigrid", r"Can a solver cost no more than reading its input?", lit=(1964, 1977), extra=((1964, r"Fedorenko: \ two grids"),
@@ -89,15 +108,15 @@ class Multigrid(WatchScene):
             ax.c2p(3, 0.17), aligned_edge=LEFT)
         l_hi = label(r"upper half: \ at most $\tfrac13$", font_size=17, color=YES).next_to(band, UP, buff=0.12)
         with self.voiceover(
-            "Go back to Poisson's equation, in one dimension to start: sixty-three unknowns, two on the diagonal "
-            "and minus one beside it. <bookmark mark='a'/> The simplest iteration, weighted Jacobi, moves each "
-            "unknown part of the way towards the value its own equation wants. <bookmark mark='b'/> Subtract the "
-            "true solution and b cancels: the error is multiplied by the same matrix at every sweep. "
-            "<bookmark mark='c'/> That matrix shares its eigenvectors with A, and they are sine waves: mode one "
-            "is a single smooth hump, mode sixty-three a zigzag. <bookmark mark='d'/> So each sweep simply scales "
-            "each mode, by a factor we can write down. <bookmark mark='e'/> Moving two thirds of the way, the "
-            "rough upper half of the modes shrinks by at least a factor of three per sweep. The smoothest mode "
-            "keeps nought point nine nine nine of itself."
+            
+            "Back to Poisson's equation, in one dimension to start, with sixty-three unknowns. <bookmark "
+            "mark='a'/> The simplest thing to do is called weighted Jacobi. Every unknown moves part of the way "
+            "towards the value its own equation wants. <bookmark mark='b'/> Subtract the true solution, and b "
+            "drops out. So each sweep multiplies the error by the same matrix. <bookmark mark='c'/> That matrix "
+            "has simple eigenvectors: sine waves. Mode one is a single smooth hump, and mode sixty-three is a "
+            "zigzag. <bookmark mark='d'/> So a sweep only shrinks each wave, by a factor we can write down. "
+            "<bookmark mark='e'/> The rough half of the waves shrinks at least threefold. The smoothest one keeps "
+            "nought point nine nine nine of itself."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")
@@ -208,14 +227,14 @@ class Multigrid(WatchScene):
         whys[2].next_to(loop, DOWN, buff=0.06).align_to(steps[2], LEFT)
         rec = label(r"same problem: \ recurse", font_size=18, color=HEAD).next_to(loop, RIGHT, buff=0.2)
         with self.voiceover(
-            "Here is the trick. <bookmark mark='a'/> A smooth wave on a fine grid of fifteen points, mode six, sits "
-            "in the lower half of the spectrum, where relaxation is slow. <bookmark mark='b'/> Keep every other "
-            "point. On the coarse grid of seven, the same wave is mode six of seven: in the upper half, where "
-            "relaxation is fast. <bookmark mark='c'/> So relax a few times, compute the residual, and carry it "
-            "down to the coarse grid. Solve there for the correction, interpolate it back, add it, and relax "
-            "again. Radii Fedorenko published this two-grid scheme in 1964, and Achi Brandt made it practical in "
-            "the 1970s. <bookmark mark='d'/> The coarse problem is the same kind of problem, so treat it the "
-            "same way."
+            
+            "Here's the trick. <bookmark mark='a'/> Take a smooth wave on a fine grid of fifteen points. This is "
+            "mode six, in the lower half, where sweeping is slow. <bookmark mark='b'/> Now keep only every other "
+            "point. On the coarse grid of seven, the same wave is mode six of seven. It has become rough, and "
+            "sweeping is fast. <bookmark mark='c'/> So sweep a few times, and carry what's left over down to the "
+            "coarse grid. Solve for the correction there, bring it back up, add it, and sweep again. Radii "
+            "Fedorenko published this in 1964, and Achi Brandt made it practical in the 1970s. <bookmark "
+            "mark='d'/> And the coarse problem is the same kind of problem, so treat it the same way."
         ) as vo:
             self.play(FadeIn(head), Create(ax), Create(wave), FadeIn(ill))
             vo.wait_until("a")
@@ -333,15 +352,15 @@ class Multigrid(WatchScene):
                              r"often serves as CG's preconditioner", 12.4, font_size=20, color=WHITE).to_edge(
             DOWN, buff=0.3)
         with self.voiceover(
-            "And each cycle is cheap. <bookmark mark='a'/> It relaxes on the finest grid, work proportional to n, "
-            "and then does the same on a grid with a quarter of the points. <bookmark mark='b'/> Unroll that: n, "
-            "times one plus a quarter plus a sixteenth and so on, <bookmark mark='c'/> which is four thirds of the "
-            "work on the finest grid alone. <bookmark mark='d'/> Now compare the ways of solving the same "
-            "Poisson problem. Dense elimination grows like n cubed; the band, row by row, like n squared; nested "
-            "dissection, and conjugate gradients, like n to the three halves. Multigrid grows like n. "
-            "<bookmark mark='e'/> That is the cost of reading the right-hand side, so no method can do better. For "
-            "unstructured problems, algebraic multigrid builds its coarse levels from the matrix itself, and is "
-            "often the preconditioner inside conjugate gradients."
+            
+            "And each cycle is cheap. <bookmark mark='a'/> The finest grid takes work in proportion to n. The "
+            "next one has a quarter of the points. <bookmark mark='b'/> Add them all up: n, times one plus a "
+            "quarter plus a sixteenth, and so on. <bookmark mark='c'/> That's only four thirds of the work on the "
+            "finest grid alone. <bookmark mark='d'/> Now compare. Dense elimination grows like n cubed. Row by "
+            "row, n squared. Nested dissection and conjugate gradients, n to the three halves. Multigrid grows "
+            "like n. <bookmark mark='e'/> Just reading the question costs that much, so nothing can grow more "
+            "slowly. For irregular problems there's algebraic multigrid, which builds its coarse levels from the "
+            "matrix itself."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

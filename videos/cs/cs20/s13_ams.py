@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -13,8 +14,25 @@ from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Ams(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.moments()
         self.sketch()
+
+    def way_in(self):
+        with self.voiceover(
+            "There are two villages, with a hundred people in each. In the first, no two families share a name. "
+            "In the second, half the people are called Jones. <bookmark mark='a'/> Stop two people at random. Do "
+            "they have the same name? <bookmark mark='b'/> In the first village, hardly ever. In the second, "
+            "about one time in four. <bookmark mark='c'/> So one number can tell you how lopsided a place is. Can "
+            "you find it without writing down the names?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house*6 vs house*6"), r"two villages, a hundred each"),
+                B.Panel(picture("p1 + p1 > ?"), r"do these two share a name?"),
+                B.Panel(B.bars([(2,'rarely','','#5AC8FA'),(25,'1 in 4','','#FFD166')],2.8,1.3,1.2), r"how often two names match"),
+                B.Panel(picture("!clipboard > ?"), r"without writing the names down?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Sketching the second moment", r"How skewed is a stream?", lit=(1996,), extra=((1996, r"Alon, Matias and Szegedy"),), part=PART, said='Chapter twelve. Sketching the second moment.')
@@ -72,18 +90,17 @@ class Ams(WatchScene):
                         font_size=20, color=HEAD).to_edge(DOWN, buff=0.32)
         with self.voiceover(
             (
-            "Alon, Matias and Szegedy gave a foundational streaming result in 1996. <bookmark mark='a'/> Assign "
-            'every item a consistent random sign, plus or minus one. On each arrival add its sign to counter Z. In '
-            'the worked six-arrival stream, the counter ends at two, so this one squared estimate is four; the true '
-            "second moment is fourteen. <bookmark mark='b'/> Algebraically, Z squared is the sum of squared "
-            "frequencies plus cross terms involving two different signs. <bookmark mark='c'/> Unbiased pairwise-"
-            'independent signs make those cross terms vanish in expectation. Averaging over all eight sign '
-            "assignments in this three-item example gives exactly fourteen. <bookmark mark='d'/> Four-wise "
-            "independence gives variance at most twice F two squared. <bookmark mark='e'/> Averaging k independent "
-            'counters gives relative standard deviation at most the square root of two divided by k. Chebyshev '
-            'bounds a chosen error threshold; independent groups and their median amplify confidence. <bookmark '
-            "mark='f'/> This is the median-of-means construction: a standard-error scale becomes a probability "
-            'statement only after specifying the threshold and group count.'
+            
+            "In 1996 Alon, Matias and Szegedy found a beautiful way. <bookmark mark='a'/> Give every item a "
+            "random sign, plus or minus, and always the same one. When an item comes, add its sign to a single "
+            "counter. Here, after six arrivals, the counter says two. Square it, and you get four. The true "
+            "answer is fourteen. <bookmark mark='b'/> So one try can be far off. The square holds the number we "
+            "want, plus a mess of terms that mix two different items. <bookmark mark='c'/> But those have random "
+            "signs, and on average they cancel. Take all eight ways to choose the signs here, and the average is "
+            "exactly fourteen. <bookmark mark='d'/> How far off is it usually? With slightly better random signs, "
+            "that can be limited too. <bookmark mark='e'/> Averaging k counters cuts the typical error to the "
+            "root of two over k. <bookmark mark='f'/> And for a firm promise, make several such averages, and "
+            "take the one in the middle."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(trace), FadeIn(witness))
@@ -96,4 +113,3 @@ class Ams(WatchScene):
                     self.play(Indicate(witness, color=YES))
         self.wait(0.3)
         self.clear_scene()
-

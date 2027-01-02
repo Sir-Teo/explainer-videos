@@ -36,5 +36,6 @@
  "Multiply a huge matrix by a thin random matrix. What does the product capture?": "把一个巨大的矩阵乘以一个瘦长的随机矩阵。乘积捕捉到了什么？",
  "The matrix's dominant directions, with high probability.": "这个矩阵的主导方向，以很高的概率。",
  "Last checkpoint. Why are stiff equations hard for explicit methods? And why do symplectic methods suit orbits?": "最后一个检查点。为什么刚性方程对显式方法很难？为什么辛方法适合轨道问题？",
- "Stability, not accuracy, forces a tiny step. And their energy error stays bounded over millions of steps instead of drifting.": "迫使步长很小的是稳定性，而不是精度。而辛方法的能量误差在几百万步里都保持有界，而不是漂移。"
+ "Stability, not accuracy, forces a tiny step. And their energy error stays bounded over millions of steps instead of drifting.": "迫使步长很小的是稳定性，而不是精度。而辛方法的能量误差在几百万步里都保持有界，而不是漂移。",
+ "Next time, Part 53: quantum computation. A qubit is a unit vector in a two-dimensional complex space, <bookmark mark='a'/> a gate is a unitary matrix, and a computation is a product of them, linear algebra again. <bookmark mark='b'/> Interference makes wrong answers cancel, <bookmark mark='c'/> and one algorithm built on it, Shor's, would end the public-key cryptography of Part 30.": "下一次，第53部分：量子计算。量子比特是二维复空间里的单位向量， <bookmark mark='a'/> 门是酉矩阵，计算是它们的乘积，又是线性代数。 <bookmark mark='b'/> 干涉让错误的答案互相抵消， <bookmark mark='c'/> 建立在它上面的一个算法，Shor 算法，会终结第30部分的公钥密码。"
 }

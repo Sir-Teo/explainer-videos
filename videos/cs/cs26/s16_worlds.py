@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right)
 
@@ -11,9 +12,25 @@ from videos.cs.cs26.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Worlds(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.five()
         self.if_equal()
         self.unprovable()
+
+    def way_in(self):
+        with self.voiceover(
+            "One morning the news says that somebody has found a fast way to solve every puzzle whose answer is "
+            "easy to check. <bookmark mark='a'/> By lunch, the lorries have perfect routes and the school "
+            "timetable finally fits. <bookmark mark='b'/> By evening your bank has shut its website, because "
+            "breaking its codes is a puzzle too. <bookmark mark='c'/> Was that a good day or a bad one?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("newspaper > puzzle"), r"every puzzle, solved fast"),
+                B.Panel(picture("truck + calendar"), r"perfect routes by lunch"),
+                B.Panel(picture("bank_building > !lock"), r"codes are puzzles too"),
+                B.Panel(picture("sun or storm"), r"a good day or a bad one?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Five possible worlds", r"What would each answer mean?", lit=(1995,), extra=((1995, r"Impagliazzo"),), part=PART, said="Chapter fifteen. Five possible worlds.")
@@ -44,7 +61,15 @@ class Worlds(WatchScene):
         note = label('hypothetical worlds with distributional / security assumptions; P $\\ne$ NP alone does not choose one',
                      font_size=22, color=WHITE).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Impagliazzo's five worlds organize hypothetical possibilities. <bookmark mark='a'/> Algorithmica means P equals NP. <bookmark mark='b'/> Heuristica keeps worst-case hardness while NP problems are easy on the relevant efficiently samplable distributions; it does not say every generated input is easy. <bookmark mark='c'/> Pessiland has average-case hard NP problems but no one-way functions. <bookmark mark='d'/> Minicrypt has one-way functions and the private-key primitives they imply, while public-key cryptography remains unavailable in the intended picture. <bookmark mark='e'/> Cryptomania adds public-key cryptographic capabilities. These are informal worlds with specific distributional and security assumptions, rather than five proven consistency theorems. <bookmark mark='f'/> P differs from NP alone does not choose among the average-case and cryptographic worlds. Parts 29 and 30 develop those distinctions."
+            
+            "In 1995 Russell Impagliazzo described five worlds, and we don't know which one is ours. <bookmark "
+            "mark='a'/> In Algorithmica, P equals NP. <bookmark mark='b'/> In Heuristica, hard puzzles exist, but "
+            "you never meet one. The ones that turn up are easy, apart from rare exceptions. <bookmark mark='c'/> "
+            "Pessiland is the worst. Ordinary puzzles are hard, and you still can't build any codes out of them. "
+            "<bookmark mark='d'/> In Minicrypt, some things are easy to do and hard to undo. That's enough for "
+            "codes between people who already share a key. <bookmark mark='e'/> In Cryptomania, even strangers "
+            "can agree on a secret. Everyone who shops online is betting on that one. <bookmark mark='f'/> "
+            "Proving that P and NP are different would only rule out the first."
         ) as vo:
             self.play(FadeIn(head))
             for mk, c in zip("abcde", cards):
@@ -62,7 +87,16 @@ class Worlds(WatchScene):
                  say="Suppose P equals NP, with a practical algorithm. What would break?",
                  reveal="Most of public-key cryptography, along with the hardness of finding proofs.")
         with self.voiceover(
-            "What would P equals NP imply? <bookmark mark='a'/> A bounded proof search with an efficiently checkable formal proof could recover a proof in polynomial time in the statement and the chosen length bound. It would not decide unbounded mathematical truth. <bookmark mark='b'/> Efficiently verifiable finite scheduling and routing objectives could be optimized through decision queries. <bookmark mark='c'/> Certain bounded circuit-learning searches would become efficient; finding the smallest unrestricted program remains undecidable. <bookmark mark='d'/> Computational cryptography based on one-way functions would fail. Information-theoretic secrecy, including a properly used one-time pad, is outside that conclusion. <bookmark mark='e'/> Large exponents, constants and the need to identify an algorithm could still make the theorem impractical. <bookmark mark='f'/> Historical opinion polls measure researchers' beliefs, not evidence of a mathematical separation. <bookmark mark='g'/> The Clay prize recognizes a valid resolution; neither applications nor consensus substitute for a proof."
+            
+            
+            "Suppose P equals NP, and suppose the method is practical. <bookmark mark='a'/> Any theorem with a "
+            "reasonably short proof could be found by machine. <bookmark mark='b'/> Routes and timetables could "
+            "be made as good as possible. <bookmark mark='c'/> You could find the smallest circuit that fits your "
+            "examples. The shortest program would still be out of reach. <bookmark mark='d'/> And nearly all the "
+            "codes on the internet would break. The one-time pad would survive, since it never depended on hard "
+            "puzzles. <bookmark mark='e'/> Large exponents could still mean that nothing changes. <bookmark "
+            "mark='f'/> Most researchers think that P and NP are different. An opinion poll isn't evidence, "
+            "though. <bookmark mark='g'/> There's a million-dollar prize for a proof, whichever way it goes."
         ) as vo:
             B.storyboard(self, vo, ["a", "b", "c", "d", "Large exponents", "f", "g"], [
                 B.Panel(B.pair(B.say_(r"$P = NP$", "#5AC8FA"), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"suppose it were true"),
@@ -78,7 +112,15 @@ class Worlds(WatchScene):
 
     def unprovable(self):
         with self.voiceover(
-            "Could the unrelativized question be independent of our axioms? <bookmark mark='a'/> Part 25 explained that effective arithmetic theories can leave statements undecided. <bookmark mark='b'/> P differs from NP can be expressed by saying that every clocked polynomial-time SAT decider has a finite counterexample. Encoding machines and polynomial clocks gives a universal-existential arithmetic form; quantifier count alone is no evidence of independence. <bookmark mark='c'/> Relative independence examples concern particular constructed oracles and specified formal theories. They do not prove that ordinary P versus NP is independent of ZFC. <bookmark mark='d'/> No such independence conclusion is established here. <bookmark mark='e'/> The connections between algorithms and lower bounds instead provide concrete mathematical methods for continued work."
+            
+            "Could it be that nobody can ever prove it, one way or the other? <bookmark mark='a'/> We know that "
+            "every strong system of axioms leaves some statements undecided. Might this be one? <bookmark "
+            "mark='b'/> The claim says: every fast program for SAT makes a mistake somewhere. That's a statement "
+            "about whole numbers, and it may or may not be provable. <bookmark mark='c'/> There are statements "
+            "like it, about specially built oracles, that certain systems can't decide. But that's about those "
+            "oracles. <bookmark mark='d'/> For the real question, nobody has shown anything of the kind. "
+            "<bookmark mark='e'/> And meanwhile there's work to do, since a clever algorithm can turn into a "
+            "proof that something else is hard."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(pix.math(r"\mathsf{P} \overset{?}{=} \mathsf{NP}", HEAD, 150), B.pic("lock", 2.2), buff=1.1), r"could nobody ever prove it?", HEAD),

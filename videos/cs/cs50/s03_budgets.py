@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace
 
@@ -28,10 +30,26 @@ def defn(title, body, col, w=4.0, h=2.2):
 class Budgets(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.terms()
         self.budget()
         self.burn()
         self.rules()
+
+    def way_in(self):
+        with self.voiceover(
+            "A school lets you be late three times a term. Then there's a letter home. <bookmark mark='a'/> One "
+            "pupil gets up at five, to be sure. <bookmark mark='b'/> Another uses the three for mornings that "
+            "were worth it. <bookmark mark='c'/> And a third is late twice in the first week. Nothing has "
+            "happened yet, but somebody should be worried. How late is that, really?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("schoolhouse + clock"), r"late three times, no more"),
+                B.Panel(picture("bed > clock"), r"never late, always tired"),
+                B.Panel(B.row(B.pic('seal', 1.9), B.pic('seal', 1.9), B.pic('seal', 1.9), buff=0.6), r"three chances, well spent"),
+                B.Panel(B.row(B.crossed(B.pic('seal', 1.9)), B.crossed(B.pic('seal', 1.9)), B.pic('seal', 1.9), buff=0.6), r"two gone in the first week"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"SLOs and error budgets", r"How unreliable may we be, \ and when should someone wake?", lit=(2016, 2018), extra=((2016, r"Beyer et al.: \ \textit{Site Reliability Engineering}"),
@@ -67,14 +85,15 @@ class Budgets(WatchScene):
         foot = wrapped_label(r"between the SLO and perfection lies the room to change things", 12.0, font_size=20,
                              color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Reliability needs three words. <bookmark mark='a'/> An indicator, the SLI, is something measured: of the "
-            "valid requests, the fraction that were good, say answered correctly within three hundred milliseconds. "
-            "<bookmark mark='b'/> An objective, the SLO, is the target for that indicator over a window: here "
-            "ninety-nine point nine percent over thirty days. It is an engineering choice, and it should be what users "
-            "actually notice. <bookmark mark='c'/> An agreement, the SLA, is a contract with consequences, refunds "
-            "when it is broken, and so it is set looser than the objective. <bookmark mark='d'/> In our synthetic "
-            "month the indicator came in at ninety-nine point nine four five percent. It met the objective, and the "
-            "gap between the objective and perfection is not waste. It is room to change things."
+            
+            "Three terms you'll hear everywhere. <bookmark mark='a'/> An indicator, or SLI, is what you measure: "
+            "of all the real requests, how many were good, say answered correctly within three hundred "
+            "milliseconds. <bookmark mark='b'/> An objective, or SLO, is the target you set yourself: here "
+            "ninety-nine point nine percent over thirty days. Choose something users would notice. <bookmark "
+            "mark='c'/> An agreement, or SLA, is a contract. Break it and you pay money back, so it's set looser "
+            "than the objective. <bookmark mark='d'/> Our synthetic month came in at ninety-nine point nine four "
+            "five percent. It met the objective. And the gap between the objective and perfection isn't waste. "
+            "It's room to change things."
         ) as vo:
             self.play(FadeIn(head), Create(line), FadeIn(nums))
             vo.wait_until("a")
@@ -214,14 +233,15 @@ class Budgets(WatchScene):
                               r"hour is worth waking someone; \ 10\% over three days is worth a ticket", 6.0,
                               font_size=18, color=GREY_A).next_to(tab, DOWN, buff=0.35).align_to(tab, LEFT)
         with self.voiceover(
-            "When should the budget wake someone up? <bookmark mark='a'/> Measure the burn rate: the error rate "
-            "divided by the rate the objective allows. A burn rate of one spends the budget in exactly thirty days; "
-            "a burn rate of b spends it in thirty days over b. <bookmark mark='b'/> Two lasts fifteen days; six, five "
-            "days; fourteen point four, just over two days. <bookmark mark='c'/> Now turn it around. To page when a "
-            "share f of the month's budget has gone within a window w, the threshold is f times seven hundred and "
-            "twenty hours, over w. <bookmark mark='d'/> The Site Reliability Workbook's choices: two percent in an "
-            "hour gives fourteen point four, and pages; five percent in six hours gives six, and pages; ten percent "
-            "in three days gives one, and opens a ticket for working hours."
+            
+            "When should somebody be woken up? <bookmark mark='a'/> Look at how fast the budget is going. Divide "
+            "the error rate by the rate the objective allows, and call it the burn rate. At one, the budget lasts "
+            "exactly thirty days. <bookmark mark='b'/> At two, fifteen days. At six, five days. At fourteen point "
+            "four, just over two. <bookmark mark='c'/> Now turn it round. If you want to know when a share f of "
+            "the month has gone within a window of w hours, the limit is f times seven hundred and twenty, over "
+            "w. <bookmark mark='d'/> Google's workbook picks three. Two percent in an hour is fourteen point "
+            "four, and wakes someone. Five percent in six hours is six, and wakes someone too. Ten percent in "
+            "three days is one, and can wait for office hours."
         ) as vo:
             self.play(FadeIn(head), Write(eq[0]))
             vo.wait_until("a")
@@ -295,16 +315,16 @@ class Budgets(WatchScene):
                            r"length \ (5 min for 1 h, \ 30 min for 6 h), \ so the page stops soon after the errors do",
                            12.4, font_size=19, color=WHITE).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "We scored five alerting rules from the Workbook on this month, counting an incident as worth a page if it "
-            "costs at least two percent of the budget. <bookmark mark='a'/> Paging whenever the error rate exceeds "
-            "the objective over ten minutes catches everything at once, and pages twenty times, including for blips "
-            "that cost half a percent. <bookmark mark='b'/> A thirty-six-hour window is quiet for blips, but slow to "
-            "notice and slower to stop: it keeps paging for a day and a half after the outage. "
-            "<bookmark mark='c'/> A single fast burn threshold misses the degradation and the leak entirely. "
-            "<bookmark mark='d'/> Two burn rates, with a ticket for the slowest, catch all three significant "
-            "incidents, but the six-hour window keeps the page firing for six hours. <bookmark mark='e'/> The cure "
-            "is a second, short window that must agree: the alert ends half an hour after the outage does. That last "
-            "rule is the Workbook's recommendation."
+            
+            "We tried five rules on this month. An incident deserves a page if it costs at least two percent of "
+            "the budget. <bookmark mark='a'/> Page whenever errors pass the objective over ten minutes, and you "
+            "catch everything at once. You're also woken twenty times, some of them for blips that cost half a "
+            "percent. <bookmark mark='b'/> Use a window of thirty-six hours, and blips stay quiet. But it's slow "
+            "to notice, and it goes on paging for a day and a half after the outage. <bookmark mark='c'/> One "
+            "fast burn rate alone misses the degradation and the leak. <bookmark mark='d'/> Two burn rates, with "
+            "a ticket for the slowest, catch all three. But the page rings for six hours. <bookmark mark='e'/> So "
+            "add a second, short window that has to agree, and the alert stops half an hour after the outage "
+            "does. That last rule is the one the workbook recommends."
         ) as vo:
             self.play(FadeIn(head), FadeIn(hdr), Create(rule))
             for mk, g in zip("abcde", rows):

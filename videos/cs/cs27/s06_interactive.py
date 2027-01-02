@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono)
 
@@ -19,8 +20,24 @@ def pentagraph(edges, center, r=0.8, color=DATA):
 class Interactive(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.gni()
         self.classes()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your friend swears that two colas taste different. To you they're exactly the same. <bookmark "
+            "mark='a'/> So you turn your back, pour one of them in secret, and ask which one it is. <bookmark "
+            "mark='b'/> Once could be luck. Twenty times in a row couldn't. <bookmark mark='c'/> You still can't "
+            "taste it, and yet you're convinced. What else could somebody prove, just by answering questions?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.can(2.6),B.say_(r"$\ne$","#FFD166",130),D.can(2.6),buff=0.8), r"are they different?"),
+                B.Panel(B.row(D.can(2.2),B.arrow(),B.pic("teacup",2.0),B.arrow(),B.say_(r"which?","#FFD166",90),buff=0.5), r"poured in secret"),
+                B.Panel(B.row(pix.tick(1.1),pix.tick(1.1),pix.tick(1.1),B.say_(r"$\times$ 20","#4ADE80",100),buff=0.5), r"twenty in a row"),
+                B.Panel(picture("person > speech > person"), r"convinced, just by asking"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Interactive proofs", r"Can a conversation prove more than a document?", lit=(1985,), extra=((1985, r"Goldwasser--Micali--Rackoff; \ Babai"),), part=PART, said="Chapter five. Interactive proofs.")
@@ -52,16 +69,16 @@ class Interactive(WatchScene):
         note = label(r"no short certificate for non-isomorphism is known: \ interaction does what a written proof "
                      r"apparently cannot", font_size=21, color=LAM).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "How do you prove that two graphs are different? For sameness, the matching of vertices is a short "
-            "certificate. For difference, none is known. But a conversation works. <bookmark mark='a'/> The verifier "
-            "flips a coin, picks one of the two graphs, scrambles its vertex labels, and shows the result to the "
-            "prover. <bookmark mark='b'/> The prover, who has unlimited computing power, says which graph it came "
-            "from. <bookmark mark='c'/> The verifier accepts if the answer matches the coin. <bookmark mark='d'/> If "
-            "the graphs really differ, the prover can always tell, and our honest prover was right every time. "
-            "<bookmark mark='e'/> If they are the same, the scrambled graph carries no information about the coin, "
-            "and the prover can only guess: forty-nine percent in our two thousand rounds. <bookmark mark='f'/> Twenty "
-            "rounds push a bluffer's chances below one in a million. <bookmark mark='g'/> Interaction has proved "
-            "something no known written proof can."
+            
+            "Now the colas become two networks. To prove they're the same, you show which point matches which. "
+            "But how do you prove they're different? <bookmark mark='a'/> The checker tosses a coin in secret, "
+            "picks one of the two, scrambles its names, and shows it. <bookmark mark='b'/> The prover, who can "
+            "compute anything, says which one it was. <bookmark mark='c'/> If the answer matches the coin, the "
+            "checker is happier. <bookmark mark='d'/> If the two really differ, the prover can always tell, and "
+            "ours never missed. <bookmark mark='e'/> If they're the same, all that's left is to guess. Our "
+            "bluffer got forty-nine per cent right, in two thousand rounds. <bookmark mark='f'/> After twenty "
+            "rounds, a bluffer has less than one chance in a million. <bookmark mark='g'/> Nobody knows a short "
+            "written proof that does this."
         ) as vo:
             self.play(FadeIn(head), FadeIn(G0), FadeIn(G1), FadeIn(l0), FadeIn(l1))
             for mk, st in zip("abcdef", steps):
@@ -74,7 +91,16 @@ class Interactive(WatchScene):
 
     def classes(self):
         with self.voiceover(
-            "IP formalizes interactive proofs with a probabilistic polynomial-time verifier and a computationally unbounded prover. <bookmark mark='a'/> The conversation has polynomially many rounds and polynomial communication. <bookmark mark='b'/> Completeness says that for a true input there exists a prover strategy making the verifier accept with probability at least two thirds. <bookmark mark='c'/> Soundness says that for a false input every prover strategy is accepted with probability at most one third. The input is fixed; probability is over verifier randomness. <bookmark mark='d'/> Goldwasser, Micali and Rackoff introduced the framework together with zero knowledge. <bookmark mark='e'/> Babai’s Arthur–Merlin protocols expose the verifier’s random coins. Constant-round AM is distinguished from the full polynomial-round class. <bookmark mark='f'/> Goldwasser and Sipser showed that private coins can be replaced by public coins with controlled round overhead; allowing polynomially many rounds preserves the power of IP. <bookmark mark='g'/> NP is the one-message deterministic-verification special case. IP equals PSPACE, but a strict separation between NP and IP has not been proved."
+            
+            "Here are the rules of the game. The checker is quick and has coins. The prover can compute anything, "
+            "and may be lying. <bookmark mark='a'/> They talk for a reasonable number of rounds. <bookmark "
+            "mark='b'/> If the claim is true, an honest prover convinces the checker at least two times in three. "
+            "<bookmark mark='c'/> If it's false, no prover, however cunning, gets through more than one time in "
+            "three. Repeat it, and both get as good as you like. <bookmark mark='d'/> Goldwasser, Micali and "
+            "Rackoff set this up in 1985. <bookmark mark='e'/> László Babai had a version where everyone can see "
+            "the coins. <bookmark mark='f'/> It turns out that hiding them hardly matters. <bookmark mark='g'/> "
+            "An ordinary written proof is just one message, and that gives you NP. Talking gives you a class "
+            "called IP, and what that equals is a surprise."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.row(B.named(D.person(2.2, DATA), r"verifier", DATA, 48), B.pic("speech", 1.9), B.named(B.pic("robot_head", 2.2), r"prover", LAM, 48), buff=0.9), r"a proof can be a conversation", HEAD),

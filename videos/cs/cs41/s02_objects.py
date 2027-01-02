@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono)
 
@@ -11,11 +12,28 @@ from videos.cs.cs41.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_bl
 class Objects(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.kinds()
         self.ripple()
         self.integrity()
         self.refs()
         self.three_trees()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a folder there are three files: essay final, essay final two, and essay really final. <bookmark "
+            "mark='a'/> Which one did you hand in? The names can't tell you, because you made them up. <bookmark "
+            "mark='b'/> So work out each name from what's inside the file. Change one comma, and the name "
+            "changes. <bookmark mark='c'/> Two files with the same name are the same file. Git is built on that "
+            "one idea."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[pix.box(x, c, 46, w=3.4, h=1.5) for x, c in (('final', '#5AC8FA'), ('final 2', '#FFD166'), ('really final', '#FF7A7A'))], buff=0.4), r"three names, one essay"),
+                B.Panel(picture("two_docs > ?"), r"which one did you hand in?"),
+                B.Panel(B.row(B.pic('two_docs', 2.0) if 0 else B.pic('code_page', 2.2), B.arrow(), B.pic('hash', 1.9), B.arrow(), pix.mono('9f3c1a', '#4CD98A', 76), buff=0.5), r"the name comes from what's inside"),
+                B.Panel(picture("seal"), r"same name, same file"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Git's objects", r"What is a commit, \ exactly?", lit=(1979, 2005), extra=((1979, r"Merkle: \ hash trees"), (2005, r"Torvalds: \ git")), part=PART, said="Chapter one. Git's objects.")
@@ -52,13 +70,15 @@ class Objects(WatchScene):
                           r"2017)", 5.2, font_size=19, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to([3.9, -0.2, 0])
         with self.voiceover(
-            "Git stores four kinds of object, each named by the hash of its contents. <bookmark mark='a'/> A blob is "
-            "a file's bytes and nothing else, not even its name. A tree is a directory: for each entry, its mode, "
-            "its name and the name of the object it points to. A commit names one tree, the snapshot of the whole "
-            "project, plus its parent commits, its author and a message. <bookmark mark='b'/> And a tag names a "
-            "commit, usually with a signature. <bookmark mark='c'/> Nothing is ever overwritten. A new version of a "
-            "file is a new blob with a new name; the old one stays. <bookmark mark='d'/> The hash was SHA-1, and "
-            "since researchers produced a practical SHA-1 collision in 2017, git has been moving to SHA-256."
+            
+            "Git keeps four kinds of object, each named by the hash of what's in it. <bookmark mark='a'/> A blob "
+            "is the bytes of a file, and nothing else, not even the file's name. A tree is a directory: a list of "
+            "names, each pointing to a blob or another tree. A commit points to one tree, which is the whole "
+            "project at that moment. It also holds its parent commits, an author and a message. <bookmark "
+            "mark='b'/> And a tag gives a commit a lasting name, usually signed. <bookmark mark='c'/> Nothing is "
+            "ever overwritten. A new version of a file is a new blob with a new name, and the old one stays. "
+            "<bookmark mark='d'/> The hash was SHA-1. In 2017 researchers found two files with the same SHA-1, so "
+            "git has been moving to SHA-256."
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes[0]), FadeIn(notes[0]))
             vo.wait_until("a")
@@ -142,14 +162,15 @@ class Objects(WatchScene):
             g = pix.graph({k: (2.0 * k, 0) for k in range(n)}, [(k + 1, k) for k in range(n - 1)], directed=True, names={k: "" for k in range(n)}, colors=cols, r=0.5)
             return VGroup(g, B.note_(name, YES, 44).next_to(g[1][at], UP, buff=0.35))
         with self.voiceover(
-            "Hashes are not names people can use, so git adds a thin layer of mutable pointers. "
-            "<bookmark mark='a'/> A branch is a small file containing one commit's name. Committing writes a new "
-            "commit whose parent is the old one, and moves the branch to it. HEAD records which branch you are on. "
-            "<bookmark mark='b'/> The index is the tree of the next commit, being assembled: adding a file writes its "
-            "blob and records it there. <bookmark mark='c'/> Checking out another commit rewrites the working files "
-            "to match its tree, touching only paths whose names differ. <bookmark mark='d'/> And the reflog records "
-            "every position each branch has had, so a commit you think you lost is still there, by name, until "
-            "garbage collection removes objects that nothing points to."
+            
+            "Nobody can remember a hash, so git adds a few labels that can move. <bookmark mark='a'/> A branch is "
+            "a small file with one commit's name in it. When you commit, git writes a new commit on top of the "
+            "old one, and moves the branch to it. A label called HEAD says which branch you're on. <bookmark "
+            "mark='b'/> The index is the next commit, being put together. Adding a file writes its blob and notes "
+            "it there. <bookmark mark='c'/> Checking out another commit changes your working files to match it, "
+            "and touches only the ones that differ. <bookmark mark='d'/> And the reflog remembers everywhere each "
+            "branch has been. So a commit you think you've lost is still there, until git clears out the objects "
+            "that nothing points to."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.mono("9f3c1ab...", GREY_B, 80), B.arrow(), B.note_("main", YES, 64), buff=0.7), r"nobody can remember a hash", HEAD),

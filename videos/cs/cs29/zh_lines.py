@@ -24,6 +24,193 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Drop an egg and it breaks. That takes no skill at all. Now put it back together.":
+        "把鸡蛋掉在地上，它就碎了，一点本事都不用。现在把它拼回去。<bookmark mark='a'/>世界上到处都是做起来容易、还原起来难的事。<bookmark mark='b'/>你手机里的每个秘密，都寄托在一个希望上：算术里也有“鸡蛋”，也就是谁都会算、却谁也倒不回去的运算。<bookmark mark='c'/>我们相信有。我们每秒都在用。可从来没人证明过哪怕有一个存在。",
+    # ------------------------------------------------------------------ the opening
+    "There's a door with a keypad, and a code only the staff know. Ten buttons, and thousands of codes to try.":
+        "一扇门上有键盘，密码只有员工知道。十个按键，要试的密码成千上万。<bookmark mark='a'/>可是看看那些按键。四个亮闪闪的，其余都落了灰。<bookmark mark='b'/>你没做任何数学，就只剩二十几种可能了。<bookmark mark='c'/>锁本身没有一点问题。是按键说漏了嘴。计算机也有这种磨亮的按键。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody gives you a die and swears it's fair. You roll it, and get a six. That tells you nothing.":
+        "有人给你一颗骰子，发誓它是公平的。你掷了一次，是六。这说明不了什么。<bookmark mark='a'/>掷十次，还是说不准。<bookmark mark='b'/>可要是你有耐心掷五千次，而六总是多出那么一点点，你就知道了。<bookmark mark='c'/>破译密码的人就是这样工作的。他们寻找某件比应有的次数稍多一点的事，然后耐心等待。",
+    # ------------------------------------------------------------------ the opening
+    "You've forgotten your password, so you click the link, and a minute later the site sends it to you. There it is, in plain letters. How helpful!":
+        "你忘了密码，点了链接，一分钟后网站把它发给了你，清清楚楚写在那里。真贴心！<bookmark mark='a'/>可是想想这意味着什么。他们把它存着。它就躺在一张名单里，挨着所有人的密码。<bookmark mark='b'/>只要一个倒霉的夜晚，一个小偷，整张名单就没了。<bookmark mark='c'/>谨慎的网站没法告诉你密码，因为它自己也不知道。那它是怎么放你进来的？",
+    # ------------------------------------------------------------------ the opening
+    "How many people do you need in a room before two of them probably share a birthday? Most people say: a hundred, or more. It's twenty-three.":
+        "屋里要有多少人，才很可能有两个人同一天生日？多数人会说一百，或者更多。答案是二十三。<bookmark mark='a'/>你找的不是和你同一天的人。任意一对都行，而二十三个人能凑成二百五十三对。<bookmark mark='b'/>计算机也给每个文件一个“生日”：一个从内容算出来的短短的数。<bookmark mark='c'/>要多少个文件，才会有两个撞上？骗子拿到这样一对，又能做什么？",
+    # ------------------------------------------------------------------ the opening
+    "For centuries people closed their letters with a blob of hot wax and pressed a ring into it. Wax doesn't hide anything. You can hold the paper up to the light.":
+        "几百年来，人们用一滴热蜡封信，再用戒指压上印。蜡什么也藏不住，把纸举到光下就行。<bookmark mark='a'/>它告诉你的是：从那以后没人打开过这封信。<bookmark mark='b'/>所以这里有两件不同的事：保守秘密，以及证明没人动过。<bookmark mark='c'/>搭建安全系统的人总把它们混为一谈，而这可能让你损失一大笔钱。",
+    # ------------------------------------------------------------------ the opening
+    "You have a code that works on one postcard at a time, and a long letter to send. So you cut it into postcards.":
+        "你有一种密码，一次只能处理一张明信片，可你要寄的是一封长信。于是你把它拆成一张张明信片。<bookmark mark='a'/>有两张内容恰好一样，加密后看起来也一样。邮局里谁都看得出来。<bookmark mark='b'/>接着，你的朋友好心回信说：对不起，第三张看不懂。<bookmark mark='c'/>这只是礼貌而已。它会不会把整封信都泄露出去？",
+    # ------------------------------------------------------------------ the opening
+    "You know the scene. The burglar puts an ear to the safe and turns the dial, very slowly. Click. That's one number right.":
+        "这个场面你一定见过。窃贼把耳朵贴在保险箱上，很慢很慢地转动拨盘。咔哒。第一个数字对了。<bookmark mark='a'/>咔哒。第二个。再来三个，门就开了。<bookmark mark='b'/>保险箱够结实。它错就错在说了一句：差一点。<bookmark mark='c'/>好的密码从不这样。密钥错一位，结果看上去应该和全错一样糟。",
+    # ------------------------------------------------------------------ the opening
+    "A baker puts one drop of red into a big lump of white dough. Stretch it, fold it, turn it, and do that again.":
+        "面包师往一大团白面里滴了一滴红色。拉一拉，折一折，转个方向，再来一遍。<bookmark mark='a'/>几轮之后，那一滴不见了，只剩粉红色。<bookmark mark='b'/>谁也没法从面团里把那一滴取出来。<bookmark mark='c'/>密码必须搅得和面包师一样彻底，可是，只要你有钥匙，它又必须能一点不差地还原。",
+    # ------------------------------------------------------------------ the opening
+    "You need a different password for every website, and you can only remember one.":
+        "每个网站都要用不同的密码，而你只记得住一个。<bookmark mark='a'/>假设你有一台小机器。把你唯一的秘密和网站的名字给它，它就印出一串乱七八糟的字母。同一个网站，每次都是同一串。<bookmark mark='b'/>就算有人见过其中一百串，也猜不出下一串。<bookmark mark='c'/>这样你什么都不用存。这种机器造得出来吗？",
+    # ------------------------------------------------------------------ the opening
+    "A teacher asks half the class to toss a coin two hundred times and write down what comes up. The other half just make it up. Then the teacher walks round, and nearly always knows who cheated.":
+        "老师让半个班抛两百次硬币，把结果写下来。另外半个班直接编。然后老师走一圈，几乎总能看出谁在作弊。<bookmark mark='a'/>真硬币时不时会连出六七个正面。没人敢这么编。<bookmark mark='b'/>所以，就算努力去装，看起来随机也很难。<bookmark mark='c'/>一台从不抛硬币的机器，怎么能骗过所有的检验？",
+    # ------------------------------------------------------------------ the opening
+    "A man sells you a lock. Nobody has ever opened it, he says.":
+        "有人卖给你一把锁。他说，从来没人打开过。<bookmark mark='a'/>好，可是谁试过？试了多久？非得打开才算，还是感觉到一根弹子动了就算？<bookmark mark='b'/>于是你提出条件：谁都可以把锁拿去，想研究多久就多久，还能在一百把同样的锁上练手。只要能知道里面的一丁点东西，就退钱。<bookmark mark='c'/>这下，承诺才算有了意思。",
+    # ------------------------------------------------------------------ the opening
+    "I'm thinking of a number from nought to nine. I add a secret number, picked by a fair spinner, and tell you only the last digit. It's seven.":
+        "我心里想着一个零到九的数。我加上一个由公平转盘选出的秘密数，只告诉你最后一位：七。<bookmark mark='a'/>那我想的是几？可能是三，如果转盘是四。可能是九，如果转盘是八。<bookmark mark='b'/>每个数都说得通，而且一样说得通。<bookmark mark='c'/>你想一千年也没用。可是，这样的秘密要付出什么代价？",
+    # ------------------------------------------------------------------ the opening
+    "You press the letter A, and a lamp lights up under Q. Press A again, and this time it's T. The machine has rewired itself in between.":
+        "你按下字母A，Q下面的灯亮了。再按一次A，这回是T。两次之间，机器自己重新接了线。<bookmark mark='a'/>制造者对一点很得意：不管你按什么，出来的绝不会是同一个字母。<bookmark mark='b'/>听起来很有道理。谁会想要一种让字母原样不动的密码呢？<bookmark mark='c'/>其实，这是送给破译者的一份礼物。",
+    # ------------------------------------------------------------------ the opening
+    "Seven friends write a secret letter together. Each has an alphabet of their own, and they take turns, one letter each, round and round.":
+        "七个朋友一起写一封密信。每个人有自己的字母表，大家轮流写，一人一个字母，一圈又一圈。<bookmark mark='a'/>现在同一个字母会有七种写法，所以数字母什么也数不出来。<bookmark mark='b'/>可是第一个朋友写的是第一个、第八个、第十五个字母。<bookmark mark='c'/>要是你知道一共有几个朋友就好了。",
+    # ------------------------------------------------------------------ the opening
+    "Two girls pass notes in class. They've swapped every letter for a little drawing: a star, a moon, a fish. The teacher picks one up and can't read a word.":
+        "两个女孩在课上传纸条。她们把每个字母都换成小图：星星、月亮、鱼。老师捡起一张，一个字也看不懂。<bookmark mark='a'/>可是几乎每个词里都有一颗星星。<bookmark mark='b'/>还有一条鱼总是单独出现，两边都是空格。在英语里，只有两个字母会这样。<bookmark mark='c'/>到课间，老师已经在笑她们的笑话了。是什么出卖了她们？",
+    # ------------------------------------------------------------------ the opening
+    "Next time, public keys. So far both sides already had the same key.":
+        "下一部，讲公钥。到目前为止，双方手里都已经有同一把密钥。<bookmark mark='a'/>可是两个陌生人怎么当着所有人的面商定一把？这就是 Diffie 和 Hellman 的交换。<bookmark mark='b'/>我们从零搭起RSA，<bookmark mark='c'/>再到椭圆曲线，<bookmark mark='d'/>然后让我们的两台机器秘密地握手，就像你的浏览器那样。<bookmark mark='e'/>最后看看，什么东西有望扛过量子计算机。",
+    # ------------------------------------------------------------------ the opening
+    "If you build things, here's the short version. Don't invent your own cipher. Use the ready-made tools that encrypt and seal in one go. Never use a starting number twice. Store passwords with Argon2 or scrypt, and a different salt for everyone. Compare seals with the function made for it. And take randomness only from the operating system.":
+        "如果你是动手做东西的人，要点是这些。别自己发明密码。用现成的、一次就完成加密和封印的工具。起始数绝不用第二次。用 Argon2 或 scrypt 存密码，每个人的盐都不同。比较封印，就用专门的函数。随机性只从操作系统取。",
+    # ------------------------------------------------------------------ the opening
+    "You'll meet all this again. In Part 30 two of our machines set up a secure web connection, with these very tools. In Part 34 a hash tree guards every block on a disk. Blockchains, in Part 38, are chains of hashes, and in Part 41 git names everything by its hash. And Part 55 comes back to passwords, and to what may replace them.":
+        "这些你都还会遇到。第30部分，我们的两台机器建立一条安全的网页连接，用的就是这些工具。第34部分，一棵哈希树守护硬盘上的每一块。第38部分的区块链就是哈希的链条，第41部分里 git 用哈希给一切命名。第55部分会回到密码，以及可能取代它们的东西。",
+    # ------------------------------------------------------------------ the opening
+    "We started with schoolgirls' notes. Substitution ciphers fall to anyone who counts, and so does the keyword, once you know its length. Enigma, simulated, fell to loops that no cable can change. Shannon's perfect secrecy works, and costs too much. Pseudorandom generators fake it well enough, and Feistel's rounds can always be undone. AES from scratch gave the same bytes as the standard, and the seals keep it honest. And hash functions, with all the ways things really break: a lopsided swap, a slow answer, and a key that was never random.":
+        "我们从女学生的纸条讲起。替换密码挡不住肯数数的人，密钥词也一样，只要知道它有多长。我们模拟的恩尼格玛，败给了任何接线都改变不了的圈。香农的完美保密行得通，只是太贵。伪随机生成器装得够像，Feistel 的轮次总能还原。从零搭起的AES给出了和标准一样的字节，封印让它老老实实。还有哈希函数，以及事情真正出错的各种方式：一次偏心的替换，一个慢了的回答，和一把从来不随机的密钥。",
+    # ------------------------------------------------------------------ the opening
+    "What about quantum computers? A big one would break the codes in the next film. These ones hold up better.":
+        "那量子计算机呢？一台够大的会攻破下一部影片里的密码。这里的这些更扛得住。<bookmark mark='a'/>Lov Grover 的方法搜遍所有密钥，大约只用平方根那么多时间。<bookmark mark='b'/>可这活儿分不开。一千台机器并不会快一千倍，只快大约三十倍。<bookmark mark='c'/>所以短密钥的AES仍被认为够用，而要保密几十年的东西，谨慎的做法是用长密钥。<bookmark mark='d'/>Daniel Simon 有个更奇怪的想法，能找出隐藏的节奏。2010年以来，人们用它攻破了好几种设计，其中就有 GCM 里的封印。<bookmark mark='e'/>但有个前提。攻击者得让你的机器同时处理许多输入，处在量子叠加里，而网站服务器绝不会这么做。<bookmark mark='f'/>哪些设计连那种情况也扛得住，至今还没有答案。",
+    # ------------------------------------------------------------------ the opening
+    "Suppose just one egg exists: one sum that's easy to do and hard to undo.":
+        "假设只有一个“鸡蛋”存在：一种算起来容易、倒回去难的运算。<bookmark mark='a'/>那么这部影片里的一切都能用它造出来：假硬币、密码、封印，甚至签名。反过来也对，因为它们每一样里都藏着一个鸡蛋。Russell Impagliazzo 把那个世界叫做 Minicrypt。<bookmark mark='b'/>可是证明有一个存在，也就证明了P不等于NP。所以别指望很快。<bookmark mark='c'/>2020年，Yanyi Liu 和 Rafael Pass 发现了一件出人意料的事。鸡蛋存在，恰好等价于这件事平均来说有那么一点难：说出一个字符串能被压缩到多短，而解压的程序不许跑太久。<bookmark mark='d'/>而你真正在用的密码根本不是这样造的。AES只是把东西搅乱，我们知道的只是还没人攻破它。",
+    # ------------------------------------------------------------------ the opening
+    "Sometimes the key was never secret at all.":
+        "有时候，密钥从来就不是秘密。<bookmark mark='a'/>2006年，Debian Linux 的一位维护者顺手清掉了一条警告。这也删掉了把随机性搅进密钥生成器的那一行。剩下的只有系统给每个运行中程序的编号：最多三万二千七百六十七种。<bookmark mark='b'/>两年里，Debian 和 Ubuntu 上生成的每把密钥都出自一张短名单，攻击者只要把名单造出来就行。<bookmark mark='c'/>这是缩小版：一把像模像样的AES密钥，却从这样一个编号开始。我们挨个试，试到两万三千次就找到了。这把密钥看着有一百二十八位，其实只值十五位。<bookmark mark='d'/>也可以是故意的。2006年的一个标准生成器叫 Dual EC，里面有两个没人解释来历的数。谁知道它们的关系，谁就能预测一切。它在2014年被撤回。<bookmark mark='e'/>所以随机数只向操作系统要，别处都不要。",
+    # ------------------------------------------------------------------ the opening
+    "The next shiny button is memory.":
+        "下一个磨亮的按键是内存。<bookmark mark='a'/>快速的AES程序会查表，而查哪里取决于密钥。处理器把最近用过的那块表放在手边的缓存里。<bookmark mark='b'/>同一台机器上，攻击者的程序先布置好缓存，让AES运行，再给自己的内存访问计时。有一块表现不一样：就是AES用过的那块。<bookmark mark='c'/>如果你知道消息，这就泄露了一个密钥字节的前一半。后面几轮给出其余部分。<bookmark mark='d'/>2005和2006年，先是 Daniel Bernstein，然后是 Dag Arne Osvik、Adi Shamir 和 Eran Tromer，都这样拿到了完整的AES密钥。2018年的 Spectre 攻击也是用同样的方式读取秘密的。<bookmark mark='e'/>所以，让硬件来做AES，或者写出访问位置绝不取决于密钥的代码。<bookmark mark='f'/>至于智能卡，你甚至能从它耗多少电里读出密钥。",
+    # ------------------------------------------------------------------ the opening
+    "Here's a shiny button in a computer: time.":
+        "计算机里的一个磨亮的按键，就是时间。<bookmark mark='a'/>服务器要检查封印。最自然的办法是逐个字节比，遇到第一个错的就停。<bookmark mark='b'/>所以，开头对的猜测，被拒绝得会稍慢一点。我们量过了。具体数字要看你的机器。<bookmark mark='c'/>如果你量得够准，就能一个字节一个字节地找出封印。那是十六乘二百五十六次猜测，不再是不可能的数字。现实中，每一次都得重复许多遍，再取平均。<bookmark mark='d'/>解药是第二个循环。它总是看完每个字节，才说是或否。1996年，Paul Kocher 证明，连著名的公钥系统也会通过时间泄密。所以别自己写，用现成的比较函数。",
+    # ------------------------------------------------------------------ the opening
+    "Here's a tempting idea. <bookmark mark='a'/> If your key is too short, why not encrypt twice, with two keys? With our little cipher, would two keys of sixteen bits be as good as one of thirty-two? <bookmark mark='b'/> No. Take one message and its ciphertext. Encrypt the message with every first key, and write down the results. Then decrypt the ciphertext with every second key, and look for a match in the middle. Whitfield Diffie and Martin Hellman pointed this out in 1977. It costs a hundred and thirty-one thousand steps, and not four billion. <bookmark mark='c'/> With a second message to check, two pairs of keys are left: the real one, and an impostor that happens to fit. A third would settle it. <bookmark mark='d'/> So banks had to go to three rounds of DES. They kept it for decades, until the standards institute finally retired it in 2023.":
+        "这里有个诱人的想法。<bookmark mark='a'/>密钥太短，为什么不用两把密钥加密两次？在我们的小密码里，两把十六位的密钥，抵得上一把三十二位的吗？<bookmark mark='b'/>抵不上。取一条消息和它的密文。用每一把可能的第一密钥加密消息，把结果记下来。再用每一把第二密钥解密密文，看哪里在中间碰头。Whitfield Diffie 和 Martin Hellman 在1977年指出了这点。只要十三万一千步，而不是四十亿步。<bookmark mark='c'/>再用第二条消息核对，剩下两对密钥：真的那对，和恰好说得通的冒牌货。第三条就能分出来。<bookmark mark='d'/>所以银行只好把DES做三遍。他们用了几十年，直到2023年标准机构才终于让它退役。",
+    # ------------------------------------------------------------------ the opening
+    "Now we use it. We take five thousand pairs with that difference, and encrypt them under a key we don't know.":
+        "现在来用它。取五千对带有这种差别的消息，用一把我们不知道的密钥加密。<bookmark mark='a'/>猜密钥的八位。用你的猜测撤销最后一次替换，数一数有多少对显出预期的差别。<bookmark mark='b'/>猜对时，是一百四十六对。错的里面最好的也只有八十对。<bookmark mark='c'/>三分之一秒，你就有了八位。其余的照样来。<bookmark mark='d'/>IBM 设计DES的人1974年就知道这个，并做了防护。过了二十年他们才说出来。<bookmark mark='e'/>Mitsuru Matsui 找到了这种攻击的一个近亲，它寻找的是偏向一边的位之和，并用它攻破了DES。<bookmark mark='f'/>AES设计时把两者都考虑到了。任何穿过四轮的踪迹都至少要闯过二十五次替换，机会不超过2的150次方分之一。",
+    # ------------------------------------------------------------------ the opening
+    "We'll look for that loaded die in a small cipher made for teaching, by Howard Heys.":
+        "我们要在一个小小的教学密码里找那颗灌了铅的骰子，它是 Howard Heys 设计的。<bookmark mark='a'/>十六位，四轮：混进密钥，每四位替换一次，再交叉接线。<bookmark mark='b'/>1990年，Eli Biham 和 Adi Shamir 发表了这个窍门。别盯着一条消息，盯着两条消息的差别。混进密钥根本不会改变差别。只有替换会，而替换并不公平。这张表说明了这点：差别B有十六分之八的机会变成差别2。<bookmark mark='c'/>现在把可能性大的连起来，穿过三轮，把机会相乘。<bookmark mark='d'/>得到一千零二十四分之二十七。很小。但五千对里，大约有一百三十对会沿着这条踪迹走到最后一轮。",
+    # ------------------------------------------------------------------ the opening
+    "So how does a careful site let you in?":
+        "那么谨慎的网站怎么放你进来？<bookmark mark='a'/>它只存你密码加上随机的“盐”之后的哈希，而且故意用一种很慢的哈希。你登录时，它做同样的计算，再比较。<bookmark mark='b'/>每个人的盐都不同，所以小偷得一个人一个人地猜。2012年，领英丢了六百五十万个没加盐的哈希，大多数都被破解了。<bookmark mark='c'/>为什么要慢？我们量过。用快的哈希，一个处理器核心大约一天就能试遍八个小写字母的密码。用慢的，猜一次要六分之一秒。你登录时根本察觉不到。小偷却要花一千多年。<bookmark mark='d'/>可是小偷会买显卡，一次能猜几千个。所以最好的那些，比如 Argon2，每猜一次还要占很多内存。",
+    # ------------------------------------------------------------------ the opening
+    "Here's one good use. Publish a hash, and you can't change your mind about what's behind it. In 1979 Ralph Merkle did that for a whole pile of things at once.":
+        "这里有个好用处。公布一个哈希，你就没法再对它背后的内容反悔了。1979年，Ralph Merkle 一次就对一大堆东西做到了这一点。<bookmark mark='a'/>给每一项算哈希。再两两一起哈希，再来，直到顶上只剩一个。它把下面的一切都钉死了。<bookmark mark='b'/>现在，要证明某一项在这堆里，这里是修复溢出的那次提交，只要亮出另外三个哈希。对方只知道最顶上的那个。他们一路往上算，再比较。<bookmark mark='c'/>我们的对上了。改一个字母，就对不上。有一百万项时，也只要亮出二十个。<bookmark mark='d'/>这棵树你还会见到：git 用它追踪代码，文件系统用它守护你的硬盘，区块链也建在它上面。",
+    # ------------------------------------------------------------------ the opening
+    "After that the Americans held an open contest for a new design. The winner, in 2012, was Keccak, now called SHA-3, and it works like a sponge.":
+        "之后，美国人公开征集新的设计。2012年的优胜者是 Keccak，现在叫 SHA-3，它的工作方式像一块海绵。<bookmark mark='a'/>它有一千六百位的存储，和一种固定的搅拌方式。<bookmark mark='b'/>存储的一部分朝外。在那里吸进一段文件，搅一搅。再吸一段，再搅。然后挤：读出那一部分，搅一搅，再读，想读多久就读多久。<bookmark mark='c'/>其余的部分一直藏着。它不碰文件，也从不出来。所以没人能从答案接着算，因为他们手里并不是全部。<bookmark mark='d'/>我们的版本和 Python 自带的在每次测试里都一致。只是慢得多。",
+    # ------------------------------------------------------------------ the opening
+    "How do you hash a file of any length?":
+        "任意长的文件怎么哈希？<bookmark mark='a'/>Ralph Merkle 和 Ivan Damgård 在1989年给出了办法。取一个把两样东西压成一样的小函数。把文件一段一段喂给它，每次都带上上一个结果。小函数不怕碰撞，整条链就不怕。<bookmark mark='b'/>可这里有个陷阱。答案就是机器记住的全部东西。所以谁拿到答案，谁就能从那里接着算。<bookmark mark='c'/>假设服务器给请求签名的办法，是把一个秘密接上消息再哈希。我们看到一个请求和它的标签。秘密我们不知道。但可以加上：role 等于 admin，然后接着算。<bookmark mark='d'/>服务器接受了。2009年，这一招对 Flickr 管用，HMAC 要哈希两次就是因为它。",
+    # ------------------------------------------------------------------ the opening
+    "It has gone wrong, more than once.":
+        "这事出过岔子，而且不止一次。<bookmark mark='a'/>MD5 在1992年问世。2004年，王小云和同事利用它的内部结构，找到了两个撞在一起的输入。今天一台笔记本几秒就行。<bookmark mark='b'/>2008年，研究人员用它造出了一个假的认证机构，能为任何网站作保。2012年，名叫 Flame 的间谍软件用它冒充微软的更新。<bookmark mark='c'/>SHA-1 在2017年倒下：两个不同的PDF，哈希却相同。到2020年，花大约四万五千美元，就能对任意两份文件这么做。<bookmark mark='d'/>对 SHA-256 和 SHA-3，还没人做到。可是每一次，淘汰旧的都花了好几年。所以搭系统时要留好余地，在不得不换之前就能换掉哈希。",
+    # ------------------------------------------------------------------ the opening
+    "A hash function turns any file into a short number. For SHA-256 that's two hundred and fifty-six bits.":
+        "哈希函数把任何文件变成一个短短的数。SHA-256 给出二百五十六位。<bookmark mark='a'/>我们希望没人能找到两个数相同的文件。这样的文件一定有，因为文件比数多。只是必须没法找到。<bookmark mark='b'/>生日的办法总是管用：随机哈希，直到有两个撞上。大约需要可能结果总数的平方根那么多次。<bookmark mark='c'/>我们把 SHA-256 截短到十六位、二十位，一直到三十二位，然后去找。平均值正好落在预测上。<bookmark mark='d'/>所以用二百五十六位时，撞上一次要花2的128次方次。没人付得起。",
+    # ------------------------------------------------------------------ the opening
+    "You want both, a secret and a seal. Which goes first?":
+        "秘密和封印，你两样都要。先做哪个？<bookmark mark='a'/>2000年，Mihir Bellare 和 Chanathip Namprempre 给出了答案。先加密，再把封印盖在外面。对方先检查封印，假的绝不打开。<bookmark mark='b'/>今天一个工具就把两件事都做了。用得最多的是 GCM。它用计数器加密，标签是一个多项式：加密后的各块是系数，在一个秘密的位置上求值。<bookmark mark='c'/>我们的结果和标准一致。<bookmark mark='d'/>可是同一个起始数用了两次，攻击者就得到一个关于那个秘密位置的方程，可能很快就能伪造了。<bookmark mark='e'/>2016年的一项调查发现，有一百八十四台网站服务器正是这么做的。<bookmark mark='f'/>ChaCha20 也有一个同类搭档，叫 Poly1305。",
+    # ------------------------------------------------------------------ the opening
+    "How do you make one? The first idea was to chain the blocks as before, and keep only the last.":
+        "怎么做一个？最早的想法是像之前那样把各块串起来，只留最后一块。<bookmark mark='a'/>这就是标签。如果你的消息长度都一样，可以证明它和密码本身一样安全。<bookmark mark='b'/>可假设长度不一样，而攻击者见过两条短消息和它们的标签。<bookmark mark='c'/>他们把两条接起来，并把第一个标签混进第二条消息。走到一半，第一个标签自己抵消了，链条的结尾就和第二条消息时一模一样。所以标签他们早就知道了。<bookmark mark='d'/>我们的伪造通过了。把长度放在最前面就能防住。<bookmark mark='e'/>另一种办法是1996年的 HMAC：先把密钥和消息一起哈希，再把密钥和得到的结果哈希一次。无数的网络请求都靠它签名。",
+    # ------------------------------------------------------------------ the opening
+    "Here's what happens without the wax.":
+        "没有封蜡，会发生这种事。<bookmark mark='a'/>这是一份付款指令，用计数器方式加密。攻击者读不懂它，但知道这种指令长什么样。<bookmark mark='b'/>在这里翻转一位，消息里恰好也翻转那一位。于是他们算出怎样把0010变成9910，然后翻转那几位。<bookmark mark='c'/>银行打开它，付给 Alice 九千九百一十美元，而不是十美元。根本不需要密钥。完美的一次性密码本也有同样的弱点。<bookmark mark='d'/>所以你需要数字封蜡：一个由消息和密钥算出来的标签。没有密钥，就算见过许多真标签，也没人能为新消息造出一个合格的。",
+    # ------------------------------------------------------------------ the opening
+    "We built such a server, and tried it.":
+        "我们造了一台这样的服务器，试了试。<bookmark mark='a'/>这是三个块，用AES加密，攻击者从没见过密钥。能问的只有一句：补齐对吗？看消息从每一块的右边冒出来。<bookmark mark='b'/>PIN等于四九二一；转账已获银行批准。<bookmark mark='c'/>一共问了六千四百一十二次，用了两秒。猜密钥要试2的128次方次。AES根本没人碰过。<bookmark mark='d'/>错就错在，还没检查信是不是真的，就先把它拆开了。",
+    # ------------------------------------------------------------------ the opening
+    "Now your helpful friend, who says which postcard made no sense.":
+        "现在说说你那位好心的朋友，他会告诉你哪张明信片看不懂。<bookmark mark='a'/>消息要填满整块，所以末尾要补齐。缺三个字节，就写三、三、三。<bookmark mark='b'/>服务器解密一块时，最后一步是和前一块混合。所以你对前一块做的任何改动，都会一位不差地出现在结果里。<bookmark mark='c'/>假设服务器接着检查补齐得对不对，而它的回答会告诉你什么时候不对。哪怕只是答得慢一点也行。<bookmark mark='d'/>那就改掉前一块的最后一个字节，发过去。<bookmark mark='e'/>只有当隐藏的字节变成一时，补齐才显得正确，而这就告诉了你它原来是什么。<bookmark mark='f'/>最多试二百五十六次。然后瞄准两个二，再是三个三，一路往左。<bookmark mark='g'/>Serge Vaudenay 在2002年描述了它。此后十多年里，它的各种变体一再攻破安全的网页连接。",
+    # ------------------------------------------------------------------ the opening
+    "AES does one small postcard, sixteen bytes. What about a long letter?":
+        "AES一次只管一张小明信片，十六个字节。那长信怎么办？<bookmark mark='a'/>可以每张单独处理。可同样的字节出来总是一样，我们的标志说明了后果。进去八十五种不同的块，出来也是八十五种，位置都没变。<bookmark mark='b'/>1976年的办法：把每一块和前一块的密文混合，开头用随机的东西。现在每一块都不同了。<bookmark mark='c'/>或者加密一个计数器，一、二、三，再把结果混进消息。这样AES就成了数据流，各块可以按任意顺序做，也可以同时做。<bookmark mark='d'/>它有一条规矩。同一把密钥，计数器绝不能两次从同一处开始。否则，你就是把一次性密码本用了两次。",
+    # ------------------------------------------------------------------ the opening
+    "If two rounds mix everything, why do ten? Because mixed isn't the same as safe.":
+        "两轮就搅匀了一切，为什么要做十轮？因为搅匀了不等于安全。<bookmark mark='a'/>对缩短版AES的最好攻击能到七轮，而且还需要多得离谱的数据和时间。最后三轮是安全余量。<bookmark mark='b'/>对完整版，最好的成绩是2011年的一次攻击。它大约比试遍所有密钥快四倍，而那依然不可能做到。<bookmark mark='c'/>设计者就是这样选的：以已知最好的攻击为准，再多加几轮。<bookmark mark='d'/>没人证明过AES是安全的。我们信它，是因为世界上最厉害的人试着攻破它二十五年，还没有成功。",
+    # ------------------------------------------------------------------ the opening
+    "How soon does AES stop saying nearly?":
+        "AES要多久才不再说“差一点”？<bookmark mark='a'/>取两条只差一位的消息，用同一把密钥加密。每个亮起的格子都是不同的位。一开始只有一个。<bookmark mark='b'/>一轮之后，这一位搅乱了它所在的字节，搅匀又把它散到整列：四个字节，十七位。<bookmark mark='c'/>第二轮里，这四个字节滑进四个不同的列，每一列又被搅匀。现在十六个字节全受了影响。<bookmark mark='d'/>从此，大约一半的位不同，看不出任何规律。Horst Feistel 把它叫做雪崩。",
+    # ------------------------------------------------------------------ the opening
+    "Now do all ten rounds. <bookmark mark='a'/> Here's the grid after each one. After only two, every byte depends on every byte you started with. The last round leaves out the blending, which makes undoing it tidier. <bookmark mark='b'/> And at the end: sixty-nine, C four, E zero, D eight. The standard prints the same sixteen bytes. Ours matches its other example too, and it undoes what it did. <bookmark mark='c'/> This code is for learning. Please never use it for real. It's slow, and its timing gives the key away, as you'll see. <bookmark mark='d'/> Your computer doesn't need it anyway. Since 2010 most processors have had AES built in, one instruction for each round.":
+        "现在把十轮都做完。<bookmark mark='a'/>这是每一轮之后的网格。只过两轮，每个字节就和你开始时的每个字节都有关。最后一轮省掉了搅匀，这样还原起来更整齐。<bookmark mark='b'/>最后是：69、C4、E0、D8。标准里印的是同样的十六个字节。我们的也符合它的另一个例子，而且能把自己做的还原。<bookmark mark='c'/>这段代码是用来学习的。请千万别真拿去用。它很慢，而且它的用时会泄露密钥，你后面会看到。<bookmark mark='d'/>反正你的电脑也不需要它。从2010年起，大多数处理器都内置了AES，一条指令做一轮。",
+    # ------------------------------------------------------------------ the opening
+    "AES kneads sixteen bytes at a time, in a four by four grid. This example comes from the standard itself. Each round has four steps.":
+        "AES每次揉十六个字节，排成四乘四的网格。这个例子就出自标准本身。每一轮有四步。<bookmark mark='a'/>先是 SubBytes：把每个字节换成另一个。换法来自上一部里的字节域：取能抵消它的那个字节，再打乱各位。53变成CA，再变成ED。只有这一步不是简单的算术，正是它让你没法像解方程组那样解开密码。<bookmark mark='b'/>ShiftRows 把各行往旁边滑：一格、两格、三格。<bookmark mark='c'/>MixColumns 把每一列搅匀。它用的数学和光盘上的编码一样，所以一列里改一个字节，四个全变。<bookmark mark='d'/>最后，混进一段密钥。替换、滑动、搅匀，然后再来一轮。",
+    # ------------------------------------------------------------------ the opening
+    "A cipher has to be undone, and wild answers can't be. Horst Feistel, at IBM, found a way through.":
+        "密码必须能还原，而乱七八糟的回答还原不了。IBM 的 Horst Feistel 找到了一条路。<bookmark mark='a'/>把块切成两半。把右半边送进随便什么函数，把结果混进左半边，再把两边对调。这总能还原，因为右半边还在，你可以把同样的乱码再算一遍，然后去掉。<bookmark mark='b'/>要做几次？两次不够。取两个右半边相同的输入，它们左半边的差别会原样透过来。我们的检验每次都能抓到。<bookmark mark='c'/>1988年，Michael Luby 和 Charles Rackoff 证明三轮就够；如果攻击者还能要求解密，就要四轮。三轮时，我们的检验从没响过。<bookmark mark='d'/>1977年的美国标准DES，就是十六轮这样的操作。",
+    # ------------------------------------------------------------------ the opening
+    "Now the password machine. Ask it anything, and it gives a wild answer, always the same one for the same question.":
+        "现在来造那台密码机器。问它什么，它都给出一个乱七八糟的回答，同样的问题永远是同样的回答。<bookmark mark='a'/>规则是：就算问题由对方来挑，也没有哪个快速的人能把它和一台“现抛硬币作答并记住答案”的机器分开。<bookmark mark='b'/>1986年，Oded Goldreich、Shafi Goldwasser 和 Silvio Micali 用任意一台“拉长机”造出了它。拿一台把一把密钥变成两把的机器，一把左，一把右。从树顶开始。问题的每一位，0往左走，1往右走。<bookmark mark='c'/>用 SHA-256 来拉长，问题1、0、1把你带到这里，这片叶子就是回答。<bookmark mark='d'/>为什么安全？把最上面一层换成真正的随机，再换下一层，依此类推。其中任何一步都没人能察觉。到最后，一切都是随机的。",
+    # ------------------------------------------------------------------ the opening
+    "So what do we really use? One answer is ChaCha20, by Daniel Bernstein, from 2008.":
+        "那我们真正在用什么？一个答案是 ChaCha20，Daniel Bernstein 在2008年设计的。<bookmark mark='a'/>从一张四乘四的数字网格开始：四个固定的，八个来自密钥，一个计数器，还有一个每条消息只用一次的数。<bookmark mark='b'/>它只有三个动作：加、旋转、异或。<bookmark mark='c'/>先对各列做，再对各条对角线做，一共二十轮。很快，每个数都和其他所有数有关。<bookmark mark='d'/>把起始网格再加回去，就得到六十四个字节，可以用来遮住你的消息。计数器往前一格，又是六十四个。<bookmark mark='e'/>我们的结果和标准一致，在 Python 里每秒大约七百KB。好的C代码要快几千倍。而且它不查表，所以用时不会泄露什么。<bookmark mark='f'/>它在网页连接里，在 WireGuard 和 SSH 里，Linux 的随机数也靠它生成。",
+    # ------------------------------------------------------------------ the opening
+    "Passing a few tests isn't enough.":
+        "通过几个检验还不够。<bookmark mark='a'/>这台小机器只有十七位的存储。可它跑出十三万一千位才开始重复，而且1和0差不多一样多。看起来很随机。<bookmark mark='b'/>但每个新位都是旧位的固定混合。有一种方法叫 Berlekamp–Massey，能找出任何数据流背后最小的这类机器。它需要的位数是存储大小的两倍。<bookmark mark='c'/>所以给它三十四位。它就算出了接线，把接下来的两千位全部猜对，一个不错。当密码用，它毫无价值。<bookmark mark='d'/>早期的手机把三台这样的机器接在一起，让它们走得磕磕绊绊。那也被破了，最后在通话过程中就能破。",
+    # ------------------------------------------------------------------ the opening
+    "We want a short key that behaves like a long one.":
+        "我们想要一把短密钥，表现得像长密钥一样。<bookmark mark='a'/>于是找一台机器G，把几个随机位拉长成许多位。<bookmark mark='b'/>要求是这样：给人看它的输出，或者看真正的抛硬币，没有哪个快速的检验能分清。<bookmark mark='c'/>然后把消息和G的输出混合。如果你能从结果里学到什么，你就有了一个能分辨G和真硬币的检验。所以这密码和这台机器一样安全。<bookmark mark='d'/>1982年，Andrew Yao 发现，通过所有检验其实归结为一件事：没人能猜中下一位。<bookmark mark='e'/>到1999年，人们已经知道，只要有任何做起来容易、倒回去难的东西，就能造出这样的机器。",
+    # ------------------------------------------------------------------ the opening
+    "How do you prove that a scheme wins? Nobody can do it directly. So we make a bargain.":
+        "怎么证明一个方案能赢？没人能直接做到。于是我们做个交易。<bookmark mark='a'/>假设有人，就叫A，能攻破这个方案。那就造出第二个攻击者B，专攻其中一个小零件，并把A当工具用。<bookmark mark='b'/>A成功了，B也会有差不多的成功机会。<bookmark mark='c'/>所以，只要那个小零件守得住，整个方案就守得住。<bookmark mark='d'/>为什么不把小零件也证明了？因为那就等于解决了P与NP的问题。<bookmark mark='e'/>所以这是一座塔。大方案立在小零件上，小零件立在几个困难问题上，而这些问题几十年来人人都在进攻。来造这些小零件吧。",
+    # ------------------------------------------------------------------ the opening
+    "Here's that offer to lock-pickers, as a game. Shafi Goldwasser and Silvio Micali wrote it down in 1982.":
+        "这就是给开锁人的那个条件，写成一个游戏。Shafi Goldwasser 和 Silvio Micali 在1982年把它写了下来。<bookmark mark='a'/>一方拿着密钥。攻击者可以请它加密任何东西，次数不限。<bookmark mark='b'/>然后攻击者交出两条消息。对方抛硬币，加密其中一条。<bookmark mark='c'/>再问一些问题之后，攻击者要说出是哪一条。<bookmark mark='d'/>如果没有哪个快速的攻击者能明显胜过抛硬币，方案就是安全的。连你自己选的两条消息都分不清，就说明你没学到任何有用的东西。这项工作帮他们赢得了图灵奖。<bookmark mark='e'/>有一点立刻就能看出来。如果同一条消息每次看起来都一样，攻击者事先要来两份，一比就知道。所以每次都得加点新东西：新的随机数，或者一个绝不重复使用的数。不同的方案有不同的规矩，而事情出错，往往就是坏了这些规矩。",
+    # ------------------------------------------------------------------ the opening
+    "Shannon leaves no way round: a short key always tells an attacker something, if they have for ever. So let's say they don't.":
+        "香农没留下别的路：只要攻击者有无穷的时间，短密钥总会泄露点什么。那就假定他们没有。<bookmark mark='a'/>第一条规则来自 Auguste Kerckhoffs，1883年。假定敌人完全知道你的系统怎么运作。设计会被公布、泄露、偷走。只有密钥是秘密。<bookmark mark='b'/>第二，攻击者是一个快速的算法。它可以抛硬币，但不能永远跑下去。<bookmark mark='c'/>第三，它可以比瞎猜好，但只能好一丝丝，小到可以忽略。<bookmark mark='d'/>换成数字是什么意思？1998年，一台专用机器用五十六个小时试遍了旧密码DES的所有密钥。全世界的比特币矿机，一年大约做2的94次方次运算。试遍AES的密钥，还要再多一百七十亿倍。",
+    # ------------------------------------------------------------------ the opening
+    "And you really can use it only once.":
+        "而且真的只能用一次。<bookmark mark='a'/>用同一把密钥藏两条消息，再把两个结果混在一起。密钥抵消了，剩下的是一条消息和另一条的混合。<bookmark mark='b'/>这还读不出来。但猜一个常见的词，比如两边带空格的THE，沿着它滑动。猜对的地方，就能读出另一条消息。<bookmark mark='c'/>有三处读出了英语：code、under 和 bridge。每找到一处，两条消息都多露出一点，下一次就更好猜。<bookmark mark='d'/>这真的发生过。1942年，一家苏联工厂赶工，把一些密钥页印了两遍。美国的破译人员发现了。几十年里，在名叫 VENONA 的项目中，他们读出了大约三千条消息的部分内容，揪出了窃取原子弹机密的间谍。<bookmark mark='e'/>所以密钥必须随机、保密，而且只用一次。哪一条失守，就全完了。",
+    # ------------------------------------------------------------------ the opening
+    "Then Shannon worked out the price, in three lines.":
+        "接着香农算出了代价，三行就够。<bookmark mark='a'/>拿一段密文，用每一把可能的密钥去解。每把密钥最多给出一条消息。<bookmark mark='b'/>如果密钥比消息少，总有某条消息从不出现。所以不可能是它。<bookmark mark='c'/>可就在刚才，它还是可能的。你知道了一点东西，秘密就不完美了。<bookmark mark='d'/>所以密钥至少要和消息一样多。也就是说，密钥要和你这辈子要发的所有东西一样长。<bookmark mark='e'/>而且你得把这把密钥秘密地交给朋友。要是办得到，干吗不直接用那个办法送消息呢？",
+    # ------------------------------------------------------------------ the opening
+    "Here's that guessing game, done with bits.":
+        "还是那个猜数游戏，只是换成了位。<bookmark mark='a'/>1917年，AT&T 的 Gilbert Vernam 把消息的每一位和随机纸带上的一位混合。零就不变，一就翻转。这是HI，十六位，然后是密钥，以及要发出去的东西。密钥用一次，就再也不用。<bookmark mark='b'/>1949年，香农准确说出了什么叫完美保密：看到密文之后，你对消息的了解并不比之前多。<bookmark mark='c'/>而它做到了。看两位的表格。每一行是一条消息，每种可能的密文都恰好出现一次。所以不管你看到什么，它都可能来自任何一条消息，机会一样大。<bookmark mark='d'/>它不是难破，而是不可能破。再多时间也没用，量子计算机也没用。",
+    # ------------------------------------------------------------------ the opening
+    "In 1939, weeks before the war, the Poles gave everything they had to the British and the French.":
+        "1939年，开战前几周，波兰人把手里的一切都交给了英国人和法国人。<bookmark mark='a'/>在布莱切利园，人们用“对照词”：消息里很可能出现的词。气象站每天发一份报告，格式总是一样。<bookmark mark='b'/>那个让人得意的特点，这下派上了用场。把猜的词沿着消息滑动。只要有字母碰上自己，这个词就不可能在那里。<bookmark mark='c'/>在我们的消息里，十五个位置一下子排除了九个。<bookmark mark='d'/>Alan Turing 和 Gordon Welchman 设计了一台叫 Bombe 的机器。它拿一个对照词，跑遍转子设置，把自相矛盾的统统扔掉。<bookmark mark='e'/>到战争结束时，这种机器有两百多台。另一种机器 Colossus 是电子的、可编程的，它在破译另一种德国密码。",
+    # ------------------------------------------------------------------ the opening
+    "The first break came from a young Polish mathematician, Marian Rejewski, in 1932.":
+        "第一次突破来自一位年轻的波兰数学家，Marian Rejewski，1932年。<bookmark mark='a'/>操作员为每条消息选三个字母，为保险起见打两遍。所以第一个和第四个字母藏的是同一样东西。有了一天的消息，Rejewski 就能知道这两步合起来把字母表的每个字母送到哪里。<bookmark mark='b'/>跟着箭头走：A到I，I到D，最后又回到起点。这里有两个长度为十三的圈。现在插上十根线。圈里的字母全变了，圈的长度却没变。<bookmark mark='c'/>这背后有一条定理。接线板在进去时作用一次，出来时又作用一次，所以它只不过给字母改了名字。<bookmark mark='d'/>所以圈的长度只取决于转子，别的转子设置给出别的长度。<bookmark mark='e'/>波兰人把大约十万种设置编成目录，每天查表就行。接线的那一百五十万亿种方式，完全不起作用了。",
+    # ------------------------------------------------------------------ the opening
+    "Arthur Scherbius patented this machine in 1918, and every branch of the German military came to use it.":
+        "1918年，Arthur Scherbius 为这台机器申请了专利，后来德军各个军种都用上了它。<bookmark mark='a'/>按下一个键，电流穿过接线板和三个转子。每个转子都是二十六根乱接的线。<bookmark mark='b'/>到头后，反射器让它从另一条路返回，点亮一盏灯。每个字母之前，右边的转子转一格，其他的偶尔也转。<bookmark mark='c'/>我们的版本通过了标准测试，这里它藏的是一份天气报告。把结果再送进去一遍，消息就回来了。现在顺着每一列往下看，绝对找不到相同的两个字母。<bookmark mark='d'/>接线板有十根线，摆法有一百五十万亿种。<bookmark mark='e'/>再算上转子，每天的设置是一亿五千九百万万亿种里的一种。",
+    # ------------------------------------------------------------------ the opening
+    "So how many friends are there? William Friedman found a lovely test in 1922.":
+        "那么有几个朋友？William Friedman 在1922年找到一个漂亮的检验。<bookmark mark='a'/>从文字里随机取两个字母，它们相同的机会有多大？英语里有很多E和T，所以大约是百分之六点五。如果所有字母一样常见，就不到四。<bookmark mark='b'/>我们的整篇密文是四点五，接近随机。<bookmark mark='c'/>现在猜一个长度。比如七：每隔七个取一个字母。猜对了，这些字母就都出自同一个朋友，这个机会就会跳回英语的水平。<bookmark mark='d'/>我们从一试到二十。七很突出，它的两倍十四也是。密钥词有七个字母。",
+    # ------------------------------------------------------------------ the opening
+    "The seven friends are a keyword.":
+        "那七个朋友，其实就是一个密钥词。<bookmark mark='a'/>Giovan Battista Bellaso 在1553年描述了它，不过功劳后来记在了 Blaise de Vigenère 名下。每个字母按密钥词的下一个字母移位，这里是 BABBAGE，反复循环。A移零位，B移一位，G移六位。<bookmark mark='b'/>这五个E变成了K、E、F、E和K。计数被抹平，肯迪的方法就没处下手了。<bookmark mark='c'/>人们叫它“无法破译的密码”，信了它三百年。<bookmark mark='d'/>后来，Charles Babbage 在1854年，Friedrich Kasiski 在1863年，看出了弱点。只要弄清密钥词有多长，剩下的就是几个简单的移位。",
+    # ------------------------------------------------------------------ the opening
+    "Next we need to tell a good guess from a bad one.":
+        "接下来要能分辨猜测的好坏。<bookmark mark='a'/>我们翻遍其他小说的六百万个字母，数出每一段连续四个字母。猜测里常见的片段多，得分就高；乱码得分就低。<bookmark mark='b'/>现在往上爬。交换密钥里的两个字母，得分提高就保留。看它慢慢变清楚：先是短词，再是长词，然后是：Call me Ishmael。Some years ago, never mind how long precisely。<bookmark mark='c'/>你可能卡在一座并非最高的小山上。我们第一次就是。于是把密钥打乱重来，另外五次都到了同一个更高的分数。<bookmark mark='d'/>六百个字母，全部正确，只用几秒钟。爱伦·坡在1843年就明白：只要有人肯数，这种密码什么也藏不住。",
+    # ------------------------------------------------------------------ the opening
+    "The teacher's trick is more than a thousand years old. Al-Kindi, a philosopher in Baghdad, wrote it down in the ninth century.":
+        "老师这一招有一千多年历史了。九世纪，巴格达的哲学家肯迪把它写了下来。<bookmark mark='a'/>数一数每个字母在密文里出现多少次，再对普通文字做同样的事。替换会把柱子挪来挪去，却改变不了它们的高度。<bookmark mark='b'/>这里最常见的字母是W，将近百分之十三。英语里是E，也将近百分之十三。所以W多半就是E。<bookmark mark='c'/>把所有字母都这样配对，就有了第一个猜测。<bookmark mark='d'/>它大部分是错的，因为六百个字母还不足以把少见的字母排准。但这是个开头。",
+    # ------------------------------------------------------------------ the opening
     # ------------------------------------------------------------------ Hook
     "This is our logo:":
         "这是我们的标志：一百二十八乘九十六个灰色像素，每个一字节。<bookmark mark='a'/>现在用 AES 加密它，这是保护着世界上大部分通信的密码，"

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load)
 
@@ -11,10 +12,26 @@ from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, gr
 class Paxos(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.protocol()
         self.invariant()
         self.duel()
         self.multi()
+
+    def way_in(self):
+        with self.voiceover(
+            "A club has five members, who are rarely all in the room. Their rule is that nothing is decided "
+            "unless three agree. <bookmark mark='a'/> On Monday, three of them choose the club's name. <bookmark "
+            "mark='b'/> On Tuesday a different three turn up. But with only five members, somebody must have been "
+            "there both times. <bookmark mark='c'/> And that one person can say: wait, we already have a name."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.people(5, '#5AC8FA', 1.6, 5, None), r"three must agree"),
+                B.Panel(B.row(B.people(5, '#FFD166', 1.6, 5, [0, 1, 2]), buff=0), r"Monday: a name is chosen"),
+                B.Panel(B.row(B.people(5, '#5AC8FA', 1.6, 5, [2, 3, 4]), buff=0), r"Tuesday: one was there before"),
+                B.Panel(picture("p1 > speech"), r"wait, we have a name"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Paxos", r"How do you choose one value when proposers and acceptors can fail?", lit=(1989, 2001), extra=((1989, r"Lamport: \ The Part-Time Parliament"),
@@ -39,16 +56,17 @@ class Paxos(WatchScene):
                           r"once a majority accept it in the same ballot", 4.8, font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([4.5, -0.2, 0])
         with self.voiceover(
-            "Leslie Lamport wrote Paxos up in 1989 as the legislature of an imaginary Greek island, and the "
-            "parable was so baffling that the paper waited nine years to be published. Here it is plainly. Some "
-            "processes propose values, and a set of acceptors, five here, vote. <bookmark mark='a'/> In phase one "
-            "a proposer picks a ballot number larger than any it has used, and asks every acceptor to prepare. "
-            "<bookmark mark='b'/> Each acceptor that has not promised a higher ballot promises to ignore lower ones "
-            "from now on, and reports the highest-numbered proposal it has already accepted, if any. "
-            "<bookmark mark='c'/> With promises from a majority, the proposer enters phase two. It must propose "
-            "the value of the highest ballot reported to it; only if none was reported may it propose its own. "
-            "<bookmark mark='d'/> Acceptors accept unless they have since promised a higher ballot, and a value is "
-            "chosen the moment a majority have accepted it in the same ballot."
+            
+            "In 1989 Leslie Lamport wrote Paxos up as the tale of a parliament on an imaginary Greek island. It "
+            "baffled readers so well that the paper took nine years to appear. Here it is plainly. Some processes "
+            "propose values, and five others, the acceptors, vote. <bookmark mark='a'/> Phase one. A proposer "
+            "picks a ballot number higher than any it has used, and asks every acceptor to prepare. <bookmark "
+            "mark='b'/> An acceptor that hasn't promised a higher ballot promises to ignore all lower ones. It "
+            "also reports the last proposal it accepted, if there was one. <bookmark mark='c'/> With promises "
+            "from a majority, phase two begins. If anything was reported, the proposer must propose the value "
+            "with the highest ballot. Only if nothing was reported may it propose its own. <bookmark mark='d'/> "
+            "Acceptors say yes, unless they've promised a higher ballot since. And once a majority have accepted "
+            "a value in the same ballot, it is chosen."
         ) as vo:
             self.play(FadeIn(head), FadeIn(P), FadeIn(accs), Create(arr))
             for mk, s in zip("abcd", steps):

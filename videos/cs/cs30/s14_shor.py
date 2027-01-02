@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono)
 
@@ -11,8 +12,25 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, loa
 class Shor(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.period()
         self.harvest()
+
+    def way_in(self):
+        with self.voiceover(
+            "A thief takes a locked box out of your house. The thief can't open it, and doesn't seem to mind. "
+            "<bookmark mark='a'/> It goes on a shelf in the garage, and there it waits. <bookmark mark='b'/> One "
+            "day, in ten years or in twenty, somebody will sell a better drill. <bookmark mark='c'/> Is there "
+            "anything in that box you'd still want to keep secret by then? People are collecting locked boxes "
+            "like that on the internet, and the drill has already been designed."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("mask + parcel + lock"), r"stolen, but still locked"),
+                B.Panel(B.row(*[B.VGroup(picture("parcel").scale_to_fit_height(1.6),B.pic("lock",0.9)).arrange(B.DOWN,buff=0.1) for _ in range(4)],buff=0.5), r"it waits on a shelf"),
+                B.Panel(picture("calendar > gear"), r"one day, a better drill"),
+                B.Panel(picture("lock > eye"), r"will it still matter then?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Shor's threat", r"What would a quantum computer break?", lit=(1994, 2024), extra=((1994, r"Shor"), (2024, r"FIPS 203, \ 204, \ 205")), part=PART, said="Chapter thirteen. Shor's threat.")
@@ -50,17 +68,16 @@ class Shor(WatchScene):
         ).arrange(DOWN, buff=0.22).next_to(bl, DOWN, buff=0.45)
         lines[3].scale_to_fit_width(min(lines[3].width, 10.5))
         with self.voiceover(
-            "Every public-key system so far rests on factoring or discrete logarithms. In 1994 Peter Shor showed that a "
-            "quantum computer could do both. The key is that factoring reduces to finding a period. <bookmark "
-            "mark='a'/> Take N equals fifteen and a equals seven, and list the powers of seven mod fifteen: one, seven, "
-            "four, thirteen, one, and around again. The period is four. <bookmark mark='b'/> Seven to the fourth is "
-            "one, so fifteen divides seven squared minus one times seven squared plus one, and the gcds give three and "
-            "five. <bookmark mark='c'/> The same works for twenty-one and thirty-five. <bookmark mark='d'/> For a "
-            "large N, the period is astronomically long, and no classical method finds it faster than factoring "
-            "itself. <bookmark mark='e'/> A quantum computer can put all the powers in superposition and read the "
-            "period off with the quantum Fourier transform, in polynomial time. Part 53 builds it, and factors fifteen "
-            "on our simulator. <bookmark mark='f'/> The same idea solves discrete logarithms, in any group. RSA, "
-            "Diffie-Hellman and elliptic curves fall together."
+            
+            "Here's the design for that drill. In 1994 Peter Shor found that a quantum computer could count the "
+            "jumps, and split numbers too. It's all about rhythm. <bookmark mark='a'/> Take fifteen, and keep "
+            "multiplying by seven: one, seven, four, thirteen, and back to one. The rhythm is four. <bookmark "
+            "mark='b'/> Once you know that, Euclid gives you the factors, three and five. <bookmark mark='c'/> It "
+            "works for twenty-one and for thirty-five. <bookmark mark='d'/> For a big number the rhythm is "
+            "unbelievably long, and ordinary computers know no quick way to find it. <bookmark mark='e'/> A "
+            "quantum computer can hold all the powers at once and make the rhythm stand out. We build that in "
+            "Part 53. <bookmark mark='f'/> And the same idea counts jumps in any ring. So RSA, the paint and the "
+            "curves would all fall together."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -81,18 +98,17 @@ class Shor(WatchScene):
 
     def harvest(self):
         with self.voiceover(
-            "How close is the threat? <bookmark mark='a'/> The largest quantum computers today have about a thousand "
-            "physical qubits, too noisy for Shor's algorithm at any useful size. <bookmark mark='b'/> Breaking a "
-            "two-thousand-bit RSA key needs error correction, Part 28's subject transplanted into quantum hardware; a "
-            "2025 estimate by Craig Gidney put it at under a million noisy qubits running for about a week. <bookmark "
-            "mark='c'/> When such a machine will exist, nobody knows. <bookmark mark='d'/> But an adversary can record "
-            "encrypted traffic now and decrypt it whenever the machine arrives, so any secret that must last a decade "
-            "is already exposed. <bookmark mark='e'/> In August 2024 the US standards institute published the first "
-            "post-quantum standards: a key-encapsulation mechanism, ML-KEM, and two signature schemes. <bookmark "
-            "mark='f'/> Browsers and large websites have already switched on hybrid key exchange, X25519 together with "
-            "ML-KEM, which stays secure as long as either one does. <bookmark mark='g'/> Symmetric cryptography is in "
-            "much better shape: Grover's algorithm only halves the effective key length. The next chapter builds the "
-            "mathematics under ML-KEM."
+            
+            "How close is it? <bookmark mark='a'/> Today's largest quantum computers have about a thousand "
+            "qubits, and those make far too many mistakes. <bookmark mark='b'/> To break a real RSA key you'd "
+            "have to correct the mistakes as you go. In 2025 Craig Gidney worked out that it would take a bit "
+            "less than a million noisy qubits, running for about a week. <bookmark mark='c'/> When will there be "
+            "such a machine? Nobody knows. <bookmark mark='d'/> But people can record your messages now and wait. "
+            "So anything that must stay secret for ten years is already in danger. <bookmark mark='e'/> In August "
+            "2024 the American standards institute published the first replacements: one for agreeing on keys, "
+            "called ML-KEM, and two for signing. <bookmark mark='f'/> Browsers and big websites already use the "
+            "new one together with the old one, and you're safe as long as either holds. <bookmark mark='g'/> The "
+            "ciphers from the last film are in much better shape. They only need longer keys."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.row(B.pic("qubit", 2.8), label("?", font_size=170, color=HEAD), buff=0.9), r"how close is the threat?", HEAD),

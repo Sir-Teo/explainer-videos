@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, dots, fit, grid_table, load, mono, words)
 
@@ -11,10 +12,26 @@ from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, dots, f
 class Hulls(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.graham()
         self.measured()
         self.lower_bound()
         self.chan()
+
+    def way_in(self):
+        with self.voiceover(
+            "A farmer has a hundred apple trees, and wants the shortest fence that goes round them all. <bookmark "
+            "mark='a'/> Most of the trees don't matter. They stand safely in the middle. <bookmark mark='b'/> "
+            "Only a few at the edge hold the fence up. <bookmark mark='c'/> From above you'd see at once which "
+            "ones. But how do you find them when all you have is a list of positions?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(*[VGroup(Rectangle(width=0.14,height=0.45,color='#9A6B3F',fill_opacity=1,stroke_width=0), Circle(0.38,color='#4CD98A',fill_opacity=0.9,stroke_width=0).shift(0.5*UP)).move_to(p) for p in ([-2.4,1,0],[-0.8,1.2,0],[0.9,1,0],[2.4,1.1,0],[-1.7,0,0],[0,0.1,0],[1.6,-0.1,0],[-2.5,-1.1,0],[-0.8,-1.2,0],[0.9,-1,0],[2.5,-1.1,0])]), r"one fence around every tree"),
+                B.Panel(picture("map_dots"), r"most are safely inside"),
+                B.Panel(VGroup(Polygon([-2.6,-1.1,0],[-0.6,-1.7,0],[2.2,-1.2,0],[2.8,0.5,0],[0.7,1.7,0],[-2.1,1.1,0], color='#FFD166', stroke_width=7), *[Dot(p, radius=0.13, color='#4CD98A') for p in ([-2.6,-1.1,0],[-0.6,-1.7,0],[2.2,-1.2,0],[2.8,0.5,0],[0.7,1.7,0],[-2.1,1.1,0],[0,0,0],[1,0.4,0],[-1,0.5,0],[0.6,-0.7,0],[-1.2,-0.5,0],[1.6,-0.3,0])]), r"a few hold the fence up"),
+                B.Panel(picture("clipboard > ?"), r"which ones? You only have a list"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Convex hulls", r"What is the tightest fence around a set of points?", lit=(1972, 1996), extra=((1972, r"Graham's scan"), (1996, r"Chan's algorithm")), part=PART, said="Chapter two. Convex hulls.")
@@ -51,14 +68,15 @@ class Hulls(WatchScene):
         cur = chain([o])
         hull = Polygon(*[f(tuple(p)) for p in d["small_hull"]], color=YES, stroke_width=3.5)
         with self.voiceover(
-            "The convex hull of a set of points is the smallest convex polygon that contains them all: stretch a "
-            "rubber band around nails and let go. <bookmark mark='a'/> Ronald Graham's scan, from 1972, starts at "
-            "the lowest point, <bookmark mark='b'/> sorts the others by the angle they make with it, <bookmark "
-            "mark='c'/> and walks through them in that order, keeping the hull so far on a stack. Each new point "
-            "is pushed; but first, while the last two points on the stack and the new one turn clockwise, the last "
-            "point cannot be on the hull, and is popped. <bookmark mark='d'/> Every point is pushed once and "
-            "popped at most once, so after sorting the walk is linear. <bookmark mark='e'/> Graham needed it at "
-            "Bell Labs, for a plotter drawing ten thousand points."
+            
+            "The tightest fence round a set of points is called the convex hull. Stretch a rubber band round some "
+            "nails, and let go. <bookmark mark='a'/> In 1972 Ronald Graham found a quick way to trace it. Start "
+            "at the lowest point. <bookmark mark='b'/> Put the others in order, by the angle at which you see "
+            "them from there. <bookmark mark='c'/> Now go round and add them one by one. The fence should always "
+            "turn left. If a new point makes it turn right, the point before it can't be on the fence, so take it "
+            "out. Keep doing that until it turns left again. <bookmark mark='d'/> Every point goes in once, and "
+            "comes out at most once. So after the sorting, one round is enough. <bookmark mark='e'/> Graham was "
+            "at Bell Labs, and needed it for a plotter with ten thousand points."
         ) as vo:
             self.play(FadeIn(head), FadeIn(pts))
             vo.wait_until("a")
@@ -107,7 +125,17 @@ class Hulls(WatchScene):
             label('Chan (1996): \\ output-sensitive $O(n\\log h)$ theory; \\ compare these particular implementations', font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.24).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "These counters compare five teaching implementations on seeded point sets. <bookmark mark='a'/> The square and disk have small hulls. The rounded circle has many hull vertices, but rounding means some generated points are not extreme. The table reports the actual h. <bookmark mark='b'/> Jarvis wraps one vertex per round and checks the points again. The largest circle run is left unmeasured, shown by a dash; it is not replaced with an invented count. <bookmark mark='c'/> Graham and Andrew's monotone chain sort before scanning. Here we add orientation or determinant evaluations and sorting-comparator calls, including a determinant used inside a comparison in both named counters. This is a chosen work metric, not elapsed CPU time. <bookmark mark='d'/> Quickhull counts its farthest-point determinants too and divides around farthest points; its worst case is quadratic even when some random cases are cheap. <bookmark mark='e'/> Chan's bound depends on output size. Our groups use sorting hulls and binary tangents, and the measured constants belong to this implementation and these inputs. No universal library winner follows from this table."
+            
+            
+            "Here are five ways to build the fence, and how much work each one does. <bookmark mark='a'/> For "
+            "points in a square or a disc, few are on the fence. On a circle, a great many are, though rounding "
+            "pushes some of them off it. <bookmark mark='b'/> Jarvis goes round like someone wrapping a parcel, "
+            "and looks at every point again for each corner. On the large circle that takes too long, so we left "
+            "it out: that's the dash. <bookmark mark='c'/> Graham sorts first. So does Andrew's version, which "
+            "runs from left to right. We count turns and comparisons here, and not seconds. <bookmark mark='d'/> "
+            "Quickhull jumps to the furthest point each time. It's often fast, and sometimes very slow. <bookmark "
+            "mark='e'/> Chan's method does well when the fence is short. These are our own versions, on our own "
+            "points, so don't read it as a league table."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule), FadeIn(notes[0]))
             vo.wait_until("a")
@@ -155,14 +183,14 @@ class Hulls(WatchScene):
             side.width = 6.3
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "Could a cleverer algorithm avoid the n log n? No, and the proof is a reduction. <bookmark mark='a'/> "
-            "Suppose you want to sort some numbers. Lift each number x to the point x, x squared. <bookmark "
-            "mark='b'/> All the lifted points lie on a parabola, which is convex, so every one of them is a vertex "
-            "of the hull. <bookmark mark='c'/> Walk around the hull from the leftmost point and you meet them in "
-            "sorted order. <bookmark mark='d'/> So any hull algorithm is also a sorting algorithm, with linear "
-            "extra work. Part 16 proved that sorting by comparisons needs n log n; Michael Ben-Or extended the "
-            "bound in 1983 to algorithms that compute with arithmetic and test signs, which is what hull "
-            "algorithms do."
+            
+            "Can you do it without the sorting? No, and the reason is lovely. <bookmark mark='a'/> Take some "
+            "numbers that you'd like to sort. Turn each number x into the point x, x squared. <bookmark "
+            "mark='b'/> They all lie on a curve shaped like a bowl. So every one of them is on the fence. "
+            "<bookmark mark='c'/> Walk along the fence, and you meet them in order. They're sorted. <bookmark "
+            "mark='d'/> So anyone who can build fences can also sort. We know that sorting by comparing takes "
+            "about n log n steps. In 1983 Michael Ben-Or showed that it stays true if you may also calculate with "
+            "the numbers, as these methods do."
         ) as vo:
             self.play(FadeIn(head), Create(axis), FadeIn(nums))
             vo.wait_until("a")
@@ -203,7 +231,16 @@ class Hulls(WatchScene):
             tips = [min((d.get_center() for d in dots[k:k + 8] if np.linalg.norm(d.get_center() - p) > 0.01), key=lambda q: np.arctan2(q[1] - p[1], q[0] - p[0])) for k in range(0, 32, 8)]
             return VGroup(g, *[Line(p, q, stroke_width=5, color=HEAD) for q in tips], Dot(p, radius=0.16, color=HEAD))
         with self.voiceover(
-            "There is a loophole. <bookmark mark='a'/> The lower bound needs every point on the hull. When the hull has only h vertices, can we pay n log h? <bookmark mark='b'/> Timothy Chan's algorithm splits the points into groups of m and finds each group's hull with a sorting method; our instrument uses the monotone chain. <bookmark mark='c'/> Then it wraps the whole set like Jarvis: to find the next vertex, it asks each small hull for its tangent from the current point, which a binary search answers in log m steps. <bookmark mark='d'/> If m equals h, that is h rounds of n over m times log m, and n log h in all. <bookmark mark='e'/> We don't know h, so Chan guesses: m equal to four, then sixteen, then two hundred and fifty-six, squaring each time, and abandons a guess after m rounds. The failed guesses form a geometric series and cost nothing extra in order. <bookmark mark='f'/> Kirkpatrick and Seidel reached n log h first, in 1986, under the title The ultimate planar convex hull algorithm. Chan's 1996 paper also gives an output-sensitive algorithm in three dimensions; the general n log n construction is not the only bound."
+            
+            "There's a way round that. <bookmark mark='a'/> The proof needs every point to be on the fence. What "
+            "if only h of them are? Can we get down to n log h? <bookmark mark='b'/> Timothy Chan splits the "
+            "points into small groups, and builds a fence round each. <bookmark mark='c'/> Then he wraps the lot. "
+            "For the next corner, he only has to ask each small fence for its best point, and that's quick. "
+            "<bookmark mark='d'/> If each group has h points, the whole thing takes n log h. <bookmark mark='e'/> "
+            "But nobody knows h in advance. So he guesses: four, then sixteen, then two hundred and fifty-six. If "
+            "a guess is too small, he gives up early. The wrong guesses cost hardly anything. <bookmark "
+            "mark='f'/> Kirkpatrick and Seidel got there first, in 1986. They called theirs the ultimate planar "
+            "convex hull algorithm. Chan's, from 1996, is simpler, and it works in three dimensions too."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(cloud(), r"there is a loophole", HEAD),

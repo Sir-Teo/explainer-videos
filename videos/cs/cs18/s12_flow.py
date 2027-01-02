@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, grid_table,
                                    load, mono, words)
@@ -12,9 +14,25 @@ POS = {"s": (-6.2, 0.0), "a": (-4.4, 1.5), "b": (-4.4, -1.5), "c": (-2.1, 1.5), 
 class Flow(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.augment()
         self.theorem()
         self.bad()
+
+    def way_in(self):
+        with self.voiceover(
+            "A full stadium empties. There are wide stairs, wide corridors, and then one narrow gate. <bookmark "
+            "mark='a'/> Make the stairs twice as wide, and nobody gets home sooner. <bookmark mark='b'/> Open a "
+            "second gate, and suddenly the trouble is somewhere else. <bookmark mark='c'/> There's always one "
+            "narrowest line that decides how many get through. How do you find it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("stadium > crowd"), r"everybody leaves at once"),
+                B.Panel(picture("crowd > door"), r"wider stairs don't help"),
+                B.Panel(picture("door + door > ?"), r"a second gate moves the trouble"),
+                B.Panel(picture("sieve > ?"), r"where is the narrowest line?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Flows and cuts", r"How much can get through?", lit=(1956,), extra=((1956, r"Ford and Fulkerson"), (1972, r"Edmonds and Karp")), part=PART, said="Chapter eleven. Flows and cuts.")
@@ -109,16 +127,15 @@ class Flow(WatchScene):
         if steps.width > 6.2:
             steps.scale_to_fit_width(6.2).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "A flow and a cut can certify each other's optimality. <bookmark mark='a'/> A cut puts source"
-            " s on one side and sink t on the other; add capacities of original arcs directed across it "
-            "from the source side. <bookmark mark='b'/> Flow conservation makes the net flow crossing any"
-            " cut equal the source value, so that value cannot exceed cut capacity. <bookmark mark='c'/> "
-            "When the residual graph has no augmenting path, let S be its vertices reachable from s. "
-            "Every original arc leaving S is saturated, and any positive flow entering S would create a "
-            "residual arc leaving S, so no such return flow remains. <bookmark mark='d'/> Thus flow "
-            "equals cut capacity. Here both are nineteen: ten from s to a, plus nine from b to d. Our "
-            "output checks capacity constraints, conservation and this equality. <bookmark mark='e'/> "
-            "That is the max-flow min-cut certificate, rather than an inference from the picture alone."
+            
+            "How do you know that nineteen is the most? <bookmark mark='a'/> Draw a line that separates the "
+            "source from the sink, and add up the pipes that cross it forwards. That's called a cut. <bookmark "
+            "mark='b'/> Everything that flows has to cross your line, so no flow can beat any cut. <bookmark "
+            "mark='c'/> Now look at the moment when no more can be pushed. Mark every place that could still get "
+            "a bit more. At the edge of that region, every pipe out is full, and nothing flows back in. <bookmark "
+            "mark='d'/> So the flow is exactly equal to that cut. Here it's ten from s to a, and nine from b to "
+            "d: nineteen. <bookmark mark='e'/> That's the max-flow min-cut theorem. When the two numbers meet, "
+            "each proves that the other can't be improved."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")

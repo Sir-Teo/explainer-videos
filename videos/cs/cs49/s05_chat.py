@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, mono
 
@@ -32,11 +34,28 @@ def num(x, digits=0):
 class Chat(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.napkin()
         self.design()
         self.ordering()
         self.sync()
         self.secrets()
+
+    def way_in(self):
+        with self.voiceover(
+            "You send a friend two messages. The first says: don't come. The second says: without the cake. "
+            "<bookmark mark='a'/> Your friend goes into a tunnel between the two. For half an hour, they think "
+            "the party's off. <bookmark mark='b'/> In the wrong order, it makes no sense at all. <bookmark "
+            "mark='c'/> So every message has to arrive, once, and in order, even on a phone that was switched "
+            "off."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.bubble(r"Don't come", '#FFD166', 64), B.bubble(r'without the cake', '#5AC8FA', 64), buff=0.6), r"two messages, one meaning"),
+                B.Panel(B.row(B.bubble(r"Don't come", '#FFD166', 80), B.say_(r'...', '#C9D3E0', 120), buff=0.8), r"half an hour of sadness"),
+                B.Panel(B.row(B.bubble(r'without the cake', '#5AC8FA', 64), B.bubble(r"Don't come", '#FFD166', 64), buff=0.6), r"the wrong way round"),
+                B.Panel(picture("phone > phone"), r"once each, in order"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"A chat service", r"How do messages arrive once, \ in order, \ on phones that come "
@@ -186,14 +205,15 @@ class Chat(WatchScene):
                              r"ID and gets the same number \ (Part 43)", 12.4, font_size=19,
                              color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The hard part is order. <bookmark mark='a'/> Ben asks, dinner at eight? Ana reads it and answers yes. "
-            "<bookmark mark='b'/> But her phone's clock runs three seconds slow, so her answer is stamped earlier "
-            "than his question. <bookmark mark='c'/> Sorted by the phones' clocks, the answer comes first. Server "
-            "clocks differ too, as Part 38 showed: unsynchronised clocks cannot order events reliably. "
-            "<bookmark mark='d'/> The fix is a sequence number. Each conversation has one owner, its partition's "
-            "leader, which numbers messages as they arrive. Ana answered after seeing forty-one, so her answer "
-            "gets a larger number. The order holds within a conversation only, which is all a reader sees, and a "
-            "retried send carries the same client identifier, Part 43's idempotency key, and keeps its number."
+            
+            "The hard part is order. <bookmark mark='a'/> Ben asks, dinner at eight? Ana reads it, and answers "
+            "yes. <bookmark mark='b'/> But her phone's clock is three seconds slow, so her answer is stamped "
+            "earlier than his question. <bookmark mark='c'/> Sort by the phones' clocks, and the answer comes "
+            "first. Servers' clocks differ too. <bookmark mark='d'/> The fix is to number the messages instead. "
+            "Each conversation has one owner, which gives every message the next number as it arrives. Ana "
+            "answered after seeing forty-one, so hers gets a larger one. This keeps order within one "
+            "conversation, which is all a reader sees. And if the phone sends a message twice, it carries the "
+            "same name both times, and keeps its number."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lanes))
             vo.wait_until("a")
@@ -304,15 +324,15 @@ class Chat(WatchScene):
                              r"without the user's keys, \ and every extra device is another recipient", 12.4,
                              font_size=19, color=NO).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Two last pieces. <bookmark mark='a'/> A group message is stored once and fanned out to every member, "
-            "the push of chapter two, with pulls for very large groups. <bookmark mark='b'/> With end-to-end "
-            "encryption the server only ever relays ciphertext. Between two devices, Signal's double ratchet, "
-            "published by Trevor Perrin and Moxie Marlinspike in 2016, derives each message's key by hashing the "
-            "previous chain key, Part 29, and deletes it after use, so a stolen phone cannot read old messages. "
-            "<bookmark mark='c'/> Each reply also mixes in a fresh Diffie-Hellman exchange, Part 30, which locks a "
-            "thief out of new ones. <bookmark mark='d'/> WhatsApp's groups use sender keys, distributed pairwise once, so a "
-            "message is encrypted once. <bookmark mark='e'/> The price: the server cannot search or filter "
-            "content, and every extra device is another recipient."
+            
+            "Two last pieces. <bookmark mark='a'/> A group message is stored once, and pushed to every member. "
+            "Very large groups pull instead. <bookmark mark='b'/> With end-to-end encryption, the server carries "
+            "only scrambled text. In Signal's double ratchet, published in 2016, each message has its own key, "
+            "made from the last one and deleted after use. So a stolen phone can't unlock old messages that are "
+            "already gone. <bookmark mark='c'/> Each reply also mixes in something fresh from both sides, which "
+            "locks a thief out of the new ones. <bookmark mark='d'/> In WhatsApp's groups, each member hands out "
+            "a sender key once, so a message is encrypted only once. <bookmark mark='e'/> The price is that the "
+            "server can't search or filter, and every extra device is another reader to encrypt for."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

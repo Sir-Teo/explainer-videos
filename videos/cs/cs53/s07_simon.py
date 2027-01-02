@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, tag_box
 
@@ -50,10 +52,26 @@ def meter(x, y, color=KERN, size=0.55):
 class Simon(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bv()
         self.problem()
         self.circuit()
         self.solve()
+
+    def way_in(self):
+        with self.voiceover(
+            "A friend writes down four noughts and ones, and you may ask only yes-or-no questions. How many? "
+            "<bookmark mark='a'/> Each answer tells you one thing, and there are four things to find out. "
+            "<bookmark mark='b'/> So it takes four questions, however clever you are. <bookmark mark='c'/> A "
+            "quantum computer needs one, and it isn't a trick question. And this is only the small version."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.note_(r'?', c, 110) for c in ('#FFD166', '#5AC8FA', '#4CD98A', '#FF7A7A')], buff=0.5), r"four hidden digits"),
+                B.Panel(B.row(B.bubble(r'yes', '#4CD98A', 90), B.bubble(r'no', '#FF7A7A', 90), buff=1.0), r"each answer tells one thing"),
+                B.Panel(B.row(B.say_(r'4 questions', '#FFD166', 130)), r"however clever you are"),
+                B.Panel(B.row(B.pic('qubit', 2.6), B.say_(r'1', '#4CD98A', 190), buff=1.2), r"this one needs one"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Bernstein--Vazirani and Simon", r"Can a quantum computer be exponentially faster?", lit=(1993, 1994), extra=((1993, r"Bernstein and Vazirani: \ quantum complexity theory"),
@@ -268,14 +286,14 @@ class Simon(WatchScene):
         foot = label(r"reading the second register is optional: \ it only makes the picture simpler", font_size=18,
                      color=GREY_B).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "Simon's circuit has two registers. <bookmark mark='a'/> Hadamards spread the first over every input, "
-            "and one query writes f of x into the second. <bookmark mark='b'/> Suppose the second register reads "
-            "some value. Two inputs give that value, x nought and x nought exclusive-or s, so the first register is "
-            "left in an equal superposition of exactly those two. <bookmark mark='c'/> Apply Hadamards again. Each "
-            "output y receives two contributions, with signs that agree when y dot s is zero and are opposite when "
-            "it is one. <bookmark mark='d'/> So every y with y dot s equal to one cancels. <bookmark mark='e'/> What "
-            "survives, all with equal probability, are the y orthogonal to s. One run gives one random linear "
-            "equation that s must satisfy."
+            
+            "Simon's circuit has two groups of qubits. <bookmark mark='a'/> Spread the first over every input, "
+            "and let one query write f of x into the second. <bookmark mark='b'/> Suppose the second now reads "
+            "some value. Exactly two inputs give that value: some x, and the same x with s added. So the first "
+            "group is left holding just those two. <bookmark mark='c'/> Apply Hadamards again. Each output y is "
+            "reached in two ways, and the signs agree when y dot s is zero, and clash when it's one. <bookmark "
+            "mark='d'/> So every y with y dot s equal to one cancels. <bookmark mark='e'/> The ones that are left "
+            "all come up equally often. One run gives you one random equation that s has to satisfy."
         ) as vo:
             self.play(FadeIn(head), FadeIn(w1), FadeIn(w2))
             vo.wait_until("a")

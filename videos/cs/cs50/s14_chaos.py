@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace
 
@@ -16,9 +18,26 @@ def step_box(num, title, body, col, w=3.9, h=1.45):
 class Chaos(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.monkey()
         self.principles()
         self.blast()
+
+    def way_in(self):
+        with self.voiceover(
+            "One Tuesday morning the fire bell rings, and the whole school walks out into the yard. There's no "
+            "fire. <bookmark mark='a'/> But the head teacher finds out that the back door has been locked since "
+            "spring. <bookmark mark='b'/> It's a nuisance, and it's raining. <bookmark mark='c'/> Still, they "
+            "learned about the door on a day when nobody got hurt. Would you dare to do that to a company's "
+            "computers?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bell_ring > schoolhouse"), r"a fire bell, and no fire"),
+                B.Panel(picture("clock + lock"), r"the back door is locked"),
+                B.Panel(picture("rain"), r"a nuisance, on purpose"),
+                B.Panel(picture("bell_ring > server_rack*9"), r"would you dare, here?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Chaos engineering", r"Will it survive a failure it has not had yet?", lit=(2011, 2016), extra=((2011, r"Netflix: \ Chaos Monkey"),
@@ -170,16 +189,15 @@ class Chaos(WatchScene):
                           4.6, font_size=19, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(g, RIGHT, buff=0.5).align_to(g, UP)
         with self.voiceover(
-            "Experimenting in production is responsible only if the damage is bounded, so the practitioners' "
-            "published principles add a fifth rule: minimise the blast radius. <bookmark mark='a'/> Route a small "
-            "slice of users, say one percent, to the experiment, and another one percent to a control group with no "
-            "fault. Everyone else is untouched. <bookmark mark='b'/> Now crash one of the Job service's three "
-            "replicas, under the naive client of chapter fourteen. The experiment group loses a third of its "
-            "requests at once. <bookmark mark='c'/> An abort rule, written before the start, stops the experiment "
-            "as soon as the group misses the objective for a minute. The dashed line is what it spared them. "
-            "<bookmark mark='d'/> The experiment cost under a hundredth of a percent of the month's error budget. "
-            "Unconfined, on all traffic for chapter fourteen's hour of faults, the same weakness costs thirteen "
-            "percent. The hypothesis was refuted, cheaply."
+            
+            "You may only do this to real users if the damage is kept small. <bookmark mark='a'/> Send one "
+            "percent of them to the experiment, and another one percent to a control group with no fault. "
+            "Everyone else is untouched. <bookmark mark='b'/> Now crash one of our service's three replicas, with "
+            "the simplest client. The experiment group loses a third of its requests at once. <bookmark "
+            "mark='c'/> A rule written beforehand stops the experiment as soon as the group misses the objective "
+            "for a minute. The dashed line is what it spared them. <bookmark mark='d'/> It cost under a hundredth "
+            "of a percent of the month's error budget. On everybody, for the whole hour of faults we'll try next, "
+            "the same weakness costs thirteen percent. The hypothesis was wrong, and we found out cheaply."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

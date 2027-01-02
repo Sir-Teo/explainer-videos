@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -7,9 +9,25 @@ from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.arrivals()
         self.three()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "A football league keeps a table. After every match it changes. <bookmark mark='a'/> Three matches "
+            "are put off because of snow, and played weeks late. <bookmark mark='b'/> One result is phoned in "
+            "twice by mistake. <bookmark mark='c'/> On the last day, the table still has to agree with the one "
+            "you'd get from every result of the season. Ours has words instead of goals."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("soccer_ball > scoreboard"), r"right after every match"),
+                B.Panel(picture("calendar > hourglass"), r"some results come late"),
+                B.Panel(B.row(B.note_(r'2 : 1', '#FFD166', 90), B.note_(r'2 : 1', '#FFD166', 90), buff=0.8), r"one comes twice"),
+                B.Panel(picture("scoreboard = trophy"), r"the last table must be right"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"The Job as a stream", r"Can a live answer equal the batch answer?", lit=(2013, 2015), extra=((2013, r"Kreps: \ the log"),

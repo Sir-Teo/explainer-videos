@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -11,10 +12,27 @@ from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Godel(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.numbering()
         self.halting()
         self.sentence()
         self.second()
+
+    def way_in(self):
+        with self.voiceover(
+            "You walk into a court that never makes a mistake, and you hand the judge a card. It says: this court "
+            "will never prove this sentence. <bookmark mark='a'/> Suppose the court proves it. Then the card is "
+            "false, and the court has made a mistake. <bookmark mark='b'/> So it never does. <bookmark mark='c'/> "
+            "But then the card was telling the truth all along, and the one place that can't say so is the court. "
+            "In 1931, somebody did this to arithmetic."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > gavel"), r"a court that is never wrong"),
+                B.Panel(picture("!gavel"), r"prove it, and you are wrong"),
+                B.Panel(picture("scales > ?"), r"so it is never proved"),
+                B.Panel(picture("seal"), r"true, and unprovable here"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"G\"odel, through halting", r"Can a theory prove every true statement about "
@@ -94,7 +112,15 @@ class Godel(WatchScene):
         ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         box_ = SurroundingRectangle(lines[-1], color=NO, buff=0.15)
         with self.voiceover(
-            "An effective sound arithmetic theory cannot prove every true nonhalting statement. <bookmark mark='a'/> Effective means its theorems can be enumerated by a program. <bookmark mark='b'/> Assume soundness and enough arithmetic to express the machine computations and verify finite halting witnesses. <bookmark mark='c'/> Suppose every true nonhalting assertion had a proof. <bookmark mark='d'/> Dovetail the actual run of M on w with theorem enumeration seeking the assertion that it never halts. <bookmark mark='e'/> If it halts, the simulation finishes; otherwise the assumed proof appears. Soundness prevents a false answer. <bookmark mark='f'/> This would decide halting, so the theory is incomplete. Effective axiomatization is essential: the set of all true arithmetic statements is not a counterexample to this scoped theorem."
+            
+            
+            "The halting problem gives us Gödel's theorem almost for free. <bookmark mark='a'/> Take any system "
+            "of axioms whose theorems a program can list, one after another. <bookmark mark='b'/> Suppose "
+            "everything it proves is true. <bookmark mark='c'/> And suppose it could prove every true statement "
+            "of the kind: this machine never stops. <bookmark mark='d'/> Then here's how to settle halting. Run "
+            "the machine, and at the same time read through the theorems, looking for the one that says it never "
+            "stops. <bookmark mark='e'/> One of the two must happen. <bookmark mark='f'/> But nothing can settle "
+            "halting. So there's some machine that never stops, and the system can't prove it."
         ) as vo:
             self.play(FadeIn(head))
             for mk, ln in zip("abcdef", lines):
@@ -127,7 +153,14 @@ class Godel(WatchScene):
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.28).next_to(frame, DOWN, buff=0.45).set_x(0)
         with self.voiceover(
-            "Self-reference identifies a particular missing statement. <bookmark mark='a'/> Construct R with its own description embedded, and enumerate T's proofs searching for a proof that R never halts. Finding one makes R halt. <bookmark mark='b'/> If T proved nonhalting, R would halt, contradicting soundness. <bookmark mark='c'/> Thus R actually runs forever and its nonhalting is true but unprovable in this effective sound T. <bookmark mark='d'/> This is a program version of the Gödel self-reference idea. <bookmark mark='e'/> The exact historical assumptions differ: Gödel used consistency for unprovability and a stronger omega-consistency assumption for the opposite direction. Rosser's modified sentence obtains incompleteness from consistency alone, with the usual effective arithmetic hypotheses."
+            
+            "Can we point to one such machine? Yes. <bookmark mark='a'/> This program knows its own source. It "
+            "reads every proof the system can make, looking for one that it never stops. If it finds one, it "
+            "stops. <bookmark mark='b'/> So if the system proved that it never stops, it would stop, and the "
+            "system would have proved something false. <bookmark mark='c'/> So there's no such proof. The program "
+            "searches for ever, and that it never stops is true, with no proof inside the system. <bookmark "
+            "mark='d'/> It's the card in the courtroom. <bookmark mark='e'/> Here we assumed that the system "
+            "proves only true things. In 1936, Rosser showed it's enough that it never contradicts itself."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -140,7 +173,16 @@ class Godel(WatchScene):
 
     def second(self):
         with self.voiceover(
-            "The second theorem needs a formal internal proof argument. <bookmark mark='a'/> Use an effective arithmetic theory with its standard provability predicate and the Hilbert-Bernays-Loeb derivability conditions. The suitable Gödel argument can then be formalized inside T. <bookmark mark='b'/> Internalized consistency implies the relevant Gödel sentence; proving consistency would therefore contradict the first theorem. <bookmark mark='c'/> A consistent sufficiently strong such T cannot prove its own standard consistency assertion. This does not follow just by repeating our informal soundness argument. <bookmark mark='d'/> It obstructs Hilbert's desired consistency proof when the proposed finitistic reasoning is formalizable within T; it does not prohibit every external consistency proof. <bookmark mark='e'/> For ZFC, standard consistency says that no encoded proof of contradiction exists. <bookmark mark='f'/> The corresponding proof-search machine connects the theorem to busy beavers, subject to the same effective arithmetic assumptions."
+            
+            
+            "Could a system at least prove that it never contradicts itself? <bookmark mark='a'/> A strong enough "
+            "system can follow the argument we've just made. <bookmark mark='b'/> So if it proved that it was "
+            "consistent, one more step would prove Gödel's sentence. And that it can't prove. <bookmark "
+            "mark='c'/> So no consistent system of this kind can prove its own consistency. <bookmark mark='d'/> "
+            "Hilbert had hoped to make mathematics vouch for itself. It can't be done from inside. Somebody "
+            "outside, with stronger assumptions, still may. <bookmark mark='e'/> For ZFC, the usual axioms of "
+            "mathematics, consistency says that a certain search never finds a contradiction. <bookmark "
+            "mark='f'/> That search is a machine, and we'll meet it among the busy beavers."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.row(pix.math(r"T \vdash \text{Con}(T)\,?", HEAD, 140), buff=0), r"can a theory vouch for itself?", HEAD),

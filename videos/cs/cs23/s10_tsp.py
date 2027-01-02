@@ -3,6 +3,7 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -10,9 +11,25 @@ from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Tsp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tours()
         self.ratios()
         self.practice()
+
+    def way_in(self):
+        with self.voiceover(
+            "You've got one day in a strange city, and thirteen places to see. You want to end where you began. "
+            "<bookmark mark='a'/> Which order has the least walking? <bookmark mark='b'/> Try them all, and there "
+            "are more than two hundred million round trips. <bookmark mark='c'/> Draw a route by eye, and it'll "
+            "look fine. But how much further are you walking than you need to?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("skyline + photo"), r"thirteen places, one day"),
+                B.Panel(picture("map_dots > ?"), r"in which order?"),
+                B.Panel(B.row(B.say_(r'12!/2', '#5AC8FA', 100), B.say_(r'=', '#FFFFFF', 100), B.say_(r'239{,}500{,}800', '#FF7A7A', 100), buff=0.35), r"round trips to choose from"),
+                B.Panel(picture("two_paths + ruler"), r"how much too long is yours?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"The travelling salesman", r"How close can we get to the shortest tour?", lit=(1976, 2021), extra=((1976, r"Christofides--Serdyukov"),
@@ -60,18 +77,18 @@ class Tsp(WatchScene):
             side.to_edge(RIGHT, buff=0.3)
         with self.voiceover(
             (
-            "The travelling salesman seeks a shortest tour. <bookmark mark='a'/> For general nonmetric "
-            'distances, a fixed-factor polynomial approximation would decide Hamiltonian cycle, so no such '
-            "guarantee exists unless P equals NP. <bookmark mark='b'/> Assume instead a complete symmetric "
-            "metric with triangle inequality, as for these planar Euclidean points. <bookmark mark='c'/> An MST "
-            'costs at most the optimum tour. Doubling its edges gives an Euler walk of cost at most twice OPT, '
-            "and metric shortcuts give a tour. <bookmark mark='d'/> Christofides and Serdyukov improve this by "
-            "matching the tree's odd-degree vertices. A minimum perfect matching costs at most half OPT; adding "
-            "it makes every degree even, and shortcutting the Euler walk yields a tour. <bookmark mark='e'/> The "
-            'factor is three halves for the specified metric model. Independent Kruskal and blossom calculations '
-            "check our MST and matching weights. <bookmark mark='f'/> Held-Karp finds the combinatorial optimum "
-            'using floating Euclidean lengths, separately checked by a backward recurrence. Our teaching '
-            'matching uses exponential subset DP; it is not a polynomial blossom implementation.'
+            
+            "This is the travelling salesman's problem. <bookmark mark='a'/> If distances can be anything at all, "
+            "no fast method can promise to stay within any fixed factor, unless P equals NP. <bookmark mark='b'/> "
+            "So say that a detour is never shorter than going straight. That's true of points on a map. <bookmark "
+            "mark='c'/> First join up all the cities as cheaply as possible, with a tree. The best tour can't be "
+            "cheaper than that. Walk round the tree, every branch there and back, and skip places you've already "
+            "seen. That's at most twice the best. <bookmark mark='d'/> Nicos Christofides and Anatoliy Serdyukov "
+            "found something better. Some cities have an odd number of branches. Pair those up as cheaply as you "
+            "can, and that costs at most half the best tour. Now you can walk every line exactly once. <bookmark "
+            "mark='e'/> So you're within one and a half times the best. Other programs checked our tree and our "
+            "pairs. <bookmark mark='f'/> The true best comes from Part 19's table, and a second method confirmed "
+            "it. Our way of pairing is slow, and only works for a few cities. Fast ones exist."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(cities))
@@ -115,7 +132,15 @@ class Tsp(WatchScene):
         ).arrange(DOWN, buff=0.28).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
             (
-            "These forty seeded twelve-city instances compare finite tour ratios with independently checked optima. <bookmark mark='a'/> Double tree and Christofides obey their metric guarantees. Nearest neighbour followed by two-opt has the smallest sample mean here. Two-opt tries improving pairs of edges; uncrossing is one kind of improvement, not its entire definition. <bookmark mark='b'/> That empirical outcome is specific to this family and stopping rule. The combined heuristic inherits nearest neighbour's logarithmic metric guarantee because it never lengthens the starting tour. <bookmark mark='c'/> A selected 2021 randomized metric-TSP theorem of Karlin, Klein and Oveis Gharan gives three halves minus a positive epsilon larger than ten to the minus thirty-six. It is a separate algorithm, not executed here, and is not presented as today's best bound. <bookmark mark='d'/> Euclidean TSP also admits a polynomial-time approximation scheme for each fixed positive epsilon, with dimension and epsilon dependence kept in its cost."
+            
+            "Here are forty maps with twelve cities, each measured against the true best. <bookmark mark='a'/> "
+            "Both methods keep their promise. But the winner here is something else. Always go to the nearest "
+            "city, and then keep repairing: take two stretches out, and put them back the other way round if "
+            "that's shorter. That's called two-opt. <bookmark mark='b'/> It wins on these maps. What it can "
+            "promise in the worst case is much weaker. <bookmark mark='c'/> In 2021 Anna Karlin, Nathan Klein and "
+            "Shayan Oveis Gharan finally got below one and a half, by a tiny amount: a little more than ten to "
+            "the minus thirty-six. We haven't run their method. <bookmark mark='d'/> And for points on a flat "
+            "map, you can get as close to the best as you like, if you're willing to wait longer."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
@@ -131,19 +156,18 @@ class Tsp(WatchScene):
     def practice(self):
         with self.voiceover(
             (
-            "Implementation cost matters alongside guarantees. <bookmark mark='a'/> Held-Karp's exponential "
-            'state count makes fifteen cities a small timing case, not a scalable route planner. The caption '
-            "reports the minimum of three shared-host runs on identical prepared points. <bookmark mark='b'/> At "
-            'three hundred cities we time two-opt alone, after nearest neighbour has prepared the starting tour. '
-            "Generation, length checks and references run outside the clock. <bookmark mark='c'/> The zero point "
-            'seven one two four square-root-n expression is a numerical asymptotic prediction for independent '
-            "uniform points in the unit square. It is neither this instance's optimum nor a finite gap "
-            "certificate. <bookmark mark='d'/> Lin-Kernighan and LKH use more powerful local moves, with "
-            "performance depending on the instance and configuration. <bookmark mark='e'/> Concorde has proved "
-            'optimality for a particular eighty-five-thousand-nine-hundred-city circuit-board instance using '
-            'exact certification machinery. That historical result is not a runtime promise for arbitrary '
-            "inputs. <bookmark mark='f'/> Delivery, drilling and scheduling often add constraints beyond "
-            'symmetric metric TSP, so their models require separate checks.'
+            
+            
+            "How far can you get in practice? <bookmark mark='a'/> The exact method already struggles at fifteen "
+            "cities. The time is on the screen. <bookmark mark='b'/> At three hundred, two-opt is done in a "
+            "moment. That's without the time for the first tour. <bookmark mark='c'/> How long should a good tour "
+            "be? For random points in a square there's a rule of thumb: about zero point seven one two four times "
+            "the square root of n. It's a forecast for large n, and not a proof about this map. <bookmark "
+            "mark='d'/> Cleverer repairs, by Lin and Kernighan and later LKH, do better still. <bookmark "
+            "mark='e'/> And a program called Concorde solved a tour of eighty-five thousand nine hundred stops on "
+            "a computer chip, with proof. Don't expect that for every map. <bookmark mark='f'/> Real deliveries "
+            "also have time windows, lorries that fill up, and roads with one direction. That makes each of them "
+            "a new problem."
         )
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
@@ -152,7 +176,7 @@ class Tsp(WatchScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(r"300", "#4CD98A")), r"cities", size=40), B.pic("two_paths"), buff=0.9), r"uncross two roads, again and again"),
                 B.Panel(B.pair(B.say_(r"$0.7124\sqrt{n}$", "#B79CFF"), B.pic("ruler"), h=2.6, w=3.6, buff=0.7), r"how long a random tour should be"),
                 B.Panel(B.pair(D.wrench(2.0), D.wrench(2.4), h=2.6, w=3.6, buff=0.7), r"bigger moves, better tours"),
-                B.Panel(B.row(B.named(B.pair(B.say_(r"85{,}900", "#48D6C8")), r"cities, solved exactly", size=40), D.pcb(2.4), buff=0.9), r"a circuit board"),
+                B.Panel(B.row(B.named(B.pair(B.say_(r"85{,}900", "#48D6C8")), r"cities, solved exactly", size=40), D.chip(1.6), buff=0.9), r"the layout of a chip"),
                 B.Panel(B.pair(D.van(2.4), B.pic("clock"), D.toll_road(3.0), h=2.2, w=3.0, buff=0.6), r"real deliveries have more rules"),
             ])
         self.clear_scene()

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (fit_right, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -10,10 +13,26 @@ PRIMEGAME = ["17/91", "78/85", "19/51", "23/38", "29/33", "77/29", "95/23", "77/
 class Boundary(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.theories()
         self.algebra()
         self.fractran()
         self.collatz()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a bottle of bleach under the sink, and a bottle of vinegar in the cupboard. <bookmark "
+            "mark='a'/> You clean with one, and you cook with the other. <bookmark mark='b'/> Pour them together, "
+            "and the fumes can poison you. <bookmark mark='c'/> Numbers have a mixture like that. With plus "
+            "alone, a machine can settle every question. Then somebody pours in one more ordinary thing."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bottle + bottle"), r"two ordinary bottles"),
+                B.Panel(B.row(D.mop_bucket(2.2), B.say_('and'), D.burger(2.2), buff=0.7), r"safe on their own"),
+                B.Panel(picture("explosion"), r"dangerous together"),
+                B.Panel(B.row(B.say_(r'$+$', '#4CD98A', 190), B.say_(r'and ?', '#FF7A7A', 120), buff=0.8), r"plus is safe. Plus what?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Where decidability ends", r"How little does it take to be undecidable?", lit=(1929, 1972), extra=((1929, r"Presburger"), (1955, r"Novikov"), (1972, r"Conway")), part=PART, said="Chapter thirteen. Where decidability ends.")
@@ -41,7 +60,16 @@ class Boundary(WatchScene):
             label(r"the reals escape because they cannot single out the whole numbers", font_size=22, color=LAM),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Decidability depends on the theory's exact language. <bookmark mark='a'/> Presburger arithmetic, with addition on natural numbers, is decidable; the doubly exponential lower bound is WORST CASE as formula length grows. <bookmark mark='b'/> Tarski decides first-order polynomial formulas over real closed fields, covering the corresponding algebraic geometry. Arbitrary real functions are outside that statement. <bookmark mark='c'/> Adding multiplication on natural numbers makes the full first-order theory undecidable. <bookmark mark='d'/> The full first-order theory of the rationals is also undecidable, via definitions of the integers. <bookmark mark='e'/> Its purely existential polynomial-equation problem is the separate open Hilbert-tenth question. <bookmark mark='f'/> In the ordered real field, integers are not first-order definable; this prevents that particular arithmetic encoding."
+            
+            
+            "Where is the edge? <bookmark mark='a'/> Whole numbers with only plus: every statement can be settled "
+            "by machine. Mojżesz Presburger showed that in 1929, though it can be terribly slow. <bookmark "
+            "mark='b'/> The real numbers, with plus and times: settled too, by Alfred Tarski. <bookmark "
+            "mark='c'/> Whole numbers, with plus and times: no machine can do it. Times was the ingredient. "
+            "<bookmark mark='d'/> Fractions: impossible as well, because the whole numbers can be picked out from "
+            "among them. <bookmark mark='e'/> And if you ask only whether an equation has a solution in "
+            "fractions? Nobody knows. <bookmark mark='f'/> The real numbers escape for a surprising reason. In "
+            "their language, you can't say: this one is whole."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             for mk, r in zip("abcde", tab.cells[1:]):
@@ -150,7 +178,16 @@ class Boundary(WatchScene):
             ax, UP)
         fit_right(right)
         with self.voiceover(
-            "The ordinary Collatz question remains distinct from its universal generalizations. <bookmark mark='a'/> For positive integers, halve an even value and triple an odd value then add one. Twenty-seven takes one hundred and eleven steps to reach one. <bookmark mark='b'/> We retain stopping lengths and full trajectory peaks for EVERY positive start below a million, independently checked by an overflow-guarded native implementation. The longest takes five hundred and twenty-four steps from eight hundred and thirty-seven thousand, seven hundred and ninety-nine. <bookmark mark='c'/> These finite checks prove only this finite prefix; larger published verification ranges are dated claims, not executions of this run. <bookmark mark='d'/> Conway's generalized residue-dependent iterations can encode universal computation and have an undecidable halting problem. <bookmark mark='e'/> It could be true with a proof, true but independent of a specified theory, or false. No independence result is established here."
+            
+            
+            "Here's a question that lives right on the edge. <bookmark mark='a'/> Take a number. If it's even, "
+            "halve it. If it's odd, triple it and add one. Twenty-seven climbs and falls for a hundred and eleven "
+            "steps, and then it reaches one. Does every number? <bookmark mark='b'/> We tried every start below a "
+            "million. The slowest is eight hundred and thirty-seven thousand, seven hundred and ninety-nine, with "
+            "five hundred and twenty-four steps. <bookmark mark='c'/> They all arrive, which proves nothing about "
+            "the next one. <bookmark mark='d'/> John Conway showed that rules of this same shape can run any "
+            "program. So for the whole family, no method can always tell. <bookmark mark='e'/> For this one rule "
+            "it may be true and provable, or true and beyond our axioms, or false. Nobody knows which."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(yt), FadeIn(rule))
             vo.wait_until("a")

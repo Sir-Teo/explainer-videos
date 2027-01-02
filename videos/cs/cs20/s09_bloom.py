@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -21,9 +24,25 @@ def bit_array(y=0.6, w=0.36):
 class Bloom(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tiny()
         self.derive()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "You pick a new name for a game with millions of players. Is it taken? <bookmark mark='a'/> Looking "
+            "it up in a huge list far away takes time. <bookmark mark='b'/> So there's a little note by the door. "
+            "It says one of two things: certainly free, or probably taken. <bookmark mark='c'/> The first is "
+            "never wrong. And for that it doesn't keep a single name."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("controller > ?"), r"is this name taken?"),
+                B.Panel(picture("warehouse + clock"), r"the full list is far away"),
+                B.Panel(B.row(pix.box('certainly free', color='#4CD98A', size=52), pix.box('probably taken', color='#FFD166', size=52), buff=0.7), r"a note with two answers"),
+                B.Panel(picture("!bookshelf > seal"), r"no names kept, and never wrong"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Bloom filters", r"Can a set forget its members and still answer?", lit=(1970,), extra=((1970, r"Bloom's filter"),), part=PART, said='Chapter eight. Bloom filters.')
@@ -118,17 +137,16 @@ class Bloom(WatchScene):
         ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.45)
         with self.voiceover(
             (
-            'Suppose we add n words to m bits with k independent uniform hash placements in an ideal model. '
-            "<bookmark mark='a'/> A particular bit is missed by all k n hashes with probability one minus one over "
-            "m, to the k n, which is about e to the minus k n over m. <bookmark mark='b'/> A word that was never "
-            'added is a false positive if all k of its bits happen to be set: probability about one minus that, to '
-            "the k. <bookmark mark='c'/> There is a balance. Too few hash functions give too few membership probes; "
-            "too many fill the bit array and make each probe less selective. <bookmark mark='d'/> Calculus gives the"
-            ' best k, m over n times log two, and at that continuous optimum the modeled occupancy is one half. The '
-            "error is then about 0.6185 to the power m over n. <bookmark mark='e'/> Every extra bit per word divides"
-            ' the error by about 1.6, and ten bits per word give about one percent, under this approximation, with '
-            'integer hash counts rounded and finite dependencies treated separately. Our double-hash implementation '
-            'is measured against the model rather than certified by it.'
+            
+            "How often will it say yes by mistake? Say we have n words, m bits, and k hashes for each word. "
+            "<bookmark mark='a'/> The chance that one bit is missed by all of them is about e to the minus k n "
+            "over m. <bookmark mark='b'/> A stranger gets through only if all k of its bits happen to be on. So "
+            "take one minus that number, to the power k. <bookmark mark='c'/> There's a balance. With too few "
+            "hashes, you hardly check anything. With too many, the board fills up with ones. <bookmark mark='d'/> "
+            "The best k is m over n, times the natural log of two. Then about half the bits are on, and the error "
+            "is 0.6185 to the power m over n. <bookmark mark='e'/> Every extra bit per word makes mistakes about "
+            "1.6 times rarer. Ten bits per word give about one percent. This assumes perfectly random hashes. "
+            "Ours aren't, so we'll measure."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))

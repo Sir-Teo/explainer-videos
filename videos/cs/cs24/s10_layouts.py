@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, curve, grid_table, load, mono, words)
 
@@ -14,9 +17,26 @@ def human_bytes(b):
 class Layouts(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.eytzinger()
         self.measured()
         self.branches()
+
+    def way_in(self):
+        with self.voiceover(
+            "You make the same pancakes every morning. The flour is in the cellar, the eggs are in the shed and "
+            "the pan's in the attic. <bookmark mark='a'/> The recipe has only three steps, and it still takes "
+            "half an hour. <bookmark mark='b'/> Put all three on one shelf, and it's five minutes. Nothing in the "
+            "recipe changed. <bookmark mark='c'/> A computer fetching numbers has the same trouble. How should "
+            "you arrange its shelf?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("sack + house + basket"), r"everything is somewhere else"),
+                B.Panel(B.row(B.pic('clock', 2.4), B.say_(r'30 min', '#FF7A7A', 110), buff=0.8), r"three steps, half an hour"),
+                B.Panel(picture("shelf"), r"the same things, side by side"),
+                B.Panel(B.row(D.shelf(2.4), B.arrow(), D.chip(2.0), buff=0.7), r"how should numbers be arranged?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Algorithm engineering I: \ layouts", r"Where should the data live for binary search?", lit=(1590, 2017), extra=((1590, r"Eytzinger's genealogies"), (2017, r"Khuong--Morin")), part=PART, said="Chapter nine. Algorithm engineering, part one: layouts.")
@@ -82,16 +102,14 @@ class Layouts(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Search layout changes the concrete implementation of a lower-bound query. <bookmark mark='a'/> In a "
-            'sorted array, binary search visits progressively smaller intervals, often at distant addresses. '
-            "<bookmark mark='b'/> Eytzinger order stores an implicit tree breadth first, with children at twice "
-            'the parent index and twice plus one. This groups top levels and can make a future region suitable '
-            'for explicit prefetching. Our code bounds the prefetch address within the allocation. <bookmark '
-            "mark='c'/> The array B-tree packs sixteen thirty-two-bit keys into a sixty-four-byte node and uses "
-            "an AVX-512 vector comparison, followed by a mask count and child selection. <bookmark mark='d'/> "
-            'Khuong and Morin study these layouts. Our experiment measures the exact retained implementations on '
-            'this host; it does not measure a cache-miss rate or prove which microarchitectural mechanism caused '
-            'a speed difference.'
+            
+            "Here are the same fifteen keys on three different shelves. <bookmark mark='a'/> In a sorted array, "
+            "binary search starts in the middle and leaps far away, again and again. <bookmark mark='b'/> So "
+            "store the keys in the order you'll need them: the middle one first, then the two you might ask for "
+            "next, then the next four. That's the Eytzinger layout. Now the early steps are neighbours, and the "
+            "later ones can be fetched ahead of time. <bookmark mark='c'/> Or make each node bigger. Sixteen keys "
+            "fit in one sixty-four-byte block, and one vector instruction compares all sixteen. <bookmark "
+            "mark='d'/> Khuong and Morin compared layouts like these in 2017. Let's time ours."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -142,16 +160,15 @@ class Layouts(WatchScene):
             side.width = 5.0
             side.to_edge(RIGHT, buff=0.3)
         with self.voiceover(
-            "Each size receives a million generated lookup queries. <bookmark mark='a'/> The red curve is "
-            'ordinary binary search, with minima from three repetitions. Full sources, ISA flags and raw clock '
-            "reads accompany the data. <bookmark mark='b'/> Branch-free binary search changes the instruction "
-            "sequence. Its relative performance is specific to this processor and workload. <bookmark mark='c'/> "
-            "Eytzinger order adds a different layout and explicit prefetching. <bookmark mark='d'/> The array "
-            'B-tree uses sixteen-way AVX-512 comparisons within a node. Every actual answer is checked after '
-            "timing against a certified lower-bound value. <bookmark mark='e'/> These implementations perform "
-            'different scalar and SIMD work. Their elapsed times alone do not isolate cache misses, branch '
-            'misses or prefetch effects. They share a lookup specification, rather than an identical comparison '
-            'trace.'
+            
+            "We ask each shelf a million questions, for larger and larger arrays. <bookmark mark='a'/> Red is "
+            "ordinary binary search. <bookmark mark='b'/> Grey is the same search written without branches, so "
+            "the processor never has to guess which way it will go. <bookmark mark='c'/> Purple is the Eytzinger "
+            "layout, fetching ahead. <bookmark mark='d'/> And green is the tree of wide nodes, sixteen "
+            "comparisons at a time. Every answer was checked. <bookmark mark='e'/> The times don't say how much "
+            "is due to memory and how much to guessing or wide instructions, because the four programs differ in "
+            "all of them. They do say that the same question, with the same big O, can cost very different "
+            "amounts."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(yt), FadeIn(xt), FadeIn(caches))
             vo.wait_until("a")
@@ -192,15 +209,14 @@ class Layouts(WatchScene):
                   font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Branches are another possible cost. <bookmark mark='a'/> This experiment stores values from zero to "
-            'two hundred and fifty-five in thirty-two-bit integers, then sums those at least a hundred and '
-            "twenty-eight. <bookmark mark='b'/> We compare shuffled and sorted order using the same multiset. "
-            'The branchy function disables if-conversion and vectorization. A separate histogram certifies the '
-            'sum. The observed timing difference is consistent with a branch-prediction explanation, but no '
-            "branch-miss counter was collected. <bookmark mark='c'/> A mask-based function provides another "
-            "implementation on the same inputs. <bookmark mark='d'/> Read all four measured times. Their "
-            'ordering describes these loops; it does not establish that predictable branches are universally '
-            'free or that binary search is always limited by memory.'
+            
+            "There's another cost that big O can't see: guessing. <bookmark mark='a'/> This loop adds up only the "
+            "large values. At every step, the processor guesses whether the next one will count, and starts work "
+            "before it knows. <bookmark mark='b'/> On shuffled data, the guesses are often wrong. Sort the same "
+            "data first, and they're nearly always right. The sum is the same, and the time isn't. That fits the "
+            "guessing story, though we timed it and didn't count the wrong guesses. <bookmark mark='c'/> Or write "
+            "the sum with no branch at all, and there's nothing to guess. <bookmark mark='d'/> Compare all four "
+            "times. They belong to these loops on this machine, and another compiler might give you others."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

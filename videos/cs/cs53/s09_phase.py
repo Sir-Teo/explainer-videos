@@ -3,6 +3,8 @@ from __future__ import annotations
 import cmath as cm
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
 
@@ -40,10 +42,27 @@ def phasor_chain(delta, T, length=4.0, color=HEAD):
 class Phase(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.eigen()
         self.powers()
         self.inverse()
         self.result()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your watch runs a little fast. How much? After one day you can't see any difference. <bookmark "
+            "mark='a'/> So don't look yet. Wait a hundred days, and compare it with the radio. <bookmark "
+            "mark='b'/> It's five minutes ahead. So your watch gains three seconds a day. <bookmark mark='c'/> "
+            "You've measured something too small to see, by letting it add up. Can you do that with an angle "
+            "inside an atom?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clock + ?"), r"how fast does it run?"),
+                B.Panel(picture("calendar > clock"), r"wait a hundred days"),
+                B.Panel(B.row(B.say_(r'5 min $\div$ 100 = 3 s', '#4CD98A', 120)), r"three seconds a day"),
+                B.Panel(picture("qubit > ?"), r"do that with an angle?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Phase estimation", r"How do we read an eigenvalue?", lit=(1995, 1998), extra=((1995, r"Kitaev: \ phase estimation"),
@@ -162,14 +181,14 @@ class Phase(WatchScene):
         bin_ = label(r"$0.3 = 0.0100110011\ldots_2$: \ doubling shifts the binary point, \ so each qubit holds the "
                      r"bits from one place onward", font_size=19, color=GREY_A).next_to(why, DOWN, buff=0.2)
         with self.voiceover(
-            "One qubit turned by theta gives at best a bit or two of theta. To get many bits, ask more qubits. "
-            "<bookmark mark='a'/> Put t counting qubits in the plus state. The first controls U once, the next U "
-            "twice, then four times, and so on, doubling. <bookmark mark='b'/> Each control picks up two to the k "
-            "times theta, with whole turns dropped. For theta nought point three: three tenths, six tenths, two "
-            "tenths, four, eight, and six again. <bookmark mark='c'/> Doubling shifts the binary point of theta, so "
-            "each qubit holds theta's bits from one place onward. <bookmark mark='d'/> Multiply the qubits out, and "
-            "the state is a sum over j of e to the two pi i j theta. That is exactly the product form of chapter "
-            "seven. If theta is m over two to the t, the counting register holds the Fourier transform of m."
+            
+            "One qubit tells you only a bit or two about theta. So ask more of them. <bookmark mark='a'/> The "
+            "first lets U act once, the next twice, then four times, and so on, doubling. <bookmark mark='b'/> "
+            "Each picks up that many times theta, with whole turns dropped. For theta nought point three that's "
+            "three tenths, six tenths, two tenths, four, eight, and six again. <bookmark mark='c'/> Doubling "
+            "moves the binary point along, so each qubit holds theta's bits from one place further on. <bookmark "
+            "mark='d'/> Multiply them out, and you have exactly the product from the Fourier transform. If theta "
+            "is m over two to the t, these qubits hold the Fourier transform of m."
         ) as vo:
             self.play(FadeIn(head), Create(wires), FadeIn(kets))
             vo.wait_until("a")
@@ -231,14 +250,14 @@ class Phase(WatchScene):
         cap = label(r"each term $e^{2\pi i j\delta}$ as an arrow, \ head to tail; \ their sum over $T$ is $a_m$",
                     font_size=18, color=GREY_B).next_to(c1, UP, buff=0.25)
         with self.voiceover(
-            "Run the inverse Fourier transform on the counting register. <bookmark mark='a'/> The amplitude of "
-            "outcome m is an average of T phases, each turning by theta minus m over T per step. "
-            "<bookmark mark='b'/> Draw the terms as arrows, head to tail. For the m nearest to theta times T, they "
-            "turn slowly and nearly line up, and the average is long. One outcome further on, they turn faster, curl most of the way "
-            "round, and largely cancel. Interference again. <bookmark mark='c'/> The sum is a geometric series, and its size gives "
-            "the probability of each outcome. <bookmark mark='d'/> For the nearest m, the leftover angle is at most "
-            "half a step, and then the probability is at least four over pi squared, about forty per cent. In fact "
-            "it is usually far more, and if theta is exactly m over T, it is one."
+            
+            "Now run the Fourier transform backwards. <bookmark mark='a'/> The amplitude of outcome m is an "
+            "average of T phases, each a little further round than the last. <bookmark mark='b'/> Draw them as "
+            "arrows, head to tail. For the m nearest to the truth they turn slowly, nearly line up, and reach "
+            "far. One outcome further on they curl round on themselves, and largely cancel. <bookmark mark='c'/> "
+            "It's a geometric series, so we can write the sum down. <bookmark mark='d'/> For the nearest m the "
+            "angle left over is at most half a step, and then its chance is at least four over pi squared: about "
+            "forty per cent. Usually it's far more, and if theta fits exactly, it's certain."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

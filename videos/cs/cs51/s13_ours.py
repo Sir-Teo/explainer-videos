@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, image, load
 
@@ -23,10 +25,26 @@ def secs(s: float) -> str:
 class Ours(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.convergence()
         self.loglog()
         self.atrous()
         self.denoised()
+
+    def way_in(self):
+        with self.voiceover(
+            "Take a photo in a dark room, and it comes out grainy. <bookmark mark='a'/> Hold the phone still for "
+            "longer, and it gets cleaner. But to halve the grain, you wait four times as long. <bookmark "
+            "mark='b'/> Nobody can. <bookmark mark='c'/> So the phone cheats. It looks at the pixels next door, "
+            "and smooths them together. The grain is gone, and sometimes the freckles too."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("moon > photo"), r"a grainy photo"),
+                B.Panel(B.row(B.say_(r'$\frac{1}{2}$ the grain', '#4CD98A', 90), B.say_(r'='), B.say_(r'4$\times$ the time', '#FFD166', 90), buff=0.6), r"patience is expensive"),
+                B.Panel(picture("phone + hourglass"), r"nobody holds still that long"),
+                B.Panel(picture("phone > face"), r"smooth it, and lose the freckles"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Our path tracer, \ and denoising", r"How fast does the noise go away?", lit=(1990, 2010), extra=((1990, r"Arvo and Kirk: \ Russian roulette"),
@@ -196,14 +214,14 @@ class Ours(WatchScene):
         blk = VGroup(*[VGroup(r, nn).arrange(DOWN, aligned_edge=LEFT, buff=0.07) for r, nn in zip(rows, notes)])
         blk.arrange(DOWN, aligned_edge=LEFT, buff=0.38).to_edge(RIGHT, buff=0.35).set_y(-0.15)
         with self.voiceover(
-            "The other way to fight noise is to borrow from the neighbours, with the edge-avoiding à-trous filter of"
-            " Holger Dammertz and colleagues, from 2010. <bookmark mark='a'/> A pass blends each pixel with "
-            "twenty-five neighbours under a small, smooth kernel. <bookmark mark='b'/> Each pass spreads the taps "
-            "twice as far apart, with holes between them: à trous. <bookmark mark='c'/> Three passes, seventy-five "
-            "taps in all, reach across a square twenty-nine pixels wide. <bookmark mark='d'/> To keep edges, each tap is also "
-            "weighted by how alike the two pixels are, in colour, normal, albedo and position. <bookmark mark='e'/> "
-            "And only the light is blurred: divide by the albedo, filter, and multiply it back, so the walls' "
-            "colours stay sharp."
+            
+            "The other way to fight noise is to borrow from the neighbours. This filter is from 2010. <bookmark "
+            "mark='a'/> One pass blends each pixel with twenty-five around it. <bookmark mark='b'/> The next pass "
+            "spreads them twice as far apart, with holes between. In French, à trous. <bookmark mark='c'/> Three "
+            "passes, seventy-five taps in all, reach across a square twenty-nine pixels wide. <bookmark "
+            "mark='d'/> But don't blend across an edge. So each neighbour counts for more if it's alike, in "
+            "colour, in direction, in place. <bookmark mark='e'/> And blur only the light. Divide out the paint, "
+            "filter, and multiply it back, so the walls keep their sharp colours."
         ) as vo:
             self.play(FadeIn(head), FadeIn(grid), FadeIn(centre))
             vo.wait_until("a")

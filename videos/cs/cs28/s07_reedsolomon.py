@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from explainer.ai.viz import grow_type
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load)
 
@@ -8,10 +10,26 @@ from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class ReedSolomon(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.decode()
         self.erasures()
         self.uses()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody draws a straight line and reads you five points on it. Four of them lie in a row, and the "
+            "fifth is somewhere else. <bookmark mark='a'/> You know at once which one went wrong, and where it "
+            "should have been. <bookmark mark='b'/> Two points are enough to fix a line. The other three were "
+            "insurance. <bookmark mark='c'/> So what if a message were a curve?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.VGroup(*[B.Circle(radius=0.2,stroke_width=0).set_fill("#FF7A7A" if k==2 else "#5AC8FA",1).move_to([1.6*k,0.55*k+(1.5 if k==2 else 0),0]) for k in range(5)]), r"one of these is wrong"),
+                B.Panel(B.VGroup(B.Line([-0.8,-0.28,0],[7.2,2.48,0],color="#4ADE80",stroke_width=6),*[B.Circle(radius=0.2,stroke_width=0).set_fill("#5AC8FA",1).move_to([1.6*k,0.55*k,0]) for k in range(5)]), r"the line puts it back"),
+                B.Panel(picture("umbrella"), r"three spare points"),
+                B.Panel(B.row(B.pic("envelope",2.2),B.arrow(),B.plot((lambda x: 0.15+2.9*(x-0.5)**2,"#FFD166"),w=4.5,h=2.6),buff=0.6), r"a message as a curve?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Reed--Solomon codes", r"How do polynomials survive damage?", lit=(1960, 1969), extra=((1960, r"Reed and Solomon"), (1968, r"Berlekamp"), (1969, r"Massey")), part=PART, said="Chapter six. Reed-Solomon codes.")
@@ -51,15 +69,14 @@ class ReedSolomon(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(lines)
         with self.voiceover(
-            "In 1960 Irving Reed and Gustave Solomon turned the root-counting fact into a code. <bookmark mark='a'/> "
-            "Read the message, here three numbers, as the coefficients of a polynomial. <bookmark mark='b'/> The "
-            "codeword is the list of its values at nine points. <bookmark mark='c'/> Three numbers in, nine out. "
-            "<bookmark mark='d'/> Two different quadratics can agree at no more than two points, since their "
-            "difference has at most two roots. So any two codewords differ in at least seven of the nine places. "
-            "<bookmark mark='e'/> In general the distance is n minus k plus one: exactly the Singleton bound of "
-            "chapter four. No code of this length and rate can do better. <bookmark mark='f'/> The arithmetic is "
-            "really modulo a prime, one thousand and nine, but every value here is smaller, so you can picture it "
-            "as an ordinary parabola."
+            
+            "In 1960 Irving Reed and Gustave Solomon turned this into a code. <bookmark mark='a'/> The message is "
+            "three numbers. They tell you the shape of a curve. <bookmark mark='b'/> What you send is the height "
+            "of that curve at nine places. <bookmark mark='c'/> So three numbers go in, and nine come out. "
+            "<bookmark mark='d'/> Two different curves of this kind can cross at most twice. So two different "
+            "messages disagree in at least seven of the nine places. <bookmark mark='e'/> No code that sends nine "
+            "numbers for three can do better. <bookmark mark='f'/> Really the sums are done on a clock with a "
+            "thousand and nine hours. Nothing here gets that big, so you can picture an ordinary parabola."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(ticks))
             vo.wait_until("a")
@@ -104,16 +121,15 @@ class ReedSolomon(WatchScene):
         fit_right(lines)
         head2 = VGroup(ax, ticks, good, bad)
         with self.voiceover(
-            "Now damage the codeword. <bookmark mark='a'/> Three of the nine values arrive wrong, and the receiver "
-            "does not know which. <bookmark mark='b'/> Lloyd Welch and Elwyn Berlekamp's method introduces an "
-            "unknown error-locator polynomial E, which is zero exactly at the bad points. Then y times E equals f "
-            "times E at every point, good or bad, and with Q standing for f times E, that is a system of linear "
-            "equations. <bookmark mark='c'/> Solving it and dividing Q by E gives back the message, five, three, "
-            "two, and the roots of E are exactly the three corrupted positions. The red points snap back onto the "
-            "curve. <bookmark mark='d'/> With nine values and three unknowns, up to three errors can be fixed: "
-            "half the redundancy. <bookmark mark='e'/> Erasures are even easier: lose any six values, and the three "
-            "that remain determine the parabola by Lagrange interpolation. <bookmark mark='f'/> Real decoders use "
-            "the faster Berlekamp-Massey algorithm, with Chien's search and Forney's formula; our QR decoder does."
+            
+            "Now damage it. <bookmark mark='a'/> Three of the nine heights are wrong, and nobody says which. "
+            "<bookmark mark='b'/> Elwyn Berlekamp and Lloyd Welch had a lovely idea. Invent a second curve, E, "
+            "that's zero exactly at the bad places. Multiply everything by it, and the bad points can't do any "
+            "harm. What's left is a set of ordinary linear equations. <bookmark mark='c'/> Solve them, and out "
+            "come the message, five, three, two, and the three bad places too. The red points jump back onto the "
+            "curve. <bookmark mark='d'/> With nine values you can repair three errors. <bookmark mark='e'/> If "
+            "you know which values are missing, you can lose six, because three points fix the curve. <bookmark "
+            "mark='f'/> Real decoders do the same job with faster methods, and ours does too."
         ) as vo:
             self.play(FadeIn(head), FadeIn(head2))
             vo.wait_until("a")
@@ -154,13 +170,13 @@ class ReedSolomon(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.6).align_to(ax, UP)
         fit_right(lines)
         with self.voiceover(
-            "Erasures are easier still. <bookmark mark='a'/> Suppose six of the nine values are lost, and the "
-            "receiver knows which six. <bookmark mark='b'/> Only one quadratic passes through the three that "
-            "remain, and Lagrange's formula writes it down directly: <bookmark mark='c'/> a sum over the surviving "
-            "points, each multiplied by a polynomial that is one at its own point and zero at the others. <bookmark "
-            "mark='d'/> Computed modulo a thousand and nine, it gives back five, three, two: the message, and with "
-            "it every lost value. <bookmark mark='e'/> So a Reed-Solomon code repairs as many erasures as it has "
-            "check symbols, twice as many as unknown errors. Chapters seven and thirteen use exactly this."
+            
+            "Let's look at that second case. <bookmark mark='a'/> Six of the nine values are gone, and you know "
+            "which. <bookmark mark='b'/> Only one curve of this kind goes through the three that are left, and "
+            "there's a formula for it. <bookmark mark='c'/> Each surviving point gets a small curve of its own, "
+            "which is one there and zero at the other two. Add them up, scaled to the right heights. <bookmark "
+            "mark='d'/> Out comes five, three, two, and with it every value you lost. <bookmark mark='e'/> So "
+            "known gaps cost half as much to repair as hidden errors."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(ticks), FadeIn(pts))
             vo.wait_until("a")
@@ -195,13 +211,12 @@ class ReedSolomon(WatchScene):
                   font_size=22, color=DATA),
         ).arrange(DOWN, buff=0.3).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Reed-Solomon codes are everywhere. <bookmark mark='a'/> Compact discs use two interleaved ones, and "
-            "survive scratches thousands of bits long. Deep-space missions since Voyager pair one with a "
-            "convolutional code, chapter ten's. QR codes use them, as do RAID-6 arrays and the storage systems of "
-            "chapter thirteen, and modems, digital television and solid-state drives. <bookmark mark='b'/> The "
-            "reason is that their symbols are bytes: a burst of bad bits corrupts only a few symbols. <bookmark "
-            "mark='c'/> And they use erasures well: a dead disk or an unreadable spot is known to be bad, and each "
-            "such erasure costs only one check symbol instead of two."
+            
+            "You've used these codes all your life. <bookmark mark='a'/> They're on compact discs, where a "
+            "scratch can wipe out thousands of bits. They came home with Voyager's pictures. They're in QR codes, "
+            "in digital television, and in big disk arrays. <bookmark mark='b'/> They work on bytes, so one long "
+            "scratch spoils only a few symbols. <bookmark mark='c'/> And when you know what's gone, like a dead "
+            "disk, every gap costs one check symbol instead of two."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.compute import load as load39
 from videos.cs.cs48.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, module_box, trace
@@ -15,10 +17,26 @@ def log_strip(n_filled, n=8, color=DATA, side=0.26):
 class Replication(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.replicas()
         self.lag()
         self.failover()
         self.fencing()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a theatre, an understudy learns every line of the leading part, and waits in the wings. <bookmark "
+            "mark='a'/> One night the star doesn't come. After ten minutes the understudy walks on, and the play "
+            "begins. <bookmark mark='b'/> Then the other door opens, and in comes the star, who was only stuck in "
+            "traffic. <bookmark mark='c'/> Two leads, one stage. A spare copy is the easy part."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("mask + mask"), r"someone else knows every line"),
+                B.Panel(picture("hourglass > mask"), r"the star is late: step in"),
+                B.Panel(picture("door > crown"), r"then the star walks in"),
+                B.Panel(picture("crown vs crown"), r"two leads on one stage"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Replication in practice", r"What do copies cost when the leader can fail?", lit=(2006, 2006), extra=((2006, r"Burrows: \ Chubby's lock sequencers"),), part=PART, said="Chapter nine. Replication in practice.")
@@ -160,15 +178,17 @@ class Replication(WatchScene):
                           r"acknowledged is lost, \ for a round trip per write", 5.4, font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.8, -1.75, 0])
         with self.voiceover(
-            "When the leader dies, a follower must take over, and the first problem is knowing that it died. "
-            "<bookmark mark='a'/> Followers expect a heartbeat, here every hundred milliseconds, and suspect the "
-            "leader after a timeout. Part 39 measured the trade on a jittery network. A timeout of a hundred and "
-            "fifty milliseconds notices a crash in about a tenth of a second, but raises two hundred and fifty "
-            "false alarms an hour; three hundred milliseconds, about three; three seconds, none. "
-            "<bookmark mark='b'/> Then the most up-to-date follower is promoted, and clients are redirected. "
-            "<bookmark mark='c'/> With asynchronous replication, writes the old leader acknowledged but never "
-            "shipped are simply gone. <bookmark mark='d'/> Semi-synchronous replication waits for one follower to "
-            "confirm each write, and loses nothing acknowledged, at the cost of a round trip."
+            
+            
+            
+            "When the leader dies, a follower must take over. First somebody has to notice. <bookmark mark='a'/> "
+            "Followers listen for a heartbeat, here every hundred milliseconds, and suspect the leader when it "
+            "goes quiet for too long. On our jittery network, a timeout of a hundred and fifty milliseconds "
+            "catches a crash in about a tenth of a second, but raises two hundred and fifty false alarms an hour. "
+            "Three hundred milliseconds raises about three. Three seconds, none. <bookmark mark='b'/> Then the "
+            "follower that's most up to date takes over, and clients are sent to it. <bookmark mark='c'/> "
+            "Anything the old leader had accepted but not passed on is gone. <bookmark mark='d'/> Unless every "
+            "write waits for one follower to confirm it, which costs a round trip."
         ) as vo:
             self.play(FadeIn(head), FadeIn(old), FadeIn(f1), FadeIn(olog), FadeIn(flog), FadeIn(clients),
                       GrowArrow(to_old))

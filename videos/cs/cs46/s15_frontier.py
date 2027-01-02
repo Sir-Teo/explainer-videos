@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -13,8 +15,25 @@ def node(name, color, w=2.2, h=0.6, size=18):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.incremental()
         self.time_()
+
+    def way_in(self):
+        with self.voiceover(
+            "You've added up a long shopping bill, and somebody drops in one more carton of milk. <bookmark "
+            "mark='a'/> You don't start again. You add one price. <bookmark mark='b'/> Now they take out the "
+            "dearest thing in the cart, and ask what is dearest now. <bookmark mark='c'/> One sum won't tell you. "
+            "You have to look through everything again. Some answers are cheap to keep up to date, and some "
+            "aren't."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("cart > invoice"), r"one long bill"),
+                B.Panel(B.row(B.say_(r'84.20', '#C9D3E0', 110), B.say_(r'+', '#4CD98A', 110), B.say_(r'1.30', '#4CD98A', 110), buff=0.5), r"one more thing, one more sum"),
+                B.Panel(picture("cart > crown"), r"which is the dearest now?"),
+                B.Panel(picture("magnifier > cart"), r"look through it all again"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Frontier: \ streams, \ tables and their limits", r"Can every query be kept up to date cheaply?", lit=(2013, 2023), extra=((2013, r"differential dataflow"), (2023, r"DBSP")), part=PART, said="Chapter fourteen, the frontier. Can every query be kept up to date, cheaply?")
@@ -39,15 +58,15 @@ class Frontier(WatchScene):
                           r"how much state? \ some joins provably cannot", 12.4, font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Streams and tables are converging. <bookmark mark='a'/> Take a query over a table, joins, filters, "
-            "counts, and ask that its answer stay current as rows arrive. <bookmark mark='b'/> Rather than rerun it, "
-            "push each change through the plan as a delta: one new order becomes one joined row, which passes the "
-            "filter or not, and changes one count by one. That is incremental view maintenance, and its promise is "
-            "work in proportion to the change, not the data. <bookmark mark='c'/> Differential dataflow, from Frank "
-            "McSherry and colleagues in 2013, extended it to iterative and recursive computations, and DBSP, by "
-            "Mihai Budiu and colleagues in 2023, gave an algebra that makes any streaming query incremental. "
-            "<bookmark mark='d'/> Which queries can be maintained cheaply, and with how much state, is open; for "
-            "some joins, provably, they cannot."
+            
+            "Can any answer be kept up to date? <bookmark mark='a'/> Take a query over a table, with joins, "
+            "filters and counts, and ask for its answer to stay current as rows arrive. <bookmark mark='b'/> "
+            "Don't run it again. Push just the change through the plan. One new order becomes one joined row, "
+            "which passes the filter or doesn't, and moves one count by one. That's incremental view maintenance, "
+            "and it promises work in proportion to the change, not to the data. <bookmark mark='c'/> In 2013, "
+            "differential dataflow extended it to computations that loop, and in 2023 a system called DBSP gave "
+            "an algebra that makes any streaming query incremental. <bookmark mark='d'/> Which queries can be "
+            "kept up cheaply, and with how much state, is open. For some joins, provably, they can't."
         ) as vo:
             self.play(FadeIn(head), FadeIn(chain), *[GrowArrow(a) for a in arrows])
             vo.wait_until("a")

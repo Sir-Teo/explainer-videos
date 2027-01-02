@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -49,12 +51,29 @@ def surface_lattice(d, origin, sp):
 class Qec(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.obstacles()
         self.three()
         self.continuous()
         self.nine()
         self.surface()
         self.threshold()
+
+    def way_in(self):
+        with self.voiceover(
+            "You shout across a noisy room: bread! To be safe, three times. Bread, bed, bread. <bookmark "
+            "mark='a'/> Two against one, and your friend buys bread. <bookmark mark='b'/> That's how messages are "
+            "protected, by saying them again. <bookmark mark='c'/> Now here's a message that nobody can copy, and "
+            "that changes as soon as somebody looks at it. How do you keep it safe, if you can't repeat it or "
+            "check?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.bubble(r'bread', '#4CD98A', 66), B.bubble(r'bed', '#FF7A7A', 66), B.bubble(r'bread', '#4CD98A', 66), buff=0.5), r"say it three times"),
+                B.Panel(picture("loaf"), r"two against one"),
+                B.Panel(picture("repeat > shield_check"), r"repeating keeps it safe"),
+                B.Panel(picture("!two_docs + eye_crossed"), r"no copies, and no looking"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Quantum error correction", r"How do we protect a state we may neither copy nor look at?", lit=(1995, 2024), extra=((1995, r"Shor: \ the nine-qubit code"),
@@ -373,14 +392,14 @@ class Qec(WatchScene):
             notes.shift(LEFT * (notes.get_right()[0] - 6.85))
         marks = VGroup()
         with self.voiceover(
-            "The leading design today is the surface code, from Alexei Kitaev's toric code of 1997, developed by "
-            "Dennis, Kitaev, Landahl and Preskill, and by Fowler and colleagues in 2012. <bookmark mark='a'/> Data "
-            "qubits sit on the corners of a grid. Each face measures the parity of its corners: blue faces catch "
-            "bit flips, purple faces phase flips, and every check touches only near neighbours. "
-            "<bookmark mark='b'/> A bit flip lights the blue faces beside it. <bookmark mark='c'/> A chain of flips "
-            "lights only its two ends, and a decoder pairs the lit faces by the shortest chains that explain them. "
-            "<bookmark mark='d'/> Only a chain right across the lattice goes unseen: at distance five that takes "
-            "five errors, and any two are corrected."
+            
+            "The leading design today is the surface code. Alexei Kitaev had the idea in 1997, and many others "
+            "developed it. <bookmark mark='a'/> Data qubits sit on the corners of a grid. Each face measures the "
+            "parity of its own corners. Blue faces catch bit flips, purple faces catch phase flips, and nobody "
+            "has to talk to anyone but near neighbours. <bookmark mark='b'/> A bit flip lights the blue faces "
+            "beside it. <bookmark mark='c'/> A chain of flips lights only its two ends, so a decoder looks for "
+            "the shortest chains that explain the lights. <bookmark mark='d'/> Only a chain right across the grid "
+            "goes unseen. At distance five that takes five errors, and any two are corrected."
         ) as vo:
             self.play(FadeIn(head), FadeIn(notes[4]))
             vo.wait_until("a")

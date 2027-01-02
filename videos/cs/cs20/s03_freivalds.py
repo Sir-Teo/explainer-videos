@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, big, grid_table, load, mono)
 
@@ -29,9 +30,25 @@ def vec(vals, color, s=0.28):
 class Freivalds(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.trick()
         self.proof()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "A lorry brings a thousand boxes, and a list with the weight of each. One of the weights may be "
+            "wrong. <bookmark mark='a'/> Toss a coin for every box, and put the chosen ones on the scale all "
+            "together. <bookmark mark='b'/> If the total doesn't match the list, you've caught it. A single wrong "
+            "box gets caught half the time. <bookmark mark='c'/> And if you do it ten times?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("parcel*12 > clipboard"), r"is every weight on the list right?"),
+                B.Panel(picture("coin > parcel*6 > scales"), r"weigh a random half, together"),
+                B.Panel(B.donut(50, '#4CD98A', r=1.5, says='1 in 2'), r"half the time, you catch it"),
+                B.Panel(picture("scales*10 > ?"), r"and after ten tries?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Checking a product with a coin", r"Can you check $AB = C$ faster than computing $AB$?", lit=(1977,), extra=((1977, r"Freivalds' check"),), part=PART, said='Chapter two. Checking a product with a coin.')
@@ -61,14 +78,14 @@ class Freivalds(WatchScene):
         ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.45)
         with self.voiceover(
             (
-            "Someone hands you square matrices A, B and C, claiming C equals A B. <bookmark mark='a'/> Classical "
-            'multiplication uses a cubic number of arithmetic operations; Part 19 discussed faster asymptotic '
-            "methods. Here we count arithmetic operations, not bit operations. <bookmark mark='b'/> Freivalds' 1977 "
-            'test picks a uniform independent zero-one vector r. Compute B r, then A times that, and also C r: three'
-            ' quadratic matrix-vector products. Work over a field, or with exact integers. Our instrument prevents '
-            'overflow; its floating benchmark uses integers small enough that every intermediate is exact. <bookmark'
-            " mark='c'/> Different vectors certify that C is wrong. <bookmark mark='d'/> Equal vectors merely pass "
-            'this round. How likely is a fixed wrong product to pass?'
+            
+            "Somebody hands you three tables of numbers, A, B and C, and says that A times B is C. <bookmark "
+            "mark='a'/> You could multiply A by B yourself. Done the ordinary way, that takes about n cubed "
+            "steps. <bookmark mark='b'/> In 1977 Rūsiņš Freivalds had a better idea. Toss a coin for every "
+            "column, and write down a list r of zeros and ones. Multiply B by r, and then A by the result. "
+            "Multiply C by r too. That's only about three n squared steps. Everything here is in exact whole "
+            "numbers. <bookmark mark='c'/> If the two lists differ, C is wrong, for certain. <bookmark mark='d'/> "
+            "If they agree, C has passed one round. How easily could a wrong C slip through?"
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(A), FadeIn(B), FadeIn(Cm), FadeIn(eq))

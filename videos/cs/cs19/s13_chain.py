@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -8,8 +10,24 @@ from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Chain(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.chain()
         self.bst()
+
+    def way_in(self):
+        with self.voiceover(
+            "Work out twenty-five times thirty-seven times four, in your head. <bookmark mark='a'/> From left to "
+            "right, that's hard. <bookmark mark='b'/> Start with the twenty-five and the four, and it's a "
+            "hundred. The rest is easy. <bookmark mark='c'/> The answer doesn't depend on the order. The work "
+            "does. When there are dozens of things to multiply, who finds the easy way?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'25', '#5AC8FA', 130), B.say_(r'$\times$', '#FFFFFF', 130), B.say_(r'37', '#FFD166', 130), B.say_(r'$\times$', '#FFFFFF', 130), B.say_(r'4', '#5AC8FA', 130), buff=0.4), r"in your head"),
+                B.Panel(B.row(B.say_(r'25', '#5AC8FA', 120), B.say_(r'$\times$', '#FFFFFF', 120), B.say_(r'37', '#FFD166', 120), B.say_(r'=', '#FFFFFF', 120), B.say_(r'925', '#FF7A7A', 120), buff=0.4), r"left to right: hard"),
+                B.Panel(B.row(B.say_(r'25', '#5AC8FA', 130), B.say_(r'$\times$', '#FFFFFF', 130), B.say_(r'4', '#5AC8FA', 130), B.say_(r'=', '#FFFFFF', 130), B.say_(r'100', '#4CD98A', 130), buff=0.4), r"these two first: easy"),
+                B.Panel(picture("maze > ?"), r"who finds the easy order?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Matrix chains and optimal search trees", r"Where do the brackets go?", lit=(1971,), extra=((1971, r"Knuth's speedup"),), part=PART, said="Chapter twelve. Matrix chains and optimal search trees.")
@@ -42,7 +60,16 @@ class Chain(WatchScene):
                   r"$4^n$", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Matrix multiplication is associative in exact arithmetic, but parenthesization changes the scalar work. <bookmark mark='a'/> A p-by-q matrix times a q-by-r matrix uses p q r scalar multiplications in the classical algorithm. <bookmark mark='b'/> For these six matrices, left-to-right costs forty thousand five hundred, and the worst of forty-two bracketings costs fifty-eight thousand. <bookmark mark='c'/> For each contiguous range, choose its final split and add the best left and right costs plus the final product cost. <bookmark mark='d'/> The recurrence enumerates these last-split choices. <bookmark mark='e'/> The optimum is fifteen thousand one hundred and twenty-five, with the bracketing shown. <bookmark mark='f'/> There are quadratically many ranges and at most linearly many splits each. Floating evaluation can also change rounding, and query-planning costs need richer models than this matrix example."
+            
+            "Matrices are like that too. The brackets don't change the answer, only the work. <bookmark "
+            "mark='a'/> Multiply a p-by-q matrix by a q-by-r one, and it takes p times q times r small products. "
+            "<bookmark mark='b'/> For these six matrices, going left to right costs forty thousand five hundred. "
+            "There are forty-two ways to place the brackets, and the worst costs fifty-eight thousand. <bookmark "
+            "mark='c'/> So ask: which multiplication comes last? It splits the chain in two. Add the best cost of "
+            "each side, plus that last step. <bookmark mark='d'/> Try every place for the split, and keep the "
+            "cheapest. <bookmark mark='e'/> The best is fifteen thousand one hundred and twenty-five, with these "
+            "brackets. <bookmark mark='f'/> There are about n squared stretches to solve, and at most n splits to "
+            "try for each."
         ) as vo:
             self.play(FadeIn(head), FadeIn(mats))
             for mk, p in zip("abcdef", pts):
@@ -74,15 +101,16 @@ class Chain(WatchScene):
                       r"\ the quadrangle inequality behind it speeds up many other DPs", font_size=20,
                       color=LAM).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Here we model successful searches for ordered keys with nonnegative probabilities. <bookmark mark='a'/> "
-            'We seek a binary search tree of minimum expected search depth; the key order must remain intact. '
-            "<bookmark mark='b'/> The direct recurrence tries every root for every interval and sums the interval's "
-            "probability mass. <bookmark mark='c'/> With the required monotonicity conditions and a consistent tie "
-            "convention, optimal roots lie between the roots of neighboring intervals. <bookmark mark='d'/> Knuth's "
-            'restricted ranges give quadratic total root trials, not a constant number for every interval. Both '
-            "implementations are checked for equal costs. <bookmark mark='e'/> The table shows actual root-trial "
-            "counts and separate timings. This optimization requires proof of the recurrence's structure; it does not"
-            ' apply to arbitrary dynamic programs.'
+            
+            "Here's a cousin of that problem. Some words in a dictionary are looked up far more often than "
+            "others. <bookmark mark='a'/> Build a search tree that makes the average search as short as possible. "
+            "The words have to stay in order. <bookmark mark='b'/> For every stretch of words, try each one as "
+            "the top, and keep the best. <bookmark mark='c'/> Donald Knuth noticed that you don't have to try "
+            "them all. When you add a word at one end, the best top never moves the other way. <bookmark "
+            "mark='d'/> So each search is squeezed between two you've already done. In total that brings the work "
+            "down to n squared, and both methods give the same costs. <bookmark mark='e'/> The table shows how "
+            "many tops were really tried. The shortcut rests on a proof for this problem. Don't expect it "
+            "everywhere."
         ) as vo:
             self.play(FadeIn(head))
             for mk, p in zip("abcd", pts):

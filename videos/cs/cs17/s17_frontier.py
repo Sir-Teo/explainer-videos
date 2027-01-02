@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -14,10 +15,27 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.yao()
         self.optimality()
         self.learned()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "A theatre with a thousand seats is almost full. <bookmark mark='a'/> You feel your way through the "
+            "dark, trying one seat after another at random. With ten of them free, expect about ninety tries. "
+            "<bookmark mark='b'/> In 1985 a famous computer scientist guessed that, in a hash table, you couldn't "
+            "do much better. <bookmark mark='c'/> In 2025 three researchers showed that you can. One of them had "
+            "started on it as a student who had never heard of the guess."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("stage + crowd"), r"almost every seat is taken"),
+                B.Panel(B.row(B.many(lambda k: pix.box(' ', color='#4CD98A' if k == 23 else '#6B7688', w=0.5, h=0.5), 40, 10, 0.12)), r"one try after another, in the dark"),
+                B.Panel(picture("lock"), r"1985: no better way?"),
+                B.Panel(picture("p3 > light_bulb"), r"2025: there is"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ how good can a data structure be?", r"Are the textbook bounds the "
@@ -68,21 +86,17 @@ class Frontier(WatchScene):
                      r"bounds are not benchmark curves", font_size=17, color=GREY_B).move_to([3.6, -2.9, 0])
         if note.width > 6.1: note.scale_to_fit_width(6.1)
         with self.voiceover(
-            "Nearly full hashing needs careful model choices. <bookmark mark='a'/> First, a finite "
-            "experiment: hold occupancy fixed and probe a fresh uniform permutation until the first empty"
-            " slot. With m slots and f free, the exact expected count is m plus one over f plus one. "
-            "<bookmark mark='b'/> Five thousand independent trials per point follow that expectation. We "
-            "do not average insertions taken at different loads, and double hashing is not this "
-            "uniform-permutation model. <bookmark mark='c'/> The 2025 funnel and elastic hashing results "
-            "use per-key random probe sequences without moving existing keys. Funnel achieves squared "
-            "logarithmic worst-case expected query and insertion bounds. <bookmark mark='d'/> Elastic "
-            "hashing gives constant amortized expected positive-query probes, plus logarithmic worst-case"
-            " expected query and insertion bounds. These are expectation statements with load-range "
-            "assumptions, not deterministic per-operation caps. <bookmark mark='e'/> Selected 2026 "
-            "preprints explore full occupancy, reordering, and braided cuckoo hashing under other models."
-            " We checked their stated claims, not every proof, and implemented none of those new schemes."
-            " Their bounds belong on theorem cards, not as constant-free timing curves beside this "
-            "experiment."
+            
+            "How long does it take to find one of the last free places? <bookmark mark='a'/> Try the slots in a "
+            "random order until one is free. With m slots and f of them free, you expect m plus one over f plus "
+            "one tries. <bookmark mark='b'/> We ran five thousand trials for each point, and they sit on that "
+            "line. <bookmark mark='c'/> The results of 2025 choose the order more cleverly, and never move a key "
+            "once it's in. One is called funnel hashing. Even its worst search or insertion is expected to take "
+            "only about the square of a logarithm. <bookmark mark='d'/> The other, elastic hashing, finds a key "
+            "that's there in a constant number of tries, averaged over the table. These are promises about "
+            "averages, under the paper's assumptions, and not limits on every single try. <bookmark mark='e'/> "
+            "More has come in 2026, including ways to fill a table completely. Those are preprints. We've read "
+            "what they claim, but we haven't checked every proof, or built any of them."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl), FadeIn(experiment))
             vo.wait_until("a"); self.play(Create(expected))
@@ -124,16 +138,15 @@ class Frontier(WatchScene):
 
     def learned(self):
         with self.voiceover(
-            "Two directions sharpen the design questions. <bookmark mark='a'/> Cell-probe predecessor "
-            "bounds depend on key universe, word size, available space and query model. <bookmark "
-            "mark='b'/> Dynamic partial-sums lower bounds likewise relate update and query costs with "
-            "explicit word-size and amortization assumptions. A bare logarithm per operation hides those "
-            "trade-offs. <bookmark mark='c'/> Learned indexes predict a position from a model of the key "
-            "distribution. <bookmark mark='d'/> A useful implementation also verifies or corrects that "
-            "prediction, handles updates, and accounts for memory. Some data sets benefit; distribution "
-            "shift and adversarial inputs can change the outcome. <bookmark mark='e'/> The research "
-            "question is which complete guarantees a particular structure provides under a particular "
-            "model, not whether learned structures have any guarantees at all."
+            
+            "Two more directions are worth watching. <bookmark mark='a'/> The first is about limits. Say you want "
+            "the nearest key below yours. How much memory must any method look at? It depends on how large the "
+            "keys are, and how much space you allow. <bookmark mark='b'/> Running totals that keep changing have "
+            "limits too. Past a certain point, faster updates mean slower answers. <bookmark mark='c'/> The "
+            "second is learned indexes: train a small model to guess where a key sits. <bookmark mark='d'/> The "
+            "guess still has to be checked and corrected, and the model has to keep up as the data change. It "
+            "helps with some data, and can be thrown by others. <bookmark mark='e'/> So ask of any such structure "
+            "what exactly it promises, and when."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("light_bulb", 2.6), pix.math("?", HEAD, 180), buff=0.8), r"two directions", HEAD),
@@ -147,15 +160,14 @@ class Frontier(WatchScene):
 
     def open_(self):
         with self.voiceover(
-            "Ask each open question with its model attached. <bookmark mark='a'/> Can Splay, Greedy, or "
-            "any online BST achieve constant competitiveness? <bookmark mark='b'/> Which pairing-heap "
-            "variant, operation set and pointer model are we analyzing? Bounds for different variants "
-            "cannot be combined into one generic claim. <bookmark mark='c'/> For high-load hashing, does "
-            "the model permit reordering, deletions, adaptive probes or special hash assumptions? Recent "
-            "constant expected bounds make a blanket impossibility claim inappropriate. <bookmark "
-            "mark='d'/> For learned indexes, what correction, update and distribution assumptions make "
-            "the guarantees useful? <bookmark mark='e'/> The research exercise is an investigation plan. "
-            "The notes do not contain a solution to dynamic optimality."
+            
+            "These questions are still open. <bookmark mark='a'/> Is any search tree, splay or another, always "
+            "within a constant factor of the best? <bookmark mark='b'/> How fast is a pairing heap? It depends on "
+            "which kind you mean, and a result for one doesn't carry over to another. <bookmark mark='c'/> How "
+            "full can a hash table get and stay fast? That depends on what you allow: moving keys, deleting them, "
+            "or assuming a perfect hash. <bookmark mark='d'/> What has to be true of the data before you can rely "
+            "on a learned index? <bookmark mark='e'/> The last exercise is a way into the first of these. It's a "
+            "plan for exploring, and nobody has the answer yet."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open questions", HEAD),

@@ -6,6 +6,8 @@ import random
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -24,8 +26,25 @@ def k_n(n, radius, center, colors=None):
 class ProbMethod(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ramsey()
         self.table()
+
+    def way_in(self):
+        with self.voiceover(
+            "A class has sat a test, and the teacher says only one thing. On average, there was less than one "
+            "mistake per pupil. <bookmark mark='a'/> You haven't seen a single paper. <bookmark mark='b'/> But "
+            "now you know that somebody made no mistakes at all. If everyone had made at least one, the average "
+            "couldn't be that low. <bookmark mark='c'/> With that small remark you can prove that things exist, "
+            "even if nobody has ever seen one."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("schoolhouse > clipboard"), r"less than one mistake, on average"),
+                B.Panel(picture("!folder"), r"you haven't seen a paper"),
+                B.Panel(picture("p1 > seal"), r"yet somebody got everything right"),
+                B.Panel(picture("? > light_bulb"), r"it exists, unseen"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"The probabilistic method", r"Can you prove something exists without finding it?", lit=(1947, 2010), extra=((1947, r"Erd\H{o}s on Ramsey"), (2010, r"Moser--Tardos")), part=PART, said='Chapter fourteen. The probabilistic method.')
@@ -99,18 +118,17 @@ class ProbMethod(WatchScene):
             side.scale((6.9 - side.get_left()[0]) / side.width, about_edge=LEFT)
         with self.voiceover(
             (
-            "In 1947 Erdős reversed the question. <bookmark mark='a'/> Color each edge independently by a fair coin."
-            ' A particular set of k vertices is monochromatic with probability two to the one minus k choose two. '
-            "<bookmark mark='b'/> Summing over all sets gives the expected number of bad cliques. If it is below "
-            'one, some coloring has none, because an integer-valued nonnegative count cannot always be at least one.'
-            " <bookmark mark='c'/> This yields an exponential lower bound on the Ramsey number, of scale two to the "
-            "k over two. <bookmark mark='d'/> The table gives the finite values certified by this expectation "
-            'calculation. Expectation below one proves existence; it alone does not imply almost every coloring '
-            "works. <bookmark mark='e'/> Explicit constructions matching the random asymptotic scale remain a major "
-            "challenge. <bookmark mark='f'/> Campos, Griffiths, Morris and Sahasrabudhe reported a base below four "
-            'in 2023. A selected 2024 preprint by Gupta, Ndiaye, Norin and Wei, revised in 2026, reports base 3.8 '
-            'with a lower-order exponent. These are dated source claims, not a complete latest-record survey. '
-            "<bookmark mark='g'/> The exponential gap between upper and lower bounds remains large."
+            
+            "In 1947 Paul Erdős turned the question round. How large can a graph be and still avoid this? "
+            "<bookmark mark='a'/> Toss a coin for every edge. Pick any k points. The chance that all their edges "
+            "get the same colour is tiny. You can see it here. <bookmark mark='b'/> Add that up over every group "
+            "of k, and you have the average number of bad groups. If the average is below one, some colouring has "
+            "none at all. It's the class with less than one mistake per pupil. <bookmark mark='c'/> That works "
+            "for graphs up to about two to the power k over two. <bookmark mark='d'/> The table gives the exact "
+            "sizes it proves. It tells you a good colouring exists. It doesn't show you one. <bookmark mark='e'/> "
+            "Nobody knows how to write down one nearly as good. <bookmark mark='f'/> From the other side, four to "
+            "the k stood for decades. In 2023 Campos, Griffiths, Morris and Sahasrabudhe got below it, and a "
+            "later preprint claims three point eight. <bookmark mark='g'/> The gap is still enormous."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -125,4 +143,3 @@ class ProbMethod(WatchScene):
                 self.play(FadeIn(s_))
         self.wait(0.3)
         self.clear_scene()
-

@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -27,10 +30,26 @@ def plane_vec(o, R, ang, color, sw=4):
 class Grover(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rotation()
         self.mean()
         self.overshoot()
         self.optimal()
+
+    def way_in(self):
+        with self.voiceover(
+            "In an old phone book, finding a name takes seconds. Now turn it round. You have a number. Whose is "
+            "it? <bookmark mark='a'/> The book is sorted by name, so you start at the top and read. <bookmark "
+            "mark='b'/> With a million entries, expect to read about half a million. <bookmark mark='c'/> A "
+            "quantum computer would need about eight hundred steps. Why eight hundred, and not one?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(D.book(2.4), r"whose number is this?"),
+                B.Panel(picture("eye > hourglass"), r"read from the top"),
+                B.Panel(B.row(B.say_(r'500\,000', '#FF7A7A', 170)), r"on average, for a million"),
+                B.Panel(B.row(B.pic('qubit', 2.4), B.say_(r'800', '#4CD98A', 170), buff=1.0), r"why not just one?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Grover's search", r"How fast can a quantum computer find a needle?", lit=(1996, 1997), extra=((1996, r"Grover: \ search in $\sqrt N$ queries"),
@@ -301,14 +320,15 @@ class Grover(WatchScene):
                              r"exponential \ (chapter 11); \ doubling a symmetric key's length restores the margin",
                              7.6, font_size=18, color=HEAD).next_to(whys[3], DOWN, buff=0.3).align_to(rows, LEFT)
         with self.voiceover(
-            "Could a cleverer algorithm beat root N? No. <bookmark mark='a'/> Compare each run with a run whose "
-            "oracle marks nothing. One query can push the two apart by at most twice the amplitude the algorithm "
-            "puts on w at that moment. <bookmark mark='b'/> Add over all N choices of w. Those amplitudes square to "
-            "one in total, so they sum to at most root N, and T queries move all the runs apart by at most two T "
-            "root N in total. <bookmark mark='c'/> But to name w, every one of the N runs must end a fixed distance "
-            "from the run that marks nothing. <bookmark mark='d'/> So T is at least a constant times root N, as "
-            "Bennett, Bernstein, Brassard and Vazirani proved in 1997. <bookmark mark='e'/> Brute-force search over "
-            "n-bit keys drops only from two to the n to two to the n over two: still exponential."
+            
+            "Could a cleverer algorithm beat root N? No. <bookmark mark='a'/> Compare each run with one whose "
+            "oracle marks nothing at all. A query can push the two apart by at most twice the amplitude you've "
+            "put on the marked item at that moment. <bookmark mark='b'/> Now add that up over all N items. The "
+            "squares of those amplitudes total one, so the amplitudes total at most root N. T queries move all "
+            "the runs apart by at most two T root N. <bookmark mark='c'/> But to name the item, each of the N "
+            "runs has to end a fixed distance from the blank one. <bookmark mark='d'/> So T is at least some "
+            "constant times root N. This was proved in 1997. <bookmark mark='e'/> Trying every n-bit key drops "
+            "from two to the n to two to the n over two. That's still exponential."
         ) as vo:
             self.play(FadeIn(head), FadeIn(centre), FadeIn(cl), FadeIn(pts), FadeIn(tq), FadeIn(ill))
             vo.wait_until("a")

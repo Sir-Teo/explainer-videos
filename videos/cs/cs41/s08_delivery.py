@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs41.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, module_box, trace)
 
@@ -11,6 +12,7 @@ from videos.cs.cs41.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axe
 class Delivery(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.strategies()
         self.canary()
         self.dark()
@@ -18,6 +20,21 @@ class Delivery(WatchScene):
         self.knight()
         self.rollback()
         self.pipeline()
+
+    def way_in(self):
+        with self.voiceover(
+            "You come to a lake in early June, and you don't know how cold it is. <bookmark mark='a'/> You could "
+            "jump, and find out with all of you at once. <bookmark mark='b'/> Or you put in a toe, then a foot, "
+            "then your knees, and at every step you can turn round. <bookmark mark='c'/> Changing a program that "
+            "millions of people use is a lake like that. How big should the toe be?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("wave > thermometer > ?"), r"how cold is the water?"),
+                B.Panel(picture("p1 > wave"), r"jump in, all at once"),
+                B.Panel(picture("steps"), r"or a toe, then a foot"),
+                B.Panel(B.row(D.crowd(2.2) if hasattr(D, 'crowd') and 0 else B.people(10, '#5AC8FA', 2.0, 5, [0]), B.say_(r'?', '#FFD166', 160), buff=0.9), r"how many should try it first?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Continuous delivery", r"How do you change a running system safely?", lit=(2010, 2016), extra=((2010, r"Humble and Farley: \ Continuous Delivery"),

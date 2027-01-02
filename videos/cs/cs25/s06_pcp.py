@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (fit_right, BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -18,10 +20,27 @@ def domino(top, bot, w=None, color=DATA, font=22):
 class Pcp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.game()
         self.histories()
         self.search()
         self.grammars()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two children are making necklaces from a pack of cards. Each card says what both of them must add. "
+            "<bookmark mark='a'/> This one: red and blue for you, only red for me. That one: blue for you, two "
+            "blues for me. <bookmark mark='b'/> They may use the cards in any order, as often as they like, and "
+            "one child keeps getting ahead. <bookmark mark='c'/> Will their necklaces ever come out exactly the "
+            "same?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 + p1"), r"two necklaces, one pack of cards"),
+                B.Panel(B.row(VGroup(VGroup(*[Circle(radius=0.34, stroke_width=0).set_fill(c, 1) for c in ('#FF7A7A', '#5AC8FA')]).arrange(RIGHT, buff=0.06), VGroup(*[Circle(radius=0.34, stroke_width=0).set_fill(c, 1) for c in ('#FF7A7A',)]).arrange(RIGHT, buff=0.06)).arrange(DOWN, buff=0.5), VGroup(VGroup(*[Circle(radius=0.34, stroke_width=0).set_fill(c, 1) for c in ('#5AC8FA',)]).arrange(RIGHT, buff=0.06), VGroup(*[Circle(radius=0.34, stroke_width=0).set_fill(c, 1) for c in ('#5AC8FA', '#5AC8FA')]).arrange(RIGHT, buff=0.06)).arrange(DOWN, buff=0.5), buff=2.0), r"top for you, bottom for me"),
+                B.Panel(VGroup(VGroup(*[Circle(radius=0.34, stroke_width=0).set_fill(c, 1) for c in ('#FF7A7A', '#5AC8FA', '#FF7A7A', '#5AC8FA')]).arrange(RIGHT, buff=0.06), VGroup(*[Circle(radius=0.34, stroke_width=0).set_fill(c, 1) for c in ('#FF7A7A', '#FF7A7A')]).arrange(RIGHT, buff=0.06)).arrange(DOWN, buff=0.5, aligned_edge=LEFT), r"one is always ahead"),
+                B.Panel(VGroup(VGroup(*[Circle(radius=0.34, stroke_width=0).set_fill(c, 1) for c in ('#FF7A7A', '#5AC8FA', '#5AC8FA')]).arrange(RIGHT, buff=0.06), VGroup(*[Circle(radius=0.34, stroke_width=0).set_fill(c, 1) for c in ('#FF7A7A', '#5AC8FA', '#5AC8FA')]).arrange(RIGHT, buff=0.06)).arrange(DOWN, buff=0.5), r"will they ever match?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Post's correspondence problem", r"Can a puzzle with dominoes be undecidable?", lit=(1946,), extra=((1946, r"Post"),), part=PART, said="Chapter five. Post's correspondence problem.")
@@ -50,7 +69,13 @@ class Pcp(WatchScene):
             label('Post (1946): no total general decider; individual no-match instances can have proofs', font_size=22, color=NO),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Post's correspondence problem uses a NONEMPTY sequence of dominoes. <bookmark mark='a'/> Each has a top and bottom string; repetitions are allowed. <bookmark mark='b'/> For these four, the sequence two, one, three, two, four is a match. <bookmark mark='c'/> Concatenating each row gives the same string. <bookmark mark='d'/> The general question asks whether any nonempty match exists. <bookmark mark='e'/> Post proved it undecidable. Matches are finite certificates. Some no-match instances also have finite proofs, including exhausted finite residual graphs. What fails is a total general decider; the full no-match set is not recognizable."
+            
+            "Emil Post wrote this game down in 1946, with dominoes. <bookmark mark='a'/> Letters on the top, "
+            "letters on the bottom. Any order, as often as you like, but at least one. <bookmark mark='b'/> "
+            "Here's a winning row: two, one, three, two, four. <bookmark mark='c'/> Read along the top, then "
+            "along the bottom. It's the same string. <bookmark mark='d'/> So given a box of dominoes, is there a "
+            "winning row? <bookmark mark='e'/> Post proved that no program can always tell. A search finds one if "
+            "it's there. Sometimes you can prove it isn't. No method works for every box."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -98,7 +123,15 @@ class Pcp(WatchScene):
                   font_size=21, color=NO),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Computation histories explain the reduction. <bookmark mark='a'/> Our example moves right twice and accepts input one zero. The didactic tape model rejects a left move off its first cell; it never clamps the head. <bookmark mark='b'/> Start, transition, copying, cleanup and closing dominoes encode successive configurations. The start domino is REQUIRED first: this is modified PCP. <bookmark mark='c'/> The bottom row leads the top by one configuration, until accepting cleanup lets the rows close. <bookmark mark='d'/> We check the full concatenated top and bottom for equality, and retain the complete accepting trace. <bookmark mark='e'/> The standard construction reduces acceptance to modified PCP. A separate transformation converts modified PCP to ordinary PCP. The displayed witness illustrates the construction under its stated alphabet and boundary conventions."
+            
+            
+            "How can dominoes be so hard? Because they can run a computer. <bookmark mark='a'/> Here's a tiny "
+            "machine. It reads a one, then a zero, moving right, and says yes. <bookmark mark='b'/> We turn its "
+            "rules into dominoes: some to start, some for each step, some that only copy, some that tidy up, and "
+            "one to finish. The first one is fixed. <bookmark mark='c'/> The bottom row is always one step of the "
+            "computation ahead. To catch up, the top has to copy it, and that forces the next step. <bookmark "
+            "mark='d'/> The rows can close only if the machine says yes. <bookmark mark='e'/> So whoever solves "
+            "dominoes can tell what any machine will accept. One more small change frees the order completely."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -141,7 +174,14 @@ class Pcp(WatchScene):
             label(r"3 and 4: \ open", font_size=22, color=YES),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Our search uses fixed budgets and retains every sampled instance. <bookmark mark='a'/> We draw twenty thousand three-domino sets with one-to-three-bit words. Every result says matched, exhausted, depth limit or node limit; an unfinished search is not a no-match proof. <bookmark mark='b'/> The longest shortest match among the solved sample instances has fifteen dominoes. <bookmark mark='c'/> The displayed four-domino instance really has shortest match length two hundred and six. We execute the search, check the full strings and retain a residual-graph distance certificate excluding shorter matches. No computable shortest-match bound exists for UNRESTRICTED PCP. This does not settle the fixed four-domino case. <bookmark mark='d'/> Two dominoes are decidable. Neary's published 2015 theorem proves undecidability for five. <bookmark mark='e'/> That published theorem leaves three and four open; its five-pair result supersedes a conflicting earlier preprint."
+            
+            "How long can the shortest winning row be? <bookmark mark='a'/> We drew twenty thousand random boxes "
+            "of three dominoes, and searched each one up to a limit. Where the search ran out, we don't claim to "
+            "know. <bookmark mark='b'/> The hardest one we solved needs fifteen dominoes. <bookmark mark='c'/> "
+            "Now here are four dominoes. The shortest winning row uses two hundred and six, and we checked that "
+            "nothing shorter works. In general, no formula says how long you might have to look. <bookmark "
+            "mark='d'/> With only two dominoes, a program can always tell. With five, none can: Turlough Neary "
+            "proved that in 2015. <bookmark mark='e'/> With three or four, nobody knows."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -183,7 +223,15 @@ class Pcp(WatchScene):
             label('nonempty CFG intersection follows here; CFG universality needs a different reduction', font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.22).next_to(gl, DOWN, buff=0.4).set_x(0)
         with self.voiceover(
-            "Here is the promised ambiguity reduction. <bookmark mark='a'/> For each domino, the T rules generate its top string, and the B rules its bottom, followed by distinct index markers in reverse sequence order. Markers use a disjoint terminal alphabet. <bookmark mark='b'/> Each half is unambiguous because the markers determine every rule choice. <bookmark mark='c'/> A string has parses through both halves precisely when the same nonempty index sequence makes equal top and bottom strings. <bookmark mark='d'/> Thus grammar ambiguity, and nonempty intersection of two context-free languages, are undecidable. <bookmark mark='e'/> Context-free grammar universality is also undecidable, but needs another reduction. Parser conflicts concern particular parsing methods and are not a general ambiguity decider."
+            
+            "The dominoes bring down other questions too. Can a program tell whether some sentence of a grammar "
+            "can be read two ways? <bookmark mark='a'/> Build a grammar with two halves. One half spells the tops "
+            "of some dominoes, the other half the bottoms, and both end by listing which dominoes they used. "
+            "<bookmark mark='b'/> Within one half, that list leaves only one reading. <bookmark mark='c'/> So a "
+            "sentence with two readings uses both halves. The same dominoes, in the same order, spell the same "
+            "string on top and bottom. <bookmark mark='d'/> So no program can always tell whether a grammar is "
+            "ambiguous, or whether two grammars share a sentence. <bookmark mark='e'/> Whether a grammar produces "
+            "every string is also undecidable, by a different route."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), FadeIn(gl))
             vo.wait_until("a")

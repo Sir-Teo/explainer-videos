@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (DATA, HEAD, LAM, NO, PART, YES, flow_box, load, mono)
 
@@ -7,9 +10,26 @@ from videos.cs.cs29.common import (DATA, HEAD, LAM, NO, PART, YES, flow_box, loa
 class Enigma(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.machine()
         self.rejewski()
         self.cribs()
+
+    def way_in(self):
+        with self.voiceover(
+            "You press the letter A, and a lamp lights up under Q. Press A again, and this time it's T. The "
+            "machine has rewired itself in between. <bookmark mark='a'/> Its makers were proud of one thing. "
+            "Whatever you press, you never get the same letter back. <bookmark mark='b'/> It sounds like good "
+            "sense. Why would you want a code that leaves a letter as it was? <bookmark mark='c'/> In fact it was "
+            "a gift to the people trying to break it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.cells(("A",),color="#5AC8FA",side=1.5,size=80),B.arrow(),pix.cells(("Q",),color="#FFD166",side=1.5,size=80),B.say_("then","#9CA3AF",70),pix.cells(("T",),color="#FFD166",side=1.5,size=80),buff=0.5), r"it changes every time"),
+                B.Panel(B.row(pix.cells(("A",),color="#5AC8FA",side=1.5,size=80),B.arrow(),B.crossed(pix.cells(("A",),color="#FFD166",side=1.5,size=80)),buff=0.6), r"never the same letter"),
+                B.Panel(picture("gear + lock"), r"it sounds like good sense"),
+                B.Panel(picture("gift > magnifier"), r"a present for the codebreakers"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Enigma", r"How do you break a machine with $10^{20}$ keys?", lit=(1932, 1940), extra=((1918, r"Scherbius's patent"), (1932, r"Rejewski"),
@@ -44,17 +64,16 @@ class Enigma(WatchScene):
                   r"keys", font_size=21, color=WHITE),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Enigma, patented by Arthur Scherbius in 1918 and used by every branch of the German military, mechanised "
-            "Vigenère's idea. <bookmark mark='a'/> Pressing a key sends a current through a plugboard, then through "
-            "three rotors, each a fixed wiring of the twenty-six letters: a permutation. <bookmark mark='b'/> A "
-            "reflector sends it back through the rotors and plugboard to light a lamp. Before each letter the right "
-            "rotor steps, and now and then the others, so every letter is enciphered by a different permutation. "
-            "<bookmark mark='c'/> Our simulation passes the standard test, and enciphers a weather report. The "
-            "reflector has two consequences: enciphering the ciphertext again gives back the message, and no letter "
-            "is ever enciphered as itself. Look down the columns: never the same letter. <bookmark mark='d'/> The "
-            "plugboard's ten cables could be placed in a hundred and fifty million million ways. <bookmark mark='e'/> "
-            "With the choice and order of three rotors from five and their starting positions, an operator chose "
-            "each day among a hundred and fifty-nine billion billion keys."
+            
+            "Arthur Scherbius patented this machine in 1918, and every branch of the German military came to use "
+            "it. <bookmark mark='a'/> Press a key, and a current runs through a plugboard and three rotors. Each "
+            "rotor is a jumble of twenty-six wires. <bookmark mark='b'/> At the end a reflector sends it back by "
+            "another way, and a lamp lights up. Before each letter the right-hand rotor turns, and now and then "
+            "the others do. <bookmark mark='c'/> Our version passes the standard test, and here it's hiding a "
+            "weather report. Put the result through again, and you get the message back. Now look down the "
+            "columns. You'll never find the same letter twice. <bookmark mark='d'/> The plugboard has ten cables, "
+            "and there are a hundred and fifty million million ways to place them. <bookmark mark='e'/> Count the "
+            "rotors too, and each day's setting was one of a hundred and fifty-nine billion billion."
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes), FadeIn(posg))
             vo.wait_until("a")
@@ -104,20 +123,18 @@ class Enigma(WatchScene):
                   r"once, \ and looked each day up", font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The first break came from mathematics. Marian Rejewski, a young Polish mathematician, worked on Enigma "
-            "in 1932. <bookmark mark='a'/> Operators began each message with a three-letter message key, enciphered "
-            "twice for safety. So the first and fourth letters were the same letter under two different "
-            "permutations, and from a day's worth of messages Rejewski could reconstruct the product of the two: a "
-            "permutation of the alphabet. <bookmark mark='b'/> Here is that product for one setting of our "
-            "simulated rotors, written as cycles: A goes to I, I to D, and so on, two cycles of thirteen. Now add "
-            "ten plugboard cables. The letters in the cycles change completely; the lengths of the cycles do not. "
-            "<bookmark mark='c'/> That is a theorem from group theory: the plugboard S is applied on the way in and "
-            "on the way out, so it conjugates the product, and conjugation renames letters without changing the "
-            "shape of the cycles. <bookmark mark='d'/> So the cycle lengths, the day's characteristic, depend only "
-            "on the rotors. A different setting gives a different shape. <bookmark mark='e'/> The Poles built a "
-            "device to catalogue the characteristic of every rotor setting, a hundred thousand of them, and then "
-            "found each day's setting by looking it up, ignoring the plugboard's hundred and fifty million million "
-            "possibilities entirely."
+            
+            "The first break came from a young Polish mathematician, Marian Rejewski, in 1932. <bookmark "
+            "mark='a'/> Operators chose three letters for each message, and typed them twice to be safe. So the "
+            "first and the fourth letter hid the same thing. With a day's messages, Rejewski could tell where the "
+            "two steps together send every letter of the alphabet. <bookmark mark='b'/> Follow the arrows: A goes "
+            "to I, I goes to D, and in the end you're back where you started. Here there are two loops of "
+            "thirteen. Now plug in ten cables. The letters in the loops all change. The lengths of the loops "
+            "don't. <bookmark mark='c'/> There's a theorem behind that. The plugboard acts on the way in and "
+            "again on the way out, so all it does is rename the letters. <bookmark mark='d'/> So the loop lengths "
+            "depend only on the rotors, and other rotor settings give other lengths. <bookmark mark='e'/> The "
+            "Poles made a catalogue of all hundred thousand or so, and looked up each day's setting. The hundred "
+            "and fifty million million ways to plug the cables didn't matter at all."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines_top[0]))
             vo.wait_until("a")
@@ -166,21 +183,20 @@ class Enigma(WatchScene):
                   + ", ".join(str(o) for o in ok) + ")", font_size=21, color=HEAD),
             label(r"Turing's \textbf{Bombe} \ (1940): \ test a crib against every rotor setting, \ discarding "
                   r"contradictions electrically", font_size=21, color=YES),
-            label(r"by 1945: \ over 200 Bombes; \ Colossus, \ the first electronic computer, \ broke the Lorenz "
+            label(r"by 1945: \ over 200 Bombes; \ Colossus, \ electronic and programmable, \ broke the Lorenz "
                   r"cipher", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "In 1939, weeks before the war, the Poles gave everything they had to the British and French. At "
-            "Bletchley Park the work moved from mathematics to machinery. <bookmark mark='a'/> The British relied on "
-            "cribs: words a message probably contained. Weather stations sent weather reports, in a fixed format, "
-            "every day. <bookmark mark='b'/> To place a crib, slide it along the ciphertext. Wherever a crib letter "
-            "lines up with the same ciphertext letter, that position is impossible, because Enigma never enciphers a "
-            "letter as itself. <bookmark mark='c'/> On our message, nine of the fifteen positions are ruled out at "
-            "once. <bookmark mark='d'/> Alan Turing, with Gordon Welchman, designed the Bombe: an electrical machine "
-            "that took a placed crib and ran through rotor settings, rejecting every one that led to a "
-            "contradiction. <bookmark mark='e'/> By the end of the war over two hundred Bombes were running, and the "
-            "Colossus machines, the first programmable electronic computers, were breaking a different German "
-            "cipher, the Lorenz teleprinter. The reflector's elegant symmetry was the machine's weakness."
+            
+            "In 1939, weeks before the war, the Poles gave everything they had to the British and the French. "
+            "<bookmark mark='a'/> At Bletchley Park they used cribs: words a message probably contained. Weather "
+            "stations sent a report every day, always laid out the same way. <bookmark mark='b'/> Now that proud "
+            "feature pays off. Slide your guess along the message. Wherever a letter meets itself, the guess "
+            "can't belong there. <bookmark mark='c'/> In our message, nine of the fifteen places are ruled out at "
+            "once. <bookmark mark='d'/> Alan Turing, with Gordon Welchman, designed a machine called the Bombe. "
+            "It took a crib and ran through the rotor settings, throwing out every one that contradicted itself. "
+            "<bookmark mark='e'/> By the end of the war there were more than two hundred of them. Another "
+            "machine, Colossus, was electronic and programmable, and it was breaking a different German cipher."
         ) as vo:
             self.play(FadeIn(head), FadeIn(crow), FadeIn(tag))
             vo.wait_until("a")

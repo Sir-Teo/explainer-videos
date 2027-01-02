@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono
 
@@ -53,10 +55,26 @@ def waterfall(tr, x0=-3.0, x1=6.4, top=2.35, row_h=0.46):
 class Traces(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.spans()
         self.waterfall()
         self.critical()
         self.sampling()
+
+    def way_in(self):
+        with self.voiceover(
+            "Sunday lunch is an hour late, and everyone wants to know why. <bookmark mark='a'/> The salad took "
+            "ten minutes, the sauce fifteen, and the roast two hours. <bookmark mark='b'/> Somebody promises to "
+            "chop faster next time. That won't help at all. The salad was ready long ago, waiting for the roast. "
+            "<bookmark mark='c'/> When many things happen at once, only some of them make you late. Which ones?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house + clock"), r"lunch is an hour late"),
+                B.Panel(B.bars([(10, '10', r'salad', '#4CD98A'), (15, '15', r'sauce', '#FFD166'), (120, '120', r'roast', '#FF7A7A')], height=2.7), r"minutes for each dish"),
+                B.Panel(picture("!leaf"), r"a faster salad changes nothing"),
+                B.Panel(picture("two_paths > ?"), r"which of them made us late?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Logs and traces", r"Where did this request spend its time?", lit=(2010, 2019), extra=((2010, r"Sigelman et al.: \ Dapper"), (2019, r"OpenTelemetry")), part=PART, said="Chapter eight. Logs and traces: following one request through many services.")
@@ -93,14 +111,14 @@ class Traces(WatchScene):
                           r"and passes it on", 4.0, font_size=19, color=WHITE),
         ).arrange(RIGHT, buff=0.4, aligned_edge=UP).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "In 2010 Benjamin Sigelman and colleagues described Dapper, Google's tracing system. "
-            "<bookmark mark='a'/> One user request crosses many services, and each unit of work becomes a span: a "
-            "name, a start and an end, and three identifiers. <bookmark mark='b'/> The trace identifier is shared by "
-            "every span of the request. The span identifier is the span's own. The parent identifier names the span "
-            "that caused it, so the spans form a tree. <bookmark mark='c'/> The identifiers travel with the request "
-            "in a header, which the W3C's Trace Context standard calls traceparent. Each service reads it, starts a "
-            "child span, and passes the header on. <bookmark mark='d'/> Spans are reported separately and joined "
-            "later by trace identifier. OpenTelemetry, formed in 2019, is today's common toolkit for all of this."
+            
+            "In 2010 Google described how it follows one request through many services. The system was called "
+            "Dapper. <bookmark mark='a'/> Each piece of work becomes a span. It has a name, a start, an end, and "
+            "three identifiers. <bookmark mark='b'/> One is shared by the whole request. One is the span's own. "
+            "And one names the span that caused it, so together they form a tree. <bookmark mark='c'/> The "
+            "identifiers travel with the request in a header. Each service reads it, starts a span of its own, "
+            "and passes it on. <bookmark mark='d'/> The spans are reported separately and put together later. "
+            "Today most people use a toolkit called OpenTelemetry for this."
         ) as vo:
             self.play(FadeIn(head), FadeIn(svcs))
             vo.wait_until("a")
@@ -259,15 +277,15 @@ class Traces(WatchScene):
                           r"chosen by hashing the trace id \ (Part 39)", 6.0, font_size=19, color=YES),
         ).arrange(RIGHT, buff=0.4, aligned_edge=UP).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Tracing every request costs too much, so traces are sampled. <bookmark mark='a'/> Head sampling "
-            "decides at the first span, with a coin that keeps one trace in a hundred, and the decision travels "
-            "in the context, so every service keeps the same traces. Of fifty thousand simulated requests it kept "
-            "five hundred and thirty-three, <bookmark mark='b'/> but only four of the eight hundred and "
-            "seventy-six that failed, and fifty-four of the four thousand three hundred slow ones. <bookmark "
-            "mark='c'/> Tail sampling decides when the trace has finished: keep every error, every trace over a "
-            "hundred milliseconds, and one in a hundred of the rest. That kept all of them, in five thousand five "
-            "hundred and eighty-four traces. <bookmark mark='d'/> The price: every span is buffered until its "
-            "trace ends, at one collector chosen by hashing the trace identifier, Part 39 again."
+            
+            "Tracing every request costs too much, so keep a sample. <bookmark mark='a'/> You can toss a coin at "
+            "the start, and keep one in a hundred. Every service follows the same toss. Of fifty thousand "
+            "simulated requests, that kept five hundred and thirty-three, <bookmark mark='b'/> but only four of "
+            "the eight hundred and seventy-six that failed, and fifty-four of the four thousand three hundred "
+            "slow ones. <bookmark mark='c'/> Or you can decide at the end. Keep every error, everything over a "
+            "hundred milliseconds, and one in a hundred of the rest. That kept them all, in five thousand five "
+            "hundred and eighty-four traces. <bookmark mark='d'/> The price is that every span has to be held, in "
+            "one place, until its request is over."
         ) as vo:
             self.play(FadeIn(head), FadeIn(groups[0][0]), FadeIn(groups[1][0]),
                       *[FadeIn(r[0]) for g in groups for r in g[1]], *[FadeIn(r[2]) for g in groups for r in g[1]])

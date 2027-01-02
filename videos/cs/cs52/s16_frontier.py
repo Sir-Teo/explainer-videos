@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -16,8 +18,25 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.randomized()
         self.precision()
+
+    def way_in(self):
+        with self.voiceover(
+            "How do you hang a picture? Not by measuring the wall to a hair before you start. <bookmark "
+            "mark='a'/> You get it nearly right by eye, in ten seconds. <bookmark mark='b'/> Then you step back, "
+            "see how crooked it is, and give it a small push. Look again, push again. <bookmark mark='c'/> Rough "
+            "first, and careful only about what's left. The biggest computers in the world can work like that "
+            "too."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("photo + ruler"), r"don't measure to a hair"),
+                B.Panel(picture("hand > photo"), r"nearly right, in ten seconds"),
+                B.Panel(picture("eye > hand > photo"), r"look, push, look again"),
+                B.Panel(picture("server_rack*9"), r"rough first, then careful"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ randomized and low-precision numerics", r"Can randomness and fewer bits make linear algebra faster, \ and still right?", lit=(2006, 2011), extra=((2006, r"Sankar, \ Spielman and Teng: \ smoothed elimination"),
@@ -106,15 +125,15 @@ class Frontier(WatchScene):
                              r"it converges when $\kappa \cdot u_{\mathrm{low}} < 1$", 4.6, font_size=18,
                              color=GREY_A).next_to(keys, DOWN, buff=0.4).align_to(keys, LEFT)
         with self.voiceover(
-            "The second frontier is precision. Graphics processors do arithmetic in sixteen bits many times faster "
-            "than in sixty-four, because machine learning wants them to. Can numerical linear algebra use those "
-            "bits without losing accuracy? <bookmark mark='a'/> Iterative refinement, an idea of Wilkinson's, says "
-            "yes, sometimes. Factor the matrix cheaply in low precision, compute the residual in high precision, and "
-            "solve for a correction using the cheap factors. <bookmark mark='b'/> For a well-conditioned matrix the "
-            "error falls to double precision in two or three steps. <bookmark mark='c'/> For condition number ten to "
-            "the eight, times single precision's epsilon of about ten to the minus seven, the product exceeds one, "
-            "and refinement diverges. Since 2019 a benchmark built on this idea runs beside the classic Linpack "
-            "ranking of supercomputers."
+            
+            "The second frontier is using fewer bits. Graphics chips do sixteen-bit arithmetic many times faster "
+            "than sixty-four-bit, because machine learning wants it. Could we use that, and still get an accurate "
+            "answer? <bookmark mark='a'/> Sometimes, yes. Do the heavy work cheaply, in low precision. Measure "
+            "what's left over in high precision, and correct. <bookmark mark='b'/> If the matrix is well "
+            "conditioned, two or three rounds bring you to double precision. <bookmark mark='c'/> But take "
+            "condition number ten to the eight. Times single precision's epsilon, about ten to the minus seven, "
+            "that's more than one, and it runs away. Since 2019 a benchmark built on this idea stands beside the "
+            "classic ranking of supercomputers."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(yt), FadeIn(xt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

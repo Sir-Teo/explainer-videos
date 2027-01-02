@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono, tag_box
 
@@ -43,10 +45,27 @@ def perm_table(fn, hi, color, size=17):
 class Reversible(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.forget()
         self.landauer()
         self.gates()
         self.bridge()
+
+    def way_in(self):
+        with self.voiceover(
+            "I'm thinking of two numbers, and they add up to ten. Which two are they? <bookmark mark='a'/> You "
+            "can't know. Four and six, or nine and one: adding threw that away, and nothing brings it back. "
+            "<bookmark mark='b'/> Your laptop does something like that billions of times a second. <bookmark "
+            "mark='c'/> It also gets warm on your knees. Could those two things have anything to do with each "
+            "other?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'? + ? = 10', '#FFD166', 150)), r"which two numbers?"),
+                B.Panel(B.row(B.note_(r'4 + 6', '#5AC8FA', 76), B.note_(r'7 + 3', '#4CD98A', 76), B.note_(r'9 + 1', '#FF7A7A', 76), buff=0.6), r"the sum has forgotten"),
+                B.Panel(picture("laptop"), r"billions of times a second"),
+                B.Panel(picture("laptop > flame + ?"), r"is that why it gets warm?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The cost of forgetting", r"Does computing have to cost energy?", lit=(1961, 1973, 1982), extra=((1961, r"Landauer: \ erasure costs $kT\ln 2$"),
@@ -143,15 +162,15 @@ class Reversible(WatchScene):
                           r"trap", 3.6, font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to([4.7, 0.0, 0])
         with self.voiceover(
-            "In 1961 Rolf Landauer, at IBM, put a number on it. <bookmark mark='a'/> Erasing a bit whose value is "
-            "unknown takes the memory from two possible states to one. <bookmark mark='b'/> Its entropy falls by "
-            "Boltzmann's constant times the logarithm of two. <bookmark mark='c'/> The second law of thermodynamics "
-            "says the total cannot fall, so at least that much entropy must reach the surroundings, carried by heat: "
-            "at least k T log two. <bookmark mark='d'/> At room temperature, three hundred kelvin, <bookmark "
-            "mark='e'/> that is about three times ten to the minus twenty-one joules, or eighteen thousandths of an "
-            "electronvolt, per bit. <bookmark mark='f'/> A billion billion erasures a second at this limit would "
-            "cost about three milliwatts. Real transistors spend far more than this per switch. In 2012 a team in "
-            "Lyon measured it, with a glass bead in a two-well laser trap."
+            
+            "In 1961 Rolf Landauer, at IBM, put a number on it. <bookmark mark='a'/> Erasing a bit takes the "
+            "memory from two possible states to one. <bookmark mark='b'/> So its entropy falls, by Boltzmann's "
+            "constant times the logarithm of two. <bookmark mark='c'/> But the total can't fall. At least that "
+            "much has to go out into the surroundings, as heat: k T log two. <bookmark mark='d'/> At room "
+            "temperature, three hundred kelvin, <bookmark mark='e'/> that's about three times ten to the minus "
+            "twenty-one joules, or eighteen thousandths of an electronvolt. <bookmark mark='f'/> A billion "
+            "billion erasures a second would cost about three milliwatts. Real transistors spend far more. In "
+            "2012 a team in Lyon measured it, with a glass bead held by a laser."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -266,15 +285,14 @@ class Reversible(WatchScene):
                        tile(r"1985", r"Deutsch: \ the universal quantum computer", YES)).arrange(RIGHT, buff=0.25)
         tiles.next_to(rule, DOWN, buff=0.35)
         with self.voiceover(
-            "Now write a reversible gate as a matrix acting on its basis states. <bookmark mark='a'/> Toffoli's gate "
-            "becomes an eight by eight matrix with a single one in every row and column: a permutation. <bookmark "
-            "mark='b'/> The NOT gate is the smallest. <bookmark mark='c'/> Permutation matrices are exactly the "
-            "unitary matrices whose entries are zeros and ones. Allow any unitary, like this one, and the "
-            "computation stays reversible but is no longer a shuffle of states: it is a rotation. <bookmark "
-            "mark='d'/> That step was taken in three papers. In 1980 Paul Benioff described a Turing machine as a "
-            "quantum-mechanical system. In 1982 Feynman proposed simulating physics with a computer made of quantum "
-            "parts. And in 1985 David Deutsch defined the universal quantum computer. The next chapter meets its "
-            "unit, the qubit."
+            
+            "Now write such a gate as a matrix. <bookmark mark='a'/> Toffoli's has a single one in every row and "
+            "every column. It only shuffles the states. <bookmark mark='b'/> The NOT gate is the smallest of that "
+            "kind. <bookmark mark='c'/> Shuffles are exactly the unitary matrices made of zeros and ones. Allow "
+            "any unitary matrix, like this one, and you can still undo it. But it's no longer a shuffle. It's a "
+            "rotation. <bookmark mark='d'/> That step was taken in the early eighties. In 1980 Paul Benioff "
+            "described a Turing machine as a quantum system. In 1982 Feynman proposed building computers out of "
+            "quantum parts. And in 1985 David Deutsch defined the universal quantum computer."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

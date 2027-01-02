@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, module_box)
 
@@ -11,10 +12,27 @@ from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_bl
 class Parnas(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.complexity()
         self.two_ways()
         self.changes()
         self.rule()
+
+    def way_in(self):
+        with self.voiceover(
+            "In one busy kitchen, every cook fetches their own ingredients. One night the store room is "
+            "rearranged, and the next day nobody can find the salt. <bookmark mark='a'/> Next door, one person "
+            "runs the store room, and the cooks just ask. <bookmark mark='b'/> Their shelves are rearranged too, "
+            "and the cooks never notice. <bookmark mark='c'/> The difference is how many people knew where the "
+            "salt was."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(4, '#FF7A7A', 1.8, 4, None), B.arrow(), B.pic('salt', 2.0), B.say_(r'?', '#FFD166', 150), buff=0.7), r"everybody fetches the salt"),
+                B.Panel(picture("p1 > door > salt"), r"one person runs the store"),
+                B.Panel(picture("shuffle"), r"the shelves are rearranged"),
+                B.Panel(picture("p1 vs p4"), r"how many had to know?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Complexity, \ and Parnas' rule", r"How should a program be divided into modules?", lit=(1972, 1986), extra=((1972, r"Parnas: \ On the Criteria"),
@@ -22,15 +40,16 @@ class Parnas(WatchScene):
 
     def complexity(self):
         with self.voiceover(
-            "Eighteen years after Garmisch, Brooks wrote an essay called No Silver Bullet. He split the difficulty "
-            "of software in two. <bookmark mark='a'/> Essential complexity lives in the problem itself: the tax "
-            "code, the network protocol, the physics being simulated. No tool removes it. <bookmark mark='b'/> "
-            "Accidental complexity lives in how we build: managing memory by hand, waiting for slow builds, "
-            "untangling code. High-level languages, Part 13's compilers and Part 15's garbage collectors removed a "
-            "great deal of it. <bookmark mark='c'/> Brooks argued that once the accidental part is small, no single "
-            "technique can deliver a tenfold gain within a decade. <bookmark mark='d'/> What remains is the "
-            "essential complexity, and the main tool for it is division: splitting a system into parts that can "
-            "each be understood, built and changed on their own. But split along which lines?"
+            
+            "Eighteen years after Garmisch, Brooks wrote an essay called No Silver Bullet. He split the "
+            "difficulty of software in two. <bookmark mark='a'/> Some of it is in the problem itself: the tax "
+            "law, the network protocol, the physics you're simulating. No tool can take that away. He called it "
+            "essential. <bookmark mark='b'/> The rest comes from how we build: managing memory by hand, waiting "
+            "for slow builds, untangling code. He called that accidental, and better languages have removed a lot "
+            "of it. <bookmark mark='c'/> Once the accidental part is small, Brooks argued, no single technique "
+            "can make you ten times faster within a decade. <bookmark mark='d'/> What's left is the hard problem, "
+            "and the main tool for that is to divide it, into parts that can each be understood, built and "
+            "changed alone. But divide it along which lines?"
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.box(r"software is hard", NO, 60), B.arrow(), pix.box(r"why?", HEAD, 76), buff=0.7), r"Brooks, 1986: No Silver Bullet", HEAD),
@@ -89,15 +108,15 @@ class Parnas(WatchScene):
         l1 = label(r"1. \ the flowchart: \ one module per step", font_size=21, color=NO).next_to(d1, UP, buff=0.3)
         l2 = label(r"2. \ one module per design decision", font_size=21, color=YES).next_to(d2, UP, buff=0.3)
         with self.voiceover(
-            "In 1972 David Parnas answered with an experiment on paper, and we will run it for real. "
-            "<bookmark mark='a'/> The program is a keyword-in-context index: take a list of titles, form every "
-            "circular shift of each one, and print them all in alphabetical order, so that every word can be looked "
-            "up in context. <bookmark mark='b'/> The obvious decomposition follows the flowchart: one module per "
-            "processing step, input, shifting, sorting, output, all reading and writing shared tables of words and "
-            "positions. <bookmark mark='c'/> Parnas' decomposition looks almost the same but cuts differently. One "
-            "module, line storage, owns how lines are stored, and nobody else knows. Another owns how a circular "
-            "shift is represented; another, when and how sorting happens. We wrote both, in this repository, and "
-            "they produce the same thirty-one lines."
+            
+            "In 1972 David Parnas answered with an experiment on paper, and we'll run it for real. <bookmark "
+            "mark='a'/> The program makes an index. Take a list of titles, write each one out starting from every "
+            "one of its words in turn, and sort the lot. Now you can look up any word and see it in context. "
+            "<bookmark mark='b'/> The obvious design follows the steps: a module for input, one for shifting, one "
+            "for sorting, one for output, and all of them share the same tables. <bookmark mark='c'/> Parnas' "
+            "design looks almost the same, but the cut is different. One module owns how the lines are stored, "
+            "and nobody else knows. Another owns how a shifted line is represented. Another owns when and how the "
+            "sorting happens. We wrote both, and they produce the same thirty-one lines."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

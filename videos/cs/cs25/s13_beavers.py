@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, mono, region)
 
@@ -7,9 +9,26 @@ from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Beavers(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.growth()
         self.dominate()
         self.knowledge()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two children are seeing who can name the bigger number. A million! A million million! <bookmark "
+            "mark='a'/> The older one thinks for a moment, and says: take every tiny program that stops in the "
+            "end, and count the steps of the slowest one. <bookmark mark='b'/> That's a perfectly good number. "
+            "<bookmark mark='c'/> The little one can write nines until bedtime, and then for the rest of their "
+            "life. With programs only a little less tiny, they'd still lose."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'1{,}000{,}000!', '#5AC8FA', 130)), r"who can name the bigger number?"),
+                B.Panel(picture("code_page > clock"), r"the slowest one that stops"),
+                B.Panel(picture("trophy"), r"a perfectly good number"),
+                B.Panel(B.row(B.say_(r'999999999...', '#FF7A7A', 120)), r"a lifetime of nines still loses"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Busy beavers, again", r"Where does knowledge run out?", lit=(1962, 2024), extra=((1962, r"Rad\'o"), (2016, r"Yedidia--Aaronson"), (2024, r"BB(5)")), part=PART, said="Chapter twelve. Busy beavers, again.")
@@ -40,7 +59,15 @@ class Beavers(WatchScene):
                   font_size=21, color=NO),
         ).arrange(DOWN, buff=0.18).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            "Compare primitive recursive, total computable and busy-beaver growth. <bookmark mark='a'/> Primitive recursion computes exponentials, variable-height towers, and fixed iterations of such constructions. <bookmark mark='b'/> Ackermann's diagonal growth eventually dominates every primitive recursive function, while remaining total computable. <bookmark mark='c'/> For an effectively enumerable total language of functions from unbounded natural numbers to natural numbers, assume a computable total interpreter on valid codes, extended by a default on invalid codes. <bookmark mark='d'/> If the language also represented that interpreter and the diagonal function interpreter of x on x plus one, applying the diagonal to its own code would contradict equality. The coding and closure assumptions matter, including for typed languages. <bookmark mark='e'/> The LAST column, S, eventually dominates every total computable function, including Ackermann."
+            
+            "Here are four ways of growing. <bookmark mark='a'/> With loops whose length is fixed in advance, you "
+            "can build powers, and towers of powers. <bookmark mark='b'/> Ackermann's function beats every one of "
+            "those, and a computer can still work it out. <bookmark mark='c'/> Could a language do everything, "
+            "and still have every program stop? Then it could contain its own interpreter. <bookmark mark='d'/> "
+            "So you could write this program: run program x on x, and add one. Give it itself, and it has to be "
+            "one more than itself. So such a language always misses something. <bookmark mark='e'/> And the last "
+            "column is the busy beaver, the longest that a program of n states can run and still stop. In the end "
+            "it beats them all, Ackermann included."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
                       LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.2), run_time=2.5)
@@ -108,7 +135,15 @@ class Beavers(WatchScene):
             label('checked published upper bound: 7,910; 432 (2025) conditional on construction verification', font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            "Busy-beaver tables combine established values and conditional encoding claims. <bookmark mark='a'/> S of five is established. Other rows describe particular conjecture-search machines: the reported twenty-seven-state Goldbach encoding still needs verification, while larger published constructions have different evidence. <bookmark mark='b'/> Knowing S of n settles a conjecture only after a CORRECT at-most-n-state encoding is established. We therefore make no unconditional Goldbach conclusion from the unverified twenty-seven-state claim. <bookmark mark='c'/> An effectively axiomatized sound sufficiently strong arithmetic theory can prove only finitely many exact S values: otherwise theorem enumeration would give a computable bound contradicting domination. <bookmark mark='d'/> A checked seven-thousand-nine-hundred-and-ten-state construction gives a published ZFC upper bound under the usual consistency assumptions. The smaller four-hundred-and-thirty-two-state 2025 claim is conditional on its construction checking out. The first unprovable value is unknown."
+            
+            "Each of these sizes hides a famous question. <bookmark mark='a'/> At five states, the answer is "
+            "known. The others search for a counterexample to some conjecture, and never stop if it's true. Not "
+            "all have been checked; the twenty-seven-state one for Goldbach still hasn't. <bookmark mark='b'/> If "
+            "you knew the busy beaver for that size, you'd run the machine that many steps. Still running? Then "
+            "the conjecture is true. <bookmark mark='c'/> But a system of axioms can only ever prove finitely "
+            "many of these values. Otherwise we could compute them all. <bookmark mark='d'/> For the usual axioms "
+            "of mathematics, we know it fails by size seven thousand, nine hundred and ten. A claim from 2025 "
+            "brings that down to four hundred and thirty-two, if it holds up."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

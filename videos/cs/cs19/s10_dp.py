@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -12,9 +13,25 @@ from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Dp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.name()
         self.fib()
         self.dag()
+
+    def way_in(self):
+        with self.voiceover(
+            "A friend lays out seventeen matches, and you count them. <bookmark mark='a'/> Now they add one more. "
+            "How many are there? <bookmark mark='b'/> You say eighteen straight away. You didn't count again, "
+            "because you remembered. <bookmark mark='c'/> It sounds too obvious to be called a method. It's one "
+            "of the most powerful ones there are."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.many(lambda k: pix.box(' ', color='#FFD166', w=0.16, h=1.5), 17, 17, 0.2)), r"count them"),
+                B.Panel(B.row(B.many(lambda k: pix.box(' ', color='#FFD166' if k < 17 else '#4CD98A', w=0.16, h=1.5), 18, 18, 0.2)), r"and one more?"),
+                B.Panel(picture("brain"), r"you didn't count. You remembered"),
+                B.Panel(picture("brain > light_bulb"), r"a method, and a powerful one"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Dynamic programming", r"What if the subproblems overlap?", lit=(1957,), extra=((1957, r"Bellman's book"),), part=PART, said="Chapter nine. Dynamic programming.")
@@ -73,13 +90,14 @@ class Dp(WatchScene):
             label(r"\textbf{tabulation}: \ fill a table bottom-up, \ in dependency order", font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(tab, DOWN, buff=0.4).align_to(tab, LEFT)
         with self.voiceover(
-            "Fibonacci exposes repeated work. <bookmark mark='a'/> In the tree for F of five, the same smaller "
-            "arguments recur on several branches. <bookmark mark='b'/> Naive recursion's call count grows "
-            "exponentially; the exact count for F of thirty is shown in the table. <bookmark mark='c'/> Memoization "
-            'keeps the first result for each argument. The counter includes calls that hit the cache, so F of thirty '
-            "uses fifty-nine calls, not thirty arithmetic additions. <bookmark mark='d'/> Tabulation visits states "
-            'from small to large and can retain only the last two values. Linear arithmetic work here assumes unit-'
-            'cost addition; exact Fibonacci values grow in bit length.'
+            
+            "Take the Fibonacci numbers, where each is the sum of the two before. <bookmark mark='a'/> Look at "
+            "the tree for the fifth one. The same small questions come up again and again. <bookmark mark='b'/> "
+            "So the number of calls explodes. The table has the exact count for the thirtieth. <bookmark "
+            "mark='c'/> Now write down each answer the first time you get it. The thirtieth takes fifty-nine "
+            "calls, and nearly half of them just look something up. <bookmark mark='d'/> Or start at the bottom "
+            "and work upwards. Then you only ever need the last two numbers. The numbers themselves get longer, "
+            "but we'll ignore that here."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -116,14 +134,14 @@ class Dp(WatchScene):
         ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.5)
         combine=MathTex(r"F_5=F_3+F_4=2+3=5",font_size=32,color=HEAD).move_to([0,-.45,0])
         with self.voiceover(
-            "A well-founded recurrence has a dependency graph. <bookmark mark='a'/> Draw edges from already smaller "
-            'states to the states that use them. The state definition, such as an explicit stage index, makes this '
-            "expanded graph acyclic even when the original problem has cycles. <bookmark mark='b'/> Tabulation "
-            "evaluates it in topological order. <bookmark mark='c'/> Min-plus or max-plus recurrences with one "
-            'predecessor choice describe shortest or longest paths. Fibonacci adds two answers, and tree knapsack can'
-            ' combine several child answers. '
-            "<bookmark mark='d'/> Count work by summing the transition cost over all states. A uniform upper bound "
-            'can be states times work per state; selecting a sufficient, compact state is the art.'
+            
+            "There's a picture behind every one of these. <bookmark mark='a'/> Draw a dot for each small problem, "
+            "and an arrow to every problem that uses its answer. The arrows never go round in a circle. <bookmark "
+            "mark='b'/> So you can work through the dots in order, and each answer is ready when it's needed. "
+            "<bookmark mark='c'/> If each step picks the best of several options, you're looking for the shortest "
+            "or longest path. Fibonacci adds two answers together. Some problems combine many. <bookmark "
+            "mark='d'/> The total work is the number of dots, times the work at each. The art is in choosing the "
+            "dots: few enough to be fast, and enough to give the answer."
         ) as vo:
             self.play(FadeIn(head), FadeIn(nodes))
             vo.wait_until("a")

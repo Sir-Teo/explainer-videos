@@ -23,11 +23,13 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Public Keys", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Merkle's puzzles, and the number theory of groups, from Euclid to Lagrange. "
-            "Diffie-Hellman, and RSA from scratch, with the padding oracle that haunted it for twenty years. Factoring "
-            "by rho and by a sieve, and discrete logarithms by baby steps, Pohlig-Hellman and index calculus, which set "
-            "the key sizes. Elliptic curves, ECDSA, and the repeated nonce that gave away a console's key. "
-            "Certificates and a TLS 1.3 handshake. And Shor's threat, with the lattices that answer it."
+            
+            "We started with a box and two padlocks. Then came Merkle's puzzles, sums on a clock, and hops round "
+            "a ring. Diffie-Hellman and its paint let strangers agree in public. RSA from scratch gave us a "
+            "letterbox, and a server that said too much gave it away. Factoring by loops and by sieves tells you "
+            "how long a key has to be. Elliptic curves keep it short, as long as you never use the same k twice. "
+            "Certificates and roots tell you whose key it is, and one question and one answer bring it all "
+            "together. Then there's Shor's threat, and the robot on its floor that may hold it off."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -57,11 +59,11 @@ class Outro(WatchScene):
             (r"passkeys; \ Needham--Schroeder and Lowe's attack", [55]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 37's QUIC carries TLS 1.3 inside the transport protocol itself. Part 38 uses "
-            "signatures to reach agreement when some machines lie. Part 41 signs software releases, and Part 43 puts "
-            "mutual TLS between every pair of services. Part 53 runs Shor's algorithm on our quantum simulator. And "
-            "Part 55 returns to authentication: passkeys, and a famous protocol whose flaw went unnoticed for "
-            "seventeen years."
+            
+            "You'll see all this again. In Part 37 the newest way of moving web pages has this handshake built "
+            "in. In Part 38 signatures help machines agree when some of them lie. Part 41 signs software, and in "
+            "Part 43 every service checks every other one's papers. Part 53 runs Shor's algorithm on our own "
+            "simulator. And Part 55 has a famous protocol with a hole that nobody noticed for seventeen years."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -77,10 +79,12 @@ class Outro(WatchScene):
             (r"private keys", r"in hardware \ (HSMs, \ enclaves); \ backups split with Shamir"),
         ])
         with self.voiceover(
-            "In practice. Use TLS 1.3 everywhere, with certificates renewed automatically. Prefer X25519, Ed25519 or "
-            "P-256, and RSA only with large keys. Let a vetted library make signatures, with deterministic or "
-            "well-seeded nonces. Turn on hybrid post-quantum key exchange, and find out which of your secrets must "
-            "stay secret for more than a decade. And keep private keys in hardware, with backups split among people."
+            
+            "If you build things, here's the short version. Use TLS 1.3, and let your certificates renew "
+            "themselves. Choose a modern curve, or RSA with a long key. Let a tested library do the signing, and "
+            "let it pick k. Turn on the new key exchange next to the old one, and make a list of what must still "
+            "be secret in ten years. And keep your private keys in hardware, with the backup split among several "
+            "people."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -114,10 +118,12 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            "That completes Act Five, on limits and secrets. Next, Act Six: one machine, many programs. Part 31 builds "
-            "the kernel: <bookmark mark='a'/> how time-sharing gave every user the illusion of a whole computer, <bookmark mark='b'/> the protection that "
-            "required, <bookmark mark='c'/> processes and system calls, the scheduler, <bookmark mark='d'/> and the queueing theory that explains why a busy "
-            "server feels so much slower than a quiet one. Part 31, The Kernel."
+            
+            "That's the end of our films on limits and secrets. Next we open up the computer itself. <bookmark "
+            "mark='a'/> There's only one machine in there, and yet every program thinks it has it all to itself. "
+            "<bookmark mark='b'/> So they have to be kept apart. <bookmark mark='c'/> We'll build the part that "
+            "does it, the kernel, with its processes and its scheduler. <bookmark mark='d'/> And you'll find out "
+            "why a busy server feels so much slower than a quiet one."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(D.laptop(3.2), pix.over(*[pix.box(rf"program {k}", c, 40, w=3.0) for k, c in ((1, DATA), (2, YES), (3, LAM))], buff=0.2), buff=0.9), r"next: Part 31, The Kernel", HEAD),

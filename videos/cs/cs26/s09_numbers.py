@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, words)
 
@@ -11,8 +12,24 @@ from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Numbers(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pseudo()
         self.strong()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a drawer of old gift vouchers, and something costs nineteen pounds exactly. Draw nineteen "
+            "boxes, and tick every total you can make. <bookmark mark='a'/> Now each voucher has a twelve-digit "
+            "number on it. It's the same game, <bookmark mark='b'/> but your chart would need hundreds of "
+            "billions of boxes. <bookmark mark='c'/> So is this puzzle easy, or is it hard?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.ticket(2.4),pix.cells(("1","2","3","4","5","6"),color="#4ADE80",lit=(2,4),side=0.85,size=46),buff=0.8), r"tick every total"),
+                B.Panel(B.row(D.ticket(2.4),B.say_(r"304,118,620,975","#FF7A7A",90),buff=0.8), r"twelve digits each"),
+                B.Panel(picture("calculator > warehouse"), r"a hopelessly long chart"),
+                B.Panel(picture("scales > ?"), r"easy or hard?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Strong and weak hardness", r"When is a hard problem only hard because of big "
@@ -43,7 +60,16 @@ class Numbers(WatchScene):
             notes.width = 6.9 - notes.get_left()[0]
             notes.next_to(tab, RIGHT, buff=0.7).align_to(tab, UP)
         with self.voiceover(
-            "Why can a dynamic program solve subset sum? <bookmark mark='a'/> The familiar dense recurrence uses order n times W scalar work, where W is the target value. Our actual bitset version stores sums from zero through W and shifts many bits at once; each operation still has a limb cost. <bookmark mark='b'/> W can be exponential in its binary encoding length, so this is pseudo-polynomial, not polynomial in the full input length. The digit comparison describes possible numeric-range growth, not an exact law for these timings. <bookmark mark='c'/> The table retains every weight, target, final reachable bitset and explicit subset witness. Separate meet-in-the-middle searches check the answers. <bookmark mark='d'/> For thirty twelve-digit weights, meet in the middle uses exponentially many subsets in half the variable count. It avoids a table proportional to W, while arithmetic and storage still depend on integer bit lengths."
+            
+            
+            "Here's the chart from before, with one box for every total up to the target, W. <bookmark mark='a'/> "
+            "For each number, go along the chart and tick what you can now reach. That's n times W small steps. "
+            "<bookmark mark='b'/> It sounds fast. But add one digit to W, and the chart grows ten times longer. "
+            "Measured against the length of the input, that's exponential. So it's called pseudo-polynomial. "
+            "<bookmark mark='c'/> We kept a winning subset each time, and checked the answers by another method. "
+            "<bookmark mark='d'/> For thirty numbers of twelve digits, we never draw the chart. We split the "
+            "numbers into two halves, list the totals of each half, and look for a pair that fits. That's called "
+            "meeting in the middle."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -60,7 +86,15 @@ class Numbers(WatchScene):
             g = VGroup(*[Rectangle(width=1.9, height=0.3 * x, stroke_width=2, stroke_color=BLACK, fill_color=c, fill_opacity=0.9).add(label(str(x), font_size=40)) for x, c in zip(v, (DATA, LAM, NO))]).arrange(UP, buff=0)
             return VGroup(g, VMobject(stroke_width=5, color=GREY_A).set_points_as_corners([g.get_corner(UL), g.get_corner(DL), g.get_corner(DR), g.get_corner(UR)]))
         with self.voiceover(
-            "Numeric encodings refine hardness. <bookmark mark='a'/> Weakly NP-hard numerical problems such as subset sum admit pseudo-polynomial algorithms, but their binary-encoded general cases remain NP-hard. <bookmark mark='b'/> Strong NP-hardness persists even when numeric parameters are polynomially bounded, as in three-partition and suitable bin-packing decision formulations. <bookmark mark='c'/> <bookmark mark='d'/> Some optimization problems admit useful rounding schemes. <bookmark mark='e'/> Positive-profit zero-one knapsack has an FPTAS: for each positive epsilon it obtains at least one minus epsilon of optimum in time polynomial in the input length and one over epsilon. <bookmark mark='f'/> Weak hardness alone does not guarantee an FPTAS. For strongly NP-hard optimization with an integer objective polynomially bounded on the hard restricted instances, an FPTAS would imply P equals NP. Asymptotic schemes such as bin packing's have a different guarantee. <bookmark mark='g'/> State the objective and approximation definition before drawing conclusions from hardness."
+            
+            "So there are two sorts of hard. <bookmark mark='a'/> Some problems, like this one, are hard only "
+            "when the numbers are huge. That's weakly hard. <bookmark mark='b'/> Others stay hard even when all "
+            "the numbers are small, like splitting a pile into threes with equal totals. That's strongly hard. "
+            "<bookmark mark='c'/> <bookmark mark='d'/> If an almost perfect answer will do, rounding can help. "
+            "<bookmark mark='e'/> Packing a knapsack is like that. You can get within one per cent of the best, "
+            "or a tenth of a per cent, and the time grows gently as you ask for more. <bookmark mark='f'/> For "
+            "strongly hard problems of the usual kind, a scheme that good would mean P equals NP. But being "
+            "weakly hard doesn't promise you one. <bookmark mark='g'/> So ask how good the answer has to be."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.row(pix.cells(("3", "5", "8"), color=DATA, side=1.2, size=60), pix.math(r"\text{or}", GREY_B, 60), pix.mono("9304857720184", CTRL, 54), buff=0.6), r"is it hard, or are the numbers just big?", HEAD),

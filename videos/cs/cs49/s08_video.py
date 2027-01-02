@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, bar_chart, code_block, load,
                                    module_box)
@@ -16,10 +18,26 @@ def steps(ax, pts):
 class Video(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ladder()
         self.design()
         self.control()
         self.results()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're making pancakes, and the family is eating them. Between you there's a stack on a plate. "
+            "<bookmark mark='a'/> When it's high, you take your time and make beautiful ones. <bookmark "
+            "mark='b'/> When it's down to one, you make them small and quick. <bookmark mark='c'/> An empty plate "
+            "is a disaster. So do you guess how fast they'll eat, or just watch the plate?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.stack([(r'', 1, '#E0A458')]*6, height=2.2, width=3.0), B.arrow(), B.people(4, cols=4, h=1.2), buff=0.8), r"a stack between cook and table"),
+                B.Panel(B.row(B.stack([(r'', 1, '#E0A458')]*6, height=2.4, width=3.0), B.pic('star', 2.4), buff=1.2), r"a high stack: take your time"),
+                B.Panel(B.row(B.stack([(r'', 1, '#E0A458')], height=0.45, width=3.0), B.pic('hourglass', 2.6), buff=1.2), r"nearly gone: be quick"),
+                B.Panel(picture("eye > gauge_face"), r"just watch the plate"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"A video platform", r"Which quality should the player download next?", lit=(2014, 2015), extra=((2014, r"Huang et al.: \ buffer-based"),
@@ -198,16 +216,17 @@ class Video(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.2)
         cap = note(r"one simulated session: \ every third segment shown", font_size=16).to_edge(DOWN, buff=0.15)
         with self.voiceover(
-            "Choosing the rung is a control problem, the same shape as Part 37's congestion control: act, observe, "
-            "adjust. <bookmark mark='a'/> The grey line is the bandwidth of one simulated connection, wandering "
-            "between good, fair and poor. The obvious controller is rate-based: estimate the throughput of recent "
-            "downloads and pick the highest rung beneath it. But estimates are noisy, and a wrong guess drains the "
-            "buffer. <bookmark mark='b'/> Te-Yuan Huang and colleagues at Netflix argued in 2014 for choosing from "
-            "the buffer alone: the lowest rung while the buffer is below a reservoir, the highest once it passes a "
-            "cushion, and a straight line between. Here is that player: its quality follows its buffer. "
-            "<bookmark mark='c'/> Xiaoqi Yin and colleagues, in 2015, used model predictive control: predict the "
-            "bandwidth, try each bitrate held over the next five segments, choosing the one that maximizes quality minus penalties for stalls and switches, "
-            "take the first step, and plan again."
+            
+            
+            "Choosing the rung is like steering: act, look, adjust. <bookmark mark='a'/> The grey line is the "
+            "bandwidth of one simulated connection. The obvious player guesses the speed from its recent "
+            "downloads, and picks the highest rung below that. But guesses are noisy, and a wrong one drains the "
+            "buffer. <bookmark mark='b'/> In 2014 a team at Netflix argued for watching only the buffer. Take the "
+            "lowest rung below a small reservoir, the highest once it's past a cushion, and go in a straight line "
+            "between. Here is that player, its quality following its buffer. <bookmark mark='c'/> A year later "
+            "came a third way, model predictive control. Forecast the bandwidth, try each rung over the next five "
+            "segments, and score the quality, minus penalties for stalls and switches. Take the first step of the "
+            "best, and plan again."
         ) as vo:
             self.play(FadeIn(head), FadeIn(top), FadeIn(cap))
             vo.wait_until("a")
@@ -246,15 +265,16 @@ class Video(WatchScene):
                           r"decision", 12.4, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(cap, DOWN, buff=0.45)
         with self.voiceover(
-            "We ran all three on five synthetic ten-minute traces. <bookmark mark='a'/> Mean quality: rate-based two "
-            "point three three megabits a second, buffer-based two point six six, MPC two point seven nine. "
-            "<bookmark mark='b'/> Stalls: the buffer-based player never stalled at all. The rate-based player "
-            "stalled for about three seconds, and our MPC for about five: it bought the best picture by trusting its "
-            "forecast and keeping less in reserve, so sudden drops caught it. Yin and colleagues, with a better "
-            "predictor, found MPC ahead. <bookmark mark='c'/> All three switched quality between fifty and "
-            "sixty-five times. <bookmark mark='d'/> Which matters most? Florin Dobrian and colleagues found in 2011 "
-            "that, of the quality measures they studied, time spent rebuffering hurt viewers' engagement most. How "
-            "to weigh picture against stalls is a product decision, written into the controller's objective."
+            
+            "We ran all three on five synthetic ten-minute traces. <bookmark mark='a'/> Mean quality: rate-based "
+            "two point three three megabits a second, buffer-based two point six six, predictive two point seven "
+            "nine. <bookmark mark='b'/> Stalls: the buffer-based player never stalled at all. The rate-based one "
+            "stalled for about three seconds, and our predictive one for about five. It trusted its forecast and "
+            "kept less in reserve, so sudden drops caught it. Its inventors, with a better predictor, found it "
+            "ahead. <bookmark mark='c'/> All three changed quality between fifty and sixty-five times. <bookmark "
+            "mark='d'/> Which matters most? A study in 2011 found that, of the things it measured, time spent "
+            "stalled put viewers off the most. How to weigh picture against stalls is for the people who make the "
+            "product to decide."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(c[0]) for c in charts], *[FadeIn(c[1].names) for c in charts],
                       *[Create(c[1][0]) for c in charts], FadeIn(cap))

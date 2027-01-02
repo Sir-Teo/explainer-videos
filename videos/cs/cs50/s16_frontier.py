@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -16,7 +18,23 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.gray()
+
+    def way_in(self):
+        with self.voiceover(
+            "It's seven in the morning. Are you awake? calls a voice up the stairs. Yes! comes the answer, clear "
+            "and cheerful. <bookmark mark='a'/> And the person who said it is already asleep again. <bookmark "
+            "mark='b'/> The question was asked, the right answer came back, and nobody is getting up. <bookmark "
+            "mark='c'/> Any parent knows what to do. Don't ask. Listen for footsteps."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.bubble(r'Awake?', '#FFD166', 84), B.bubble(r'Yes!', '#4CD98A', 84), buff=1.0), r"seven in the morning"),
+                B.Panel(picture("bed"), r"already asleep again"),
+                B.Panel(picture("shield_check vs bed"), r"a good answer, and nobody up"),
+                B.Panel(picture("ear > steps"), r"don't ask: listen for footsteps"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ gray failure and metastability", r"Can we predict the failures that persist?", lit=(2017, 2022), extra=((2017, r"Huang et al.: \ gray failure"),

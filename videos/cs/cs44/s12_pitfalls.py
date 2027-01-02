@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace
 
@@ -11,12 +13,29 @@ METRICS = ("clicks", "revenue", "sessions", "time on page", "sign-ups", "basket 
 class Pitfalls(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.multiple()
         self.bh()
         self.srm()
         self.simpson()
         self.time()
         self.twyman()
+
+    def way_in(self):
+        with self.voiceover(
+            "In the summer of 2010, an octopus called Paul picked the winners of eight World Cup matches, and got "
+            "every one right. <bookmark mark='a'/> It was on the news around the world. <bookmark mark='b'/> But "
+            "other animals were asked that summer too. Who remembers the ones that got it wrong? <bookmark "
+            "mark='c'/> Ask enough of them, and one is bound to look like a prophet. Is your own result an "
+            "octopus?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(picture('trophy').scale_to_fit_height(2.2), B.say_('8 / 8', '#4CD98A', 130), buff=0.9), r"2010: eight out of eight"),
+                B.Panel(picture("tv + world_map"), r"famous everywhere"),
+                B.Panel(picture("!pig + !elephant + !fish"), r"and all the ones who were wrong?"),
+                B.Panel(picture("crystal > ?"), r"is your result an octopus?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Pitfalls at scale", r"How do careful experiments still go wrong?", lit=(1951, 1995), extra=((1951, r"Simpson: \ the paradox"),

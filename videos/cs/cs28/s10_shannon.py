@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, load)
 
@@ -7,9 +9,26 @@ from videos.cs.cs28.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class Shannon(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.capacity()
         self.random_codes()
         self.proof()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people are trying to talk at a party. The louder the music, the more they have to repeat. "
+            "<bookmark mark='a'/> To be really sure, you'd think they'd have to talk slower and slower, until "
+            "they hardly said anything. <bookmark mark='b'/> Then, in 1948, one man proved that it isn't so. "
+            "Every amount of noise has a speed limit. Stay under it, and you can be as sure as you like. "
+            "<bookmark mark='c'/> How can that be true?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("person + speaker + person"), r"talking at a loud party"),
+                B.Panel(picture("speech > hourglass"), r"slower and slower?"),
+                B.Panel(picture("gauge_face"), r"there is a speed limit"),
+                B.Panel(picture("person > speech > seal"), r"sure, and still fast?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Shannon's theorem", r"What is the price of noise?", lit=(1948, 1948), extra=((1948, r"``A Mathematical Theory of Communication''"),), part=PART, said="Chapter nine. Shannon's theorem.")
@@ -55,15 +74,14 @@ class Shannon(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(lines)
         with self.voiceover(
-            "In 1948, two years before Hamming's paper, Claude Shannon had already settled the big question. "
-            "<bookmark mark='a'/> Every channel has a capacity. Below it, at any rate, there are codes whose error "
-            "probability can be made as small as you like by making them long enough. <bookmark mark='b'/> Above "
-            "it, no code works. <bookmark mark='c'/> So noise does not force the rate towards zero, as chapter one's "
-            "repetition suggested: it costs a fixed fraction. For the binary symmetric channel the capacity is one "
-            "minus the entropy of p. At one flip in ten, fifty-three percent of the channel can still carry data "
-            "with arbitrarily few errors. <bookmark mark='d'/> The entropy is Part 21's measure of uncertainty: the "
-            "channel spends that many bits per bit on the noise. <bookmark mark='e'/> Compare repetition, which "
-            "needed to drop to four percent of the channel to reach one error in six million."
+            
+            "Claude Shannon settled it in 1948, before Hamming had even published. <bookmark mark='a'/> Every "
+            "noisy channel has a number, its capacity. As long as you send more slowly than that, there are codes "
+            "with as few errors as you like. They just have to be long. <bookmark mark='b'/> Send faster than "
+            "that, and no code can save you. <bookmark mark='c'/> So noise takes a fixed share, and no more. If "
+            "one bit in ten flips, you can still use fifty-three per cent of the channel, almost without error. "
+            "<bookmark mark='d'/> What you lose is exactly the uncertainty in the noise, its entropy. <bookmark "
+            "mark='e'/> Repeating got us down to four per cent, and it still wasn't certain."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             self.play(Create(curve))
@@ -110,15 +128,14 @@ class Shannon(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.7).align_to(ax, UP)
         fit_right(lines)
         with self.voiceover(
-            "We can watch the theorem start to work. <bookmark mark='a'/> Take random linear codes of rate one "
-            "half, and decode them perfectly, with a table of the most likely error for every syndrome. <bookmark "
-            "mark='b'/> On a channel with five percent flips, whose capacity is point seven one, the block error "
-            "falls as the codes get longer: from eleven percent at length eight to five percent at twenty-eight. "
-            "<bookmark mark='c'/> At fifteen percent flips the capacity is below one half, and the error rises "
-            "instead. <bookmark mark='d'/> Right at capacity it hardly moves. These lengths are tiny, so the trend is "
-            "gentle, but its direction is Shannon's theorem. <bookmark mark='e'/> And here is the catch that took "
-            "fifty years: decoding a random code needs a table with two to the n minus k entries. Shannon proved "
-            "good codes exist. Finding ones that can be decoded fast was the rest of the story."
+            
+            "You can watch the theorem begin to work. <bookmark mark='a'/> We made codes completely at random, "
+            "and decoded them as well as anyone could. <bookmark mark='b'/> With five per cent flips there's room "
+            "to spare. Make the codes longer, and failures fall, from eleven per cent of blocks to five. "
+            "<bookmark mark='c'/> With fifteen per cent flips there's too much noise, and longer codes only make "
+            "it worse. <bookmark mark='d'/> Right at the limit, hardly anything changes. <bookmark mark='e'/> But "
+            "there's a catch, and it took fifty years. To decode a random code you need an enormous table. "
+            "Shannon proved that good codes exist. He didn't say how to use one."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl), FadeIn(lines[0]))
             vo.wait_until("b")
@@ -151,16 +168,16 @@ class Shannon(WatchScene):
                   r"took 45 years", font_size=22, color=LAM),
         ).arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
-            "Shannon's argument is a counting argument. <bookmark mark='a'/> Send n bits; about p n of them flip, "
-            "so what arrives lies close to a sphere of radius p n around what was sent. <bookmark mark='b'/> That "
-            "sphere holds about two to the n H of p words, the typical errors of AI, Built's first part. <bookmark "
-            "mark='c'/> Now choose two to the n R codewords completely at random, and decode to the codeword whose "
-            "sphere contains what arrived. <bookmark mark='d'/> The chance that some other codeword also lands in "
-            "that sphere is about two to the minus n times C minus R. <bookmark mark='e'/> When the rate is below "
-            "capacity, that vanishes, on average over random codes, so at least one code is that good. <bookmark "
-            "mark='f'/> The converse uses Fano's inequality: no code can push more than the capacity through. "
-            "<bookmark mark='g'/> The proof constructs nothing. The practical codes that reach capacity, in the next "
-            "three chapters, took another forty-five years."
+            
+            "Shannon's proof is about room again. <bookmark mark='a'/> Send n bits. About p n of them flip, so "
+            "what arrives is roughly that far from what you sent. <bookmark mark='b'/> So around each codeword "
+            "there's a cloud of likely arrivals. Its size depends on the entropy. <bookmark mark='c'/> Now choose "
+            "the codewords at random, and when something arrives, see whose cloud it's in. <bookmark mark='d'/> "
+            "The danger is that it's in two clouds at once. If there are few enough codewords, that chance "
+            "shrinks as n grows. <bookmark mark='e'/> Few enough means: below capacity. On average, random codes "
+            "work, so at least one of them does. <bookmark mark='f'/> And above capacity, they simply don't fit. "
+            "<bookmark mark='g'/> It's a strange proof. It tells you that good codes are everywhere, and never "
+            "shows you one."
         ) as vo:
             self.play(FadeIn(head))
             for mk, ln in zip("abcdefg", lines):

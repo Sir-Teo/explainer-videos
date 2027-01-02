@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, grid_table,
                                    load, mono, words)
@@ -13,10 +15,26 @@ POS = {1: (-5.4, 1.2), 2: (-3.8, 1.2), 3: (-4.6, -0.2), 4: (-2.2, 1.2), 5: (-1.4
 class Scc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.components()
         self.tarjan()
         self.web()
         self.twosat()
+
+    def way_in(self):
+        with self.voiceover(
+            "You follow a famous singer, and the singer doesn't follow you back. <bookmark mark='a'/> News "
+            "travels only one way. <bookmark mark='b'/> Among your friends it's different. Whatever one of you "
+            "posts gets round to everybody. <bookmark mark='c'/> In a network of millions, how do you find the "
+            "groups where everyone can reach everyone?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("microphone > crowd"), r"you follow the star"),
+                B.Panel(picture("megaphone > p1"), r"news flows one way"),
+                B.Panel(picture("cycle3"), r"among friends, it comes round"),
+                B.Panel(picture("crowd_dots > ?"), r"who can reach everyone here?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Strongly connected components", r"Which vertices can all reach each other?", lit=(1972,), extra=((1972, r"Tarjan: \ one pass"), (1978, r"Kosaraju: \ two passes")), part=PART, said="Chapter five. Strongly connected components.")
@@ -110,16 +128,15 @@ class Scc(WatchScene):
         ).arrange(DOWN, buff=0.17).to_edge(DOWN, buff=0.3)
         cols = [YES, LAM, CTRL]
         with self.voiceover(
-            "Tarjan's algorithm finds components in one depth-first search. <bookmark mark='a'/> Assign "
-            "discovery indices and keep vertices of unfinished components on an active stack. <bookmark "
-            "mark='b'/> Initialize low of v to its own index. After a DFS child finishes, include that "
-            "child's low value; for an edge to an already discovered vertex still on the active stack, "
-            "include that vertex's discovery index. These are different update rules. <bookmark "
-            "mark='c'/> When low of v equals its index, pop the active stack through v: those vertices "
-            "form one component. <bookmark mark='d'/> Components emerge in reverse topological order of "
-            "the condensation. <bookmark mark='e'/> Kosaraju's alternative uses decreasing finish times, "
-            "followed by searches on the reversed graph. Both methods take order V plus E with adjacency "
-            "lists."
+            
+            "Tarjan finds all these groups in one depth-first search. <bookmark mark='a'/> Number the vertices as "
+            "you meet them, and keep the ones whose group isn't finished on a stack. <bookmark mark='b'/> Each "
+            "vertex also keeps a low number: the earliest vertex on the stack that it has found a way back to. It "
+            "learns this from the vertices it explores, and from edges that lead back. <bookmark mark='c'/> If a "
+            "vertex can't get back to anything earlier than itself, its group is complete. Take everything off "
+            "the stack down to that vertex. <bookmark mark='d'/> The groups come out last first. <bookmark "
+            "mark='e'/> Kosaraju's method does it in two searches, the second with every arrow turned round. Both "
+            "take time in proportion to the size of the graph."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), FadeIn(sl))
             vo.wait_until("a")
@@ -186,15 +203,14 @@ class Scc(WatchScene):
         bow.add(label(r"IN \ 21\%", font_size=19).move_to(bow[0]), label(r"core \ 28\%", font_size=19).move_to(
             bow[1]), label(r"OUT \ 21\%", font_size=19).move_to(bow[2]))
         with self.voiceover(
-            "Components reveal network structure, but a generator is not a web measurement. <bookmark "
-            "mark='a'/> This synthetic graph has twenty thousand pages. New pages prefer popular older "
-            "ones, and some links are returned. Its checked table has a large core, an incoming region, "
-            "and zero pages in the outgoing-only region. <bookmark mark='b'/> The separate bow-tie "
-            "diagram describes Broder and colleagues' May 1999 crawl, reported in 2000: about "
-            "twenty-eight percent core, twenty-one percent incoming and twenty-one percent outgoing, with"
-            " other regions outside them. <bookmark mark='c'/> Those are historical observations on a "
-            "different graph. Linear-time SCC algorithms explain why such decomposition is possible; this"
-            " episode neither reproduces that crawl nor measures today's web."
+            
+            "What do these groups look like on the web? <bookmark mark='a'/> Here's an artificial web of twenty "
+            "thousand pages. New pages link to popular old ones, and some links are returned. There's a large "
+            "core where everyone can reach everyone, and many pages that lead in. Nothing leads only out. "
+            "<bookmark mark='b'/> The real web was different. In May 1999, Andrei Broder and his colleagues found "
+            "a shape like a bow tie: about twenty-eight percent in the core, twenty-one percent leading in, "
+            "twenty-one percent leading out, and the rest hanging off the sides. <bookmark mark='c'/> That was "
+            "long ago, and we haven't measured today's. But because the method is so fast, somebody could."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             vo.wait_until("a")
@@ -245,15 +261,15 @@ class Scc(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5).shift(DOWN * 0.6)
         with self.voiceover(
-            "Strong components solve two-SAT. <bookmark mark='a'/> Each clause here is a disjunction of "
-            "two literals. <bookmark mark='b'/> A or B yields the implications not A to B and not B to A."
-            " Put every literal and its negation in the implication graph. <bookmark mark='c'/> The "
-            "formula is unsatisfiable exactly when a variable shares a strong component with its "
-            "negation. <bookmark mark='d'/> Otherwise, choose a topological order of the condensation and"
-            " set x true precisely when x's component is later than the component of not x. Comparing "
-            "these two components is essential. Our checked example sets x one and x three true and x two"
-            " false. <bookmark mark='e'/> With three literals per clause, general satisfiability is "
-            "NP-complete; Part 26 explains the distinction."
+            
+            "Here's a surprise: these groups solve a logic puzzle. <bookmark mark='a'/> Every clause says that at "
+            "least one of two things is true. <bookmark mark='b'/> Read A or B as two arrows. If A is false, B "
+            "must be true, and if B is false, A must be true. Draw the arrows for every clause. <bookmark "
+            "mark='c'/> If a statement and its opposite land in the same group, each forces the other, and the "
+            "puzzle has no solution. <bookmark mark='d'/> Otherwise there is one. Line the groups up so that "
+            "arrows only go forward, and of each pair, choose the one that comes later. Here x one and x three "
+            "are true, and x two is false. <bookmark mark='e'/> With three things in a clause instead of two, "
+            "nobody knows a fast method. That problem is NP-complete."
         ) as vo:
             self.play(FadeIn(head), FadeIn(formula))
             vo.wait_until("a")

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, ROLEC, YES, box, grid_table, load)
 
@@ -24,10 +25,26 @@ def log_row(entries, cell=0.55, committed=0, font=16):
 class Raft(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.roles()
         self.elections()
         self.replication()
         self.commit_rule()
+
+    def way_in(self):
+        with self.voiceover(
+            "Five people are on a phone call, and the one running it drops out. <bookmark mark='a'/> Two of them "
+            "start to speak at once. Both stop, to be polite. <bookmark mark='b'/> Both start again, at the same "
+            "moment, and both stop again. <bookmark mark='c'/> In the end, one of them happens to wait a little "
+            "less, and the call goes on. Computers that need a new leader get stuck the same way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(5, '#5AC8FA', 1.5, 5, [1, 2, 3, 4]), D.phone(2.2), buff=0.9), r"the chair has dropped out"),
+                B.Panel(picture("speech vs speech"), r"after you! no, after you!"),
+                B.Panel(picture("repeat"), r"and again"),
+                B.Panel(B.row(D.person(2.2, '#4CD98A'), B.pic('hourglass', 1.4), D.person(2.2, '#9AA4B2'), B.pic('hourglass', 2.3), buff=0.6), r"one waits a little less"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Raft", r"Can consensus be made understandable?", lit=(2014, 2014), extra=((2014, r"Ongaro and Ousterhout: \ In Search of an \\ Understandable Consensus "
@@ -167,18 +184,17 @@ class Raft(WatchScene):
 
     def commit_rule(self):
         with self.voiceover(
-            "When is an entry safe? <bookmark mark='a'/> An entry is committed once the leader that created it "
-            "has stored it on a majority of servers, and committed entries are applied, in order, to each "
-            "server's state machine. <bookmark mark='b'/> Commitment must survive changes of leader. That is the "
-            "job of the voting restriction: a server votes only for a candidate whose log is at least as up to "
-            "date, and since a winner needs a majority of votes, and the entry is on a majority, some voter holds "
-            "it, so the winner must too. Every committed entry is in every later leader's log. "
-            "<bookmark mark='c'/> There is one subtle trap, the paper's Figure 8. A leader must not commit an entry "
-            "from an earlier term just by counting replicas: such an entry can sit on a majority and still be "
-            "overwritten by a later leader. It commits old entries only indirectly, by committing one of its own "
-            "term after them. <bookmark mark='d'/> We planted exactly that bug in our Raft. In a thousand random "
-            "fault schedules, it was exposed once: a later leader lacked an entry that had been committed. The bug "
-            "is real, and random testing barely finds it."
+            
+            "When is an entry safe? <bookmark mark='a'/> When the leader that created it has stored it on a "
+            "majority of servers. Then it counts as committed, and every server carries it out, in order. "
+            "<bookmark mark='b'/> It has to survive a change of leader, and the voting rule sees to that. A "
+            "server votes only for a candidate whose log is at least as up to date as its own. A winner needs a "
+            "majority, the entry is on a majority, and so some voter has it. Then the winner has it too. "
+            "<bookmark mark='c'/> There is one trap, Figure 8 in the paper. A leader mustn't commit an entry from "
+            "an earlier term just by counting copies. It can be on a majority and still be overwritten later. The "
+            "leader has to commit one of its own first, and the old ones follow. <bookmark mark='d'/> We planted "
+            "exactly that bug in our Raft. In a thousand random storms it showed once: a later leader was missing "
+            "a committed entry. The bug is real, and random testing barely finds it."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(pix.cells(("x=1", "y=4", "x=2"), color=DATA, side=1.9, size=54), r"when is an entry safe?", HEAD),

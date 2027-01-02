@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (BG, DATA, HEAD, NO, PART, YES, load)
 
@@ -19,8 +22,25 @@ def bit_map(m, s=0.135, on=NO):
 class Avalanche(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.heat()
         self.margin()
+
+    def way_in(self):
+        with self.voiceover(
+            "You know the scene. The burglar puts an ear to the safe and turns the dial, very slowly. Click. "
+            "That's one number right. <bookmark mark='a'/> Click. That's two. Three more, and the door swings "
+            "open. <bookmark mark='b'/> The safe was strong enough. Its mistake was to say: nearly. <bookmark "
+            "mark='c'/> A good cipher never does that. Get one bit of the key wrong, and the answer should look "
+            "no better than if you'd got them all wrong."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("ear > lock"), r"click: one number right"),
+                B.Panel(pix.cells(("7","3","?","?","?"),color="#5AC8FA",lit=(0,1),hue="#4ADE80",side=1.3,size=70), r"one at a time"),
+                B.Panel(B.row(B.pic("speech",2.0),B.say_(r"nearly!","#FF7A7A",120),buff=0.6), r"it gave you a hint"),
+                B.Panel(B.row(pix.cells(tuple("1011"),color="#4ADE80",lit=(3,),side=0.9,size=52),B.arrow(),pix.grid([[1,0,1,1,0,1],[0,1,1,0,0,1],[1,1,0,0,1,0],[0,0,1,0,1,1]],on="#FF7A7A",side=0.45),buff=0.5), r"one bit wrong, all wrong"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"The avalanche", r"How fast does one bit spread?", lit=(1973, 1985), extra=((1973, r"Feistel: \ the avalanche"), (1985, r"Webster--Tavares")), part=PART, said="Chapter nine. The avalanche.")
@@ -49,14 +69,14 @@ class Avalanche(WatchScene):
                   font_size=22, color=YES),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "How quickly does AES forget where a change came from? <bookmark mark='a'/> Encrypt two plaintexts that "
-            "differ in a single bit, under the same key, and after each round light up the state bits that differ. "
-            "At the start, one bit. <bookmark mark='b'/> After round one, the S-box has turned that one bit into "
-            "several bits of its byte, and MixColumns has spread them over the whole column: four bytes, seventeen "
-            "bits. <bookmark mark='c'/> In round two, ShiftRows sends those four bytes to four different columns, "
-            "and MixColumns spreads each again: all sixteen bytes. <bookmark mark='d'/> After that, about half the "
-            "bits differ, and in no visible pattern. Horst Feistel called this the avalanche: a small change in the "
-            "input should change the output completely."
+            
+            "How soon does AES stop saying nearly? <bookmark mark='a'/> Take two messages that differ in one bit, "
+            "and encrypt both with the same key. Every lit square is a bit that differs. At the start, there's "
+            "one. <bookmark mark='b'/> After one round, that bit has upset its byte, and the blending has spread "
+            "it down the column: four bytes, seventeen bits. <bookmark mark='c'/> In round two those four bytes "
+            "slide into four different columns, and each column gets blended. Now all sixteen bytes are touched. "
+            "<bookmark mark='d'/> From then on about half the bits differ, with no pattern you could see. Horst "
+            "Feistel called it the avalanche."
         ) as vo:
             self.play(FadeIn(head), FadeIn(maps[0]), FadeIn(tops[0]), FadeIn(bots[0]))
             vo.wait_until("a")
@@ -96,16 +116,15 @@ class Avalanche(WatchScene):
             label(r"no proof AES is a PRP exists: \ only 25 years of the world trying", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "If two rounds already diffuse everything, why ten? Because diffusion is not security. <bookmark "
-            "mark='a'/> The best attacks on AES-128 with fewer rounds, using impossible differentials and "
-            "meet-in-the-middle ideas, reach seven rounds, needing vast amounts of data and time. The last three "
-            "rounds are a margin. <bookmark mark='b'/> On the full cipher, the best known key recovery, the biclique "
-            "attack of 2011, needs two to the one hundred and twenty-six point one operations: four times faster than "
-            "trying every key, and still impossible. <bookmark mark='c'/> Designers set the number of rounds from "
-            "the best attack they know, plus a margin. Faster designs are mostly older designs with rounds removed. "
-            "<bookmark mark='d'/> And there is no proof that AES is a pseudorandom permutation. Its security rests on "
-            "twenty-five years of the world's cryptanalysts failing, which is how block ciphers have always earned "
-            "trust."
+            
+            "If two rounds mix everything, why do ten? Because mixed isn't the same as safe. <bookmark mark='a'/> "
+            "The best attacks on shorter versions of AES reach seven rounds, and even they need absurd amounts of "
+            "data and time. The last three are a safety margin. <bookmark mark='b'/> On the full version, the "
+            "best anyone has done is an attack from 2011. It's about four times faster than trying every key, and "
+            "that's still impossible. <bookmark mark='c'/> That's how designers choose. They take the best attack "
+            "they know, and add some rounds. <bookmark mark='d'/> Nobody has proved that AES is safe. We trust it "
+            "because the best people in the world have been trying to break it for twenty-five years, and "
+            "haven't."
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes))
             vo.wait_until("a")

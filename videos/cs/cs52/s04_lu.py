@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -26,10 +28,26 @@ def mat(rows, size=32, h=0.8, v=0.65, color=WHITE):
 class Lu(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.elimination()
         self.cost()
         self.pivot()
         self.growth()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two coffees and a tea cost eleven. One coffee and one tea cost seven. What's a coffee? <bookmark "
+            "mark='a'/> Take the second bill away from the first. What's left is four. <bookmark mark='b'/> "
+            "That's the oldest algorithm in this film: take one line away from another until only one thing is "
+            "left. <bookmark mark='c'/> Now try it with a thousand drinks, on a thousand bills."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('teacup', 2.0), B.pic('teacup', 2.0), B.pic('teacup', 2.0), B.say_(r'$= 11$', '#FFD166', 110), buff=0.5), r"two coffees and a tea"),
+                B.Panel(B.row(B.say_(r'$11 - 7 = 4$', '#4CD98A', 150)), r"take one bill from the other"),
+                B.Panel(picture("invoice > invoice > teacup"), r"until one thing is left"),
+                B.Panel(picture("matrix > ?"), r"now a thousand bills"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Gaussian elimination", r"How do we solve $Ax = b$, \ and why swap rows?", lit=(1948, 1961, 1990), extra=((1948, r"Turing: \ elimination is $LU$"),
@@ -138,14 +156,14 @@ class Lu(WatchScene):
                           r"never invert", 12.4, font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "How much work is it? <bookmark mark='a'/> Step k updates the block below and to the right of the "
-            "pivot: n minus k squared entries, each one multiply and one subtract. "
-            "<bookmark mark='b'/> Add up the steps, and count from the end. "
-            "<bookmark mark='c'/> The sum of the first squares is a cubic, <bookmark mark='d'/> and its leading "
-            "term gives two thirds of n cubed operations. <bookmark mark='e'/> The triangular solves cost only "
-            "about n squared each, so the factorization is done once and reused for every right-hand side. "
-            "Computing the inverse instead would cost three times as much, hence the rule: to solve, never "
-            "invert."
+            
+            "How much work is it? <bookmark mark='a'/> Each step updates the block below and to the right of the "
+            "pivot, with one multiply and one subtract for every entry. At step k that's n minus k squared "
+            "entries. <bookmark mark='b'/> Add up the steps, counting from the end. <bookmark mark='c'/> A sum of "
+            "squares is a cubic, <bookmark mark='d'/> and its leading term gives two thirds of n cubed "
+            "operations. <bookmark mark='e'/> The two triangular solves cost only about n squared each. So you "
+            "factor once, and use it again for every new right-hand side. Working out the inverse would cost "
+            "three times as much. Hence the rule: to solve, never invert."
         ) as vo:
             self.play(FadeIn(head), FadeIn(grid))
             vo.wait_until("a")
@@ -282,16 +300,15 @@ class Lu(WatchScene):
                            r"small in practice is unproved \ (Chapter 15)", 5.0, font_size=18,
                            color=GREY_A).next_to(keys, DOWN, buff=0.4).align_to(keys, LEFT)
         with self.voiceover(
-            "With pivoting, how large can the entries of U become? "
-            "<bookmark mark='a'/> Each step replaces an entry by itself minus a multiplier, at most one, times "
-            "another entry, <bookmark mark='b'/> so the largest entry at most doubles. <bookmark mark='c'/> Over n "
-            "minus one steps, the growth factor rho is at most two to the n minus one, as Wilkinson proved, "
-            "and elimination's backward error grows with rho. "
-            "<bookmark mark='d'/> The bound is attained: here the last column doubles at every step. "
-            "<bookmark mark='e'/> Measured, it is exactly two to the n minus one on Wilkinson's "
-            "matrix, nine times ten to the eighteen at size sixty-four, <bookmark mark='f'/> but about four for "
-            "random matrices of that size. Lloyd Trefethen and Robert Schreiber studied this in "
-            "1990: in practice growth is small, and nobody has proved why."
+            
+            "Swapping rows keeps the multipliers small. Can the numbers in U still grow? <bookmark mark='a'/> "
+            "Each step replaces an entry by itself, minus something no bigger than the largest entry. <bookmark "
+            "mark='b'/> So the largest can at most double. <bookmark mark='c'/> After n minus one steps, the "
+            "growth factor rho is at most two to the n minus one, and the error grows with it. Wilkinson proved "
+            "that. <bookmark mark='d'/> It can really happen. In this matrix the last column doubles every time, "
+            "<bookmark mark='e'/> up to nine times ten to the eighteen at size sixty-four. <bookmark mark='f'/> "
+            "But for random matrices of that size it's about four. In practice the growth is small, and nobody "
+            "has proved why."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

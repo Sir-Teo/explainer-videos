@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, module_box)
 
@@ -7,10 +9,26 @@ from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Coupling(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.layers()
         self.stability()
         self.cycles()
         self.history()
+
+    def way_in(self):
+        with self.voiceover(
+            "You'd like to knock down one wall in an old house. <bookmark mark='a'/> But there's a pipe in it "
+            "that feeds the bathroom upstairs. <bookmark mark='b'/> And the wall is holding up part of the roof. "
+            "<bookmark mark='c'/> None of this is on the plan. You find out with a hammer in your hand. In a big "
+            "program, how would you know what hangs on the thing you're about to change?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house"), r"one wall has to go"),
+                B.Panel(picture("tap > house"), r"a pipe runs through it"),
+                B.Panel(picture("!house"), r"and it holds up the roof"),
+                B.Panel(picture("blueprint > ?"), r"it isn't on the plan"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Coupling, \ measured", r"How tangled is this repository?", lit=(1974, 1994), extra=((1974, r"Stevens, Myers and Constantine: \ coupling and cohesion"),
@@ -98,16 +116,15 @@ class Coupling(WatchScene):
                              r"library's core is imported by hundreds of modules and imports almost nothing", 6.4,
                              font_size=18, color=YES).next_to(tab, DOWN, buff=0.25)
         with self.voiceover(
-            "Robert Martin turned coupling into numbers. <bookmark mark='a'/> For each module count the modules "
-            "that depend on it, the afferent couplings, and the modules it depends on, the efferent ones. Its "
-            "instability is the second count over the total. A module that everything uses and that uses nothing is "
-            "stable: changing it is expensive, so it should rarely need to change. <bookmark mark='b'/> Here is the "
-            "distribution over this repository. Most modules, the scenes themselves, have instability one: they use "
-            "the library and nothing uses them, so they are free to change. A few hundred sit near zero. "
-            "<bookmark mark='c'/> These are the most depended upon: the library's packages, imported by hundreds "
-            "of modules each, and importing almost nothing. <bookmark mark='d'/> That is Martin's stable "
-            "dependencies principle in practice: depend in the direction of stability, never on something likely "
-            "to change more often than you."
+            
+            "Robert Martin put a number on this. <bookmark mark='a'/> For each module, count the modules that "
+            "depend on it, and the modules it depends on. Its instability is the second count, divided by the "
+            "total. If everything uses a module and it uses nothing, its instability is zero. Changing it is "
+            "expensive, so it should rarely need to change. <bookmark mark='b'/> Here is the whole repository. "
+            "Most modules are scenes, and they score one: they use the library and nothing uses them, so they're "
+            "free to change. A few hundred sit near zero. <bookmark mark='c'/> Those are the library's packages, "
+            "imported by hundreds of modules each, and importing almost nothing. <bookmark mark='d'/> Martin's "
+            "advice follows: depend on things that change less often than you do."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

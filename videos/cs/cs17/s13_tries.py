@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -8,9 +11,25 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Tries(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.trie()
         self.corpus()
         self.succinct()
+
+    def way_in(self):
+        with self.voiceover(
+            "In many old telephone exchanges, nothing waited for you to finish dialling. <bookmark mark='a'/> The "
+            "first digit picked a bundle of wires. The next picked a smaller bundle, and so on, until one phone "
+            "rang. <bookmark mark='b'/> It took as long as the number was, however many phones there were in the "
+            "city. <bookmark mark='c'/> Could you look up a word like that, one letter at a time?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("desk_phone"), r"each digit does something at once"),
+                B.Panel(B.row(B.say_(r'2', '#FFD166', 120), B.arrow(), B.say_(r'27', '#FFD166', 120), B.arrow(), B.say_(r'271', '#FFD166', 120), B.arrow(), D.desk_phone(1.8), buff=0.4), r"fewer wires with every digit"),
+                B.Panel(B.city(), r"the size of the city doesn't matter"),
+                B.Panel(B.row(B.say_(r'w', '#5AC8FA', 120), B.arrow(), B.say_(r'wh', '#5AC8FA', 120), B.arrow(), B.say_(r'wha', '#5AC8FA', 120), B.arrow(), B.pic('whale', 1.8), buff=0.4), r"the same with letters?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Tries and succinct structures", r"Can the key's letters be the path?", lit=(1960,), extra=((1960, r"Fredkin: \ trie memory"), (1989, r"Jacobson: \ succinct trees")), part=PART, said="Chapter twelve. Tries, and succinct structures.")
@@ -145,20 +164,18 @@ class Tries(WatchScene):
                   r"succinct theory uses a different growing directory", font_size=18, color=GREY_B),
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "Succinct tree theory stores topology in about two bits per node, plus a lower-order "
-            "navigation index. <bookmark mark='a'/> Here is a concrete six-node tree. In breadth-first "
-            "order, write one for each child, then zero. Its eleven bits are exactly two n minus one. "
-            "<bookmark mark='b'/> Node IDs and bit positions are different. Rank counts ones before a bit"
-            " position; select gives the position of a numbered occurrence. Every index here starts at "
-            "zero. <bookmark mark='c'/> Node one's block starts at bit three. Two ones precede it, so its"
-            " first child has node ID three. The rank of zeroes before the one for node five gives its "
-            "parent, node three. <bookmark mark='d'/> Our code implements rank with counts every five "
-            "hundred and twelve bits, finer counts every sixty-four, and a bounded population count. It "
-            "does not implement select. <bookmark mark='e'/> All sixty-five thousand five hundred and "
-            "thirty-seven rank positions pass an independent prefix-sum check, including zero and the "
-            "full length. <bookmark mark='f'/> The displayed overhead is a logical packed-bit estimate, "
-            "excluding Python objects. This fixed directory is not Jacobson's lower-order construction. "
-            "Compressed indexes later exploit entropy or repetition; they need not shrink every input."
+            
+            "Can you store the shape of a tree in about two bits per node? <bookmark mark='a'/> Take this tree of "
+            "six nodes. Go through them level by level, and write a one for each child, then a zero. That makes "
+            "eleven bits, and the whole shape is in them. <bookmark mark='b'/> To walk around, you need two "
+            "questions. Rank: how many ones come before this place? Select: where is the third one, or the fifth? "
+            "<bookmark mark='c'/> Node one's block starts at bit three. Two ones come before it, so its first "
+            "child is node three. Going up to the parent works the same way, backwards. <bookmark mark='d'/> We "
+            "built the first question, rank, by keeping a running count every five hundred and twelve bits, and "
+            "finer ones every sixty-four. <bookmark mark='e'/> It gave the right answer at all sixty-five "
+            "thousand five hundred and thirty-seven places. <bookmark mark='f'/> The counts take some extra room. "
+            "In theory even that can be made to vanish next to the tree itself, with a cleverer directory than "
+            "ours."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tree), FadeIn(tree_note))
             vo.wait_until("a"); self.play(FadeIn(groups), FadeIn(encoding))

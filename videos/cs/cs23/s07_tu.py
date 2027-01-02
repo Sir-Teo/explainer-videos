@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -11,9 +12,26 @@ from videos.cs.cs23.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Unimodular(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bipartite()
         self.triangle()
         self.flows()
+
+    def way_in(self):
+        with self.voiceover(
+            "A computer is pairing people up for a dance. Its best plan: you dance with half of one partner, and "
+            "half of another. <bookmark mark='a'/> That's no use to anybody. <bookmark mark='b'/> But if the "
+            "pairs always come from two separate groups, the best plan can always be made of whole people, and "
+            "you don't even have to ask for it. <bookmark mark='c'/> With three friends who all know each other, "
+            "the halves come back. Why?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.0), B.say_(r'$\frac12$', '#FFD166', 120), D.person(2.0), B.say_(r'$\frac12$', '#FFD166', 120), D.person(2.0), buff=0.45), r"half a partner, twice"),
+                B.Panel(picture("!p1 + !p1"), r"no use to anybody"),
+                B.Panel(pix.graph({'a':(-1.6,1.1),'b':(-1.6,0),'c':(-1.6,-1.1),'x':(1.6,1.1),'y':(1.6,0),'z':(1.6,-1.1)},['ay','bx','cz','ax','by','bz'],hot=('ay','bx','cz')), r"two groups: whole pairs"),
+                B.Panel(B.row(pix.graph({'a':(0,1.2),'b':(-1.4,-1),'c':(1.4,-1)},['ab','bc','ca'],hot=('ab','bc','ca')), B.say_('?', '#FFD166', 130), buff=0.8), r"three friends: halves again"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"When the vertices are integers", r"When is an integer program secretly easy?", lit=(1956,), extra=((1956, r"Hoffman--Kruskal"),), part=PART, said="Chapter six. When the vertices are integers.")
@@ -48,17 +66,16 @@ class Unimodular(WatchScene):
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             (
-            "Some integer models have integral linear relaxations. <bookmark mark='a'/> Give each edge of a "
-            'bipartite graph a variable between zero and one, with incident values summing to at most one at '
-            "each vertex. <bookmark mark='b'/> Its unsigned vertex-edge incidence matrix has two ones per "
-            "column. <bookmark mark='c'/> Bipartiteness makes this matrix totally unimodular: every square minor "
-            'is zero or plus or minus one. We independently check all nine hundred twenty-three nonempty square '
-            "minors in the drawing. A partial minor search would be inconclusive. <bookmark mark='d'/> With "
-            'integer right-hand sides and integer variable bounds, the augmented constraint matrix stays totally '
-            "unimodular. Every nonsingular vertex basis has determinant plus or minus one, so Cramer's rule "
-            "gives integer coordinates. <bookmark mark='e'/> Thus an optimal vertex solves the matching problem. "
-            'All one hundred seeded weighted bipartite LPs have exact primal-dual certificates and agree with '
-            'independent integer matching optima.'
+            
+            "Back to the dance. <bookmark mark='a'/> Draw a line for every pair that could dance. Each line gets "
+            "a number between zero and one, and at every person they may add up to one at most. <bookmark "
+            "mark='b'/> Write it as a table, with one column for each line. There's a one for each of its two "
+            "people. <bookmark mark='c'/> If the people come in two separate groups, this table has a rare "
+            "property. Take any square piece of it, work out its determinant, and you get zero, one or minus one. "
+            "We checked all nine hundred and twenty-three pieces of this one. <bookmark mark='d'/> Why does that "
+            "help? To find a corner, you have to divide by such a number. Dividing by one leaves whole numbers "
+            "whole. <bookmark mark='e'/> So the best corner is always a real pairing. We tried a hundred random "
+            "dances, and a second program found the same answers."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(nodes), Create(lines))
@@ -104,15 +121,15 @@ class Unimodular(WatchScene):
             notes.width = 7.6
             notes.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "Outside bipartite graphs it fails, and the smallest failure is a triangle. <bookmark mark='a'/> Its "
-            "incidence matrix has determinant two. <bookmark mark='b'/> The linear program happily puts one half on "
-            "each edge, for a total of one and a half, though any matching in a triangle has just one edge. "
-            "<bookmark mark='c'/> On a hundred random weighted graphs that were not bipartite, a quarter of the "
-            "optimal vertices were fractional. <bookmark mark='d'/> Jack Edmonds repaired it in 1965: add a constraint "
-            "for every odd set of vertices, saying it contains at most half as many edges, rounded down, and the "
-            "polytope is integral again. <bookmark mark='e'/> There are exponentially many such constraints, but a "
-            "violated one can be found quickly, so by chapter five's theorem the program is still solvable in "
-            "polynomial time."
+            
+            "And the three friends? <bookmark mark='a'/> For a triangle, that number is two. <bookmark mark='b'/> "
+            "So you divide by two, and the halves are back. One half on each line adds up to one and a half, but "
+            "three people can only make one pair. <bookmark mark='c'/> We tried a hundred random graphs that "
+            "don't split into two groups. In a quarter of them, the best corner had halves in it. <bookmark "
+            "mark='d'/> In 1965 Jack Edmonds mended it. For every odd group of people, add a limit: the pairs "
+            "inside it are at most half the group, rounded down. Then every corner is whole again. <bookmark "
+            "mark='e'/> That's a monstrous number of limits. But a broken one is quick to find, and we've just "
+            "seen that this is enough."
         ) as vo:
             self.play(FadeIn(head), FadeIn(nodes), Create(lines))
             vo.wait_until("a")
@@ -132,16 +149,15 @@ class Unimodular(WatchScene):
             return pix.graph(at, e, directed=True, lit=("s", "t"), hot=("sa", "ac", "ct", "sb", "bd", "dt") if flow else ("ac", "ad", "bd") if cut else (), hue=YES if flow else NO)
         with self.voiceover(
             (
-            "Integrality explains familiar combinatorial optimization results. <bookmark mark='a'/> A directed "
-            "graph's node-arc incidence matrix is totally unimodular; adding integer capacity bounds preserves "
-            "the flow integrality argument. <bookmark mark='b'/> LP duality then yields the max-flow min-cut "
-            "relationship. <bookmark mark='c'/> Integral capacities admit an integral maximum flow, although "
-            "fractional optimal flows may also exist as combinations of optimal vertices. <bookmark mark='d'/> "
-            'Consecutive-ones interval matrices and network matrices provide other useful totally unimodular '
-            "families. <bookmark mark='e'/> Seymour's decomposition of regular matroids, using graphic, "
-            'cographic and the exceptional R-ten building block with specified sums, underlies polynomial '
-            'recognition. Our brute-force minor enumeration is an exact small-matrix teaching check, not that '
-            'recognition algorithm.'
+            
+            "The same luck turns up elsewhere. <bookmark mark='a'/> Take a network of pipes. Its table has the "
+            "property too, and it keeps it when you add limits on the pipes. <bookmark mark='b'/> Maximum flow "
+            "and minimum cut, from Part 18, are each other's duals. That's why the two numbers are equal. "
+            "<bookmark mark='c'/> And if every pipe has a whole-number limit, there's a best flow in whole "
+            "numbers. There may be others with fractions. <bookmark mark='d'/> Shifts that run from one hour to "
+            "another, without a break, have the property as well. <bookmark mark='e'/> How can you tell whether a "
+            "table has it? We tried every piece, and that only works for small ones. Paul Seymour showed how to "
+            "take large ones apart into a few simple building blocks, and that led to a fast test."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [

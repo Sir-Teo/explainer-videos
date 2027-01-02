@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs29.common import (BG, DATA, HEAD, NO, PART, YES, code, flow_box, load, mono)
 
@@ -7,9 +10,26 @@ from videos.cs.cs29.common import (BG, DATA, HEAD, NO, PART, YES, code, flow_box
 class Prg(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.definition()
         self.lfsr()
         self.chacha()
+
+    def way_in(self):
+        with self.voiceover(
+            "A teacher asks half the class to toss a coin two hundred times and write down what comes up. The "
+            "other half just make it up. Then the teacher walks round, and nearly always knows who cheated. "
+            "<bookmark mark='a'/> Real coins give you six or seven heads in a row now and then. Nobody dares to "
+            "invent that. <bookmark mark='b'/> So looking random is hard, even for people who are trying. "
+            "<bookmark mark='c'/> How could a machine that never tosses a coin fool every test there is?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("coin > clipboard"), r"two hundred tosses"),
+                B.Panel(pix.cells(tuple("THHHHHHT"),color="#FFD166",lit=(1,2,3,4,5,6),side=1.05,size=56), r"real coins do this"),
+                B.Panel(picture("mask + coin"), r"faking it is hard"),
+                B.Panel(picture("robot_head > dice > ?"), r"can a machine fool everyone?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Pseudorandom generators", r"Can a short key look like a long one?", lit=(1982, 1984, 2008), extra=((1982, r"Yao: \ the next-bit test"),
@@ -41,16 +61,15 @@ class Prg(WatchScene):
                   r"\textbf{any} one-way function", font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Shannon needs a key as long as the message. A pseudorandom generator makes a short key look long. "
-            "<bookmark mark='a'/> It is an efficient function G that stretches a random seed of n bits into more "
-            "bits. <bookmark mark='b'/> The requirement: no efficient test, given a string, can tell whether it came "
-            "from G with a random seed, or was truly random, with more than negligible advantage. <bookmark "
-            "mark='c'/> Then XOR the message with G of the key. If an attacker could learn anything about the message "
-            "from this ciphertext, we could turn that attacker into a test that tells G's output from random. So the "
-            "cipher is as secure as the generator. <bookmark mark='d'/> Andrew Yao showed in 1982 that passing every "
-            "test is the same as one simple property: nobody can predict the next bit from the bits before it. "
-            "<bookmark mark='e'/> And by 1999, pseudorandom generators had been built from any one-way function at "
-            "all: any function easy to compute and hard to invert."
+            
+            "We want a short key that behaves like a long one. <bookmark mark='a'/> So take a machine, G, that "
+            "stretches a few random bits into many. <bookmark mark='b'/> What we ask is this: show somebody its "
+            "output, or show them real coin tosses, and no fast test can tell which is which. <bookmark "
+            "mark='c'/> Then mix the message with G's output. If you could learn anything from the result, you'd "
+            "have a test that tells G from real coins. So the cipher is as safe as the machine. <bookmark "
+            "mark='d'/> In 1982 Andrew Yao found that passing every test comes down to one thing: nobody can "
+            "guess the next bit. <bookmark mark='e'/> And by 1999 it was known how to build such a machine from "
+            "anything that's easy to do and hard to undo."
         ) as vo:
             self.play(FadeIn(head), FadeIn(seed), FadeIn(sl))
             vo.wait_until("a")
@@ -97,16 +116,15 @@ class Prg(WatchScene):
                   color=NO),
         ).arrange(DOWN, buff=0.17).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Passing statistical tests is not enough; the definition says every efficient test. <bookmark "
-            "mark='a'/> Here is the linear feedback shift register of Part 5: seventeen bits, with a feedback "
-            "polynomial chosen so its period is the maximum, a hundred and thirty-one thousand bits. Its output is "
-            "balanced and looks random. <bookmark mark='b'/> But every bit is a fixed XOR of earlier bits. Part 28's "
-            "Berlekamp-Massey algorithm, run over the two-element field, finds the shortest register that produces "
-            "any sequence, from twice its length. <bookmark mark='c'/> Given these thirty-four bits, it returns the "
-            "feedback polynomial, and from there every later bit: all two thousand predicted, no errors. As a "
-            "keystream, this is useless. <bookmark mark='d'/> Real designs add nonlinearity. GSM phones combined "
-            "three registers with irregular clocking, and that was broken too, eventually in real time with "
-            "precomputed tables."
+            
+            "Passing a few tests isn't enough. <bookmark mark='a'/> This little machine has only seventeen bits "
+            "of memory. Yet it runs for a hundred and thirty-one thousand bits before repeating, and it has as "
+            "many ones as zeros. It looks random. <bookmark mark='b'/> But each new bit is a fixed mix of old "
+            "ones. There's a method, Berlekamp-Massey, that finds the smallest machine of this kind behind any "
+            "stream. It needs twice the size of the memory. <bookmark mark='c'/> So give it thirty-four bits. It "
+            "works out the wiring, and predicts the next two thousand without a mistake. As a cipher, it's "
+            "useless. <bookmark mark='d'/> Early mobile phones joined three of these together and made them "
+            "stumble. That was broken too, and in the end you could do it during the call."
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c) for c in cells], lag_ratio=0.02), FadeIn(lines[0]),
                       run_time=2.0)
@@ -158,17 +176,17 @@ class Prg(WatchScene):
             label(r"TLS 1.3, \ WireGuard, \ SSH, \ and Linux's random-number generator", font_size=20, color=DATA),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.16).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "What is used in practice? Daniel Bernstein's ChaCha20, from 2008. <bookmark mark='a'/> Its state is a "
-            "four by four grid of thirty-two-bit words: four constants, eight words of key, a block counter, and a "
-            "nonce, a number used once per message. <bookmark mark='b'/> The whole cipher is one small function, "
-            "the quarter-round, using only three operations: add, rotate, XOR. <bookmark mark='c'/> Twenty rounds "
-            "apply it to each column, then to each diagonal, so that every word soon depends on every other. "
-            "<bookmark mark='d'/> Add the starting grid back in, and you have sixty-four bytes of keystream; "
-            "increment the counter for the next sixty-four. <bookmark mark='e'/> Our implementation matches the "
-            "standard's test vectors. It manages about seven hundred kilobytes a second in Python; vectorised C runs "
-            "at gigabytes per second. With no lookup tables and no branches that depend on secrets, it leaks "
-            "nothing through timing. <bookmark mark='f'/> It encrypts TLS 1.3, WireGuard and SSH connections, and "
-            "generates Linux's random numbers."
+            
+            "So what do we really use? One answer is ChaCha20, by Daniel Bernstein, from 2008. <bookmark "
+            "mark='a'/> Start with a four by four grid of numbers: four fixed ones, eight from the key, a "
+            "counter, and a number you use only once per message. <bookmark mark='b'/> It has only three moves: "
+            "add, rotate, and exclusive-or. <bookmark mark='c'/> Apply them to the columns, then the diagonals, "
+            "for twenty rounds. Soon every number depends on all the others. <bookmark mark='d'/> Add the "
+            "starting grid back in, and you have sixty-four bytes to hide your message with. Move the counter on, "
+            "and you get sixty-four more. <bookmark mark='e'/> Ours gives the standard's answers, at about seven "
+            "hundred kilobytes a second in Python. Good C code is thousands of times faster. And it looks nothing "
+            "up in tables, so its timing gives nothing away. <bookmark mark='f'/> It's in web connections, in "
+            "WireGuard and SSH, and it makes the random numbers in Linux."
         ) as vo:
             self.play(FadeIn(head), FadeIn(grid))
             vo.wait_until("b")

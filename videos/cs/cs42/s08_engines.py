@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, module_box,
                                    mono)
@@ -17,11 +20,27 @@ def _shape_name(s: str) -> str:
 class Engines(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tiers()
         self.shapes()
         self.caches()
         self.deopt()
         self.gc()
+
+    def way_in(self):
+        with self.voiceover(
+            "In this street, every letterbox is on the left of the door. The postman doesn't look. He just "
+            "reaches out. <bookmark mark='a'/> Then one house has it on the right. He looks, remembers, and is "
+            "almost as quick. <bookmark mark='b'/> But where every house is different, he has to search each "
+            "door. <bookmark mark='c'/> Your code has streets like that too, and the browser is the postman."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.door(1.9) for _ in range(4)], B.pic('envelope', 1.5), buff=0.6), r"always on the left: no need to look"),
+                B.Panel(B.row(B.door(2.0), B.door(2.0), B.named(B.door(2.0), r'on the right!', '#FFD166', 46), buff=0.8), r"one odd house: remember it"),
+                B.Panel(B.row(B.door(2.0), D.house(1.9), D.shop(1.9), D.hotel(1.3), buff=0.5), r"all different: search every time"),
+                B.Panel(picture("code_page > ?"), r"what sort of street is your code?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"JavaScript engines", r"How does a dynamic language run fast?", lit=(2008, 2017), extra=((2008, r"V8 ships in Chrome"),
@@ -265,14 +284,14 @@ class Engines(WatchScene):
                             label(r"too big for a small integer", font_size=17, color=KERN)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.1).next_to(evl, RIGHT, buff=1.0).align_to(evl, UP)
         with self.voiceover(
-            "The optimizer also bets on types. <bookmark mark='a'/> add is called three times with small "
-            "integers, so it is compiled as one machine addition, guarded by checks that both arguments "
-            "really are small integers. <bookmark mark='b'/> Call five passes a string. The guard fails, "
-            "and the engine deoptimizes, rebuilding the interpreter's frame and carrying on there. "
-            "<bookmark mark='c'/> At call eight, add is compiled again, for integers or strings. "
-            "<bookmark mark='d'/> Call nine overflows a small integer: another deoptimization, and at "
-            "call twelve a version wide enough for all three. Feedback only widens, so a function "
-            "settles."
+            
+            "The optimizer also places bets. <bookmark mark='a'/> Call add three times with small integers, and "
+            "it's compiled to a single machine addition, with a guard that checks that both really are small "
+            "integers. <bookmark mark='b'/> Call five passes a string. The guard fails, and the engine "
+            "deoptimizes: it goes back to the interpreter and carries on there. <bookmark mark='c'/> At call "
+            "eight, add is compiled again, for integers or strings. <bookmark mark='d'/> Call nine is too big for "
+            "a small integer, so it's back to the interpreter, and at call twelve there's a version for all "
+            "three. The bets only get wider, so in the end a function settles down."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code), FadeIn(legend), FadeIn(kinds_note), FadeIn(callname))
             seq = {"a": (0, 4), "b": (4, 5), "c": (5, 8), "d": (8, 12)}
@@ -323,13 +342,13 @@ class Engines(WatchScene):
                           r"leaving short pauses on the main thread", 12.4, font_size=19, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "And all those objects need collecting, with Part 15's collectors. <bookmark mark='a'/> New "
-            "objects fill one half of a small young generation. <bookmark mark='b'/> Most die young: a "
-            "scavenge copies the few survivors to the other half, so its cost is the living, not the "
-            "garbage. <bookmark mark='c'/> Objects that survive twice move to the old generation. "
-            "<bookmark mark='d'/> That is collected rarely, by mark and compact, with the marking done "
-            "concurrently on helper threads, so JavaScript sees only short pauses, often scheduled in "
-            "idle time between frames."
+            
+            "All those objects have to be cleared away, by Part 15's collectors. <bookmark mark='a'/> New ones "
+            "fill half of a small space, the young generation. <bookmark mark='b'/> Most die young. So a scavenge "
+            "copies the few that are still in use to the other half, and the cost depends on the living, not on "
+            "the rubbish. <bookmark mark='c'/> An object that survives twice moves to the old generation. "
+            "<bookmark mark='d'/> That's collected rarely, by mark and compact. Helper threads do the marking, so "
+            "JavaScript only sees short pauses, often in the idle time between frames."
         ) as vo:
             self.play(FadeIn(head), FadeIn(heap), FadeIn(ill))
             vo.wait_until("a")

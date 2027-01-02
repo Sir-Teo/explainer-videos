@@ -3,6 +3,7 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -11,9 +12,25 @@ from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Knapsack(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.table()
         self.greedy()
         self.pseudo()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your bag may weigh ten kilos, and not a gram more. <bookmark mark='a'/> You pack whatever is most "
+            "useful for its weight, until nothing else fits. Half a kilo is left over. <bookmark mark='b'/> Swap "
+            "the boots for two smaller things, and you'd be better off. <bookmark mark='c'/> With only twenty "
+            "things to choose from, there are a million ways to pack. Must you try them all?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("handbag > scales"), r"ten kilos, and no more"),
+                B.Panel(picture("sneaker + umbrella + headphones"), r"the best for its weight first"),
+                B.Panel(picture("!sneaker > tshirt + headphones"), r"one swap would be better"),
+                B.Panel(B.row(B.say_(r'20', '#5AC8FA', 120), B.arrow(), B.say_(r'1{,}048{,}576', '#FF7A7A', 120), buff=0.7), r"ways to pack twenty things"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Knapsack, \ and pseudo-polynomial time", r"When is $O(nW)$ not polynomial?", lit=(1957,), extra=((1957, r"Dantzig"), (1975, r"Ibarra and Kim")), part=PART, said="Chapter eleven. Knapsack, and pseudo-polynomial time.")
@@ -110,15 +127,14 @@ class Knapsack(WatchScene):
                   r"in polynomial time \ (Ibarra and Kim, \ 1975)", font_size=20, color=LAM),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "The dense table is polynomial in the numeric capacity W. <bookmark mark='a'/> These twenty-item "
-            'instances multiply every weight and the capacity by the same scale, leaving the feasible subsets '
-            'unchanged. An independent sparse-frontier calculation verifies their common optimum. <bookmark '
-            "mark='b'/> We allocate n plus one rows of W plus one cells and update n times W plus one entries. "
-            'Multiplying a number by ten adds about log-base-two ten bits to that number, while this table grows '
-            "roughly tenfold. <bookmark mark='c'/> That is pseudo-polynomial: polynomial in a numeric magnitude, not "
-            "its binary encoding length. <bookmark mark='d'/> The general exact optimization problem is NP-hard. A "
-            'fully polynomial approximation scheme instead returns a near-optimum in time polynomial in the input '
-            'size and the reciprocal accuracy parameter, under the usual positive-data assumptions.'
+            
+            "Is that table fast? It depends on the numbers in it. <bookmark mark='a'/> These cases are all the "
+            "same problem, with every weight multiplied by the same factor. The best choice never changes. "
+            "<bookmark mark='b'/> But the table has one column for every unit of capacity. Write one more zero at "
+            "the end of the weights, and it's ten times as large. <bookmark mark='c'/> So the work follows the "
+            "size of the number, and not how long it takes to write down. The name for that is pseudo-polynomial. "
+            "<bookmark mark='d'/> For big numbers, nobody knows a method that's always fast: the exact problem is "
+            "NP-hard. But you can get as close to the best as you like, and quickly."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, p in zip("abcd", pts):

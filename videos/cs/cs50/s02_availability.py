@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.gates import lamp, light, switch
 from videos.cs.cs50.common import DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load
@@ -62,11 +64,27 @@ def parallel_bank(n, xl, xr, y, gap=0.8, length=0.8):
 class Availability(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.nines()
         self.laws()
         self.path()
         self.repair()
         self.common()
+
+    def way_in(self):
+        with self.voiceover(
+            "It takes four trains to reach your grandmother, each on time nine times in ten. <bookmark mark='a'/> "
+            "But all four go right only about two times in three. <bookmark mark='b'/> You set two alarm clocks. "
+            "Each fails one morning in ten, and both together, one in a hundred. <bookmark mark='c'/> A chain "
+            "gets weaker with every link, and a pair gets stronger. What about a website with fifty parts?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("locomotive*4"), r"each on time 9 times in 10"),
+                B.Panel(B.donut(0.656, '#FFD166', says=r'66\%'), r"all four: two times in three"),
+                B.Panel(picture("clock + clock"), r"both fail: 1 in 100"),
+                B.Panel(picture("server_rack*9 > ?"), r"and a website's parts?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Availability arithmetic", r"How do the parts' nines make the whole's?", lit=(1938, 1956), extra=((1938, r"Shannon: \ switching circuits"),

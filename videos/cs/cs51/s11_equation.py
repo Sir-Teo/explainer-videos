@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import (BG, DATA, EYE, HEAD, KERN, LAM, NO, PART, X1, Y0, Y1, YES, P,
                                    box2d, end_of, image, load, path_mob, random_path, to_display,
@@ -12,10 +14,26 @@ from videos.cs.cs51.common import (BG, DATA, EYE, HEAD, KERN, LAM, NO, PART, X1,
 class Equation(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.balance()
         self.operator()
         self.paths()
         self.bounces()
+
+    def way_in(self):
+        with self.voiceover(
+            "Put a red toy beside a white wall, in the sunshine. The wall turns faintly pink. <bookmark "
+            "mark='a'/> The toy is lighting it. <bookmark mark='b'/> But the wall lights the toy as well, and the "
+            "toy the wall again, and so on without end. <bookmark mark='c'/> To know how bright the wall is, you "
+            "need the toy. To know the toy, you need the wall. Where do you start?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(Circle(radius=1.1, color='#FF5A5A', fill_opacity=1), Rectangle(width=2.2, height=3.0, color='#FFE3E3', fill_opacity=1), buff=0.5), r"the white wall turns pink"),
+                B.Panel(B.row(Circle(radius=0.9, color='#FF5A5A', fill_opacity=1), B.arrow(), Rectangle(width=2.0, height=2.6, color='#FFD9D9', fill_opacity=1), buff=0.5), r"the toy lights the wall"),
+                B.Panel(B.row(Circle(radius=0.9, color='#FF5A5A', fill_opacity=1), B.pic('swap', 1.8), Rectangle(width=2.0, height=2.6, color='#FFD9D9', fill_opacity=1), buff=0.5), r"and the wall lights the toy"),
+                B.Panel(picture("repeat > ?"), r"where do you start?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"The rendering equation", r"Where does all the light in a picture come from?", lit=(1984, 1986), extra=((1984, r"Goral et al.: \ radiosity, \ the Cornell box"),

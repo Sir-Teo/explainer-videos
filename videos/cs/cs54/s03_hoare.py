@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import re
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono
 
@@ -24,12 +26,28 @@ def listing_lines(rows) -> list[str]:
 class Hoare(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.triple()
         self.assign()
         self.sequence()
         self.consequence()
         self.conditional()
         self.loop()
+
+    def way_in(self):
+        with self.voiceover(
+            "Think of a number. Double it. Add ten. Halve it. Now take away the number you first thought of. "
+            "<bookmark mark='a'/> You have five. <bookmark mark='b'/> I don't know your number, and I didn't need "
+            "to. It cancelled itself out on the way. <bookmark mark='c'/> I never tested that. A line of school "
+            "algebra shows it for every number there is. Can we do that to a program?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.note_(r'?', '#FFD166', 120), B.say_(r'$\times 2$', '#5AC8FA', 90), B.say_(r'$+\,10$', '#4CD98A', 90), B.say_(r'$\div\,2$', '#FF7A7A', 90), buff=0.8), r"think of a number"),
+                B.Panel(B.row(B.note_(r'5', '#FFD166', 200)), r"you have five"),
+                B.Panel(picture("brain > ?"), r"I never knew your number"),
+                B.Panel(B.row(B.say_(r'$\frac{2n + 10}{2} - n = 5$', '#4CD98A', 130)), r"true for every number"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Floyd--Hoare logic", r"Can we calculate with programs as we do with numbers?", lit=(1967, 1969, 1978), extra=((1967, r"Floyd: \ Assigning Meanings to Programs"),

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -7,8 +10,24 @@ from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class RabinKarp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rolling()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're looking for five books that stand side by side, somewhere on a very long shelf. You know what "
+            "they weigh together. <bookmark mark='a'/> So weigh the first five. Not right? <bookmark mark='b'/> "
+            "Move one along: take off the book on the left, and add the one on the right. <bookmark mark='c'/> "
+            "Only when the weight is right do you need to read the titles."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bookshelf + ?"), r"five books, side by side"),
+                B.Panel(B.row(D.bookshelf(2.4), B.arrow(), picture('scales').scale_to_fit_height(2.2), buff=0.7), r"weigh five at a time"),
+                B.Panel(B.row(D.book(1.8), B.arrow(), picture('scales').scale_to_fit_height(2.2), B.arrow(), D.book(1.8), buff=0.5), r"one on, one off"),
+                B.Panel(picture("scales > eye"), r"right weight? Then read the titles"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Rolling hashes", r"Can one number stand for a whole window?", lit=(1987,), extra=((1987, r"Karp--Rabin"),), part=PART, said="Chapter two. Rolling hashes.")
@@ -44,7 +63,15 @@ class RabinKarp(WatchScene):
         pt = label(rf"looking for $31415$: \ $31415 \bmod {p} = {31415 % p}$ \ (base $b = 10$, \ $m = {m}$)",
                    font_size=19, color=GREY_A).next_to(strip, UP, buff=0.2)
         with self.voiceover(
-            "Richard Karp and Michael Rabin, in 1987, used Part 20's fingerprints. <bookmark mark='a'/> Read each window of m characters as a number in base b, modulo a prime p, and compare it with the pattern's number. <bookmark mark='b'/> Sliding the window by one place doesn't need a fresh sum: <bookmark mark='c'/> subtract the character that leaves, multiply by the base, and add the one that arrives. <bookmark mark='d'/> That is a constant amount of work per position, and characters are compared only when the two numbers agree. <bookmark mark='e'/> For two fixed unequal byte windows, choose a prime larger than 255 and a base uniformly in its field. They give the same number only if a nonzero polynomial of degree m minus one vanishes at that base, which Schwartz–Zippel says happens with probability at most m minus one over p."
+            
+            "In 1987 Richard Karp and Michael Rabin did the same with text. <bookmark mark='a'/> Read a window of "
+            "letters as one large number, and keep only the remainder after dividing by a prime. Compare it with "
+            "the number for your word. <bookmark mark='b'/> When the window slides along, you don't have to start "
+            "again. <bookmark mark='c'/> Take away the letter that leaves, multiply by the base, and add the one "
+            "that arrives. <bookmark mark='d'/> That's the same small amount of work at every step. Only if the "
+            "numbers agree do you compare the letters. <bookmark mark='e'/> Two different windows can share a "
+            "number by accident. But if you pick the base at random, that has a chance of at most the length of "
+            "the word, over the prime."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

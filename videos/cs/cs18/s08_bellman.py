@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, grid_table,
                                    load, mono, words)
@@ -10,9 +12,25 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Bellman(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.broken()
         self.rounds()
         self.arbitrage()
+
+    def way_in(self):
+        with self.voiceover(
+            "The taxi costs more than the bus, so you take the bus. Then you hear that the taxi driver hands "
+            "every passenger a voucher worth more than the ride. <bookmark mark='a'/> The way that looked worst "
+            "was the best all along. <bookmark mark='b'/> You decided too early. <bookmark mark='c'/> And if a "
+            "round trip ever paid you more than it cost, you'd never stop riding."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("taxi vs bus"), r"the bus is cheaper"),
+                B.Panel(picture("taxi > gift"), r"but this ride pays you"),
+                B.Panel(picture("stop_sign > clock"), r"you decided too early"),
+                B.Panel(picture("repeat + coins_up"), r"round and round, richer each time"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Negative edges", r"What if a road pays you to take it?", lit=(1958,), extra=((1956, r"Ford"), (1958, r"Bellman")), part=PART, said="Chapter seven. Negative edges.")
@@ -93,16 +111,16 @@ class Bellman(WatchScene):
                     *[MathTex(rf"{u} \to {v}: \ {w}", font_size=26) for u, v, w in order]).arrange(
             DOWN, aligned_edge=LEFT, buff=0.1).next_to(tab, RIGHT, buff=0.7)
         with self.voiceover(
-            "Bellman-Ford permits negative edges. <bookmark mark='a'/> Repeatedly relax every directed "
-            "edge. <bookmark mark='b'/> After round k, distances are at least as good as every source "
-            "path using at most k edges. With in-place updates, a round may propagate farther; the table "
-            "shows this distinction. <bookmark mark='c'/> If no reachable negative cycle exists, a "
-            "shortest path can be simple and uses at most V minus one edges. That many rounds suffice, "
-            "giving order V times E. <bookmark mark='d'/> An improvement in one more round detects a "
-            "negative cycle reachable from the source. Only vertices downstream of such a cycle have "
-            "distances unbounded below; unrelated finite distances need not disappear. <bookmark "
-            "mark='e'/> Distributed distance-vector routing uses related relaxations, with separate "
-            "convergence and failure-handling issues."
+            
+            "If you can't trust an early decision, don't make one. That's the Bellman-Ford method. <bookmark "
+            "mark='a'/> In every round, go through all the roads, and see whether any of them gives a shorter "
+            "way. <bookmark mark='b'/> After k rounds, you've done at least as well as every route of up to k "
+            "roads. The table shows some answers arriving even sooner. <bookmark mark='c'/> A shortest route "
+            "never needs to visit a place twice, so it has at most V minus one roads. That many rounds are "
+            "enough, and the cost is V times E. <bookmark mark='d'/> And if yet another round still finds an "
+            "improvement? Then there's a loop that pays you every time round. Anything beyond it has no shortest "
+            "distance at all. <bookmark mark='e'/> Some of the internet's routers work in this spirit, each "
+            "asking its neighbours."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ex), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule), FadeIn(VGroup(*tab.cells[1])))
             vo.wait_until("a")
@@ -148,14 +166,14 @@ class Bellman(WatchScene):
         ).arrange(DOWN, buff=0.18).next_to(cap, DOWN, buff=0.3)
         hot = [(cur.index(a_) + 1, cur.index(b_) + 1) for a_, b_ in zip(cyc, cyc[1:] + cyc[:1])]
         with self.voiceover(
-            "A rate product gives a negative-cycle example. <bookmark mark='a'/> These four-currency "
-            "rates are invented illustrations, not market observations. Multiplying rates around a loop "
-            "gives the gross conversion factor, before fees, spreads and execution constraints. <bookmark"
-            " mark='b'/> Weight each edge by minus the logarithm of its rate. A product greater than one "
-            "becomes a negative cycle because logarithms turn products into sums. <bookmark mark='c'/> "
-            "The checked example finds yen to pounds to euros and back to yen. <bookmark mark='d'/> Its "
-            "gross gain is about half a percent. The implementation uses floating arithmetic and a small "
-            "relaxation tolerance, so a nearly zero cycle needs numerical care. <bookmark mark='e'/>"
+            
+            "Where would you meet a loop that pays? Try changing money. <bookmark mark='a'/> These rates are "
+            "invented. Change your money round a loop, multiply the rates, and you see what one unit has become. "
+            "<bookmark mark='b'/> Our method adds, and doesn't multiply. So give each exchange the length minus "
+            "the log of its rate. Now a loop that makes money is a loop with a negative length. <bookmark "
+            "mark='c'/> The method finds one: yen to pounds, pounds to euros, and back to yen. <bookmark "
+            "mark='d'/> Each trip round gains about half a percent, before fees. <bookmark mark='e'/> In real "
+            "markets, traders race to find such gaps, and they don't last."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(cap))
             vo.wait_until("a")

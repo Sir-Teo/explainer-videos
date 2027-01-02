@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
@@ -10,10 +12,26 @@ from videos.cs.cs44.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 class Perception(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.thresholds()
         self.latency()
         self.weber()
         self.popout()
+
+    def way_in(self):
+        with self.voiceover(
+            "Slip a banana into somebody's empty bag, and they'll notice at once. Slip it into a full sack, and "
+            "they won't. <bookmark mark='a'/> On a bad phone line your own voice comes back a moment late, and "
+            "you can hardly speak. <bookmark mark='b'/> In a grey crowd, you see your friend's red coat before "
+            "you've started looking. <bookmark mark='c'/> Nobody chooses these things. They're built into us."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("banana > handbag or sack"), r"one banana more: who'd notice?"),
+                B.Panel(picture("phone > speaker"), r"your own voice, a moment late"),
+                B.Panel(B.people(18, '#FF5A5A', 2.6, 6, [10]), r"the red coat finds you"),
+                B.Panel(picture("eye + ruler"), r"limits we're all born with"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Perception and its thresholds", r"What do people notice, \ and how fast?", lit=(1860, 1968, 1980), extra=((1860, r"Fechner: \ psychophysics"),
@@ -105,14 +123,14 @@ class Perception(WatchScene):
                              font_size=19, color=YES).next_to(bl, DOWN, buff=0.25).align_to(frames, RIGHT)
         ptag = note(r"stages illustrative", font_size=16).next_to(frames, UP, buff=0.1).align_to(frames, RIGHT)
         with self.voiceover(
-            "Direct manipulation is stricter than a tenth of a second. <bookmark mark='a'/> When you drag something "
-            "under your finger, any delay shows as a gap between the finger and the thing. In 2012 Albert Ng and "
-            "colleagues at Microsoft Research built a touch screen with almost no delay, and found that people "
-            "dragging on it could notice latencies of only a few milliseconds. <bookmark mark='b'/> Every input "
-            "travels a pipeline: the sensor, the operating system, the application, rendering, compositing and the "
-            "display. Each stage that waits for the next frame can add a whole frame, sixteen point seven "
-            "milliseconds at sixty hertz, the frame budget of Part 42. Latencies add, so each stage must be "
-            "budgeted."
+            
+            "When you drag something, a tenth of a second is far too slow. <bookmark mark='a'/> Any delay shows "
+            "as a gap between your finger and the thing. In 2012 Albert Ng and colleagues at Microsoft Research "
+            "built a touch screen with almost no delay, and found that people could notice only a few "
+            "milliseconds. <bookmark mark='b'/> Every touch goes down a line: the sensor, the operating system, "
+            "the application, drawing, compositing and the display. Each stage that waits for the next frame can "
+            "add sixteen point seven milliseconds, Part 42's frame budget. The delays add up, so each stage needs "
+            "its own allowance."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(m) for m in (*r1, *r2)], FadeIn(l1), FadeIn(l2), FadeIn(tag))
             vo.wait_until("a")

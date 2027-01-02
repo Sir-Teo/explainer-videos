@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -20,9 +23,25 @@ def histogram(counts, width=5.4, height=2.4, color=DATA):
 class LasVegas(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.two_kinds()
         self.quicksort()
         self.amplify()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your keys are in one of ten drawers, and the taxi is coming. <bookmark mark='a'/> You can open "
+            "drawers until you find them. You'll have your keys, but who knows when. <bookmark mark='b'/> Or you "
+            "can look for one minute and then leave. You'll be on time, perhaps without your keys. <bookmark "
+            "mark='c'/> Either way you're gambling. Which gamble can you make safe?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house_key > taxi"), r"keys lost, taxi coming"),
+                B.Panel(B.row(picture('house_key').scale_to_fit_height(2.2), pix.tick(1.1), B.pic('clock', 2.5), B.say_('?', '#FFD166', 130), buff=0.5), r"sure to find them, but when?"),
+                B.Panel(B.row(B.pic('clock', 2.5), pix.tick(1.1), picture('house_key').scale_to_fit_height(2.2), B.say_('?', '#FFD166', 130), buff=0.5), r"on time, but with the keys?"),
+                B.Panel(picture("dice > shield_check"), r"which gamble can be made safe?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Las Vegas and Monte Carlo", r"What can a coin flip buy?", lit=(1949,), extra=((1949, r"the Monte Carlo method"),), part=PART, said='Chapter one. Las Vegas and Monte Carlo.')
@@ -48,12 +67,13 @@ class LasVegas(WatchScene):
                      color=HEAD).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             (
-            "An algorithm that flips coins can gamble in two ways. <bookmark mark='a'/> A Las Vegas algorithm is "
-            'always right, while its running time depends on the coins. Randomized quicksort, from Part 16, is one. '
-            "<bookmark mark='b'/> A Monte Carlo algorithm has a prescribed running-time bound and may return a wrong"
-            " answer. A proved error bound can often be reduced by independent repetition. <bookmark mark='c'/> In "
-            "these theorems the input is fixed arbitrarily. The probability is over the algorithm's own coins, not "
-            'over a distribution of convenient inputs.'
+            
+            "A program that flips coins can gamble in two ways. <bookmark mark='a'/> A Las Vegas algorithm is "
+            "always right, but you never know how long it will take. Quicksort with random choices is one. "
+            "<bookmark mark='b'/> A Monte Carlo algorithm always stops on time, but the answer may be wrong. If "
+            "you know how likely that is, you can often run it again and make the risk smaller. <bookmark "
+            "mark='c'/> And we never assume the input is a nice one. It can be the worst there is. The only luck "
+            "is in the program's own coins."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -159,14 +179,15 @@ class LasVegas(WatchScene):
         two.to_edge(RIGHT, buff=0.5)
         with self.voiceover(
             (
-            "Even a one-half false-acceptance bound can be useful. <bookmark mark='a'/> For Freivalds' test, "
-            'rejection certifies a wrong product; a fixed wrong product passes with probability at most one half. '
-            'Repeat with fresh independent coins, accepting only if every round passes. False acceptance is at most '
-            'two to the minus k. This is not a posterior probability that an accepted product is wrong. <bookmark '
-            "mark='b'/> Ten rounds give at most one in a thousand, and forty about one in a trillion. <bookmark "
-            "mark='c'/> With two-sided error and a fixed correctness probability p above one half, take the majority"
-            " of independent runs. Hoeffding's inequality gives an error bound exponential in minus k times the "
-            'square of the advantage p minus one half.'
+            
+            "A test that misses half the mistakes sounds useless. It isn't. <bookmark mark='a'/> The next chapter "
+            "has one that checks a product. If it says wrong, the product is wrong. But a wrong one slips through "
+            "up to half the time. So toss new coins and run it again, and believe the product only if it passes "
+            "every time. After k rounds, a wrong one gets through at most one time in two to the k. <bookmark "
+            "mark='b'/> Ten rounds make that one in a thousand. Forty make it one in a trillion. <bookmark "
+            "mark='c'/> Some tests can be wrong either way. If they're right more than half the time, run many "
+            "and take a vote. The risk of a wrong vote shrinks just as fast, but the closer to a half you start, "
+            "the more runs you need."
         )
         ) as vo:
             self.play(FadeIn(head))

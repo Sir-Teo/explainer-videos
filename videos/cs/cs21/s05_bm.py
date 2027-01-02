@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs21.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -21,10 +22,26 @@ def row(s, color, font=20):
 class BoyerMoore(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.skip()
         self.rules()
         self.good_suffix()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "You need eight empty parking spaces in a row. So drive along, and look at the eighth space first. "
+            "<bookmark mark='a'/> There's a car in it. <bookmark mark='b'/> Then the first eight won't do. Nor "
+            "will any other eight that include that space. <bookmark mark='c'/> One glance, and eight places are "
+            "ruled out. You never even looked at the other seven."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.cells(['']*8, side=1.0)), r"eight empty spaces in a row?"),
+                B.Panel(B.row(pix.cells(['']*7, side=0.9), D.car(1.5), buff=0.15), r"look at the eighth first"),
+                B.Panel(B.row(pix.cells(['']*7+['x'], lit=(7,), hue='#FF7A7A', side=0.85), pix.cells(['']*7, side=0.85), buff=0.06), r"nothing that includes it will do"),
+                B.Panel(B.row(B.pic('eye', 2.5), B.say_('1', '#FFD166', 130), B.arrow(), B.say_('8', '#4CD98A', 130), buff=0.6), r"one look, eight ruled out"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Boyer and Moore: \ skip ahead", r"Can a search read less than the whole text?", lit=(1977,), extra=((1977, r"Boyer--Moore"),), part=PART, said="Chapter four. Boyer and Moore: skip ahead.")
@@ -60,7 +77,12 @@ class BoyerMoore(WatchScene):
                   font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.7)
         with self.voiceover(
-            "In 1977 Robert Boyer and J Strother Moore turned the comparison around. <bookmark mark='a'/> Put the pattern under the text and compare its last character first. <bookmark mark='b'/> Here the text has a space where the pattern has g, and a space appears nowhere in Queequeg. So no alignment that covers that space can match, and the pattern can jump its whole length. <bookmark mark='c'/> When the character does occur in the pattern, use its rightmost copy before the pattern's final position, as in the Horspool shifts animated here. Watch how few characters of the text are ever looked at."
+            
+            "In 1977 Robert Boyer and J Strother Moore looked at it from the other end. <bookmark mark='a'/> Put "
+            "the word under the text, and compare its last letter first. <bookmark mark='b'/> Here the text has a "
+            "space there. Queequeg has no space in it anywhere. So no position that covers this space can work, "
+            "and the word jumps its whole length. <bookmark mark='c'/> If the letter does occur in the word, "
+            "slide until the two line up. Watch how few letters of the text are ever looked at."
         ) as vo:
             self.play(FadeIn(head), FadeIn(T), FadeIn(P))
             vo.wait_until("a")
@@ -85,7 +107,14 @@ class BoyerMoore(WatchScene):
             b.next_to(a[at], DOWN, buff=0.2).align_to(a[at], LEFT)
             return VGroup(a, b)
         with self.voiceover(
-            "The full algorithm takes the larger of two safe shifts. <bookmark mark='a'/> The bad-character rule uses the mismatched text character. <bookmark mark='b'/> The good-suffix rule uses the suffix already matched, or a compatible border. <bookmark mark='c'/> Galil's refinement can guarantee a linear worst case. Our measured implementation omits that refinement, so it can still take n times m comparisons; favorable skipping on English is an observation, not a universal n-over-m theorem. <bookmark mark='d'/> Horspool uses only the window's last character for its shift. <bookmark mark='e'/> Mike Haertel explained how skipping helps GNU grep. Real search tools choose among several engines according to the pattern, options and platform."
+            
+            "There are really two rules, and you take the larger jump. <bookmark mark='a'/> The bad-letter rule "
+            "asks about the letter in the text that didn't match. <bookmark mark='b'/> The good-ending rule asks "
+            "about the letters that did. <bookmark mark='c'/> In the worst case this can still be slow. A "
+            "refinement by Zvi Galil cures that, and our version leaves it out. Skipping works well on English, "
+            "but nobody promises it for every text. <bookmark mark='d'/> Horspool's version is simpler, and looks "
+            "only at the last letter of the window. <bookmark mark='e'/> The author of GNU grep, Mike Haertel, "
+            "has explained that this kind of skipping is a large part of why grep is fast."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.arrow(1.4, GREY_B), pix.math(r"\text{or}", GREY_B, 70), B.arrow(3.6, YES), buff=0.6), r"two safe shifts: take the longer", HEAD),
@@ -116,14 +145,14 @@ class BoyerMoore(WatchScene):
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.28).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "The good-suffix rule deserves an example. <bookmark mark='a'/> Here the pattern ANPANMAN is lined up "
-            "under the text, and comparing from the right, M A N matched before a mismatch. <bookmark mark='b'/> "
-            "Whatever the next possible alignment is, the text there still ends in M A N, so the pattern must "
-            "have a matching piece under it. <bookmark mark='c'/> ANPANMAN has no other M A N, but its prefix A N "
-            "is a suffix of M A N, a border again, so the pattern can slide until that A N lines up. <bookmark "
-            "mark='d'/> That is a shift of six instead of one, and here it lands on a match; and the whole table is computed from the pattern "
-            "before the search starts. <bookmark mark='e'/> On English the bad-character rule does most of the "
-            "work, because the alphabet is large; on DNA, with four letters, the good-suffix rule earns its keep."
+            
+            "Here's the second rule at work. <bookmark mark='a'/> The word is ANPANMAN. Reading from the right, M "
+            "A N matched, and then something went wrong. <bookmark mark='b'/> Wherever the word goes next, the "
+            "text there still says M A N, so the word must have something that fits. <bookmark mark='c'/> There's "
+            "no other M A N in it. But it starts with A N, and that's how M A N ends. So slide until that A N is "
+            "in place. <bookmark mark='d'/> That's a jump of six, and here it lands on a match. All the jumps are "
+            "worked out before the search begins. <bookmark mark='e'/> In English, with so many letters, the "
+            "first rule does most of the work. In DNA, with four, this one earns its keep."
         ) as vo:
             self.play(FadeIn(head), FadeIn(T), FadeIn(P))
             vo.wait_until("a")
@@ -178,7 +207,14 @@ class BoyerMoore(WatchScene):
             side.width = 5.6
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "We measured three random patterns of each length in Moby-Dick. <bookmark mark='a'/> Knuth–Morris–Pratt does about one comparison per character, whatever the length. <bookmark mark='b'/> Boyer–Moore does about half a comparison per character for two-letter patterns, a sixth for eight letters, and a twentieth for sixty-four: the longer the pattern, the less of the text it reads. <bookmark mark='c'/> Horspool's simplification lies almost exactly on top of it. On English, the good-suffix rule rarely matters. <bookmark mark='d'/> For Queequeg in the whole corpus, Boyer–Moore made three and a half million comparisons, seven times fewer than the naive method, and the table gives current host observations for grep and native byte counting, with every result checked. These timings are not controlled speedup estimates."
+            
+            "How much does it skip? We tried three random words of each length in Moby-Dick. <bookmark mark='a'/> "
+            "Knuth, Morris and Pratt look at every letter about once. <bookmark mark='b'/> Boyer and Moore look "
+            "at about half the letters for a word of two, a sixth for eight letters, and a twentieth for "
+            "sixty-four. The longer the word, the less they read. <bookmark mark='c'/> Horspool's simpler version "
+            "does just as well here. <bookmark mark='d'/> For Queequeg in all thirty novels, it took three and a "
+            "half million comparisons, seven times fewer than the simple method. The table also has the times of "
+            "grep and Python's own counter on this machine, with every answer checked."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl), FadeIn(xt))
             vo.wait_until("a")

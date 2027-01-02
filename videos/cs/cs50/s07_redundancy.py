@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load
 
@@ -39,9 +41,25 @@ def load_bar(box, u, col=YES, w=0.32):
 class Redundancy(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.spares()
         self.modes()
         self.evacuate()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's been a spare wheel in the boot of the car for nine years. <bookmark mark='a'/> One wet night "
+            "a tyre bursts, and out comes the spare. It's flat too. <bookmark mark='b'/> Or it's fine, but two "
+            "wheels hit the same broken glass. <bookmark mark='c'/> So how many spares do you need, where do you "
+            "keep them, and when did you last try one?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car"), r"a spare in the boot for years"),
+                B.Panel(picture("storm > wrench"), r"and the spare is flat"),
+                B.Panel(picture("car > explosion + explosion"), r"or two go at once"),
+                B.Panel(picture("clipboard > ?"), r"how many, where, and tested when?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Redundancy", r"How many spares, \ and where?", lit=(1985, 2014), extra=((1985, r"Gray: \ \textit{Why Do Computers Stop?}"),
@@ -210,15 +228,15 @@ class Redundancy(WatchScene):
                           font_size=18, color=WHITE),
         ).arrange(RIGHT, buff=0.35, aligned_edge=UP).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The largest unit of redundancy is a whole region, a separate set of buildings, power and network, "
-            "because, as chapter one showed, replicas that share a cause fail together. <bookmark mark='a'/> Three "
-            "regions share the traffic, each sixty percent busy. <bookmark mark='b'/> Region two starts to misbehave: "
-            "errors are rising, and nobody yet knows why. <bookmark mark='c'/> The first move is not to debug but to "
-            "evacuate: steer its traffic to the other two, which rise to ninety percent. Debug afterwards, with no "
-            "users waiting. <bookmark mark='d'/> Evacuation needs three things ready in advance: headroom in the "
-            "other regions; the data, already there through Part 39's replication, since whatever had not been "
-            "copied is lost or stranded; and practice, because an evacuation that has never been rehearsed is a "
-            "hope, not a plan."
+            
+            "The biggest spare of all is a whole region: other buildings, other power, another network. Copies "
+            "that share a cause fail together. <bookmark mark='a'/> Three regions share the traffic, each sixty "
+            "percent busy. <bookmark mark='b'/> Region two starts to misbehave. Errors are rising, and nobody "
+            "knows why. <bookmark mark='c'/> Don't debug it. Empty it. Send its traffic to the other two, which "
+            "rise to ninety percent, and look for the bug with no users waiting. <bookmark mark='d'/> That takes "
+            "three things prepared in advance. Room in the other regions. The data, already there, because "
+            "whatever hasn't been copied is lost or stranded. And practice. An evacuation nobody has rehearsed is "
+            "a hope, not a plan."
         ) as vo:
             self.play(FadeIn(head), FadeIn(glb), FadeIn(ill))
             vo.wait_until("a")

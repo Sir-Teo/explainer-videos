@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -9,9 +11,26 @@ from videos.cs.cs30.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, gri
 class Toolkit(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.clock()
         self.euclid()
         self.squaring()
+
+    def way_in(self):
+        with self.voiceover(
+            "Today is a Monday. What day will it be in a thousand days? Nobody counts that on their fingers. "
+            "<bookmark mark='a'/> Weeks don't matter, because a week later it's Monday again. So throw them all "
+            "away. <bookmark mark='b'/> A hundred and forty-two weeks are gone, and there are six days left. It's "
+            "a Sunday. <bookmark mark='c'/> A big number turned into a tiny one, and the answer is still right. "
+            "That trick makes the next hour possible."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("calendar > ?"), r"in a thousand days?"),
+                B.Panel(B.crossed(B.pic("calendar",2.8)), r"whole weeks do not matter"),
+                B.Panel(B.say_(r"$1000 = 142 \times 7 + 6$","#4ADE80",120), r"only six days count"),
+                B.Panel(B.row(B.say_("1000","#9CA3AF",130),B.arrow(),B.say_("6","#FFD166",170),buff=0.6), r"small, and still right"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"The toolkit: \ modular arithmetic", r"How do you compute with numbers of 600 digits?", lit=(1801,), extra=((1801, r"Gauss's \textit{Disquisitiones}"),), part=PART, said="Chapter two. The toolkit: modular arithmetic.")
@@ -41,14 +60,15 @@ class Toolkit(WatchScene):
             label(r"Gauss \ (1801), \ \textit{Disquisitiones Arithmeticae}", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([2.6, 0.2, 0])
         with self.voiceover(
-            "Public-key cryptography computes with numbers hundreds of digits long, but always on a clock. <bookmark "
-            "mark='a'/> On a twelve-hour clock, nine plus seven is four: keep only the remainder after dividing by "
-            "twelve. Arithmetic modulo n never lets numbers grow past n. <bookmark mark='b'/> Addition, subtraction and "
-            "multiplication work as usual. Division is the question: to divide by a you need an inverse, a number that "
-            "multiplied by a gives one. <bookmark mark='c'/> An inverse exists exactly when a shares no factor with n. "
-            "Five times five is twenty-five, which is one on this clock, so five is its own inverse; four has none. "
-            "<bookmark mark='d'/> Gauss wrote the theory down in 1801. Finding inverses quickly needs an algorithm "
-            "two thousand years older."
+            
+            "We'll be using numbers hundreds of digits long, but always on a clock. <bookmark mark='a'/> On a "
+            "clock with twelve hours, nine plus seven is four. You keep what's left after taking away the "
+            "twelves, so no number ever gets too big. <bookmark mark='b'/> Adding, taking away and multiplying "
+            "are easy. Dividing is the question. To divide by five you need a partner for it: a number that gives "
+            "one when you multiply them. <bookmark mark='c'/> Five times five is twenty-five, and on this clock "
+            "that's one. So five is its own partner. But four hasn't got one, because four and twelve have a "
+            "factor in common. <bookmark mark='d'/> Gauss wrote all this down in 1801. To find partners quickly, "
+            "we need something two thousand years older."
         ) as vo:
             self.play(FadeIn(head), Create(ring), FadeIn(ticks), FadeIn(nums))
             vo.wait_until("a")
@@ -95,16 +115,17 @@ class Toolkit(WatchScene):
             label(r"steps $\approx$ the number of digits: \ fast for 600-digit numbers", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Euclid's algorithm, from about 300 BC, finds the greatest common divisor. <bookmark mark='a'/> Divide "
-            "two hundred and forty by forty-six, keep the remainder, ten; divide forty-six by ten, and so on, until "
-            "the remainder is zero. The last nonzero remainder, two, is the gcd. <bookmark mark='b'/> The extension: "
-            "carry two coefficients along, so that every remainder is written as some multiple of two hundred and forty "
-            "plus some multiple of forty-six. <bookmark mark='c'/> At the end, two equals two hundred and forty times "
-            "minus nine, plus forty-six times forty-seven. That is Bézout's identity. <bookmark mark='d'/> When the gcd "
-            "is one, the same identity hands you an inverse. The inverse of seventeen modulo three thousand one hundred "
-            "and twenty is two thousand seven hundred and fifty-three, a number we will meet as an RSA key. <bookmark "
-            "mark='e'/> The number of steps grows only with the number of digits, so this is instant even for numbers "
-            "six hundred digits long."
+            
+            
+            "It's in Euclid, from about 300 BC: a way to find the biggest number that divides two others. "
+            "<bookmark mark='a'/> Take two hundred and forty and forty-six. Divide, and keep what's left, ten. "
+            "Divide forty-six by that, and go on until nothing is left. The last one before zero was two, so two "
+            "it is. <bookmark mark='b'/> Now keep a note, as you go, of how you made each number out of the first "
+            "two. <bookmark mark='c'/> At the end the note says: nine times two hundred and forty taken away from "
+            "forty-seven times forty-six leaves two. <bookmark mark='d'/> When that last number is one, your note "
+            "hands you the partner. For seventeen, on a clock with three thousand one hundred and twenty hours, "
+            "it's two thousand seven hundred and fifty-three. <bookmark mark='e'/> It takes only about as many "
+            "steps as the number has digits. So even six hundred digits take no time."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -154,15 +175,16 @@ class Toolkit(WatchScene):
                   color=YES),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The other tool is raising to a huge power. <bookmark mark='a'/> To compute three to the two hundred and "
-            "eighteen, modulo a thousand, don't multiply two hundred and seventeen times. Write the exponent in binary. "
-            "<bookmark mark='b'/> Then read its bits from the top. For every bit, square what you have; when the bit is "
-            "a one, also multiply by three. Eight squarings and five multiplications, and the answer is four hundred "
-            "and eighty-nine. <bookmark mark='c'/> A two-thousand-bit exponent needs about four thousand "
-            "multiplications, rather than two to the two thousand. <bookmark mark='d'/> Part 16 counted its steps, "
-            "Part 20's primality test ran on it, and it will reappear on elliptic curves. <bookmark mark='e'/> With Euclid and "
-            "squaring, the basic operations on six-hundred-digit numbers take milliseconds. What makes them useful for "
-            "secrets is structure, the subject of the next chapter."
+            
+            
+            "The other tool is for huge powers. <bookmark mark='a'/> Say you want three multiplied by itself two "
+            "hundred and eighteen times, and only the last three digits. Don't do it one by one. Write two "
+            "hundred and eighteen in binary. <bookmark mark='b'/> Read it from the left. At each step, square "
+            "what you've got. If you see a one, multiply by three as well. That's thirteen multiplications, and "
+            "the answer is four hundred and eighty-nine. <bookmark mark='c'/> A power with two thousand bits "
+            "needs about four thousand of them. <bookmark mark='d'/> You'll see this trick again on a curve. "
+            "<bookmark mark='e'/> So now we can do sums with six hundred digits in milliseconds. What turns them "
+            "into secrets is the way these numbers go round."
         ) as vo:
             self.play(FadeIn(head), FadeIn(el))
             vo.wait_until("b")

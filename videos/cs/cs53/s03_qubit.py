@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
@@ -82,10 +85,26 @@ def bars(values, names, colors, width=0.7, scale=2.0, gap=0.5, font_size=24):
 class Qubit(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.amplitudes()
         self.phases()
         self.sphere()
         self.measure()
+
+    def way_in(self):
+        with self.voiceover(
+            "Spin a coin on the table. Is it heads or tails? Neither, yet. <bookmark mark='a'/> Slap your hand on "
+            "it, and now it's one or the other. <bookmark mark='b'/> People say a quantum bit is like that, and "
+            "it's half true. <bookmark mark='c'/> A coin has only its chances. A quantum bit also has a kind of "
+            "direction, and two with the same chances can be as different as left and right."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.coin(1.0), B.pic('repeat', 2.4), buff=0.8), r"heads or tails? neither, yet"),
+                B.Panel(B.row(B.pic('hand', 2.6), D.coin(0.8), buff=0.5), r"slap it, and it's one"),
+                B.Panel(B.donut(0.5, '#FFD166', says=r'50\%'), r"half true"),
+                B.Panel(picture("compass"), r"it has a direction as well"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"The qubit", r"What does one quantum bit hold?", lit=(1926, 1973, 1995), extra=((1926, r"Born: \ the probability rule"),
@@ -197,15 +216,15 @@ class Qubit(WatchScene):
             right, DOWN, buff=0.35)
         key = note(r"bar colour: \ phase $0$ blue, \ phase $\pi$ red", font_size=16).to_corner(DR, buff=0.3)
         with self.voiceover(
-            "How many numbers does a qubit need? <bookmark mark='a'/> Alpha and beta are complex, so four real "
-            "numbers, with one constraint: three are left. <bookmark mark='b'/> Multiply the whole state by a phase "
-            "and no measurement can tell the difference, so we may drop that overall phase. What remains physical is "
-            "the relative phase between the two amplitudes, phi. <bookmark mark='c'/> And because the squared sizes "
-            "add to one, they are the cosine and sine of one angle, which we call theta over two. <bookmark "
-            "mark='d'/> Two angles: a point on a sphere. <bookmark mark='e'/> The relative phase is invisible to a "
-            "measurement of zero against one. The plus state and the minus state both give fifty-fifty odds, "
-            "differing only in one sign. Yet they are as different as two states can be: in the next chapter one "
-            "gate turns the first into zero and the second into one."
+            
+            "How many numbers does a qubit need? <bookmark mark='a'/> Alpha and beta are complex, so that's four "
+            "real numbers. They obey one rule, and that leaves three. <bookmark mark='b'/> Turn the whole state "
+            "by the same phase, and no measurement can tell. So drop that. What counts is the phase between the "
+            "two amplitudes: phi. <bookmark mark='c'/> And since the squared sizes add up to one, they're the "
+            "cosine and sine of one angle. We call it theta over two. <bookmark mark='d'/> Two angles: a point on "
+            "a sphere. <bookmark mark='e'/> Plus and minus both give fifty-fifty odds. They differ in a single "
+            "sign, and you can't see it by asking zero or one. Yet they're as different as two states can be. One "
+            "gate will turn the first into zero and the second into one."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

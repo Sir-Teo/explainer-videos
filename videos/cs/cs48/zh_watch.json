@@ -36,5 +36,6 @@
  "A learned index replaces the B-tree's pages with what?": "学习型索引用什么代替了B树的页？",
  "A model of the key distribution, predicting each key's position.": "一个键分布的模型，预测每个键的位置。",
  "Last checkpoint. Why use time-ordered IDs? And why hand out signed URLs for uploads?": "最后一个检查点。为什么用按时间排序的ID？为什么给上传发放签名的URL？",
- "New keys land together at the right edge of the index. And the bytes go straight to the object store, under a capability limited in scope and time.": "新的键一起落在索引的右边缘。而签名URL让字节直接进入对象存储，凭的是一个在范围和时间上都受限的能力。"
+ "New keys land together at the right edge of the index. And the bytes go straight to the object store, under a capability limited in scope and time.": "新的键一起落在索引的右边缘。而签名URL让字节直接进入对象存储，凭的是一个在范围和时间上都受限的能力。",
+ "Next time, Part 49: system design case studies. Eight systems everyone uses, <bookmark mark='a'/> a URL shortener, a news feed, a chat service, <bookmark mark='b'/> a video platform, a ride-hailing dispatcher and more, <bookmark mark='c'/> each designed from the napkin up with this part's blocks, <bookmark mark='d'/> and stress-tested in simulation.": "下一次，第49部分：系统设计案例。八个人人都用的系统， <bookmark mark='a'/> 短网址、信息流、聊天服务， <bookmark mark='b'/> 视频平台、网约车派单等等， <bookmark mark='c'/> 每一个都从餐巾纸估算开始，用这一部分的积木搭起来， <bookmark mark='d'/> 再在模拟中接受压力测试。"
 }

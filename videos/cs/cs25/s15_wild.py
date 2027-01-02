@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (fit_right, BG, CODE, CTRL, DATA, HEAD, LAM, NO, PART, YES, mono)
 
@@ -13,8 +15,25 @@ def life_step(cells):
 class Wild(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.accidents()
         self.physics()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody plants a little ivy to hide an ugly wall. <bookmark mark='a'/> A few years later it's in "
+            "the gutter, and then in the roof. Nobody asked it to go there. <bookmark mark='b'/> Programming "
+            "languages grow like that, and even games. One more handy rule, and then another. <bookmark "
+            "mark='c'/> And one day somebody notices that the rules can run any program at all. The old "
+            "impossible questions have moved in."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("leaf > house"), r"a little ivy for an ugly wall"),
+                B.Panel(B.row(B.pic('leaf', 1.3), B.pic('leaf', 1.7), B.pic('leaf', 2.1), B.pic('leaf', 2.5), buff=0.25), r"nobody asked it to spread"),
+                B.Panel(picture("puzzle + puzzle + puzzle"), r"one more handy rule"),
+                B.Panel(picture("puzzle > laptop > ?"), r"and now it can run anything"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Undecidability in the wild", r"Where do working programmers meet it?", lit=(2003, 2019), extra=((2003, r"C++ templates"), (2017, r"Java generics"),
@@ -62,7 +81,15 @@ class Wild(WatchScene):
                    color=GREY_A).next_to(frames, DOWN, buff=0.1)
         note_ = label('ideal unbounded resources; finite implementation limits change the decision problem', font_size=20, color=NO).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "Universality can appear in unexpected rule systems under IDEAL UNBOUNDED resources. <bookmark mark='a'/> C++ template metaprograms encode computation; real compilers impose depth and memory limits. <bookmark mark='b'/> Grigore's Java-generics result concerns the formal unbounded subtyping problem. Recursive type-level systems likewise differ from finite implementations with cutoffs. <bookmark mark='c'/> The Magic construction uses a precise idealized game model; finite hardware limits are not part of its universality theorem. <bookmark mark='d'/> Dolan's move-instruction construction requires a repeating control-flow convention as well as unbounded storage. A finite straight-line list of moves alone is not universal. <bookmark mark='e'/> Life uses an unbounded grid; the displayed finite glider merely illustrates local dynamics. <bookmark mark='f'/> Choose restrictions for a particular decision problem."
+            
+            
+            "Here's where it has moved in. <bookmark mark='a'/> C plus plus has templates, which work before the "
+            "program even runs. They can compute anything. <bookmark mark='b'/> So can the type rules of Java, "
+            "and those of TypeScript. <bookmark mark='c'/> In Magic: the Gathering, a set of cards can be laid "
+            "out so that they run a machine, and who wins depends on whether it stops. <bookmark mark='d'/> On "
+            "Intel's chips, one single instruction, move, is enough, if you let it loop. <bookmark mark='e'/> And "
+            "in Conway's Game of Life, little gliders carry the signals. <bookmark mark='f'/> All of that assumes "
+            "endless memory. Real compilers give up at some depth, with an error message."
         ) as vo:
             self.play(FadeIn(head))
             for mk, k in zip("abcde", [[0], [1, 2], [3], [4], [5]]):
@@ -96,7 +123,14 @@ class Wild(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(bonds, RIGHT, buff=0.6)
         fit_right(lines)
         with self.voiceover(
-            "The spectral-gap theorem has a precise thermodynamic scope. <bookmark mark='a'/> Consider a computably specified family of two-dimensional translation-invariant nearest-neighbor Hamiltonians with fixed local dimension. <bookmark mark='b'/> Ask about the spectral gap in the growing-lattice limit. <bookmark mark='c'/> The promise separates robust gapped and gapless cases; gap structure influences phases, but is not a universal finite-material conductor test. <bookmark mark='d'/> Cubitt, Perez-Garcia and Wolf proved this promised family problem undecidable. It is not a claim that a particular finite Hamiltonian's eigenvalues cannot be approximated. <bookmark mark='e'/> Their construction combines aperiodic forcing and computation so that halting controls the limiting gap. Finite experimental evidence and the ideal limit are different questions."
+            
+            "It has even reached physics. <bookmark mark='a'/> Picture a material as a grid of particles, each "
+            "feeling only its neighbours. The grid grows without end. <bookmark mark='b'/> How much energy does "
+            "it take to stir it from its calmest state? Is there a gap, or does the amount shrink to nothing? "
+            "<bookmark mark='c'/> That gap shapes how a material behaves. <bookmark mark='d'/> In 2015 Toby "
+            "Cubitt, David Perez-Garcia and Michael Wolf proved that no method can always tell. The trouble is "
+            "the endless grid: a finite piece can be worked out. <bookmark mark='e'/> And how did they do it? The "
+            "calmest state lays Wang's tiles, and in them runs a computer. Whether it stops decides the gap."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bonds), FadeIn(lattice))
             for mk, ln in zip("abcde", lines):

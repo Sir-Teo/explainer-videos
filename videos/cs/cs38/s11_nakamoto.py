@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace)
 
@@ -13,10 +14,26 @@ from videos.cs.cs38.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, g
 class Nakamoto(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.chain()
         self.double_spend()
         self.selfish()
         self.stake()
+
+    def way_in(self):
+        with self.voiceover(
+            "A website lets the public vote on a name for a ship. <bookmark mark='a'/> One person opens a "
+            "thousand accounts, and wins. <bookmark mark='b'/> On the open internet, you can't see who is behind "
+            "the screen. <bookmark mark='c'/> So make every vote cost an hour of hard sums. Then a thousand votes "
+            "cost a thousand hours, whatever names you give. What could you build on votes like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("ship > ballot"), r"name the ship"),
+                B.Panel(picture("p1 > ballot*12"), r"one person, a thousand votes"),
+                B.Panel(picture("!passport"), r"nobody can check who you are"),
+                B.Panel(picture("calculator + billing_clock > ballot"), r"make every vote cost work"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Nakamoto consensus", r"Can strangers agree, if anyone can join?", lit=(2008, 2014), extra=((2008, r"Nakamoto: \ Bitcoin"), (2014, r"Eyal and Sirer: \ selfish mining")), part=PART, said="Chapter ten. Nakamoto consensus.")
@@ -92,17 +109,17 @@ class Nakamoto(WatchScene):
                           rf"against 30\%, \ {need['0.4']} against 40\%", 12.4, font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            "How safe is a payment with z confirmations? <bookmark mark='a'/> An attacker with a share q of the "
-            "computing power mines a rival chain in secret, one that omits the payment, and races to overtake the "
-            "honest chain. Each block found is the attacker's with probability q, a random walk biased against it, "
-            "and from k blocks behind it ever catches up with probability q over p to the k. "
-            "<bookmark mark='b'/> Nakamoto's paper computed the risk with a Poisson approximation. The exact "
-            "answer, worked out by Meni Rosenfeld in 2014, uses the negative binomial, and our two hundred "
-            "thousand simulated races agree with the exact answer, not the paper's: for a ten percent attacker "
-            "and six confirmations, the risk is not two hundredths of a percent but six hundredths. "
-            "<bookmark mark='c'/> For a risk of one in a thousand you need six blocks against a ten percent "
-            "attacker, thirty-two against thirty percent, a hundred and thirty-three against forty. Safety here "
-            "is probabilistic, and it decays exponentially with waiting."
+            
+            "How safe is a payment with z blocks on top of it? <bookmark mark='a'/> An attacker mines a rival "
+            "chain in secret, one that leaves the payment out, and then races to overtake. With a share q of the "
+            "computing power, each new block is theirs with probability q. The odds are against them at every "
+            "step, and from k blocks behind they catch up with probability q over p to the k. <bookmark "
+            "mark='b'/> Nakamoto's paper used an approximation here. In 2014 Meni Rosenfeld worked out the exact "
+            "answer, and our two hundred thousand simulated races agree with Rosenfeld. For a ten percent "
+            "attacker and six blocks, the risk is not two hundredths of a percent but six hundredths. <bookmark "
+            "mark='c'/> To get the risk down to one in a thousand you need six blocks against ten percent of the "
+            "power, thirty-two against thirty, and a hundred and thirty-three against forty. You are never "
+            "certain, but every block you wait makes you much safer."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, l in zip("abc", lines):

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, mono)
 
@@ -11,10 +12,27 @@ from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rings()
         self.rationals()
         self.unknowns()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "You've proved that nobody can break in through your front door. Are you safe? <bookmark mark='a'/> "
+            "There's a back door, and a side door, and the cellar. Each has its own lock, and the old proof says "
+            "nothing about them. <bookmark mark='b'/> One by one, mathematicians have been checking doors like "
+            "these. In 2024, a great row of them was finally settled. <bookmark mark='c'/> One door, the plainest "
+            "of all, nobody has managed to settle."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('door', 2.6), B.pic('lock', 1.9), buff=0.7), r"the front door is safe"),
+                B.Panel(picture("door + door + door > ?"), r"what about the others?"),
+                B.Panel(B.row(*[B.pic('lock', 1.5) for _ in range(5)], buff=0.35), r"2024: a whole row settled"),
+                B.Panel(picture("door > ?"), r"one is still open"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ Hilbert's tenth over other rings", r"Which number systems can a machine "
@@ -32,7 +50,17 @@ class Frontier(WatchScene):
             a = -1.3247
             return VGroup(*[VMobject(stroke_width=7, color=LAM).set_points_smoothly([[x, s * f(x) * 0.8, 0] for x in np.concatenate([a + 0.6 * np.linspace(0, 1, 12) ** 2, np.linspace(a + 0.7, 1.7, 14)])]) for s in (1, -1)])
         with self.voiceover(
-            "Hilbert's tenth extends to effectively presented rings of integers. <bookmark mark='a'/> For a number field K, ask for solutions in its ring of integers, with coefficients in that ring. <bookmark mark='b'/> A Diophantine definition of the ordinary integers transfers undecidability. <bookmark mark='c'/> Earlier all-field conditional results used conjectural finiteness of Shafarevich groups, not merely an unspecified elliptic-curve claim. <bookmark mark='d'/> Koymans and Pagano's December 2024 work gives an unconditional result for every number field. <bookmark mark='e'/> Their tools include elliptic rank stability and additive combinatorics. <bookmark mark='f'/> Independently, Alpoge, Bhargava, Ho and Shnidman's 2025 work uses positive-rank abelian varieties stable in quadratic extensions. The two routes should not be conflated. <bookmark mark='g'/> Combined with earlier reductions, Hilbert's tenth is undecidable over every infinite commutative unital ring finitely generated as a Z algebra, with an effective presentation."
+            
+            
+            "Hilbert asked about whole numbers. There are other number systems. <bookmark mark='a'/> Here's one: "
+            "a plus b times i, on a grid. Every number field has its own whole numbers. <bookmark mark='b'/> If a "
+            "polynomial could pick out the ordinary whole numbers from among them, then the old impossibility "
+            "would carry over. <bookmark mark='c'/> For years this was known only if certain big conjectures were "
+            "true. <bookmark mark='d'/> In December 2024, Peter Koymans and Carlo Pagano proved it for every "
+            "number field, with no ifs. <bookmark mark='e'/> They used elliptic curves, and patterns hidden among "
+            "the primes. <bookmark mark='f'/> In 2025, Alpöge, Bhargava, Ho and Shnidman got there by a road of "
+            "their own. <bookmark mark='g'/> So in every endless number system of this kind, built from finitely "
+            "many pieces, no method can solve all the equations."
         ) as vo:
             B.storyboard(self, vo, "abcdefg", [
                 B.Panel(B.row(pix.math(r"\mathbb{Z}", YES, 170), B.arrow(), pix.math(r"\mathcal{O}_K", HEAD, 170), pix.math("?", HEAD, 150), buff=0.8), r"Hilbert's tenth, in other number systems", HEAD),
@@ -67,7 +95,16 @@ class Frontier(WatchScene):
                   r"too", font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.27).next_to(eq, DOWN, buff=0.45)
         with self.voiceover(
-            "Hilbert's tenth over the rationals remains a separate question. <bookmark mark='a'/> The displayed rational points satisfy y squared equals x cubed minus two; their exact fraction identities can be checked directly. <bookmark mark='b'/> A Diophantine definition of integers in rationals would transfer integer undecidability. <bookmark mark='c'/> Mazur's topological conjecture would obstruct such a definition; it does not itself give a decision algorithm. <bookmark mark='d'/> Integers ARE first-order definable in rationals. Koenigsmann gives a universal definition, and a DIFFERENT forall-exists definition with only one universally quantified variable. These are distinct quantifier claims. <bookmark mark='e'/> Thus the full first-order theory is undecidable, while the purely existential polynomial-equation fragment remains open. <bookmark mark='f'/> General integer equations restricted to two unknowns present another unresolved decision question in the cited literature."
+            
+            
+            "And the plainest door of all? Fractions. Does this equation have a solution in fractions? <bookmark "
+            "mark='a'/> This one does: y squared equals x cubed minus two. <bookmark mark='b'/> If an equation "
+            "could pick out the whole numbers from among the fractions, we'd have our answer: no method exists. "
+            "<bookmark mark='c'/> But a conjecture of Barry Mazur says that can't be done. <bookmark mark='d'/> "
+            "With richer statements, which may also say for every, the whole numbers can be picked out. Jochen "
+            "Koenigsmann found short ways to say it. <bookmark mark='e'/> So the full language of fractions is "
+            "undecidable, and for plain equations, nobody knows. <bookmark mark='f'/> Even for whole-number "
+            "equations with just two unknowns, the question is open."
         ) as vo:
             self.play(FadeIn(head), FadeIn(eq))
             for mk, ln in zip("abcdef", lines):
@@ -93,7 +130,14 @@ class Frontier(WatchScene):
         note_ = label('compare constructions, decision results and verification status under their stated models',
                       font_size=22, color=HEAD).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Small universality claims require model labels. <bookmark mark='a'/> The cited constructions give undecidability bounds of nine natural-number unknowns and eleven integer unknowns. These are sufficient bounds, not proved minimal counts. <bookmark mark='b'/> Neary's published theorem uses five dominoes. Smith's two-state three-symbol 2007 machine uses a nonstandard infinite-background convention; it is not ordinary blank-background universality. The smaller ZFC busy-beaver encoding is explicitly conditional on verification, and the matrix row records the cited mortality literature's scope. <bookmark mark='c'/> Gaps between sufficient constructions and decision results motivate research, but the models and evidence must remain visible."
+            
+            
+            "How small can an impossible problem be? <bookmark mark='a'/> For equations, nine unknowns are enough "
+            "if you use numbers from zero up, and eleven if you allow negative ones. Nobody claims that those are "
+            "the smallest. <bookmark mark='b'/> For dominoes, five. The smallest universal Turing machine on the "
+            "list has two states and three symbols, but its tape doesn't start out blank. So read the small print "
+            "in each row. <bookmark mark='c'/> Between what's been solved and what's known to be impossible "
+            "there's always a gap."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

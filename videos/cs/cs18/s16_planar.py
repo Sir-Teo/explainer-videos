@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, load,
                                    mono, words)
@@ -10,10 +13,26 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Planar(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.formula()
         self.colours()
         self.five()
         self.mapview()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three houses each need water, gas and electricity. Draw the nine pipes on paper, and don't let any "
+            "two cross. <bookmark mark='a'/> Eight of them fit. The ninth never does. <bookmark mark='b'/> It "
+            "isn't you: it can't be done. <bookmark mark='c'/> A flat sheet of paper has laws of its own. One of "
+            "them says how many colours a map can ever need."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house*3 > tap + flame + plug"), r"nine pipes, and no crossing"),
+                B.Panel(B.row(B.say_(r'8', '#4CD98A', 200), B.say_(r'9', '#FF7A7A', 200), buff=1.6), r"eight fit, the ninth never does"),
+                B.Panel(picture("!quill"), r"nobody can draw it"),
+                B.Panel(pix.graph({'a': (0, 0), 'b': (2.4, 0), 'c': (1.2, 2.0), 'd': (1.2, 0.72)}, ['ab', 'bc', 'ac', 'ad', 'bd', 'cd'], names={k: '' for k in 'abcd'}, colors={'a': '#FF7A7A', 'b': '#4CD98A', 'c': '#F6C453', 'd': '#5BA8FF'}), r"how many colours does a map need?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Planar graphs and four colours", r"How many colours does a map need?", lit=(1976,), extra=((1852, r"Guthrie's question"), (1976, r"Appel and Haken"),
@@ -40,16 +59,15 @@ class Planar(WatchScene):
         if steps.width > 6.6:
             steps.scale_to_fit_width(6.6).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "A planar graph admits a drawing with no edge crossings except at common endpoints. <bookmark"
-            " mark='a'/> For a connected plane graph, counting the outer face, Euler's formula is "
-            "vertices minus edges plus faces equals two. The cube gives eight minus twelve plus six. With"
-            " c components the corresponding total is one plus c. <bookmark mark='b'/> Our connected "
-            "triangulated grid is checked against the same formula. <bookmark mark='c'/> For a simple "
-            "planar graph with at least three vertices, counting face-boundary incidences gives at most "
-            "three V minus six edges; multiple edges and loops need different qualifications. <bookmark "
-            "mark='d'/> The average degree is below six, so some vertex has degree at most five; this "
-            "remains true in every simple planar subgraph. <bookmark mark='e'/> The complete graph on "
-            "five vertices violates the bound and is not planar."
+            
+            "A graph you can draw without crossings is called planar. <bookmark mark='a'/> Count its corners, "
+            "take away its edges, add its faces, and the answer is always two, if it's all in one piece. The "
+            "outside counts as a face. A cube gives eight minus twelve plus six. <bookmark mark='b'/> Our map of "
+            "triangles obeys it too. <bookmark mark='c'/> Every face needs at least three edges, and every edge "
+            "has two sides. So there can't be many edges: at most three V minus six. <bookmark mark='d'/> That "
+            "means some corner has five neighbours or fewer. Remember that one. <bookmark mark='e'/> And five "
+            "points, all joined to each other, have too many edges. Nobody will ever draw that without a "
+            "crossing."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), FadeIn(f))
             for mk, s in zip("abcde", steps):
@@ -83,15 +101,13 @@ class Planar(WatchScene):
         rcap = label(r"four regions that all touch each other: \\ four colours are sometimes necessary",
                      font_size=19, color=GREY_B).next_to(regions, RIGHT, buff=0.5)
         with self.voiceover(
-            "Map colouring requires regions sharing a border segment to differ; meeting only at a point "
-            "does not count. For ordinary connected regions the adjacency graph is planar. <bookmark "
-            "mark='a'/> Guthrie's 1852 question asked whether four colours always suffice. <bookmark "
-            "mark='b'/> The five-colour theorem has a short inductive proof using the low-degree vertex "
-            "and Kempe chains. <bookmark mark='c'/> Appel and Haken's 1976 four-colour proof used a "
-            "finite reducibility computation; it was not just a search for colourings of a few maps. "
-            "<bookmark mark='d'/> Gonthier's later Coq development formalized and machine-checked a "
-            "four-colour proof. Our backtracking illustration is separate from those theorem proofs, and "
-            "does not recreate their configuration checks."
+            
+            "Colour a map so that countries with a common border are different. <bookmark mark='a'/> In 1852 "
+            "Francis Guthrie, colouring the counties of England, asked whether four colours are always enough. "
+            "<bookmark mark='b'/> Five colours are. That has a short proof, and it's next. <bookmark mark='c'/> "
+            "Four took until 1976. Kenneth Appel and Wolfgang Haken cut the question down to a long but finite "
+            "list of cases, and had a computer check them. <bookmark mark='d'/> Not everybody trusted that, so "
+            "later Georges Gonthier had a computer check the whole argument, step by step."
         ) as vo:
             self.play(FadeIn(head), FadeIn(regions), FadeIn(rcap))
             for mk, s in zip("abcd", steps):
@@ -141,18 +157,17 @@ class Planar(WatchScene):
         if steps.width > 6.6:
             steps.scale_to_fit_width(6.6).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "The five-colour proof uses the cyclic order of neighbours in a planar drawing. <bookmark "
-            "mark='a'/> Remove a vertex v of degree at most five and colour the smaller graph by "
-            "induction. <bookmark mark='b'/> If its neighbours use at most four colours, one of five is "
-            "free for v. <bookmark mark='c'/> Otherwise number the five differently coloured neighbours "
-            "around v. If the connected one-three colour component of neighbour one avoids neighbour "
-            "three, swap those two colours throughout that component. Colour one becomes free. <bookmark "
-            "mark='d'/> If the component connects neighbours one and three, choose a simple path in it. "
-            "Together with v it forms a separating cycle, so a two-four colour path cannot join "
-            "neighbours two and four without crossing. Swap the two-four component containing neighbour "
-            "two instead. <bookmark mark='e'/> A colour is free in either case. <bookmark mark='f'/> The "
-            "chain idea comes from Kempe; Heawood identified the flaw in Kempe's four-colour argument and"
-            " established the five-colour theorem."
+            
+            "Here's why five are enough. <bookmark mark='a'/> Take a place v with at most five neighbours, and "
+            "remove it. Suppose we can colour the smaller map. <bookmark mark='b'/> Put v back. If its neighbours "
+            "use only four colours, v gets the fifth. <bookmark mark='c'/> The hard case is five neighbours with "
+            "five colours. Start at neighbour one, and follow only colours one and three. If that chain never "
+            "reaches neighbour three, swap the two colours along it, and colour one is free for v. <bookmark "
+            "mark='d'/> If it does reach neighbour three, it closes a loop through v, and the loop cuts neighbour "
+            "two off from neighbour four. So swap colours two and four on neighbour two's side. <bookmark "
+            "mark='e'/> Either way, v gets a colour. <bookmark mark='f'/> Alfred Kempe used these chains in 1879 "
+            "to prove that four are enough. Eleven years later Percy Heawood found the mistake, and saved the "
+            "proof for five."
         ) as vo:
             self.play(FadeIn(head), Create(ring), Create(spokes), FadeIn(ns), FadeIn(nl), FadeIn(v))
             vo.wait_until("a")

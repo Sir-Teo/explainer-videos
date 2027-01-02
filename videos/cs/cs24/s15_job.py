@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -7,9 +10,25 @@ from videos.cs.cs24.common import (COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, g
 class TheJob(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.engineered()
         self.breakdown()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "A racing team has a car that already runs well. <bookmark mark='a'/> The mechanics change the tyres, "
+            "then the gears, then move one heavy part closer to the road. <bookmark mark='b'/> So how do they "
+            "know it's faster? They take it back to the same track, and time it again. <bookmark mark='c'/> Our "
+            "word counter goes into the garage now."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("race_car"), r"already a good car"),
+                B.Panel(picture("wrench + gear + gear"), r"one small change at a time"),
+                B.Panel(picture("race_car > clock"), r"same track, timed again"),
+                B.Panel(B.row(D.bookshelf(2.6), B.arrow(), B.say_(r'the: ?', '#FFD166', 110), buff=0.7), r"now our word counter"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"The Job, \ engineered", r"How fast can the word count go on this machine?", lit=(2017,), extra=((2017, r"Swiss tables"),), part=PART, said="Chapter fourteen. The Job, engineered.")
@@ -46,16 +65,15 @@ class TheJob(WatchScene):
             label('fixed-capacity corpus experiment; no measured cache-miss floor', font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            'The Job counts the words of the fixed thirty-novel corpus and selects the twenty most common. '
-            "<bookmark mark='a'/> The engineered version classifies ASCII bytes with AVX2. <bookmark mark='b'/> "
-            "It hashes letter blocks while retaining exact key comparisons. <bookmark mark='c'/> A teaching "
-            "Swiss-style table filters sixteen control bytes at once. <bookmark mark='d'/> The first eight "
-            'letters, length and count live in the slot; longer words also consult their stored bytes. Its fixed '
-            "table, pool and word-length bounds are checked against this corpus. <bookmark mark='e'/> Seven "
-            'whole-program runs retain both minimum and median times, exact top-twenty output and every distinct '
-            "word count, independently checked against Python. <bookmark mark='f'/> The comparison is empirical "
-            'for these two programs on the same host. No hardware counters were collected, so we make no claim '
-            'of one cache miss per word or a proven performance floor.'
+            
+            "The Job is the same as ever: count every word in thirty novels, and print the twenty most common. "
+            "<bookmark mark='a'/> First change: find the words thirty-two bytes at a time. <bookmark mark='b'/> "
+            "Second, hash several letters together, and still compare the full word. <bookmark mark='c'/> Third, "
+            "a Swiss table, checking sixteen slots at once. <bookmark mark='d'/> Fourth, keep the first eight "
+            "letters, the length and the count right there in the slot, so a short word never sends us anywhere "
+            "else. <bookmark mark='e'/> Seven runs of each program, and both print the same twenty lines. A "
+            "separate count in Python agrees on every word. <bookmark mark='f'/> So the gain is real, for these "
+            "two programs on this machine. We can't say it's the fastest possible."
         ) as vo:
             self.play(FadeIn(head))
             for mk, c in zip("abcd", changes):
@@ -82,7 +100,12 @@ class TheJob(WatchScene):
             return g
         b1=bar(1.4,30,'baseline');b2=bar(0.2,3,'phase10x');b3=bar(-1.0,0,'phase infinite')
         notes=VGroup(*[label(s,font_size=21,color=c) for s,c in [('assume $f=0.30$ of 100 baseline units; phase acceleration $s=10$',DATA),('$T_{new}/T_{old}=(1-f)+f/s=0.73$; speedup $\\approx1.37$',HEAD),('isolated tokenizer times do not identify whole-program phases',YES)]]).arrange(DOWN,buff=0.22).to_edge(DOWN,buff=0.4)
-        with self.voiceover("Amdahl's law is a model for a specified phase fraction. <bookmark mark='a'/> In this counterfactual example, suppose thirty percent of a program's baseline time belongs to a phase that can be accelerated. This fraction is an assumption, not a profile of our Job. <bookmark mark='b'/> Making that phase ten times faster gives a total cost of seventy plus three units, or speedup one over zero point seven three. Even an infinitely fast phase leaves seventy units. <bookmark mark='c'/> The isolated tokenizer timings cannot be subtracted from a different complete program to recover its phases. Measure phases in a consistent program and workload before using them for a prediction; evaluate the actual whole-program change separately.") as vo:
+        with self.voiceover(
+            "How much can speeding up one part help the whole? <bookmark mark='a'/> Suppose, just as an example, "
+            "that one part takes thirty minutes out of a hundred. <bookmark mark='b'/> Make it ten times faster, "
+            "and the total falls from a hundred to seventy-three. Make it infinitely fast, and the other seventy "
+            "are still there. That is Amdahl's law. <bookmark mark='c'/> So before you polish a part, measure how "
+            "big a share of the whole it is, in the same program on the same job.") as vo:
             self.play(FadeIn(head),FadeIn(b1))
             vo.wait_until('a');self.play(FadeIn(notes[0]))
             vo.wait_until('b');self.play(FadeIn(b2),FadeIn(notes[1]))
@@ -98,15 +121,13 @@ class TheJob(WatchScene):
                            label_width=4.8).scale(0.92).move_to(UP * 1.0)
         notes=VGroup(label('rows1--9: modeled Pebble costs; native row: measured host wall time',font_size=21,color=WHITE),label('model/native ratios are not empirical cross-processor speedups',font_size=21,color=WHITE),label('same-host native comparison: identical corpus, complete checked counts',font_size=21,color=WHITE),label('seven observations per native program; minimum and median retained',font_size=21,color=WHITE)).arrange(DOWN,buff=0.22).to_edge(DOWN,buff=0.4)
         with self.voiceover(
-            "The ledger now contains two kinds of quantity. <bookmark mark='a'/> Earlier Pebble rows are modeled "
-            'costs under their stated machine and clock assumptions. The native row is measured wall time on the '
-            "current host. <bookmark mark='b'/> Their numeric ratio is not an empirical speedup between two "
-            'physical processors. Input conventions, implementations and modeled costs must be checked before '
-            "making a cross-system claim. <bookmark mark='c'/> We do have a same-host comparison: Part 17's "
-            'native C program and the engineered program process the same bytes with identical output and '
-            "complete counts. Their seven observations are retained. <bookmark mark='d'/> Keep the modeled "
-            'teaching ledger and the measured native experiment visibly distinguished; they answer different '
-            'questions about the tower we built.'
+            
+            "So the ledger gets a new row, and it's a different kind of number. <bookmark mark='a'/> The earlier "
+            "rows are costs we worked out for Pebble, the computer we designed on paper. This one is real time, "
+            "on a real machine. <bookmark mark='b'/> So dividing one by the other wouldn't tell you how much "
+            "faster one computer is than another. <bookmark mark='c'/> The fair comparison is this: two programs, "
+            "on the same machine, reading the same books and giving the same counts. <bookmark mark='d'/> One "
+            "kind of number explains how the tower works, and the other tells you how long you'll wait."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.axis), FadeIn(tab.rows[:-1]))
             self.play(FadeIn(tab.rows[-1]))

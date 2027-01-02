@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs22.compute import load as load22
 from videos.cs.cs48.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
@@ -70,12 +74,28 @@ def hexagon(center, r, color, opacity):
 class Geo(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.interleave()
         self.geohash()
         self.hilbert()
         self.cells()
         self.nearest()
+
+    def way_in(self):
+        with self.voiceover(
+            "Put every house in the country in one long line, so that neighbours on the map are neighbours in the "
+            "line. <bookmark mark='a'/> Go west to east, and the next house may be far to the north. <bookmark "
+            "mark='b'/> Go town by town, and somebody at the edge is cut off from the people across the road. "
+            "<bookmark mark='c'/> An ordinary index is exactly such a line. How good can it get?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house > house > house > house"), r"every house in one line"),
+                B.Panel(picture("house > compass"), r"next in line, far to the north"),
+                B.Panel(B.row(D.house(2.2), B.say_(r'$|$', '#FF7A7A', 200), D.house(2.2), buff=0.9), r"cut off at the edge of town"),
+                B.Panel(B.row(pix.hilbert(s=0.38)), r"what is the best line?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Maps as keys", r"How does an index built for a line find what is near?", lit=(1891, 2018), extra=((1891, r"Hilbert's curve"), (1966, r"Morton: \ Z-order"),
@@ -416,13 +436,14 @@ class Geo(WatchScene):
                           r"only roughly tile their parent", 6.0, font_size=19, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.3, -1.9, 0])
         with self.voiceover(
-            "Geohash and S2 cut the map the same way everywhere. <bookmark mark='a'/> A quadtree cuts only where it "
-            "must: split any square holding more than three points, and repeat, so cells are small in the city and "
-            "large over the sea. <bookmark mark='b'/> Squares are awkward for movement: four neighbours share an "
-            "edge, four only a corner, one point four one widths away. A hexagon's six neighbours are all equally "
-            "far. <bookmark mark='c'/> Uber's H3, open-sourced in 2018, tiles the Earth with hexagons at sixteen "
-            "resolutions, each cell about a seventh of its parent. The price: twelve pentagons at every resolution, "
-            "and children that only roughly tile their parent."
+            
+            "Those two cut the map the same way everywhere. <bookmark mark='a'/> A quadtree cuts only where it "
+            "must. Split any square holding more than three points, and repeat, and the cells come out small in "
+            "the city and large over the sea. <bookmark mark='b'/> Squares are awkward for movement. Four "
+            "neighbours share an edge, and the other four are further off, one point four one widths away. A "
+            "hexagon's six neighbours are all equally far. <bookmark mark='c'/> So Uber's H3, open-sourced in "
+            "2018, tiles the Earth with hexagons at sixteen sizes, each about a seventh of the one above. The "
+            "price: every size needs twelve pentagons, and small hexagons don't fit exactly inside a big one."
         ) as vo:
             self.play(FadeIn(head), Create(frame), FadeIn(dots))
             vo.wait_until("a")

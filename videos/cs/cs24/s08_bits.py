@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -7,9 +10,25 @@ from videos.cs.cs24.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Bits(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tricks()
         self.submasks()
         self.russians()
+
+    def way_in(self):
+        with self.voiceover(
+            "Picture collections were once indexed on cards with holes in them. One card for birds, one for blue "
+            "things, and a numbered place for each picture. <bookmark mark='a'/> Which pictures show a blue bird? "
+            "You could check the numbers one at a time. <bookmark mark='b'/> Or you lay one card on the other and "
+            "hold them up to the light. <bookmark mark='c'/> Wherever light comes through, both are true."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.cells(tuple('0110'), color='#5AC8FA', side=0.9, size=50), pix.cells(tuple('1010'), color='#FFD166', side=0.9, size=50), buff=1.0), r"two cards, full of holes"),
+                B.Panel(picture("eye > hourglass"), r"one number at a time?"),
+                B.Panel(picture("light_bulb > two_docs"), r"or hold both up to the light"),
+                B.Panel(pix.cells(tuple('0010'), color='#4CD98A', lit=(2,), side=1.2, size=64), r"light shows where both are true"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Bits and the Four Russians", r"How many operations does one machine word do?", lit=(1970,), extra=((1970, r"Arlazarov, Dinic, Kronrod, Faradzev"),), part=PART, said="Chapter seven. Bits, and the Four Russians.")
@@ -36,16 +55,15 @@ class Bits(WatchScene):
         if notes.width > room:
             notes.width = room
         with self.voiceover(
-            "A sixty-four-bit machine word can represent a set of sixty-four positions. <bookmark mark='a'/> "
-            'Population count may use a hardware instruction when the target ISA supports it. Clearing the '
-            "lowest set bit visits the members one at a time. <bookmark mark='b'/> Isolating that bit gives the "
-            "Fenwick step. <bookmark mark='c'/> Exclusive-or with a one-bit right shift gives a Gray-code "
-            "sequence, whose neighbours differ in one bit. <bookmark mark='d'/> Fixed-width set union and "
-            'intersection use a bounded number of word operations. A Python integer can span many machine words, '
-            'so its bit-operation cost grows with its stored length. Negative patterns are excluded from these '
-            "finite-subset routines. <bookmark mark='e'/> Warren's Hacker's Delight collects such "
-            'transformations; check width, signedness and instruction support before translating one to native '
-            'code.'
+            
+            "One machine word has sixty-four bits, so it can say yes or no about sixty-four things at once. "
+            "<bookmark mark='a'/> How many are in the set? Many processors count the ones in a single "
+            "instruction. And one small subtraction clears the lowest one, so you can visit the members in turn. "
+            "<bookmark mark='b'/> Picking out that lowest one is what drove the Fenwick tree. <bookmark "
+            "mark='c'/> Combine a number with itself shifted by one place, and you get a Gray code, where "
+            "neighbours differ in a single bit. <bookmark mark='d'/> The union of two sets is one operation, and "
+            "so is what they have in common. <bookmark mark='e'/> A book called Hacker's Delight collects tricks "
+            "like these."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
                       LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.05))
@@ -80,13 +98,12 @@ class Bits(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            "Some dynamic programs run over every subset of a set, and need every subset of each subset. <bookmark "
-            "mark='a'/> These three lines visit every submask of m, from m itself down to zero: subtract one, which "
-            "borrows through the lowest member, and mask, which throws away what is not in m. <bookmark mark='b'/> "
-            "Over all masks of n elements the loop body runs three to the n times, not four to the n, because each "
-            "element is either outside the mask, in the mask but not the submask, or in both. We counted: exactly "
-            "three to the n, every time. <bookmark mark='c'/> That is the inner loop of dynamic programming over "
-            "subsets, for partitions, schedules and Steiner trees."
+            
+            "Sometimes you need every subset of every subset. <bookmark mark='a'/> These lines visit every subset "
+            "of m, from m itself down to nothing. Subtract one, then wipe out whatever wasn't in m. <bookmark "
+            "mark='b'/> How many visits in all? Each element is either outside the big set, in the big set only, "
+            "or in both. Three choices each, so three to the n. We counted, and it's exact. <bookmark mark='c'/> "
+            "Problems about splitting people into teams or jobs into shifts often have this loop at their heart."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code_))
             vo.wait_until("a")
@@ -124,16 +141,15 @@ class Bits(WatchScene):
                   r"\texttt{agrep}", font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            'Word packing is related to the Four Russians tradition, but the mechanisms should be distinguished. '
-            "<bookmark mark='a'/> The historical method groups small subproblems and precomputes their possible "
-            'answers. Our experiments below use direct word-parallel operations rather than implementing that '
-            "complete table-based algorithm. <bookmark mark='b'/> Packed transitive closure processes sixty-four "
-            'columns per stored word. Every reachability result is checked against independent breadth-first '
-            "searches. <bookmark mark='c'/> The LCS experiment compares full dynamic programming with a "
-            'multiword bit algorithm on the same generated strings. Carry propagation spans all words of a row; '
-            'the measured ratios are in the table. Both programs run three times and retain their raw clocks. '
-            "<bookmark mark='d'/> Packing can improve constants and word-operation counts, while storage, "
-            'preprocessing and multiword work remain part of the cost model.'
+            
+            "Put those sixty-four answers in one word to work, and big jobs shrink. The idea goes back to a 1970 "
+            "paper, known as the method of the Four Russians. <bookmark mark='a'/> They cut a problem into tiny "
+            "pieces and looked the answers up in a table. We do something simpler, and let the processor handle "
+            "sixty-four bits at a time. <bookmark mark='b'/> Which cities can reach which others? Packed "
+            "sixty-four to a word, the answers come much faster, and separate searches confirm every one. "
+            "<bookmark mark='c'/> What do two long texts have in common? Same story. Both ratios are in the "
+            "table. <bookmark mark='d'/> It's still the same amount of work in the end, only packed more tightly. "
+            "But a constant factor that large is worth having."
         ) as vo:
             self.play(FadeIn(head), FadeIn(notes[0]))
             vo.wait_until("a")

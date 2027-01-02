@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, module_box
 
@@ -19,11 +21,28 @@ def _barrier(edge, t=0.0):
 class Exactly(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.keyed()
         self.barriers()
         self.recover()
         self.sinks()
         self.endtoend()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're counting a jar of coins. Past three thousand, the phone rings, and the number is gone. "
+            "<bookmark mark='a'/> Start again, and you've lost an hour. Guess where you were, and some coins are "
+            "counted twice, or never. <bookmark mark='b'/> But suppose you wrote the total down every hundred "
+            "coins, and pushed those aside. <bookmark mark='c'/> Then an interruption costs you a minute, and the "
+            "answer is still exact."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("coins_up + desk_phone"), r"three thousand and... what?"),
+                B.Panel(picture("coin > coin > ?"), r"twice, or never?"),
+                B.Panel(B.row(B.coins(6), B.note_(r'3100', '#FFD166', 80), buff=1.0), r"write it down every hundred"),
+                B.Panel(picture("!hourglass"), r"lose a minute, not the count"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Exactly-once state", r"What does a crash do to a running count?", lit=(1985, 2015), extra=((1985, r"Chandy and Lamport: \ snapshots"),
@@ -134,16 +153,16 @@ class Exactly(WatchScene):
             ds = [Dot(e.point_from_proportion(t0), radius=0.06, color=color) for e in edges]
             return ds, [d.animate.move_to(e.point_from_proportion(t1)) for d, e in zip(ds, edges)]
         with self.voiceover(
-            "Paris Carbone and his colleagues gave Apache Flink its answer in 2015, a descendant of Chandy and "
-            "Lamport's snapshots from Part 38. <bookmark mark='a'/> Records flow from two sources, through two "
-            "keyed counters, to a sink. <bookmark mark='b'/> To take a checkpoint, each source records its offset "
-            "and injects a barrier, a marker that travels with the records. <bookmark mark='c'/> A counter with "
-            "two inputs waits until the barrier has arrived on both, holding back the input that delivered it "
-            "first, so that its state reflects every event before the barrier and none after. That is alignment. "
-            "<bookmark mark='d'/> Then it copies its state to storage, in the background, and passes the barrier "
-            "on. <bookmark mark='e'/> When the sink has every barrier, the checkpoint is complete: offsets and "
-            "states that describe one consistent cut through the computation. With no cycles and aligned barriers, "
-            "no records in flight need saving."
+            
+            "The answer used by Apache Flink, published in 2015, takes a photograph of a running system without "
+            "stopping it. <bookmark mark='a'/> Records flow from two sources, through two counters, to a sink. "
+            "<bookmark mark='b'/> To take a checkpoint, each source notes its offset and sends a marker, called a "
+            "barrier, down the line among the records. <bookmark mark='c'/> A counter with two inputs waits for "
+            "the barrier on both, and holds back the one that came first. Then its state reflects everything "
+            "before the barrier and nothing after. That's called alignment. <bookmark mark='d'/> It saves its "
+            "state in the background, and passes the barrier on. <bookmark mark='e'/> When the sink has every "
+            "barrier, the checkpoint is complete: offsets and states that belong to one consistent moment. With "
+            "no cycles and aligned barriers, no records in flight need saving."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(b) for b in S + C + [K]], *[Create(e) for e in list(se.values()) + ce],
                       Create(store), FadeIn(stl))
@@ -308,14 +327,14 @@ class Exactly(WatchScene):
                           r"needs in 2017", 12.4, font_size=20, color=KERN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).next_to(wl, DOWN, buff=0.8).set_x(0)
         with self.voiceover(
-            "Inside, the state is now exact; outside, some results may have been seen twice. "
-            "<bookmark mark='a'/> One fix is an idempotent sink. Each result is written as an upsert, keyed by its "
-            "window and key, so writing the same answer again leaves the table unchanged. "
-            "<bookmark mark='b'/> The other is a transactional sink. Everything written since the last checkpoint "
-            "goes into an open transaction that readers cannot see; when the checkpoint completes, it commits. "
-            "<bookmark mark='c'/> After a crash the open transaction is aborted and its records are written again, "
-            "so readers see each one once. <bookmark mark='d'/> This is two-phase commit from Part 39, with the "
-            "checkpoint as coordinator; Kafka gained the transactions it needs in 2017."
+            
+            "Inside, the state is now exact. Outside, some results may have been seen twice. <bookmark mark='a'/> "
+            "One fix is to make repeats harmless. Write each result under its window and key, and writing the "
+            "same answer again changes nothing. That's an idempotent sink. <bookmark mark='b'/> The other is to "
+            "hold everything since the last checkpoint in an open transaction that readers can't see. When the "
+            "checkpoint completes, it commits. <bookmark mark='c'/> After a crash, the open transaction is thrown "
+            "away and its records written again, so readers see each one once. <bookmark mark='d'/> This is "
+            "two-phase commit, with the checkpoint in charge. Kafka gained the transactions it needs in 2017."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lt), FadeIn(tab), Create(frame), FadeIn(rt), GrowArrow(axis), FadeIn(cks),
                       FadeIn(ill))
@@ -368,13 +387,14 @@ class Exactly(WatchScene):
                           color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(fails, DOWN, buff=0.8).set_x(0)
         with self.voiceover(
-            "So exactly-once is never the property of one component. <bookmark mark='a'/> It needs a source that "
-            "can be rewound to an offset, which is why logs sit at the front of these pipelines; state checkpointed "
-            "together with those offsets; and a sink that is idempotent or transactional. <bookmark mark='b'/> "
-            "Remove any one and the guarantee falls: a source that cannot rewind loses events, and a sink that "
-            "sends an email sends it twice. <bookmark mark='c'/> Even then, events may be processed more than once; "
-            "what is exact is their effect. It is the end-to-end argument of Saltzer, Reed and Clark, from Part 36: "
-            "a guarantee can only be made at the ends."
+            
+            "So no single part can promise exactly-once. <bookmark mark='a'/> It takes a source that can be "
+            "rewound, which is why there's a log at the front. It takes state saved together with its place in "
+            "the log. And it takes an output where repeats do no harm, or that commits all at once. <bookmark "
+            "mark='b'/> Take any one away and the promise breaks. A source that can't rewind loses events, and an "
+            "output that sends emails sends them twice. <bookmark mark='c'/> Even then, an event may be processed "
+            "more than once. What is exact is its effect. A promise like this can only be kept from end to end, "
+            "never by one piece in the middle."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

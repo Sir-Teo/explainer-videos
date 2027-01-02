@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, mono, words)
 
@@ -17,9 +18,25 @@ def cell_text(c):
 class CookLevin(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tableau()
         self.formula()
         self.sizes()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody hands you an old film and asks whether any of it is faked. <bookmark mark='a'/> Just look "
+            "at each picture and the one after it. If every tiny step is possible, the whole film hangs together. "
+            "<bookmark mark='b'/> A computer at work is a film too, with one row of symbols for each tick of the "
+            "clock. <bookmark mark='c'/> So could a list of tiny rules describe everything a computer does?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("film_roll"), r"is any of it faked?"),
+                B.Panel(picture("photo > photo > photo"), r"check one step at a time"),
+                B.Panel(B.row(D.laptop(2.3),B.arrow(),pix.grid([[1,0,0,0,0],[0,1,0,0,0],[0,0,1,0,0],[0,0,0,1,0]],on="#FFD166",side=0.55),buff=0.7), r"a computer is a film too"),
+                B.Panel(picture("clipboard > laptop"), r"rules for everything it does?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Cook--Levin: \ SAT is NP-complete", r"How can one formula capture every NP problem?", lit=(1971, 1973), extra=((1971, r"Cook"), (1973, r"Levin")), part=PART, said="Chapter five. Cook-Levin: SAT is NP-complete.")
@@ -64,7 +81,15 @@ class CookLevin(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(g, RIGHT, buff=0.6).align_to(g, UP)
         fit_right(notes)
         with self.voiceover(
-            "Cook and Levin encoded bounded nondeterministic computation as satisfiability. <bookmark mark='a'/> A tableau records configurations in rows: tape symbols, state and head position. <bookmark mark='b'/> Our tiny machine scans right and may enter an accepting state when it reads a one. Acceptance is made absorbing. <bookmark mark='c'/> The displayed input zero zero one zero has six rows, hence at most five transitions, with explicit borders. One accepting run reaches acceptance after three transitions. <bookmark mark='d'/> Adjacent rows are constrained by overlapping two-by-three windows. <bookmark mark='e'/> We enumerate the legal local patterns for this fixed machine; the count is specific to its alphabet and transition rules. <bookmark mark='f'/> The start row has exactly one head, and legal overlapping windows enforce a valid successor. We also check each decoded whole configuration directly, independently of the window encoding."
+            
+            "Let's write out a computer's whole run as a table. <bookmark mark='a'/> Each row is one moment: the "
+            "symbols on the tape, and where the machine is. <bookmark mark='b'/> This tiny machine walks to the "
+            "right. When it reads a one, it may jump to yes, and there it stays. <bookmark mark='c'/> Its input "
+            "is zero, zero, one, zero, and six rows leave room for five steps. This run reaches yes after three. "
+            "<bookmark mark='d'/> Now look through a small window, two rows by three columns. <bookmark "
+            "mark='e'/> The machine only changes things right beside itself, so there's a fixed list of windows "
+            "that are allowed. <bookmark mark='f'/> Start with one head in the first row. If every window is on "
+            "the list, every row follows from the one above."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -86,7 +111,17 @@ class CookLevin(WatchScene):
 
     def formula(self):
         with self.voiceover(
-            "Translate those conditions into Boolean variables. <bookmark mark='a'/> A variable says that a particular row and column contains one specified symbol or state-symbol pair. <bookmark mark='b'/> Exactly-one clauses give every cell a single value. <bookmark mark='c'/> Unit clauses fix the initial input and head. <bookmark mark='d'/> Auxiliary choices enforce one legal window at every position between adjacent rows. <bookmark mark='e'/> The final row must contain the accepting state. Because that state is absorbing, earlier acceptance extends to the final row. <bookmark mark='f'/> The formula is satisfiable exactly when an accepting branch fits this row budget. <bookmark mark='g'/> For a fixed machine, quadratic many cells and window positions, each with a constant-size local encoding, give polynomial formula size. <bookmark mark='h'/> The construction uses the machine, input and time bound without knowing an accepting branch. Applying it to any polynomial-time NP verifier proves SAT NP-complete."
+            
+            
+            "Now turn the table into one big formula of trues and falses. <bookmark mark='a'/> There's a variable "
+            "for each possible fact, such as: this cell holds this symbol. <bookmark mark='b'/> One set of rules "
+            "says that every cell holds exactly one thing. <bookmark mark='c'/> Another says that the first row "
+            "is the input. <bookmark mark='d'/> Another says that every window is on the list. <bookmark "
+            "mark='e'/> And the last row must say yes. <bookmark mark='f'/> So the formula can be satisfied "
+            "exactly when the machine has some way to reach yes in time. <bookmark mark='g'/> A table with T rows "
+            "has about T squared cells, and each needs only a few rules. <bookmark mark='h'/> And we wrote it "
+            "without knowing the answer. Do the same for the checker of any problem in NP, and it becomes a "
+            "question about a formula. So satisfiability, SAT for short, is NP-complete."
         ) as vo:
             B.storyboard(self, vo, "abcdefgh", [
                 B.Panel(B.row(pix.grid([[0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0]], on=HEAD, side=0.6), B.arrow(), pix.math(r"\varphi", HEAD, 200), buff=0.9), r"turn the whole run into one formula", HEAD),
@@ -119,7 +154,12 @@ class CookLevin(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "We ran the finite construction. <bookmark mark='a'/> Inputs consisting of zeros followed by a one, of lengths two through eight, produce the displayed variable and clause counts. Full formulas and solver models are retained. <bookmark mark='b'/> Every decoded accepting tableau is checked against whole-machine transitions, and a separate configuration search confirms the bounded acceptance result. The all-zero example is rejected within its stated budget. <bookmark mark='c'/> These experiments check our implementation. The general theorem follows from the encoding argument and its polynomial bound, rather than from extrapolating the seven measurements."
+            
+            "We built these formulas and solved them. <bookmark mark='a'/> The inputs are some zeros and then a "
+            "one, from two to eight symbols long. Here's how many variables and rules each one needs. <bookmark "
+            "mark='b'/> Our solver found a run that reaches yes, and we checked it against the machine itself. "
+            "For an input of only zeros, it showed that there's no such run within the rows we gave it. <bookmark "
+            "mark='c'/> Seven examples don't prove a theorem, though. The argument you've just seen does that."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

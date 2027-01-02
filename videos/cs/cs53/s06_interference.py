@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs53.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -49,11 +52,27 @@ def wires(ys, x0, x1):
 class Interference(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.twice()
         self.kickback()
         self.deutsch()
         self.jozsa()
         self.resource()
+
+    def way_in(self):
+        with self.voiceover(
+            "Put on a pair of noise-cancelling headphones, and the roar of the aeroplane sinks away. <bookmark "
+            "mark='a'/> The trick is to add another sound. <bookmark mark='b'/> Where one wave goes up, the other "
+            "goes down, and the two together are almost nothing. <bookmark mark='c'/> You can't do that with "
+            "chances. Two chances of rain never add up to a dry day. But what if the chances came from waves?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("plane > headphones"), r"the roar sinks away"),
+                B.Panel(picture("speaker + speaker"), r"it adds another sound"),
+                B.Panel(B.plot((lambda x: 0.5 + 0.35 * math.sin(12.6 * x), '#5AC8FA'), (lambda x: 0.5 - 0.35 * math.sin(12.6 * x), '#FF7A7A')), r"up here, down there: nothing left"),
+                B.Panel(B.row(B.pic('rain', 2.0), B.say_(r'+'), B.pic('rain', 2.0), B.say_(r'$\neq$'), D.sun(0.7), buff=0.5), r"chances only ever add up"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Interference as a resource", r"Where does a quantum speed-up come from?", lit=(1985, 1992, 1998), extra=((1985, r"Deutsch: \ one query for two values"),
@@ -178,14 +197,15 @@ class Interference(WatchScene):
                              r"on one basis state, \ but a relative sign in a superposition, \ and signs interfere",
                              12.4, font_size=19, color=WHITE).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "First we need the function as a gate. <bookmark mark='a'/> The "
-            "oracle maps x and y to x and y exclusive-or f of x. It is reversible, and chapter one's compute, copy, "
-            "uncompute builds it from any classical circuit without leaving garbage behind. "
-            "<bookmark mark='b'/> Now feed the target the minus state. <bookmark mark='c'/> If f of x is zero, nothing "
-            "flips. If f of x is one, the two terms of the minus state swap places, which is the same state times "
-            "minus one. <bookmark mark='d'/> Either way the target comes out unchanged, and the input has picked up "
-            "a sign, minus one to the f of x. The answer has been kicked back into the phase. On a single basis state "
-            "a sign is invisible, but in a superposition it is a relative sign, and relative signs interfere."
+            
+            "First we need the function as a gate. <bookmark mark='a'/> The oracle takes x and y, keeps x, and "
+            "flips y if f of x is one. So it can be undone, and it can be built from any ordinary circuit. "
+            "<bookmark mark='b'/> Now feed the second wire the minus state. <bookmark mark='c'/> If f of x is "
+            "zero, nothing flips. If it's one, the two halves of the minus state change places, and that's the "
+            "same state with a minus sign in front. <bookmark mark='d'/> Either way the second wire comes out as "
+            "it went in, and the sign lands on the input. The answer has been kicked back into the phase. On a "
+            "single input nobody can see that sign. But in a superposition some have it and some don't, and then "
+            "they interfere."
         ) as vo:
             self.play(FadeIn(head), Create(w), FadeIn(box), FadeIn(ins))
             vo.wait_until("a")
@@ -349,16 +369,15 @@ class Interference(WatchScene):
                              r"the quantum circuit asks once \ (Deutsch and Jozsa, \ 1992)", 12.4, font_size=19,
                              color=HEAD).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "In 1992 Deutsch and Richard Jozsa scaled this up to n bits. The function is promised to be either "
-            "constant, or balanced, zero on exactly half its inputs. <bookmark mark='a'/> Hadamards on four qubits "
-            "give sixteen equal amplitudes. <bookmark mark='b'/> The oracle stamps a sign on each, and Hadamards "
-            "again bring them together. For a constant function every sign agrees, and all the amplitude piles onto "
-            "zero zero zero zero. <bookmark mark='c'/> For a balanced function, the signs cancel exactly there, and "
-            "the amplitude lands somewhere else, a different place for each function. "
-            "<bookmark mark='d'/> Why? The amplitude of all zeros after the last Hadamards is the average of the "
-            "signs: plus or minus one if f is constant, zero if it is balanced. <bookmark mark='e'/> Our simulator "
-            "measures all zeros with probability one or zero. A deterministic classical algorithm would need nine "
-            "evaluations in the worst case; this needs one."
+            
+            "In 1992 Deutsch and Richard Jozsa did it with n bits. Somebody promises that the function is either "
+            "constant, or zero on exactly half its inputs, which is called balanced. <bookmark mark='a'/> "
+            "Hadamards on four qubits give sixteen equal amplitudes. <bookmark mark='b'/> The oracle puts a sign "
+            "on each, and more Hadamards bring them together. If the function is constant, every sign agrees, and "
+            "everything piles up on zero zero zero zero. <bookmark mark='c'/> If it's balanced, the signs cancel "
+            "exactly there, and it all lands somewhere else. <bookmark mark='d'/> Why? What ends up on all zeros "
+            "is the average of the signs. That's plus or minus one for constant, and zero for balanced. <bookmark "
+            "mark='e'/> So one query settles it. An ordinary program that has to be certain might need nine."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ends))
             vo.wait_until("a")
@@ -427,15 +446,15 @@ class Interference(WatchScene):
         rt.align_to(rr, LEFT)
         div = DashedLine([0.3, 0.6, 0], [0.3, -3.4, 0], color=GREY_D, dash_length=0.08)
         with self.voiceover(
-            "This is the recipe for the next five chapters. <bookmark mark='a'/> Spread out over every input with "
-            "Hadamards; mark each input's answer in its phase with the oracle; then apply a transform under which the "
-            "wrong answers cancel. <bookmark mark='b'/> It is tempting to say a quantum computer tries every answer in "
-            "parallel. But measure right after the oracle and you get one random input and its value, no better than "
-            "one classical query. The gain is all in the third step. <bookmark mark='c'/> And we should be honest "
-            "about Deutsch–Jozsa. Its advantage is over certainty. A randomized classical test that checks k random "
-            "inputs is fooled by a balanced function with probability at most two to the one minus k. Ten queries, "
-            "and it is almost never wrong. An exponential gap against randomized algorithms needs a harder problem, "
-            "and Daniel Simon found one."
+            
+            "That's the recipe for everything to come. <bookmark mark='a'/> Spread out over every input. Mark "
+            "each answer in its phase. Then bring them together so that the wrong ones cancel. <bookmark "
+            "mark='b'/> People say a quantum computer tries every answer at once. But look straight after the "
+            "second step, and you get one random input and its value, just like one ordinary query. All the gain "
+            "is in the third step. <bookmark mark='c'/> And let's be honest about this example. It only beats "
+            "somebody who has to be certain. Try k random inputs, and a balanced function fools you with "
+            "probability at most two to the one minus k. After ten you're almost never wrong. To beat chance "
+            "itself you need a harder problem, and Daniel Simon found one."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

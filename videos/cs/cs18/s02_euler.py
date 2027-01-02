@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, draw_graph, grid_table,
                                    load, mono, words)
@@ -10,9 +14,25 @@ from videos.cs.cs18.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Euler(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.theorem()
         self.hierholzer()
         self.representation()
+
+    def way_in(self):
+        with self.voiceover(
+            "Draw this house without lifting your pencil, and without going over a line twice. <bookmark "
+            "mark='a'/> Start at a bottom corner, and you can do it. <bookmark mark='b'/> Start at the tip of the "
+            "roof, and you'll get stuck every time. <bookmark mark='c'/> It has nothing to do with skill. One "
+            "look at the corners tells you, before you draw anything."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.graph({'a': (-1.0, -1.2), 'b': (1.0, -1.2), 'c': (1.0, 0.5), 'd': (-1.0, 0.5), 'e': (0, 1.6)}, ['ab', 'bc', 'cd', 'ad', 'ac', 'bd', 'ce', 'de'], lit=(), r=0.22, names={k: '' for k in 'abcde'}), r"every line once, in one go"),
+                B.Panel(pix.graph({'a': (-1.0, -1.2), 'b': (1.0, -1.2), 'c': (1.0, 0.5), 'd': (-1.0, 0.5), 'e': (0, 1.6)}, ['ab', 'bc', 'cd', 'ad', 'ac', 'bd', 'ce', 'de'], lit=('a', 'b'), r=0.22, names={k: '' for k in 'abcde'}), r"start here, and it works"),
+                B.Panel(pix.graph({'a': (-1.0, -1.2), 'b': (1.0, -1.2), 'c': (1.0, 0.5), 'd': (-1.0, 0.5), 'e': (0, 1.6)}, ['ab', 'bc', 'cd', 'ad', 'ac', 'bd', 'ce', 'de'], lit=('e',), r=0.22, names={k: '' for k in 'abcde'}), r"start here, and you get stuck"),
+                B.Panel(B.row(D.magnifier(1.2), pix.graph({'a': (-1.0, -1.2), 'b': (1.0, -1.2), 'c': (1.0, 0.5), 'd': (-1.0, 0.5), 'e': (0, 1.6)}, ['ab', 'bc', 'cd', 'ad', 'ac', 'bd', 'ce', 'de'], lit=('a', 'b', 'c', 'd', 'e'), r=0.22, names={k: '' for k in 'abcde'}), buff=0.8), r"the corners already know"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Euler's bridges, \ and how to store a graph", r"When can you use every edge once?", lit=(1736,), extra=((1736, r"Euler: \ the seven bridges"),
@@ -49,15 +69,15 @@ class Euler(WatchScene):
         if pts.width > 7.2:
             pts.scale_to_fit_width(7.2).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
-            "Euler's argument counts entrances and exits. <bookmark mark='a'/> Passing through a vertex "
-            "uses two incident edges, one arriving and one leaving. <bookmark mark='b'/> A closed trail "
-            "using every edge once therefore requires even degree everywhere; a loop contributes two to "
-            "degree. <bookmark mark='c'/> An open trail with different endpoints instead has exactly two "
-            "odd vertices. In either case all vertices incident to edges must lie in one connected "
-            "component. <bookmark mark='d'/> Königsberg has degrees five, three, three and three: four "
-            "odd vertices, so neither kind of trail can cross every bridge once. <bookmark mark='e'/> For"
-            " a connected graph, the even-degree condition is also sufficient. Hierholzer's construction,"
-            " published in 1873, gives the circuit explicitly."
+            
+            "Euler counted the ways in and the ways out. <bookmark mark='a'/> Every time you pass through a "
+            "place, you use up two bridges: one to arrive, and one to leave. <bookmark mark='b'/> So if you want "
+            "to end where you began, every place needs an even number of bridges. <bookmark mark='c'/> If you may "
+            "end somewhere else, then exactly two places can be odd: where you start, and where you stop. And of "
+            "course the bridges must all hang together. <bookmark mark='d'/> Königsberg has five, three, three "
+            "and three. Four odd places, so the walk is impossible. <bookmark mark='e'/> It works the other way "
+            "too. If everything is connected and every number is even, there is always a round trip. Hierholzer's "
+            "method, published in 1873, finds it."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(n) for n in nodes.values()], *[Create(es[k]) for k in
                                                                            (("K", "E"), ("N", "E"), ("S", "E"))],
@@ -138,7 +158,13 @@ class Euler(WatchScene):
                          font_size=20,color=YES).next_to(times,DOWN,buff=.2)
         scope = label(r"different execution paths; packed-bit scan and cache-level causes are unmeasured",
                       font_size=20,color=GREY_A).to_edge(DOWN,buff=.35)
-        with self.voiceover("Storage models and measured programs are different things. <bookmark mark='a'/> Adjacency lists need order V plus E entries. The first table estimates eight-byte neighbour entries and row references; it excludes Python object overhead. <bookmark mark='b'/> An ideal packed matrix uses one bit per ordered vertex pair. Our measured NumPy boolean matrix instead uses one byte per cell; its actual data allocation is shown separately. <bookmark mark='c'/> The timing table scans the complete graph three times and reports the minimum: Python visits every list entry, while NumPy counts each complete boolean row. Both must count exactly twice the undirected edges. <bookmark mark='d'/> The dense case favours this vectorized matrix scan on this host.") as vo:
+        with self.voiceover(
+            "How do you store a graph? <bookmark mark='a'/> You can give every vertex a list of its neighbours. "
+            "That takes room for each vertex and each edge, and no more. <bookmark mark='b'/> Or you can draw a "
+            "big table, with a box for every pair. At best a box is one bit. NumPy spends a whole byte on it. "
+            "<bookmark mark='c'/> Then we timed both, reading the whole graph. Python goes through the lists one "
+            "entry at a time, and NumPy counts whole rows. Both must find every edge twice. <bookmark mark='d'/> "
+            "When the graph is dense, the table wins here. When it's sparse, most of the table is empty.") as vo:
             self.play(FadeIn(head),FadeIn(tab),FadeIn(memory))
             vo.wait_until('a')
             self.play(Indicate(VGroup(*[row[2] for row in tab.cells]),color=YES),run_time=.7)

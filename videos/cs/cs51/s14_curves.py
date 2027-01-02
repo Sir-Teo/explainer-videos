@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs51.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -69,9 +71,25 @@ def mesh_mob(V, F, center, scale=0.72, yaw=35, pitch=24, stroke=0.6):
 class Curves(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.casteljau()
         self.bernstein()
         self.fonts()
+
+    def way_in(self):
+        with self.voiceover(
+            "Long before computers, boat builders had to draw the curve of a hull. <bookmark mark='a'/> They took "
+            "a thin, springy strip of wood, and bent it round a few weights on the floor. <bookmark mark='b'/> "
+            "Move one, and the whole line follows, still smooth. <bookmark mark='c'/> A computer has no wood to "
+            "bend. But it can have the weights. How do you get the curve from a handful of points?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("sailboat"), r"how do you draw a hull?"),
+                B.Panel(B.row(CubicBezier([-3.2, -0.9, 0], [-1.6, 1.6, 0], [1.2, 1.5, 0], [3.2, -0.7, 0], color='#E0A458', stroke_width=14)), r"bend a strip of wood"),
+                B.Panel(B.row(CubicBezier([-3.2, -0.9, 0], [-1.0, 2.8, 0], [1.4, -1.0, 0], [3.2, 0.7, 0], color='#E0A458', stroke_width=14)), r"move a weight, the line follows"),
+                B.Panel(B.row(*[Dot(radius=0.2, color='#FFD166').shift(UP * y) for y in (-0.9, 1.0, 1.2, -0.6)], buff=1.3), r"only the weights are left"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Curves, \ surfaces and fonts", r"How do a few numbers draw a smooth shape?", lit=(1959, 1978, 1997), extra=((1959, r"de Casteljau at Citro\"en"),
@@ -215,14 +233,14 @@ class Curves(WatchScene):
         quad = ParametricFunction(lambda t: (1 - t) ** 2 * P3[0] + 2 * (1 - t) * t * P3[1] + t * t * P3[2],
                                   t_range=[0, 1, 0.02], color=YES, stroke_width=6)
         with self.voiceover(
-            "What polynomial is the construction computing? <bookmark mark='a'/> One level is a linear "
-            "interpolation between two points. <bookmark mark='b'/> Two levels nest them, a lerp of lerps. "
-            "<bookmark mark='c'/> Multiply out, and the quadratic weights are one minus t squared, two t times one "
-            "minus t, and t squared. <bookmark mark='d'/> Three levels give the cubic, and its four weights are "
-            "the Bernstein polynomials. <bookmark mark='e'/> They are never negative and always sum to one. So the "
-            "curve stays inside the convex hull of its control points; it starts and ends on the end points, "
-            "tangent to the first and last legs; and moving the four points by a matrix moves the curve, so chapter "
-            "one's transforms act on control points alone."
+            
+            "What formula is hidden in that drawing? <bookmark mark='a'/> One level slides between two points. "
+            "<bookmark mark='b'/> Two levels slide between two sliding points. <bookmark mark='c'/> Multiply it "
+            "out, and the weights are one minus t squared, two t times one minus t, and t squared. <bookmark "
+            "mark='d'/> Three levels give the cubic. Its four weights are called the Bernstein polynomials. "
+            "<bookmark mark='e'/> They're never negative, and they always add up to one. So the curve can't "
+            "wander outside the shape its points make. It starts at the first and ends at the last. And to move "
+            "the whole curve, you only have to move four points."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ctrl), FadeIn(names))
             vo.wait_until("a")

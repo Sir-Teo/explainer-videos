@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -7,9 +10,25 @@ from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Hierarchy(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.time()
         self.zoo()
         self.savitch()
+
+    def way_in(self):
+        with self.voiceover(
+            "One pupil gets an hour for the exam, and her friend gets the whole day. Surely the friend can answer "
+            "more. <bookmark mark='a'/> But perhaps a cleverer pupil could always manage it in the hour. "
+            "<bookmark mark='b'/> To be certain, you'd have to set a question that no genius could finish in an "
+            "hour, and that anyone can finish in a day. <bookmark mark='c'/> Can such a question be written?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(D.person(2.3),r"an hour",size=48),B.named(D.person(2.3),r"a whole day",size=48),buff=1.6), r"who can answer more?"),
+                B.Panel(picture("person > bulb > clock"), r"or just be cleverer?"),
+                B.Panel(picture("exam + hourglass"), r"too long for any genius"),
+                B.Panel(picture("exam > ?"), r"can you write it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"More time, more problems", r"Does extra time always buy extra power?", lit=(1965, 1970), extra=((1965, r"Hartmanis--Stearns"), (1970, r"Savitch")), part=PART, said="Chapter two. More time, more problems.")
@@ -38,7 +57,18 @@ class Hierarchy(WatchScene):
         cons = label('$\\mathrm{P}\\subsetneq\\mathrm{EXP}$: some EXP languages are outside P; no P/NP separation follows',
                      font_size=24, color=HEAD).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "Can extra time provably add power? <bookmark mark='a'/> Yes. In a standard deterministic multitape model, for constructible bounds f and g at least n, f times log f being little-o of g gives a strict inclusion from TIME f to TIME g. The gap condition matters. <bookmark mark='b'/> Here is the diagonal idea, with technical clock choices suppressed. Decode a machine from a padded input, simulate that machine on the entire input, and reverse acceptance after a clock expires. <bookmark mark='c'/> Choose the clock so simulation fits the larger budget while eventually exceeding every fixed constant times the smaller one. <bookmark mark='d'/> Suppose a smaller-time decider recognized this diagonal language. <bookmark mark='e'/> It has arbitrarily long padded descriptions, so choose one beyond its runtime constants and finite exceptions. On that input the simulation finishes and reverses its answer. <bookmark mark='f'/> That contradiction proves a separation. Padding and overhead are essential parts of the theorem, not optional details. <bookmark mark='g'/> One consequence is P strictly contained in EXP. This does not separate P from NP."
+            
+            
+            "Does more time really let you solve more? <bookmark mark='a'/> Yes, and it's a theorem. Give a "
+            "machine clearly more time, a bit more than a logarithm's worth, and it can solve problems that were "
+            "out of reach. <bookmark mark='b'/> The proof builds a contrary machine. It reads another machine's "
+            "description, runs it on the same input, and gives the opposite answer. <bookmark mark='c'/> A clock "
+            "stops it, but it has enough time to imitate any machine with the smaller budget. <bookmark "
+            "mark='d'/> Now suppose one of those faster machines solved the same problem. <bookmark mark='e'/> "
+            "Feed the contrary machine its description, padded out to be long enough. The imitation finishes, and "
+            "the answer is reversed. <bookmark mark='f'/> So they disagree, and no faster machine can do the job. "
+            "<bookmark mark='g'/> One result is that exponential time beats polynomial time. About P and NP, it "
+            "says nothing."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -77,15 +107,15 @@ class Hierarchy(WatchScene):
             notes.width = 6.3
             notes.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "Here is the map of the classes this part needs. <bookmark mark='a'/> Logarithmic space, its "
-            "nondeterministic version, polynomial time, NP, polynomial space, exponential time, exponential space. "
-            "Each sits inside the next. <bookmark mark='b'/> The hierarchy theorems prove that some of these are "
-            "different. P is not exponential time; logarithmic space is not polynomial space. <bookmark "
-            "mark='c'/> So between P and exponential time at least one inclusion is strict, but nobody knows which. "
-            "Every one of them might be strict. <bookmark mark='d'/> Space behaves differently from time because "
-            "it can be reused. A machine that runs for t steps can visit at most t cells, and a machine using s "
-            "cells has at most exponentially many configurations in s, so it either halts within that many steps "
-            "or loops forever."
+            
+            "Here's a map of the territory. <bookmark mark='a'/> From the inside out: very little memory, called "
+            "L, and the same with guessing, NL. Then P, then NP, then polynomial memory, exponential time and "
+            "exponential memory. Each one sits inside the next. <bookmark mark='b'/> Some of them are known to be "
+            "different. P isn't exponential time, and very little memory isn't polynomial memory. <bookmark "
+            "mark='c'/> So somewhere between P and exponential time there's a real step. Nobody knows where. "
+            "<bookmark mark='d'/> Memory isn't like time, because you can use it again. A machine with s cells "
+            "can only be in so many situations, at most exponentially many. After that it's going round in "
+            "circles."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -123,7 +153,17 @@ class Hierarchy(WatchScene):
             notes.width = 6.9 - notes.get_left()[0]
             notes.next_to(tab, RIGHT, buff=0.7).align_to(tab, UP)
         with self.voiceover(
-            "Savitch's theorem removes nondeterminism at a space cost. <bookmark mark='a'/> For a suitable space bound s at least log n, nondeterministic space s is contained in deterministic space of order s squared. To test reachability within t edges, use zero edges for equality, one for an edge or equality, and otherwise try every midpoint with integer half-budgets. <bookmark mark='b'/> Our path examples measure actual recursive calls and depths. <bookmark mark='c'/> A theoretical recursive frame stores only a constant number of configurations, the midpoint iterator and a budget. <bookmark mark='d'/> With a read-only input and s at least log n, the configuration count is exponential in s. Logarithmically many recursive levels therefore use order s squared space. <bookmark mark='e'/> Time can be very large; these finite path counts illustrate that cost without proving a growth law. <bookmark mark='f'/> Consequently PSPACE equals NPSPACE. The analogous polynomial-time question is still open."
+            
+            
+            "If memory is what you're short of, how much does lucky guessing help? Hardly at all. <bookmark "
+            "mark='a'/> Ask whether you can get from here to there in t steps. Try every possible halfway point, "
+            "and ask the same question twice, with half the steps each time. This is Savitch's theorem: guessing "
+            "with s cells can be replaced by plain work with about s squared. <bookmark mark='b'/> These are the "
+            "calls and depths we measured on paths. <bookmark mark='c'/> At each depth you only remember a start, "
+            "an end, a midpoint and a count. <bookmark mark='d'/> The steps halve each time, so there are about s "
+            "depths, each holding about s cells. That's s squared. <bookmark mark='e'/> It can take ages. "
+            "<bookmark mark='f'/> So for polynomial memory, guessing adds nothing. For polynomial time, nobody "
+            "knows."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

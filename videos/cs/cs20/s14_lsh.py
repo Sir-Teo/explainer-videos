@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import random
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
 
@@ -13,10 +14,26 @@ from videos.cs.cs20.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Lsh(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.jaccard()
         self.minhash()
         self.bands()
         self.novels()
+
+    def way_in(self):
+        with self.voiceover(
+            "A teacher is reading essays, and something feels familiar. Hasn't this one been in the pile before, "
+            "with a few words changed? <bookmark mark='a'/> With thirty essays, you can go back and look. "
+            "<bookmark mark='b'/> With a million, comparing each one with all the others would never end. "
+            "<bookmark mark='c'/> The trick is to make copies fall into the same tray by themselves."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("two_docs > ?"), r"haven't I read this before?"),
+                B.Panel(picture("folder > magnifier"), r"thirty essays: go back and look"),
+                B.Panel(picture("folder*16 > hourglass"), r"a million: never finished"),
+                B.Panel(B.row(B.pic('two_docs', 2.6), B.arrow(), pix.cells(['','2',''], lit=(1,), side=1.3), buff=0.7), r"let copies find each other"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Near-duplicates: \ MinHash and LSH", r"Which of 600 million pairs are alike?", lit=(1997, 1998), extra=((1997, r"Broder's MinHash"), (1998, r"Indyk--Motwani LSH")), part=PART, said='Chapter thirteen. Near-duplicates: MinHash and locality-sensitive hashing.')
@@ -84,14 +101,14 @@ class Lsh(WatchScene):
         ).arrange(DOWN, buff=0.3).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             (
-            "Broder popularized MinHash for document resemblance in 1997. <bookmark mark='a'/> First consider an "
-            "ideal uniform random permutation of the distinct shingles. <bookmark mark='b'/> The two minimums agree "
-            'exactly when the first element of their union belongs to the intersection. Every union element is '
-            "equally likely to be first. <bookmark mark='c'/> Therefore agreement probability is exactly Jaccard "
-            "similarity in this ideal model. <bookmark mark='d'/> With one hundred independent ideal rows, the "
-            'agreement fraction has worst-case standard error five hundredths. This is not a guaranteed plus-or-'
-            'minus-five-hundredths interval. Our fast affine hashes are an approximation to minwise randomness and '
-            'receive empirical validation; their Jaccard identity is not exact by this proof.'
+            
+            "In 1997 Andrei Broder found a way to compare two passages with a single number. <bookmark mark='a'/> "
+            "Put all their shingles in one random order. <bookmark mark='b'/> Now look at which comes first. If "
+            "it belongs to both passages, they agree. If it belongs to only one, they don't. Every shingle is "
+            "equally likely to be first. <bookmark mark='c'/> So the chance that they agree is exactly the share "
+            "they have in common. <bookmark mark='d'/> Do it a hundred times, and you have a good estimate, "
+            "typically within about five hundredths. Real programs use quick hashes in place of a truly random "
+            "order. So that's an approximation, and we tested it."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells), FadeIn(leg))
@@ -128,13 +145,14 @@ class Lsh(WatchScene):
                     ).next_to(ax, DOWN, buff=0.75)
         with self.voiceover(
             (
-            "Signatures are short, but all paragraph pairs are still numerous. <bookmark mark='a'/> Split each "
-            "signature into twenty bands of five rows and index each band. <bookmark mark='b'/> A pair becomes a "
-            "candidate if any band agrees exactly. <bookmark mark='c'/> Under independent ideal minwise rows, one "
-            'band matches with probability J to the fifth, and at least one matches with probability one minus one '
-            "minus J to the fifth, raised to the twentieth. <bookmark mark='d'/> This is a smooth probability curve,"
-            ' not a hard threshold. The six hundred planted edited copies compare empirical candidate rates with '
-            'that ideal curve. The affine-hash implementation can depart from the independent ideal model.'
+            
+            "Each passage is now just a hundred numbers. But there are still hundreds of millions of pairs. "
+            "<bookmark mark='a'/> So cut each hundred into twenty bands of five, and sort the passages by band. "
+            "<bookmark mark='b'/> Two passages are compared only if some band matches exactly. <bookmark "
+            "mark='c'/> Say they share a part J. One band matches with a chance of J to the fifth. With twenty "
+            "bands, at least one matches with the chance you see here. <bookmark mark='d'/> Near-copies almost "
+            "always meet, and strangers almost never do. In between, it's a smooth curve. The dots are six "
+            "hundred copies that we edited ourselves, to compare with the theory."
         )
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(xt), FadeIn(yt))

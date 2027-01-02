@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, mono,
                                    tag_box)
@@ -23,11 +26,28 @@ def frag(color, s=0.42):
 class Storage(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shapes()
         self.consistency()
         self.scatter()
         self.markov()
         self.nines()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have one photo of your great-grandmother, and you never want to lose it. So you make a copy, and "
+            "keep both in the same drawer. <bookmark mark='a'/> Then there's a fire. <bookmark mark='b'/> Next "
+            "time, one goes to your sister, and one to a friend by the sea. Now three houses would have to burn "
+            "down in the same week. <bookmark mark='c'/> How unlikely is that? The world's photo keepers need a "
+            "number."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("photo + photo"), r"two copies, one drawer"),
+                B.Panel(picture("flame > !photo"), r"and then a fire"),
+                B.Panel(B.row(*[B.row(D.house(1.7), B.pic('photo', 1.0), buff=0.1) for _ in range(3)], buff=0.8), r"three houses, far apart"),
+                B.Panel(picture("safe > ?"), r"how sure can you be?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Object storage and eleven nines", r"How can data outlive every disk that holds it?", lit=(2006, 2020), extra=((2006, r"Amazon S3"),

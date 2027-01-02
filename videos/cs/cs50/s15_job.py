@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace
 
@@ -12,10 +14,26 @@ FAULT_COL = {"crash": NO, "partition": LAM, "slow": KERN}
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.setup_()
         self.minutes()
         self.budget()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "Before a new car goes on sale, its makers drive it into a wall. They do it again with a seat belt, "
+            "and again with an airbag. <bookmark mark='a'/> Same car, same wall, same speed. <bookmark mark='b'/> "
+            "Only the protection changes, so they know what each part is worth. <bookmark mark='c'/> We have a "
+            "small service, and three ways to run it. Here comes the wall."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car > barrier"), r"drive it into a wall"),
+                B.Panel(picture("car = car = car"), r"the same crash, three times"),
+                B.Panel(picture("shield_check + price_tag"), r"what is each one worth?"),
+                B.Panel(picture("server_rack > barrier"), r"now our own service"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"The Job service under faults", r"What does it survive, \ and what does it cost?", lit=(2011, 2016), extra=((2011, r"Chaos Monkey"), (2016, r"Basiri et al.: \ chaos "

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, bar_chart, load, mono, trace
 
@@ -27,12 +29,28 @@ def fmt(v: float) -> str:
 class Defences(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.states()
         self.breaker()
         self.shedding()
         self.summary()
         self.bulkheads()
         self.degrade()
+
+    def way_in(self):
+        with self.voiceover(
+            "A small café has one cook, and fifty people come in for lunch. The waiter takes every order. "
+            "<bookmark mark='a'/> An hour later, people give up and leave, while the cook is still frying eggs "
+            "for empty chairs. <bookmark mark='b'/> Next door, the waiter says to the last thirty: sorry, we're "
+            "full. <bookmark mark='c'/> Twenty people have a good lunch. Saying no is how you get anything done."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p30 > restaurant"), r"fifty orders, one cook"),
+                B.Panel(picture("two_chairs + hourglass"), r"cooking for empty chairs"),
+                B.Panel(picture("stop_sign"), r"sorry, we're full"),
+                B.Panel(picture("p20 > heart"), r"twenty people have lunch"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Breakers, bulkheads and load shedding", r"How should a service say no?", lit=(2007, 2015), extra=((2007, r"Nygard: \ \textit{Release It!}"),
@@ -186,14 +204,14 @@ class Defences(WatchScene):
                              r"servers doing this, \ and serving newest first when the queue is long", 12.4,
                              font_size=19, color=WHITE).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "The server can defend itself too. <bookmark mark='a'/> Before serving a request, it checks how long "
-            "the request has waited, and drops it if that is over half a second, since its client is about to "
-            "give up. A rejection costs a fiftieth of an answer. <bookmark mark='b'/> Through the trigger it "
-            "sheds what it cannot serve in time, answers the rest at its reduced capacity, and afterwards "
-            "recovers at once. <bookmark mark='c'/> This is CoDel's idea from Part 37, moved from routers to "
-            "services: judge a queue by how long its requests have waited, not by its length. Ben Maurer "
-            "described Facebook's servers doing this in 2015, switching to last in, first out when the queue is "
-            "long, so that the newest requests are served first."
+            
+            "The server can defend itself too. <bookmark mark='a'/> Before it starts on a request, it looks at "
+            "how long the request has waited. Over half a second, and it's dropped, because that client is about "
+            "to give up. Saying no costs a fiftieth of an answer. <bookmark mark='b'/> During the trouble it "
+            "drops what it can't serve in time, answers the rest as fast as it can, and recovers at once. "
+            "<bookmark mark='c'/> The idea comes from routers: judge a queue by how long things have waited, not "
+            "by how long it is. In 2015 Facebook described servers that do this, and that serve the newest first "
+            "when the queue gets long."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), FadeIn(ylab), Create(cap_line), FadeIn(band), FadeIn(band_l))
             vo.wait_until("a")

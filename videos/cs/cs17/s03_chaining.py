@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, grid_table,
                                    load, mono, words)
@@ -8,10 +11,27 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Chaining(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.chains()
         self.lengths()
         self.universal()
         self.flooding()
+
+    def way_in(self):
+        with self.voiceover(
+            "A postman sorts letters into ten boxes, by the last digit of the house number. <bookmark mark='a'/> "
+            "When two letters belong in the same box, he puts them both in and flicks through. <bookmark "
+            "mark='b'/> Then somebody who dislikes him posts a thousand letters, all to houses ending in seven. "
+            "<bookmark mark='c'/> One box overflows, and nine are nearly empty. Is there a rule that nobody can "
+            "turn against you?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('envelope', 2.0), B.arrow(), pix.cells(list(range(10)), lit=(7,), side=0.75, size=36), buff=0.5), r"the last digit picks the box"),
+                B.Panel(picture("envelope + envelope > magnifier"), r"two in a box? flick through"),
+                B.Panel(B.row(B.many(lambda k: B.pic('envelope', 0.9), 20, 5), B.arrow(), B.say_(r'7', '#FF7A7A', 170), buff=0.7), r"a thousand letters, all for seven"),
+                B.Panel(picture("shield_check > ?"), r"a rule nobody can turn on you"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Chaining and universal hashing", r"What if an adversary picks the keys?", lit=(1979,), extra=((1979, r"Carter and Wegman: \ universal hashing"),), part=PART, said="Chapter two. Chaining, and universal hashing.")
@@ -45,14 +65,14 @@ class Chaining(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.6)
         with self.voiceover(
-            "The simplest answer is to keep a chain of keys at each slot. <bookmark mark='a'/> A "
-            "collision adds another entry to that slot's list. <bookmark mark='b'/> The load factor is n "
-            "over m. With suitable random hashing, a fixed slot has expected chain length alpha. A "
-            "successful search for a resident key also accounts for that key itself. <bookmark mark='c'/>"
-            " Expected lookup work is order one plus alpha, excluding the cost to hash and compare long "
-            "keys. <bookmark mark='d'/> Keeping alpha bounded by geometric resizing gives amortized "
-            "expected constant table work. The randomness assumption and the amortized resizing statement"
-            " are separate."
+            
+            "The simplest answer is to let a slot hold more than one key. <bookmark mark='a'/> When two keys land "
+            "in the same slot, the second joins a list there, called a chain. <bookmark mark='b'/> Divide the "
+            "keys by the slots, and you get the load factor, alpha. If the hash is random enough, a chain is "
+            "alpha keys long on average. <bookmark mark='c'/> So finding a key takes about one step for the hash, "
+            "and alpha more along the chain. <bookmark mark='d'/> When the table gets crowded, double it and move "
+            "everything over. That keeps alpha small, and spread over all the insertions, each one still costs "
+            "about the same."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -85,12 +105,11 @@ class Chaining(WatchScene):
                   color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
-            "Here is one seeded experiment with ten thousand and seven keys and as many slots. <bookmark "
-            "mark='a'/> Each bar counts the slots with a given chain length. <bookmark mark='b'/> The "
-            "dots are a Poisson reference from independent balls into bins. This universal family "
-            "guarantees pairwise collision control, not full independence, so agreement with that curve "
-            "is an observation rather than its theorem. <bookmark mark='c'/> The displayed maximum is "
-            "measured in this table."
+            
+            "Put ten thousand and seven keys into as many slots. <bookmark mark='a'/> Each bar counts the slots "
+            "with a chain of that length. <bookmark mark='b'/> The dots are what you'd get by throwing balls into "
+            "bins at random. Our family of functions promises less than that, yet it comes close. <bookmark "
+            "mark='c'/> And this is the longest chain we saw."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ch[0]), FadeIn(ch.names), FadeIn(xl))
             vo.wait_until("a")
@@ -138,17 +157,18 @@ class Chaining(WatchScene):
         note = label(rf"separate finite check: \ 20,000 random functions, \ observed {100*d['pair_rate']:.2f}\% "
                      r"against bound 1\%; \ not a defense against arbitrary adaptive key selection",
                      font_size=19, color=GREY_B).to_edge(DOWN, buff=0.28)
-        with self.voiceover("A fixed public hash can expose a large colliding key set. <bookmark mark='a'/> Carter and "
-            "Wegman's remedy chooses a random function from a family after the key set is fixed. "
-            "<bookmark mark='b'/> Universality bounds the collision probability for every distinct pair "
-            "by one over m. For a resident key, the expected number of other colliders is at most n minus"
-            " one over m; include the key itself for a successful-chain bound. <bookmark mark='c'/> This "
-            "affine family works on distinct residues from zero through p minus one, with prime p, "
-            "nonzero a, and uniformly chosen b. <bookmark mark='d'/> Before the final reduction, two "
-            "distinct inputs produce a uniformly chosen ordered pair of different residues. Counting "
-            "pairs in the same output bucket gives the bound. <bookmark mark='e'/> Two fixed keys across "
-            "twenty thousand random functions illustrate that rate; this finite check is not the proof, "
-            "and adaptive attackers that learn the chosen function fall outside the fixed-key guarantee.") as vo:
+        with self.voiceover(
+            "If everybody knows your hash function, somebody can collect keys that all collide. <bookmark "
+            "mark='a'/> In 1979 Carter and Wegman suggested keeping a whole family of functions, and picking one "
+            "at random once the keys are fixed. Any two different keys then collide with a chance of at most one "
+            "in m. <bookmark mark='b'/> So on average, a key shares its slot with at most n minus one over m "
+            "others. <bookmark mark='c'/> Here is such a family. Multiply the key by a, add b, take the remainder "
+            "by a prime p, then by m. Picking a and b at random picks the function. <bookmark mark='d'/> Why does "
+            "that work? Before the last step, two different keys can become any pair of different remainders, all "
+            "equally likely. Only the red pairs end up in the same slot. Here that's ten out of forty-two, which "
+            "is less than a third. <bookmark mark='e'/> We also tried two keys on twenty thousand random "
+            "functions, and the rate agreed. The promise has one limit: somebody who learns which function you "
+            "picked can attack again.") as vo:
             self.play(FadeIn(head), FadeIn(theory[0]))
             vo.wait_until("a"); self.play(FadeIn(theory[1]))
             vo.wait_until("b"); self.play(FadeIn(theory[4:]))

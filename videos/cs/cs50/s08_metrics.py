@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import DATA, HEAD, KERN, LAM, NO, PART, YES, axes, bar_chart, grid_table, load, mono, trace
 
@@ -26,10 +28,26 @@ def err_col(e: float):
 class Metrics(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.kinds()
         self.lies()
         self.fleet()
         self.ddsketch()
+
+    def way_in(self):
+        with self.voiceover(
+            "You can't swim, and you come to a river. A sign says: average depth, one metre. <bookmark mark='a'/> "
+            "Do you wade across? <bookmark mark='b'/> Along the edges it comes up to your ankles. In the middle "
+            "it's three metres deep. The sign is perfectly true. <bookmark mark='c'/> Most websites have a sign "
+            "like that, and some of their visitors are out in the middle."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('river', 2.8), B.note_(r'average: 1 m', '#FFD166', 64), buff=0.9), r"one metre deep, on average"),
+                B.Panel(picture("p1 > river"), r"would you wade across?"),
+                B.Panel(B.plot((lambda x: 0.95 - 0.85 * math.exp(-((x - 0.5) / 0.16) ** 2), '#5AC8FA'), names=((r'3 m', 0.6, 0.25, '#FF7A7A'),)), r"ankles here, over your head there"),
+                B.Panel(picture("browser > lifebuoy"), r"who is out in the middle?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Metrics, and why averages lie", r"What number describes a latency?", lit=(2012, 2019), extra=((2012, r"Prometheus, \ at SoundCloud"),
@@ -266,15 +284,16 @@ class Metrics(WatchScene):
             wrapped_label(r"merge: \ add counts bucket by bucket, \ exactly", 3.3, font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([5.0, -1.3, 0])
         with self.voiceover(
-            "In 2019 Charles Masson, Jee Rim and Homin Lee, at Datadog, published a sketch with a guarantee, "
-            "DDSketch. <bookmark mark='a'/> Choose a relative accuracy, alpha. Bucket boundaries are powers of "
-            "gamma, one plus alpha over one minus alpha, so the buckets grow geometrically. <bookmark mark='b'/> "
-            "To answer a quantile, find the bucket holding that rank and return two gamma to the i over gamma "
-            "plus one. <bookmark mark='c'/> For any value in that bucket, the answer divided by the value lies "
-            "between one minus alpha and one plus alpha. <bookmark mark='d'/> So the error is relative: one "
-            "percent of a twenty-millisecond median, and one percent of a two-second tail. <bookmark mark='e'/> "
-            "At one percent, these latencies fill three hundred and thirty-two buckets, and sketches merge by "
-            "adding counts."
+            
+            "In 2019 a team at Datadog published a histogram with a promise, called DDSketch. <bookmark "
+            "mark='a'/> Choose how accurate you want to be, and call it alpha. Each bucket is wider than the last "
+            "by the same factor, gamma, which is one plus alpha over one minus alpha. <bookmark mark='b'/> To "
+            "find a percentile, find the bucket that holds it, and answer with a value near its middle: two gamma "
+            "to the i, over gamma plus one. <bookmark mark='c'/> That answer, divided by the true value, always "
+            "lies between one minus alpha and one plus alpha. <bookmark mark='d'/> So the error is in proportion: "
+            "one percent of a twenty-millisecond median, and one percent of a two-second tail. <bookmark "
+            "mark='e'/> Our latencies fill three hundred and thirty-two buckets, and two sketches merge by adding "
+            "their counts."
         ) as vo:
             self.play(FadeIn(head), Create(axis), FadeIn(ticks), FadeIn(ill))
             vo.wait_until("a")
@@ -291,5 +310,3 @@ class Metrics(WatchScene):
             self.play(FadeIn(side[1]))
         self.wait(0.4)
         self.clear_scene()
-
-

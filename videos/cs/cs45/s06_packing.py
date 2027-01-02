@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs45.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -37,12 +40,28 @@ def pct(r):
 class Packing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.puzzle()
         self.hard()
         self.heuristics()
         self.bounds()
         self.vector()
         self.preempt()
+
+    def way_in(self):
+        with self.voiceover(
+            "Six bags, one car, and the last one won't go in. <bookmark mark='a'/> So you take everything out, "
+            "and start with the big one. Then the tent. Then you push the shoes into the gaps. <bookmark "
+            "mark='b'/> The same bags, the same car, and now it shuts. <bookmark mark='c'/> Somewhere a company "
+            "is doing this with thousands of cars, and it pays for every one it has to open."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[pix.box('', c, 40, w=w, h=h) for c, w, h in (('#5AC8FA', 1.0, 0.8), ('#FFD166', 2.0, 1.6), ('#4CD98A', 1.4, 1.0), ('#B79CFF', 0.7, 0.7), ('#FF7A7A', 1.2, 1.3))], B.arrow(), picture('car').scale_to_fit_height(2.0), buff=0.3), r"the last one won't go in"),
+                B.Panel(B.row(*[pix.box('', c, 40, w=w, h=w * 0.8) for c, w in (('#FFD166', 2.4), ('#FF7A7A', 1.8), ('#4CD98A', 1.3), ('#5AC8FA', 1.0), ('#B79CFF', 0.7))], buff=0.3), r"start with the big one"),
+                B.Panel(picture("car > seal"), r"same bags, and now it shuts"),
+                B.Panel(picture("car*10 > coin"), r"and every extra car costs"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Scheduling as bin packing", r"How few machines can hold this work?", lit=(1973, 2007), extra=((1973, r"Johnson: \ first fit decreasing analysed"),
@@ -152,13 +171,14 @@ class Packing(WatchScene):
                              r"algorithm can promise fewer than $\tfrac{3}{2}$ times the optimum unless P = NP",
                              12.4, font_size=19, color=HEAD).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "Recall partition, from Part 26: can some numbers be split into two halves with equal sums? "
-            "<bookmark mark='a'/> Divide each by half the total, and ask whether the items fit in two bins. "
-            "Three, one, one, two, two and one total ten; three, one and one make five, and so do two, two and one. "
-            "<bookmark mark='b'/> Three, three, three and one also total ten, but nothing makes five: a third "
-            "bin is needed. <bookmark mark='c'/> So a fast packer would solve partition, and bin packing is NP-"
-            "hard. Telling two bins from three is already hard, so no fast algorithm can promise better than "
-            "one and a half times the optimum, unless P equals NP."
+            
+            "How hard is it? Remember partition, from Part 26: can you split some numbers into two halves with "
+            "the same sum? <bookmark mark='a'/> Divide each by half the total, and ask if they fit in two bins. "
+            "Three, one, one, two, two and one make ten. Three, one and one make five, and so do two, two and "
+            "one. <bookmark mark='b'/> Three, three, three and one make ten as well, but there's no way to get "
+            "five, so you need a third bin. <bookmark mark='c'/> So a fast packer would also solve partition, and "
+            "bin packing is NP-hard. Even telling two bins from three is hard. No fast method can promise better "
+            "than one and a half times the best, unless P equals NP."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

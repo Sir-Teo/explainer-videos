@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit_right, grid_table, load, words)
 
@@ -7,9 +10,26 @@ from videos.cs.cs27.common import (BG, CTRL, DATA, HEAD, LAM, NO, PART, YES, fit
 class FineGrained(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.hypotheses()
         self.williams()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a class of thirty, is there a pair with no hobby in common? Compare everybody with everybody. "
+            "That's four hundred and thirty-five pairs, so an afternoon's work. <bookmark mark='a'/> In a town of "
+            "a million, it's half a trillion pairs. <bookmark mark='b'/> Clever people have looked for a real "
+            "short cut for years. <bookmark mark='c'/> Are they missing a trick, or is there a reason it can't be "
+            "done?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("crowd"), r"compare everyone with everyone"),
+                B.Panel(picture("skyline > hourglass"), r"half a trillion pairs"),
+                B.Panel(B.row(B.pic("maze",2.6),D.magnifier(1.4),buff=0.8), r"looking for a short cut"),
+                B.Panel(picture("key or barrier"), r"a trick, or a reason?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Fine-grained complexity", r"Why can't we beat quadratic time?", lit=(1995, 2015), extra=((1995, r"3SUM-hardness"), (2005, r"Williams: OV"), (2015, r"edit distance")), part=PART, said="Chapter eleven. Fine-grained complexity.")
@@ -38,7 +58,15 @@ class FineGrained(WatchScene):
             label(r"these are not P vs NP questions: \ they ask for the \textbf{exponent}", font_size=21, color=YES),
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "NP-hardness alone does not prove an exponential lower bound. Fine-grained hypotheses ask more specific questions about achievable exponents. <bookmark mark='a'/> SETH says that for every fixed positive epsilon, some fixed clause width rules out a two-to-the-one-minus-epsilon-times-n SAT algorithm in the specified deterministic model. <bookmark mark='b'/> The 3SUM and APSP hypotheses concern fixed exponent improvements over quadratic and cubic time, with input and machine models stated. Logarithmic speedups do not refute them. <bookmark mark='c'/> Split a sparse bounded-width SAT instance’s variables into two halves. Each partial assignment becomes a vector whose coordinates identify clauses it fails to satisfy. <bookmark mark='d'/> Two vectors are orthogonal exactly when their combined assignment satisfies every clause. Under the dimensional and polynomial-overhead conditions, a fixed exponent improvement for the relevant OV family would refute SETH. <bookmark mark='e'/> The three hypotheses are distinct conditional assumptions."
+            
+            "Here we care about the exact speed. People have settled on three guesses. <bookmark mark='a'/> The "
+            "first is about SAT: you can't do much better than trying every assignment. <bookmark mark='b'/> The "
+            "other two are about finding three numbers that add up to zero, and about all the shortest routes in "
+            "a network. Quadratic for one and cubic for the other, and no real improvement on either. <bookmark "
+            "mark='c'/> Now watch how SAT becomes the puzzle about hobbies. Split the variables into two halves. "
+            "Each half-assignment gets a list of the rules it fails. <bookmark mark='d'/> Two lists with nothing "
+            "in common satisfy every rule together. So a real short cut for pairs would be a short cut for SAT. "
+            "<bookmark mark='e'/> These are guesses, and nobody has proved that one implies another."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -72,7 +100,13 @@ class FineGrained(WatchScene):
                   r"\ which check every pair, \ are the slow rows", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.22).next_to(tl, DOWN, buff=0.35)
         with self.voiceover(
-            "We execute the SAT-to-orthogonal-vectors reduction on six complete finite inputs. <bookmark mark='a'/> Each formula has twenty-four variables and a hundred and one clauses. <bookmark mark='b'/> Orthogonal-vector search is checked with a separate native implementation. Positive pairs decode to satisfying assignments; SAT statuses are also cross-checked with native Glucose. <bookmark mark='c'/> Each pair of half assignments corresponds to one full assignment, so the full cross-product has two to the twenty-fourth pairs. <bookmark mark='d'/> Search may stop early on positive instances."
+            
+            "We ran this on six formulas. <bookmark mark='a'/> Each has twenty-four variables and a hundred and "
+            "one rules. <bookmark mark='b'/> The search for pairs agreed with a separate SAT solver every time, "
+            "and every pair it found really does satisfy the formula. <bookmark mark='c'/> Two halves of twelve "
+            "variables make two to the twenty-four pairs, exactly as many as there are full assignments. "
+            "<bookmark mark='d'/> If there's a solution, the search can stop early. If there isn't, it has to "
+            "look at every pair."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule), FadeIn(tl))
             vo.wait_until("a")
@@ -103,7 +137,12 @@ class FineGrained(WatchScene):
                   r"constants, \ or approximate", font_size=21, color=YES),
         ).arrange(DOWN, buff=0.25).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "The timing table uses finite negative instances with explicit certificates. <bookmark mark='a'/> Every vector in the OV fixtures shares bit sixty-three, so no orthogonal pair exists. Every integer in the 3SUM fixtures is odd, so three of them cannot sum to zero. <bookmark mark='b'/> <bookmark mark='c'/> These loops show roughly quadratic growth over the measured sizes. <bookmark mark='d'/>"
+            
+            "Here are the timings. <bookmark mark='a'/> We chose cases that have no answer, so that nothing can "
+            "stop early. In one, every list shares an item. In the other, all the numbers are odd, and three odd "
+            "numbers never add up to zero. <bookmark mark='b'/> <bookmark mark='c'/> Double the size, and the "
+            "time goes up about four times. That's the quadratic growth the guesses say we can't really escape. "
+            "<bookmark mark='d'/>"
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, ln in zip("abcd", lines):

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.algo import geometry as G
 from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_table, load, mono, words)
@@ -8,10 +11,26 @@ from videos.cs.cs22.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, grid_ta
 class Orient(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.area()
         self.rounding()
         self.underflow()
         self.adaptive()
+
+    def way_in(self):
+        with self.voiceover(
+            "Do these three fence posts stand in a straight line? All you have is a tape measure, and it only "
+            "shows whole centimetres. <bookmark mark='a'/> If one post is a metre out, the tape is good enough. "
+            "<bookmark mark='b'/> If it's out by the width of a hair, your measuring is wrong by more than the "
+            "thing you measure. <bookmark mark='c'/> How can you tell when to trust the tape?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[pix.box(' ', color='#FFD166', w=0.35, h=2.2) for _ in range(3)], buff=2.0), r"are they in a straight line?"),
+                B.Panel(picture("ruler > seal"), r"a metre out: easy"),
+                B.Panel(picture("ruler > magnifier > ?"), r"a hair out: the tape can't tell"),
+                B.Panel(B.row(B.pic('ruler', 2.6), pix.tick(1.1), B.say_('or', '#FFFFFF', 80), pix.cross(1.1), buff=0.7), r"when can you trust it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The one primitive", r"Left, right, or on the line?", lit=(1997, 2008), extra=((1997, r"Shewchuk's predicates"), (2008, r"Kettner et al.")), part=PART, said="Chapter one. The one primitive.")
@@ -42,14 +61,14 @@ class Orient(WatchScene):
             side.to_edge(RIGHT, buff=0.45)
         tri2 = Polygon(P, Q, R2, color=YES, stroke_width=2.5).set_fill(YES, 0.2)
         with self.voiceover(
-            "Almost every algorithm in this part asks one question, over and over. <bookmark mark='a'/> Walk from p "
-            "to q; is r on your left? The answer is the sign of a two by two determinant built from the differences "
-            "of the coordinates. <bookmark mark='b'/> The determinant is twice the signed area of the triangle p q "
-            "r: <bookmark mark='c'/> positive when the three points turn counter-clockwise, <bookmark mark='d'/> "
-            "negative when they turn clockwise, and zero when they lie on one line. <bookmark mark='e'/> Convex "
-            "hulls, sweeps, triangulations and point-in-polygon tests are all built from this sign. <bookmark "
-            "mark='f'/> Its cousin, the in-circle test, asks whether a point lies inside the circle through three "
-            "others; it is a three by three determinant, and we will meet it with Delaunay."
+            
+            "Almost everything in this film comes down to one question. <bookmark mark='a'/> You walk from p to "
+            "q. Is r on your left? The answer is the sign of one small calculation with the coordinates. "
+            "<bookmark mark='b'/> It gives twice the area of the triangle p q r, with a sign in front. <bookmark "
+            "mark='c'/> Plus means you turn left, counter-clockwise. <bookmark mark='d'/> Minus means you turn "
+            "right. Zero means that all three lie on one line. <bookmark mark='e'/> Fences, maps and meshes are "
+            "all built from this one sign. <bookmark mark='f'/> It has a cousin, which asks whether a point lies "
+            "inside the circle through three others. We'll meet that one later."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -88,7 +107,16 @@ class Orient(WatchScene):
                   r"non-convex", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.32).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
-            "Why does it fail? <bookmark mark='a'/> The determinant is a difference of two products, a minus b. <bookmark mark='b'/> For finite normal operations, rounding to the nearest double gives a small relative-error bound; underflow and overflow need separate handling. <bookmark mark='c'/> Near a line, a and b are almost equal, and their difference is tiny: smaller than the rounding errors made computing them. The sign of the result is then noise. <bookmark mark='d'/> But the error can be bounded. Jonathan Shewchuk proved that it is at most about three epsilon times the sizes of a and b. <bookmark mark='e'/> Within those arithmetic assumptions, a computed magnitude strictly exceeding the bound certifies the sign. <bookmark mark='f'/> When it isn't, ignoring the problem is dangerous: Kettner's paper shows the textbook incremental hull losing points, looping, and returning a polygon that is not convex."
+            
+            "So why does the computer get it wrong? <bookmark mark='a'/> The calculation takes one product away "
+            "from another: a minus b. <bookmark mark='b'/> Each product is rounded a little. Normally that does "
+            "no harm. <bookmark mark='c'/> But when the points are almost in line, a and b are almost the same. "
+            "What's left is smaller than the rounding, and its sign means nothing. <bookmark mark='d'/> Still, "
+            "you can say how large the error can be. Jonathan Shewchuk proved a limit: about three times the "
+            "smallest step, times the sizes of a and b. <bookmark mark='e'/> If your result is larger than that, "
+            "its sign is right. This assumes the numbers aren't absurdly large or small. <bookmark mark='f'/> And "
+            "if you ignore it? Kettner and his colleagues showed a textbook program losing points, going round "
+            "for ever, and drawing a fence with a dent in it."
         ) as vo:
             self.play(FadeIn(head))
             for mk, ln in zip("abcdef", lines):
@@ -127,7 +155,15 @@ class Orient(WatchScene):
             label('integer hulls and incremental triangulations use Python integers; \\\\ floating constructions remain numerical', font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "A filtered predicate can combine speed with an exact sign. <bookmark mark='a'/> First compute the determinant in floating point. <bookmark mark='b'/> Trust it only when the operations remain finite and normal and its magnitude strictly exceeds the certified error bound. Underflow, overflow and ambiguous signs take the exact route. <bookmark mark='c'/> Shewchuk uses expansions of doubles; our teaching fallback uses rational arithmetic on the original represented inputs. <bookmark mark='d'/> The table records twenty thousand seeded tests of each kind, including raw timing repetitions and exact reference signs. Fallback share and speed depend on these inputs and this implementation. <bookmark mark='e'/> Filtering saves exact work when the floating result is certified; exactness is not universally free. <bookmark mark='f'/> Integer hulls and incremental triangulations use Python's unbounded integers. Fortune's sweep, linear programming and robot planning still use floating constructions, so an exact predicate alone does not make every later coordinate exact."
+            
+            "Here's the cure. <bookmark mark='a'/> First do it the quick way. <bookmark mark='b'/> If the result "
+            "is clearly larger than the possible error, believe it. If it isn't, or the numbers got too large or "
+            "too small, don't. <bookmark mark='c'/> Then do it again exactly. Shewchuk adds up several rounded "
+            "numbers for that. We use fractions. <bookmark mark='d'/> The table shows twenty thousand tests of "
+            "each kind, with every answer checked. It says how often the slow way was needed, and how long it "
+            "took. <bookmark mark='e'/> Most of the time, the quick way is enough. When it isn't, you pay for it. "
+            "<bookmark mark='f'/> Our fences and triangles use whole numbers, and they're exact. A few later "
+            "programs still round the positions they work out, so they aren't exact from end to end."
         ) as vo:
             self.play(FadeIn(head))
             for mk, st in zip("abc", steps):
@@ -165,7 +201,13 @@ class Orient(WatchScene):
             label('unsafe arithmetic: use the exact fallback',font_size=24,color=YES),
         ).arrange(DOWN,buff=.4).move_to(RIGHT*2.7)
         if rows.width>6.9:rows.width=6.9;rows.set_x(2.7)
-        with self.voiceover("Here is why the arithmetic domain matters. The stored binary64 number x approximates ten to the minus two hundred. <bookmark mark='a'/> These represented coordinates form a genuine counter-clockwise triangle: the exact determinant is x squared, which is positive. <bookmark mark='b'/> Its floating product underflows to zero. A rounded zero and a zero error estimate do not prove that the exact sign is zero. <bookmark mark='c'/> Our filter routes this case to rational arithmetic and returns positive. Overflow also takes that route. The diagram enlarges the coordinates so we can see the geometry.") as vo:
+        with self.voiceover(
+            "Here's a trap. Take a triangle that's unimaginably small, with sides of about ten to the minus two "
+            "hundred. <bookmark mark='a'/> It's a real triangle, and it turns left. The exact answer is x "
+            "squared, which is above zero. <bookmark mark='b'/> But that's too small for the computer to write "
+            "down, so it becomes zero. And the possible error comes out as zero too. That doesn't make it a "
+            "straight line. <bookmark mark='c'/> So our test notices, works it out exactly, and says left. "
+            "Numbers that are far too large get the same treatment. The picture is enlarged, of course.") as vo:
             self.play(FadeIn(head),Create(triangle),FadeIn(tags),FadeIn(scale_note),FadeIn(rows[0]))
             vo.wait_until('a');self.play(FadeIn(rows[1]))
             vo.wait_until('b');self.play(FadeIn(rows[2]),FadeIn(rows[3]))

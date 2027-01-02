@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs42.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, module_box, tag_box, data_tag
 
@@ -25,11 +28,28 @@ PROGRAMS = {
 class Loop(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.basic()
         self.more()
         self.races()
         self.workers()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's one clerk at the post office. Whoever is at the counter gets served to the end, and nobody "
+            "may push in. <bookmark mark='a'/> While serving, the clerk scribbles little notes to self, and "
+            "clears every one before calling the next person. <bookmark mark='b'/> Then somebody comes in with "
+            "forty parcels. <bookmark mark='c'/> The whole queue stands still. The code behind every web page has "
+            "exactly one clerk."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.4, '#4CD98A'), B.people(5, '#5AC8FA', 1.6, 5, None), buff=0.6), r"one clerk, one at a time"),
+                B.Panel(picture("quill > clipboard"), r"clear the notes, then call next"),
+                B.Panel(B.row(D.person(2.3, '#FFD166'), VGroup(*[D.parcel(0.55) for _ in range(40)]).arrange_in_grid(4, 10, buff=0.1), buff=0.8), r"forty parcels!"),
+                B.Panel(picture("crowd > hourglass"), r"and everybody waits"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"The event loop", r"In what order does a page's code run?", lit=(2015, 2017), extra=((2015, r"ES2015: \ promises"), (2017, r"ES2017: \ async and await")), part=PART, said="Chapter six. The event loop.")
@@ -205,15 +225,15 @@ class Loop(WatchScene):
                 n.next_to(col, DOWN, buff=0.3).align_to(col, LEFT)
             return code, out, nums, n
         with self.voiceover(
-            "The same four steps settle harder cases, and our interpreter computes each one. "
-            "<bookmark mark='a'/> Here two timers and a promise whose reaction queues another. The synchronous log "
-            "comes first, then both promise reactions, because a microtask queued while draining still runs in "
-            "the same drain. Then the first timer, whose own microtask runs before the second timer. "
-            "<bookmark mark='b'/> An async function runs synchronously until its first await. The rest of it "
-            "becomes a microtask, queued before the promise below, so f resumes before then. "
-            "<bookmark mark='c'/> Finally a timer against an animation frame. In our model the next frame is "
-            "sixteen point seven milliseconds away, so the timer runs first; in a real browser those two can come "
-            "in either order, and code should never depend on it."
+            
+            "The same four steps settle harder cases too. <bookmark mark='a'/> Here are two timers, and a promise "
+            "whose reaction queues another one. The plain code runs first. Then both reactions run, because a "
+            "note added while you're clearing notes gets cleared as well. Then the first timer, and the note it "
+            "leaves, before the second timer. <bookmark mark='b'/> An async function runs normally up to its "
+            "first await. The rest of it becomes a note, which was queued before the promise below, so it goes "
+            "first. <bookmark mark='c'/> Last, a timer against an animation frame. In our model the next frame is "
+            "sixteen point seven milliseconds away, so the timer wins. In a real browser it can go either way, so "
+            "never rely on it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(legend))
             prev = None
@@ -261,13 +281,13 @@ class Loop(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.6, 1.0, 0])
         illus = note(r"illustrative", font_size=16).to_corner(DR, buff=0.2)
         with self.voiceover(
-            "Run to completion is a strong guarantee. <bookmark mark='a'/> No two pieces of script ever run at "
-            "once, so the JavaScript heap cannot have the data races of Part 33: no lock is ever needed. Promises "
-            "and async functions are concurrency without threads, continuations the loop resumes later. "
-            "<bookmark mark='b'/> But every await ends a piece. Two quick clicks each ask for the stock, each hear "
-            "that one item is left, and each places an order: a logical race, with no threads at all. "
-            "<bookmark mark='c'/> And the guarantee cuts the other way too. A piece that never ends blocks "
-            "everything behind it, rendering and input included, which is the frozen page of the last chapter."
+            
+            "Finishing one thing before starting the next is a strong promise. <bookmark mark='a'/> No two pieces "
+            "of script ever run at once, so none of Part 33's data races can happen, and nobody needs a lock. "
+            "<bookmark mark='b'/> But every await ends a piece. Click twice, quickly. Each click asks for the "
+            "stock, each hears that one item is left, and each orders it. That's a race, with no threads at all. "
+            "<bookmark mark='c'/> And the promise cuts the other way too. A piece that never ends blocks "
+            "everything behind it, drawing and clicks included. That's the frozen page from the last chapter."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code), FadeIn(illus))
             vo.wait_until("a")

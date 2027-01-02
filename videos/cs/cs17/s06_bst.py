@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bst_children,
                                    draw_tree, grid_table, load, mono, words)
@@ -10,9 +12,26 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Bst(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.search()
         self.random()
         self.bijection()
+
+    def way_in(self):
+        with self.voiceover(
+            "Think of an animal, and I'll ask whether it's bigger than a dog. <bookmark mark='a'/> With good "
+            "questions, each answer throws away about half of the animals. <bookmark mark='b'/> But if I start "
+            "with a bug, then a bee, and work my way up, we'll be here all day. <bookmark mark='c'/> Now suppose "
+            "nobody plans it: the first animal through the door becomes the first question. How long will the "
+            "game last?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("dog > horse"), r"is it bigger than this?"),
+                B.Panel(picture("pie:50"), r"each answer halves what's left"),
+                B.Panel(picture("bug > bee > dog > horse"), r"or creep up one at a time"),
+                B.Panel(picture("door > ?"), r"first through the door, first question"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Binary search trees", r"What if we need the keys in order?", lit=(1960,), extra=((1960, r"Windley, \ Booth and Colin, \ Hibbard"),), part=PART, said="Chapter five. Binary search trees.")
@@ -75,15 +94,14 @@ class Bst(WatchScene):
                   r"keys", font_size=22, color=NO),
         ).arrange(DOWN, buff=0.22).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Random insertion order gives an expectation, not a guarantee for every tree. <bookmark "
-            "mark='a'/> The table measures mean node depth in edges; the root has depth zero. The exact "
-            "expectation over all insertion orders is two times one plus one over n times the harmonic "
-            "number, minus four. <bookmark mark='b'/> As n grows its leading term is two natural log n. "
-            "The rounded one point three nine factor is a leading-term comparison with log base two n, "
-            "not a finite equality. <bookmark mark='c'/> Maximum depth also grows logarithmically under "
-            "random insertion, with a different leading constant. <bookmark mark='d'/> Sorted insertion "
-            "instead creates a chain: a thousand keys have maximum depth nine hundred and ninety-nine. "
-            "Deep searches cost linear work; a root search still costs one visited node."
+            
+            "If the keys arrive in random order, the tree is usually shallow. <bookmark mark='a'/> The table "
+            "shows the average depth of a key, counting the root as zero. The formula beside it is exact, "
+            "averaged over every possible order. <bookmark mark='b'/> For large n it grows like two natural log "
+            "n. That's about thirty-nine percent deeper than a perfectly balanced tree. <bookmark mark='c'/> The "
+            "very deepest key is further down, but it too grows only with the logarithm. <bookmark mark='d'/> Now "
+            "insert the keys in sorted order. Each one goes to the right of the last, and a thousand keys make a "
+            "chain nine hundred and ninety-nine links deep. Nothing in a plain search tree stops that."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -117,15 +135,14 @@ class Bst(WatchScene):
             label(r"BST root = first pivot; \ recurse on the same smaller/larger subsequences", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "That two natural log n should look familiar. <bookmark mark='a'/> When the tree is built, "
-            "the first key becomes the root and is compared with every key that comes after it. <bookmark"
-            " mark='b'/> When quicksort runs with the first element as pivot, that element is compared "
-            "with every other key. <bookmark mark='c'/> Both then split the rest into the smaller and the"
-            " larger keys and do the same thing to each part, in the same order. <bookmark mark='d'/> So "
-            "they compare exactly the same pairs. A binary search tree is quicksort's recursion, frozen "
-            "into a data structure. <bookmark mark='e'/> We checked it on two thousand random keys: the "
-            "counts are identical. <bookmark mark='f'/> Part 16's two n natural log n is the total depth "
-            "of a random tree."
+            
+            "Two natural log n. Haven't we seen that before? <bookmark mark='a'/> When you build the tree, the "
+            "first key becomes the root, and every later key is compared with it. <bookmark mark='b'/> When "
+            "quicksort splits on its first element, every other key is compared with that. <bookmark mark='c'/> "
+            "Then both do the same again, on the smaller keys and on the larger. <bookmark mark='d'/> So they "
+            "compare exactly the same pairs. A search tree is quicksort, frozen. <bookmark mark='e'/> On two "
+            "thousand random keys, the two counts are identical. <bookmark mark='f'/> And quicksort's two n "
+            "natural log n is the total depth of a random tree."
         ) as vo:
             self.play(FadeIn(head), FadeIn(witness))
             for mk, s in zip("abcdef", steps):

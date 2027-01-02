@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load)
 
@@ -9,10 +11,27 @@ from videos.cs.cs40.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, code_bl
 class Abstraction(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.adt()
         self.contracts()
         self.subtyping()
         self.hyrum()
+
+    def way_in(self):
+        with self.voiceover(
+            "You can plug in a lamp without knowing a thing about power stations. <bookmark mark='a'/> The socket "
+            "makes you a promise: this shape, this voltage, always. <bookmark mark='b'/> Now somebody sells you "
+            "an adapter. It fits beautifully, and it gives your lamp twice the voltage. <bookmark mark='c'/> It "
+            "has the right shape, and it breaks the promise. How would you write a promise down so that a machine "
+            "can catch that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("light_bulb > plug"), r"plug it in, and don't ask"),
+                B.Panel(picture("plug = seal"), r"a socket is a promise"),
+                B.Panel(picture("plug > bolt*2"), r"it fits, and gives double"),
+                B.Panel(picture("light_bulb > explosion"), r"right shape, broken promise"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Abstraction and contracts", r"What exactly does an interface promise?", lit=(1974, 1994), extra=((1974, r"Liskov and Zilles: \ abstract data types"),
@@ -44,14 +63,15 @@ class Abstraction(WatchScene):
                           r"there are no repeats", 5.6, font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.6, -0.2, 0])
         with self.voiceover(
-            "Barbara Liskov and Stephen Zilles gave Parnas' idea a form a compiler can enforce. "
-            "<bookmark mark='a'/> An abstract data type is known only by its operations; its representation is "
-            "private. Here a set of integers is represented by a list. <bookmark mark='b'/> Two pieces of "
-            "reasoning make such a type correct. The representation invariant says which lists are legal: sorted, "
-            "with no repeats. <bookmark mark='c'/> The abstraction function says what a legal list means: the set "
-            "of its elements. <bookmark mark='d'/> Every operation must preserve the invariant, and then the others "
-            "may rely on it: size can simply return the length of the list, because the invariant guarantees there "
-            "are no repeats. Liskov later received the Turing Award for this work."
+            
+            "Barbara Liskov and Stephen Zilles gave Parnas' idea a form that a compiler can enforce. <bookmark "
+            "mark='a'/> You may use the data only through its operations. How it's stored is private. That's an "
+            "abstract data type, and here a set of integers is stored as a list. <bookmark mark='b'/> To know "
+            "it's correct, you need two things. First, which lists are allowed: sorted, with no repeats. That's "
+            "the representation invariant. <bookmark mark='c'/> Second, what an allowed list means: the set of "
+            "numbers in it. That's the abstraction function. <bookmark mark='d'/> Every operation has to keep the "
+            "list legal, and then the others can rely on it. To get the size of the set, just take the length of "
+            "the list. That works only because there are no repeats."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code))
             for mk, n in zip("abcd", notes):
@@ -80,15 +100,15 @@ class Abstraction(WatchScene):
                           r"\texttt{Post}", 12.4, font_size=23, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(code, DOWN, buff=0.55)
         with self.voiceover(
-            "Bertrand Meyer turned interfaces into contracts. <bookmark mark='a'/> A precondition is what the caller "
-            "must guarantee: here, a positive amount no larger than the balance. A postcondition is what the "
-            "function then guarantees in return: the balance went down by exactly that amount. An invariant holds "
-            "before and after every operation. <bookmark mark='b'/> Contracts settle arguments: if a precondition "
-            "fails, the caller has the bug; if a postcondition fails, the implementation does. "
-            "<bookmark mark='c'/> They are the triples of Hoare logic, which Part 54 will prove, checked at run time "
-            "instead: assertions, type checkers, and contract clauses in languages like Eiffel and Ada. Checking "
-            "contracts costs time, so many teams check them in tests and debug builds and switch the expensive "
-            "ones off in production; others keep them on, preferring a clear crash to silently wrong results."
+            
+            "Bertrand Meyer turned the promise into a contract. <bookmark mark='a'/> The caller promises "
+            "something first: here, an amount above zero, and no larger than the balance. That's the "
+            "precondition. The function promises something back: the balance has gone down by exactly that "
+            "amount. That's the postcondition. And an invariant is true before and after every operation. "
+            "<bookmark mark='b'/> This settles arguments. If the precondition fails, the bug is the caller's. If "
+            "the postcondition fails, it's the function's. <bookmark mark='c'/> The program can check all this "
+            "while it runs. That costs time, so many teams check only in tests, and switch the expensive ones off "
+            "for real use. Others leave them on, because they prefer a clear crash to a silently wrong answer."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code))
             for mk, l in zip("abc", lines):

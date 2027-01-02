@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs50.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, grid_table, load, mono
 
@@ -34,9 +37,25 @@ def flame_graph(frames, x0=-6.3, width=12.6, base=-2.9, row_h=0.56, size=17, nam
 class Profiling(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sampling()
         self.flame()
         self.offcpu()
+
+    def way_in(self):
+        with self.voiceover(
+            "Where does your day go? You could write down everything, and do nothing else. <bookmark mark='a'/> "
+            "Or an alarm goes off at odd moments, and you note the one thing you're doing just then. <bookmark "
+            "mark='b'/> After a hundred notes, forty say phone. So that's where about forty percent of your day "
+            "went. <bookmark mark='c'/> You never timed anything. Can you ask a program in the same way?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clock > ?"), r"where did the day go?"),
+                B.Panel(picture("bell_ring > quill"), r"now and then: what are you doing?"),
+                B.Panel(B.row(D.phone(2.6), B.donut(0.4, '#FFD166', says=r'40\%'), buff=1.2), r"forty notes out of a hundred"),
+                B.Panel(picture("bell_ring > code_page"), r"ask a program like that"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Profiling and flame graphs", r"Where does the time go?", lit=(2011,), extra=((2011, r"Gregg: \ flame graphs"),), part=PART, said="Chapter ten. Profiling: finding where the time goes, and drawing it as a flame graph.")

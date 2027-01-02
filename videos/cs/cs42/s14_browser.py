@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.tts import REPO_ROOT
 from videos.cs.cs42.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load, mono
@@ -31,9 +33,25 @@ def _tt(s: str) -> str:
 class Browser(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.stages()
         self.boxes()
         self.timing()
+
+    def way_in(self):
+        with self.voiceover(
+            "A goal goes in, and the crowd roars. It was so quick that hardly anybody could say how it happened. "
+            "<bookmark mark='a'/> So they show it again, in slow motion: the pass, the turn, the foot. <bookmark "
+            "mark='b'/> A web page arrives like that goal. You blink, and it's there. <bookmark mark='c'/> We've "
+            "built every move it needs. Let's put them together in one small browser, and play it back slowly."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("stadium"), r"did you see that?"),
+                B.Panel(picture("soccer_ball > hourglass"), r"again, in slow motion"),
+                B.Panel(picture("bolt > browser"), r"a page comes that fast too"),
+                B.Panel(picture("gear*3 > browser"), r"every part, in one small browser"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Our toy browser", r"What does it take to turn text into a page?", lit=(1990, 2004), extra=((1990, r"WorldWideWeb, \ the first browser"),

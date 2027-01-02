@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, mono, tag_box,
                                    trace)
@@ -107,11 +110,27 @@ def full_tree(order, x0, x1, ytop, dy, r=0.17, font=18):
 class Symbolic(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.encode()
         self.diagrams()
         self.image()
         self.scaling()
         self.bmc()
+
+    def way_in(self):
+        with self.voiceover(
+            "Write down every even number below a million. You'd fill a fat book, and most of a month. <bookmark "
+            "mark='a'/> Or you can write: the even numbers below a million. Six words, and not one number is "
+            "missing. <bookmark mark='b'/> A list grows with everything on it. A description doesn't have to. "
+            "<bookmark mark='c'/> So when there's too much to list, can we work with the description instead?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bookshelf + hourglass"), r"every one of them, written out"),
+                B.Panel(B.row(B.note_(r'the even numbers below a million', '#FFD166', 60)), r"or six words"),
+                B.Panel(B.row(D.bookshelf(), B.say_(r'vs'), B.pic('quill', 2.6), buff=0.8), r"a list grows, a description needn't"),
+                B.Panel(picture("quill > ?"), r"can we work with the words?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Symbolic and bounded model checking", r"Can we check states we never list?", lit=(1986, 1990, 1999), extra=((1986, r"Bryant: \ BDDs"),
@@ -159,13 +178,15 @@ class Symbolic(WatchScene):
                              r"them; \ a formula can be small even when the set it describes is huge", 12.4,
                              font_size=19, color=WHITE).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Explicit checking lists states one at a time; symbolic checking describes whole sets with formulas. "
-            "<bookmark mark='a'/> Give each philosopher two bits: holding its first fork, and eating. <bookmark "
-            "mark='b'/> A state of three philosophers is six bits, and a set of states is a Boolean function, true "
-            "exactly on its members. <bookmark mark='c'/> Moves become formulas over the current bits and a primed "
-            "copy for the next. Philosopher zero may take fork zero if it is not holding it and philosopher two, who "
-            "shares it, is not eating. <bookmark mark='d'/> Afterwards it holds it. <bookmark mark='e'/> Every other "
-            "bit stays put. <bookmark mark='f'/> The disjunction over all commands is the whole system."
+            
+            
+            "Now we describe whole sets of states with formulas. <bookmark mark='a'/> Give each philosopher two "
+            "bits: holding the first fork, and eating. <bookmark mark='b'/> Three philosophers make six bits. A "
+            "set of states is a yes-or-no question about those bits, true for exactly its members. <bookmark "
+            "mark='c'/> A move is a formula too, about the bits now and a copy for next. Philosopher zero may "
+            "take fork zero if they aren't holding it, and philosopher two, who shares it, isn't eating. "
+            "<bookmark mark='d'/> Afterwards they hold it. <bookmark mark='e'/> Every other bit stays as it was. "
+            "<bookmark mark='f'/> Join all the moves with or, and you have the whole system."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -391,15 +412,16 @@ class Symbolic(WatchScene):
         hard = max(run["rows"], key=lambda r: r["conflicts"])
         assert not hard["sat"]
         with self.voiceover(
-            "SAT solvers attack the explosion from the other side. <bookmark mark='a'/> Bounded model checking, from "
-            "Biere, Cimatti, Clarke and Zhu in 1999, unrolls the transitions k times: an initial state, k steps, and "
-            "a deadlock at the end. A satisfying assignment is a counterexample. <bookmark mark='b'/> For seven "
-            "philosophers we try k equals zero, one, two, and so on. The refutations get harder: k equals six costs "
-            "two thousand five hundred and ninety-eight conflicts. <bookmark mark='c'/> At seven the formula is "
-            "satisfiable, and the decoded model is the deadlock. <bookmark mark='d'/> With ordered forks, every bound"
-            " up to seven is unsatisfiable, and every reachable state lies within five steps, so that is a proof. "
-            "<bookmark mark='e'/> Without a known diameter, k-induction and IC3 prove unbounded properties with the "
-            "same solvers."
+            
+            
+            "SAT solvers come at it from the other side. <bookmark mark='a'/> Ask one question: is there a run of "
+            "k steps that ends with everybody stuck? A solution is the bug. That's bounded model checking, from "
+            "1999. <bookmark mark='b'/> For seven philosophers we try k equals zero, one, two, and so on. Each no "
+            "is harder to prove than the last. Six steps cost two thousand five hundred and ninety-eight "
+            "conflicts. <bookmark mark='c'/> At seven there's a solution, and it spells out the deadlock. "
+            "<bookmark mark='d'/> With the forks in order, every k up to seven says no. Every reachable state "
+            "lies within five steps, so here that's a proof. <bookmark mark='e'/> Without such a limit, "
+            "k-induction and IC3 can still prove things, with the same solvers."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

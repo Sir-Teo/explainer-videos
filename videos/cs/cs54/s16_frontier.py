@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -16,8 +18,25 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.industry()
         self.machines()
+
+    def way_in(self):
+        with self.voiceover(
+            "Nobody tests a new bridge by driving heavier and heavier lorries over it until it falls. <bookmark "
+            "mark='a'/> Engineers work out what it will carry, and then build it. <bookmark mark='b'/> With "
+            "programs we mostly send the lorries across, and mend what breaks. <bookmark mark='c'/> That's fine "
+            "for a game. But programs fly aeroplanes now, and guard money. Who already works things out first, "
+            "and who else could?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("truck > bridge"), r"drive until it falls?"),
+                B.Panel(picture("calculator > bridge"), r"no: work it out first"),
+                B.Panel(picture("code_page > bug > wrench"), r"programs: break, then mend"),
+                B.Panel(picture("plane + safe"), r"but some of them must hold"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ proofs at scale", r"Can proof become as routine as testing?", lit=(2015, 2024), extra=((2015, r"Newcombe et al.: \ TLA+ at Amazon"),

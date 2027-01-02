@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs54.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code_block, load, mono, module_box
 
@@ -62,11 +64,28 @@ def gentzen(node, fs=28, gap=1.0, depth=0, out=None):
 class Assistants(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lcf()
         self.rules()
         self.proof()
         self.refused()
         self.mathematics()
+
+    def way_in(self):
+        with self.voiceover(
+            "A parcel office takes in thousands of parcels a day, from anybody. Strangers, cheats, people in a "
+            "hurry. <bookmark mark='a'/> But only one person holds the stamp, and checks everything before using "
+            "it. <bookmark mark='b'/> So you don't have to trust all those strangers. The stamp is enough. "
+            "<bookmark mark='c'/> You only have to watch one desk, very closely. Could you build that desk for "
+            "mathematics?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p40 > parcel"), r"parcels from anybody"),
+                B.Panel(picture("p1 + seal"), r"only one person has the stamp"),
+                B.Panel(picture("parcel > seal"), r"the stamp is enough"),
+                B.Panel(picture("eye > seal"), r"so watch one desk, closely"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Proof assistants", r"Who checks the checker?", lit=(1972, 2014), extra=((1972, r"Milner's LCF"), (2014, r"Flyspeck: \ Kepler, \ checked")), part=PART, said="Chapter ten. Proof assistants.")
@@ -103,13 +122,14 @@ class Assistants(WatchScene):
                            r"\textbf{ML}, \ the ancestor of Standard ML and OCaml", 5.2, font_size=19,
                            color=LAM).next_to(src, DOWN, buff=0.6).align_to(src, LEFT)
         with self.voiceover(
-            "In 1972 Robin Milner built LCF, a program for checking proofs that could be trusted without trusting "
-            "most of it. <bookmark mark='a'/> A theorem is a value of an abstract type, and only the inference rules,"
-            " gathered in a small kernel, can make one. <bookmark mark='b'/> Everything else, tactics, proof search, "
-            "scripts, the user, can call the rules but cannot forge a result. <bookmark mark='c'/> Here is one rule "
-            "of our own kernel: modus ponens checks that the second premise is the antecedent of the first, or "
-            "refuses. Our kernel has sixty-nine lines and eleven rules. <bookmark mark='d'/> For Edinburgh LCF, "
-            "Milner's group designed a language for writing tactics: ML, the ancestor of Standard ML and OCaml."
+            
+            "In 1972 Robin Milner built LCF, a program that checks proofs, and you didn't have to trust most of "
+            "it. <bookmark mark='a'/> A theorem is a special kind of value, and only the rules can make one. They "
+            "all sit in a small kernel. <bookmark mark='b'/> Everything else can call the rules, but it can't "
+            "forge a result. <bookmark mark='c'/> Here's one rule from our own kernel. Modus ponens looks whether "
+            "the second premise is what the first one needs, and if not, it refuses. Our kernel has sixty-nine "
+            "lines and eleven rules. <bookmark mark='d'/> For Edinburgh LCF, Milner's group designed a language "
+            "to write proof scripts in. It was called ML, and OCaml is one of its descendants."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -243,13 +263,14 @@ class Assistants(WatchScene):
                                r"independent checker can recheck", 12.6, font_size=19,
                                color=GREY_A).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Every illegal step is refused. <bookmark mark='a'/> Making a theorem directly, without a rule. "
-            "<bookmark mark='b'/> Modus ponens, with the wrong antecedent. <bookmark mark='c'/> Taking apart a "
-            "conjunction that is really an implication. <bookmark mark='d'/> Double negation, applied to a single "
-            "negation. <bookmark mark='e'/> And editing the conclusion of a finished theorem. Each stops at the "
-            "kernel with a message. <bookmark mark='f'/> One caution: Python cannot seal a type the way ML can, so "
-            "our guard stops honest mistakes, not a determined forger. Serious systems also meet what is called the "
-            "de Bruijn criterion: their proofs can be rechecked by a small, independent program."
+            
+            "Try to cheat, and you're refused. <bookmark mark='a'/> Make a theorem out of nothing. <bookmark "
+            "mark='b'/> Use modus ponens on the wrong premise. <bookmark mark='c'/> Take apart an and that's "
+            "really an implication. <bookmark mark='d'/> Cancel a double negation that's only a single one. "
+            "<bookmark mark='e'/> Or change the end of a finished theorem. The kernel stops each one, and says "
+            "why. <bookmark mark='f'/> To be fair, Python can't seal a type as ML can, so ours stops honest "
+            "mistakes, and not a determined forger. Serious systems go further: a small, independent program can "
+            "check their proofs again."
         ) as vo:
             self.play(FadeIn(head), FadeIn(wall), FadeIn(wl))
             for mk, r in zip("abcde", rows):
@@ -302,14 +323,14 @@ class Assistants(WatchScene):
         ml = label(r"Lean's \textbf{mathlib}: \ a community library of formal mathematics \ (\textit{AI, \ Built}, \ "
                    r"Part 25)", font_size=19, color=DATA).next_to(legend, UP, buff=0.25)
         with self.voiceover(
-            "Proof assistants now check real mathematics. <bookmark mark='a'/> In 1976 Kenneth Appel and Wolfgang "
-            "Haken proved the four colour theorem with a computer checking many cases, and many mathematicians were "
-            "uneasy. <bookmark mark='b'/> In 2005 Georges Gonthier, with Benjamin Werner, completed a proof checked "
-            "end to end in Coq. <bookmark mark='c'/> Thomas Hales's 1998 proof of the Kepler conjecture also leaned "
-            "on computation; his Flyspeck project finished a formal proof in HOL Light and Isabelle in 2014. "
-            "<bookmark mark='d'/> In 2012 Gonthier's team checked the odd order theorem, and in 2022 Lean's users "
-            "finished the Liquid Tensor Experiment, Peter Scholze's challenge, on top of mathlib, which AI, Built met"
-            " in Part 25."
+            
+            "Programs like this now check real mathematics. <bookmark mark='a'/> In 1976 Kenneth Appel and "
+            "Wolfgang Haken proved the four colour theorem with a computer going through many cases, and many "
+            "mathematicians were uneasy. <bookmark mark='b'/> In 2005 Georges Gonthier and Benjamin Werner had a "
+            "proof that was checked from end to end. <bookmark mark='c'/> Thomas Hales's proof of the Kepler "
+            "conjecture, about the best way to stack balls, leaned on a computer too. His team finished a formal "
+            "proof in 2014. <bookmark mark='d'/> Gonthier's team checked the odd order theorem in 2012. And in "
+            "2022 Lean's users finished a challenge set by Peter Scholze, about a proof of his own."
         ) as vo:
             self.play(FadeIn(head), Create(nl), FadeIn(yrs), FadeIn(legend))
             vo.wait_until("a")

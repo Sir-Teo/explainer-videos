@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.compute import load as load39
 from videos.cs.cs48.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, module_box, mono, tag_box
@@ -8,10 +10,26 @@ from videos.cs.cs48.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid
 class Sharding(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.keys()
         self.hot()
         self.reshard()
         self.cross()
+
+    def way_in(self):
+        with self.voiceover(
+            "A school gives out timetables from three tables: A to H, I to Q, R to Z. <bookmark mark='a'/> There "
+            "are a great many Smiths, and one queue goes out of the door. <bookmark mark='b'/> So next year they "
+            "go by the last digit of each pupil's number, and it's even. <bookmark mark='c'/> But now two sisters "
+            "stand in different queues, and their mother needs both. What should you split by?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.note_(r'A--H', '#5AC8FA', 80), B.note_(r'I--Q', '#4CD98A', 80), B.note_(r'R--Z', '#FFD166', 80), buff=0.9), r"three tables, by surname"),
+                B.Panel(B.row(B.people(1, h=0.9), B.people(1, h=0.9), B.people(15, cols=5, h=0.9, color='#FFD166'), buff=1.2), r"so many Smiths"),
+                B.Panel(B.row(B.people(4, cols=2), B.people(4, cols=2), B.people(4, cols=2), buff=1.6), r"by last digit: all equal"),
+                B.Panel(picture("family > ?"), r"but sisters are split up"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Sharding", r"How do you split data that no longer fits on one machine?", lit=(2006, 2012), extra=((2006, r"Bigtable's tablets: \ ranges of keys"),
@@ -131,15 +149,15 @@ class Sharding(WatchScene):
         foot = note(rf"Part 39's simulation: \ {h['keys']:,} keys over {h['shards']} shards", font_size=16).to_edge(
             DOWN, buff=0.15)
         with self.voiceover(
-            "Even a perfect hash cannot split a single key. <bookmark mark='a'/> In Part 39's simulation, a "
-            "million keys are hashed over a hundred shards, and requests follow Zipf's law. With uniform "
-            "popularity, the busiest shard carries one point zero four times the mean. <bookmark mark='b'/> With a "
-            "Zipf exponent of one, the hottest key alone takes seven percent of all requests, and its shard "
-            "nearly eight times the mean; at one point two, almost twenty. That is the celebrity problem: one "
-            "account, followed by millions. <bookmark mark='c'/> The fix is to split the hot keys themselves. "
-            "Append one of twenty suffixes to each of the ten hottest, and merge the pieces on read. "
-            "<bookmark mark='d'/> At exponent one, the busiest shard falls below twice the mean. Part 49's feeds "
-            "meet the celebrity again."
+            
+            "Even a perfect hash can't split a single key. <bookmark mark='a'/> Take a million keys on a hundred "
+            "shards. If all are equally popular, the busiest shard carries one point zero four times the mean. "
+            "<bookmark mark='b'/> But popularity is skewed. With a Zipf exponent of one, the top key alone takes "
+            "seven percent of all requests, and its shard nearly eight times the mean. At one point two, almost "
+            "twenty. That's the celebrity problem: one account, followed by millions. <bookmark mark='c'/> So "
+            "split the hot keys themselves. Give each of the ten hottest one of twenty endings, and put the "
+            "pieces back together when you read. <bookmark mark='d'/> At exponent one, the busiest shard then "
+            "falls below twice the mean."
         ) as vo:
             self.play(FadeIn(head), Create(axis), FadeIn(names), FadeIn(ttl), FadeIn(zl), FadeIn(foot),
                       FadeIn(leg[0]))
@@ -207,13 +225,14 @@ class Sharding(WatchScene):
         foot = note(r"partitions illustrative; \ moved fractions computed in Part 39", font_size=16).to_edge(
             DOWN, buff=0.12)
         with self.voiceover(
-            "Data grows, and shards must split or move. <bookmark mark='a'/> Hashing modulo the number of "
-            "machines is the trap from chapter two. Going from ten machines to eleven moved ninety-one percent of "
-            "the keys in Part 39's measurement, when the ideal is one in eleven; a ring moved under nine percent. "
-            "<bookmark mark='b'/> Many systems instead create far more partitions than machines at the start, "
-            "and move whole partitions: a new machine takes a few from each of the others, and no key ever "
-            "changes partition. <bookmark mark='c'/> The move itself is a careful dance. Copy the partition, "
-            "stream the writes made during the copy, switch the routing table, and only then delete the old copy."
+            
+            "Data grows, and then shards must split or move. <bookmark mark='a'/> Dividing by the number of "
+            "machines is the trap we saw before. Going from ten machines to eleven moved ninety-one percent of "
+            "the keys, when one in eleven would do. A ring moved under nine percent. <bookmark mark='b'/> Many "
+            "systems make far more partitions than machines at the start, and move whole ones. A new machine "
+            "takes a few from each of the others, and no key ever changes partition. <bookmark mark='c'/> The "
+            "move itself is a careful dance. Copy the partition, pass on the writes that arrive meanwhile, switch "
+            "the routing table, and only then delete the old copy."
         ) as vo:
             self.play(FadeIn(head), FadeIn(nodes[:3]), FadeIn(parts), FadeIn(foot))
             vo.wait_until("a")
@@ -285,14 +304,13 @@ class Sharding(WatchScene):
         foot = note(r"customers illustrative; \ the two-phase commit run is Part 39's", font_size=16).to_edge(
             DOWN, buff=0.1)
         with self.voiceover(
-            "Some queries span shards anyway. <bookmark mark='a'/> Choose the key so that the common ones do not: "
-            "shard by customer, and keep each customer's users, orders and invoices together, so their joins stay "
-            "on one machine. <bookmark mark='b'/> A transaction that must change two shards needs Part 39's "
-            "two-phase commit. Every shard votes yes and locks its rows. <bookmark mark='c'/> In Part 39's run, "
-            "the coordinator crashed just after deciding to commit, and every participant held its locks "
-            "for thirty-one seconds, until the coordinator recovered. <bookmark mark='d'/> So design "
-            "for one shard per operation, and treat the cross-shard path as the rare, slow, carefully guarded "
-            "exception."
+            
+            "Some questions span shards anyway. <bookmark mark='a'/> Choose the key so that the common ones "
+            "don't. Shard by customer, and keep each customer's users, orders and invoices on one machine. "
+            "<bookmark mark='b'/> A change that touches two shards needs a two-phase commit. Every shard votes "
+            "yes, and locks its rows. <bookmark mark='c'/> In our simulation, the coordinator crashed just after "
+            "deciding to commit, and everyone held their locks for thirty-one seconds, until it came back. "
+            "<bookmark mark='d'/> So design for one shard per operation, and keep the other path for rare cases."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sh), FadeIn(foot))
             vo.wait_until("a")

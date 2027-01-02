@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -10,9 +14,26 @@ from videos.cs.cs17.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Persist(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.copying()
         self.measured()
         self.cache()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're writing a story, and today you'd like to see what it said last Tuesday. <bookmark mark='a'/> "
+            "You could have saved a full copy every night. After a year that's hundreds of copies, and nearly "
+            "every page is the same. <bookmark mark='b'/> Or you could keep only the pages you changed, and point "
+            "to the old ones for the rest. <bookmark mark='c'/> Can a data structure remember all its own "
+            "yesterdays like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('quill', 2.4), B.arrow(), D.book(2.4), buff=0.7), r"what did it say on Tuesday?"),
+                B.Panel(B.row(B.many(lambda k: D.book(0.95), 18, 6)), r"a full copy every night"),
+                B.Panel(B.row(pix.cells(['','','','',''], lit=(3,), side=1.3)), r"or only the page that changed"),
+                B.Panel(picture("calendar > ?"), r"can it remember every version?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Persistence, \ and the memory hierarchy", r"Can an update keep the past?", lit=(1989,), extra=((1989, r"Driscoll, \ Sarnak, \ Sleator and Tarjan"),
@@ -49,14 +70,13 @@ class Persist(WatchScene):
                   r"copy-on-write databases", font_size=20, color=GREY_B),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "A mutable update normally discards the previous state. <bookmark mark='a'/> Path copying "
-            "preserves it: copy the search path to the new leaf, and let the copies point to unchanged "
-            "old subtrees. <bookmark mark='b'/> Two roots now describe two complete search trees sharing "
-            "most nodes. Old versions remain searchable. <bookmark mark='c'/> Persistent structures are "
-            "common in functional programming, copy-on-write systems and content-addressed trees such as "
-            "Git. They do not imply that every value in every functional language uses this particular "
-            "representation. Driscoll, Sarnak, Sleator and Tarjan developed a general persistence "
-            "framework in 1989."
+            
+            "Normally, changing a tree destroys the old one. It doesn't have to. <bookmark mark='a'/> Copy only "
+            "the nodes on the path down to the change, and let the copies point at everything that stayed the "
+            "same. <bookmark mark='b'/> Now there are two roots, and two complete trees that share most of their "
+            "nodes. You can still search the old one. <bookmark mark='c'/> Structures that keep their past are "
+            "called persistent. Git stores your files this way, and functional languages and some databases do "
+            "something similar."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(n) for n in old.values()], Create(oe), FadeIn(v0))
             vo.wait_until("a")
@@ -139,17 +159,14 @@ class Persist(WatchScene):
                   font_size=19, color=GREY_B),
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.28)
         with self.voiceover(
-            "Counting steps does not predict elapsed time by itself. <bookmark mark='a'/> These four "
-            "implementations answer the same seeded successful uint32 lookups, with last assignment "
-            "winning for duplicate keys. We check every returned value outside the timer, including "
-            "distinct keys twelve and thirteen. <bookmark mark='b'/> The timer includes lookups and "
-            "writing the result vector, and excludes construction, query generation, and verification. "
-            "Each point is the minimum of three repeats on this host. Actual unique-key counts and "
-            "open-table loads are recorded. <bookmark mark='c'/> The curves show different costs on this "
-            "workload, not a universal ranking. Layout, branches, allocation, hashing and cache behavior "
-            "can all matter. <bookmark mark='d'/> We did not collect hardware performance counters, so "
-            "these timings alone do not identify the number of cache misses or prove which mechanism "
-            "caused the gap."
+            
+            "Counting steps doesn't tell you how long a step takes. <bookmark mark='a'/> So here are four "
+            "structures answering the same lookups. First, a sorted array with binary search. Every answer is "
+            "checked, outside the timer. <bookmark mark='b'/> Next, C++'s red-black tree. The clock covers "
+            "looking up and writing down the results, and each point is the best of three runs on this machine. "
+            "<bookmark mark='c'/> Then C++'s own hash table, with its chains, and last our open table, which is "
+            "one flat array. <bookmark mark='d'/> The gaps are wide. Jumping around in memory is a likely "
+            "suspect, but we didn't count the cache misses, so these times alone don't prove it."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

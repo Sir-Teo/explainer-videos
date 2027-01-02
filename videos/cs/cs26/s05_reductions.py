@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono)
 
@@ -7,9 +11,26 @@ from videos.cs.cs26.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, m
 class Reductions(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.poly()
         self.complete()
         self.search()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your gran can finish any Sudoku, however big, before her tea gets cold. <bookmark mark='a'/> You're "
+            "planning a wedding, and some of the hundred guests mustn't share a table. <bookmark mark='b'/> Now "
+            "suppose you could rewrite the seating plan as one huge Sudoku. Gran would solve the wedding too. "
+            "<bookmark mark='c'/> So if seating guests is truly hard, giant Sudokus can't be easy. How many "
+            "problems could be rewritten like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.6),pix.cells(tuple("5 3 7"),color="#5AC8FA",side=1.0,size=54),B.pic("teacup",1.9),buff=0.7), r"gran does any Sudoku"),
+                B.Panel(picture("round_table + round_table"), r"who sits with whom?"),
+                B.Panel(B.row(B.pic("round_table",2.6),B.arrow(),pix.cells(tuple("5 3 7"),color="#5AC8FA",side=1.0,size=54),B.arrow(),D.person(2.4),buff=0.5), r"rewrite it for gran"),
+                B.Panel(B.row(B.pic("round_table",2.4),B.say_(r"hard","#FF7A7A",80),B.arrow(),pix.cells(tuple("5 3 7"),color="#5AC8FA",side=0.9,size=50),B.say_(r"hard","#FF7A7A",80),buff=0.45), r"then this is hard too"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Reductions and completeness", r"How can one problem be as hard as all of them?", lit=(1971, 1972), extra=((1971, r"Cook"), (1972, r"Karp")), part=PART, said="Chapter four. Reductions and completeness.")
@@ -36,12 +57,13 @@ class Reductions(WatchScene):
             label(r"reductions compose: \ $A \le_p B$ and $B \le_p C$ give $A \le_p C$", font_size=22, color=DATA),
         ).arrange(DOWN, buff=0.28).next_to(row, DOWN, buff=0.8)
         with self.voiceover(
-            "Part 25 carried impossibility from problem to problem with reductions. Here they get a budget. "
-            "<bookmark mark='a'/> A reduces to B in polynomial time if a polynomial-time function f turns every "
-            "instance of A into an instance of B with the same answer. <bookmark mark='b'/> Then a fast solver for "
-            "B gives a fast solver for A: compute f, and ask. A polynomial applied to a polynomial is still a "
-            "polynomial. <bookmark mark='c'/> Read the other way, if A is hard, then B is at least as hard. "
-            "<bookmark mark='d'/> And reductions chain: if A reduces to B and B to C, then A reduces to C."
+            
+            "Rewriting one problem as another is called a reduction. <bookmark mark='a'/> Here it has to be "
+            "quick. A fast program turns every question of kind A into a question of kind B with the same answer. "
+            "<bookmark mark='b'/> So if you can solve B fast, you can solve A fast too: translate, then ask. A "
+            "polynomial inside a polynomial is still a polynomial. <bookmark mark='c'/> Now read it backwards. If "
+            "A is hard, B is at least as hard. <bookmark mark='d'/> And reductions chain. From A to B, and from B "
+            "to C, gives you A to C."
         ) as vo:
             self.play(FadeIn(head), FadeIn(row), FadeIn(tl))
             vo.wait_until("a")
@@ -83,7 +105,14 @@ class Reductions(WatchScene):
             lines.width = 6.9 - left
             lines.shift(RIGHT * (left - lines.get_left()[0]))
         with self.voiceover(
-            "Now define hardness and completeness. <bookmark mark='a'/> B is NP-hard if every language in NP has a deterministic polynomial-time many-one reduction to B. <bookmark mark='b'/> B is NP-complete if it is also in NP. The picture draws disjoint easy and complete regions under the assumption that P differs from NP. <bookmark mark='c'/> If any NP-complete language is in P, every NP language is in P. <bookmark mark='d'/> Equivalently, if some NP-complete language is outside P, all of them are. Neither premise is currently proved. <bookmark mark='e'/> Cook and Levin supplied the first complete problem by encoding polynomially bounded computations as satisfiability."
+            
+            "Now imagine one problem that everything else can be rewritten as. <bookmark mark='a'/> If every "
+            "problem in NP reduces to B, then B is called NP-hard. <bookmark mark='b'/> If B is in NP as well, "
+            "it's NP-complete: the hardest kind there is in NP. The picture assumes that P and NP are different. "
+            "<bookmark mark='c'/> Solve one NP-complete problem fast, and you've solved everything in NP fast. "
+            "<bookmark mark='d'/> Show that one of them can't be solved fast, and none of them can. Nobody has "
+            "managed either. <bookmark mark='e'/> But does such a problem even exist? Stephen Cook and Leonid "
+            "Levin found the first one."
         ) as vo:
             self.play(FadeIn(head), FadeIn(np_), FadeIn(p_), FadeIn(lab[0]), FadeIn(lab[1]), FadeIn(dots_))
             vo.wait_until("a")
@@ -122,7 +151,14 @@ class Reductions(WatchScene):
             flush('generalizes to polynomially bounded, verifiable witnesses; \\\\ compositeness decision differs from factoring search', font_size=21, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.6).shift(DOWN * 0.2)
         with self.voiceover(
-            "Decision can also recover a witness. <bookmark mark='a'/> First ask whether this SAT formula is satisfiable. Then try setting each variable to true while retaining earlier choices. Keep true when the remaining formula is satisfiable; otherwise choose false. <bookmark mark='b'/> The retained four-variable trace uses five actual queries, including the initial test. Each query and answer is saved. <bookmark mark='c'/> The invariant is that every chosen prefix extends to a full satisfying assignment. <bookmark mark='d'/> If P equals NP, this method extends through SAT encodings to polynomially bounded, polynomial-time verifiable witness relations. It does not promise to invert any arbitrary many-one reduction. Compositeness decision is already in P; finding a nontrivial factor is a different search problem."
+            
+            "The oracle only says yes or no. Here's how to squeeze a full answer out of it. <bookmark mark='a'/> "
+            "First ask whether the formula can be satisfied at all. Then set the first variable to true and ask "
+            "again. If the answer is still yes, keep it. If not, make it false. Then go on to the next one. "
+            "<bookmark mark='b'/> With four variables, that takes five questions. <bookmark mark='c'/> At every "
+            "moment, what you've fixed so far can still be completed. <bookmark mark='d'/> So if P equals NP, we "
+            "could find answers quickly, and not only learn that they exist. Be careful which question you ask, "
+            "though. We can already tell fast whether a number is composite, and still we can't find its factors."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

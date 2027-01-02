@@ -22,6 +22,231 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "In a game, you run round a corner. The new picture has to be there in about sixteen thousandths of a second.":
+        "在游戏里，你跑过一个拐角。新的画面必须在大约千分之十六秒内出现。<bookmark mark='a'/>我们的程序画一张干净的小图，用了六秒多。<bookmark mark='b'/>要是由它来画游戏，你拐过弯，就得站在那里等。<bookmark mark='c'/>慢了几百倍，所以得有人很高明地作弊。",
+    # ------------------------------------------------------------------ the opening
+    "Long before computers, boat builders had to draw the curve of a hull.":
+        "早在有计算机之前，造船的人就得画出船身的曲线。<bookmark mark='a'/>他们拿一根有弹性的细木条，让它绕着地板上的几个重物弯过去。<bookmark mark='b'/>挪动一个重物，整条线就跟着变，还是一样光滑。<bookmark mark='c'/>计算机没有木条可弯。但它可以有那些重物。怎样从几个点得到曲线？",
+    # ------------------------------------------------------------------ the opening
+    "Take a photo in a dark room, and it comes out grainy.":
+        "在昏暗的房间里拍照，照片满是颗粒。<bookmark mark='a'/>把手机拿稳久一点，就会干净些。可要把颗粒减半，得等四倍的时间。<bookmark mark='b'/>谁也没法端那么久。<bookmark mark='c'/>于是手机作弊。它看看旁边的像素，把它们抹匀。颗粒没了，有时候雀斑也没了。",
+    # ------------------------------------------------------------------ the opening
+    "What did a whole country have for breakfast? You can't ask everybody.":
+        "你想知道全国的人早饭吃了什么。不可能每个人都问。<bookmark mark='a'/>于是你随机挑一千个人来问，结果就差不多。<bookmark mark='b'/>只问邻居的话，可能错得离谱。<bookmark mark='c'/>从灯到你的眼睛，光在房间里有无穷多条路可走。能不能碰运气挑几条来问？",
+    # ------------------------------------------------------------------ the opening
+    "Put a red toy beside a white wall, in the sunshine. The wall turns faintly pink.":
+        "阳光下，把一个红色玩具放在白墙旁边。仔细看，墙微微发粉。<bookmark mark='a'/>是玩具照亮了墙。<bookmark mark='b'/>可粉色的墙也照着玩具，玩具又再照一点到墙上，没完没了。<bookmark mark='c'/>所以要知道墙有多亮，得先知道玩具。要知道玩具，又得先知道墙。从哪里开始？",
+    # ------------------------------------------------------------------ the opening
+    "Which is brighter: coal in the sun, or white paper in a dim room?":
+        "哪个更亮：阳光下的一块煤，还是昏暗房间里的一张白纸？<bookmark mark='a'/>大多数人说是纸。量一量，却是煤，而且亮得多。<bookmark mark='b'/>黑和白只说明光有几成被送回来。<bookmark mark='c'/>要用数字来画光，就得说清楚：到达多少，离开多少，又往哪个方向去。",
+    # ------------------------------------------------------------------ the opening
+    "A letter is posted in Brazil, for a small flat in Oslo.":
+        "一封信从巴西寄出，寄往奥斯陆的一间小公寓。<bookmark mark='a'/>没有人会拿这个地址和地球上每一扇门去比对。<bookmark mark='b'/>先看国家，再看城市、街道，最后是门牌。<bookmark mark='c'/>四个简单的问题，地球上几乎所有的门都不用看。一束光在找它碰到的三角形。它也能这样问吗？",
+    # ------------------------------------------------------------------ the opening
+    "When Euclid wrote about sight, he drew straight lines that run from the eye out to the things it sees.":
+        "欧几里得写到视觉时，画的是从眼睛直直射向所见之物的线。<bookmark mark='a'/>方向反了。光是进来的。<bookmark mark='b'/>可是一盏灯发出的光，几乎没有一点能进到你的眼睛。<bookmark mark='c'/>倒过来，从眼睛出发，每条线就都有用。要画一幅画，欧几里得的办法反而是好的。",
+    # ------------------------------------------------------------------ the opening
+    "A wall is to be painted by numbers, and it has two million squares. One painter would need months.":
+        "一面墙要按数字涂色，上面有两百万个格子。一个画家要几个月。<bookmark mark='a'/>那就请几千个人，发给他们同一张字条：看你的数字，调出颜色，涂你的格子。<bookmark mark='b'/>谁也不用问旁边的人，所以谁也不用等。<bookmark mark='c'/>只有一种情况会出问题：有些人得去搬梯子，其他人都只能站着等他们回来。",
+    # ------------------------------------------------------------------ the opening
+    "In old films, the wheels of a racing wagon often turn slowly backwards.":
+        "在老电影里，飞奔的马车轮子常常看上去在慢慢倒转。<bookmark mark='a'/>轮子没问题。是摄影机每秒只看二十四次。<bookmark mark='b'/>两次之间，每根辐条都差一点就转到前一根的位置。所以看上去像是往后退了一点。<bookmark mark='c'/>看得太少，你不只是漏掉东西。你还会看见并不存在的东西。",
+    # ------------------------------------------------------------------ the opening
+    "Draw a circle. It could be a coin.":
+        "画一个圆。它可能是一枚硬币。<bookmark mark='a'/>把一边涂暗。忽然它就是个球了。<bookmark mark='b'/>在靠上的地方加一个小白点，它就是个抛过光的球，也许是台球。<bookmark mark='c'/>轮廓一直没变。圆不圆、亮不亮，全在每一处有多亮。计算机怎么知道暗的地方该画在哪里？",
+    # ------------------------------------------------------------------ the opening
+    "Draw a slanted triangle on squared paper. Now colour it in, whole squares only.":
+        "在方格纸上画一个斜斜的三角形。现在给它上色，但只能整格整格地涂。<bookmark mark='a'/>有些格子明显在里面。可边上的呢？一半在里，一半在外。<bookmark mark='b'/>再画第二个三角形，从第一个里面穿出来。哪个该涂在上面？<bookmark mark='c'/>屏幕就是一张方格纸，这两个问题，它要回答两百万次。",
+    # ------------------------------------------------------------------ the opening
+    "Close one eye, and hold up your thumb. It covers the whole moon.":
+        "闭上一只眼，竖起大拇指。它能挡住整个月亮。<bookmark mark='a'/>月亮有三千五百公里宽。你的拇指赢了，因为它离得近。<bookmark mark='b'/>小孩会把房子和花画得一样大。相机从不这样。<bookmark mark='c'/>那么，一张平平的图片决定一样东西该画多大时，遵循的是什么规则？",
+    # ------------------------------------------------------------------ the opening
+    "You turn your head in a game, and the whole world swings round.":
+        "你在游戏里转一下头，整个世界就跟着转。<bookmark mark='a'/>那是几百万个点，每一个都要在你眨眼之前到达新的位置。<bookmark mark='b'/>你会以为这需要几百万条指令。<bookmark mark='c'/>只要十六个数，每个点都用同样的十六个。它们能让东西转动、拉伸，还能把它搬到房间另一头。",
+    # ------------------------------------------------------------------ the opening
+    "In a game, you run round a corner. The new picture has to be there in about sixteen thousandths of a second.":
+        "在游戏里，你跑过一个拐角。新的画面必须在大约千分之十六秒内出现。<bookmark mark='a'/>我们的程序画一张干净的小图，用了六秒多。<bookmark mark='b'/>要是由它来画游戏，你拐过弯，就得站在那里等。<bookmark mark='c'/>慢了几百倍，所以得有人很高明地作弊。",
+    # ------------------------------------------------------------------ the opening
+    "Long before computers, boat builders had to draw the curve of a hull.":
+        "早在有计算机之前，造船的人就得画出船身的曲线。<bookmark mark='a'/>他们拿一根有弹性的细木条，让它绕着地板上的几个重物弯过去。<bookmark mark='b'/>挪动一个重物，整条线就跟着变，还是一样光滑。<bookmark mark='c'/>计算机没有木条可弯。但它可以有那些重物。怎样从几个点得到曲线？",
+    # ------------------------------------------------------------------ the opening
+    "Take a photo in a dark room, and it comes out grainy.":
+        "在昏暗的房间里拍照，照片满是颗粒。<bookmark mark='a'/>把手机拿稳久一点，就会干净些。可要把颗粒减半，得等四倍的时间。<bookmark mark='b'/>谁也没法端那么久。<bookmark mark='c'/>于是手机作弊。它看看旁边的像素，把它们抹匀。颗粒没了，有时候雀斑也没了。",
+    # ------------------------------------------------------------------ the opening
+    "You'd like to know what a whole country had for breakfast. You can't ask everybody.":
+        "你想知道全国的人早饭吃了什么。不可能每个人都问。<bookmark mark='a'/>于是你随机挑一千个人来问，结果就差不多。<bookmark mark='b'/>只问邻居的话，可能错得离谱。<bookmark mark='c'/>从灯到你的眼睛，光在房间里有无穷多条路可走。我们没法一条条跟。能不能碰运气挑几条来问？",
+    # ------------------------------------------------------------------ the opening
+    "Put a red toy beside a white wall, in the sunshine. Look closely, and the wall is faintly pink.":
+        "阳光下，把一个红色玩具放在白墙旁边。仔细看，墙微微发粉。<bookmark mark='a'/>是玩具照亮了墙。<bookmark mark='b'/>可粉色的墙也照着玩具，玩具又再照一点到墙上，没完没了。<bookmark mark='c'/>所以要知道墙有多亮，得先知道玩具。要知道玩具，又得先知道墙。从哪里开始？",
+    # ------------------------------------------------------------------ the opening
+    "Which is brighter: a piece of coal lying in the sun, or a sheet of white paper in a dim room?":
+        "哪个更亮：阳光下的一块煤，还是昏暗房间里的一张白纸？<bookmark mark='a'/>大多数人说是纸。量一量，却是煤，而且亮得多。<bookmark mark='b'/>黑和白只说明光有几成被送回来。<bookmark mark='c'/>要用数字来画光，就得说清楚：到达多少，离开多少，又往哪个方向去。",
+    # ------------------------------------------------------------------ the opening
+    "A letter is posted in Brazil, for a small flat in Oslo.":
+        "一封信从巴西寄出，寄往奥斯陆的一间小公寓。<bookmark mark='a'/>没有人会拿这个地址和地球上每一扇门去比对。<bookmark mark='b'/>先看国家，再看城市、街道，最后是门牌。<bookmark mark='c'/>四个简单的问题，地球上几乎所有的门都不用看。一束光在找它碰到的三角形。它也能这样问吗？",
+    # ------------------------------------------------------------------ the opening
+    "When Euclid wrote about sight, he drew straight lines that run from the eye out to the things it sees.":
+        "欧几里得写到视觉时，画的是从眼睛直直射向所见之物的线。<bookmark mark='a'/>方向反了。光是进来的，不是出去的。<bookmark mark='b'/>可是一盏灯发出的光，几乎没有一点能进到你的眼睛。<bookmark mark='c'/>倒过来，从眼睛出发，每条线就都有用。要画一幅画，欧几里得的办法反而是好的。",
+    # ------------------------------------------------------------------ the opening
+    "A wall is to be painted by numbers, and it has two million squares. One painter would need months.":
+        "一面墙要按数字涂色，上面有两百万个格子。一个画家要几个月。<bookmark mark='a'/>那就请几千个人，发给他们同一张字条：看你的数字，调出颜色，涂你的格子。<bookmark mark='b'/>谁也不用问旁边的人，所以谁也不用等。<bookmark mark='c'/>只有一种情况会出问题：有些人得去搬梯子，其他人都只能站着等他们回来。",
+    # ------------------------------------------------------------------ the opening
+    "In old films, the wheels of a racing wagon often turn slowly backwards.":
+        "在老电影里，飞奔的马车轮子常常看上去在慢慢倒转。<bookmark mark='a'/>轮子没问题。是摄影机每秒只看二十四次。<bookmark mark='b'/>两次之间，每根辐条都差一点就转到前一根的位置。所以看上去像是往后退了一点。<bookmark mark='c'/>看得太少，你不只是漏掉东西。你还会看见并不存在的东西。",
+    # ------------------------------------------------------------------ the opening
+    "Draw a circle. It could be a coin.":
+        "画一个圆。它可能是一枚硬币。<bookmark mark='a'/>把一边涂暗。忽然它就是个球了。<bookmark mark='b'/>在靠上的地方加一个小白点，它就是个抛过光的球，也许是台球。<bookmark mark='c'/>轮廓一直没变。圆不圆、亮不亮，全在每一处有多亮。计算机怎么知道暗的地方该画在哪里？",
+    # ------------------------------------------------------------------ the opening
+    "Draw a slanted triangle on squared paper. Now colour it in, but you may only fill whole squares.":
+        "在方格纸上画一个斜斜的三角形。现在给它上色，但只能整格整格地涂。<bookmark mark='a'/>有些格子明显在里面。可边上的呢？一半在里，一半在外。<bookmark mark='b'/>再画第二个三角形，从第一个里面穿出来。哪个该涂在上面？<bookmark mark='c'/>屏幕就是一张方格纸，这两个问题，它要回答两百万次。",
+    # ------------------------------------------------------------------ the opening
+    "Close one eye, and hold up your thumb. It covers the whole moon.":
+        "闭上一只眼，竖起大拇指。它能挡住整个月亮。<bookmark mark='a'/>月亮有三千五百公里宽。你的拇指赢了，因为它离得近。<bookmark mark='b'/>小孩会把房子和花画得一样大。相机从不这样。<bookmark mark='c'/>那么，一张平平的图片决定一样东西该画多大时，遵循的是什么规则？",
+    # ------------------------------------------------------------------ the opening
+    "You turn your head in a game, and the whole world swings round.":
+        "你在游戏里转一下头，整个世界就跟着转。<bookmark mark='a'/>那是几百万个点，每一个都要在你眨眼之前到达新的位置。<bookmark mark='b'/>你会以为这需要几百万条指令。<bookmark mark='c'/>只要十六个数，每个点都用同样的十六个。它们能让东西转动、拉伸，还能把它搬到房间另一头。",
+    # ------------------------------------------------------------------ the opening
+    "In a game, you run round a corner. The new picture has to be there in about sixteen thousandths of a second.":
+        "在游戏里，你跑过一个拐角。新的画面必须在大约千分之十六秒内出现。<bookmark mark='a'/>我们的程序画一张干净的小图，用了六秒多。<bookmark mark='b'/>要是由它来画游戏，你拐过弯，就得站在那里等。<bookmark mark='c'/>慢了几百倍，所以得有人很高明地作弊。",
+    # ------------------------------------------------------------------ the opening
+    "Long before computers, boat builders had to draw the curve of a hull.":
+        "早在有计算机之前，造船的人就得画出船身的曲线。<bookmark mark='a'/>他们拿一根有弹性的细木条，让它绕着地板上的几个重物弯过去。<bookmark mark='b'/>挪动一个重物，整条线就跟着变，还是一样光滑。<bookmark mark='c'/>计算机没有木条可弯。但它可以有那些重物。怎样从几个点得到曲线？",
+    # ------------------------------------------------------------------ the opening
+    "Take a photo in a dark room, and it comes out grainy.":
+        "在昏暗的房间里拍照，照片满是颗粒。<bookmark mark='a'/>把手机拿稳久一点，就会干净些。可要把颗粒减半，得等四倍的时间。<bookmark mark='b'/>谁也没法端那么久。<bookmark mark='c'/>于是手机作弊。它看看旁边的像素，把它们抹匀。颗粒没了，有时候雀斑也没了。",
+    # ------------------------------------------------------------------ the opening
+    "You'd like to know what a whole country had for breakfast. You can't ask everybody.":
+        "你想知道全国的人早饭吃了什么。不可能每个人都问。<bookmark mark='a'/>于是你随机挑一千个人来问，结果就差不多。<bookmark mark='b'/>只问邻居的话，可能错得离谱。<bookmark mark='c'/>从灯到你的眼睛，光在房间里有无穷多条路可走。我们没法一条条跟。能不能碰运气挑几条来问？",
+    # ------------------------------------------------------------------ the opening
+    "Put a red toy beside a white wall, in the sunshine. Look closely, and the wall is faintly pink.":
+        "阳光下，把一个红色玩具放在白墙旁边。仔细看，墙微微发粉。<bookmark mark='a'/>是玩具照亮了墙。<bookmark mark='b'/>可粉色的墙也照着玩具，玩具又再照一点到墙上，没完没了。<bookmark mark='c'/>所以要知道墙有多亮，得先知道玩具。要知道玩具，又得先知道墙。从哪里开始？",
+    # ------------------------------------------------------------------ the opening
+    "Which is brighter: a piece of coal lying in the sun, or a sheet of white paper in a dim room?":
+        "哪个更亮：阳光下的一块煤，还是昏暗房间里的一张白纸？<bookmark mark='a'/>大多数人说是纸。量一量，却是煤，而且亮得多。<bookmark mark='b'/>黑和白只说明光有几成被送回来。<bookmark mark='c'/>要用数字来画光，就得说清楚：到达多少，离开多少，又往哪个方向去。",
+    # ------------------------------------------------------------------ the opening
+    "A letter is posted in Brazil, for a small flat in Oslo.":
+        "一封信从巴西寄出，寄往奥斯陆的一间小公寓。<bookmark mark='a'/>没有人会拿这个地址和地球上每一扇门去比对。<bookmark mark='b'/>先看国家，再看城市、街道，最后是门牌。<bookmark mark='c'/>四个简单的问题，地球上几乎所有的门都不用看。一束光在找它碰到的三角形。它也能这样问吗？",
+    # ------------------------------------------------------------------ the opening
+    "When Euclid wrote about sight, he drew straight lines that run from the eye out to the things it sees.":
+        "欧几里得写到视觉时，画的是从眼睛直直射向所见之物的线。<bookmark mark='a'/>方向反了。光是进来的，不是出去的。<bookmark mark='b'/>可是一盏灯发出的光，几乎没有一点能进到你的眼睛。<bookmark mark='c'/>倒过来，从眼睛出发，每条线就都有用。要画一幅画，欧几里得的办法反而是好的。",
+    # ------------------------------------------------------------------ the opening
+    "A wall is to be painted by numbers, and it has two million squares. One painter would need months.":
+        "一面墙要按数字涂色，上面有两百万个格子。一个画家要几个月。<bookmark mark='a'/>那就请几千个人，发给他们同一张字条：看你的数字，调出颜色，涂你的格子。<bookmark mark='b'/>谁也不用问旁边的人，所以谁也不用等。<bookmark mark='c'/>只有一种情况会出问题：有些人得去搬梯子，其他人都只能站着等他们回来。",
+    # ------------------------------------------------------------------ the opening
+    "In old films, the wheels of a racing wagon often turn slowly backwards.":
+        "在老电影里，飞奔的马车轮子常常看上去在慢慢倒转。<bookmark mark='a'/>轮子没问题。是摄影机每秒只看二十四次。<bookmark mark='b'/>两次之间，每根辐条都差一点就转到前一根的位置。所以看上去像是往后退了一点。<bookmark mark='c'/>看得太少，你不只是漏掉东西。你还会看见并不存在的东西。",
+    # ------------------------------------------------------------------ the opening
+    "Draw a circle. It could be a coin.":
+        "画一个圆。它可能是一枚硬币。<bookmark mark='a'/>把一边涂暗。忽然它就是个球了。<bookmark mark='b'/>在靠上的地方加一个小白点，它就是个抛过光的球，也许是台球。<bookmark mark='c'/>轮廓一直没变。圆不圆、亮不亮，全在每一处有多亮。计算机怎么知道暗的地方该画在哪里？",
+    # ------------------------------------------------------------------ the opening
+    "Draw a slanted triangle on squared paper. Now colour it in, but you may only fill whole squares.":
+        "在方格纸上画一个斜斜的三角形。现在给它上色，但只能整格整格地涂。<bookmark mark='a'/>有些格子明显在里面。可边上的呢？一半在里，一半在外。<bookmark mark='b'/>再画第二个三角形，从第一个里面穿出来。哪个该涂在上面？<bookmark mark='c'/>屏幕就是一张方格纸，这两个问题，它要回答两百万次。",
+    # ------------------------------------------------------------------ the opening
+    "Close one eye, and hold up your thumb. It covers the whole moon.":
+        "闭上一只眼，竖起大拇指。它能挡住整个月亮。<bookmark mark='a'/>月亮有三千五百公里宽。你的拇指赢了，因为它离得近。<bookmark mark='b'/>小孩会把房子和花画得一样大。相机从不这样。<bookmark mark='c'/>那么，一张平平的图片决定一样东西该画多大时，遵循的是什么规则？",
+    # ------------------------------------------------------------------ the opening
+    "You turn your head in a game, and the whole world swings round.":
+        "你在游戏里转一下头，整个世界就跟着转。<bookmark mark='a'/>那是几百万个点，每一个都要在你眨眼之前到达新的位置。<bookmark mark='b'/>你会以为这需要几百万条指令。<bookmark mark='c'/>只要十六个数，每个点都用同样的十六个。它们能让东西转动、拉伸，还能把它搬到房间另一头。",
+    # ------------------------------------------------------------------ the opening
+    "The newest idea turns everything round.":
+        "最新的想法把一切倒了过来。<bookmark mark='a'/>2020年，本·米尔登霍尔和同事拍了一个真实场景的几十张照片，训练一个小网络来回答：任意一点、任意方向上是什么颜色，有多浓。沿着每条光线加起来，就能从没人站过的地方看这个场景。<bookmark mark='b'/>2023年，另一个团队用几百万个柔软的小团代替了网络，叫做高斯。光栅化器能实时把它们画出来。<bookmark mark='c'/>丢掉的是物理。没有分开的材质和光源，所以这些场景很难编辑，也很难换一种光照。<bookmark mark='d'/>两者都把这一部倒着做：给定图片，求出场景。",
+    # ------------------------------------------------------------------ the opening
+    "What formula is hidden in that drawing?":
+        "那个作图里藏着什么公式？<bookmark mark='a'/>一层，是在两个点之间滑动。<bookmark mark='b'/>两层，是在两个滑动的点之间滑动。<bookmark mark='c'/>乘开来，权重是一减t的平方、二t乘一减t，以及t的平方。<bookmark mark='d'/>三层得到三次曲线。它的四个权重叫做伯恩斯坦多项式。<bookmark mark='e'/>它们从不为负，加起来总是一。所以曲线不会跑到这些点围成的形状外面。它从第一个点开始，到最后一个点结束。要移动整条曲线，只要移动四个点。",
+    # ------------------------------------------------------------------ the opening
+    "The other way to fight noise is to borrow from the neighbours. This filter is from 2010.":
+        "对付噪声的另一个办法，是向邻居借。这个滤波器出自2010年。<bookmark mark='a'/>一遍把每个像素和周围二十五个混合。<bookmark mark='b'/>下一遍把它们拉开两倍，中间留着洞。法语叫 à trous。<bookmark mark='c'/>三遍，一共七十五次取样，就能跨过二十九个像素宽的方块。<bookmark mark='d'/>但不要跨过边缘去混。所以越相像的邻居分量越重：颜色、朝向、位置。<bookmark mark='e'/>而且只模糊光。先除掉颜料，滤完再乘回来，墙的颜色就还是清清楚楚。",
+    # ------------------------------------------------------------------ the opening
+    "Aiming at the light isn't always best.":
+        "瞄准光源并不总是最好。<bookmark mark='a'/>灯小、表面哑光时，这很理想。<bookmark mark='b'/>可灯大、表面发亮时，大多数样本落在几乎不反射的方向上。那时跟着反光走要好得多。<bookmark mark='c'/>1995年，维奇和吉巴斯说明了怎样两样都用。两种方法各取一些样本，给每个样本一个权重。<bookmark mark='d'/>只要在每个方向上权重加起来是一，平均的答案就是对的。<bookmark mark='e'/>他们的平衡启发式把更大的权重给更可能选中那个方向的方法。维奇证明，它绝不会比最好的单一方法差太多。",
+    # ------------------------------------------------------------------ the opening
+    "When should a path stop? Cut them all at the same length, and you always lose the same bit of light. That's a bias.":
+        "一条路径该在什么时候停？全都在同样的长度剪断，就总是丢掉同一部分光。那是偏差。<bookmark mark='a'/>可路径每弹一次，带的光就少一些，所以剩下的越来越不重要。<bookmark mark='b'/>那就玩俄罗斯轮盘。以概率q留下这条路径，如果活下来，就把它带的东西除以q。<bookmark mark='c'/>平均下来什么也没丢：q乘以X除以q，加上一减q乘以零，就是X。<bookmark mark='d'/>代价是多一点噪声，q越小越多。<bookmark mark='e'/>我们的从第三次反弹开始玩。暗的路径通常死掉，活下来的恢复满额继续。",
+    # ------------------------------------------------------------------ the opening
+    "Any real material obeys two rules, and we checked both.":
+        "真实的材料都遵守两条规则，我们都查过了。<bookmark mark='a'/>把光和眼睛对调，得到的值必须一样。在一万对随机方向上，我们的四个模型都一致，只差舍入。<bookmark mark='b'/>而且谁也不能送回比收到的更多的光。把它放进一个处处同样发亮的房间，叫做白炉，它最多只能送回一。<bookmark mark='c'/>哑光表面正好送回一。做得规范的 Phong 正对时送回一，斜着时少一些，因为它的瓣沉到了地平线以下。<bookmark mark='d'/>Blinn 的常用公式只是近似。指数为十时，它凭空造出光来：1.075。<bookmark mark='e'/>GGX 光滑时几乎全都保留，但最粗糙时，正对着也丢掉三分之二以上，因为它忘了在小镜子之间来回弹的光。",
+    # ------------------------------------------------------------------ the opening
+    "Shiny surfaces are rough too, at a scale far too small to see.":
+        "发亮的表面也是粗糙的，只是小得看不见。<bookmark mark='a'/>1982年，库克和托伦斯把它们当作成千上万面随机倾斜的小镜子，叫做微表面。<bookmark mark='b'/>一面小镜子只有正好朝着光和你的正中间，才会把光送给你。<bookmark mark='c'/>所以把三样东西相乘。D：有多少面朝着那个方向。G：有多少没被邻居挡住。F：这样的镜子反射多少。再除以四倍的余弦。<bookmark mark='d'/>D的一个常用选择叫 GGX，它只有一个旋钮：粗糙度 alpha。<bookmark mark='e'/>把它调高，小镜子就散开，高光变得又宽又暗。",
+    # ------------------------------------------------------------------ the opening
+    "Splitting in the middle ignores where the triangles are. Here nine are bunched on the left, and three are scattered on the right. Where would you cut?":
+        "从中间分，不管三角形在哪里。这里有九个挤在左边，三个散在右边。你会在哪里切？<bookmark mark='a'/>给每种切法定个价：一次盒子测试，加上每一半里的三角形，按光线进入那一半的机会来加权。<bookmark mark='b'/>对随机的光线，这个机会就是那一半的表面积除以整个盒子的。<bookmark mark='c'/>这叫表面积启发式，出自1990年。这里两种测试的代价都是一。<bookmark mark='d'/>让切口滑过去，算出每个位置的价钱。<bookmark mark='e'/>从中间切会切穿那一堆，留下一个装六个的宽盒子。最便宜的切法把那一堆放进一个小盒子，三个掉队的放进另一个。<bookmark mark='f'/>如果哪种切法都不如全部测一遍，就停下。",
+    # ------------------------------------------------------------------ the opening
+    "Here's the idea on our forty triangles.":
+        "在我们的四十个三角形上看看这个想法。<bookmark mark='a'/>用一个盒子装下所有东西。这是根。<bookmark mark='b'/>沿着较宽的一边把三角形排好，从中间分开，各装一个盒子。<bookmark mark='c'/>在每一半里再做同样的事，<bookmark mark='d'/>再来，直到每个盒子不超过三个。盒子组成一棵树，三角形在叶子里。<bookmark mark='e'/>两个盒子可以重叠，因为我们分的是东西，不是空间。所以每个三角形只住在一片叶子里，东西移动时，盒子也容易调整。<bookmark mark='f'/>每一层都把工作减半，所以再大的场景也只要几层。",
+    # ------------------------------------------------------------------ the opening
+    "In 1980 Turner Whitted asked what happens after the first hit.":
+        "1980年，特纳·惠特德问：第一次击中之后会怎样？<bookmark mark='a'/>在哑光表面，向光源发一条光线。如果有东西挡着，这一点就在影子里。<bookmark mark='b'/>在镜子上，按同样的规则跟着反射光线走。这里它找到了红球，落在被镜子挡住光的一处。<bookmark mark='c'/>在玻璃上，跟两条：一条弹开，一条弯进球里再出来。于是每个像素长出一棵树。<bookmark mark='d'/>我们的程序数了数：从眼睛出发19200条，射向光源一万三千五百条，反射和折射各四千多条。平均每个像素大约两条。",
+    # ------------------------------------------------------------------ the opening
+    "One more saving. <bookmark mark='a'/> Our two crossing triangles make six thousand five hundred and seventy-six fragments. Colour first and test afterwards, and you pay for every one. <bookmark mark='b'/> So chips test the depth first, whenever the program can't change the result. In our run, six hundred and ninety-three fail, and are never coloured. <bookmark mark='c'/> But only five thousand four hundred and twelve pixels are visible. Four hundred and seventy-one fragments were coloured, and then painted over by something nearer. <bookmark mark='d'/> So engines draw the nearest things first. Or they work out all the depths in a first pass, and then colour each visible pixel exactly once.":
+        "还能再省一点。<bookmark mark='a'/>我们那两个交叉的三角形产生6576个片元。先上色后测试，每一个都要付钱。<bookmark mark='b'/>所以只要程序不会改变结果，芯片就先测深度。在我们的运行里，693个没通过，根本不上色。<bookmark mark='c'/>但可见的像素只有5412个。有471个片元上了色，又被更近的东西盖掉了。<bookmark mark='d'/>所以引擎先画最近的。或者先用一遍把深度全算好，再给每个可见像素恰好上一次色。",
+    # ------------------------------------------------------------------ the opening
+    "Here are the two programs.":
+        "这就是那两个程序。<bookmark mark='a'/>顶点着色器每个角运行一次。它用一个合并好的矩阵乘位置，用法线矩阵乘法线。<bookmark mark='b'/>它交出来的东西，由硬件在三角形里混合，透视也处理好了。<bookmark mark='c'/>片元着色器对每个候选像素运行一次。它整理好法线，取朗伯余弦，<bookmark mark='d'/>再乘上一次纹理查询。那一个调用就是整个八次读取的过滤，有专门的硬件。<bookmark mark='e'/>两个程序都看不见别的角或像素。这就是秘密：没有什么要等，所以几百万个可以同时运行。",
+    # ------------------------------------------------------------------ the opening
+    "A graphics chip does everything so far in hardware, one step after another.":
+        "图形芯片用硬件把前面的一切一步步做完。<bookmark mark='a'/>先有一个小程序，在每个三角形的每个角上运行，把它搬到位。它叫顶点着色器。<bookmark mark='b'/>固定的硬件切掉外面的，除以w，把剩下的映射到屏幕。<bookmark mark='c'/>然后找出每个三角形盖住的像素，把角上的值在它们之间混合。这些候选像素叫做片元。<bookmark mark='d'/>第二个小程序，片元着色器，给每个片元上色。<bookmark mark='e'/>最后是深度测试，画面写出来。<bookmark mark='f'/>绿色的阶段是你写的程序，橙色的是做在硅片里的。今天能用的图形系统都是这个样子。",
+    # ------------------------------------------------------------------ the opening
+    "That fixes the inside of a triangle. Its edges still turn into staircases.":
+        "这解决了三角形的里面。它的边还是会变成台阶。<bookmark mark='a'/>可以在每个像素里取十六个样本，个个上色，再取平均。那是十六倍的活。<bookmark mark='b'/>但台阶只关乎盖住了什么。所以多重采样，也就是 MSAA，在每个像素里用四个点来测这个，<bookmark mark='c'/>颜色只算一次，给三角形盖住的每个样本用。<bookmark mark='d'/>平均之后，边就柔和了。<bookmark mark='e'/>在三角形里面，四个样本都一样，所以纹理还是需要 mipmap。<bookmark mark='f'/>在我们的地板上，十六个样本只比 mipmap 好一点点，却要十六倍的工作。采得好，比采得多便宜。",
+    # ------------------------------------------------------------------ the opening
+    "Which level should a pixel read? The one whose texels are about as big as the pixel.":
+        "一个像素该读哪一层？读纹素和像素差不多大的那一层。<bookmark mark='a'/>往右走一个像素，或往下走一个，看在纹理上移动了多少个纹素。较大的那个叫做 rho。<bookmark mark='b'/>如果一步跨过四个纹素，就下两层，那里的纹素宽四倍。所以层数就是 rho 以二为底的对数。<bookmark mark='c'/>它很少是整数，所以读最近的两层，各四个纹素，再混合。这就是那八次读取。<bookmark mark='d'/>这是我们的渲染器选的层：镜头近处是零，一直升到地平线的七，也就是一个灰色纹素。<bookmark mark='e'/>真正的芯片靠看旁边的像素来量这一步。",
+    # ------------------------------------------------------------------ the opening
+    "One last trap. <bookmark mark='a'/> A normal is an arrow that sticks straight out of a surface. Squash a circle into an ellipse, move its normals with the same matrix, and they tilt. They no longer stick straight out, and the light comes out wrong. <bookmark mark='b'/> What makes a normal a normal? It's perpendicular to every tangent. <bookmark mark='c'/> Slip M inverse times M between them, which changes nothing. <bookmark mark='d'/> The tangents move by M, so to keep the product zero, the normals must move by the inverse transpose. <bookmark mark='e'/> For plain turns the two are the same. So the mistake hides until somebody stretches something, and that's why engines hand their shaders a separate normal matrix.":
+        "最后一个陷阱。<bookmark mark='a'/>法线是从表面直直伸出来的箭头。把圆压成椭圆，用同一个矩阵去搬它的法线，它们就歪了。不再直直伸出，光照也就错了。<bookmark mark='b'/>法线凭什么是法线？因为它垂直于每条切线。<bookmark mark='c'/>在它们中间塞进M的逆乘M，这什么也不改变。<bookmark mark='d'/>切线按M移动，所以要让乘积保持为零，法线就得按逆转置移动。<bookmark mark='e'/>对单纯的转动，两者一样。所以这个错误一直藏着，直到有人拉伸了什么东西。引擎因此会给着色器另外准备一个法线矩阵。",
+    # ------------------------------------------------------------------ the opening
+    "Now, which of two overlapping triangles do we see?":
+        "那么，两个重叠的三角形，我们看到的是哪一个？<bookmark mark='a'/>这两个互相穿过，所以各有一处在前面。<bookmark mark='b'/>画家会从最远的画起。蓝色的平均更远，所以先画它，结果处处被盖住：472个像素错了。按整个三角形排，没有一种顺序是对的。<bookmark mark='c'/>1974年，埃德·卡特穆尔让每个像素有自己的深度。新颜色只有比原来的更近，才写进去。<bookmark mark='d'/>现在什么顺序都行，每个像素只多存一个数。这在1974年很贵，今天几乎不花什么。",
+    # ------------------------------------------------------------------ the opening
+    "When two surfaces are closer than that gap, they get the same number, and whichever is drawn last shows.":
+        "两个面的距离比这个间隔还小时，它们得到同一个数，谁最后画就显示谁。<bookmark mark='a'/>我们画了两个平面，相距百分之一个单位，离眼睛五十。<bookmark mark='b'/>用十六位的缓冲、近平面在百分之一处，百分之九十九的像素显示错了。二十四位把它降到大约三分之一。<bookmark mark='c'/>单是把近平面移到一，帮助小一些：大约百分之七十。两样都做，每个像素都对。<bookmark mark='d'/>现代引擎还把深度倒过来，用浮点数存，让最精细的数落在最需要它们的远处。",
+    # ------------------------------------------------------------------ the opening
+    "A turn in space is usually given by three angles: yaw, pitch and roll.":
+        "空间里的转动通常用三个角来描述：偏航、俯仰和滚转。<bookmark mark='a'/>看机头抬起时的滚转轴。到九十度，它和偏航轴重合了。三种转动里有两种变成了同一种，少了一种动法。这就是万向节死锁。<bookmark mark='b'/>它可以量出来。对小的转动，有三个数说明它能多自由地转：一个是1，另外两个是一加、一减俯仰角正弦的平方根。<bookmark mark='c'/>八十九度时，最小的大约是百分之一。九十度时，是零。",
+    # ------------------------------------------------------------------ the opening
+    "In a game, you run round a corner. The new picture has to be there in about sixteen thousandths of a second.":
+        "在游戏里，你跑过一个拐角。新的画面必须在大约千分之十六秒内出现。<bookmark mark='a'/>我们的程序画一张干净的小图，用了六秒多。<bookmark mark='b'/>要是由它来画游戏，你拐过弯，就得站在那里等。<bookmark mark='c'/>慢了几百倍。没人能等到一块快几百倍的芯片，所以得有人很高明地作弊。",
+    # ------------------------------------------------------------------ the opening
+    "Long before computers, boat builders had to draw the curve of a hull.":
+        "早在有计算机之前，造船的人就得画出船身的曲线。<bookmark mark='a'/>他们拿一根有弹性的细木条，让它绕着地板上的几个重物弯过去。<bookmark mark='b'/>挪动一个重物，整条线就跟着变，还是一样光滑。<bookmark mark='c'/>计算机没有木条可弯。但它可以有那些重物。怎样从几个点得到曲线？",
+    # ------------------------------------------------------------------ the opening
+    "Take a photo in a dark room, and it comes out grainy.":
+        "在昏暗的房间里拍照，照片满是颗粒。<bookmark mark='a'/>把手机拿稳久一点，就会干净些。可要把颗粒减半，得等四倍的时间。<bookmark mark='b'/>谁也没法端那么久。<bookmark mark='c'/>于是手机作弊。它看看旁边的像素，把它们抹匀。颗粒没了，有时候雀斑也没了。",
+    # ------------------------------------------------------------------ the opening
+    "You'd like to know what a whole country had for breakfast. You can't ask everybody.":
+        "你想知道全国的人早饭吃了什么。不可能每个人都问。<bookmark mark='a'/>于是你随机挑一千个人来问，结果就差不多。<bookmark mark='b'/>只问邻居的话，可能错得离谱。<bookmark mark='c'/>从灯到你的眼睛，光在房间里有无穷多条路可走。我们没法一条条跟。能不能碰运气挑几条来问？",
+    # ------------------------------------------------------------------ the opening
+    "Put a red toy beside a white wall, in the sunshine. Look closely, and the wall is faintly pink.":
+        "阳光下，把一个红色玩具放在白墙旁边。仔细看，墙微微发粉。<bookmark mark='a'/>是玩具照亮了墙。<bookmark mark='b'/>可粉色的墙也照着玩具，玩具又再照一点到墙上，没完没了。<bookmark mark='c'/>所以要知道墙有多亮，得先知道玩具。要知道玩具，又得先知道墙。从哪里开始？",
+    # ------------------------------------------------------------------ the opening
+    "Which is brighter: a piece of coal lying in the sun, or a sheet of white paper in a dim room?":
+        "哪个更亮：阳光下的一块煤，还是昏暗房间里的一张白纸？<bookmark mark='a'/>大多数人说是纸。量一量，却是煤，而且亮得多。<bookmark mark='b'/>所以黑和白说的不是有多少光，而是有多少被送回来。<bookmark mark='c'/>要用数字来画光，就得说清楚自己指的是什么：到达多少，离开多少，又往哪个方向去。",
+    # ------------------------------------------------------------------ the opening
+    "A letter is posted in Brazil, for a small flat in Oslo.":
+        "一封信从巴西寄出，寄往奥斯陆的一间小公寓。<bookmark mark='a'/>没有人会拿这个地址和地球上每一扇门去比对。<bookmark mark='b'/>先看国家，其他的全都不管。然后是城市。然后是街道，最后是门牌。<bookmark mark='c'/>四个简单的问题，几十亿扇门根本不用看。一束光在找它碰到的三角形。它也能这样问吗？",
+    # ------------------------------------------------------------------ the opening
+    "When Euclid wrote about sight, he drew straight lines that run from the eye out to the things it sees.":
+        "欧几里得写到视觉时，画的是从眼睛直直射向所见之物的线。<bookmark mark='a'/>方向反了。光是进来的，不是出去的。<bookmark mark='b'/>可是一盏灯发出的光，几乎没有一点能进到你的眼睛。从灯开始跟着光走，几乎全都白费。<bookmark mark='c'/>倒过来，从眼睛出发，每条线就都有用。要画一幅画，欧几里得的办法反而是好的。",
+    # ------------------------------------------------------------------ the opening
+    "Imagine painting by numbers on a wall with two million squares. One painter, however quick, would need months.":
+        "想想在一面有两百万个格子的墙上按数字涂色。一个画家再快，也要几个月。<bookmark mark='a'/>那就请几千个人，发给他们同一张字条：看你的数字，调出颜色，涂你的格子。<bookmark mark='b'/>谁也不用问旁边的人，所以谁也不用等。<bookmark mark='c'/>只有一种情况会出问题：有些人得去搬梯子，其他人都只能站着等他们回来。",
+    # ------------------------------------------------------------------ the opening
+    "In old films, the wheels of a racing wagon often turn slowly backwards.":
+        "在老电影里，飞奔的马车轮子常常看上去在慢慢倒转。<bookmark mark='a'/>轮子没问题。是摄影机每秒只看二十四次。<bookmark mark='b'/>两次之间，每根辐条都差一点就转到前一根的位置。所以看上去像是往后退了一点。<bookmark mark='c'/>看得太少，你不只是漏掉东西。你还会看见并不存在的东西。",
+    # ------------------------------------------------------------------ the opening
+    "Draw a circle. It could be a coin.":
+        "画一个圆。它可能是一枚硬币。<bookmark mark='a'/>把一边涂暗。忽然它就是个球了。<bookmark mark='b'/>在靠上的地方加一个小白点，它就是个抛过光的球，也许是台球。<bookmark mark='c'/>轮廓一直没变。圆不圆、亮不亮，全在每一处有多亮。计算机怎么知道暗的地方该画在哪里？",
+    # ------------------------------------------------------------------ the opening
+    "Draw a slanted triangle on squared paper. Now colour it in, but you may only fill whole squares.":
+        "在方格纸上画一个斜斜的三角形。现在给它上色，但只能整格整格地涂。<bookmark mark='a'/>有些格子明显在里面。可边上的呢？一半在里，一半在外。<bookmark mark='b'/>再画第二个三角形，从第一个里面穿出来。哪个该涂在上面？<bookmark mark='c'/>屏幕就是一张方格纸，这两个问题，它要回答两百万次。",
+    # ------------------------------------------------------------------ the opening
+    "Close one eye, and hold up your thumb. It covers the whole moon.":
+        "闭上一只眼，竖起大拇指。它能挡住整个月亮。<bookmark mark='a'/>月亮有三千五百公里宽。你的拇指赢了，因为它离得近。<bookmark mark='b'/>小孩会把房子和花画得一样大。相机从不这样。<bookmark mark='c'/>那么，一张平平的图片决定一样东西该画多大时，遵循的是什么规则？",
+    # ------------------------------------------------------------------ the opening
+    "You turn your head in a game, and the whole world swings round. Every wall, every leaf, every cloud.":
+        "你在游戏里转一下头，整个世界就跟着转。每堵墙，每片叶子，每朵云。<bookmark mark='a'/>那是几百万个点，每一个都要在你眨眼之前到达新的位置。<bookmark mark='b'/>你会以为这需要几百万条指令。<bookmark mark='c'/>只要十六个数，每个点都用同样的十六个。它们能让东西转动、拉伸，还能把它搬到房间另一头。",
     # ------------------------------------------------------------------ s01_hook
     "This picture was made by the program we build in this part.":
         "这幅图是由我们在这一部分构建的程序生成的。<bookmark mark='a'/>每个像素只有一条光路时，它几乎全是噪声。每个像素的颜色，是对有多少光到达它的一次随机估计，"

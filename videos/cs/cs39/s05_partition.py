@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace)
 
@@ -11,10 +13,26 @@ from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, axes, g
 class Partition(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ring()
         self.balance()
         self.hot()
         self.chord()
+
+    def way_in(self):
+        with self.voiceover(
+            "A school shares its pupils among ten teachers, by the last digit of each pupil's number. Simple, and "
+            "fair. <bookmark mark='a'/> Then an eleventh teacher arrives, so now you divide by eleven, and take "
+            "the remainder. <bookmark mark='b'/> On Monday morning, nearly every child has a new teacher. "
+            "<bookmark mark='c'/> And all anybody wanted was for a few from each class to move next door."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("schoolhouse > p10"), r"ten teachers, ten digits"),
+                B.Panel(B.row(B.say_(r'$\div\,10$', '#5AC8FA', 140), B.arrow(), B.say_(r'$\div\,11$', '#FFD166', 140), buff=0.8), r"one more teacher"),
+                B.Panel(picture("shuffle"), r"nearly everyone moves"),
+                B.Panel(picture("p10/1 > door"), r"only a few need to"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Partitioning", r"Which machine holds which key, as machines come and go?", lit=(1997, 2002), extra=((1997, r"Karger et al.: \ consistent hashing"),
@@ -132,15 +150,17 @@ class Partition(WatchScene):
                           r"tracker-less peers and Ethereum's discovery", 5.4, font_size=19, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to([3.6, -0.3, 0])
         with self.voiceover(
-            "Inside one datacenter, a table of who owns which arc fits on every machine. Across millions of peers "
-            "it does not. In 2001 Ion Stoica and his colleagues built Chord. <bookmark mark='a'/> Each node keeps a "
-            "small table of fingers: the node responsible for its own identifier plus one, plus two, plus four, and "
-            "so on, doubling, thirty-two entries in all. <bookmark mark='b'/> To find a key, a node forwards the "
-            "lookup to its farthest finger that does not pass the key. The distance remaining at least halves with "
-            "each hop, so a lookup takes at most log n hops. <bookmark mark='c'/> We built rings of sixteen to sixteen "
-            "thousand nodes: lookups took on average about half of log n, plus one, under eight hops with sixteen "
-            "thousand nodes. <bookmark mark='d'/> Kademlia measures distance by exclusive-or instead, which is "
-            "symmetric, and runs BitTorrent's peer discovery to this day."
+            
+            
+            "Inside one datacenter, every machine can hold a table of who owns what. Among millions of computers "
+            "across the world, it can't. In 2001 Ion Stoica and his colleagues built Chord. <bookmark mark='a'/> "
+            "Each node remembers only thirty-two others. They're the owners of the spots one step ahead on the "
+            "ring, two steps, four, eight, doubling each time. Those are its fingers. <bookmark mark='b'/> To "
+            "find a key, pass the question to your farthest finger that doesn't go past it. Each hop at least "
+            "halves the distance left, so it takes at most log n hops. <bookmark mark='c'/> We built rings of "
+            "sixteen to sixteen thousand nodes. A lookup took about half of log n, plus one: under eight hops "
+            "among sixteen thousand nodes. <bookmark mark='d'/> A close relative called Kademlia, which measures "
+            "distance by exclusive-or, runs BitTorrent's search for peers to this day."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")
@@ -182,18 +202,19 @@ class Partition(WatchScene):
                           r"range", 12.4, font_size=21, color=KERN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Even a perfect hash spreads keys evenly, not requests. Real popularity follows Zipf's law: the most "
-            "popular key gets a large share of all traffic, the second half as much, and so on. "
-            "<bookmark mark='a'/> We sent two million requests for a million keys to a hundred shards. With uniform "
-            "popularity, the busiest shard is within four percent of the mean. With Zipf's exponent one, the hottest "
-            "key alone carries seven percent of all requests, and its shard is almost eight times busier than "
-            "average; at one point two, twenty times. This is the celebrity problem: one account followed by "
-            "millions. <bookmark mark='b'/> The remedy is to split the hot key: add a random suffix to every write, "
-            "so it spreads over twenty sub-keys, and have readers fetch and merge them all. Splitting only the ten "
-            "hottest keys brings the worst shard, at exponent one, under two times the mean. Caching the key in front of the "
-            "shards, or replicating it more widely, works for reads. <bookmark mark='c'/> Range partitioning, used "
-            "by Bigtable, HBase and Spanner, keeps neighbouring keys together so that scans are cheap, but it "
-            "invites an even worse hot spot: if keys are timestamps, every new write goes to the last range."
+            
+            "Even a perfect hash spreads out the keys, not the requests. A few things are wildly popular, and "
+            "most are hardly touched. Zipf's law says the second gets half as much as the first, and so on. "
+            "<bookmark mark='a'/> We sent two million requests for a million keys to a hundred shards, each "
+            "holding its share of the keys. If all keys are equally popular, the busiest shard is within four "
+            "percent of the mean. With Zipf's exponent one, a single key draws seven percent of everything, and "
+            "its shard is almost eight times busier than average. At one point two, it's twenty times. Think of "
+            "an account with millions of followers. <bookmark mark='b'/> The cure is to split the hot key. Spread "
+            "its writes over twenty smaller keys at random, and let readers fetch all twenty and merge them. "
+            "Splitting just the ten hottest keys brings the worst shard, at exponent one, under two times the "
+            "mean. For reads, a cache in front works too. <bookmark mark='c'/> Some systems keep neighbouring "
+            "keys together instead, so that scans are cheap. But if the keys are timestamps, every new write "
+            "lands on the last shard."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

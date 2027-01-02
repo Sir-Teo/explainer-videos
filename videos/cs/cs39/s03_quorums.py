@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load)
 
@@ -7,11 +10,27 @@ from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, gr
 class Quorums(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rule()
         self.pbs()
         self.antientropy()
         self.hierarchy()
         self.cap()
+
+    def way_in(self):
+        with self.voiceover(
+            "The party has moved, and you have time to ring only two of your three helpers. <bookmark mark='a'/> "
+            "A guest asks any two of the three where to go. <bookmark mark='b'/> Whichever two they pick, at "
+            "least one has heard. If every message says when it was sent, the guest knows which to believe. "
+            "<bookmark mark='c'/> But what if the guest is in a hurry, and asks only one?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('house', 2.0) if 0 else D.house(2.0), B.arrow(), B.people(3, '#4CD98A', 1.7, 3, [0, 1]), buff=0.8), r"two of three know"),
+                B.Panel(picture("p1 > p3"), r"a guest asks any two"),
+                B.Panel(B.row(B.people(3, '#4CD98A', 1.9, 3, [1]), buff=0), r"at least one has heard"),
+                B.Panel(picture("p1 > p1 > ?"), r"ask only one?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Quorums and consistency", r"How many replicas must agree, and on what?", lit=(2000, 2012), extra=((2000, r"Brewer: \ CAP"), (2002, r"Gilbert and Lynch"),
@@ -116,14 +135,15 @@ class Quorums(WatchScene):
                              r"majority per operation; \ causal consistency can be served by any replica that has "
                              r"seen the causes", 12.4, font_size=20, color=YES).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "What should a read return? There is a ladder of answers. <bookmark mark='a'/> At the top, "
-            "linearizability, from Part 33: the system behaves like a single copy, and every operation takes "
-            "effect at one instant between its start and its end. Sequential consistency keeps a single order but "
-            "loosens its tie to real time. Causal consistency promises only that you never see an effect before "
-            "its cause. Session guarantees are promises to one user, like reading your own writes. And eventual "
-            "consistency promises only that if writes stop, the replicas converge. <bookmark mark='b'/> Each step "
-            "down needs less coordination. Linearizability needs a round trip to a majority for every operation; "
-            "causal consistency can be served by any replica that has seen the causes."
+            
+            "What should you get when you read? There's a ladder of answers. <bookmark mark='a'/> At the top is "
+            "linearizability. The system behaves as if there were a single copy, and everything happens at one "
+            "instant. One step down, sequential consistency keeps a single order, but not tied to real time. "
+            "Causal consistency promises only that you never see an effect before its cause. Session guarantees "
+            "are promises to one user, such as always seeing your own posts. And at the bottom, eventual "
+            "consistency promises that if the writing stops, the copies end up the same. <bookmark mark='b'/> "
+            "Each step down needs less waiting. At the top, every operation needs a round trip to a majority. "
+            "With causal consistency, any replica that has seen the causes can answer."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -221,18 +241,18 @@ class Quorums(WatchScene):
                           r"background)", 6.2, font_size=18, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([3.4, -2.0, 0])
         with self.voiceover(
-            "Sloppy quorums and failed replicas leave copies that disagree, and something must find the "
-            "differences. Comparing two replicas of a million keys by sending one hash per key costs sixteen "
-            "megabytes, even when nothing differs. <bookmark mark='a'/> Ralph Merkle's tree of hashes does better. "
-            "Each leaf hashes a small range of keys, each node hashes its children, and the root summarizes "
-            "everything. Two replicas compare roots; if they match, they are done. If not, they compare the "
-            "children, and descend only into the branches whose hashes differ. <bookmark mark='b'/> With ten keys "
-            "out of a million differing, our replicas exchanged eleven kilobytes in six round trips and found every "
-            "one. Even with ten thousand differences, the cost stays below a third of the naive one. "
-            "<bookmark mark='c'/> Dynamo-style stores combine three repairs: read repair fixes stale replicas that a "
-            "read happens to notice, hinted handoff delivers writes held for a replica that was down, and "
-            "anti-entropy compares Merkle trees in the background. The same trees check the integrity of Git "
-            "repositories, of BitTorrent's pieces, and of certificate transparency logs."
+            
+            "Copies drift apart, and something has to find the differences. Take two replicas of a million keys. "
+            "Sending one hash, a short fingerprint, for every key costs sixteen megabytes, even when nothing "
+            "differs. <bookmark mark='a'/> Ralph Merkle's tree does better. Each leaf is the hash of a small "
+            "range of keys. Each node is the hash of its children, so the root sums up everything. Two replicas "
+            "compare roots. If they match, they're done. If not, they compare the children, and go down only "
+            "where the hashes differ. <bookmark mark='b'/> With ten keys out of a million different, our replicas "
+            "sent eleven kilobytes in six round trips, and found every one. Even with ten thousand differences, "
+            "it costs under a third of the simple way. <bookmark mark='c'/> Stores like Dynamo repair in three "
+            "ways. A read fixes any stale copy it notices. Writes held for a machine that was down are delivered "
+            "when it's back. And these trees are compared in the background. The same trees check Git "
+            "repositories and BitTorrent's pieces."
         ) as vo:
             self.play(FadeIn(head), FadeIn(foot[0]))
             vo.wait_until("a")

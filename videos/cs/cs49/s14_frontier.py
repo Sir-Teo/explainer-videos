@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs49.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table
 
@@ -16,9 +18,26 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.failures()
         self.checklist()
         self.research()
+
+    def way_in(self):
+        with self.voiceover(
+            "One morning in June 2021, a single customer of a company called Fastly changed a perfectly allowed "
+            "setting. <bookmark mark='a'/> It woke a bug that had been asleep in the software for weeks. "
+            "<bookmark mark='b'/> For most of an hour, newspapers, shops and the British government's own website "
+            "showed nothing but an error. <bookmark mark='c'/> No machine had broken. So what do real outages "
+            "teach that a diagram doesn't?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > wrench"), r"one customer, one setting"),
+                B.Panel(picture("bug > data_hall"), r"a sleeping bug wakes up"),
+                B.Panel(picture("browser*9 > explosion"), r"most of an hour of errors"),
+                B.Panel(picture("blueprint > ?"), r"what does the diagram not show?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Frontier: \ how designs fail, \ and what is unknown", r"What do outages teach that designs miss?", lit=(2014, 2016), extra=((2014, r"Yuan et al.: \ simple testing"),
@@ -42,15 +61,16 @@ class Frontier(WatchScene):
                              r"changes, \ and the coupling between blocks", 12.4, font_size=21, color=WHITE).to_edge(
             DOWN, buff=0.6)
         with self.voiceover(
-            "Real outages are studied the way accidents are. <bookmark mark='a'/> Ding Yuan and colleagues analysed "
-            "failures in five widely used distributed systems in 2014, and found that most of the catastrophic "
-            "ones came from mishandling errors that were not fatal in themselves, often in code that no test had ever "
-            "run. <bookmark mark='b'/> Google's site reliability engineers estimate that about seventy percent of "
-            "their outages are caused by changes to a live system: deploys, configuration and migrations. "
-            "<bookmark mark='c'/> And Haryadi Gunawi and colleagues read hundreds of public reports of cloud "
-            "outages: upgrades, configuration, overload and cascading failures recur; plain hardware failure "
-            "rarely causes them alone. <bookmark mark='d'/> Designs are drawn for the happy path. Outages live in the "
-            "error paths, the changes, and the coupling between the blocks."
+            
+            "Engineers study outages the way others study air crashes. <bookmark mark='a'/> In 2014 a team took "
+            "apart the failures of five widely used distributed systems. Most of the catastrophic ones began with "
+            "an error that wasn't fatal, and was handled badly, often by code that no test had ever run. "
+            "<bookmark mark='b'/> Google's reliability engineers estimate that about seventy percent of their "
+            "outages come from changing a live system: new code, new settings, moving data. <bookmark mark='c'/> "
+            "Another team read hundreds of public reports. Upgrades, settings, overload and failures that spread "
+            "turn up again and again. Broken hardware alone is rarely to blame. <bookmark mark='d'/> We draw "
+            "designs for the days when everything works. Outages live in the error paths, in the changes, and in "
+            "the joints between the blocks."
         ) as vo:
             self.play(FadeIn(head))
             for mk, t in zip("abc", tiles):
