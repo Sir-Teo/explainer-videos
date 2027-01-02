@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (HEAD, LAM, NO, PART, T0C, T1C, YES, load, mono, num)
 
@@ -11,11 +12,26 @@ from videos.cs.cs33.common import (HEAD, LAM, NO, PART, T0C, T1C, YES, load, mon
 class Mutex(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.naive()
         self.peterson()
         self.proof()
         self.bakery()
         self.grid()
+
+    def way_in(self):
+        with self.voiceover(
+            "The bathroom lock is broken, and two housemates share the bathroom. <bookmark mark='a'/> All they "
+            "can do is leave notes on the door. <bookmark mark='b'/> Both look, see no note, write one, and walk "
+            "in. They meet inside. <bookmark mark='c'/> Can you make a lock that works out of nothing but notes?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("!lock + door"), r"one bathroom, no lock"),
+                B.Panel(picture("clipboard > door"), r"only notes on the door"),
+                B.Panel(picture("p1*2 > explosion"), r"both looked, both walked in"),
+                B.Panel(picture("clipboard = lock"), r"a lock made of notes?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Mutual exclusion from reads and writes", r"Can loads and stores alone build a lock?", lit=(1965, 1974, 1981), extra=((1965, r"Dijkstra: \ Dekker's algorithm"),

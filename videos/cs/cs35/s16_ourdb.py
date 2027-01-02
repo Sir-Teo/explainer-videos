@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, num)
 
@@ -7,9 +11,24 @@ from videos.cs.cs35.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, g
 class OurDb(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.plans()
         self.sqlite()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two cooks are asked for the same soup. Neither is told how. <bookmark mark='a'/> They work in "
+            "different ways. One takes seven minutes, the other two. <bookmark mark='b'/> You taste both, and you "
+            "can't tell them apart. <bookmark mark='c'/> Now we give the same one-line order to two databases."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 + flame + p1"), r"two cooks, one order"),
+                B.Panel(B.row(B.say_('7', '#FF7A7A', 170), B.say_('2', '#4CD98A', 170), buff=1.8), r"seven minutes, and two"),
+                B.Panel(picture("teacup = teacup"), r"the same in the bowl"),
+                B.Panel(B.row(pix.box('SELECT', '#FFD166', 70), B.arrow(), D.server_rack(2.2), D.server_rack(2.2), buff=0.6), r"one line, two databases"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Our database runs the Job", r"What did it choose, \ and was it right?", lit=(2000,), extra=((2000, r"Hipp: \ SQLite"),), part=PART, said="Chapter fifteen. Our database runs the Job.")

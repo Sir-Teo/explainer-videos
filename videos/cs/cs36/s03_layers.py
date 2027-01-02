@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, ETH, HEAD, IPC, KERN, LAM, NO, PART, PAY, UDPC, YES, box, grid_table,
                                    header_strip, load)
@@ -8,9 +10,25 @@ from videos.cs.cs36.common import (DATA, ETH, HEAD, IPC, KERN, LAM, NO, PART, PA
 class Layers(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.stack()
         self.hourglass()
         self.end_to_end()
+
+    def way_in(self):
+        with self.voiceover(
+            "You post a card to a friend abroad. <bookmark mark='a'/> It travels by bicycle, by lorry and by "
+            "plane. You never find out which. <bookmark mark='b'/> The pilot doesn't read the card. He only knows "
+            "where the sack is going. <bookmark mark='c'/> Everybody does one job, and hands the rest on "
+            "unopened. That's how a network can be built out of other networks."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope > p1"), r"a card to a friend"),
+                B.Panel(picture("van > plane > truck"), r"by whatever comes along"),
+                B.Panel(picture("plane > sack"), r"the pilot only knows the sack"),
+                B.Panel(picture("envelope > parcel > van"), r"one job each, unopened"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Layers", r"How do you build a network out of networks?", lit=(1984, 1988), extra=((1984, r"Saltzer, \ Reed and Clark: \ end to end"),
@@ -148,15 +166,17 @@ class Layers(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "Which layer should do what? In 1984 Jerome Saltzer, David Reed and David Clark gave the answer that "
-            "shaped the Internet. <bookmark mark='a'/> Suppose you copy a file across the network, and every link "
-            "checks every frame with a CRC. <bookmark mark='b'/> A router can still corrupt a packet while it sits "
-            "in the router's own memory, where no link check can see it. Say this happens once in a billion packets. "
-            "<bookmark mark='c'/> A gigabyte crosses fifteen hops in seven hundred thousand packets, and about one "
-            "copy in a hundred arrives damaged, every link check having passed. <bookmark mark='d'/> Only the two "
-            "ends, comparing a checksum of the whole file, can know. So the network can be simple and best-effort, "
-            "and the hard guarantees live at the edges. <bookmark mark='e'/> David Clark later wrote down the "
-            "priorities: the first goal was to keep working when parts of the network failed. Accounting came last."
+            
+            
+            "Which layer should check for mistakes? In 1984 Jerome Saltzer, David Reed and David Clark gave the "
+            "answer that shaped the Internet. <bookmark mark='a'/> Copy a file across the network, with every "
+            "link checking every frame. <bookmark mark='b'/> A router can still damage a packet in its own "
+            "memory, where no link check can see it. Say that happens once in a billion packets. <bookmark "
+            "mark='c'/> A gigabyte is seven hundred thousand packets, and they cross fifteen hops. So about one "
+            "copy in a hundred arrives damaged, with every link check passed. <bookmark mark='d'/> Only the two "
+            "ends can know, by comparing a checksum of the whole file. So the network can be simple, and just do "
+            "its best. The hard guarantees live at the edges. <bookmark mark='e'/> Clark later wrote down the "
+            "priorities. First, keep working when parts of the network fail. Accounting came last."
         ) as vo:
             self.play(FadeIn(head), FadeIn(quote), FadeIn(cite))
             for mk, ln in zip("abcde", lines):

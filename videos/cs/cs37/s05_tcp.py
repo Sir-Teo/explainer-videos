@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (ACKC, DATA, HEAD, KERN, LAM, NO, PART, SEG, WIN, YES, grid_table, load, mono,
                                    seq_diagram)
@@ -8,9 +10,25 @@ from videos.cs.cs37.common import (ACKC, DATA, HEAD, KERN, LAM, NO, PART, SEG, W
 class Tcp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.header()
         self.handshake()
         self.flow_control()
+
+    def way_in(self):
+        with self.voiceover(
+            "Listen to how people use the telephone. Hello? Hello, can you hear me? Yes, can you hear me? "
+            "<bookmark mark='a'/> Nobody has said anything yet, and it's already three sentences long. <bookmark "
+            "mark='b'/> Then: slow down, I'm writing this down. <bookmark mark='c'/> And at the end: that's all "
+            "from me. Me too. Bye. Two computers need every bit of it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("desk_phone + desk_phone"), r"hello, can you hear me?"),
+                B.Panel(picture("speech + speech + speech"), r"three sentences, no news yet"),
+                B.Panel(picture("quill + hourglass"), r"slow down, I'm writing"),
+                B.Panel(picture("desk_phone + hand"), r"that's all. Bye"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"TCP", r"What does a real reliable stream need?", lit=(1974, 1996), extra=((1981, r"RFC 793"), (1992, r"window scaling"), (1996, r"Bernstein: \ SYN "
@@ -134,15 +152,16 @@ class Tcp(WatchScene):
                           color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([3.7, -1.3, 0])
         with self.voiceover(
-            "One more thing a sender must respect: the receiver. If the program reading the data is slow, its "
-            "buffer fills. <bookmark mark='a'/> So every ACK carries the window: how many more bytes the receiver "
-            "has room for. The sender never has more than that in flight. This is flow control, protecting the "
-            "receiver. <bookmark mark='b'/> It also caps the speed: at most one window per round trip, whatever the "
-            "link. The original header gave the window sixteen bits, sixty-four kilobytes, which allows under five "
-            "megabits a second to Frankfurt. <bookmark mark='c'/> In 1992 an option let both ends scale the window "
-            "by up to two to the fourteen. A fast transfer across an ocean needs a buffer as large as the "
-            "bandwidth-delay product: one point three five megabytes at a hundred megabits a second. Protecting the "
-            "network, rather than the receiver, is the much harder problem, and it is the next three chapters."
+            
+            "There's one more thing a sender must respect: the receiver. If the program reading the data is slow, "
+            "its buffer fills up. <bookmark mark='a'/> So every ACK carries the window, which says how many more "
+            "bytes there's room for. The sender never has more than that in flight. This is flow control. "
+            "<bookmark mark='b'/> It also caps the speed, at one window per round trip, however fast the link. "
+            "The original window had sixteen bits, sixty-four kilobytes, and that allows under five megabits a "
+            "second to Frankfurt. <bookmark mark='c'/> In 1992 an option let both ends scale it up, by as much as "
+            "two to the fourteen. To go fast across an ocean, the buffer must be as large as the bandwidth-delay "
+            "product: one point three five megabytes at a hundred megabits a second. All this protects the "
+            "receiver. Protecting the network is much harder, and takes the next three chapters."
         ) as vo:
             self.play(FadeIn(head), FadeIn(buf), FadeIn(bl))
             vo.wait_until("a")

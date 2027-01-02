@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, TCOL, YES, grid_table, load, num)
 
@@ -20,10 +22,26 @@ def log_cell(r, w=0.92):
 class Aries(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rules()
         self.example()
         self.passes()
         self.tested()
+
+    def way_in(self):
+        with self.voiceover(
+            "It's the last quarter of a basketball game, and the power fails. The scoreboard is blank. <bookmark "
+            "mark='a'/> But a scorer with a pencil writes down every basket before the board changes. <bookmark "
+            "mark='b'/> So start at the top of the sheet, and add everything up again. <bookmark mark='c'/> Then "
+            "cross out the last basket, because the referee never confirmed it. The score is back, exactly."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("basketball + scoreboard"), r"and the board goes dark"),
+                B.Panel(picture("quill > clipboard"), r"every basket, written down first"),
+                B.Panel(picture("clipboard > scoreboard"), r"replay it from the top"),
+                B.Panel(picture("!basketball > scoreboard"), r"strike out what wasn't confirmed"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Recovery: \ ARIES", r"How does a database survive a crash at any instant?", lit=(1992,), extra=((1992, r"Mohan et al.: \ ARIES"),), part=PART, said="Chapter thirteen. Recovery.")
@@ -58,18 +76,18 @@ class Aries(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "Part 34 made a file system survive crashes with a journal. A database faces the same problem with "
-            "stricter demands, and the standard answer is ARIES, by C. Mohan and colleagues at IBM, from 1992. "
-            "<bookmark mark='a'/> Pages are changed in a buffer in memory, and the buffer writes them back when it "
-            "likes. ARIES allows it to steal: to write a page that an uncommitted transaction has changed. So after a "
-            "crash, the disk may hold changes that must be undone. <bookmark mark='b'/> And it allows no-force: a "
-            "commit does not wait for the data pages to be written. So the disk may lack committed changes, which "
-            "must be redone. <bookmark mark='c'/> Both are safe because of one rule, write-ahead logging: every change "
-            "is first described in an append-only log, and a page may go to disk only after its log records have. A "
-            "transaction has committed when its commit record is on disk. <bookmark mark='d'/> Each log record holds "
-            "its sequence number, its transaction, the page, the values before and after, and a pointer to the "
-            "transaction's previous record. And each page records the sequence number of the last change applied to "
-            "it."
+            
+            "Part 34 made a file system survive crashes with a journal. A database needs more, and the standard "
+            "answer is ARIES, published in 1992 by C. Mohan and colleagues at IBM. <bookmark mark='a'/> Pages are "
+            "changed in memory, and written back whenever it suits. Even a page that an uncommitted transaction "
+            "has changed may go to disk. That's called steal. So after a crash, the disk may hold changes that "
+            "must be undone. <bookmark mark='b'/> And a commit doesn't wait for the data pages to be written. "
+            "That's no-force. So the disk may lack committed changes, which must be redone. <bookmark mark='c'/> "
+            "Both are safe because of the scorer's rule, write-ahead logging: every change is described in a log "
+            "first, and a page may go to disk only after its log records have. A transaction has committed when "
+            "its commit record is on disk. <bookmark mark='d'/> Each log record has a sequence number, its "
+            "transaction, the page, the values before and after, and a pointer to the transaction's previous "
+            "record. And each page remembers the number of the last change made to it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(mem), FadeIn(ml), FadeIn(disk), FadeIn(dl))
             vo.wait_until("a")
@@ -164,16 +182,17 @@ class Aries(WatchScene):
         idx = {r["lsn"]: k for k, r in enumerate(allrec)}
         redone = [5, 7, 8, 11]
         with self.voiceover(
-            "Recovery runs in three passes. <bookmark mark='a'/> Analysis reads the log forward and rebuilds what "
-            "memory held: which transactions were active, here only T1, the loser, and which pages may have been "
-            "dirty, which tells redo where to start. <bookmark mark='b'/> Redo reads forward again and repeats "
-            "history: it reapplies every logged update, including the loser's, except where the page's own sequence "
-            "number shows the change already reached the disk. Four updates are redone and five skipped. Now the "
-            "pages are exactly as they were at the instant of the crash. <bookmark mark='c'/> Undo then walks the "
-            "loser's records backward through their pointers, 11, then 5, then 1, restoring the before values. "
-            "<bookmark mark='d'/> Each undo is itself logged, as a compensation record, which says where undoing "
-            "should resume. If the machine crashes during recovery, the next recovery redoes these records and never "
-            "undoes the same change twice. <bookmark mark='e'/> The result is exactly the committed state."
+            
+            "Recovery makes three passes. <bookmark mark='a'/> Analysis reads the log forward and works out what "
+            "memory held. Which transactions were still running? Here only T1, the loser. And which pages may not "
+            "have reached the disk? That tells redo where to start. <bookmark mark='b'/> Redo reads forward again "
+            "and repeats history. It applies every logged update, even the loser's, unless the page's own number "
+            "shows that the change is already there. Four updates are redone and five skipped. Now the pages are "
+            "exactly as they were at the instant of the crash. <bookmark mark='c'/> Undo then walks the loser's "
+            "records backward, 11, then 5, then 1, and restores the before values. <bookmark mark='d'/> Each undo "
+            "is logged as well, in a compensation record that says where to resume. If the machine crashes during "
+            "recovery, the next recovery redoes these records, and never undoes the same change twice. <bookmark "
+            "mark='e'/> The result is exactly the committed state."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells[:n0]))
             vo.wait_until("a")

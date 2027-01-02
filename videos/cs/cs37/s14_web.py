@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (DATA, HEAD, KERN, LAM, NO, PART, SEG, YES, axes, box, grid_table, load, trace)
 
@@ -10,9 +12,25 @@ MN = {"http1": r"HTTP/1.1, \ 6 connections", "http2": r"HTTP/2, \ one TCP connec
 class Web(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.http()
         self.hol()
         self.quic()
+
+    def way_in(self):
+        with self.voiceover(
+            "Four people are waiting at a counter. They don't know each other. <bookmark mark='a'/> The first "
+            "can't find his purse. The other three have the right money ready, and they wait. <bookmark "
+            "mark='b'/> Open four counters, and one lost purse holds up one person. <bookmark mark='c'/> For "
+            "years, every piece of a web page stood in one queue like that. Why was it so hard to open more?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("shop > p1*4"), r"one counter, four strangers"),
+                B.Panel(picture("!wallet + clock"), r"one lost purse, all wait"),
+                B.Panel(picture("shop*4"), r"four queues: only one waits"),
+                B.Panel(picture("web_page > ?"), r"and a web page?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"The web's transport", r"Why did the web move off TCP?", lit=(1991, 2022), extra=((1997, r"HTTP/1.1"), (2015, r"HTTP/2"), (2017, r"Langley et al.: \ QUIC"),
@@ -131,19 +149,20 @@ class Web(WatchScene):
                           color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([3.4, -1.5, 0])
         with self.voiceover(
-            "Why not fix TCP? Because TCP lives in every operating system kernel, and its header is read, and "
-            "rewritten, by firewalls and other boxes all over the Internet, which break anything new. TCP had "
-            "ossified. So Jim Roskind and Google's team built a new transport on top of UDP, which every box "
-            "passes untouched. Standardized in 2021 as QUIC, it now carries a large share of the web. "
-            "<bookmark mark='a'/> It merges the transport with TLS, the encryption of Part 30. A new connection "
-            "needs one round trip before the request, instead of two or three, and a client returning to a server "
-            "it knows can send its request in the very first packet. <bookmark mark='b'/> Inside, it has streams "
-            "with independent orders, and loss recovery and congestion control much like TCP's, but every packet, "
-            "including a retransmission, gets a fresh number, so Karn's ambiguity disappears. "
-            "<bookmark mark='c'/> Almost all of it is encrypted, even most of the header, so no middlebox can come "
-            "to depend on it. <bookmark mark='d'/> A connection is named by an identifier, not by addresses and "
-            "ports, so a phone walking out of Wi-Fi onto a cellular network keeps its connections. "
-            "<bookmark mark='e'/> And it runs in ordinary programs, so it can change as fast as browsers do."
+            
+            "Why not fix TCP? Because it lives in every operating system's kernel, and firewalls all over the "
+            "Internet read its header, rewrite it, and break anything new. TCP had set hard. So Jim Roskind and a "
+            "team at Google built a new transport on top of UDP, which those boxes let through. Standardized in "
+            "2021 as QUIC, it now carries a large share of the web. <bookmark mark='a'/> It merges the transport "
+            "with TLS, the encryption of Part 30. A new connection needs one round trip before the request, where "
+            "it took two or three. A client that knows the server can send its request in the very first packet. "
+            "<bookmark mark='b'/> Inside are streams, each with its own order. Loss recovery and congestion "
+            "control are much like TCP's, but every packet gets a fresh number, even a retransmission. So Karn's "
+            "ambiguity disappears. <bookmark mark='c'/> Almost all of it is encrypted, even most of the header, "
+            "so no box in the middle can come to depend on it. <bookmark mark='d'/> A connection has an "
+            "identifier of its own, so a phone that walks out of Wi-Fi range keeps its connections on the mobile "
+            "network. <bookmark mark='e'/> And it runs in ordinary programs, so it can change as fast as browsers "
+            "do."
         ) as vo:
             self.play(FadeIn(head), FadeIn(stack1), FadeIn(stack2))
             vo.wait_until("a")

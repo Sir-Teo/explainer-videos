@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, curve, load)
 
@@ -19,8 +21,24 @@ def era(year, name, lines, color, w=2.5, h=4.3):
 class History(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.eras()
         self.model()
+
+    def way_in(self):
+        with self.voiceover(
+            "A chess master sits down against thirty people at once. <bookmark mark='a'/> They make a move at the "
+            "first board, walk to the second, then the third, and come round again. <bookmark mark='b'/> "
+            "Everybody else is busy thinking, so nobody feels ignored. <bookmark mark='c'/> Every one of them is "
+            "playing a master. Could one very expensive computer do the same?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(1, h=2.6), B.arrow(), B.people(30, h=0.55, cols=10), buff=0.7), r"one master, thirty games"),
+                B.Panel(picture("repeat"), r"one move each, round and round"),
+                B.Panel(picture("p1 > hourglass"), r"the others are busy thinking"),
+                B.Panel(picture("server_rack > p10"), r"one computer, many people?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"From batch to time-sharing", r"How did one computer come to serve many people?", lit=(1956, 1961, 1965, 1969, 1991), extra=((1956, r"GM-NAA I/O: \ batch"), (1961, r"CTSS"), (1965, r"Multics"),
@@ -43,20 +61,20 @@ class History(WatchScene):
         line = label(r"the ideas of 1961--1974 \ (the mode bit, \ the process, \ the system call, \ the scheduler) "
                      r"\ are the ones in your phone", font_size=21, color=WHITE).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Five systems tell the story. <bookmark mark='a'/> In 1956, General Motors and North American Aviation "
-            "wrote a monitor for the IBM 704 that loaded the next job as soon as the last one finished: batch "
-            "processing, and arguably the first operating system. <bookmark mark='b'/> In 1961, Fernando Corbató's "
-            "group at MIT demonstrated CTSS, the Compatible Time-Sharing System. A clock interrupted each user's "
-            "program after a short slice and moved to the next, and memory protection kept the programs apart. It "
-            "eventually served about thirty users at once. <bookmark mark='c'/> Multics, begun in 1965 by MIT, Bell "
-            "Labs and General Electric, aimed at a computer utility, like the electricity grid, with rings of "
-            "protection and a tree of files. It was ambitious and late, and Bell Labs withdrew. <bookmark mark='d'/> "
-            "Two of the Bell Labs people, Ken Thompson and Dennis Ritchie, then wrote something smaller on a spare "
-            "PDP-7 in 1969: Unix. They rewrote it in C in 1973 and described it in 1974. <bookmark mark='e'/> In 1991 "
-            "a Finnish student, Linus Torvalds, announced a free Unix-like kernel for his PC. Today Linux runs most "
-            "servers, every Android phone, and every one of the five hundred fastest supercomputers. <bookmark "
-            "mark='f'/> The ideas in this part were all settled between 1961 and 1974, and they are the ones in the "
-            "phone in your pocket."
+            
+            "It took five steps to get there. <bookmark mark='a'/> In 1956, General Motors and North American "
+            "Aviation made an IBM 704 load the next job the moment the last one finished. That is batch "
+            "processing, and arguably the first operating system. <bookmark mark='b'/> In 1961, Fernando "
+            "Corbató's group at MIT showed CTSS, the Compatible Time-Sharing System. A clock cut in on each "
+            "user's program after a short slice and moved to the next, and memory protection kept the programs "
+            "apart. In time it served about thirty people at once. <bookmark mark='c'/> Multics, begun in 1965, "
+            "wanted computing to be a utility, like the electricity grid. It had rings of protection and a tree "
+            "of files. But it was late, and Bell Labs withdrew. <bookmark mark='d'/> In 1969 two of the Bell Labs "
+            "people, Ken Thompson and Dennis Ritchie, wrote something smaller on a spare PDP-7. That was Unix. "
+            "<bookmark mark='e'/> In 1991 a Finnish student, Linus Torvalds, announced a free kernel that works "
+            "like Unix. Today Linux runs most servers, every Android phone, and all five hundred of the fastest "
+            "supercomputers. <bookmark mark='f'/> The ideas in it were settled between 1961 and 1974, and they "
+            "are in the phone in your pocket."
         ) as vo:
             self.play(FadeIn(head))
             for mk, c in zip("abcde", cards):

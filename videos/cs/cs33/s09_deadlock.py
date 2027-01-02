@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (DATA, HEAD, NO, PART, YES, grid_table, load, mono, num)
 
@@ -9,9 +12,25 @@ from videos.cs.cs33.common import (DATA, HEAD, NO, PART, YES, grid_table, load, 
 class Deadlock(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.philosophers()
         self.conditions()
         self.banker()
+
+    def way_in(self):
+        with self.voiceover(
+            "Four cars reach a crossroads at the same moment, one from each side. The rule is simple: give way to "
+            "the car on your right. <bookmark mark='a'/> So each driver looks right, sees a car, and waits. "
+            "<bookmark mark='b'/> Everyone obeys the rule. Nobody will ever move. <bookmark mark='c'/> Programs "
+            "get stuck in exactly this circle."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car*4"), r"four cars, one crossroads"),
+                B.Panel(picture("eye > car"), r"give way to the right"),
+                B.Panel(pix.ring(4, r=1.5), r"everyone waits for the next"),
+                B.Panel(picture("hourglass + stop_sign"), r"nobody did anything wrong"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Deadlock", r"When does everyone wait forever?", lit=(1965, 1971), extra=((1965, r"Dijkstra: \ philosophers, \ banker"), (1971, r"Coffman et al.")), part=PART, said="Chapter eight. Deadlock.")
@@ -136,15 +155,15 @@ class Deadlock(WatchScene):
             notes.scale((6.9 - left) / notes.width).align_to(tab, UP)
             notes.shift(RIGHT * (left - notes.get_left()[0]))
         with self.voiceover(
-            "Dijkstra also showed how to avoid deadlock without forbidding any pattern, by refusing dangerous "
-            "requests. <bookmark mark='a'/> Each process declares in advance the most it may ask for. The system knows "
-            "what each holds and what is free. <bookmark mark='b'/> A state is safe if there is some order in which "
-            "every process can get what it still needs, finish, and return its resources. Here one exists. <bookmark "
-            "mark='c'/> When P1 asks for one, zero and two, the system pretends to grant it and checks that a safe "
-            "order remains. It does, so the request is granted. <bookmark mark='d'/> Later P0 asks for zero, two, "
-            "zero. The resources are free, but granting them would leave no safe order, so P0 must wait. <bookmark "
-            "mark='e'/> The banker's algorithm needs every maximum declared in advance, which real programs rarely "
-            "know, so it lives mostly in textbooks and batch systems."
+            
+            "You can also avoid the circle by refusing dangerous requests. Dijkstra called this the banker's "
+            "algorithm. <bookmark mark='a'/> Each process says in advance the most it may ever ask for. The "
+            "system knows what each one holds, and what is free. <bookmark mark='b'/> A state is safe if there's "
+            "some order in which everyone can get what they still need, finish, and hand it back. Here there is "
+            "one. <bookmark mark='c'/> P1 asks for one, zero and two. The system pretends to agree, and checks. A "
+            "safe order remains, so P1 gets it. <bookmark mark='d'/> Later P0 asks for zero, two, zero. Those are "
+            "free, but no safe order would be left. So P0 must wait. <bookmark mark='e'/> Real programs rarely "
+            "know their maximum in advance, so this lives mostly in textbooks and batch systems."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
                       LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.15))

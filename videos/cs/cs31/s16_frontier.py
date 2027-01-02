@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, curve, fit_right, grid_table, load)
 
@@ -13,9 +14,25 @@ from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, cur
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.verified()
         self.tail()
         self.ebpf()
+
+    def way_in(self):
+        with self.voiceover(
+            "You can test a bridge by driving lorries over it. <bookmark mark='a'/> After a thousand lorries, you "
+            "know that a thousand lorries got across. <bookmark mark='b'/> You don't know about the next one. "
+            "<bookmark mark='c'/> So engineers calculate. Every other program rests on the kernel. Could you do "
+            "the same there, and prove it instead of testing it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("truck > bridge"), r"will it hold?"),
+                B.Panel(picture("truck*9 > seal"), r"a thousand got across"),
+                B.Panel(picture("truck > ?"), r"and the next one?"),
+                B.Panel(picture("calculator > bridge"), r"don't test it: prove it"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ verified kernels and microsecond scheduling", r"What is still unsolved inside the kernel?", lit=(2009, 2019, 2020), extra=((2009, r"seL4 verified"), (2019, r"Shinjuku; \ Shenango"),
@@ -43,17 +60,18 @@ class Frontier(WatchScene):
                   font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.16).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "The kernel is the one program everything else trusts, so it is where proofs pay most. <bookmark "
-            "mark='a'/> In 2009 a team at NICTA in Sydney proved that seL4, a microkernel of eight thousand seven "
-            "hundred lines of C, implements its formal specification exactly: it cannot crash, overflow a buffer or "
-            "dereference a bad pointer. Later work carried the proof down to the machine code, and proved that seL4 "
-            "keeps processes' data both intact and secret. <bookmark mark='b'/> CertiKOS, in 2016, verified a kernel "
-            "that runs on several cores at once. Hyperkernel, in 2017, made verification push-button, with an SMT "
-            "solver checking each system call automatically. <bookmark mark='c'/> The cost is the obstacle. seL4's "
-            "proof is about two hundred thousand lines, some twenty person-years of work. <bookmark mark='d'/> Still, "
-            "it has flown an autonomous helicopter, in a DARPA programme where professional attackers failed to break "
-            "in. <bookmark mark='e'/> The open problem is to verify a kernel "
-            "with the speed and the features of Linux, with proof effort that does not grow faster than the code."
+            
+            "The kernel is where a proof pays most. <bookmark mark='a'/> In 2009 a team in Sydney proved that "
+            "seL4, a microkernel of eight thousand seven hundred lines of C, does exactly what its formal "
+            "specification says. It cannot crash, overflow a buffer or follow a bad pointer. Later work carried "
+            "the proof down to the machine code, and proved that seL4 keeps each process's data intact and "
+            "secret. <bookmark mark='b'/> In 2016, CertiKOS did this for a kernel that runs on several cores at "
+            "once. In 2017, Hyperkernel made it push-button, with a solver checking each system call "
+            "automatically. <bookmark mark='c'/> The obstacle is the cost. seL4's proof is about two hundred "
+            "thousand lines, some twenty person-years of work. <bookmark mark='d'/> Still, it has flown an "
+            "autonomous helicopter, in a DARPA programme where professional attackers failed to break in. "
+            "<bookmark mark='e'/> Nobody has yet verified a kernel with the speed and features of Linux. The open "
+            "problem is to do it with a proof that doesn't grow faster than the code."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -98,16 +116,16 @@ class Frontier(WatchScene):
         ).arrange(DOWN, buff=0.2, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "The second frontier is speed. A data-centre service may answer requests in half a microsecond, and its "
-            "users care about the slowest one in a thousand. <bookmark mark='a'/> We simulated sixteen cores serving "
-            "a mix like a key-value store's: nearly all requests take half a microsecond, and one in two hundred is a "
-            "scan of five hundred. <bookmark mark='b'/> With a queue per core, as network cards usually spread "
-            "requests, a short request that lands behind a scan waits for it: four thousand microseconds at the "
-            "ninety-ninth point nine percentile, at seventy percent load. <bookmark mark='c'/> One shared queue is "
-            "much better, but when all sixteen cores happen to be busy with scans, the short requests still wait. "
-            "<bookmark mark='d'/> Preempting every five microseconds, even losing one microsecond at every "
-            "preemption, brings it down to ten. <bookmark mark='e'/> That is what the Shinjuku system did in 2019, "
-            "with tricks from virtualisation hardware to interrupt a core that fast. Linux's timer, by comparison, "
+            
+            "The second frontier is speed. In a data centre, a service may answer in half a microsecond, and what "
+            "hurts is the slowest answer in a thousand. <bookmark mark='a'/> We simulated sixteen cores with a "
+            "mix like a key-value store's: nearly all requests take half a microsecond, and one in two hundred is "
+            "a scan of five hundred. <bookmark mark='b'/> Give each core its own queue, and a short request can "
+            "land behind a scan. At seventy percent load, one in a thousand waits four thousand microseconds or "
+            "more. <bookmark mark='c'/> One shared queue is much better. But when all sixteen cores are busy with "
+            "scans, the short requests still wait. <bookmark mark='d'/> So cut in every five microseconds. Even "
+            "losing one microsecond each time, that brings it down to ten. <bookmark mark='e'/> The Shinjuku "
+            "system did this in 2019, with tricks from virtualisation hardware. Linux's timer, by comparison, "
             "ticks every one to four milliseconds."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl), FadeIn(notes[0]))
@@ -146,4 +164,3 @@ class Frontier(WatchScene):
                 B.Panel(B.then(B.pair(D.magnifier()), B.pair(D.magnifier())), r"so now they check the checker"),
             ])
         self.clear_scene()
-

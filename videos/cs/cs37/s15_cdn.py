@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load, log_axes)
 
@@ -9,8 +11,24 @@ from videos.cs.cs37.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, gr
 class Cdn(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.edge()
         self.zipf()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your corner shop sells a few hundred things. A warehouse on the far side of the country has a "
+            "million. <bookmark mark='a'/> Yet you hardly ever come home with nothing. You wanted milk and bread, "
+            "like everybody else. <bookmark mark='b'/> Once in a while you have to send away for something odd. "
+            "<bookmark mark='c'/> How small could a shop be, and still nearly always say yes?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("shop vs warehouse"), r"hundreds, or a million"),
+                B.Panel(picture("bottle + loaf"), r"everyone wants the same things"),
+                B.Panel(picture("warehouse > van"), r"now and then, something odd"),
+                B.Panel(picture("shop > ?"), r"how small could it be?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Caches at the edge", r"Why serve the world from a thousand places?", lit=(1998, 2002), extra=((1998, r"Akamai"), (1999, r"Breslau et al.: \ Zipf-like "

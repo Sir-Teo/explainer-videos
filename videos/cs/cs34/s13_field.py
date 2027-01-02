@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (DATA, FILEC, HEAD, KERN, LAM, META, NO, PART, YES, load)
 
@@ -11,9 +12,25 @@ from videos.cs.cs34.common import (DATA, FILEC, HEAD, KERN, LAM, META, NO, PART,
 class Field(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rates()
         self.latent()
         self.end_to_end()
+
+    def way_in(self):
+        with self.voiceover(
+            "A theatre fits forty new light bulbs on the same day, all out of the same box. <bookmark mark='a'/> "
+            "The packet says they last for years. <bookmark mark='b'/> Then one goes, and that same week two "
+            "more. <bookmark mark='c'/> Of course they do. Same box, same age, same heat. Don't plan on them "
+            "going one at a time."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bulb*8"), r"same box, same day"),
+                B.Panel(picture("bulb > calendar"), r"years, says the packet"),
+                B.Panel(picture("!bulb > !bulb + !bulb"), r"then one, then two more"),
+                B.Panel(picture("p1 + !bulb"), r"they don't take turns"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Disks in the field", r"How do real disks fail?", lit=(1984, 2007), extra=((1984, r"Saltzer, Reed and Clark: \ end to end"),

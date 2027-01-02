@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (BITS, FILEC, HEAD, META, NO, PART, YES, LAM, load, ms)
 
@@ -7,9 +10,25 @@ from videos.cs.cs34.common import (BITS, FILEC, HEAD, META, NO, PART, YES, LAM, 
 class Locality(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ffs()
         self.measured()
         self.extents()
+
+    def way_in(self):
+        with self.voiceover(
+            "A good supermarket puts the pasta next to the sauce. <bookmark mark='a'/> If it kept them at "
+            "opposite ends, you'd still get your dinner. You'd just walk a great deal. <bookmark mark='b'/> But "
+            "new goods arrive, and get squeezed in wherever there's a gap. <bookmark mark='c'/> Two years later, "
+            "dinner is all over the shop. Disks grow old in just that way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("shelf"), r"pasta beside the sauce"),
+                B.Panel(picture("hourglass + cheese"), r"the same dinner, a longer walk"),
+                B.Panel(picture("parcel > shelf"), r"squeezed in where there's a gap"),
+                B.Panel(B.row(pix.grid([[1,0,0,0,0,1,0,0],[0,0,1,0,0,0,0,1],[0,1,0,0,1,0,0,0]], side=0.7)), r"dinner, all over the shop"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Locality", r"Where should the blocks of a file go?", lit=(1984,), extra=((1984, r"McKusick et al.: \ FFS"),), part=PART, said="Chapter six. Locality.")
@@ -42,15 +61,16 @@ class Locality(WatchScene):
             label(r"bigger blocks \ (4 KiB, \ with fragments for small files)", font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([2.8, -0.2, 0])
         with self.voiceover(
-            "The first Unix file system put blocks wherever a free one happened to be. Free blocks were kept on a "
-            "list in the order they were freed, so after a while a file's blocks lay all over the disk. <bookmark "
-            "mark='a'/> Measured at Berkeley, it delivered about two percent of what the disk could do. <bookmark "
-            "mark='b'/> McKusick and his colleagues' fast file system of 1984 divided the disk into cylinder groups, "
-            "each a little file system of its own, with its bitmaps, its inodes and its data close together. "
-            "<bookmark mark='c'/> A file's inode goes in the same group as its directory, and its blocks near its "
-            "inode, so a directory listing and a file read stay in one place. <bookmark mark='d'/> A very large file "
-            "is moved to a fresh group every so often, so that it cannot crowd out its neighbours. <bookmark "
-            "mark='e'/> And blocks grew to four kilobytes. Together these made the file system many times faster."
+            
+            "The first Unix file system put a block wherever there was a gap. So after a while, a file's blocks "
+            "lay all over the disk. <bookmark mark='a'/> Measured at Berkeley, it delivered about two percent of "
+            "what the disk could do. <bookmark mark='b'/> In 1984 McKusick and his colleagues built the fast file "
+            "system. It divides the disk into neighbourhoods, called cylinder groups, each with its own bitmaps, "
+            "inodes and data, close together. <bookmark mark='c'/> A file goes in the same neighbourhood as its "
+            "directory, so listing a directory and reading a file both stay in one place. <bookmark mark='d'/> A "
+            "very large file is moved on to a fresh group every so often, so that it can't crowd out its "
+            "neighbours. <bookmark mark='e'/> And blocks grew to four kilobytes. Together, these made the file "
+            "system many times faster."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rules[0]))
             vo.wait_until("a")
@@ -110,15 +130,15 @@ class Locality(WatchScene):
                   r"\times$ slower; \ even flash suffers, \ one small request at a time", font_size=20, color=NO),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "We can measure this with PebbleFS and the disk model. One four-megabyte file, laid out three ways, then "
-            "read in full. <bookmark mark='a'/> Written alone, its blocks are handed out in a row, and reading it "
-            "takes 41 milliseconds, close to the 28 it takes the platter to pass that much data under the head. "
-            "<bookmark mark='b'/> Written while another file grows beside it, the two files take turns: every other "
-            "block is the neighbour's. In the model the head just waits for the gaps to pass, so this costs less "
-            "than twice as much; but each run is now one block long. <bookmark mark='c'/> On an aged disk, where "
-            "free blocks are scattered, every block costs a seek. Seventeen seconds: four hundred times slower. Even "
-            "flash, with no arm, is two hundred times slower, because it serves four thousand tiny requests instead "
-            "of a few large ones."
+            
+            "How much does it matter where the blocks are? We take one file of four megabytes, lay it out in "
+            "three ways on our model disk, and read it. <bookmark mark='a'/> Written alone, its blocks sit in a "
+            "row, and reading it takes 41 milliseconds. The platter needs 28 just to pass that much data under "
+            "the head. <bookmark mark='b'/> Written while another file grows beside it, the two take turns, so "
+            "every other block is the neighbour's. In the model the head waits for the gaps to pass, and it costs "
+            "less than twice as much. <bookmark mark='c'/> On an old disk, where the free blocks are scattered, "
+            "every block costs a seek. Seventeen seconds: four hundred times slower. Even flash, with no arm, is "
+            "two hundred times slower, because it serves four thousand tiny requests instead of a few large ones."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cap))
             for mk, i in zip("abc", range(3)):

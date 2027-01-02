@@ -3,6 +3,9 @@ from __future__ import annotations
 import bisect
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.db.bptree import BPlusTree
 from videos.cs.cs35.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, num)
@@ -57,9 +60,26 @@ def draw_tree(t: BPlusTree, width=12.5, top=1.6, dy=1.25):
 class Indexes(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.grow()
         self.fanout()
         self.clustering()
+
+    def way_in(self):
+        with self.voiceover(
+            "A big airport has hundreds of gates, and you find yours without asking. <bookmark mark='a'/> The "
+            "first sign says which terminal. The second says which corridor. The third says which door. <bookmark "
+            "mark='b'/> Each sign rules out nearly everything. <bookmark mark='c'/> With a hundred choices on "
+            "every sign, three would be enough for a million doors. Could you build signs like that for a billion "
+            "rows?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("plane + door*9"), r"hundreds of gates"),
+                B.Panel(B.row(pix.box('T2', '#FFD166', 80), B.arrow(), pix.box('C', '#5AC8FA', 80), B.arrow(), pix.box('C14', '#4CD98A', 80), buff=0.5), r"terminal, corridor, door"),
+                B.Panel(pix.grid([[0,0,0,0,0,0,0,0],[0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0]], side=0.75), r"each sign rules out the rest"),
+                B.Panel(B.row(B.say_(r'$100 \times 100 \times 100$', '#4CD98A', 120)), r"three signs, a million doors"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Indexes", r"How do you find one row among billions in three reads?", lit=(1972, 1979), extra=((1972, r"Bayer and McCreight: \ B-trees"),
@@ -87,17 +107,18 @@ class Indexes(WatchScene):
             label(r"a range: \ find the first leaf, \ then follow the links", font_size=19, color=YES),
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The index nearly every database uses is the B-tree of Rudolf Bayer and Edward McCreight, from 1972, in "
-            "the variant called the B-plus tree. Here we insert twelve words from Moby Dick into a tiny one, where "
-            "each node holds at most three keys. <bookmark mark='a'/> The first three go into one leaf, in order. "
-            "<bookmark mark='b'/> The fourth overflows it. The leaf splits into two, and a copy of the first key of "
-            "the right half goes up into a new root, as a separator: smaller keys to the left, others to the right. "
-            "<bookmark mark='c'/> More inserts, more leaf splits, and each split adds a separator to the root. "
-            "<bookmark mark='d'/> When the root itself is full, it splits, and a new root appears above it. That is "
-            "the only way the tree grows taller, so every leaf is always at the same depth, and the tree is always "
-            "balanced. <bookmark mark='e'/> To search, start at the root and follow the separators down, one node per "
-            "level. <bookmark mark='f'/> And all the keys are in the leaves, linked in order, so a range is a search "
-            "for its first key followed by a walk along the leaves."
+            
+            "Nearly every database builds its signs as a B-tree, invented by Rudolf Bayer and Edward McCreight in "
+            "1972. This is the variant called the B-plus tree. We insert twelve words from Moby Dick into a tiny "
+            "one, where each node holds at most three keys. <bookmark mark='a'/> The first three go into one "
+            "leaf, in order. <bookmark mark='b'/> The fourth doesn't fit. The leaf splits in two, and a copy of "
+            "the right half's first key goes up into a new root, as a signpost: smaller keys to the left, the "
+            "others to the right. <bookmark mark='c'/> More inserts, more splits, and each split adds a signpost "
+            "to the root. <bookmark mark='d'/> When the root is full, it splits too, and a new root appears above "
+            "it. The tree grows taller only there, so every leaf is always at the same depth. <bookmark "
+            "mark='e'/> To search, start at the root and follow the signs down, one node per level. <bookmark "
+            "mark='f'/> All the keys are in the leaves, linked in order. So for a range, find its first key, then "
+            "walk along the leaves."
         ) as vo:
             self.play(FadeIn(head))
             prev = None
@@ -199,17 +220,17 @@ class Indexes(WatchScene):
                   font_size=19, color=KERN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.16).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Finding keys in the index is only half of the work: the rows themselves must be fetched. "
-            "<bookmark mark='a'/> Take the range from whale to whales: seventeen hundred rows of the Job's four point "
-            "six million. <bookmark mark='b'/> The words table is stored in the order of the books, so those rows are "
-            "scattered, and fetching them touches 966 different pages, more than one for every two rows. "
-            "<bookmark mark='c'/> If the table were stored sorted by word, clustered on that key, the same rows would "
-            "sit together on eighteen pages, fifty times fewer. <bookmark mark='d'/> A table can be in only one order, "
-            "so it can be clustered on only one key, and the optimizer accounts for this when it estimates the cost "
-            "of using an index. <bookmark mark='e'/> There are other kinds of index for other jobs: hash indexes for "
-            "pure equality, bitmaps for analytics, the LSM trees of Part 34 for heavy writing, and inverted indexes "
-            "for text. <bookmark mark='f'/> And an index that contains every column a query needs answers it "
-            "without reading the table at all."
+            
+            "Finding the key is only half of the work. Then you have to fetch the rows. <bookmark mark='a'/> Take "
+            "everything from whale to whales: seventeen hundred rows of the Job's four point six million. "
+            "<bookmark mark='b'/> The table is stored in the order of the books, so those rows are scattered over "
+            "966 different pages, more than one for every two rows. <bookmark mark='c'/> If the table were sorted "
+            "by word, or clustered, as databases say, the same rows would sit together on eighteen pages. That's "
+            "fifty times fewer. <bookmark mark='d'/> But a table can be in only one order, so it can be clustered "
+            "on only one key. The optimizer knows this when it weighs up an index. <bookmark mark='e'/> Other "
+            "jobs want other kinds of index: hash indexes for pure equality, bitmaps for analytics, Part 34's LSM "
+            "trees for heavy writing, inverted indexes for text. <bookmark mark='f'/> And if an index contains "
+            "every column a query needs, the table needn't be read at all."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

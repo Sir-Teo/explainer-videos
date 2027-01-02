@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, graph, grid_table, load)
 
@@ -11,10 +12,26 @@ from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, graph, 
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.verify()
         self.innetwork()
         self.gadget()
         self.open_problems()
+
+    def way_in(self):
+        with self.voiceover(
+            "A museum puts up arrows to the fire exits. How do you know they're right? <bookmark mark='a'/> You "
+            "could follow them from the café, and from ten more rooms. <bookmark mark='b'/> Or you could take the "
+            "floor plan and check every arrow. Do they always lead out, and never round in a circle? <bookmark "
+            "mark='c'/> A walk can find mistakes. Only the plan can tell you that there are none."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(Arrow(LEFT, RIGHT, color='#4CD98A', stroke_width=14, max_tip_length_to_length_ratio=0.4), B.door(), buff=0.8), r"do the arrows lead out?"),
+                B.Panel(picture("p1 > door > door"), r"walk it, from one room"),
+                B.Panel(picture("magnifier > blueprint"), r"or check the whole plan"),
+                B.Panel(picture("seal + blueprint"), r"only the plan can say: none"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ programmable, \ verified, \ convergent", r"What is still unsolved?", lit=(2002, 2012, 2015), extra=((2002, r"Griffin et al.: \ the stable paths problem"),
@@ -50,16 +67,19 @@ class Frontier(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "The first frontier is knowing a network is right. <bookmark mark='a'/> Testing sends packets and sees "
-            "what happens; verification reasons about every possible packet, directly from the forwarding tables. "
-            "<bookmark mark='b'/> Our verifier follows every prefix from every router through the tables. On a "
-            "snapshot taken halfway through chapter thirteen's reconvergence, it finds the London-Amsterdam loop, for "
-            "two prefixes, without sending a packet; after convergence, nothing. <bookmark mark='c'/> Header space "
-            "analysis, in 2012, made this general: a header is a point in a space of bits, and every rule a function "
-            "on that space. <bookmark mark='d'/> Tools like Batfish now check entire configurations before they are "
-            "deployed, and large clouds verify every change. <bookmark mark='e'/> The worst case is exponential in "
-            "the number of header bits; what makes it fast in practice, and how to verify networks whose rules "
-            "change every second, are open."
+            
+            
+            "The first frontier is knowing that a network is right. <bookmark mark='a'/> Testing walks the "
+            "corridors: it sends packets and sees what happens. Verification reads the plan. It reasons about "
+            "every possible packet, straight from the forwarding tables. <bookmark mark='b'/> Our verifier "
+            "follows every prefix from every router. On a snapshot taken halfway through chapter thirteen's "
+            "repair, it finds the London-Amsterdam loop, for two prefixes, without sending a packet. After "
+            "convergence, it finds nothing. <bookmark mark='c'/> In 2012 header space analysis made this general: "
+            "a header is a point in a space of bits, and every rule a function on that space. <bookmark "
+            "mark='d'/> Tools like Batfish now check entire configurations before they're deployed, and large "
+            "clouds verify every change. <bookmark mark='e'/> The worst case is exponential in the number of "
+            "header bits. Why it's fast in practice, and how to verify networks whose rules change every second, "
+            "are open."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

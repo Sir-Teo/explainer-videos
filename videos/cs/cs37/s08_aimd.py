@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (DATA, HEAD, KERN, LAM, NO, PART, WIN, YES, axes, grid_table, load, trace)
 
@@ -25,9 +26,25 @@ def phase_plane(center=ORIGIN, side=4.6):
 class Aimd(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.trajectories()
         self.proof()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two flats share one fuse. One has twelve bulbs burning, the other has two. The gap is ten. <bookmark "
+            "mark='a'/> Each keeps switching on one more, so the gap stays at ten. <bookmark mark='b'/> Then the "
+            "fuse blows, and each switches off half. Whatever the numbers were, the gap is now five. <bookmark "
+            "mark='c'/> Do that a few more times, and where do the two end up?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(B.say_('12', '#FFD166', 150), r'bulbs', GREY_A, 48), B.named(B.say_('2', '#5AC8FA', 150), r'bulbs', GREY_A, 48), buff=2.2), r"a gap of ten"),
+                B.Panel(B.row(B.named(B.say_('18', '#FFD166', 150), r'bulbs', GREY_A, 48), B.named(B.say_('8', '#5AC8FA', 150), r'bulbs', GREY_A, 48), buff=2.2), r"both add six: still ten"),
+                B.Panel(B.row(B.named(B.say_('9', '#FFD166', 150), r'bulbs', GREY_A, 48), B.named(B.say_('4', '#5AC8FA', 150), r'bulbs', GREY_A, 48), buff=2.2), r"both halve: now it's five"),
+                B.Panel(picture("light_bulb vs light_bulb"), r"and after many blown fuses?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"AIMD", r"Why add slowly and cut in half?", lit=(1989, 1989), extra=((1989, r"Chiu and Jain: \ the phase plot"),), part=PART, said="Chapter seven. Additive increase, multiplicative decrease.")
@@ -39,7 +56,7 @@ class Aimd(WatchScene):
         el = label(r"efficient: \ $x_1 + x_2 = C$", font_size=18, color=WIN).next_to(ax.c2p(0.85, 0.15), RIGHT,
                                                                                   buff=0.1)
         fl = label(r"fair: \ $x_1 = x_2$", font_size=18, color=GREY_B).next_to(ax.c2p(1.1, 1.1), RIGHT, buff=0.05)
-        ol = label(r"the goal", font_size=18, color=WHITE).next_to(pp.opt, LEFT, buff=0.12)
+        ol = label(r"the goal", font_size=18, color=WHITE).next_to(pp.opt, RIGHT, buff=0.2)
         side = VGroup(
             wrapped_label(r"each user only learns, \ each round, \ whether the link was overloaded: \ $x_1 + x_2 > "
                           r"C$ \ (a loss)", 5.6, font_size=21, color=WHITE),
@@ -55,16 +72,17 @@ class Aimd(WatchScene):
         mul = Arrow(ax.c2p(0.6, 0.9), ax.c2p(0.3, 0.45), buff=0, color=LAM, stroke_width=4,
                     max_tip_length_to_length_ratio=0.2)
         with self.voiceover(
-            "Why should a TCP add one packet per round trip but halve its window on a loss? In 1989 Dah-Ming Chiu "
-            "and Raj Jain answered with a picture. Take two users sharing a link of capacity C. Plot user one's "
-            "rate across, and user two's up. <bookmark mark='a'/> On the diagonal line where the rates sum to C, "
-            "the link is exactly full: efficient. Below it the link is underused, and above it, overloaded. "
-            "<bookmark mark='b'/> On the forty-five degree line through the origin, the two get equal shares: fair. "
-            "The goal is where the lines cross. <bookmark mark='c'/> Neither user can see the other. All each "
-            "learns, every round, is one bit: was the link overloaded? And each changes its own rate by a rule. "
-            "<bookmark mark='d'/> Adding the same amount to both rates moves the point along a forty-five degree "
-            "line. <bookmark mark='e'/> Multiplying both by the same factor moves it along a line through the "
-            "origin. Those two facts are the whole proof."
+            
+            
+            "Now make the two flats two users of one link. In 1989 Dah-Ming Chiu and Raj Jain drew it as a "
+            "picture. The link's capacity is C. User one's rate runs across, and user two's runs up. <bookmark "
+            "mark='a'/> On this diagonal the two rates add up to C. The link is exactly full, which is efficient. "
+            "Below it there's room to spare, and above it there's too much. <bookmark mark='b'/> On the line at "
+            "forty-five degrees through the origin, both get the same: fair. The goal is where they cross. "
+            "<bookmark mark='c'/> Neither user can see the other. Each round, all they learn is one bit: was the "
+            "link overloaded? Then each changes its own rate by a rule. <bookmark mark='d'/> Adding the same to "
+            "both moves the point along a line at forty-five degrees. <bookmark mark='e'/> Multiplying both by "
+            "the same number moves it along a line through the origin. Those two facts are the whole proof."
         ) as vo:
             self.play(FadeIn(head), FadeIn(pp[0]), *[FadeIn(m) for m in pp[1:5]])
             vo.wait_until("a")

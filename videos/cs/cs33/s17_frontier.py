@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (HEAD, LAM, NO, PART, YES, curve, fit_right, grid_table, load, num)
 
@@ -13,9 +14,25 @@ from videos.cs.cs33.common import (HEAD, LAM, NO, PART, YES, curve, fit_right, g
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lincost()
         self.weak()
         self.waitfree()
+
+    def way_in(self):
+        with self.voiceover(
+            "After a party, a detective asks each guest when they arrived, when they left, and what was on the "
+            "table. <bookmark mark='a'/> Is there one order of events that fits every answer? <bookmark "
+            "mark='b'/> With five guests you can try every order. With ten, there are over three million. "
+            "<bookmark mark='c'/> Checking programs that run at the same time is that kind of puzzle."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("magnifier + p10"), r"who did what, and when?"),
+                B.Panel(picture("clipboard*4 > ?"), r"one story that fits them all?"),
+                B.Panel(B.row(B.say_(r'120', '#4CD98A', 120), B.arrow(), B.say_(r'3,628,800', '#FF7A7A', 120), buff=0.7), r"five guests, then ten"),
+                B.Panel(picture("laptop + hourglass"), r"some puzzles grow too fast"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ checking concurrent programs", r"What is still unsolved?", lit=(1997, 2010, 2011), extra=((1997, r"Gibbons and Korach"), (2010, r"Atig et al.: \ TSO"),
@@ -96,14 +113,15 @@ class Frontier(WatchScene):
                   color=LAM),
         ).arrange(DOWN, buff=0.16).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "The second frontier is weak memory. <bookmark mark='a'/> Store buffers multiply the state space: two "
-            "rounds of Peterson's algorithm have under fifteen hundred states under sequential consistency, and sixty-"
-            "one thousand under partial store order. <bookmark mark='b'/> With buffers of unbounded size, Atig and "
-            "colleagues proved in 2010 that checking reachability under total store order is decidable, but with a "
-            "complexity beyond any tower of exponentials; for the Power and Arm models it is harder still. <bookmark "
-            "mark='c'/> Practical tools avoid exploring equivalent orders, by stateless model checking with "
-            "partial-order reduction, and the best, such as GenMC, now handle the C and C plus plus model. <bookmark "
-            "mark='d'/> Checking a whole kernel or a lock-free library on Arm's real model remains out of reach."
+            
+            "The second frontier is the store buffers. <bookmark mark='a'/> They multiply the work. Two rounds of "
+            "Peterson's lock have under fifteen hundred states when instructions take turns, and sixty-one "
+            "thousand on the loosest of our three machines. <bookmark mark='b'/> With buffers of any size, it was "
+            "proved in 2010 that checking can be done in principle, for machines like x86, but at a cost beyond "
+            "any tower of exponentials. For Power and Arm it's harder still. <bookmark mark='c'/> So practical "
+            "tools skip orders that make no difference. The best, such as GenMC, now handle the rules of C and C "
+            "plus plus. <bookmark mark='d'/> Checking a whole kernel, or a whole lock-free library, on Arm's real "
+            "rules is still out of reach."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
                       LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.2))
@@ -115,15 +133,15 @@ class Frontier(WatchScene):
 
     def waitfree(self):
         with self.voiceover(
-            "The third frontier is the price of the strongest guarantees. <bookmark mark='a'/> Attiya and colleagues "
-            "proved in 2011 that linearizable sets, queues and counters cannot avoid an expensive fence or atomic "
-            "instruction in some operation: the cost of chapter five is a law, not an engineering failure. <bookmark "
-            "mark='b'/> Wait-free structures were long thought too slow for practice, until Kogan and Petrank paired "
-            "a lock-free fast path with a wait-free slow path taken only by a starving thread. <bookmark mark='c'/> "
-            "Herlihy's universal construction proves that anything can be made wait-free, but its cost grows with the "
-            "number of threads. <bookmark mark='d'/> And testing can come with guarantees: the PCT scheduler of "
-            "Burckhardt and colleagues assigns random priorities, and finds any bug that needs d ordering constraints "
-            "with a probability that can be computed in advance."
+            
+            "The third frontier is what the strongest promises cost. <bookmark mark='a'/> It was proved in 2011 "
+            "that for sets, queues and counters that are linearizable, some operation always needs an expensive "
+            "fence or atomic instruction. So the cost we saw in chapter five is a law. <bookmark mark='b'/> "
+            "Wait-free structures were long thought too slow to use. Then Kogan and Petrank gave them a fast "
+            "lane, and a slow lane that only a starving thread takes. <bookmark mark='c'/> Herlihy showed that "
+            "anything can be made wait-free, but his method costs more with every thread. <bookmark mark='d'/> "
+            "And even random testing can come with a promise. One scheduler gives threads random priorities. For "
+            "a bug that needs d things in a certain order, you can work out in advance its chance of finding it."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("seal", 2.4), D.price_tag("$$$", 2.6, NO), buff=1.0), r"what do the strongest promises cost?", HEAD),
@@ -133,4 +151,3 @@ class Frontier(WatchScene):
                 B.Panel(B.row(B.pic("dice", 2.0), B.arrow(), D.magnifier(1.0), pix.math(r"\ge \frac{1}{n\,k^{d-1}}", HEAD, 110), buff=0.6), r"random schedules, with a known chance of finding the bug", HEAD),
             ])
         self.clear_scene()
-

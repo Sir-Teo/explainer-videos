@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (BG, COST, HEAD, KERN, LAM, NO, PART, T0C, T1C, YES, curve, fit_right,
                                    grid_table, load, mono)
@@ -16,10 +17,26 @@ KC = {"tas": NO, "ttas": COST, "backoff": LAM, "ticket": HEAD, "mcs": YES}
 class Locks(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.designs()
         self.mcs()
         self.sim()
         self.machine()
+
+    def way_in(self):
+        with self.voiceover(
+            "At a campsite, forty people want the one shower. <bookmark mark='a'/> They can all keep rattling the "
+            "door. <bookmark mark='b'/> Hand out numbers, and nobody rattles. But every time the door opens, "
+            "forty heads look up. <bookmark mark='c'/> Or let each person tap the next one on the shoulder. Then "
+            "only two people move. Cores waiting for a lock have the same three choices."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(40, h=0.5, cols=10), B.arrow(), B.door(), buff=0.7), r"forty people, one shower"),
+                B.Panel(picture("hand*9 > door"), r"everyone rattles the door"),
+                B.Panel(picture("ticket*4 > eye"), r"numbers: everyone looks up"),
+                B.Panel(picture("p1 > p1"), r"or one tap on the shoulder"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Hardware locks", r"What does a lock cost when many cores want it?", lit=(1990, 1991), extra=((1990, r"Anderson: \ backoff"),
@@ -27,17 +44,16 @@ class Locks(WatchScene):
 
     def designs(self):
         with self.voiceover(
-            "Real locks use one atomic instruction, such as test-and-set, which writes a one and returns the old value "
-            "in a single indivisible step. The core does it by holding the cache line in the modified state of Part "
-            "10's coherence protocol. <bookmark mark='a'/> The simplest lock spins on test-and-set. But every attempt "
-            "is a write, so the cache line bounces from core to core even while the lock is held. <bookmark "
-            "mark='b'/> Test and test-and-set spins on an ordinary read instead, which hits in the core's own cache, "
-            "and tries the atomic only when the lock looks free. But at each release, every waiter misses and rushes "
-            "at once. <bookmark mark='c'/> The ticket lock is a bakery in hardware: take a ticket with fetch-and-add, "
-            "and wait for your number. It is fair, but each release invalidates every waiter's copy. <bookmark "
-            "mark='d'/> And the MCS lock, from Mellor-Crummey and Scott in 1991, puts the waiters in a queue, each "
-            "spinning on a flag in its own cache line. <bookmark mark='e'/> In every case, what contention costs is "
-            "coherence traffic."
+            
+            "Real locks use one atomic instruction, such as test-and-set. It writes a one and returns the old "
+            "value, and nothing can come between. <bookmark mark='a'/> The simplest lock tries that again and "
+            "again. Everyone rattles the door. Each try is a write, so the cache line with the lock in it bounces "
+            "from core to core. <bookmark mark='b'/> A better one just looks, which a core can do in its own "
+            "cache, and tries only when the lock seems free. But at each release, every waiter looks up and "
+            "rushes at once. <bookmark mark='c'/> The ticket lock hands out numbers, with an instruction called "
+            "fetch-and-add. It's fair. But each release still disturbs everybody's copy. <bookmark mark='d'/> The "
+            "MCS lock, from 1991, makes a queue. Each waiter watches a flag of its own, and gets its own tap on "
+            "the shoulder. <bookmark mark='e'/> In every case, what you pay for is traffic between the cores."
         ) as vo:
             B.storyboard(self, vo, ["a", "b", "But at each release", "c", "d", "e"], [
                 B.Panel(B.row(B.pic("lock"), B.named(B.pair(B.say_(r"1", "#5AC8FA")), r"atomic instruction", size=40), buff=0.9), r"the hardware's help"),

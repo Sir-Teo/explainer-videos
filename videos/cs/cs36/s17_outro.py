@@ -57,10 +57,12 @@ class Outro(WatchScene):
             (r"cloud networks: \ virtual private clouds, \ load balancers, \ CDNs", [45]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 37 builds TCP, a reliable stream on top of packets that can be lost, and the "
-            "congestion control that keeps the Internet from collapsing as ALOHA does. Part 38 makes machines agree "
-            "over a network that delays and drops messages. Part 39 replicates data across these latencies. Part 42 "
-            "puts HTTP and the browser on top. And Part 45 rents networks by the hour, in the cloud."
+            
+            
+            "Part 37 builds TCP, a reliable stream on top of packets that can be lost, and the control that keeps "
+            "the Internet from collapsing as ALOHA does. Part 38 makes machines agree over a network that delays "
+            "and drops messages. Part 39 replicates data across these distances. Part 42 puts the web on top. And "
+            "Part 45 rents networks by the hour."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -77,12 +79,12 @@ class Outro(WatchScene):
             (r"BGP", r"filter what customers may announce; \ sign ROAs; \ drop RPKI-invalid routes"),
         ])
         with self.voiceover(
-            "In practice. Plan addresses with CIDR, and run IPv6 alongside IPv4. Diagnose with ping and traceroute, "
-            "or mtr, which combines them, and look at the packets themselves with tcpdump or Wireshark. When small "
-            "transfers work and large ones hang, suspect a link with a smaller MTU whose error messages are being "
-            "filtered. For Wi-Fi, choose uncrowded channels, and use several quiet access points rather than one "
-            "loud one. And if you run BGP, filter what your customers may announce, sign your routes, and drop "
-            "invalid ones."
+            
+            "In practice, plan addresses with CIDR, and run IPv6 alongside IPv4. Diagnose with ping and "
+            "traceroute, or mtr, which combines them, and look at the packets with tcpdump or Wireshark. When "
+            "small transfers work and large ones hang, suspect a link with a smaller MTU whose error messages are "
+            "filtered. For Wi-Fi, choose uncrowded channels, and several quiet access points over one loud one. "
+            "If you run BGP, filter what customers may announce, sign your routes, and drop invalid ones."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)

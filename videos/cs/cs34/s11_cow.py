@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (FILEC, HEAD, KERN, LAM, META, NO, PART, YES, blk, load)
 
@@ -11,9 +14,25 @@ def tnode(text, color, w=0.9, h=0.5, font=16, fill=0.25):
 class Cow(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tree()
         self.checksums()
         self.snapshots()
+
+    def way_in(self):
+        with self.voiceover(
+            "A town needs to replace its only bridge. <bookmark mark='a'/> It could close it, take it apart, and "
+            "hope. <bookmark mark='b'/> Or it could build the new one beside the old, while the traffic keeps "
+            "running. <bookmark mark='c'/> Then, one night, switch the road signs. Before and after that minute, "
+            "everybody has a whole bridge."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bridge"), r"the only bridge in town"),
+                B.Panel(picture("!bridge > crane"), r"close it, and hope"),
+                B.Panel(picture("bridge + bridge"), r"build beside it"),
+                B.Panel(B.row(D.bridge(3.0), B.arrow(), D.bridge(3.0), D.car(2.0), buff=0.6), r"one night, switch the signs"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Copy-on-write and checksums", r"What if nothing were ever overwritten?", lit=(1994, 2005), extra=((1994, r"WAFL"), (2005, r"ZFS")), part=PART, said="Chapter ten. Copy-on-write and checksums.")
@@ -59,15 +78,16 @@ class Cow(WatchScene):
                   r"no fsck", font_size=20, color=KERN),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "A third answer to crashes: never overwrite anything. NetApp's WAFL file system did this in 1994, and "
-            "ZFS and btrfs later. The whole file system is a tree of blocks hanging from one root. <bookmark "
-            "mark='a'/> To change one data block, write the new contents to a fresh block. Its parent must now point "
-            "somewhere else, so write a fresh copy of the parent too, and so on up to a new root. <bookmark "
-            "mark='b'/> In our tree of depth three that is four blocks, and every other block is shared between the "
-            "old tree and the new. <bookmark mark='c'/> The last step is one small write: the uberblock, at a fixed "
-            "place, switches to the new root. <bookmark mark='d'/> Crash before that write, and the old tree is "
-            "untouched. Crash after, and the new one is complete. There is no journal to replay and nothing for fsck "
-            "to do."
+            
+            "A third answer to crashes: never overwrite anything. Build the new bridge beside the old. NetApp's "
+            "WAFL file system did this in 1994, and ZFS and btrfs later. The whole file system is a tree of "
+            "blocks hanging from one root. <bookmark mark='a'/> To change one data block, write the new contents "
+            "to a fresh block. Its parent must now point somewhere else, so write a fresh parent too, and so on "
+            "up to a new root. <bookmark mark='b'/> In our tree of depth three, that's four blocks. The old tree "
+            "and the new one share all the others. <bookmark mark='c'/> The last step is one small write. The "
+            "uberblock, at a fixed place, switches to the new root. Those are the road signs. <bookmark "
+            "mark='d'/> Crash before it, and the old tree is untouched. Crash after, and the new one is complete. "
+            "There's no journal to replay, and nothing for fsck to do."
         ) as vo:
             self.play(FadeIn(head), FadeIn(root), FadeIn(mids), FadeIn(lows), FadeIn(leaves), Create(e), FadeIn(uber),
                       GrowArrow(ue))

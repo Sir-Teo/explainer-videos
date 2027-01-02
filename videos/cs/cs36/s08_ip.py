@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (CODE, DATA, HEAD, IPC, KERN, LAM, NO, PART, YES, grid_table, header_strip, load,
                                    mono, num)
@@ -8,10 +11,27 @@ from videos.cs.cs36.common import (CODE, DATA, HEAD, IPC, KERN, LAM, NO, PART, Y
 class Ip(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.addresses()
         self.header()
         self.arp()
         self.traceroute()
+
+    def way_in(self):
+        with self.voiceover(
+            "Dial a number in Germany from Brazil. <bookmark mark='a'/> The exchange in Brazil needs only the "
+            "first two digits, four and nine. Send it to Germany. <bookmark mark='b'/> In Germany, the next few "
+            "digits pick the city. Only the very last exchange cares about your friend's line. <bookmark "
+            "mark='c'/> So no exchange needs a list of every telephone on Earth. Could every computer have a "
+            "number like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("desk_phone > world"), r"from Brazil to Germany"),
+                B.Panel(B.row(pix.cells(['4','9','3','0','?','?','?'], side=1.1, size=60, lit=(0,1))), r"two digits: send it to Germany"),
+                B.Panel(B.row(pix.cells(['4','9','3','0','?','?','?'], side=1.1, size=60, lit=(2,3))), r"the next ones: the city"),
+                B.Panel(picture("laptop*3 > ?"), r"a number like that for computers"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"IP", r"How do you name every machine on Earth?", lit=(1981, 1993, 1998), extra=((1981, r"RFC 791: \ IPv4"), (1993, r"CIDR"), (1998, r"IPv6")), part=PART, said="Chapter seven. IP.")
@@ -41,15 +61,17 @@ class Ip(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "IP names every interface with a thirty-two-bit address, written as four numbers. <bookmark mark='a'/> "
-            "The address is read as a prefix and a rest: here the first twenty-four bits name a network, ten dot "
-            "four dot zero, and the last eight a machine on it. Routers forward on prefixes, not on single addresses. "
-            "<bookmark mark='b'/> Since 1993 prefixes can have any length, and neighbouring prefixes that go the "
-            "same way can be merged into one shorter prefix, which keeps routing tables small. "
-            "<bookmark mark='c'/> Four billion addresses turned out not to be enough. Most homes now share a single "
-            "public address through network address translation, the router rewriting ports on the way out and "
-            "back. <bookmark mark='d'/> IPv6 has a hundred and twenty-eight bits: enough for about seven times ten "
-            "to the twenty-three addresses for every square metre of the planet."
+            
+            
+            "IP gives every interface a number of thirty-two bits, written as four numbers. <bookmark mark='a'/> "
+            "Like the phone number, it's read from the front: here the first twenty-four bits name a network, ten "
+            "dot four dot zero, and the last eight a machine on it. That front part is called a prefix, and it's "
+            "all that routers look at. <bookmark mark='b'/> Since 1993 prefixes can have any length. Neighbours "
+            "that go the same way can be merged into one shorter prefix, which keeps the tables small. <bookmark "
+            "mark='c'/> Four billion addresses weren't enough. So most homes share one public address, through "
+            "network address translation: the router rewrites ports on the way out and back. <bookmark mark='d'/> "
+            "IPv6 has a hundred and twenty-eight bits. That's about seven times ten to the twenty-three addresses "
+            "for every square metre of the planet."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -93,14 +115,15 @@ class Ip(WatchScene):
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.16).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Every IP packet starts with twenty bytes. <bookmark mark='a'/> A version, a length, an identifier, the "
-            "protocol inside, a checksum of the header, and the two addresses. <bookmark mark='b'/> And a time to "
-            "live: every router subtracts one, and a router that brings it to zero drops the packet. That is what "
-            "keeps a routing loop from circulating a packet for ever, the safeguard Ethernet frames lack. "
-            "<bookmark mark='c'/> A packet too big for the next link can be cut into fragments, each with its own "
-            "header, its offset in units of eight bytes, and a flag saying more follow; only the destination puts "
-            "them back together. <bookmark mark='d'/> Fragments cause trouble, a lost one ruins the whole packet, so "
-            "modern hosts discover the smallest link size on the path instead."
+            
+            "Every IP packet starts with twenty bytes. <bookmark mark='a'/> A version, a length, an identifier, "
+            "the protocol inside, a checksum of the header, and the two addresses. <bookmark mark='b'/> And a "
+            "time to live. Every router subtracts one, and whoever brings it to zero drops the packet. So a loop "
+            "can't carry a packet round for ever. Ethernet frames have no such safeguard. <bookmark mark='c'/> A "
+            "packet too big for the next link can be cut into fragments. Each has its own header, its offset in "
+            "units of eight bytes, and a flag saying more follow. Only the destination puts them back together. "
+            "<bookmark mark='d'/> But one lost fragment ruins the whole packet, so modern hosts find out the "
+            "smallest link size on the path instead."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -140,14 +163,15 @@ class Ip(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "A packet carries two pairs of addresses, and they do different jobs. <bookmark mark='a'/> Follow our "
-            "datagram hop by hop. The IP addresses, Pebble 1 to Pebble 2, never change; only the time to live "
-            "counts down. But the Ethernet addresses change at every hop: each frame is addressed from this cable's "
-            "sender to this cable's receiver, the next router. <bookmark mark='b'/> How does Pebble 1 learn its "
-            "router's hardware address? It broadcasts a question on its local network: who has ten dot one dot zero "
-            "dot one? The router answers with its MAC address, and Pebble 1 remembers it. That is ARP, the address "
-            "resolution protocol. <bookmark mark='c'/> Nothing checks the answer, so on a local network anyone can "
-            "claim to be the gateway, which is why switches in offices now watch for false replies."
+            
+            "A packet carries two pairs of addresses. Why two? <bookmark mark='a'/> Follow our datagram hop by "
+            "hop. The IP addresses, Pebble 1 to Pebble 2, never change, and only the time to live counts down. "
+            "But the Ethernet addresses change at every hop: from this cable's sender to this cable's receiver, "
+            "the next router. <bookmark mark='b'/> And how does Pebble 1 learn its router's hardware address? It "
+            "calls out on its local network: who has ten dot one dot zero dot one? The router answers with its "
+            "MAC address, and Pebble 1 remembers it. That's ARP, the address resolution protocol. <bookmark "
+            "mark='c'/> Nothing checks the answer. On a local network, anyone can claim to be the gateway, so "
+            "switches in offices now watch for false replies."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

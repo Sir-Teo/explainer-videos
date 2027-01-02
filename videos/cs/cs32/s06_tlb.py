@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (HEAD, NO, PART, YES, curve, fit_right, grid_table, load)
 
@@ -9,8 +12,24 @@ from videos.cs.cs32.common import (HEAD, NO, PART, YES, curve, fit_right, grid_t
 class Tlb(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ours()
         self.staircase()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're reading a novel in a language you barely know. <bookmark mark='a'/> Looking up every word "
+            "takes longer than reading it. <bookmark mark='b'/> But the same few words keep coming back, so you "
+            "write those on a slip of paper. <bookmark mark='c'/> It holds only twenty, and it's nearly always "
+            "enough."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(D.book(2.4), r"a language you barely know"),
+                B.Panel(picture("bookshelf + hourglass"), r"look up every word?"),
+                B.Panel(picture("quill > clipboard"), r"jot down the common ones"),
+                B.Panel(B.row(B.pic('two_docs', 2.0), B.say_(r'20 words', '#4CD98A', 110), buff=0.9), r"small, and nearly always enough"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"The TLB", r"How can translation be nearly free?", lit=(1967, 1985), extra=((1967, r"IBM 360/67: \ a TLB"), (1985, r"the 386: \ paging on PCs")), part=PART, said="Chapter five. The translation lookaside buffer.")
@@ -44,16 +63,17 @@ class Tlb(WatchScene):
                 n_.scale_to_fit_width(13.2)
         del a16
         with self.voiceover(
-            "A walk costs two extra memory reads in our machine, and up to five on a modern one, for every single "
-            "access. The fix is a small cache of recent translations, the translation lookaside buffer, which IBM's "
-            "360 model 67 had in 1967. <bookmark mark='a'/> We ran the Job as two processes under paged PebbleOS, with "
-            "TLBs of different sizes. <bookmark mark='b'/> With four entries, three and a half percent of accesses "
-            "miss and need a walk. With eight, under one percent. With sixteen, one access in eleven thousand: the "
-            "working set of both programs fits. <bookmark mark='c'/> But every context switch writes a new page-table "
-            "root, and our hardware then flushes the TLB. Switching every five hundred instructions, the misses rise "
-            "eightfold. Tag each entry with the address space it belongs to, an address-space identifier, and the "
-            "entries survive the switch: forty-three misses instead of five hundred and eight. <bookmark mark='d'/> "
-            "Real processors have two levels of TLB, with tags, which x86 calls process-context identifiers."
+            
+            "A walk costs our machine two extra memory reads for every access, and a modern one up to five. So "
+            "the hardware keeps its own slip of paper: a small cache of recent translations, called the "
+            "translation lookaside buffer, or TLB. <bookmark mark='a'/> We ran the Job as two processes, with "
+            "TLBs of different sizes. <bookmark mark='b'/> With four entries, three and a half percent of "
+            "accesses miss. With eight, under one percent. With sixteen, one in eleven thousand. <bookmark "
+            "mark='c'/> But each process has its own translations, so when our machine switches processes, it "
+            "throws the whole slip away. Switch every five hundred instructions, and the misses rise eightfold. "
+            "The fix is to tag each entry with the process it belongs to. Then entries survive the switch: "
+            "forty-three misses instead of five hundred and eight. <bookmark mark='d'/> Real processors have two "
+            "levels of TLB, with tags."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, num)
 
@@ -13,10 +14,26 @@ from videos.cs.cs35.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, g
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.triangles()
         self.agm()
         self.learned()
         self.checking()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a small town, find three people who all know one another. <bookmark mark='a'/> You might take "
+            "each person in turn, and pair up their friends. Mostly that's a handful. <bookmark mark='b'/> But "
+            "the mayor knows a thousand people, and a thousand people make almost half a million pairs. <bookmark "
+            "mark='c'/> Nearly all of those are strangers to each other. So much work, for so few answers."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.ring(3, r=1.3), r"three who all know each other"),
+                B.Panel(picture("p1 > p1*3"), r"pair up your friends"),
+                B.Panel(B.row(B.say_('1,000', '#FFD166', 120), B.arrow(), B.say_('499,500', '#FF7A7A', 120), buff=0.7), r"the mayor's friends, in pairs"),
+                B.Panel(picture("magnifier > hourglass"), r"so much work, so few answers"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ joins, \ guesses, \ guarantees", r"What is still unsolved?", lit=(2008, 2012, 2019), extra=((2008, r"the AGM bound"),
@@ -109,16 +126,18 @@ class Frontier(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "How large can the answer to a join be? <bookmark mark='a'/> In 2008 Albert Atserias, Martin Grohe and "
-            "Dániel Marx gave an exact answer for any join query: the product of the table sizes, each raised to a "
-            "weight from a small linear program, the fractional edge cover. <bookmark mark='b'/> For triangles, each "
-            "table gets weight one half, and the bound is N to the three halves: with forty-five hundred edges, at "
-            "most three hundred thousand triangles could exist. <bookmark mark='c'/> But a plan of binary joins can "
-            "take time proportional to N squared on such inputs, more than the largest possible answer. "
-            "<bookmark mark='d'/> In 2012 Hung Ngo and colleagues found join algorithms whose running time never "
-            "exceeds the bound, and Todd Veldhuizen's leapfrog triejoin is a practical one. They are called "
-            "worst-case optimal. <bookmark mark='e'/> They now appear in commercial and research systems, and the "
-            "open questions are when to use them instead of ordinary joins, and how to estimate their cost."
+            
+            "How large can the answer to a join be? <bookmark mark='a'/> In 2008 Albert Atserias, Martin Grohe "
+            "and Dániel Marx worked it out for any join query. Multiply the sizes of the tables, each raised to a "
+            "certain weight. The weights come from a small linear program, called the fractional edge cover. "
+            "<bookmark mark='b'/> For triangles, each weight is one half, and the bound is N to the three halves. "
+            "So forty-five hundred edges can make at most three hundred thousand triangles. <bookmark mark='c'/> "
+            "But joining two tables at a time can take time proportional to N squared, more than the largest "
+            "possible answer. <bookmark mark='d'/> In 2012 Hung Ngo and colleagues found join algorithms whose "
+            "running time never exceeds the bound. They're called worst-case optimal, and Todd Veldhuizen's "
+            "leapfrog triejoin is a practical one. <bookmark mark='e'/> They now appear in commercial and "
+            "research systems. When should you use them instead of ordinary joins, and how do you estimate their "
+            "cost? That's open."
         ) as vo:
             self.play(FadeIn(head), FadeIn(eq))
             for mk, ln in zip("abcde", lines):
@@ -151,17 +170,18 @@ class Frontier(WatchScene):
 
     def checking(self):
         with self.voiceover(
-            "The third frontier is checking. <bookmark mark='a'/> How do we know a database delivers the isolation "
-            "it promises? Run many transactions against it at once, record what each read and wrote, and check the "
-            "history. <bookmark mark='b'/> In general this is hard: deciding whether a history is serializable is "
-            "NP-complete, and so, it was shown in 2019, is deciding snapshot isolation, although read committed is "
-            "easy. <bookmark mark='c'/> The way out is to design the test so that every read reveals which write it "
-            "saw, for example by appending to lists and reading whole lists. Then the dependency graph of chapter "
-            "twelve can be built directly and searched for cycles. <bookmark mark='d'/> Elle does exactly this, and "
-            "Cobra uses a constraint solver; between them they check millions of operations, and they have found real "
-            "anomalies in many shipped databases. <bookmark mark='e'/> Further out are proofs: verified semantics for "
-            "SQL and verified rewrites, though in general deciding whether two SQL queries are equivalent is "
-            "undecidable, a cousin of Part 25's halting problem."
+            
+            "The third frontier is checking. <bookmark mark='a'/> Does a database really deliver the isolation it "
+            "promises? Run many transactions against it at once, write down what each read and wrote, and check "
+            "the history. <bookmark mark='b'/> In general this is hard. Deciding whether a history is "
+            "serializable is NP-complete. In 2019 the same was shown for snapshot isolation, although read "
+            "committed is easy. <bookmark mark='c'/> The way out is a well-designed test, in which every read "
+            "reveals which write it saw. For example, append to lists, and read whole lists. Then you can build "
+            "chapter twelve's graph directly, and search it for cycles. <bookmark mark='d'/> Elle does this, and "
+            "Cobra uses a constraint solver. Between them they check millions of operations, and they've found "
+            "real anomalies in many shipped databases. <bookmark mark='e'/> Further out are proofs, of SQL's "
+            "meaning and of the optimizer's rewrites. In general, though, whether two SQL queries are equivalent "
+            "is undecidable, a cousin of Part 25's halting problem."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("seal", 2.2), D.magnifier(1.1), pix.math("?", HEAD, 180), buff=0.8), r"does it keep its promise?", HEAD),

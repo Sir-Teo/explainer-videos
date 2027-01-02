@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (CCC, DATA, HEAD, KERN, LAM, NO, PART, SEG, WIN, YES, axes, grid_table, load,
                                    trace)
@@ -11,9 +13,25 @@ QN = {"droptail": r"drop-tail", "red": r"RED", "codel": r"CoDel"}
 class Buffers(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sizes()
         self.bloat()
         self.aqm()
+
+    def way_in(self):
+        with self.voiceover(
+            "A doctor sees six patients an hour. With one chair in the waiting room, the doctor sometimes sits "
+            "idle. <bookmark mark='a'/> Put in ten chairs, and somebody is always ready. <bookmark mark='b'/> So "
+            "put in three hundred. The doctor still sees six an hour. But when the room is full, the last in line "
+            "waits fifty hours. <bookmark mark='c'/> Chairs are cheap. That turned out to be the trouble."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("stethoscope + clock"), r"one chair: sometimes idle"),
+                B.Panel(picture("stethoscope + p10"), r"ten chairs: always someone"),
+                B.Panel(B.row(B.named(B.say_('300', '#FF7A7A', 130), r'chairs', GREY_A, 48), B.named(B.say_('6', '#4CD98A', 130), r'an hour', GREY_A, 48), B.named(B.say_('50', '#FF7A7A', 130), r'hours to wait', GREY_A, 48), buff=1.2), r"no faster, only longer"),
+                B.Panel(picture("coin + hourglass"), r"cheap chairs, long waits"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Queues", r"How big should a router's buffer be?", lit=(1993, 2012), extra=((1993, r"Floyd and Jacobson: \ RED"), (2004, r"Appenzeller et al.: \ "
@@ -139,18 +157,20 @@ class Buffers(WatchScene):
                           color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([3.7, -1.5, 0])
         with self.voiceover(
-            "The cure is to manage the queue, not just size it. Here a buffer of a thousand packets is shared by a "
-            "Reno flow and a CUBIC flow on a ten-megabit link. <bookmark mark='a'/> With plain drop-tail, the "
-            "flows fill it: more than a second of delay, all the time. <bookmark mark='b'/> Random early detection, "
-            "by Sally Floyd and Van Jacobson in 1993, drops packets at random before the queue is full, with a "
-            "probability that rises with the average length, so flows back off early. Delay falls to a quarter of "
-            "a second. But RED has knobs that depend on the link, and in practice it was rarely switched on. "
-            "<bookmark mark='c'/> CoDel, by Kathleen Nichols and Van Jacobson in 2012, has none. It measures how "
-            "long each packet waited, and if even the shortest wait stays above five milliseconds for a hundred "
-            "milliseconds, it starts dropping, faster and faster, until the queue drains. The mean delay is three "
-            "milliseconds instead of a thousand. It gives up some throughput here, eighty-eight percent busy, "
-            "because two flows with long round trips refill slowly; with more flows the loss disappears. CoDel and "
-            "its descendant, fq_codel, now run in Linux and in many home routers."
+            
+            
+            "The cure is to manage the queue, and not just size it. Here Reno and CUBIC flows share a ten-megabit "
+            "link with a thousand-packet buffer. <bookmark mark='a'/> If the router simply drops whatever doesn't "
+            "fit, the flows keep the buffer full, and the delay is over a second, all the time. <bookmark "
+            "mark='b'/> Random early detection, RED, came from Sally Floyd and Van Jacobson in 1993. It drops "
+            "packets at random before the queue is full, more often as the average length rises, so flows back "
+            "off early. Delay falls to a quarter of a second. But its knobs depend on the link, and it was rarely "
+            "switched on. <bookmark mark='c'/> CoDel, by Kathleen Nichols and Van Jacobson in 2012, has none. It "
+            "measures how long each packet waited. If even the shortest wait stays above five milliseconds for a "
+            "hundred milliseconds, it starts dropping, faster and faster, until the queue drains. The mean delay "
+            "is three milliseconds, where it was a thousand. The price here is throughput: the link is "
+            "eighty-eight percent busy, because two long flows refill slowly. With more flows that disappears. "
+            "CoDel and its descendant fq_codel now run in Linux and in many home routers."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), FadeIn(notes[2]), FadeIn(VGroup(*tab.cells[0])), Create(tab.rule))
             vo.wait_until("a")

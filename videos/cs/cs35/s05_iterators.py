@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, box, code, load, mono, num)
 
@@ -7,9 +9,25 @@ from videos.cs.cs35.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, b
 class Iterators(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.volcano()
         self.job_plan()
         self.access()
+
+    def way_in(self):
+        with self.voiceover(
+            "After a big dinner, three people do the dishes. One washes, one dries, one puts away. <bookmark "
+            "mark='a'/> Nobody waits for the whole pile. As soon as a plate is clean, it moves along. <bookmark "
+            "mark='b'/> But if the last person must stack the plates by size, she has to wait for the very last "
+            "one. <bookmark mark='c'/> A database query is just such a line."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > p1 > p1"), r"wash, dry, put away"),
+                B.Panel(B.row(*[x for i in range(3) for x in (Circle(radius=0.8, color='#C9D3E0', fill_opacity=0.3, stroke_width=6), B.arrow())][:-1], buff=0.5), r"one plate at a time"),
+                B.Panel(VGroup(*[Ellipse(width=w, height=0.5, color='#FFD166', fill_opacity=0.4, stroke_width=5) for w in (1.4, 2.2, 3.0, 3.8)]).arrange(DOWN, buff=0.12), r"by size: wait for the last"),
+                B.Panel(picture("conveyor"), r"a query works like this"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"How a query runs", r"What does the database actually do?", lit=(1994,), extra=((1994, r"Graefe: \ Volcano"),), part=PART, said="Chapter four. How a query runs.")

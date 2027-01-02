@@ -23,6 +23,230 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "You'll meet all of this again. Part 32 gives every process its own addresses, and lets one machine pretend to be several. Part 33 deals with the races that interruptions create. Part 34 adds a disk and a file system. And when we plan real services, in Parts 43, 45 and 50, we'll need those queues.":
+        "这些你都会再遇到。第32部分给每个进程自己的地址，还让一台机器假装成好几台。第33部分处理打断带来的竞争。第34部分加上磁盘和文件系统。而在第43、45和50部分规划真实的服务时，我们会用得上这些队列。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "In a pharmacy, the strong medicines are behind the counter.":
+        "在药房里，强效药都放在柜台后面。<bookmark mark='a'/>你递上一张单子。<bookmark mark='b'/>药剂师检查一下，把你可以拿的东西取来。<bookmark mark='c'/>这很安全，因为总有人看那张单子。可也比自己伸手去拿要慢。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "The second frontier is speed. In a data centre, a service may answer in half a microsecond, and what hurts is the slowest answer in a thousand.":
+        "第二个前沿是速度。在数据中心里，一个服务可能半微秒就回答，而让人难受的是一千次里最慢的那一次。<bookmark mark='a'/>我们模拟了十六个核，请求的混合就像键值存储：几乎所有请求只要半微秒，每两百个里有一个是五百微秒的扫描。<bookmark mark='b'/>让每个核有自己的队列，短请求就可能排在扫描后面。在百分之七十的负载下，一千个里有一个要等四千微秒甚至更久。<bookmark mark='c'/>一条共享队列好得多。但当十六个核全在忙着扫描时，短请求还是得等。<bookmark mark='d'/>那就每五微秒打断一次。即使每次损失一微秒，也能把它降到十微秒。<bookmark mark='e'/>Shinjuku 系统在2019年做到了这一点，用的是虚拟化硬件里的技巧。相比之下，Linux 的定时器每一到四毫秒才响一次。",
+    # ------------------------------------------------------------------ the opening
+    "The cleaners could help themselves. When you run out of rooms, take one from a colleague's list.":
+        "清洁工可以自己想办法。手里的房间做完了，就从同事的清单上拿一间。<bookmark mark='a'/>每个工人有自己的任务队列，在底部干活。没活的工人随机挑一个别人，从顶部偷一个任务。<bookmark mark='b'/>我们模拟了一个有八万三千个单位工作的任务。其中最长的一串步骤，再多帮手也缩短不了，是七十一。<bookmark mark='c'/>1999年，布卢莫夫和莱瑟森证明，期望时间是工作量除以工人数，再加上那串步骤的若干倍。<bookmark mark='d'/>模拟结果正好落在这条线上。六十四个工人快了六十倍，只偷了四百八十七次。<bookmark mark='e'/>偷得少，是因为顶部的任务最老，通常也最大。<bookmark mark='f'/>Java 的 fork-join 池、Go 的运行时，以及 Rust 的 Rayon 和 Tokio 里，都是这个调度器。",
+    # ------------------------------------------------------------------ the opening
+    "A process is always in one of a few states.":
+        "一个进程总是处在几种状态之一。<bookmark mark='a'/>它被创建、装入，变成就绪：可以运行，等着处理器。<bookmark mark='b'/>内核选中它，它就运行。<bookmark mark='c'/>定时器一响，它回到就绪，轮到另一个。<bookmark mark='d'/>如果它要的东西还没到，比如从空管道里读字节，它就阻塞。在字节到来、把它唤醒之前，它不花任何代价。<bookmark mark='e'/>它调用 exit，就结束了。<bookmark mark='f'/>两个进程在一小段文字上运行那项任务时，我们数了这些变化：四十一次派发，三十八次定时器中断，一次等管道。<bookmark mark='g'/>任何时刻，每个处理器上有一个进程在运行，就绪的可以有任意多个。<bookmark mark='h'/>选出下一个，就是调度器的全部工作，第七章到第十一章讲的就是它。",
+    # ------------------------------------------------------------------ the opening
+    "You can test a bridge by driving lorries over it.":
+        "你可以让卡车开过去，来测试一座桥。<bookmark mark='a'/>开过一千辆之后，你知道有一千辆过去了。<bookmark mark='b'/>下一辆会怎样，你不知道。<bookmark mark='c'/>工程师想要更多把握，所以他们会计算。内核是其他所有程序都压在上面的那个程序。能不能也这样做：不是测试它，而是证明它？",
+    # ------------------------------------------------------------------ the opening
+    "Two people work on one letter, in separate rooms.":
+        "两个人在各自的房间里合写一封信。<bookmark mark='a'/>他们不能见面。每一页都要经过走廊里的文员，文员一个字母一个字母地抄过去，并把两扇门都关好。<bookmark mark='b'/>谁也弄坏不了别人的活。<bookmark mark='c'/>可一个人坐在一张桌前早就写完了。这位文员到底要花掉多少代价？",
+    # ------------------------------------------------------------------ the opening
+    "A company moves into a new building. Who gets a master key?":
+        "一家公司搬进新楼。谁该拿万能钥匙？<bookmark mark='a'/>人手一把，干活很快。可第一个粗心的人就会把小偷放进每个房间。<bookmark mark='b'/>只给门卫一把，出了错也只影响一个房间。可现在谁要开门都得先去问。<bookmark mark='c'/>写操作系统的人，为这件事争论了几十年。",
+    # ------------------------------------------------------------------ the opening
+    "A coffee stall has one barista, who can make sixty cups an hour.":
+        "一个咖啡摊只有一位咖啡师，每小时能做六十杯。<bookmark mark='a'/>清闲的日子，每小时来三十个人，几乎从不排队。<bookmark mark='b'/>忙的日子来五十四个人。这还是比咖啡师能做的少。<bookmark mark='c'/>可现在，摊前平均站着大约九个人。他们都是从哪儿冒出来的？",
+    # ------------------------------------------------------------------ the opening
+    "A circus performer keeps five plates spinning on sticks.":
+        "一个杂技演员让五个盘子在棍子上转。<bookmark mark='a'/>每个盘子隔几秒就要拨一下，有的慢得比别的快。<bookmark mark='b'/>拨晚了就完全没用。盘子已经掉在地上了。<bookmark mark='c'/>那么下一步该跑向哪里：是那个总是最快慢下来的盘子，还是那个马上就要掉的盘子？",
+    # ------------------------------------------------------------------ the opening
+    "Sixteen people clean a big hotel.":
+        "十六个人打扫一家大酒店。<bookmark mark='a'/>如果把唯一的房间清单贴在大堂，每打扫完一间，大家都得走下楼，排队去看。<bookmark mark='b'/>如果每人负责一层，有人十点就干完了，而另一个人还埋在住过婚礼客人的那一层里。<bookmark mark='c'/>有没有办法，既不用来回走，也不用干等？",
+    # ------------------------------------------------------------------ the opening
+    "Two sisters buy a games console together. One paid three quarters, the other paid a quarter.":
+        "两姐妹一起买了一台游戏机。一个付了四分之三，另一个付了四分之一。<bookmark mark='a'/>星期六的时间怎么分才公平？<bookmark mark='b'/>可以在帽子里放四张票，三张写同一个名字，每十分钟抽一张。<bookmark mark='c'/>也可以记个账，总是把手柄交给落后最多的那个人。",
+    # ------------------------------------------------------------------ the opening
+    "At a walk-in clinic, one patient needs a plaster and another needs an hour. The receptionist can't tell which is which.":
+        "在一家免预约诊所，有的病人只需要一张创可贴，有的需要一个小时。前台看不出谁是谁。<bookmark mark='a'/>于是每个人都先很快看五分钟。<bookmark mark='b'/>如果够了，就可以回家。<bookmark mark='c'/>如果不够，就转到一条更慢的队伍，那里每次看得更久。谁都不用预测什么。病人自己把自己分好了。",
+    # ------------------------------------------------------------------ the opening
+    "You're at the supermarket till with a full trolley. Behind you, somebody is holding one bottle of milk.":
+        "你推着满满一车东西在超市收银台前。后面的人手里只拿着一瓶牛奶。<bookmark mark='a'/>你先结账，他要等十分钟。<bookmark mark='b'/>他先结账，你只等十秒。<bookmark mark='c'/>大多数人都会让他先过。计算机每秒要面对几千次这样的选择，而且它能算出这份好意到底值多少。",
+    # ------------------------------------------------------------------ the opening
+    "You own a bakery, and you'd like to open a bookshop next door.":
+        "你有一家面包店，想在隔壁开一家书店。<bookmark mark='a'/>有个奇怪的办法。先造一家一模一样的面包店，同样的店员，同样烤到一半的面包。<bookmark mark='b'/>然后把面包扔掉，把书搬进来。<bookmark mark='c'/>听起来很荒唐。可 Unix 就是这样启动新程序的，而且有充分的理由。",
+    # ------------------------------------------------------------------ the opening
+    "Your family has one table. On it is your jigsaw, half finished.":
+        "你家只有一张桌子。上面摆着你拼了一半的拼图。<bookmark mark='a'/>你妹妹要用桌子写作业。于是你把拼图连同散着的碎片一起挪到一块板上，她把书摊开。<bookmark mark='b'/>一小时后换回来，每一片都得在原来的位置。<bookmark mark='c'/>换来换去要花时间，而在这段时间里，谁都没干成活。",
+    # ------------------------------------------------------------------ the opening
+    "A recipe in a drawer does nothing. Dinner is what happens when somebody cooks it.":
+        "抽屉里的菜谱什么也不做。有人照着做，才有晚饭。<bookmark mark='a'/>做到一半，电话响了。<bookmark mark='b'/>待会儿要接着做，光有菜谱不够。你得知道做到了第几行，锅里已经放了什么。<bookmark mark='c'/>把这些写下来，谁都能替你把晚饭做完。",
+    # ------------------------------------------------------------------ the opening
+    "In a pharmacy, the strong medicines are behind the counter, and you are not allowed back there.":
+        "在药房里，强效药都放在柜台后面，你不能进去。<bookmark mark='a'/>你递上一张单子。<bookmark mark='b'/>药剂师检查一下，走到架子前，把你可以拿的东西取来。<bookmark mark='c'/>这很安全，因为只有一个柜台，而且总有人看那张单子。可也比自己伸手去拿要慢。",
+    # ------------------------------------------------------------------ the opening
+    "Four friends share a flat.":
+        "四个朋友合租一套公寓。<bookmark mark='a'/>一个人忘了关煤气，谁都没法用厨房。<bookmark mark='b'/>一个人见到冰箱里的东西就吃，不管是谁的。<bookmark mark='c'/>还有一个人进了浴室就再也不出来。<bookmark mark='d'/>你没法挑到完美的室友。那这套公寓本身得装上什么？",
+    # ------------------------------------------------------------------ the opening
+    "A chess master sits down against thirty people at once.":
+        "一位国际象棋大师同时和三十个人下棋。<bookmark mark='a'/>大师在第一盘走一步，走到第二盘，再到第三盘，然后转回来。<bookmark mark='b'/>每个对手都要想上几分钟，所以没有人觉得被冷落。<bookmark mark='c'/>每个人都在和大师下棋。一台非常昂贵的计算机，也能这样做吗？",
+    # ------------------------------------------------------------------ the opening
+    "The order you serve people in matters just as much. Same load, same jobs, three rules.":
+        "先服务谁，同样重要。同样的负载，同样的活，三种规则。<bookmark mark='a'/>用极小的时间片轮流来，就会发生一件奇妙的事：平均响应时间只取决于平均大小。长短不一也没有坏处。<bookmark mark='b'/>谁剩下的活最少就先服务谁，平均值就是最好的，第七章的那次交换已经说明了：对我们平常的随机大小，是二点三六对五。<bookmark mark='c'/>真实的文件、网页和数据中心的作业里总有几个巨无霸。对这样的大小，先来先服务要差十三倍。<bookmark mark='d'/>大活会饿死吗？莫尔·哈肖尔-巴尔特和同事表明，在网页服务器上它们几乎不受影响，并造了一台这样工作的服务器。",
+    # ------------------------------------------------------------------ the opening
+    "Any rule based on behaviour can be gamed. In the first version, giving up the processor for input or output reset your allowance.":
+        "任何根据行为定的规则都能被钻空子。在最初的版本里，为了输入输出交出处理器，你的限额就会重置。<bookmark mark='a'/>于是一个狡猾的程序算九个滴答，象征性地读一个滴答，再接着算，总是刚好不到十个的上限。<bookmark mark='b'/>它一直留在最上面的队列，占去机器的百分之八十九。补救办法是把每个作业的时间累计起来，不管它怎么拆开。现在钻空子的只得到百分之十七。<bookmark mark='c'/>另一个危险是饥饿。三个交互作业让最上面的队列一直很忙，底下的一个长作业在一千五百个滴答里只得到十个。<bookmark mark='d'/>定期回到最上面，就是为了这个。它保证每两百个滴答至少有一段时间。<bookmark mark='e'/>这种设计的各种版本运行过 Solaris 和 BSD 系统，而 Windows 至今还会给刚刚等完的线程提一提优先级。",
+    # ------------------------------------------------------------------ the opening
+    "So what does all that copying cost?":
+        "那么，这么多复制要花多少？<bookmark mark='a'/>在这台机器上，一次 fork，子进程立刻退出，要一百五十微秒。fork 之后再 exec 大约一又四分之一毫秒，而一次做完两件事的 posix_spawn 也差不多。<bookmark mark='b'/>但如果用着一个 GiB 的内存，光是 fork 就要三十三毫秒。<bookmark mark='c'/>它并不复制内存。它复制的是内存的地图，只有以后有人写某一页时，才复制那一页。可内存越大，地图也越大。<bookmark mark='d'/>2019年，微软、波士顿大学和苏黎世联邦理工的研究者主张，fork 已经不适合现代系统，新代码应该用 spawn。<bookmark mark='e'/>PebbleOS 根本没有 fork。进程的副本会需要完全相同的地址。第32部分给每个进程自己的地址，那时 fork 就可行了。",
+    # ------------------------------------------------------------------ the opening
+    "How long does a switch take on a real machine? Join two processes with two pipes, and let them bounce one byte back and forth.":
+        "在真实的机器上，一次切换要多久？用两根管道把两个进程连起来，让它们来回弹一个字节。<bookmark mark='a'/>每一个都得等另一个，所以每个来回都逼出两次切换和四次系统调用。<bookmark mark='b'/>在同一个处理器上，一个来回要二点九微秒。<bookmark mark='c'/>在两个处理器上要二十五微秒。另一个核已经睡着了，得把它叫醒，在这样的虚拟机上这很贵。<bookmark mark='d'/>而最大的代价往往在这里看不出来。换进来的进程发现缓存里全是别人的数据，在重新填满之前都跑得很慢。<bookmark mark='e'/>所以调度器不该切换得比必要的更频繁。那到底该多频繁呢？",
+    # ------------------------------------------------------------------ the opening
+    "Let's follow one call all the way down, and record every instruction the kernel executes.":
+        "让我们把一次调用从头跟到尾，记下内核执行的每一条指令。<bookmark mark='a'/>每一条竖线是一条指令，颜色表示它的用途。<bookmark mark='b'/>首先，二十六条指令保存程序的寄存器，因为内核自己马上要用它们。<bookmark mark='c'/>然后二十三条弄清这是哪个调用。<bookmark mark='d'/>真正的活只要三条：取出进程号，存到程序会找到它的地方。<bookmark mark='e'/>然后又是二十六条，把每个寄存器放回去，eret 返回。<bookmark mark='f'/>七十八条指令，只为返回一个数。<bookmark mark='g'/>有些调用会交给内核一个缓冲区。内核会先检查它是不是在调用者自己的内存里。把它指向内核，你得到的是一个错误，而不是内核的秘密。",
+    # ------------------------------------------------------------------ the opening
+    "When a computer ran one program at a time, that program owned the machine. Run several together, and any one of them can ruin everybody's day.":
+        "计算机一次只运行一个程序时，那个程序拥有整台机器。让几个一起运行，其中任何一个都能毁掉大家的一天。<bookmark mark='a'/>它可以执行一条坏指令：停掉机器，或者改掉设备的设置。<bookmark mark='b'/>它可以覆盖别人的内存，或者内核的内存。<bookmark mark='c'/>它还可以一直循环，永远不交还处理器。<bookmark mark='d'/>在我们目前造出的 Pebble 上，任何程序里的一条 halt 就会让一切停下。<bookmark mark='e'/>所以硬件必须从普通程序手里拿走三样东西：一些指令，大部分内存，以及对时间的控制。<bookmark mark='f'/>而且要把它们要回来，只能有一条路，就是通过内核。",
+    # ------------------------------------------------------------------ the opening
+    "You can test a bridge by driving lorries over it.":
+        "你可以让卡车开过去，来测试一座桥。<bookmark mark='a'/>开过一千辆之后，你知道有一千辆过去了。<bookmark mark='b'/>下一辆会怎样，你不知道。<bookmark mark='c'/>工程师想要更多把握，所以他们会计算。内核是其他所有程序都压在上面的那个程序。能不能也这样做：不是测试它，而是证明它？",
+    # ------------------------------------------------------------------ the opening
+    "Two people work on one letter, in separate rooms.":
+        "两个人在各自的房间里合写一封信。<bookmark mark='a'/>他们不能见面。每一页都要经过走廊里的文员，文员一个字母一个字母地抄过去，并把两扇门都关好。<bookmark mark='b'/>谁也弄坏不了别人的活。<bookmark mark='c'/>可一个人坐在一张桌前早就写完了。这位文员到底要花掉多少代价？",
+    # ------------------------------------------------------------------ the opening
+    "A company moves into a new building. Who gets a master key?":
+        "一家公司搬进新楼。谁该拿万能钥匙？<bookmark mark='a'/>人手一把，干活很快。可第一个粗心的人就会把小偷放进每个房间。<bookmark mark='b'/>只给门卫一把，出了错也只影响一个房间。可现在谁要开门都得先去问。<bookmark mark='c'/>写操作系统的人，为这件事争论了几十年。",
+    # ------------------------------------------------------------------ the opening
+    "A coffee stall has one barista, who can make sixty cups an hour.":
+        "一个咖啡摊只有一位咖啡师，每小时能做六十杯。<bookmark mark='a'/>清闲的日子，每小时来三十个人，几乎从不排队。<bookmark mark='b'/>忙的日子来五十四个人。这还是比咖啡师能做的少。<bookmark mark='c'/>可现在，摊前平均站着大约九个人。他们都是从哪儿冒出来的？",
+    # ------------------------------------------------------------------ the opening
+    "A circus performer keeps five plates spinning on sticks.":
+        "一个杂技演员让五个盘子在棍子上转。<bookmark mark='a'/>每个盘子隔几秒就要拨一下，有的慢得比别的快。<bookmark mark='b'/>拨晚了就完全没用。盘子已经掉在地上了。<bookmark mark='c'/>那么下一步该跑向哪里：是那个总是最快慢下来的盘子，还是那个马上就要掉的盘子？",
+    # ------------------------------------------------------------------ the opening
+    "Sixteen people clean a big hotel.":
+        "十六个人打扫一家大酒店。<bookmark mark='a'/>如果把唯一的房间清单贴在大堂，每打扫完一间，大家都得走下楼，排队去看。<bookmark mark='b'/>如果每人负责一层，有人十点就干完了，而另一个人还埋在住过婚礼客人的那一层里。<bookmark mark='c'/>有没有办法，既不用来回走，也不用干等？",
+    # ------------------------------------------------------------------ the opening
+    "Two sisters buy a games console together. One paid three quarters, the other paid a quarter.":
+        "两姐妹一起买了一台游戏机。一个付了四分之三，另一个付了四分之一。<bookmark mark='a'/>星期六的时间怎么分才公平？<bookmark mark='b'/>可以在帽子里放四张票，三张写同一个名字，每十分钟抽一张。<bookmark mark='c'/>也可以记个账，总是把手柄交给落后最多的那个人。",
+    # ------------------------------------------------------------------ the opening
+    "At a walk-in clinic, one patient needs a plaster and another needs an hour. The receptionist can't tell which is which.":
+        "在一家免预约诊所，有的病人只需要一张创可贴，有的需要一个小时。前台看不出谁是谁。<bookmark mark='a'/>于是每个人都先很快看五分钟。<bookmark mark='b'/>如果够了，就可以回家。<bookmark mark='c'/>如果不够，就转到一条更慢的队伍，那里每次看得更久。谁都不用预测什么。病人自己把自己分好了。",
+    # ------------------------------------------------------------------ the opening
+    "You're at the supermarket till with a full trolley. Behind you, somebody is holding one bottle of milk.":
+        "你推着满满一车东西在超市收银台前。后面的人手里只拿着一瓶牛奶。<bookmark mark='a'/>你先结账，他要等十分钟。<bookmark mark='b'/>他先结账，你只等十秒。<bookmark mark='c'/>大多数人都会让他先过。计算机每秒要面对几千次这样的选择，而且它能算出这份好意到底值多少。",
+    # ------------------------------------------------------------------ the opening
+    "You own a bakery, and you'd like to open a bookshop next door.":
+        "你有一家面包店，想在隔壁开一家书店。<bookmark mark='a'/>有个奇怪的办法。先造一家一模一样的面包店，同样的店员，同样烤到一半的面包。<bookmark mark='b'/>然后把面包扔掉，把书搬进来。<bookmark mark='c'/>听起来很荒唐。可 Unix 就是这样启动新程序的，而且有充分的理由。",
+    # ------------------------------------------------------------------ the opening
+    "Your family has one table. On it is your jigsaw, half finished.":
+        "你家只有一张桌子。上面摆着你拼了一半的拼图。<bookmark mark='a'/>你妹妹要用桌子写作业。于是你把拼图连同散着的碎片一起挪到一块板上，她把书摊开。<bookmark mark='b'/>一小时后换回来，每一片都得在原来的位置。<bookmark mark='c'/>换来换去要花时间，而在这段时间里，谁都没干成活。",
+    # ------------------------------------------------------------------ the opening
+    "A recipe in a drawer does nothing. Dinner is what happens when somebody cooks it.":
+        "抽屉里的菜谱什么也不做。有人照着做，才有晚饭。<bookmark mark='a'/>做到一半，电话响了。<bookmark mark='b'/>待会儿要接着做，光有菜谱不够。你得知道做到了第几行，锅里已经放了什么。<bookmark mark='c'/>把这些写下来，谁都能替你把晚饭做完。",
+    # ------------------------------------------------------------------ the opening
+    "In a pharmacy, the strong medicines are behind the counter, and you are not allowed back there.":
+        "在药房里，强效药都放在柜台后面，你不能进去。<bookmark mark='a'/>你递上一张单子。<bookmark mark='b'/>药剂师检查一下，走到架子前，把你可以拿的东西取来。<bookmark mark='c'/>这很安全，因为只有一个柜台，而且总有人看那张单子。可也比自己伸手去拿要慢。",
+    # ------------------------------------------------------------------ the opening
+    "Four friends share a flat.":
+        "四个朋友合租一套公寓。<bookmark mark='a'/>一个人忘了关煤气，谁都没法用厨房。<bookmark mark='b'/>一个人见到冰箱里的东西就吃，不管是谁的。<bookmark mark='c'/>还有一个人进了浴室就再也不出来。<bookmark mark='d'/>你没法挑到完美的室友。那这套公寓本身得装上什么？",
+    # ------------------------------------------------------------------ the opening
+    "A chess master sits down against thirty people at once.":
+        "一位国际象棋大师同时和三十个人下棋。<bookmark mark='a'/>大师在第一盘走一步，走到第二盘，再到第三盘，然后转回来。<bookmark mark='b'/>每个对手都要想上几分钟，所以没有人觉得被冷落。<bookmark mark='c'/>每个人都在和大师下棋。一台非常昂贵的计算机，也能这样做吗？",
+    # ------------------------------------------------------------------ the opening
+    "The kernel is where a proof pays most.":
+        "证明用在内核上，回报最大。<bookmark mark='a'/>2009年，悉尼的一个团队证明，seL4 这个八千七百行 C 的微内核，做的正是形式规格所说的事。它不会崩溃，不会缓冲区溢出，也不会跟着坏指针走。后来的工作把证明一直推进到机器码，并证明 seL4 让每个进程的数据保持完整和保密。<bookmark mark='b'/>2016年，CertiKOS 对一个同时在多个核上运行的内核做到了这一点。2017年，Hyperkernel 让它变成一键完成，由求解器自动检查每个系统调用。<bookmark mark='c'/>障碍是代价。seL4 的证明大约有二十万行，花了大约二十人年。<bookmark mark='d'/>不过，它已经开过一架自主直升机，在 DARPA 的一个项目里，职业攻击者没能攻进去。<bookmark mark='e'/>还没有人验证过具有 Linux 那样速度和功能的内核。未解决的问题是，做到这一点，同时让证明的增长不快过代码。",
+    # ------------------------------------------------------------------ the opening
+    "So what does the clerk cost? We ran the pipeline on thirty-two passages, counted every instruction, fitted the counts, and projected them to all thirty novels.":
+        "那么，这位文员要花多少代价？我们在三十二段文字上运行这条流水线，数了每一条指令，拟合出规律，再推算到全部三十部小说。<bookmark mark='a'/>每个字节的文本，tok 执行三十四条指令，job 五十条，内核二十三条。一共一百零七条。<bookmark mark='b'/>不带内核的程序只要三十九条。<bookmark mark='c'/>内核那部分几乎全是复制，一次一个字节：从纸带到 tok，从 tok 到管道，从管道到 job。<bookmark mark='d'/>tok 是单个程序从来不用做的额外工作，而 job 每字节多付十一条，因为每个 getc 现在都是一次函数调用。<bookmark mark='e'/>单独在 PebbleOS 下运行时，job 需要原来一点四四倍的指令。<bookmark mark='f'/>在没有参与拟合的段落上，预测误差在百分之二左右以内。<bookmark mark='g'/>复制就是这里的代价，而它可以避免。第32部分让进程共享页面，第34部分搬运数据时不让处理器碰每个字节。",
+    # ------------------------------------------------------------------ the opening
+    "The argument became a famous quarrel. In January 1992 Andrew Tanenbaum, who wrote the teaching system MINIX, posted that Linux was obsolete.":
+        "这场争论成了一次有名的争吵。1992年1月，教学系统 MINIX 的作者安德鲁·塔能鲍姆发帖说，Linux 已经过时了。<bookmark mark='a'/>他写道，把一切都放进内核，是向七十年代倒退了一大步。<bookmark mark='b'/>林纳斯·托瓦兹回答说，微内核在理论上也许更干净，但 Linux 现在就能用，而且很快。<bookmark mark='c'/>症结在于消息的代价。Mach 的消息很慢。但约亨·利特克用 L4 表明，如果围绕消息来设计内核，消息可以快大约十倍。<bookmark mark='d'/>看看大小。PebbleOS 是二百八十四条指令。L4 家族的 seL4 大约有八千七百行 C。2009年，它成为第一个经机器检验、证明符合规格说明的通用内核。Linux 有三千多万行，大部分是驱动程序。<bookmark mark='e'/>实际上，赢家都是混合的。macOS 把 Mach 微内核和 BSD Unix 结合在一起，汽车里跑着 QNX 微内核，Linux 则把驱动当作模块来加载。",
+    # ------------------------------------------------------------------ the opening
+    "So far, short jobs were common and long ones rare, in one particular way. What if every job takes the same time, or a few are enormous?":
+        "到目前为止，短活常见、长活少见，而且是以某种特定的方式。如果每份活都一样长，或者有几份特别大呢？<bookmark mark='a'/>费利克斯·波拉切克和亚历山大·辛钦找到了适用于任何混合的公式。要紧的是活的长短变化有多大，用一个叫 C 平方的数来表示。<bookmark mark='b'/>取百分之八十的负载，活的平均长度是一。如果每份活正好是一，平均响应时间是三。用我们平常的随机时间，是五。如果有很多短活和几份长活，是二十三。<bookmark mark='c'/>负载一样，平均值一样，可变化大的服务员比稳定的慢了将近八倍。<bookmark mark='d'/>那几份长活挡住了后面所有的人。这就是第七章那辆满满的购物车，现在成了公式。",
+    # ------------------------------------------------------------------ the opening
+    "Now the coffee stall, as a formula. Customers arrive at random, at a rate we call lambda. One server works at a rate called mu, and each job takes a random time. This simplest of random queues is called M/M/1.":
+        "现在把咖啡摊写成公式。顾客随机到来，速率叫做 λ。一位服务员的工作速率叫做 μ，每份活花的时间是随机的。这种最简单的随机队列叫做 M/M/1。<bookmark mark='a'/>唯一要紧的是那儿有多少顾客。来一位，就向右走一步；做完一份，就向左走一步。<bookmark mark='b'/>长期来看，穿过任何一条线向右的步数，必须和向左的步数平衡。<bookmark mark='c'/>所以每长一位的队列都比前一种更少见，而且总是同一个倍数。这个倍数是 ρ，λ 除以 μ：服务员忙着的时间比例。<bookmark mark='d'/>全部加起来，平均人数是 ρ 除以一减 ρ。百分之九十忙时，就是九个人。<bookmark mark='e'/>利特尔定律把它变成平均时间：一除以 μ 减 λ。",
+    # ------------------------------------------------------------------ the opening
+    "Start with a law so general that it almost goes without saying.":
+        "从一条普遍得几乎不用说的定律开始。<bookmark mark='a'/>画一条线，每来一位顾客就升一格。在它下面再画一条，每走一位顾客就升一格。<bookmark mark='b'/>两条线之间，每条横带就是一位顾客。它的宽度是这位顾客待了多久。<bookmark mark='c'/>现在把同一块面积按竖列来看。任何时刻，缺口的高度就是里面有多少顾客。<bookmark mark='d'/>同一块面积，两种量法。所以把每个人的时间加起来，等于把里面的人数在一整天里累加起来。<bookmark mark='e'/>两边都除以这一天的长度。里面的平均人数，等于到达的速率乘以平均停留时间。L 等于 λW。约翰·利特尔在1961年给出了一般的证明。它对任何队列、任何次序都成立。<bookmark mark='f'/>在我们百分之八十负载的模拟里，两边在小数点后三位都一致。",
+    # ------------------------------------------------------------------ the opening
+    "How busy can you make the processor and still be safe with fixed priorities?":
+        "用固定优先级，处理器可以忙到什么程度还保证安全？<bookmark mark='a'/>刘和莱兰找到了一个简单的检验。只要在这条线以下，每个截止时间都能赶上。一个任务的极限是百分之百。两个是八十三，四个是七十六，很多任务时降到大约六十九：二的自然对数。<bookmark mark='b'/>最坏的情况是所有任务同时开始，周期相差不到两倍，而每个任务的工作正好填满到下一个周期之间的空隙。<bookmark mark='c'/>但没通过检验不等于会失败。我们在每个负载下随机生成四个任务一组，并把工作量取整到整数个滴答。<bookmark mark='d'/>简单检验通过的组远少于精确检验，后者会算出每个任务最坏的响应时间。<bookmark mark='e'/>最早截止时间优先接受每一组真实负载不超过一的任务。接近百分之百时，取整会让一些组超出去。<bookmark mark='f'/>如果各个周期能互相整除，固定优先级可以用满整个处理器。周期为十、二十和四十，负载百分之八十七点五，轻轻松松按时完成。",
+    # ------------------------------------------------------------------ the opening
+    "Car brakes and aircraft controls are spinning plates. Each job comes round every so often, and must be finished before it comes round again.":
+        "汽车的刹车和飞机的控制就是旋转的盘子。每项工作隔一段时间就来一次，必须在下一次到来之前做完。<bookmark mark='a'/>任务一每五个滴答需要两个，任务二每七个需要四个。合起来让处理器百分之九十七的时间都在忙。<bookmark mark='b'/>经典的规则是，谁来得更频繁，谁的优先级就更高。这叫做速率单调调度。<bookmark mark='c'/>到第七个滴答，任务二需要四个滴答，却只得到三个，因为任务一不断插进来。它迟到了。<bookmark mark='d'/>另一条规则是，谁的截止时间最近就运行谁：最早截止时间优先。它赶上了每一个截止时间。<bookmark mark='e'/>1973年，刘和莱兰证明，在一个处理器上，只要总负载不超过一，这样做总能成功。前提是任务互相独立、可以打断、各自在周期结束前到期，并且没有阻塞和开销。<bookmark mark='f'/>固定优先级仍然是常见的选择。它简单，而且低优先级的工作过载也伤不到上面的任务。但如果高优先级任务自己要得太多，它们也会迟到。",
+    # ------------------------------------------------------------------ the opening
+    "Linux keeps that tally too, in its own way. In 2007 Ingo Molnár gave it the completely fair scheduler.":
+        "Linux 也记这笔账，只是有自己的方式。2007年，英戈·莫尔纳给了它完全公平调度器。<bookmark mark='a'/>每个任务有一个时钟，叫做虚拟运行时间，任务运行时它才走。权重越大，时钟走得越慢。<bookmark mark='b'/>调度器总是选时钟最落后的那个任务。它用红黑树把任务排好序，所以很快就能找到。<bookmark mark='c'/>这里 a 和 b 交替运行。c 在第四十个滴答到来时，它的时钟从最落后的那个开始，而不是从零开始。否则它会在追赶的时候霸占处理器。<bookmark mark='d'/>权重由一个叫 nice 的数来设定。每一级相差一点二五倍。nice 为零的任务对上 nice 为五的，得到百分之七十五点四，正如权重所预测。<bookmark mark='e'/>2023年，Linux 换成了 EEVDF，一个1995年的算法。份额不变，但每个任务还有一个虚拟截止时间，所以需要短而频繁的时间片的任务能及时得到。",
+    # ------------------------------------------------------------------ the opening
+    "Shortest first has to know the future, and round robin ignores it. Corbató's answer, in CTSS in 1962, was to watch how each job behaves. It's called a multi-level feedback queue.":
+        "最短优先得知道未来，轮转则对它视而不见。1962年，科尔巴托在 CTSS 里的答案是观察每个作业的行为。这叫做多级反馈队列。<bookmark mark='a'/>有好几个队列。高的总是先走，同一队列里的作业轮流来。<bookmark mark='b'/>每个新作业都从最上面开始，那里每次轮到的时间很短。<bookmark mark='c'/>在某一级把时间用光，就往下降一级：你已经表明自己会长时间计算。<bookmark mark='d'/>每隔一段时间，所有作业都回到最上面。原因待会儿就看到。<bookmark mark='e'/>这里有两个长计算，H1 和 H2，还有一个交互作业 I，它算一个滴答，然后等九个滴答的输入。长的往下沉。I 留在最上面，一准备好就运行。<bookmark mark='f'/>它在第三百四十一个滴答完成，而在轮转下是六百四十一。没有人告诉调度器哪个是哪个。",
+    # ------------------------------------------------------------------ the opening
+    "A process is the program plus everything that changes as it runs.":
+        "进程就是程序，再加上运行时会变的一切。<bookmark mark='a'/>这是 PebbleOS 下的那项任务，作为一个进程，它独占一个 MiB 的内存。底部是每个进程都要链接的小库，带着两个缓冲区。然后是这项任务的代码，不到两 KiB。再是全局变量，主要是一张大哈希表。顶部是栈，向下生长。<bookmark mark='b'/>进程的其余部分住在内核里，写在一种索引卡上：进程控制块。<bookmark mark='c'/>上面有进程的状态，十五个寄存器和程序计数器，边界和编号，输入输出通向哪里，还有几个计数器。<bookmark mark='d'/>有了这张卡，内核可以在任何一条指令处停下程序，以后再恢复，就像什么都没发生过。<bookmark mark='e'/>PebbleOS 在一张表里放着四张这样的卡。Linux 的版本有几百个字段，想法却是一样的。",
+    # ------------------------------------------------------------------ the opening
+    "Say a program wants to know its own process number. It puts call number three in a register, and executes e-call.":
+        "假设一个程序想知道自己的进程号。它把三号调用放进一个寄存器，然后执行 ecall。<bookmark mark='a'/>硬件接着在一步之内做五件事。它保存程序计数器，这样就知道该回到哪里。它记下原因。它关掉中断。它切换到内核模式，并记住原来的模式。然后跳到内核在启动时选定的唯一地址。<bookmark mark='b'/>程序没法选择自己落在内核的哪里。每个请求都走同一道门。<bookmark mark='c'/>eret 把这些撤销，程序从 ecall 之后继续。<bookmark mark='d'/>当一条指令出了问题，比如除以零，发生的也是同样的五步。这些都叫做陷阱。<bookmark mark='e'/>外面有东西需要处理时，比如定时器，也是这五步。那叫做中断，它发生在正在运行的程序的两条指令之间。",
+    # ------------------------------------------------------------------ the opening
+    "So let's add that door to Pebble. It takes under two hundred lines of the emulator.":
+        "那我们就给 Pebble 装上这扇门。只要给模拟器加不到两百行。<bookmark mark='a'/>有四条新指令。ecall 就是那扇门：它把程序带进内核。eret 从内核回来。另外两条读写一组私有的笔记，叫做控制寄存器。<bookmark mark='b'/>这些笔记写着为什么进了内核、该回到哪里，定时器还有多久响，以及正在运行的程序可以碰哪些内存。<bookmark mark='c'/>最要紧的是一个位：模式。机器启动时处于内核模式，要下到用户模式，唯一的路是 eret。<bookmark mark='d'/>在用户模式下，那些有威力的指令是非法的，自己内存之外的任何地址也是。试一下，硬件就会拦住你。<bookmark mark='e'/>定时器随着指令倒数。数到零，它就打断正在运行的程序，处理器回到内核手里。IBM 的 System/360 在1964年就有同样的两种模式。",
+    # ------------------------------------------------------------------ the opening
+    "It took five steps to get there.":
+        "走到这一步，用了五个台阶。<bookmark mark='a'/>1956年，通用汽车和北美航空让一台 IBM 704 在上一个作业结束的那一刻就装入下一个。这就是批处理，也可以说是第一个操作系统。<bookmark mark='b'/>1961年，麻省理工的费尔南多·科尔巴托小组展示了 CTSS，兼容分时系统。时钟在每个用户的程序运行一小段之后打断它，换到下一个，内存保护把各个程序隔开。后来它能同时服务大约三十个人。<bookmark mark='c'/>1965年开始的 Multics 想让计算像电网一样成为公用设施。它有保护环和树状的文件。但它迟迟没有完成，贝尔实验室退出了。<bookmark mark='d'/>1969年，贝尔实验室的两个人，肯·汤普森和丹尼斯·里奇，在一台闲置的 PDP-7 上写了个更小的东西。那就是 Unix。<bookmark mark='e'/>1991年，芬兰学生林纳斯·托瓦兹宣布了一个像 Unix 那样工作的免费内核。今天，Linux 运行着大多数服务器、每一部安卓手机，以及全部五百台最快的超级计算机。<bookmark mark='f'/>其中的想法在1961到1974年之间就定下来了，它们就在你口袋里的手机中。",
+    # ------------------------------------------------------------------ the opening
+    "You can test a bridge by driving lorries over it.":
+        "你可以让卡车开过去，来测试一座桥。<bookmark mark='a'/>开过一千辆之后，你知道有一千辆过去了。<bookmark mark='b'/>下一辆会怎样，你不知道。<bookmark mark='c'/>工程师想要更多把握，所以他们会计算。内核是其他所有程序都压在上面的那个程序。能不能也这样做：不是测试它，而是证明它？",
+    # ------------------------------------------------------------------ the opening
+    "Two people work on one letter, in separate rooms.":
+        "两个人在各自的房间里合写一封信。<bookmark mark='a'/>他们不能见面。每一页都要经过走廊里的文员，文员一个字母一个字母地抄过去，并把两扇门都关好。<bookmark mark='b'/>谁也弄坏不了别人的活。<bookmark mark='c'/>可一个人坐在一张桌前早就写完了。这位文员到底要花掉多少代价？",
+    # ------------------------------------------------------------------ the opening
+    "A company moves into a new building. Who gets a master key?":
+        "一家公司搬进新楼。谁该拿万能钥匙？<bookmark mark='a'/>人手一把，干活很快。可第一个粗心的人就会把小偷放进每个房间。<bookmark mark='b'/>只给门卫一把，出了错也只影响一个房间。可现在谁要开门都得先去问。<bookmark mark='c'/>写操作系统的人，为这件事争论了几十年。",
+    # ------------------------------------------------------------------ the opening
+    "A coffee stall has one barista, who can make sixty cups an hour.":
+        "一个咖啡摊只有一位咖啡师，每小时能做六十杯。<bookmark mark='a'/>清闲的日子，每小时来三十个人，几乎从不排队。<bookmark mark='b'/>忙的日子来五十四个人。这还是比咖啡师能做的少。<bookmark mark='c'/>可现在，摊前平均站着大约九个人。他们都是从哪儿冒出来的？",
+    # ------------------------------------------------------------------ the opening
+    "A circus performer keeps five plates spinning on sticks.":
+        "一个杂技演员让五个盘子在棍子上转。<bookmark mark='a'/>每个盘子隔几秒就要拨一下，有的慢得比别的快。<bookmark mark='b'/>拨晚了就完全没用。盘子已经掉在地上了。<bookmark mark='c'/>那么下一步该跑向哪里：是那个总是最快慢下来的盘子，还是那个马上就要掉的盘子？",
+    # ------------------------------------------------------------------ the opening
+    "Sixteen people clean a big hotel.":
+        "十六个人打扫一家大酒店。<bookmark mark='a'/>如果把唯一的房间清单贴在大堂，每打扫完一间，大家都得走下楼，排队去看。<bookmark mark='b'/>如果每人负责一层，有人十点就干完了，而另一个人还埋在住过婚礼客人的那一层里。<bookmark mark='c'/>有没有办法，既不用来回走，也不用干等？",
+    # ------------------------------------------------------------------ the opening
+    "Two sisters buy a games console together. One paid three quarters, the other paid a quarter.":
+        "两姐妹一起买了一台游戏机。一个付了四分之三，另一个付了四分之一。<bookmark mark='a'/>星期六的时间怎么分才公平？<bookmark mark='b'/>可以在帽子里放四张票，三张写同一个名字，每十分钟抽一张。<bookmark mark='c'/>也可以记个账，总是把手柄交给落后最多的那个人。",
+    # ------------------------------------------------------------------ the opening
+    "At a walk-in clinic, one patient needs a plaster and another needs an hour. The receptionist can't tell which is which.":
+        "在一家免预约诊所，有的病人只需要一张创可贴，有的需要一个小时。前台看不出谁是谁。<bookmark mark='a'/>于是每个人都先很快看五分钟。<bookmark mark='b'/>如果够了，就可以回家。<bookmark mark='c'/>如果不够，就转到一条更慢的队伍，那里每次看得更久。谁都不用预测什么。病人自己把自己分好了。",
+    # ------------------------------------------------------------------ the opening
+    "You're at the supermarket till with a full trolley. Behind you, somebody is holding one bottle of milk.":
+        "你推着满满一车东西在超市收银台前。后面的人手里只拿着一瓶牛奶。<bookmark mark='a'/>你先结账，他要等十分钟。<bookmark mark='b'/>他先结账，你只等十秒。<bookmark mark='c'/>大多数人都会让他先过。计算机每秒要面对几千次这样的选择，而且它能算出这份好意到底值多少。",
+    # ------------------------------------------------------------------ the opening
+    "You own a bakery, and you'd like to open a bookshop next door.":
+        "你有一家面包店，想在隔壁开一家书店。<bookmark mark='a'/>有个奇怪的办法。先造一家一模一样的面包店，同样的店员，同样烤到一半的面包。<bookmark mark='b'/>然后把面包扔掉，把书搬进来。<bookmark mark='c'/>听起来很荒唐。可 Unix 就是这样启动新程序的，而且有充分的理由。",
+    # ------------------------------------------------------------------ the opening
+    "Your family has one table. On it is your jigsaw, half finished.":
+        "你家只有一张桌子。上面摆着你拼了一半的拼图。<bookmark mark='a'/>你妹妹要用桌子写作业。于是你把拼图连同散着的碎片一起挪到一块板上，她把书摊开。<bookmark mark='b'/>一小时后换回来，每一片都得在原来的位置。<bookmark mark='c'/>换来换去要花时间，而在这段时间里，谁都没干成活。",
+    # ------------------------------------------------------------------ the opening
+    "A recipe in a drawer does nothing. Dinner is what happens when somebody cooks it.":
+        "抽屉里的菜谱什么也不做。有人照着做，才有晚饭。<bookmark mark='a'/>做到一半，电话响了。<bookmark mark='b'/>待会儿要接着做，光有菜谱不够。你得知道做到了第几行，锅里已经放了什么。<bookmark mark='c'/>把这些写下来，谁都能替你把晚饭做完。",
+    # ------------------------------------------------------------------ the opening
+    "In a pharmacy, the strong medicines are behind the counter, and you are not allowed back there.":
+        "在药房里，强效药都放在柜台后面，你不能进去。<bookmark mark='a'/>你递上一张单子。<bookmark mark='b'/>药剂师检查一下，走到架子前，把你可以拿的东西取来。<bookmark mark='c'/>这很安全，因为只有一个柜台，而且总有人看那张单子。可也比自己伸手去拿要慢。",
+    # ------------------------------------------------------------------ the opening
+    "Four friends share a flat.":
+        "四个朋友合租一套公寓。<bookmark mark='a'/>一个人忘了关煤气，谁都没法用厨房。<bookmark mark='b'/>一个人见到冰箱里的东西就吃，不管是谁的。<bookmark mark='c'/>还有一个人进了浴室就再也不出来。<bookmark mark='d'/>你没法挑到完美的室友。那这套公寓本身得装上什么？",
+    # ------------------------------------------------------------------ the opening
+    "A chess master sits down against thirty people at once.":
+        "一位国际象棋大师同时和三十个人下棋。<bookmark mark='a'/>大师在第一盘走一步，走到第二盘，再到第三盘，然后转回来。<bookmark mark='b'/>每个对手都要想上几分钟，所以没有人觉得被冷落。<bookmark mark='c'/>每个人都在和大师下棋。一台非常昂贵的计算机，也能这样做吗？",
     # ------------------------------------------------------------------ Hook
     "In 1960 a computer cost millions of dollars":
         "1960年，一台计算机要花几百万美元，而它大部分时间都在等待。<bookmark mark='a'/>让一个人坐在控制台前，模式总是一样的：想十秒钟，"

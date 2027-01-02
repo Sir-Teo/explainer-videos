@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (CODE, DATA, HEAD, IPC, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load,
                                    mono, num)
@@ -12,10 +13,26 @@ from videos.cs.cs36.common import (CODE, DATA, HEAD, IPC, KERN, LAM, NO, PART, Y
 class Forwarding(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lpm()
         self.tries()
         self.speed()
         self.fabric()
+
+    def way_in(self):
+        with self.voiceover(
+            "At a junction there are two signs. One says: all traffic, right. The other says: airport, left. "
+            "<bookmark mark='a'/> You're going to the airport, and both signs apply. The one that says more wins. "
+            "<bookmark mark='b'/> Now there are a million signs, and you must find the best one. <bookmark "
+            "mark='c'/> And the next car is right behind you, less than two billionths of a second away."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(pix.box(r'all traffic $\rightarrow$', '#9AA5B1', 64), pix.box(r'$\leftarrow$ airport', '#FFD166', 64)).arrange(DOWN, buff=0.5), r"two signs"),
+                B.Panel(picture("car > plane"), r"the one that says more wins"),
+                B.Panel(B.row(B.say_('1,000,000', '#FF7A7A', 140)), r"now a million signs"),
+                B.Panel(picture("car*5 > clock"), r"and no time to think"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Forwarding", r"Which way, \ in a nanosecond?", lit=(1997, 1998), extra=((1997, r"Degermark et al.: \ small forwarding tables"),

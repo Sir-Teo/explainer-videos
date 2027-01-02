@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (CCC, CCN, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace)
 
@@ -11,7 +12,23 @@ from videos.cs.cs37.common import (CCC, CCN, DATA, HEAD, KERN, LAM, NO, PART, YE
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.theorem()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two careful drivers want to join a busy road. Each pulls out when it looks quiet enough. <bookmark "
+            "mark='a'/> One has rain on the windscreen, and every smear looks like a car. So that one waits, and "
+            "waits. <bookmark mark='b'/> They're following the same rule. <bookmark mark='c'/> Yet one gets away "
+            "at once, and the other hardly moves. Is there a rule that's fair to both?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car + car"), r"two careful drivers"),
+                B.Panel(picture("car + rain"), r"every smear looks like a car"),
+                B.Panel(picture("car = car"), r"the same rule for both"),
+                B.Panel(picture("car > ?"), r"yet one hardly moves"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ can congestion control be fair?", r"Is there an algorithm that is fast, low-delay and fair on every path?", lit=(2013, 2023), extra=((2013, r"Winstein and Balakrishnan: \ Remy"),
@@ -24,17 +41,18 @@ class Frontier(WatchScene):
                  say="Modern algorithms react to delay, and delays are noisy. Can such an algorithm guarantee fairness?",
                  reveal="No: a 2022 theorem shows it must starve someone, or keep long queues.")
         with self.voiceover(
-            "Half a century after the alternating bit, congestion control still has open questions, and in 2022 it "
-            "acquired an impossibility theorem. <bookmark mark='a'/> To keep queues short, modern algorithms "
-            "react to delay rather than waiting for loss. Each, in steady state, keeps the queueing delay inside "
-            "some small range. <bookmark mark='b'/> But some delay has nothing to do with congestion. Wi-Fi and "
-            "cellular links deliver ACKs in batches; schedulers hold packets back; two paths differ by a few "
-            "milliseconds. <bookmark mark='c'/> Venkat Arun, Mohammad Alizadeh and Hari Balakrishnan proved that "
-            "if this non-congestive delay can exceed the range an algorithm converges to, there is a network in "
-            "which one of two flows gets an arbitrarily small share. <bookmark mark='d'/> The reason is simple to "
-            "state. A flow cannot tell its own queue apart from delay it cannot see the cause of. Add a little "
-            "noise to one flow's path, and it believes the link is busier than it is, and yields. "
-            "<bookmark mark='e'/> Low delay, full use of the link, and fairness despite jitter: you can choose two."
+            
+            "Half a century after the alternating bit, congestion control still has open questions, and in 2022 "
+            "it got an impossibility theorem. <bookmark mark='a'/> To keep queues short, modern algorithms react "
+            "to delay and don't wait for loss. Once things settle, each keeps the queueing delay inside some "
+            "small range. <bookmark mark='b'/> But some delay has nothing to do with congestion. It's the rain on "
+            "the windscreen. Wi-Fi and mobile links deliver ACKs in batches. Schedulers hold packets back. "
+            "<bookmark mark='c'/> Venkat Arun, Mohammad Alizadeh and Hari Balakrishnan proved this: if such delay "
+            "can exceed the range an algorithm settles into, there's a network in which one of two flows gets an "
+            "arbitrarily small share. <bookmark mark='d'/> The reason is simple to state. A flow can't tell its "
+            "own queue from a delay whose cause it can't see. Add a little noise to its path, and it thinks the "
+            "link is busier than it is, and yields. <bookmark mark='e'/> Low delay, full use of the link, and "
+            "fairness despite jitter: you can choose two."
         ) as vo:
             B.storyboard(self, vo, ["a", "But some delay", "c", "The reason is", "Add a little noise", "e"], [
                 B.Panel(B.pair(D.server_rack(2.2), B.say_(r"?", "#5AC8FA"), D.server_rack(2.2), h=2.2, w=3.0, buff=0.6), r"fifty years on, still open"),

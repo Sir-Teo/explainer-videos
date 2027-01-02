@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, DATA, HEAD, NO, PART, YES, load, mono)
 
@@ -20,9 +21,24 @@ def ptable(title, color, entries, pos):
 class Cow(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cow()
         self.measured()
         self.mmap()
+
+    def way_in(self):
+        with self.voiceover(
+            "Thirty pupils need the same worksheet. <bookmark mark='a'/> You could copy it thirty times. "
+            "<bookmark mark='b'/> Or you could pin one sheet to the wall, and let everybody read that. <bookmark "
+            "mark='c'/> If somebody wants to write on it, copy it for them then. Most of them never will."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('two_docs', 2.2), B.arrow(), B.people(30, h=0.5, cols=10), buff=0.7), r"thirty pupils, one worksheet"),
+                B.Panel(picture("two_docs*9"), r"copy it for everyone?"),
+                B.Panel(picture("p10 > chalkboard"), r"share one"),
+                B.Panel(picture("quill > two_docs"), r"copy only when someone writes"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Copy-on-write, \ zero pages and mmap", r"How can fork copy nothing?", lit=(1987,), extra=((1987, r"Mach: \ copy-on-write"),), part=PART, said="Chapter nine. Copy-on-write, zero pages, and memory-mapped files.")

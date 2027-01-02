@@ -25,6 +25,145 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "The cure is to manage the queue, and not just size it. Here Reno and CUBIC flows share a ten-megabit link with a thousand-packet buffer.":
+        "治疗方法是管理队列，而不只是定下它的大小。这里，一个 Reno 流和一个 CUBIC 流共享一条每秒十兆比特的链路，缓冲区有一千个分组。<bookmark mark='a'/>如果路由器只是丢弃放不下的分组，两个流就会一直把缓冲区填满，时时刻刻都有超过一秒的延迟。<bookmark mark='b'/>随机早期检测，也就是 RED，由 Sally Floyd 和 Van Jacobson 在1993年提出。它在队列满之前就随机丢弃分组，平均队长越长丢得越多，于是流会提早退让。延迟降到四分之一秒。但它的调节旋钮取决于链路，所以很少被打开。<bookmark mark='c'/>CoDel 由 Kathleen Nichols 和 Van Jacobson 在2012年提出，一个旋钮也没有。它测量每个分组等了多久。如果连最短的等待时间也在一百毫秒里一直高于五毫秒，它就开始丢包，越丢越快，直到队列排空。平均延迟是三毫秒，原来是一千毫秒。这里的代价是吞吐量，链路百分之八十八的时间在忙，因为两个往返很长的流重新填满得很慢。流多起来，这个损失就消失了。CoDel 和它的后代 fq_codel，如今运行在 Linux 和许多家用路由器里。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Two careful drivers want to join a busy road. Each pulls out when it looks quiet enough.":
+        "两位司机想汇入一条繁忙的路。两个人都很小心，等看上去够空了才开出去。<bookmark mark='a'/>其中一位的挡风玻璃上有雨水，每一道水痕都像一辆车。于是这位等啊，等啊。<bookmark mark='b'/>他们遵守的是同一条规则。<bookmark mark='c'/>可一个马上就开走了，另一个几乎没动。有没有哪条规则，能公平对待他们俩？",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "A doctor sees six patients an hour. With one chair in the waiting room, the doctor sometimes sits idle.":
+        "一位医生每小时看六个病人。候诊室只有一把椅子，医生有时就闲着。<bookmark mark='a'/>放十把椅子，总会有人等着。<bookmark mark='b'/>那就放三百把。医生还是一小时看六个。可当屋子坐满，最后一位要等五十个小时。<bookmark mark='c'/>椅子很便宜。麻烦恰恰就出在这里。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "In practice, on long, fast paths, make sure socket buffers can hold a bandwidth-delay product, and try BBR, which on Linux is one setting. At home, turn on fq_codel or CAKE, with the limit just below your link's rate, and bufferbloat disappears. Reuse connections, since every new one costs round trips and a slow start. To see what TCP is doing, use ss with the t and i flags, and Wireshark to draw its sequence numbers over time. And choose DNS times to live on purpose.":
+        "在实践中，在又长又快的路径上，确保套接字缓冲区能容纳一个带宽时延积，并试试 BBR，在 Linux 上它只是一项设置。在家里，打开 fq_codel 或 CAKE，把限速设在略低于链路速率的地方，缓冲膨胀就会消失。复用连接，因为每个新连接都要花掉若干个往返和一次慢启动。要看 TCP 在做什么，用带 t 和 i 选项的 ss，再用 Wireshark 画出它的序号随时间的变化。还有，要有意识地选择 DNS 的生存时间。",
+    # ------------------------------------------------------------------ the opening
+    "Part 38 asks machines to agree over a network that loses and delays messages, where a timeout can never tell a dead machine from a slow one. Part 39 copies data across these round trips, and runs the Job on many machines. Part 42 builds a browser on top of QUIC and TLS. Part 45 rents load balancers and content networks by the hour. And Parts 49 and 50 find retries, backoff and CoDel's ideas inside every large service.":
+        "第38部分要求机器在一个会丢失和延迟消息的网络上达成一致，在那里，超时永远无法分辨一台死掉的机器和一台慢的机器。第39部分跨越这些往返来复制数据，并在许多台机器上运行作业。第42部分在 QUIC 和 TLS 之上构建浏览器。第45部分按小时租用负载均衡器和内容分发网络。而第49和第50部分，会在每一个大型服务的内部，找到重试、退避和 CoDel 的思想。",
+    # ------------------------------------------------------------------ the opening
+    "Half a century after the alternating bit, congestion control still has open questions, and in 2022 it got an impossibility theorem.":
+        "在交替位协议之后半个世纪，拥塞控制仍有悬而未决的问题，而在2022年，它得到了一个不可能性定理。<bookmark mark='a'/>为了让队列保持短小，现代算法对时延作出反应，而不等待丢包。稳定下来之后，每一种算法都把排队时延保持在某个小范围之内。<bookmark mark='b'/>但有些时延与拥塞毫无关系。它就是挡风玻璃上的雨水。Wi-Fi 和移动网络成批地交付 ACK。调度器会把分组扣住。<bookmark mark='c'/>Venkat Arun、Mohammad Alizadeh 和 Hari Balakrishnan 证明了：如果这样的时延可以超过一个算法稳定下来的范围，那么就存在一个网络，在其中两条流之一只能得到任意小的份额。<bookmark mark='d'/>原因说起来很简单。一条流无法把自己造成的排队，和它看不到成因的时延区分开来。给它的路径加上一点噪声，它就会以为链路比实际更忙，于是退让。<bookmark mark='e'/>低时延、链路的充分利用，以及抖动之下的公平：三者只能选两个。",
+    # ------------------------------------------------------------------ the opening
+    "Why not fix TCP? Because it lives in every operating system's kernel, and firewalls all over the Internet read its header, rewrite it, and break anything new. TCP had set hard. So Jim Roskind and a team at Google built a new transport on top of UDP, which those boxes let through. Standardized in 2021 as QUIC, it now carries a large share of the web.":
+        "为什么不修好 TCP？因为它活在每一个操作系统的内核里，而遍布互联网的防火墙会读取它的头部，改写它，并弄坏任何新东西。TCP 已经僵化了。于是 Jim Roskind 和 Google 的一个团队在 UDP 之上构建了一个新的传输协议，因为那些盒子会放行 UDP。它在2021年标准化为 QUIC，如今承载着网页流量的很大一部分。<bookmark mark='a'/>它把传输层和 TLS，也就是第30部分的加密，合二为一。一个新连接在发出请求之前只需要一个往返，而原来要两三个。已经认识服务器的客户端，可以在第一个分组里就发出请求。<bookmark mark='b'/>里面是一条条流，每条都有自己的顺序。丢失恢复与拥塞控制和 TCP 很像，但每个分组都会得到一个新的编号，重传的也不例外。所以 Karn 的歧义消失了。<bookmark mark='c'/>几乎所有内容都是加密的，连头部的大部分也是，所以没有任何中间盒能开始依赖它。<bookmark mark='d'/>一个连接有它自己的标识符，所以一部手机走出 Wi-Fi 的范围，在移动网络上仍能保住它的连接。<bookmark mark='e'/>而且它运行在普通程序里，所以它能和浏览器一样快地演进。",
+    # ------------------------------------------------------------------ the opening
+    "Now the stranger in the white coat. In 2008 Dan Kaminsky found a way to plant a false answer in almost any resolver's cache.":
+        "现在来看那个穿白大褂的陌生人。2008年， Dan Kaminsky 找到了一种方法，能在几乎任何解析器的缓存里种下假答案。<bookmark mark='a'/>攻击者向你的解析器询问一个它不可能存过的名字：bank 点 com 下面的一个随机名字。<bookmark mark='b'/>在解析器等待真正答案的时候，攻击者发来伪造的答案。每一个都声称，整个 bank 点 com 的服务器就在攻击者的地址上。<bookmark mark='c'/>一个回复只要带着查询的十六位标识符，就会被接受。如果真正的答案赢了这场赛跑，攻击者就换一个随机名字再问，再赛一次。<bookmark mark='d'/>每场赛跑伪造一百个答案，平均要赛六百五十六次：大约一分钟。然后，使用那个解析器的每个人，访问这家银行的一切，都会被送到攻击者那里。<bookmark mark='e'/>各厂商秘密准备了紧急修复，并于2008年7月一起发布。它为每个查询随机选一个源端口，又多出十六位要猜：要五十天，而原来只要一分钟。真正的修复是 DNSSEC，它用第30部分的公钥给答案签名，从根开始一路向下。",
+    # ------------------------------------------------------------------ the opening
+    "And here's the surprise. Real TCPs are this algorithm in disguise.":
+        "惊人之处就在这里。真实的 TCP 就是这个算法，只是换了一身装扮。<bookmark mark='a'/>链路的价格是流能观察到的东西。对 Reno 和 CUBIC 来说，是分组被丢弃的概率。对 Vegas 这样基于时延的算法来说，是分组在队列里花的时间。<bookmark mark='b'/>每个流根据它路径上的总价格，调整自己的速率。<bookmark mark='c'/>结果发现，每个算法都在最大化一个自己的效用。Steven Low、Srinivas Kunniyur 和 Rayadurgam Srikant 推导出了 Reno 的。它大约是负二分之三，除以往返时间的平方与速率的乘积。令它的导数等于丢失率，就重新得到了 Mathis 公式。所以对长往返时间的不公平，就内置在 Reno 所最大化的东西里。<bookmark mark='d'/>Vegas 让自己固定数量的分组排在队列里，恰好是比例公平的。<bookmark mark='e'/>没有人是这样设计 TCP 的。工程在先，十年之后，理论才解释了它造出的东西。",
+    # ------------------------------------------------------------------ the opening
+    "BBR listens. Neal Cardwell, Yuchung Cheng, Van Jacobson and their colleagues at Google published it in 2016, and it aims for Kleinrock's point. It doesn't react to losses. It builds a model of the path.":
+        "BBR 会听。Neal Cardwell、Yuchung Cheng、 Van Jacobson 和他们在 Google 的同事们在2016年发表了它，瞄准的是Kleinrock 那个点。它不对丢失做出反应。它为路径建立一个模型。<bookmark mark='a'/>瓶颈的带宽，是最近十个往返里 ACK 返回的最高速率。<bookmark mark='b'/>传播时延，是最近十秒里最短的往返时间。<bookmark mark='c'/>然后 BBR 以这个带宽发送，保持大约一个带宽时延积在途。每八个往返，它用一轮稍微发快一点，看看管道是否变大了，再稍微发慢一点，排掉多出来的那部分。<bookmark mark='d'/>它启动时不断翻倍，然后排空自己造成的队列。每隔十秒，它会短暂地清空管道，重新测量时延。这是我们的 BBR 在跨大西洋路径上的窗口。你能看到启动时的尖峰，然后是稳定在两个管道的上限，实际在途的大约是一个管道，每次重新测量时有一个凹陷。<bookmark mark='e'/>至于丢失，单凭它本身，根本不被当作拥塞。",
+    # ------------------------------------------------------------------ the opening
+    "The cure is to manage the queue, and not just size it. Here a Reno flow and a CUBIC flow share a ten-megabit link with a buffer of a thousand packets.":
+        "治疗方法是管理队列，而不只是定下它的大小。这里，一个 Reno 流和一个 CUBIC 流共享一条每秒十兆比特的链路，缓冲区有一千个分组。<bookmark mark='a'/>如果路由器只是丢弃放不下的分组，两个流就会一直把缓冲区填满，时时刻刻都有超过一秒的延迟。<bookmark mark='b'/>随机早期检测，也就是 RED，由 Sally Floyd 和 Van Jacobson 在1993年提出。它在队列满之前就随机丢弃分组，平均队长越长丢得越多，于是流会提早退让。延迟降到四分之一秒。但它的调节旋钮取决于链路，所以很少被打开。<bookmark mark='c'/>CoDel 由 Kathleen Nichols 和 Van Jacobson 在2012年提出，一个旋钮也没有。它测量每个分组等了多久。如果连最短的等待时间也在一百毫秒里一直高于五毫秒，它就开始丢包，越丢越快，直到队列排空。平均延迟是三毫秒，原来是一千毫秒。这里的代价是吞吐量，链路百分之八十八的时间在忙，因为两个往返很长的流重新填满得很慢。流多起来，这个损失就消失了。CoDel 和它的后代 fq_codel，如今运行在 Linux 和许多家用路由器里。",
+    # ------------------------------------------------------------------ the opening
+    "In 1997 Matt Mathis and his colleagues asked this of a Reno flow. The network drops a fraction p of its packets at random. How fast can it go?":
+        "1997年， Matt Mathis 和他的同事们对一个 Reno 流提出了这个问题。网络随机丢弃其中比例为 p 的分组。它能跑多快？<bookmark mark='a'/>窗口从峰值的一半爬升到峰值 W，每个往返加一个分组。然后一次丢失把它减半。所以每个锯齿持续 W 除以二个往返。<bookmark mark='b'/>一个锯齿里发出的分组数，就是它下方的面积：W 除以二个往返，平均有四分之三个 W 在途。也就是八分之三乘以 W 的平方。<bookmark mark='c'/>这些分组里有一个是丢失的那个。所以八分之三 W 平方等于 p 分之一，W 等于三 p 分之八的平方根。<bookmark mark='d'/>速率就是每个往返发出的平均窗口。于是得出 Mathis 公式：分组大小除以往返时间，再乘以二 p 分之三的平方根。往返时间加倍，速度就减半。而要靠丢失让速度减半，丢失得是原来的四倍。",
+    # ------------------------------------------------------------------ the opening
+    "Now make the two flats two users of one link. In 1989 Dah-Ming Chiu and Raj Jain drew it as a picture. The link's capacity is C. User one's rate runs across, and user two's runs up.":
+        "现在把两户人家换成一条链路的两个用户。1989年，Dah-Ming Chiu 和 Raj Jain 把它画成了一幅图。链路容量为 C。横轴是用户一的速率，纵轴是用户二的速率。<bookmark mark='a'/>在这条斜线上，两个速率加起来等于 C。链路恰好满载，这叫高效。斜线下方还有余量，上方则是太多。<bookmark mark='b'/>在过原点的四十五度线上，两人得到的一样多：这叫公平。我们想停在两条线的交点。<bookmark mark='c'/>两个用户都看不到对方。每一轮，他们得知的只有一个比特：链路过载了吗？然后每个人按一条规则调整自己的速率。<bookmark mark='d'/>给两者加上同样的量，点就沿一条四十五度线移动。<bookmark mark='e'/>把两者乘以同一个数，点就沿一条过原点的直线移动。这两个事实，就是全部的证明。",
+    # ------------------------------------------------------------------ the opening
+    "Van Jacobson, at the Berkeley lab, and Mike Karels found the cause and published the cure in 1988. The idea is conservation.":
+        "伯克利实验室的 Van Jacobson 和 Mike Karels 找到了原因，并在1988年发表了治疗方法。核心思想是守恒。<bookmark mark='a'/>一个连接平稳运行之后，只有当一个旧分组离开时，才应该放进一个新分组。<bookmark mark='b'/>ACK 就是分组已经离开的证据，所以每个 ACK 放行一个新分组。ACK 以瓶颈交付的速率返回，于是发送方自然和它合上了拍子。<bookmark mark='c'/>如果你重发还在路上的分组，这就被打破了：这正是上一章那个定时器的用处。<bookmark mark='d'/>那么在途的应该有多少？一个新的变量，拥塞窗口，来限制它。在链路可靠的地方，丢失一个分组几乎总是意味着某个队列溢出了。所以一次丢失让窗口减半，而每一个没有丢失的往返增加一个分组。<bookmark mark='e'/>最后是慢启动，用来在一开始把速度提上去。",
+    # ------------------------------------------------------------------ the opening
+    "We can make it happen. Four flows share a two-megabit link, with round trips of a hundred milliseconds and a queue of thirty packets.":
+        "我们可以让它重现。四条流共享一条每秒两兆比特的链路，往返时间一百毫秒，队列能放三十个分组。<bookmark mark='a'/>每条流运行一个 1986 年的 TCP。窗口固定，定时器固定为两百毫秒，一旦超时，就把所有未确认的数据全部重发。我们增大窗口，测量有效吞吐量：真正送到的新数据。<bookmark mark='b'/>起初，有效吞吐量随窗口上升。接着，分组在队列里等待的时间开始超过定时器允许的长度。定时器触发，副本排到了原件后面。<bookmark mark='c'/>有效吞吐量断崖式下跌，跌到一兆比特多一点。链路几乎始终满负荷，而发送方每分钟重传一万一千次，其中大多数分组根本没有丢。我们损失了一半，而不是一千倍，因为我们只有一跳，不是三跳，定时器也温和一些。<bookmark mark='d'/>现在给每个发送方换上 Jacobson 的 TCP。在每一种负荷下，有效吞吐量都是一点九四兆比特：整条链路，减去头部。",
+    # ------------------------------------------------------------------ the opening
+    "The first TCP kept a running average of the round trips, and waited a fixed multiple of it, called beta, between one point three and two.":
+        "最早的 TCP 对往返时间保持一个滑动平均，并等待它的一个固定倍数，叫做 beta，介于一点三和二之间。<bookmark mark='a'/>1988年， Van Jacobson 和 Mike Karels 还跟踪每个样本偏离平均值多远。他们等待的时间是平均值加上四倍偏差。<bookmark mark='b'/>这是两种计时器在我们的样本上的表现。平均值的两倍始终远远高于样本。 Jacobson 的计时器在样本平稳时紧贴着它们，在样本摆动时张开。<bookmark mark='c'/>现在数一数那些在计时器本该触发之后才到达的样本。每一个都是一次不必要的重传。beta 为一点三时有十五次。beta 为二时一次也没有，但在修复一次真正的丢失之前，平均要等将近半秒。 Jacobson 的计时器只过早触发了一次，而等待时间少了三分之一。测量波动，让计时器既安全又迅速，如今的每一个 TCP 仍然这样做。",
+    # ------------------------------------------------------------------ the opening
+    "There's one more thing a sender must respect: the receiver. If the program reading the data is slow, its buffer fills up.":
+        "发送方还必须尊重另一方：接收方。如果读取数据的程序很慢，它的缓冲区就会填满。<bookmark mark='a'/>所以每个 ACK 都携带窗口，说明还能放下多少字节。发送方在途的数据从不超过这个数。这就是流量控制。<bookmark mark='b'/>它也给速度设了上限：每个往返一个窗口，不管链路多快。最初的窗口有十六位，也就是六十四千字节，到法兰克福只允许不到每秒五兆比特。<bookmark mark='c'/>1992年，一个选项让两端可以把它放大，最多放大到二的十四次方倍。要想跨越大洋还跑得快，缓冲区必须和带宽时延积一样大：每秒一百兆比特时是一点三五兆字节。这一切保护的是接收方。保护网络要难得多，那是接下来三章的内容。",
+    # ------------------------------------------------------------------ the opening
+    "With a window, how many sequence numbers are enough? Say they count up to S and start again. Go-Back-N is correct exactly when the window is at most S minus one. Selective Repeat needs it to be at most half of S.":
+        "有了窗口，多少个序列号才够？假设号码数到 S 就从头再来。回退N正确，当且仅当窗口至多为 S 减一。选择重传则要求窗口至多为 S 的一半。<bookmark mark='a'/>为什么是一半？假设接收方刚刚接受了整整一个窗口的 W 个分组，移到了接下来的 W 个，但它的每一个 ACK 都丢了。<bookmark mark='b'/>发送方什么也没听到，于是重发零号分组。如果二 W 大于 S，在接收方的新窗口里，号码已经又轮到了零。于是它把旧分组当成了新数据。<bookmark mark='c'/>如果二 W 至多为 S，旧号码和新号码就永远不会重叠，什么都不会弄错。回退N的接收方只期待一个分组，这就给出 W 加一至多为 S。<bookmark mark='d'/>我们用八个号码测试了边界，每种运行十次。回退N窗口为七：总是正确。为八：从不正确。选择重传窗口为四：总是正确。为五：从不正确。这个界是精确的。",
+    # ------------------------------------------------------------------ the opening
+    "But that only works if packets arrive in the order they were sent, and the Internet doesn't promise it.":
+        "但这只有在分组按发送顺序到达时才行得通，而互联网并不保证这一点。<bookmark mark='a'/>假设零号分组的一个旧副本卡在某个队列里。对话继续进行，接收方又开始期待一个零。旧副本冒了出来，带着正确的比特，被当作新数据交付。<bookmark mark='b'/>我们让五分之一的分组被延迟，重复了这个测试。二十次运行，没有一次正确。第一次在第八个位置出错，六号分组在那里又被交付了一遍。<bookmark mark='c'/>一个比特在一根导线上够用，在一个由队列组成的网络上永远不够。<bookmark mark='d'/>解药是准备很多个序列号，等一个号码再轮到时，携带它的任何旧分组都必然已经消亡。TCP 用三十二位给字节编号，而 IP 的生存时间限定了一个分组能游荡多久。",
+    # ------------------------------------------------------------------ the opening
+    "Two drivers want to join a busy road. Both are careful, and both pull out when it looks quiet enough.":
+        "两位司机想汇入一条繁忙的路。两个人都很小心，都等看上去够空了才开出去。<bookmark mark='a'/>其中一位的挡风玻璃上有雨水，每一道水痕都像一辆车。于是这位等啊，等啊。<bookmark mark='b'/>他们遵守的是同一条规则，谁也没有失礼。<bookmark mark='c'/>可一个马上就开走了，另一个几乎没动。有没有哪条规则，能公平对待他们俩？",
+    # ------------------------------------------------------------------ the opening
+    "Three drivers take the same car down the same road. It has thirteen bumps in it.":
+        "三位司机开着同样的车，走同一条路。路上有十三个颠簸。<bookmark mark='a'/>第一位每到一个颠簸就刹到一半的速度，再慢慢地提起来。<bookmark mark='b'/>第二位也刹车，但提速更快。<bookmark mark='c'/>第三位认定那只是颠簸而已。猜猜他们到终点时差多少。然后看看我们的三次传输。",
+    # ------------------------------------------------------------------ the opening
+    "Your corner shop sells a few hundred things. A warehouse on the far side of the country has a million.":
+        "你家街角的小店卖几百样东西。国家另一头的仓库里有一百万样。<bookmark mark='a'/>可你几乎从不空手而归。你要的是牛奶和面包，别人要的也是。<bookmark mark='b'/>偶尔你需要一样古怪的东西，就得从远处订。<bookmark mark='c'/>一家店可以小到什么程度，还几乎总能说“有”？",
+    # ------------------------------------------------------------------ the opening
+    "Four people are waiting at a counter. They don't know each other.":
+        "四个人在柜台前排队。他们互不相识。<bookmark mark='a'/>第一个人找不到钱包。另外三个人手里攥着正好的零钱，只能等。<bookmark mark='b'/>开四个柜台，一个丢了的钱包就只耽误一个人。<bookmark mark='c'/>多年来，网页的每一块内容都站在这样一条队伍里。多开几个柜台，为什么这么难？",
+    # ------------------------------------------------------------------ the opening
+    "You're visiting a friend in a huge hospital. The front desk doesn't know which bed. It knows who runs each building: try building C.":
+        "你去一家很大的医院看望朋友。前台不知道是哪张床。它知道每栋楼归谁管：去 C 楼问问。<bookmark mark='a'/>C 楼知道自己的各个病区。五病区知道是哪张床。<bookmark mark='b'/>问了三次，而谁也不用保存一份所有病人的名单。<bookmark mark='c'/>可要是走廊里一个穿白大褂的陌生人抢先回答了你呢？你会察觉吗？",
+    # ------------------------------------------------------------------ the opening
+    "By ten on Saturday, the market has sold out of lemons. The next week they cost a little more.":
+        "星期六才到十点，集市上的柠檬就卖光了。下个星期，价钱涨了一点。<bookmark mark='a'/>有些人就少买几个。没有人要求他们这样做。<bookmark mark='b'/>广场上没有人知道全镇需要多少柠檬。可一周一周下来，数量差不多刚好。<bookmark mark='c'/>网络能不能也这样分配它的链路？那就得有个东西来扮演价格。",
+    # ------------------------------------------------------------------ the opening
+    "Try filling a glass in the dark.":
+        "试试在黑暗里把杯子倒满。<bookmark mark='a'/>你可以一直倒，直到手指湿了。这办法每次都灵，每次也都太晚。<bookmark mark='b'/>或者你可以听。水往上升，声音也跟着变高，你能在快到杯口时停下。<bookmark mark='c'/>到目前为止，我们的发送方全都是倒到溢出为止。能不能有一个学会听？",
+    # ------------------------------------------------------------------ the opening
+    "A doctor sees six patients an hour. The waiting room has one chair, and if that patient is late, the doctor sits idle.":
+        "一位医生每小时看六个病人。候诊室只有一把椅子，要是那位病人迟到，医生就闲着。<bookmark mark='a'/>放十把椅子，总会有人等着。<bookmark mark='b'/>那就放三百把。医生还是一小时看六个。可当每把椅子都坐满，最后一位要等五十个小时。<bookmark mark='c'/>椅子很便宜。麻烦恰恰就出在这里。",
+    # ------------------------------------------------------------------ the opening
+    "You're climbing a ladder, one rung at a time. Every so often you slip, and slide halfway down.":
+        "你在爬梯子，一次一级。每隔一阵你就会脚滑，滑到一半的高度。<bookmark mark='a'/>平均下来你会有多高？这和梯子有多长没有关系。<bookmark mark='b'/>要紧的是你多久滑一次，以及每一步要花多久。<bookmark mark='c'/>把这两个数告诉我，不用看你爬，我就能说出你会有多高。",
+    # ------------------------------------------------------------------ the opening
+    "Two flats share one fuse. One has twelve bulbs burning, the other has two. The gap is ten.":
+        "两户人家共用一个保险丝。一户亮着十二个灯泡，另一户两个。差距是十。<bookmark mark='a'/>两家都一个一个地继续开灯，所以差距还是十。<bookmark mark='b'/>然后保险丝烧了，两家各关掉一半。不管原来是多少，现在差距是五。<bookmark mark='c'/>谁也没跟谁说过话。这样再来几次，两家最后会怎样？",
+    # ------------------------------------------------------------------ the opening
+    "The office printer is slow today. Your page doesn't come, so you press print again.":
+        "今天办公室的打印机很慢。你的那页没出来，于是你又按了一次打印。<bookmark mark='a'/>其他人也都这么做。现在队列里有一半是副本。<bookmark mark='b'/>打印机因此更慢了，于是大家又按了第三次。<bookmark mark='c'/>它从来没有这么卖力过，可谁也没拿到自己的那一页。1986年，互联网就是这样。",
+    # ------------------------------------------------------------------ the opening
+    "One of your friends always answers within a minute. After ten, you wonder if your message got lost.":
+        "你有个朋友总是一分钟内回消息。过了十分钟，你就会怀疑消息丢了。<bookmark mark='a'/>另一个朋友，一小时到两天都有可能。过了十分钟，你根本不会去想。<bookmark mark='b'/>没有人教过你这些界限。是你自己学会的：看每个朋友通常要多久，以及时快时慢的程度。<bookmark mark='c'/>计算机也得学会同样的事，而且是关于一条它看不见的路。",
+    # ------------------------------------------------------------------ the opening
+    "Listen to how people use the telephone. Hello? Hello, can you hear me? Yes, can you hear me?":
+        "听听人们是怎么打电话的。喂？喂，听得见吗？听得见，你听得见我吗？<bookmark mark='a'/>正事一句没说，已经讲了三句话。<bookmark mark='b'/>然后是：慢一点，我在记。<bookmark mark='c'/>最后是：我说完了。我也说完了。再见。那再见。每一句都有用，而两台计算机之间，一句也少不了。",
+    # ------------------------------------------------------------------ the opening
+    "You're building a house, and the brickyard is two hours away.":
+        "你在盖房子，砖厂在两小时车程之外。<bookmark mark='a'/>一辆卡车送来一车，开回去，再拉下一车。一天里大部分时间，没有人在砌砖。<bookmark mark='b'/>于是你让十辆卡车同时上路，一辆接一辆。现在砖就不断了。<bookmark mark='c'/>接着第三辆抛锚了。你是只重新要这一车，还是连它后面的也全部重要一遍？",
+    # ------------------------------------------------------------------ the opening
+    "You're reading your uncle a recipe down a crackling phone line. After each step he says yes.":
+        "电话线路噼啪作响，你在给舅舅念菜谱。每念一步，他就说一声“好”。<bookmark mark='a'/>这一次你什么也没听见。是他没听到那一步，还是你没听到那声“好”？你分不出来。<bookmark mark='b'/>于是你又说了一遍：加一勺盐。<bookmark mark='c'/>要是他第一次就听见了，汤里现在就有两勺。",
+    # ------------------------------------------------------------------ the opening
+    "Tear a novel into pages, and post every page on its own.":
+        "把一本小说撕成一页一页，每一页单独寄出去。<bookmark mark='a'/>有些星期二到。有些星期四到，顺序全乱。两页始终没来，第九十页来了两次。<bookmark mark='b'/>你朋友想看的是故事。门垫上却只有一堆纸。<bookmark mark='c'/>互联网就是这样的邮局。谁来把书重新拼好？",
+    # ------------------------------------------------------------------ the opening
     "In October 1986 two buildings in Berkeley, a few hundred yards apart, could hardly talk to each other. Their link usually carried thirty-two thousand bits a second. Now it carried forty. A page of text would have taken minutes.":
         "1986年10月，伯克利的两栋楼相距几百码，却几乎没法互相通话。它们之间的链路平常每秒传三万二千比特，现在只有四十。一页文字要传好几分钟。<bookmark mark='a'/>线路没有断。它忙得满满当当。<bookmark mark='b'/>里面塞满了早已送达的消息的副本。每台计算机听不到回音，就把所有东西再发一遍，把堵塞弄得更糟。<bookmark mark='c'/>年轻的互联网被自己的急躁噎住了。<bookmark mark='d'/>救了它的是一条规则，每台计算机各自遵守，没有人指挥。你的手机此刻就在遵守它。",
     # ------------------------------------------------------------------ s01_hook

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (BG, HEAD, LAM, NO, PART, T0C, T1C, YES, load, mono)
 
@@ -11,9 +12,25 @@ from videos.cs.cs33.common import (BG, HEAD, LAM, NO, PART, T0C, T1C, YES, load,
 class Sema(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.def_()
         self.buffer()
         self.rw()
+
+    def way_in(self):
+        with self.voiceover(
+            "Outside a car park, a sign says: spaces, three. <bookmark mark='a'/> A car goes in, and it says two. "
+            "A car comes out, and it says three again. <bookmark mark='b'/> At zero, the barrier stays down, and "
+            "the next driver waits. <bookmark mark='c'/> The sign only counts. Yet that one idea can handle "
+            "almost every kind of waiting."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.car(2.6), B.say_(r'3', '#4CD98A', 190), buff=1.1), r"three spaces left"),
+                B.Panel(B.row(B.say_(r'3', '#4CD98A', 130), B.arrow(), B.say_(r'2', '#FFD166', 130), B.arrow(), B.say_(r'3', '#4CD98A', 130), buff=0.6), r"one in, one out"),
+                B.Panel(picture("barrier + car"), r"at zero, you wait"),
+                B.Panel(B.row(B.say_(r'$+1$', '#4CD98A', 150), B.say_(r'$-1$', '#FF7A7A', 150), buff=1.4), r"all it does is count"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Semaphores", r"Can one primitive express every kind of waiting?", lit=(1965,), extra=((1965, r"Dijkstra: \ P and V"),), part=PART, said="Chapter six. Semaphores.")

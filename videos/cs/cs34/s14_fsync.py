@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (DATA, FILEC, HEAD, KERN, NO, PART, YES, code, grid_table, load)
 
@@ -11,9 +12,25 @@ from videos.cs.cs34.common import (DATA, FILEC, HEAD, KERN, NO, PART, YES, code,
 class Fsync(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.layers()
         self.patterns()
         self.studies()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody asks if you've posted their letter, and you say yes. <bookmark mark='a'/> It's on the table "
+            "in the hall. Or it's in a coat pocket. Or it's in the red box on the corner, waiting for the van. "
+            "<bookmark mark='b'/> Each of those feels like posted to somebody. <bookmark mark='c'/> When a "
+            "program says it has saved your work, which one does it mean?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("speech > envelope"), r"did you post it?"),
+                B.Panel(B.row(B.pic('envelope', 2.2), B.arrow(), B.door(), B.arrow(), D.van(2.4), buff=0.6), r"hall, pocket, or postbox?"),
+                B.Panel(picture("p1 + envelope + p1"), r"all of them feel like posted"),
+                B.Panel(picture("laptop > ?"), r"saved. But where?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"fsync, \ and what applications must do", r"When is data really on the disk?", lit=(2009, 2018), extra=((2009, r"ext4's empty files"), (2018, r"``fsyncgate''")), part=PART, said="Chapter thirteen. Fsync, and what applications must do.")
@@ -108,15 +125,16 @@ class Fsync(WatchScene):
                   color=YES),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Now the application's side. A program wants to replace a small file, a configuration or a saved game, "
-            "and our checker crashes each way of doing it at every point, on ordered PebbleFS. <bookmark mark='a'/> "
-            "Overwriting it in place tears it: a crash between the block writes leaves half old and half new. "
-            "Journaling metadata does not protect data written in place. <bookmark mark='b'/> Writing a new file and "
-            "renaming it over the old one is the classic idiom, because rename is atomic. With blocks allocated at "
-            "once, it survives. But with delayed allocation, the rename can reach the disk before the new file's data "
-            "even has blocks. A crash then leaves an empty file. This is exactly what happened when ext4 arrived in "
-            "2009, and users lost their settings. <bookmark mark='c'/> The safe way: write the new file, fsync it, then "
-            "rename, then fsync the directory. Every crash point leaves either the old file or the new one."
+            
+            "Now, how should a program replace a small file, such as your settings or a saved game? Our checker "
+            "crashes each way of doing it, at every point, on ordered PebbleFS. <bookmark mark='a'/> Overwrite it "
+            "in place, and a crash between the block writes leaves half old and half new. Journaling the metadata "
+            "doesn't protect data written in place. <bookmark mark='b'/> The classic way is to write a new file "
+            "and rename it over the old one, because rename is atomic. If blocks are allocated at once, it "
+            "survives. But with delayed allocation, the rename can reach the disk before the new file's data even "
+            "has blocks. A crash then leaves an empty file. That's exactly what happened when ext4 arrived in "
+            "2009, and users lost their settings. <bookmark mark='c'/> The safe way: write the new file, fsync "
+            "it, rename it, then fsync the directory. Every crash leaves either the old file or the new one."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.cells[0][1]), FadeIn(tab.cells[0][2]), FadeIn(tab.rule))
             vo.wait_until("a")
@@ -130,16 +148,17 @@ class Fsync(WatchScene):
 
     def studies(self):
         with self.voiceover(
-            "Real programs get this wrong all the time. <bookmark mark='a'/> In 2014 Pillai and colleagues built a "
-            "tool that records a program's system calls and explores the crash states a file system allows. Across "
-            "eleven widely used applications, databases and version control among them, it found sixty places where "
-            "a crash could lose or corrupt data. <bookmark mark='b'/> Part of the trouble is that each file system "
-            "persists operations in its own order, and the standard promises very little, so code that is safe on "
-            "one can fail on another. <bookmark mark='c'/> And in 2018 the PostgreSQL developers discovered that when "
-            "Linux failed to write a page back, it reported the error once, then marked the page clean. PostgreSQL "
-            "retried the fsync, the retry succeeded, and the write was silently lost. <bookmark mark='d'/> The lesson: "
-            "a failed fsync means the data is gone. Do not retry. PostgreSQL now stops, and recovers from its own "
-            "write-ahead log, which is where Part 35 picks up."
+            
+            "Real programs get this wrong all the time. <bookmark mark='a'/> In 2014 Pillai and colleagues built "
+            "a tool that records what a program asks of the file system, and explores the crashes that could "
+            "follow. In eleven widely used applications, databases and version control among them, it found sixty "
+            "places where a crash could lose or corrupt data. <bookmark mark='b'/> Part of the trouble is that "
+            "each file system saves things in its own order, and the standard promises very little. Code that's "
+            "safe on one can fail on another. <bookmark mark='c'/> In 2018 the PostgreSQL developers discovered "
+            "something worse. When Linux failed to write a page back, it reported the error once, then marked the "
+            "page clean. PostgreSQL retried the fsync, the retry succeeded, and the write was silently lost. "
+            "<bookmark mark='d'/> So a failed fsync means the data is gone. Don't retry. PostgreSQL now stops, "
+            "and recovers from its own write-ahead log, which is where Part 35 picks up."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("code_page", 2.2), D.magnifier(1.1), buff=0.9), r"do real programs get it right?", HEAD),

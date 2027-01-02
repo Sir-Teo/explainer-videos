@@ -7,6 +7,7 @@ from explainer.cs import pics as pix
 import math
 import random
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load)
 
@@ -14,9 +15,25 @@ from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, bar_cha
 class Packets(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.circuits()
         self.multiplex()
         self.history()
+
+    def way_in(self):
+        with self.voiceover(
+            "Picture a road between two towns that closes to everyone else whenever you drive on it. <bookmark "
+            "mark='a'/> You'd never meet traffic, and most of the day it would lie empty. <bookmark mark='b'/> "
+            "Real roads let everybody on at once. They carry far more, and now and then you queue. <bookmark "
+            "mark='c'/> Early telephone lines were the first kind of road. Which kind do computers need?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("toll_road + car"), r"a road just for you"),
+                B.Panel(picture("toll_road + clock"), r"empty most of the day"),
+                B.Panel(picture("toll_road + car*6"), r"shared: more cars, some queues"),
+                B.Panel(picture("desk_phone vs laptop"), r"which road for computers?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Circuits and packets", r"Why cut a message into pieces?", lit=(1964, 1969, 1974), extra=((1964, r"Baran: \ distributed networks"), (1969, r"ARPANET: \ ``LO''"),

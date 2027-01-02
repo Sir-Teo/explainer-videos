@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (HEAD, NO, PART, T0C, T1C, YES, grid_table, load, mono)
 
@@ -7,10 +10,26 @@ from videos.cs.cs33.common import (HEAD, NO, PART, T0C, T1C, YES, grid_table, lo
 class Models(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.compiler()
         self.hb()
         self.drf()
         self.langs()
+
+    def way_in(self):
+        with self.voiceover(
+            "You ask a friend to write the address on a parcel, and then put it out for the courier. <bookmark "
+            "mark='a'/> The door is nearer than the pen. So the parcel goes out first, and the address can "
+            "follow. <bookmark mark='b'/> To your friend, it's all the same. <bookmark mark='c'/> But the courier "
+            "came in between, and took a blank parcel. Compilers and processors help you like this all the time."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("quill > parcel > door"), r"write the address, then put it out"),
+                B.Panel(picture("parcel > door > quill"), r"the door was nearer"),
+                B.Panel(B.row(B.pair(B.pic('quill'), D.parcel(), h=1.8, w=2), B.say_(r'='), B.pair(D.parcel(), B.pic('quill'), h=1.8, w=2), buff=0.6), r"the same, if nobody looks"),
+                B.Panel(picture("van > ?"), r"but somebody came in between"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Memory models", r"What may a load return?", lit=(1979, 1990, 2011), extra=((1979, r"Lamport: \ SC"), (1990, r"Adve and Hill: \ DRF"), (2011, r"C11, \ C++11")), part=PART, said="Chapter nine. Memory models.")
@@ -181,16 +200,16 @@ class Models(WatchScene):
                   r"machine produces", font_size=20, color=NO),
         ).arrange(DOWN, buff=0.15).next_to(cg, DOWN, buff=0.35)
         with self.voiceover(
-            "Languages give programmers atomic variables to synchronize with. <bookmark mark='a'/> Here the writer "
-            "stores the data, then sets a flag with release ordering: nothing before the release may be moved after "
-            "it. The reader loads the flag with acquire ordering: nothing after it may be moved before it. <bookmark "
-            "mark='b'/> When the acquire reads the value the release wrote, the two synchronize, and the data is "
-            "guaranteed to be there. This is chapter four's message passing, repaired. <bookmark mark='c'/> Java "
-            "adopted such a model in 2005, and C and C plus plus in 2011, after work by Hans Boehm and Sarita Adve. In "
-            "C plus plus, a data race is undefined behaviour: the program has no meaning at all. <bookmark mark='d'/> "
-            "And one problem is still open. With the weakest, relaxed atomics, the formal models seem to allow a "
-            "value to appear out of thin air, justified by a circular argument, though no real machine produces one. "
-            "Nobody has yet found a definition that forbids it without forbidding useful optimisations too."
+            
+            "So how do you tell the compiler that the order matters? You use atomic variables. <bookmark "
+            "mark='a'/> The writer stores the data, then sets a flag with what's called release ordering: nothing "
+            "before it may move after it. The reader loads the flag with acquire ordering: nothing after it may "
+            "move before it. <bookmark mark='b'/> If the reader sees the flag, the data is guaranteed to be "
+            "there. That's the pattern from chapter four, repaired. <bookmark mark='c'/> Java adopted such rules "
+            "in 2005, and C and C plus plus in 2011. In C plus plus, a data race is undefined behaviour: the "
+            "program has no meaning at all. <bookmark mark='d'/> One problem is still open. For the loosest kind "
+            "of atomics, the formal rules seem to let a value appear out of thin air. No real machine does that. "
+            "But nobody has found rules that forbid it without also forbidding useful optimisations."
         ) as vo:
             self.play(FadeIn(head), Create(box), FadeIn(code))
             for mk, it in zip("abcd", items):

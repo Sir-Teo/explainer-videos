@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, load, mono, num)
 
@@ -9,9 +12,25 @@ COLS = [DATA, HEAD, LAM, KERN, YES, NO]
 class Columns(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.layouts()
         self.measured()
         self.compression()
+
+    def way_in(self):
+        with self.voiceover(
+            "A school keeps one card per pupil, with sixteen facts on it: name, birthday, shoe size, and so on. "
+            "<bookmark mark='a'/> To look up one pupil, pull one card. Perfect. <bookmark mark='b'/> But for the "
+            "average height of a million pupils, you handle a million cards, and ignore fifteen facts on each. "
+            "<bookmark mark='c'/> If only there were one long sheet with nothing on it but heights."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clipboard*6"), r"one card each, sixteen facts"),
+                B.Panel(picture("hand > clipboard"), r"one pupil: one card"),
+                B.Panel(pix.grid([[1,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0]], side=0.7), r"one fact wanted, the rest carried"),
+                B.Panel(B.row(pix.cells(['152','149','161','158','155'], side=1.3, size=46)), r"a sheet with only heights"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Column stores", r"Why store a table sideways?", lit=(2005,), extra=((2005, r"C-Store; \ MonetDB/X100"),), part=PART, said="Chapter fourteen. Column stores.")
@@ -133,17 +152,18 @@ class Columns(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "Storing columns apart has a second payoff. <bookmark mark='a'/> The Job's words table records, for each "
-            "word, which book it came from, and the rows are in book order, so that column is thirty long runs. "
-            "Stored run by run, four point six million values, thirty-seven megabytes, become four hundred and eighty "
-            "bytes. <bookmark mark='b'/> The word column has fifty-eight thousand distinct values, so each can be "
-            "replaced by a sixteen-bit code into a dictionary, and twenty-four megabytes become under ten. "
-            "<bookmark mark='c'/> A column holds values of one type, often sorted, often repeated, and so it has far "
-            "less entropy than a row of mixed fields. <bookmark mark='d'/> Better still, operators can work on the "
-            "compressed form directly: the sum of a run is its value times its length. <bookmark mark='e'/> Michael "
-            "Stonebraker's C-Store showed all of this in 2005. Today almost every analytic system stores columns: "
-            "Parquet files, BigQuery, Snowflake, ClickHouse, and DuckDB, which runs inside a program the way sqlite "
-            "does."
+            
+            "Storing columns apart has a second payoff: they squash down. <bookmark mark='a'/> One column says "
+            "which book each word came from. The rows are in book order, so it's just thirty long runs. Store "
+            "each run once, and four point six million values, thirty-seven megabytes, become four hundred and "
+            "eighty bytes. <bookmark mark='b'/> The word column has fifty-eight thousand distinct values, so each "
+            "can be a sixteen-bit code into a dictionary. Twenty-four megabytes become under ten. <bookmark "
+            "mark='c'/> A column holds one type of value, often sorted and often repeated, so it has far less "
+            "entropy than a row of mixed fields. <bookmark mark='d'/> Better still, you can compute on the "
+            "compressed form directly: the sum of a run is its value times its length. <bookmark mark='e'/> "
+            "Michael Stonebraker's C-Store showed all of this in 2005. Today almost every analytic system stores "
+            "columns: Parquet files, BigQuery, Snowflake, ClickHouse, and DuckDB, which runs inside a program the "
+            "way sqlite does."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (ACKC, DATA, HEAD, KERN, LAM, NO, PART, SEG, YES, box, grid_table, load, mono)
 
@@ -7,8 +9,25 @@ from videos.cs.cs37.common import (ACKC, DATA, HEAD, KERN, LAM, NO, PART, SEG, Y
 class Dns(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.hierarchy()
         self.kaminsky()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're visiting a friend in a huge hospital. The front desk doesn't know which bed. It knows who "
+            "runs each building: try building C. <bookmark mark='a'/> Building C knows its wards. Ward five knows "
+            "the bed. <bookmark mark='b'/> Three questions, and nobody had to keep a list of every patient. "
+            "<bookmark mark='c'/> But suppose a stranger in a white coat had answered first. Would you have "
+            "noticed?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hospital + ?"), r"which bed?"),
+                B.Panel(picture("hospital > door > bed"), r"building, ward, bed"),
+                B.Panel(picture("!clipboard + p10"), r"no list of everyone"),
+                B.Panel(picture("mask + speech"), r"and if a stranger answers first?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Names", r"How does a name become an address, a billion times a second?", lit=(1983, 2008), extra=((1983, r"Mockapetris: \ DNS"), (2005, r"DNSSEC"),
@@ -86,18 +105,19 @@ class Dns(WatchScene):
                              r"public keys of Part 30, \ from the root down", 12.4, font_size=21,
                              color=YES).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Caching makes DNS fast, and a poisoned cache makes it dangerous. In 2008 Dan Kaminsky found a way to "
-            "poison almost any resolver in seconds. <bookmark mark='a'/> The attacker asks your resolver about a "
-            "name that cannot be in its cache, a random name under bank dot com. <bookmark mark='b'/> While the "
-            "resolver waits for the real answer, the attacker sends forged ones, each claiming that the server for "
-            "all of bank dot com is at the attacker's address. <bookmark mark='c'/> A reply is accepted if it "
-            "carries the query's sixteen-bit identifier. If the real answer wins the race, the attacker simply "
-            "asks for another random name, and races again. <bookmark mark='d'/> With a hundred forgeries a race, "
-            "the expected number of races is six hundred and fifty-six: about a minute. Once one succeeds, every "
-            "user of that resolver is sent to the attacker for everything at the bank. <bookmark mark='e'/> The "
-            "emergency fix, coordinated in secret among vendors and released together in July 2008, randomized the "
-            "source port of every query as well, sixteen more bits to guess: fifty days instead of a minute. The "
-            "real fix is to sign the answers, with the public keys of Part 30, from the root down: DNSSEC."
+            
+            "Now the stranger in the white coat. In 2008 Dan Kaminsky found a way to plant a false answer in "
+            "almost any resolver's cache. <bookmark mark='a'/> The attacker asks your resolver about a name it "
+            "can't have stored: a random one under bank dot com. <bookmark mark='b'/> While the resolver waits "
+            "for the real answer, the attacker sends forged ones. Each claims that the server for all of bank dot "
+            "com is at the attacker's address. <bookmark mark='c'/> A reply is accepted if it carries the query's "
+            "sixteen-bit identifier. If the real answer wins the race, the attacker asks for another random name, "
+            "and races again. <bookmark mark='d'/> With a hundred forgeries a race, it takes six hundred and "
+            "fifty-six races on average: about a minute. Then everyone who uses that resolver is sent to the "
+            "attacker for everything at the bank. <bookmark mark='e'/> The vendors prepared an emergency fix in "
+            "secret, and released it together in July 2008. It picks a random source port for every query, "
+            "sixteen more bits to guess: fifty days, where it took a minute. The real fix is DNSSEC, which signs "
+            "the answers with the public keys of Part 30, from the root down."
         ) as vo:
             self.play(FadeIn(head))
             for mk, s in zip("abc", steps):

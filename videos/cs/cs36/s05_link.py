@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (CODE, DATA, ETH, HEAD, IPC, KERN, NO, PART, PAY, YES, grid_table, header_strip,
                                    load, mono, num)
@@ -14,10 +17,26 @@ def bits_row(bits, highlight=(), color=WHITE, hl=NO, size=22):
 class Link(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.framing()
         self.coding()
         self.crc()
         self.ethernet()
+
+    def way_in(self):
+        with self.voiceover(
+            "Read these seven letters: N, O, W, H, E, R, E. <bookmark mark='a'/> Is that nowhere, or is it now "
+            "here? <bookmark mark='b'/> Without a gap, you can't tell. And if one letter is smudged, you may "
+            "never notice. <bookmark mark='c'/> A wire delivers nothing but one long string of ones and zeros. "
+            "Somebody has to put in the gaps, and spot the smudges."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.cells(list('NOWHERE'), side=1.1, size=60)), r"seven letters"),
+                B.Panel(B.row(pix.cells(list('NOW'), side=1.0, size=56, color='#4CD98A'), pix.cells(list('HERE'), side=1.0, size=56, color='#5AC8FA'), buff=0.8), r"or is it this?"),
+                B.Panel(B.row(pix.cells(list('NO?HERE'), side=1.1, size=60, lit=(2,), hue='#FF7A7A')), r"and if one is smudged?"),
+                B.Panel(B.row(pix.cells(list('0111100101'), side=0.95, size=50)), r"a wire has no gaps"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Frames", r"Where does a frame begin, \ and is it intact?", lit=(1961, 1973), extra=((1961, r"Peterson: \ cyclic codes for error detection"), (1973, r"Metcalfe: \ Ethernet")), part=PART, said="Chapter four. Frames.")
@@ -116,14 +135,15 @@ class Link(WatchScene):
                   font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.16).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Below framing there is a quieter problem: the receiver must sample each bit at the right moment, and "
-            "it has no wire carrying the sender's clock. <bookmark mark='a'/> It recovers the clock from the "
-            "signal's edges. Sent as plain levels, a long run of zeros is a flat line, and the receiver's clock "
-            "drifts until it miscounts the bits. <bookmark mark='b'/> The first Ethernet used Manchester coding: "
-            "every bit is a transition, up for a one, down for a zero, so edges never stop, at the cost of signalling "
-            "twice as fast. <bookmark mark='c'/> Faster Ethernets use cheaper codes: four bits in five symbols, eight "
-            "in ten, and at ten gigabits and above, sixty-four bits in sixty-six, with the bits scrambled so long "
-            "runs are vanishingly rare. Ninety-seven percent of the line carries data."
+            
+            "There's a quieter problem too. The receiver must sample each bit at the right moment, and no wire "
+            "carries the sender's clock. <bookmark mark='a'/> So it recovers the clock from the signal's edges. "
+            "But a long run of zeros, sent as plain levels, is a flat line, and the receiver's clock drifts until "
+            "it miscounts the bits. <bookmark mark='b'/> The first Ethernet used Manchester coding. Every bit is "
+            "a change, up for a one, down for a zero, so the edges never stop. The cost is signalling twice as "
+            "fast. <bookmark mark='c'/> Faster Ethernets use cheaper codes: four bits in five symbols, then eight "
+            "in ten. At ten gigabits and above, it's sixty-four bits in sixty-six, scrambled so that long runs "
+            "are vanishingly rare. Ninety-seven percent of the line carries data."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bl))
             vo.wait_until("a")

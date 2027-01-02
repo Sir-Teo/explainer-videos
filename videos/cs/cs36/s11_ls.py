@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, graph, grid_table, load, world)
 
@@ -7,8 +9,24 @@ from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, graph, 
 class Ls(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.flood()
         self.loops()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two guides stand on two hills, each with a full map. <bookmark mark='a'/> Last night a bridge washed "
+            "away. The first guide has heard. Go back, she says, and take the path by the other hill. <bookmark "
+            "mark='b'/> The second hasn't heard yet. Go back, he says, and take the bridge. <bookmark mark='c'/> "
+            "One map is an hour old. How long will you be walking to and fro?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 + blueprint + p1"), r"two guides, two full maps"),
+                B.Panel(picture("!bridge > p1"), r"the bridge has gone"),
+                B.Panel(picture("p1 > bridge"), r"the other hasn't heard"),
+                B.Panel(picture("repeat + clock"), r"to and fro, until the news arrives"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Link state", r"What if every router had the whole map?", lit=(1980, 1989), extra=((1980, r"McQuillan et al.: \ new ARPANET routing"), (1989, r"OSPF")), part=PART, said="Chapter ten. Link state.")
@@ -94,15 +112,17 @@ class Ls(WatchScene):
                   r"a \textbf{microloop}", font_size=20, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Link state is not instantaneous either. <bookmark mark='a'/> In our internet, the cable from Amsterdam "
-            "to Frankfurt fails. London has been reaching Frankfurt through Amsterdam. <bookmark mark='b'/> The news "
-            "floods, and each router recomputes when it gets to it: Amsterdam first, London last, two hundred "
-            "milliseconds later. <bookmark mark='c'/> In between, the tables disagree. Amsterdam now sends "
-            "Frankfurt's traffic back to London, and London still sends it to Amsterdam: a loop. "
-            "<bookmark mark='d'/> We sent forty packets from London to Frankfurt, one every ten milliseconds, from the "
-            "moment of the cut. Five died at the dead link. Sixteen bounced between London and Amsterdam until their "
-            "time to live ran out. Only when London updated did packets flow again, via Paris. Real networks shorten "
-            "these windows by computing backup routes in advance."
+            
+            
+            "But the maps don't all change at the same moment. <bookmark mark='a'/> In our internet, the cable "
+            "from Amsterdam to Frankfurt fails. London has been reaching Frankfurt through Amsterdam. <bookmark "
+            "mark='b'/> The news floods. Amsterdam recomputes first, and London last, two hundred milliseconds "
+            "later. <bookmark mark='c'/> In between, they are the two guides. Amsterdam sends Frankfurt's traffic "
+            "back to London, and London still sends it to Amsterdam: a loop. <bookmark mark='d'/> We sent forty "
+            "packets from London to Frankfurt, one every ten milliseconds, from the moment of the cut. Five died "
+            "at the dead link. Sixteen bounced to and fro until their time to live ran out. Only when London "
+            "updated did packets flow again, via Paris. Real networks shorten these windows by computing backup "
+            "routes in advance."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")

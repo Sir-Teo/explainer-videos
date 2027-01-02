@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -16,8 +18,24 @@ def core(name, color, jobs, pos):
 class Multi(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.queues()
         self.stealing()
+
+    def way_in(self):
+        with self.voiceover(
+            "Sixteen people clean a big hotel. <bookmark mark='a'/> Pin one list of rooms in the lobby, and they "
+            "all keep walking back to read it. <bookmark mark='b'/> Give everyone their own floor, and one is "
+            "finished by ten, while another is stuck with the wedding party's rooms. <bookmark mark='c'/> Is "
+            "there a way to avoid both the walking and the waiting?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hotel"), r"sixteen cleaners, one hotel"),
+                B.Panel(picture("p10 > clipboard"), r"one list, and a queue"),
+                B.Panel(picture("bed*2 vs bed*12"), r"own floors, unequal work"),
+                B.Panel(picture("!steps + !hourglass"), r"no walking, no waiting?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Many processors", r"How do you schedule a machine with many cores?", lit=(1995, 1999), extra=((1995, r"Cilk"), (1999, r"work stealing, \ proved")), part=PART, said="Chapter ten. Many processors.")
@@ -101,16 +119,17 @@ class Multi(WatchScene):
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.13).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            "For programs that split themselves into many small tasks, there is a better scheme than a balancer. "
-            "<bookmark mark='a'/> Each worker keeps its own double-ended queue of tasks, pushing and popping at the "
-            "bottom. A worker that runs out picks another at random and steals from the top of its queue. <bookmark "
-            "mark='b'/> We simulated a fork-join computation with eighty-three thousand units of work and a critical "
-            "path of seventy-one. <bookmark mark='c'/> Blumofe and Leiserson proved in 1999 that work stealing "
-            "finishes in expected time the work divided by the workers, plus a multiple of the critical path. "
-            "<bookmark mark='d'/> The simulation sits right on that line, up to sixty-four workers, which run "
-            "sixty times faster with only four hundred and eighty-seven steals. <bookmark mark='e'/> Steals are rare "
-            "because the top of a queue holds the oldest task, which is usually the biggest. <bookmark mark='f'/> "
-            "This is the scheduler inside Cilk, Java's fork-join pool, Go's runtime, and Rust's Rayon and Tokio."
+            
+            "The cleaners could help themselves. When you run out of rooms, take one from a colleague's list. "
+            "<bookmark mark='a'/> Each worker keeps its own queue of tasks, and works at the bottom of it. A "
+            "worker that runs out picks another at random and steals from the top. <bookmark mark='b'/> We "
+            "simulated a job with eighty-three thousand units of work. Its longest chain of steps, which no "
+            "helper can shorten, is seventy-one. <bookmark mark='c'/> In 1999 Blumofe and Leiserson proved that "
+            "the expected time is the work divided by the workers, plus a multiple of that chain. <bookmark "
+            "mark='d'/> The simulation sits right on that line. Sixty-four workers run sixty times faster, with "
+            "only four hundred and eighty-seven steals. <bookmark mark='e'/> Steals are rare because the task at "
+            "the top is the oldest, and usually the biggest. <bookmark mark='f'/> This scheduler is inside Java's "
+            "fork-join pool, Go's runtime, and Rust's Rayon and Tokio."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

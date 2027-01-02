@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, T1C, T2C, YES, grid_table, load,
                                    precedence_view)
@@ -14,10 +16,26 @@ def version(txt, color, w=1.5):
 class Mvcc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.optimism()
         self.versions()
         self.doctors()
         self.ssi()
+
+    def way_in(self):
+        with self.voiceover(
+            "You sit in a café with this morning's newspaper. <bookmark mark='a'/> Across town, they're already "
+            "writing tomorrow's. They don't wait for you to finish, and nobody snatches page five out of your "
+            "hands. <bookmark mark='b'/> What you have is a little old. But every page of it belongs to the same "
+            "morning. <bookmark mark='c'/> Could a database give each of its readers their own edition?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("teacup + newspaper"), r"this morning's paper"),
+                B.Panel(picture("press > newspaper"), r"they're already printing tomorrow's"),
+                B.Panel(picture("newspaper + clock"), r"a little old, all of one piece"),
+                B.Panel(picture("newspaper*3 > p1*3"), r"an edition for every reader?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Optimism and snapshots", r"Can readers and writers stop blocking each other?", lit=(1981, 1995, 2008), extra=((1981, r"Kung and Robinson: \ optimistic control"),
@@ -147,15 +165,16 @@ class Mvcc(WatchScene):
         foot = label(r"the two transactions write \textit{different} rows, \ so first-committer-wins never fires; \ no "
                      r"serial order could leave nobody on call", font_size=19, color=NO).next_to(tab, DOWN, buff=0.3)
         with self.voiceover(
-            "Here is the classic counterexample. A hospital requires at least one doctor on call. Alice and Bob are "
-            "both on call, and both feel ill. <bookmark mark='a'/> Each runs the same transaction: count the doctors "
-            "on call, and if there are two, take myself off. <bookmark mark='b'/> Under snapshot isolation, both "
-            "start from the same snapshot, both count two, and Alice takes herself off while Bob takes himself off. "
-            "<bookmark mark='c'/> Our database, run at each isolation level, shows the result. At read committed and "
-            "at snapshot isolation, both commit, and nobody is on call. <bookmark mark='d'/> The two transactions "
-            "wrote different rows, so the first-committer rule never fired. Yet in any serial order the second would "
-            "have counted one and stayed. This anomaly is write skew. At the serializable level, with two-phase "
-            "locking, one of them is aborted and the rule holds."
+            
+            "Here's the classic example. A hospital needs at least one doctor on call. Alice and Bob are both on "
+            "call, and both feel ill. <bookmark mark='a'/> Each runs the same transaction: count the doctors on "
+            "call, and if there are two, take myself off. <bookmark mark='b'/> Under snapshot isolation, both "
+            "start from the same snapshot, and both count two. Alice takes herself off, and Bob takes himself "
+            "off. <bookmark mark='c'/> We ran it in our database at each isolation level. At read committed and "
+            "at snapshot isolation, both commit, and nobody is on call. <bookmark mark='d'/> They wrote different "
+            "rows, so the first-committer rule never fired. Yet one after the other, the second would have "
+            "counted one, and stayed. This is called write skew. At the serializable level, with two-phase "
+            "locking, one of them is aborted, and the rule holds."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rule))
             vo.wait_until("a")

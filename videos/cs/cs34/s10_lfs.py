@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (FILEC, HEAD, JRN, KERN, LAM, META, NO, PART, YES, blk, curve, load)
 
@@ -7,8 +11,24 @@ from videos.cs.cs34.common import (FILEC, HEAD, JRN, KERN, LAM, META, NO, PART, 
 class Lfs(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.cost()
+
+    def way_in(self):
+        with self.voiceover(
+            "A ship's logbook is never rubbed out. <bookmark mark='a'/> The captain doesn't correct Monday's "
+            "position. She writes the new one on the next line. <bookmark mark='b'/> It's quick, because the pen "
+            "is always in the right place. <bookmark mark='c'/> But most of the book is out of date. Could a disk "
+            "be run like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.6), B.pic('quill', 2.4), buff=0.9), r"a ship's logbook"),
+                B.Panel(picture("compass > quill"), r"a new line every time"),
+                B.Panel(B.row(pix.cells(['1','2','3','4',''], lit=(4,), side=1.15, size=60)), r"the pen never goes back"),
+                B.Panel(picture("magnifier > clock"), r"only the last line is true"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"The log-structured file system", r"What if the disk were only ever written in order?", lit=(1992,), extra=((1992, r"Rosenblum and Ousterhout: \ Sprite LFS"),), part=PART, said="Chapter nine. The log-structured file system.")
@@ -41,15 +61,16 @@ class Lfs(WatchScene):
                   color=NO),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "In 1992 Rosenblum and Ousterhout asked a radical question. <bookmark mark='a'/> Memories had grown large "
-            "enough that most reads were served from the cache, so what a disk mostly did was write. And small writes "
-            "scattered over the disk are the slowest thing it can do. <bookmark mark='b'/> So buffer every change, "
-            "file data and inodes alike, and write them all out together, in order, as one long segment, at the "
-            "disk's full speed. Never write anything in place. <bookmark mark='c'/> But then an inode moves every "
-            "time it changes. A map of where each inode now is is written into the log too, and a checkpoint region "
-            "at a fixed place says where the newest map is. Crash recovery starts from the last checkpoint and reads "
-            "forward. <bookmark mark='d'/> The catch: every overwrite leaves a dead copy behind, and the free space "
-            "fills with holes."
+            
+            "In 1992 Rosenblum and Ousterhout asked whether a whole file system could be a logbook. <bookmark "
+            "mark='a'/> Memories had grown so large that most reads were served from there, so a disk mostly "
+            "wrote. And small writes, scattered all over, are the slowest thing it can do. <bookmark mark='b'/> "
+            "So save up every change, file data and inodes alike, and write them out together as one long "
+            "segment, at the disk's full speed. Never write anything in place. <bookmark mark='c'/> But now an "
+            "inode moves every time it changes. So a map of where each inode is goes into the log too, and a "
+            "fixed place on the disk, the checkpoint, says where the newest map is. After a crash, start there "
+            "and read forward. <bookmark mark='d'/> The catch: every overwrite leaves a dead copy behind, and the "
+            "disk fills with holes."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             vo.wait_until("b")
@@ -91,15 +112,16 @@ class Lfs(WatchScene):
                      r"hot and cold: \ 90\% of writes to 10\% of the files", font_size=16, color=GREY_B).to_edge(
             DOWN, buff=0.2)
         with self.voiceover(
-            "The cleaner reclaims the holes. It reads some segments, writes their live blocks back out compactly, and "
-            "the old segments are free again. <bookmark mark='a'/> To free a segment whose live fraction is u, it "
-            "reads the whole segment and writes back u of it, to gain 1 minus u of space for new data. So each byte "
-            "of new data costs two over one minus u bytes of disk traffic. If the cleaner had to clean segments as "
-            "full as the disk is on average, the cost would explode as the disk fills. <bookmark mark='b'/> Our "
-            "simulation, after Rosenblum's, does better than that line, because the cleaner picks the emptiest "
-            "segments, which are emptier than average. <bookmark mark='c'/> With hot and cold data, ninety percent "
-            "of the writes going to a tenth of the files, the greedy cleaner gains only a little. <bookmark "
-            "mark='d'/> Rosenblum's cost-benefit policy does much better, as the next picture explains."
+            
+            "So somebody has to clean up. The cleaner reads some segments, packs the live blocks together, writes "
+            "them out, and the old segments are free again. <bookmark mark='a'/> What does that cost? Say a "
+            "segment is eighty percent live. The cleaner reads all of it and writes back eighty percent, and "
+            "gains only twenty percent for new data. In general, with a live fraction u, each byte of new data "
+            "costs two over one minus u bytes of disk traffic. As the disk fills, that explodes. <bookmark "
+            "mark='b'/> Our simulation, after Rosenblum's, does better than that line, because the cleaner can "
+            "pick the emptiest segments. <bookmark mark='c'/> Now send ninety percent of the writes to a tenth of "
+            "the files. The greedy cleaner gains only a little. <bookmark mark='d'/> Rosenblum's cost-benefit "
+            "policy does much better, and the next picture shows why."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl), FadeIn(foot))
             vo.wait_until("a")
@@ -112,4 +134,3 @@ class Lfs(WatchScene):
             self.play(Create(cs[2]), FadeIn(keys[3]))
         self.wait(0.3)
         self.clear_scene()
-

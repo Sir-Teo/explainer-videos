@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, num)
 
@@ -9,10 +11,26 @@ from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Phy(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shannon()
         self.qam()
         self.gap()
         self.light()
+
+    def way_in(self):
+        with self.voiceover(
+            "Try reading out a phone number at a loud party. <bookmark mark='a'/> Say it slowly, and your friend "
+            "gets every digit. Say it faster, and a five turns into a nine. <bookmark mark='b'/> You could shout, "
+            "or say everything twice. <bookmark mark='c'/> But is there a speed beyond which nothing helps? There "
+            "is, and you can work it out in advance."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("speech + megaphone"), r"a phone number, at a party"),
+                B.Panel(B.row(B.say_('5', '#4CD98A', 170), B.arrow(), B.say_('9', '#FF7A7A', 170), buff=0.9), r"too fast, and it changes"),
+                B.Panel(picture("megaphone + repeat"), r"louder, or twice"),
+                B.Panel(picture("gauge_face > stop_sign"), r"is there a limit?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Bits on a wire", r"How many bits can a channel carry?", lit=(1928, 1948), extra=((1928, r"Nyquist"), (1948, r"Shannon: \ channel capacity")), part=PART, said="Chapter three. Bits on a wire.")
@@ -51,15 +69,16 @@ class Phy(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "The physical layer turns bits into a signal: a voltage on copper, light in glass, a radio wave. Two "
-            "results bound what it can do. <bookmark mark='a'/> Harry Nyquist showed in 1928 that a channel of "
-            "bandwidth B can carry at most two B independent pulses each second. <bookmark mark='b'/> And Claude "
-            "Shannon showed in 1948, the theorem we met in Part 28, that with noise the capacity is B times the "
-            "logarithm of one plus the signal-to-noise ratio. Below that rate, coding can make errors as rare as you "
-            "like. Above it, nothing can. <bookmark mark='c'/> For a telephone line, thirty-six kilobits a second; "
-            "for an eighty-megahertz Wi-Fi channel, eight hundred megabits; <bookmark mark='d'/> and the last dial-up "
-            "modems reached thirty-three point six kilobits on such a line. The bound is not just theory: "
-            "engineering gets close to it."
+            
+            
+            "The physical layer turns bits into a signal: a voltage on copper, light in glass, a radio wave. How "
+            "fast can it go? <bookmark mark='a'/> In 1928 Harry Nyquist showed that a channel of bandwidth B "
+            "carries at most two B independent pulses each second. <bookmark mark='b'/> In 1948 Claude Shannon "
+            "found the limit with noise, which we met in Part 28: B times the logarithm of one plus the "
+            "signal-to-noise ratio. Below that rate, clever coding can make errors as rare as you like. Above it, "
+            "nothing can. <bookmark mark='c'/> For a telephone line, that's thirty-six kilobits a second. For an "
+            "eighty-megahertz Wi-Fi channel, eight hundred megabits. <bookmark mark='d'/> The last dial-up modems "
+            "reached thirty-three point six on such a line, so engineers do get close."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -194,7 +213,7 @@ class Phy(WatchScene):
             "Capacity is one limit; distance is the other. <bookmark mark='a'/> Light in glass travels about two "
             "hundred thousand kilometres a second, two thirds of its speed in vacuum. A round trip from New York to "
             "London takes at least fifty-five milliseconds; to Singapore and back from London, a hundred and "
-            "eighteen. No engineering can lower these. <bookmark mark='b'/> Multiply the rate by the round trip and "
+            "six. No engineering can lower these. <bookmark mark='b'/> Multiply the rate by the round trip and "
             "you get the bandwidth-delay product, the bytes that must be in flight to keep the pipe full. At a "
             "hundred gigabits a second across the Atlantic, six hundred and eighty-eight megabytes are in the cable "
             "at once. Part 37's TCP has to manage exactly that."

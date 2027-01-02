@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -9,9 +11,25 @@ from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Wireless(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.fading()
         self.ofdm()
         self.mimo()
+
+    def way_in(self):
+        with self.voiceover(
+            "Talk at your normal speed in the stone hall of an old castle. <bookmark mark='a'/> Your words come "
+            "back off the walls and land on top of the next ones. <bookmark mark='b'/> So you learn to speak "
+            "slowly. <bookmark mark='c'/> Radio has the same echoes, but nobody wants a slow phone. Can you talk "
+            "slowly, and still say a lot?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("castle + speech"), r"an old stone hall"),
+                B.Panel(picture("speech + speech + speech"), r"every echo lands on the next word"),
+                B.Panel(picture("speech + hourglass"), r"so speak slowly"),
+                B.Panel(picture("phone + cell_tower"), r"slow, and yet fast?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Wireless", r"How do you send bits through air that fights back?", lit=(1966, 1998), extra=((1966, r"Chang: \ OFDM"), (1998, r"Foschini and Gans: \ MIMO capacity")), part=PART, said="Chapter fourteen. Wireless.")
@@ -91,15 +109,18 @@ class Wireless(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "Echoes also smear one symbol into the next. <bookmark mark='a'/> The modern answer is to send many "
-            "slow streams instead of one fast one: split the band into dozens or thousands of narrow subcarriers. "
-            "Each is so narrow that the channel looks to it like a single multiplier, which the receiver can divide "
-            "out. <bookmark mark='b'/> The transmitter builds the whole symbol with one inverse FFT, the algorithm of "
-            "Part 19, and the receiver takes it apart with another. <bookmark mark='c'/> One trick makes it exact: "
-            "repeat the end of each symbol at its start, a cyclic prefix longer than the longest echo. Then the echo "
-            "is a circular convolution, which the FFT turns into multiplication. In our simulation, without the "
-            "prefix, two bits in a hundred are wrong; with a prefix as long as the echo, about one in a thousand, "
-            "from carriers in a deep fade. <bookmark mark='d'/> This is OFDM, the waveform of Wi-Fi, 4G, 5G and DSL."
+            
+            
+            "Now the castle hall. An echo smears one symbol into the next. <bookmark mark='a'/> So talk slowly, "
+            "with many voices at once. Split the band into dozens or thousands of narrow subcarriers, each "
+            "carrying a slow stream. Each is so narrow that the channel just multiplies it by one number, and the "
+            "receiver divides it out. <bookmark mark='b'/> The transmitter builds the whole symbol with one "
+            "inverse FFT, the algorithm of Part 19, and the receiver takes it apart with another. <bookmark "
+            "mark='c'/> One trick makes it exact. Repeat the end of each symbol at its start, for longer than the "
+            "longest echo. That's the cyclic prefix. It turns the echo into a circular convolution, which the FFT "
+            "turns into multiplication. In our simulation, without the prefix, two bits in a hundred are wrong. "
+            "With a prefix as long as the echo, it's about one in a thousand, from carriers in a deep fade. "
+            "<bookmark mark='d'/> This is OFDM, the waveform of Wi-Fi, 4G, 5G and DSL."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

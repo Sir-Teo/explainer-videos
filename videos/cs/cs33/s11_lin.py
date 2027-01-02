@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (HEAD, NO, PART, T0C, T1C, T2C, YES, grid_table, load, num)
 
@@ -38,10 +40,26 @@ def timeline(ops, lin, y0=1.2, x0=-5.6, sx=1.45, dy=0.95):
 class Lin(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.bad()
         self.vs_sc()
         self.checker()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people each claim to have bought a concert ticket before the other. <bookmark mark='a'/> If they "
+            "were both at the counter at the same time, either story could be true. <bookmark mark='b'/> But if "
+            "one had left before the other walked in, only one order is possible. <bookmark mark='c'/> So when is "
+            "a story about overlapping events believable, and when is it simply wrong?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 + ticket + p1"), r"who came first?"),
+                B.Panel(VGroup(Line(LEFT * 2.8 + UP * 0.5, RIGHT * 0.8 + UP * 0.5, color='#5AC8FA', stroke_width=30), Line(LEFT * 0.8 + DOWN * 0.5, RIGHT * 2.8 + DOWN * 0.5, color='#FFD166', stroke_width=30)), r"overlapping: either order will do"),
+                B.Panel(VGroup(Line(LEFT * 2.8 + UP * 0.5, LEFT * 0.4 + UP * 0.5, color='#5AC8FA', stroke_width=30), Line(RIGHT * 0.4 + DOWN * 0.5, RIGHT * 2.8 + DOWN * 0.5, color='#FFD166', stroke_width=30)), r"one after the other: no choice"),
+                B.Panel(picture("scales > ?"), r"believable, or wrong?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Linearizability", r"What does it mean for a concurrent queue to be correct?", lit=(1990,), extra=((1990, r"Herlihy and Wing"),), part=PART, said="Chapter ten. Linearizability.")
@@ -74,15 +92,15 @@ class Lin(WatchScene):
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "A lock makes a queue correct by making every operation happen one at a time. But what does correct mean "
-            "for a queue with no lock, where operations overlap? <bookmark mark='a'/> Draw each operation as an "
-            "interval, from the moment it is called to the moment it returns. Here thread zero enqueues x while thread "
-            "one enqueues y, and thread two's dequeue overlaps them and returns y. <bookmark mark='b'/> Herlihy and "
-            "Wing's answer, in 1990: the history is linearizable if each operation can be given a single instant "
-            "inside its own interval, such that, in the order of those instants, the operations make sense for an "
-            "ordinary sequential queue. <bookmark mark='c'/> Here they can. Put enqueue y first, then enqueue x, then "
-            "the dequeue of y, then the dequeue of x. <bookmark mark='d'/> Operations that overlap may be ordered "
-            "either way; operations that do not overlap must keep the order in which they really happened."
+            
+            "With a lock, a queue's operations happen one at a time, so it's easy to say whether it's right. What "
+            "if they overlap? <bookmark mark='a'/> Draw each operation as a bar, from the moment it's called to "
+            "the moment it returns. Here thread zero adds x while thread one adds y, and thread two's removal "
+            "overlaps both, and returns y. <bookmark mark='b'/> In 1990 Herlihy and Wing gave the answer. Put one "
+            "dot somewhere on every bar. If, in the order of the dots, an ordinary queue would have given the "
+            "same answers, the history is called linearizable. <bookmark mark='c'/> Here it works: y goes in, "
+            "then x goes in, then y comes out, then x. <bookmark mark='d'/> Bars that overlap may be put in "
+            "either order. Bars that don't must stay in the order they really happened."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lanes))
             vo.wait_until("a")
@@ -187,15 +205,15 @@ class Lin(WatchScene):
         ).arrange(DOWN, buff=0.15).next_to(tab, DOWN, buff=0.45)
         del l60
         with self.voiceover(
-            "Our checker does this for any history. <bookmark mark='a'/> It is Wing and Gong's search from 1993: pick "
-            "an operation that could go next, apply it to the sequential object, and backtrack if its result "
-            "disagrees, remembering combinations already ruled out. <bookmark mark='b'/> On histories from a correct "
-            "queue, stack, register or counter, every one is linearizable. When three answers in ten may be stale, the "
-            "checker rejects about a third of the queue histories and nearly every counter history. The rest either "
-            "contain no stale answer, or have one that another order happens to explain. <bookmark "
-            "mark='c'/> And the cost is the catch. For eighty operations the median search is ten thousand steps, but "
-            "a quarter of the histories run past three hundred thousand, where we gave up. Chapter sixteen explains "
-            "why that is not our fault."
+            
+            "Our checker can do this for any history. <bookmark mark='a'/> It picks an operation that could come "
+            "next, tries it on an ordinary queue, and goes back if the answer doesn't match. It remembers what it "
+            "has already ruled out. <bookmark mark='b'/> Feed it histories from correct objects, and it accepts "
+            "every one. Then let three answers in ten be stale. It rejects about a third of the queue histories, "
+            "and nearly every counter history. The rest had no stale answer, or had one that some other order "
+            "happens to explain. <bookmark mark='c'/> The catch is the cost. For eighty operations, half the "
+            "searches finish within ten thousand steps. But a quarter run past three hundred thousand, where we "
+            "gave up. Chapter sixteen shows that this isn't our fault."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sub), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

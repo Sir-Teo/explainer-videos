@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (BITS, FILEC, HEAD, KERN, LAM, NO, PART, YES, blk, grid_table, load)
 
@@ -20,9 +23,25 @@ def layout_grid(lay, w=0.78, h=0.42, font=14):
 class Raid(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.levels()
         self.parity()
         self.rebuild()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three friends each remember one number: four, seven and two. <bookmark mark='a'/> A fourth friend "
+            "remembers only the total, thirteen. <bookmark mark='b'/> One of them falls ill, and it's the one "
+            "with the seven. <bookmark mark='c'/> Is the number lost? No. Thirteen, take away four, take away "
+            "two. One extra friend protects all three."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.cells(['4','7','2'], side=1.6, size=90)), r"one number each"),
+                B.Panel(B.row(pix.cells(['4','7','2'], side=1.5, size=84), B.say_('$+$'), pix.cells(['13'], side=1.5, size=84, color='#FFD166'), buff=0.6), r"a fourth keeps the total"),
+                B.Panel(B.row(pix.cells(['4','?','2'], side=1.5, size=84, lit=(1,), hue='#FF7A7A'), B.say_('$+$'), pix.cells(['13'], side=1.5, size=84, color='#FFD166'), buff=0.6), r"one goes missing"),
+                B.Panel(B.row(B.say_('$13 - 4 - 2 = 7$', '#4CD98A', 130)), r"and comes back"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"RAID", r"Can many cheap disks be faster and safer than one?", lit=(1988,), extra=((1988, r"Patterson, Gibson and Katz: \ RAID"),), part=PART, said="Chapter eleven. RAID.")
@@ -94,15 +113,16 @@ class Raid(WatchScene):
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.14).move_to([3.4, 0.4, 0])
         with self.voiceover(
-            "The parity block is the exclusive or of the data blocks in its stripe, bit by bit, Part 28's simplest "
-            "error-correcting code. <bookmark mark='a'/> If any one disk dies, we know which one, so each of its "
-            "blocks is just the exclusive or of the survivors, parity included. <bookmark mark='b'/> But updating one "
-            "block is expensive. The new parity depends on the old: read the old data and the old parity, then write "
-            "the new data and the new parity. Four disk operations for one block. That is the small-write problem, "
-            "and why databases often prefer mirrors. <bookmark mark='c'/> RAID 6 adds a second check block, Q, a "
-            "weighted sum over the field with 256 elements, the field of Part 28's Reed-Solomon codes. Two equations, "
-            "two unknowns: any two failed disks can be rebuilt. Our implementation rebuilds every one of the fifteen "
-            "pairs of lost disks from six, exactly."
+            
+            "Disks do that trick with the exclusive or, bit by bit, instead of a sum. The extra block is called "
+            "the parity block. It's Part 28's simplest error-correcting code. <bookmark mark='a'/> If any one "
+            "disk dies, we know which one. Each of its blocks is just the exclusive or of the survivors, parity "
+            "included. <bookmark mark='b'/> But changing one block is expensive. Read the old data and the old "
+            "parity, then write the new data and the new parity. Four disk operations for one block. That's the "
+            "small-write problem, and it's why databases often prefer mirrors. <bookmark mark='c'/> RAID 6 adds a "
+            "second check block, a weighted sum over the field with 256 elements that Part 28's Reed-Solomon "
+            "codes use. Two equations, two unknowns: any two failed disks can be rebuilt. Ours rebuilds every one "
+            "of the fifteen pairs of lost disks from six, exactly."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cols), FadeIn(eq))
             vo.wait_until("a")
@@ -154,19 +174,20 @@ class Raid(WatchScene):
                   font_size=20, color=YES),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Now the arithmetic of a real failure. Eight disks of sixteen terabytes in RAID 5; one dies. Rebuilding "
-            "its contents means reading all seven survivors from end to end, at perhaps a hundred megabytes a second: "
-            "about 44 hours. <bookmark mark='a'/> What can go wrong in that time? Another disk can fail. At the "
-            "failure rate on the datasheet, the chance is three in ten thousand; at the three percent a year seen in "
-            "the field, about one in a thousand. <bookmark mark='b'/> But the rebuild reads nine times ten to the "
-            "fourteen bits, and drives are specified to fail to read about one sector per ten to the fifteen bits, "
-            "or, for cheaper drives, per ten to the fourteen. At those rates the chance of hitting an unreadable "
-            "sector is 59 percent, or near certainty. Those are worst-case bounds, and real drives usually do "
-            "better, but the lesson stands: the danger is not the second disk, it is the bad sector. <bookmark "
-            "mark='c'/> The classic formula for the mean time to data loss, which assumes failures are independent, "
-            "gives RAID 5 tens of thousands of years. <bookmark "
-            "mark='d'/> Hence RAID 6, checksums, and scrubbing, which reads everything regularly so that bad sectors "
-            "are found and repaired while the redundancy is still there."
+            
+            "Now a real failure. Eight disks of sixteen terabytes, in RAID 5, and one dies. To rebuild it, all "
+            "seven survivors must be read from end to end. At perhaps a hundred megabytes a second, that's about "
+            "44 hours. <bookmark mark='a'/> What can go wrong in that time? Another disk can fail. By the "
+            "datasheet, the chance is three in ten thousand. At the three percent a year seen in the field, it's "
+            "about one in a thousand. <bookmark mark='b'/> But the rebuild reads nine times ten to the fourteen "
+            "bits. Drives are specified to fail to read about one sector per ten to the fifteen bits, or, for "
+            "cheaper drives, ten to the fourteen. At those rates, the chance of hitting an unreadable sector is "
+            "59 percent, or near certainty. Those are worst-case bounds, and real drives usually do better. But "
+            "the danger is the bad sector, far more than the second disk. <bookmark mark='c'/> The classic "
+            "formula for the mean time to data loss assumes that failures are independent, and gives RAID 5 tens "
+            "of thousands of years. <bookmark mark='d'/> Hence RAID 6, checksums, and scrubbing: reading "
+            "everything regularly, so that bad sectors are found and repaired while there's still something to "
+            "repair them from."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.cells[0][0]), FadeIn(tab.cells[0][1]), FadeIn(tab.cells[0][2]),
                       FadeIn(tab.rule))

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, COST, DATA, HEAD, KERN, LAM, NO, PART, YES, curve, fit_right, gantt,
                                    grid_table, load, time_axis)
@@ -10,10 +12,26 @@ from videos.cs.cs31.common import (BG, COST, DATA, HEAD, KERN, LAM, NO, PART, YE
 class Mlfq(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rr()
         self.quantum()
         self.rules()
         self.gaming()
+
+    def way_in(self):
+        with self.voiceover(
+            "At a walk-in clinic, one patient needs a plaster and another needs an hour. The receptionist can't "
+            "tell which is which. <bookmark mark='a'/> So everybody is seen quickly, for five minutes. <bookmark "
+            "mark='b'/> If that was enough, they go home. <bookmark mark='c'/> If not, they join a slower queue, "
+            "with longer appointments. The patients have sorted themselves."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("stethoscope > ?"), r"quick, or an hour?"),
+                B.Panel(picture("p10 > clock"), r"five minutes for everyone"),
+                B.Panel(picture("p1 > house"), r"done? go home"),
+                B.Panel(picture("p10/3 > hourglass"), r"not done? the slower queue"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Round robin and the multi-level feedback queue", r"How can a scheduler favour jobs it knows nothing about?", lit=(1962,), extra=((1962, r"Corbat\'o: \ MLFQ"),), part=PART, said="Chapter eight. Round robin, and the multi-level feedback queue.")
@@ -138,16 +156,17 @@ class Mlfq(WatchScene):
                   font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Shortest first needs to know the future. Round robin ignores it. Corbató's multi-level feedback queue, "
-            "from CTSS in 1962, learns it from behaviour. <bookmark mark='a'/> There are several queues, each with a "
-            "priority. A higher queue always runs first, and within a queue jobs take turns. <bookmark mark='b'/> "
-            "Every new job starts at the top, where the quantum is short. <bookmark mark='c'/> A job that uses up "
-            "its allotted time at a level is demoted: it has shown that it computes for long stretches. <bookmark "
-            "mark='d'/> And every so often, every job goes back to the top. We will see why. <bookmark mark='e'/> "
-            "Here are two long computations, H1 and H2, and an interactive job, I, which computes for one tick and "
-            "then waits nine for input. The hogs sink to the bottom. I never uses up its allotment, stays at the top, "
-            "and runs the moment it is ready. <bookmark mark='f'/> It finishes at three hundred and forty-one ticks, "
-            "against six hundred and forty-one under round robin, and nobody told the scheduler which job was which."
+            
+            "Shortest first has to know the future, and round robin ignores it. Corbató's answer, in CTSS in "
+            "1962, was to watch how each job behaves. It's called a multi-level feedback queue. <bookmark "
+            "mark='a'/> There are several queues. A higher one always goes first, and within a queue, jobs take "
+            "turns. <bookmark mark='b'/> Every new job starts at the top, where the turns are short. <bookmark "
+            "mark='c'/> Use up your time at a level, and you move down: you've shown that you compute for long "
+            "stretches. <bookmark mark='d'/> And every so often, everybody goes back to the top. We'll see why. "
+            "<bookmark mark='e'/> Here are two long computations, H1 and H2, and an interactive job, I, which "
+            "computes for one tick and then waits nine for input. The long ones sink. I stays at the top, and "
+            "runs the moment it's ready. <bookmark mark='f'/> It finishes at three hundred and forty-one ticks, "
+            "against six hundred and forty-one under round robin. Nobody told the scheduler which job was which."
         ) as vo:
             self.play(FadeIn(head))
             for mk, r in zip("abcd", rules):
@@ -186,16 +205,17 @@ class Mlfq(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.17).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Any rule based on behaviour can be gamed. The first version of rule four reset a job's allotment "
-            "whenever it gave up the processor for input or output. <bookmark mark='a'/> So a clever program "
-            "computes for nine ticks, does a token one-tick read, and computes again, always just inside its "
-            "quantum of ten. <bookmark mark='b'/> It never looks like a hog, stays in the top queue, and takes "
-            "eighty-nine percent of the machine. Counting each job's time at a level in total, however it is broken "
-            "up, fixes this: the gamer drops to seventeen percent. <bookmark mark='c'/> The other danger is "
-            "starvation. With three interactive jobs keeping the top queue busy, a long job at the bottom got ten "
-            "ticks in fifteen hundred. <bookmark mark='d'/> Rule five, the periodic boost to the top, guarantees it a "
-            "slice every two hundred ticks. <bookmark mark='e'/> Variants of this design scheduled Solaris and the "
-            "BSD systems, and Windows still boosts the priority of threads that have just finished waiting."
+            
+            "Any rule based on behaviour can be gamed. In the first version, giving up the processor for input or "
+            "output reset your allowance. <bookmark mark='a'/> So a clever program computes for nine ticks, does "
+            "a token one-tick read, and computes again, always just inside its limit of ten. <bookmark mark='b'/> "
+            "It stays in the top queue and takes eighty-nine percent of the machine. The fix is to count each "
+            "job's time in total, however it is broken up. Now the gamer gets seventeen percent. <bookmark "
+            "mark='c'/> The other danger is starvation. With three interactive jobs keeping the top queue busy, a "
+            "long job at the bottom got ten ticks in fifteen hundred. <bookmark mark='d'/> That's what the trip "
+            "back to the top is for. It guarantees a slice every two hundred ticks. <bookmark mark='e'/> Versions "
+            "of this design ran Solaris and the BSD systems, and Windows still gives a boost to threads that have "
+            "just finished waiting."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

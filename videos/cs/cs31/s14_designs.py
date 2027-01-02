@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
 
@@ -26,8 +28,24 @@ def design(title, user, kernel, color, note):
 class Designs(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shapes()
         self.debate()
+
+    def way_in(self):
+        with self.voiceover(
+            "A company moves into a new building. Who gets a master key? <bookmark mark='a'/> Give one to "
+            "everybody, and work is quick. But the first careless person lets a burglar into every room. "
+            "<bookmark mark='b'/> Give it only to the porter, and a mistake stays in one room. But now everybody "
+            "has to ask. <bookmark mark='c'/> Kernel writers have argued about this for decades."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("office_tower + house_key"), r"who gets the master key?"),
+                B.Panel(picture("house_key*9"), r"everyone: quick, but risky"),
+                B.Panel(picture("p1 > door"), r"one porter: safe, but slow"),
+                B.Panel(picture("speech vs speech"), r"a very long argument"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Kernel designs", r"How much belongs inside the kernel?", lit=(1985, 1992, 1995, 2009), extra=((1985, r"Mach"), (1992, r"Tanenbaum--Torvalds"), (1995, r"L4; \ exokernel"),
@@ -90,18 +108,19 @@ class Designs(WatchScene):
         line = label(r"the winners mix: \ macOS is Mach plus BSD; \ Windows NT is a hybrid; \ QNX runs in cars; \ "
                      r"Linux loads drivers as modules", font_size=20, color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "The choice was argued in public. In January 1992 Andrew Tanenbaum, author of the teaching system MINIX, "
-            "posted that Linux was obsolete: <bookmark mark='a'/> a monolithic kernel, he wrote, was a giant step "
-            "back into the nineteen-seventies. <bookmark mark='b'/> Linus Torvalds replied that the microkernel might "
-            "be cleaner in theory, but Linux worked, and was fast, now. <bookmark mark='c'/> The argument was about "
-            "the cost of messages. Mach's were slow, but Jochen Liedtke showed in the L4 kernels that a message "
-            "between processes could be an order of magnitude faster, with a kernel designed around it. <bookmark "
-            "mark='d'/> Sizes tell the story. PebbleOS is two hundred and eighty-four instructions. seL4, a "
-            "microkernel in the L4 family, is about eight thousand seven hundred lines of C, and in 2009 it became "
-            "the first general-purpose kernel with a machine-checked proof that it does what its specification "
-            "says. Linux has more than thirty million lines, most of them drivers. <bookmark mark='e'/> In practice "
-            "the winners mix: macOS is the Mach microkernel fused with BSD Unix, cars run the QNX microkernel, and "
-            "Linux loads its drivers as modules."
+            
+            "The argument became a famous quarrel. In January 1992 Andrew Tanenbaum, who wrote the teaching "
+            "system MINIX, posted that Linux was obsolete. <bookmark mark='a'/> Putting everything in the kernel, "
+            "he wrote, was a giant step back into the nineteen-seventies. <bookmark mark='b'/> Linus Torvalds "
+            "replied that a microkernel might be cleaner in theory, but Linux worked, and was fast, now. "
+            "<bookmark mark='c'/> The sticking point was the cost of messages. In Mach they were slow. But with "
+            "L4, Jochen Liedtke showed that they could be about ten times faster, if the kernel is designed "
+            "around them. <bookmark mark='d'/> Look at the sizes. PebbleOS is two hundred and eighty-four "
+            "instructions. seL4, from the L4 family, is about eight thousand seven hundred lines of C. In 2009 it "
+            "became the first general-purpose kernel with a machine-checked proof that it does what its "
+            "specification says. Linux has more than thirty million lines, most of them drivers. <bookmark "
+            "mark='e'/> In practice the winners mix. macOS joins the Mach microkernel to BSD Unix, cars run the "
+            "QNX microkernel, and Linux loads its drivers as modules."
         ) as vo:
             self.play(FadeIn(head))
             for mk, q in zip("abc", quotes):

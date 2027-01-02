@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, edge_arrow, fit_right, grid_table, load,
                                    state_node)
@@ -8,8 +10,24 @@ from videos.cs.cs31.common import (BG, CODE, DATA, HEAD, KERN, LAM, NO, PART, YE
 class Process(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.anatomy()
         self.states()
+
+    def way_in(self):
+        with self.voiceover(
+            "A recipe in a drawer does nothing. Dinner is what happens when somebody cooks it. <bookmark "
+            "mark='a'/> Now the phone rings when you're halfway through. <bookmark mark='b'/> To carry on later, "
+            "you need to know which line you had reached, and what is already in the pan. <bookmark mark='c'/> "
+            "Write those down, and anyone could finish your dinner."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("two_docs > flame"), r"a recipe, and a dinner"),
+                B.Panel(picture("desk_phone"), r"interrupted halfway"),
+                B.Panel(picture("two_docs > pin"), r"which line? what's in the pan?"),
+                B.Panel(picture("clipboard > p1"), r"write it down, and carry on"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"The process", r"What exactly is a running program?", lit=(1965, 1969), extra=((1965, r"Multics: \ processes"), (1969, r"Unix")), part=PART, said="Chapter four. The process.")
@@ -50,16 +68,17 @@ class Process(WatchScene):
         ).arrange(DOWN, buff=0.15, aligned_edge=LEFT).next_to(tab, DOWN, buff=0.45).align_to(tab, LEFT)
         fit_right(lines)
         with self.voiceover(
-            "A process is a program while it runs: the code, plus everything that changes as it runs. <bookmark "
-            "mark='a'/> Here is the job's process under PebbleOS: one mebibyte of memory, from its lower bound to its "
-            "upper bound. At the bottom, the small library that every process links, and its two buffers. Then the "
-            "compiled code of the Job itself, under two kibibytes. Then its globals, mostly the hash table from Part "
-            "17. And at the top, the stack, growing down. <bookmark mark='b'/> The rest of the process lives in the "
-            "kernel, in its process control block. <bookmark mark='c'/> Its state; its fifteen registers and its "
-            "program counter, saved at every trap; its bounds; its number; where its input comes from and its output "
-            "goes; and a few counters. <bookmark mark='d'/> That is everything the kernel needs to stop a program at "
-            "any instruction, and later resume it as if nothing had happened. <bookmark mark='e'/> PebbleOS keeps "
-            "four of these blocks in a table. The Linux equivalent has hundreds of fields, but the same idea."
+            
+            "A process is the program plus everything that changes as it runs. <bookmark mark='a'/> Here is the "
+            "Job as a process under PebbleOS, with one mebibyte of memory to itself. At the bottom is the small "
+            "library that every process links, with its two buffers. Then the code of the Job, under two "
+            "kibibytes. Then its globals, mostly one big hash table. And at the top is the stack, growing down. "
+            "<bookmark mark='b'/> The rest of the process lives in the kernel, on a kind of index card: the "
+            "process control block. <bookmark mark='c'/> It holds the process's state, its fifteen registers and "
+            "its program counter, its bounds and its number, where its input and output go, and a few counters. "
+            "<bookmark mark='d'/> With that card, the kernel can stop a program at any instruction, and resume it "
+            "later as if nothing had happened. <bookmark mark='e'/> PebbleOS keeps four of these cards in a "
+            "table. Linux's version has hundreds of fields, and the same idea."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -106,16 +125,17 @@ class Process(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Every process moves through a few states. <bookmark mark='a'/> It is created and loaded, and becomes "
-            "ready: able to run, waiting for a processor. <bookmark mark='b'/> The kernel dispatches it, and it runs. "
-            "<bookmark mark='c'/> When the timer fires, it goes back to ready, and another process gets the "
-            "processor. <bookmark mark='d'/> When it asks for something that is not there yet, like bytes from an "
-            "empty pipe, it is blocked, and costs nothing until the bytes arrive and it is woken. <bookmark "
-            "mark='e'/> When it calls exit, it is finished. <bookmark mark='f'/> The numbers are counted in PebbleOS, "
-            "while our two processes ran the Job on a short passage: forty-one dispatches, thirty-eight timer "
-            "interrupts, one wait for the pipe. <bookmark mark='g'/> At any moment one process per processor is "
-            "running, and any number may be ready. <bookmark mark='h'/> Choosing which ready process runs next is "
-            "the scheduler's whole job, and the subject of chapters seven to eleven."
+            
+            "A process is always in one of a few states. <bookmark mark='a'/> It's created and loaded, and "
+            "becomes ready: able to run, waiting for a processor. <bookmark mark='b'/> The kernel picks it, and "
+            "it runs. <bookmark mark='c'/> When the timer fires, it goes back to ready, and another gets its "
+            "turn. <bookmark mark='d'/> If it asks for something that isn't there yet, like bytes from an empty "
+            "pipe, it's blocked. It costs nothing until the bytes arrive and it's woken. <bookmark mark='e'/> "
+            "When it calls exit, it's finished. <bookmark mark='f'/> We counted these moves while two processes "
+            "ran the Job on a short passage: forty-one dispatches, thirty-eight timer interrupts, one wait for "
+            "the pipe. <bookmark mark='g'/> At any moment one process per processor is running, and any number "
+            "may be ready. <bookmark mark='h'/> Choosing the next one is the scheduler's whole job, and it takes "
+            "up chapters seven to eleven."
         ) as vo:
             self.play(FadeIn(head), FadeIn(new))
             vo.wait_until("a")

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (DATA, HEAD, KERN, LAM, NO, PART, T1C, T2C, YES, grid_table, load, num,
                                    precedence_view, schedule_view)
@@ -8,9 +11,25 @@ from videos.cs.cs35.common import (DATA, HEAD, KERN, LAM, NO, PART, T1C, T2C, YE
 class Locking(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.two_phase()
         self.deadlock()
         self.policies()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two painters, one corridor, two walls that must match. One has green paint, the other blue. "
+            "<bookmark mark='a'/> Each starts on one wall, and then goes over the other's. <bookmark mark='b'/> "
+            "They end up with one wall of each. <bookmark mark='c'/> Now suppose each must claim both walls "
+            "before letting go of either. The corridor comes out all green, or all blue. It always matches."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.paint_can(2.2), B.people(1, h=2.2), B.people(1, h=2.2), D.paint_can(2.2), buff=0.7), r"two walls that must match"),
+                B.Panel(picture("repeat"), r"each paints over the other"),
+                B.Panel(B.row(Rectangle(width=1.6, height=2.6, color='#4CD98A', fill_opacity=0.6), Rectangle(width=1.6, height=2.6, color='#5AC8FA', fill_opacity=0.6), buff=1.2), r"and the walls don't match"),
+                B.Panel(B.row(Rectangle(width=1.6, height=2.6, color='#4CD98A', fill_opacity=0.6), B.pic('lock', 2.0), Rectangle(width=1.6, height=2.6, color='#4CD98A', fill_opacity=0.6), buff=0.7), r"claim both, then begin"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Two-phase locking", r"How can a scheduler guarantee serializability as it goes?", lit=(1976, 1978), extra=((1976, r"Eswaran et al.: \ two-phase locking"),
@@ -53,18 +72,18 @@ class Locking(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "The classic answer is locking. <bookmark mark='a'/> Before reading an item, a transaction takes a shared "
-            "lock on it; before writing, an exclusive lock. Many readers can share, but a writer excludes everyone, "
-            "and a request that conflicts must wait. <bookmark mark='b'/> Locks alone are not enough. The rule that "
-            "makes them work is two-phase locking: a transaction may acquire locks, then release them, but never "
-            "acquire another after its first release. Its locks grow, peak, and shrink. <bookmark mark='c'/> Here is "
-            "why this suffices. If T i comes before T j in the conflict graph, then T j obtained a lock that T i had "
-            "released, so T i passed its peak, its lock point, first. <bookmark mark='d'/> A cycle in the graph would "
-            "put some lock point before itself, which is impossible. So every schedule two-phase locking allows is "
-            "serializable, equivalent to running the transactions in the order of their lock points. "
-            "<bookmark mark='e'/> In practice the locks are held until commit, strict two-phase locking, so that "
-            "nobody reads a value that might still be rolled back. <bookmark mark='f'/> And there are choices about "
-            "what to lock, rows or pages or whole tables, and how to lock ranges, so that a new row cannot appear in "
+            
+            "The classic answer is locking. <bookmark mark='a'/> Before reading an item, a transaction takes a "
+            "shared lock on it. Before writing, an exclusive one. Many readers can share, but a writer keeps "
+            "everyone else out, and whoever conflicts must wait. <bookmark mark='b'/> Locks alone aren't enough. "
+            "You need the painters' rule, called two-phase locking: once you've released any lock, you may never "
+            "take another. So a transaction's locks grow, peak, and shrink. <bookmark mark='c'/> Why does that "
+            "work? If T i comes before T j in the graph, then T j got a lock that T i had released. So T i passed "
+            "its peak, its lock point, first. <bookmark mark='d'/> A cycle would put some lock point before "
+            "itself, which is impossible. So every schedule this rule allows is serializable, in the order of the "
+            "lock points. <bookmark mark='e'/> In practice, locks are held until commit, so that nobody reads a "
+            "value that may still be rolled back. That's strict two-phase locking. <bookmark mark='f'/> You also "
+            "choose what to lock: rows, pages or whole tables, and ranges too, so that a new row can't appear in "
             "the middle of someone's query."
         ) as vo:
             self.play(FadeIn(head))

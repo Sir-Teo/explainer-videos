@@ -24,6 +24,192 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Now at scale: two hundred thousand puts over a hundred thousand keys, a memtable of a thousand, size ratio ten.":
+        "现在放大规模：二十万次 put，落在十万个键上，内存表一千条，大小比为十。<bookmark mark='a'/>有三种代价。每写入一字节，磁盘要写多少字节？每次查找要读多少个段？每个有效键存了多少条目？<bookmark mark='b'/>分层合并每个条目写大约十二次，分级合并大约两次。但分级合并留下十九个段，没有过滤器时，查一个不存在的键要把它们全读一遍。<bookmark mark='c'/>每键十位的布隆过滤器让两者的这项代价都几乎降到零。<bookmark mark='d'/>B 树为了改一条一百字节的记录，要写整整一个四千字节的页。那是四十倍，只有当树的很大一部分放得进内存时才会少一些。<bookmark mark='e'/>没有哪种设计能在三项上同时取胜。阿塔纳苏利斯和同事们把这称为 RUM 猜想。调校一棵 LSM 树，就是在那个三角形里选一个点。",
+    # ------------------------------------------------------------------ the opening
+    "In practice, use ext4 or XFS, or ZFS or btrfs if you need checksums and snapshots. To replace a file safely: write a new one, fsync it, rename it over the old, and fsync the directory. If fsync ever fails, treat the data as lost. Leave flash some spare room, and keep TRIM on. Protect large disks with RAID 6 or mirrors, and scrub them. RAID is no backup: it faithfully copies your mistakes. And pick an LSM engine for write-heavy data, a B-tree for read-heavy.":
+        "实践中，用 ext4 或 XFS，需要校验和与快照就用 ZFS 或 btrfs。要安全地替换一个文件：写一个新文件，fsync 它，重命名盖过旧文件，再 fsync 目录。fsync 一旦失败，就当数据已经丢了。给闪存留些空余，开着 TRIM。用 RAID 6 或镜像保护大容量磁盘，并定期擦洗。RAID 不是备份：它会忠实地复制你的错误。写多的数据选 LSM 引擎，读多的选 B 树。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "You could walk every receipt to the filing cabinet as soon as you get it.":
+        "每拿到一张收据，你都可以马上走到文件柜前把它归档。<bookmark mark='a'/>一天四十趟。<bookmark mark='b'/>或者先扔进托盘。托盘满了，排一次序，一趟全部归档。<bookmark mark='c'/>这样少走很多路。可现在有人来要一张收据时，就有两个地方要找了。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody asks if you've posted their letter, and you say yes.":
+        "有人问你信寄了没有，你说寄了。<bookmark mark='a'/>它在门厅的桌上。或者在大衣口袋里。或者在街角的红色邮筒里，等着邮车。<bookmark mark='b'/>对某个人来说，每一种都算“寄了”。<bookmark mark='c'/>当程序说它已经保存了你的工作，它指的是哪一种？",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "You want to rearrange every spice jar, but you might be called away at any moment.":
+        "你想把每个调料瓶重新摆一遍，可随时都可能被叫走。<bookmark mark='a'/>于是你先写下每样东西要放到哪里，签上名。然后才动手。<bookmark mark='b'/>如果签名之前你就不见了，把纸条扔掉就行。什么都还没动。<bookmark mark='c'/>如果签名之后你不见了，谁都可以拿起纸条，把活干完。",
+    # ------------------------------------------------------------------ the opening
+    "At a small hotel, the clerk writes a new guest in the book, then marks the room as taken on a board.":
+        "在一家小旅馆，前台先把新客人写进登记簿，再到一块板上把房间标成已住。<bookmark mark='a'/>今晚，电话正好在中间响了。<bookmark mark='b'/>板上还写着十二号房空着，于是下一位客人也拿到了它的钥匙。<bookmark mark='c'/>只是有人被打断了而已。第二天早上，旅馆该怎样找出这样的房间？",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "You'll meet all of this again. Part 35's database keeps a write-ahead log, and indexes with B-plus trees and this part's LSM trees. Part 39 puts copies on other machines. Part 45 prices durability in the cloud. Part 46 builds streaming systems on one long sequential log. And Part 50 works out availability from failure rates like those in chapter 12.":
+        "这些你都会再遇到。第35部分的数据库保留一个预写日志，用 B+ 树和这一部分的 LSM 树建索引。第39部分把副本放到别的机器上。第45部分为云中的持久性标价。第46部分在一条长长的顺序日志上搭建流处理系统。第50部分则用第12章那样的故障率算出可用性。",
+    # ------------------------------------------------------------------ the opening
+    "Chapter 14 found that no LSM design wins on every cost. Could you at least spend the memory better?":
+        "第14章发现，没有一种 LSM 设计能在每项代价上都取胜。至少能不能把内存花得更值？<bookmark mark='a'/>通常的树在每一层都给每个键同样多位的布隆过滤器。于是每层误判得一样频繁，查一个不存在的键，在每一层都浪费这么多。<bookmark mark='b'/>2017年，达扬、阿塔纳苏利斯和伊德雷奥斯注意到各层大小相差悬殊。给小层多加几位几乎不花什么。所以给小层每键多一些位，给大层少一些，直到每层的误判率与它的大小成正比。<bookmark mark='c'/>总内存不变，浪费的读少了三倍半。<bookmark mark='d'/>他们的下一个设计 Dostoevsky 在一棵树里混用分层与分级。怎样选择一种设计，并随着工作变化而改变它，仍是开放问题。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Now our own machine. <bookmark mark='a'/> The disk appears as three registers that only the kernel can reach: a block number, a memory address, and a command. Store a one in the command, and the block is copied straight into memory. That's called direct memory access. <bookmark mark='b'/> The kernel gains a file system that reads PebbleFS, in two hundred and sixty instructions of Pebble assembly. It reads the superblock at boot, keeps four blocks in a cache, finds inodes, and follows their pointers, direct and indirect. <bookmark mark='c'/> There's a new system call, open, that walks a path from the root. And read now works on an open file, or on standard input when a shell has redirected it from a file. <bookmark mark='d'/> Run cat on slash novels slash emma, and two hundred thousand bytes come out exactly. It takes 201 block reads, in the order our Python file system says they should come.":
+        "现在轮到我们自己的机器。<bookmark mark='a'/>磁盘表现为只有内核能碰的三个寄存器：块号、内存地址和命令。往命令里存一个一，这个块就被直接复制进内存。这叫直接内存访问。<bookmark mark='b'/>内核多了一个读 PebbleFS 的文件系统，两百六十条 Pebble 汇编指令。它在启动时读超级块，在缓存里留四个块，找 inode，再沿着它们的直接和间接指针走。<bookmark mark='c'/>新增了一个系统调用 open，从根开始走一条路径。read 现在可以读打开的文件，也可以读被 shell 从文件重定向过来的标准输入。<bookmark mark='d'/>对 /novels/emma 运行 cat，二十万字节一字不差地出来。它用了 201 次块读，顺序与我们的 Python 文件系统预测的完全一样。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Now, how should a program replace a small file, such as your settings or a saved game? Our checker crashes each way of doing it, at every point, on ordered PebbleFS.":
+        "那么，程序该怎样替换一个小文件，比如你的设置或存档？我们的检查器在有序模式的 PebbleFS 上，把每种做法的每一个点都崩溃一遍。<bookmark mark='a'/>原地覆写，在两次块写之间崩溃，就留下一半旧一半新。只记元数据的日志保护不了原地写的数据。<bookmark mark='b'/>经典做法是写一个新文件，再把它重命名盖过旧文件，因为 rename 是原子的。块立即分配时，它能挺过来。但有了延迟分配，重命名可能在新文件的数据都还没有块之前就落了盘。这时崩溃，留下一个空文件。2009年 ext4 推出时恰恰发生了这种事，用户丢了自己的设置。<bookmark mark='c'/>安全的做法：写新文件，fsync 它，重命名，再 fsync 目录。每次崩溃留下的要么是旧文件，要么是新文件。",
+    # ------------------------------------------------------------------ the opening
+    "Now a real failure. Eight disks of sixteen terabytes, in RAID 5, and one dies. To rebuild it, all seven survivors must be read from end to end. At perhaps a hundred megabytes a second, that's about 44 hours.":
+        "现在来看一次真实故障。八块 16 TB 的盘组成 RAID 5，坏了一块。要重建它，得把七块幸存的盘从头读到尾。速度大约每秒一百兆字节，就是约 44 小时。<bookmark mark='a'/>这期间会出什么错？另一块盘可能坏掉。按规格书，概率是万分之三。按现场观察到的每年百分之三，约为千分之一。<bookmark mark='b'/>可重建要读九乘十的十四次方个比特。按规格，磁盘大约每十的十五次方个比特就有一个扇区读不出来，便宜的盘则是十的十四次方。按这样的比率，碰上不可读扇区的概率是百分之五十九，或者几乎必然。这些是最坏情况的上界，真实的盘通常好一些。但真正的危险是坏扇区，远甚于第二块盘。<bookmark mark='c'/>经典的平均数据丢失时间公式假设故障相互独立，给 RAID 5 算出几万年。<bookmark mark='d'/>所以才有 RAID 6、校验和，以及擦洗：定期读遍一切，趁着还有东西可以用来修复，把坏扇区找出来修好。",
+    # ------------------------------------------------------------------ the opening
+    "Disks do that trick with the exclusive or, bit by bit, instead of a sum. The extra block is called the parity block. It's Part 28's simplest error-correcting code.":
+        "磁盘也玩这一招，不过用的不是求和，而是逐位异或。多出来的那一块叫校验块。它就是第28部分最简单的纠错码。<bookmark mark='a'/>坏了任意一块盘，我们知道是哪一块。它的每个块就是幸存者的异或，校验块也算在内。<bookmark mark='b'/>但改一个块很贵。先读旧数据和旧校验，再写新数据和新校验。一个块要四次磁盘操作。这就是小写问题，也是数据库常常偏爱镜像的原因。<bookmark mark='c'/>RAID 6 再加一个校验块，是在256个元素的域上的加权和，第28部分的 Reed-Solomon 码用的就是这个域。两个方程，两个未知数：任意两块坏盘都能重建。我们的实现把六块盘中丢两块的全部十五种情形都精确重建了出来。",
+    # ------------------------------------------------------------------ the opening
+    "A third answer to crashes: never overwrite anything. Build the new bridge beside the old. NetApp's WAFL file system did this in 1994, and ZFS and btrfs later. The whole file system is a tree of blocks hanging from one root.":
+        "对付崩溃的第三种答案：什么都不覆写。在旧桥旁边造新桥。NetApp 的 WAFL 文件系统在1994年这么做，后来是 ZFS 和 btrfs。整个文件系统是一棵挂在一个根上的块树。<bookmark mark='a'/>要改一个数据块，就把新内容写进一个新块。它的父块现在得指向别处，于是父块也写一份新的，如此一直到一个新的根。<bookmark mark='b'/>在我们这棵三层的树里，这是四个块。其余的全部由新旧两棵树共享。<bookmark mark='c'/>最后一步是一次小小的写。固定位置上的超级根块切换到新的根。这就是换路牌。<bookmark mark='d'/>在这之前崩溃，旧树原封不动。之后崩溃，新树完整无缺。没有日志要重放，也没有什么要 fsck 做的。",
+    # ------------------------------------------------------------------ the opening
+    "So somebody has to clean up. The cleaner reads some segments, packs the live blocks together, writes them out, and the old segments are free again.":
+        "所以得有人打扫。清理器读进一些段，把其中有效的块挤到一起写出去，旧段就又空了。<bookmark mark='a'/>这要花多少？假设一个段有百分之八十还有效。清理器读整段，写回百分之八十，只换来百分之二十的空间给新数据。一般地说，有效比例为 u 时，新数据每一字节要花二除以一减 u 字节的磁盘流量。磁盘越满，代价就越会爆炸。<bookmark mark='b'/>我们仿照罗森布鲁姆的模拟，结果比这条线好，因为清理器可以挑最空的段。<bookmark mark='c'/>现在把百分之九十的写集中到十分之一的文件上。贪心清理器只多得一点点好处。<bookmark mark='d'/>罗森布鲁姆的成本收益策略要好得多，下一张图会说明原因。",
+    # ------------------------------------------------------------------ the opening
+    "In 1992 Rosenblum and Ousterhout asked whether a whole file system could be a logbook.":
+        "1992年，罗森布鲁姆和奥斯特豪特问：整个文件系统能不能就是一本航海日志？<bookmark mark='a'/>内存已经大到多数读都能由它满足，所以磁盘主要在写。而散落各处的小写，正是它做得最慢的事。<bookmark mark='b'/>那就把每个改动都攒起来，文件数据和 inode 一视同仁，一起写出去，成为长长的一段，用磁盘的全速。绝不原地写任何东西。<bookmark mark='c'/>可这样 inode 每变一次就换一个地方。所以一张记着每个 inode 在哪里的映射表也写进日志，而磁盘上一个固定的位置，也就是检查点，指出最新的映射表在哪里。崩溃之后，从那里开始往前读。<bookmark mark='d'/>麻烦在于：每次覆写都留下一个作废的旧副本，磁盘变得千疮百孔。",
+    # ------------------------------------------------------------------ the opening
+    "The first defence is order. Most of the damage comes from a pointer that reaches the disk before the thing it points to, like a guest in the book whose room was never marked.":
+        "第一道防线是顺序。大部分损害来自一个指针先于它所指的东西到达磁盘，就像客人进了登记簿，房间却没有标上。<bookmark mark='a'/>所以分配时，先写数据，再写位图，再写间接块，再写 inode，最后写目录项，中间各刷新一次。<bookmark mark='b'/>释放时反过来：先清除指针。<bookmark mark='c'/>检查器证实了这一点。小心排序之后，没有一次崩溃会造成损坏，也没有文件读出错误字节。最多泄漏一个块或一个 inode，fsck 可以慢慢回收。<bookmark mark='d'/>代价是等待：十三次刷新而不是五次。甘格和帕特的软更新保持同样的顺序却不必等待，办法是记住缓冲中的哪些块依赖哪些块。FreeBSD 已经用了几十年。",
+    # ------------------------------------------------------------------ the opening
+    "How much does it matter where the blocks are? We take one file of four megabytes, lay it out in three ways on our model disk, and read it.":
+        "块放在哪里，到底有多要紧？我们取一个四兆字节的文件，在模型磁盘上用三种方式摆放，再读一遍。<bookmark mark='a'/>单独写入时，它的块连成一排，读它要 41 毫秒。光是让这么多数据从磁头下经过，盘片就需要 28 毫秒。<bookmark mark='b'/>旁边另有一个文件同时增长时，两个文件轮流分块，所以每隔一个块就是邻居的。在模型里磁头等空隙转过去，代价不到两倍。<bookmark mark='c'/>在一块用旧的磁盘上，空闲块四散，每个块都要一次寻道。十七秒：慢了四百倍。即使没有机械臂的闪存也慢了两百倍，因为它要服务四千个小请求，而不是几个大请求。",
+    # ------------------------------------------------------------------ the opening
+    "The first Unix file system put a block wherever there was a gap. So after a while, a file's blocks lay all over the disk.":
+        "最早的 Unix 文件系统，哪里有空就把块放在哪里。所以用上一阵子，一个文件的块就散落得满盘都是。<bookmark mark='a'/>在伯克利测得，它只发挥出磁盘能力的百分之二左右。<bookmark mark='b'/>1984年，麦库西克和同事们造出了快速文件系统。它把磁盘分成一个个街区，叫做柱面组，每组都有自己的位图、inode 和数据，挨在一起。<bookmark mark='c'/>文件和它所在的目录放在同一个街区，这样列目录和读文件都不用跑远。<bookmark mark='d'/>很大的文件每隔一段就换到一个新组，以免挤占邻居。<bookmark mark='e'/>块也增大到四千字节。这些合在一起，让文件系统快了许多倍。",
+    # ------------------------------------------------------------------ the opening
+    "The answer is that trick with the crossed-out number. It's a piece of software inside every drive, called the flash translation layer.":
+        "答案就是划掉旧号码的那一招。它是每块闪存盘里的一段软件，叫做闪存转换层。<bookmark mark='a'/>计算机写 A、B、C、D 四页，它们按顺序进入下一个空闲页。<bookmark mark='b'/>现在它改写 B。盘不碰旧页。它把新的 B 写进下一个空闲页，把旧的标成作废，再更新那张“什么在哪里”的映射表。A 也一样。<bookmark mark='c'/>空闲页用完时，垃圾回收器挑一个块，把其中仍然有效的页复制到一个新块，再把它擦除。<bookmark mark='d'/>这些复制没有人要求过。计算机每写一页，闪存要写几页？这个比值叫做写放大，它既耗速度，又耗寿命。",
+    # ------------------------------------------------------------------ the opening
+    "A drive has three more jobs.":
+        "一块闪存盘还有三件事要做。<bookmark mark='a'/>第一，把磨损分摊开。把百分之九十的写入集中到十分之一的数据上，写放大几乎不变。但最忙的块被擦除的次数接近平均的三倍，会最先报废。所以盘把很少变化的数据搬到磨损多的块上，让它们歇一歇。这叫磨损均衡。<bookmark mark='b'/>第二，盘不知道你删除了哪些文件，所以老老实实地一直复制它们。TRIM 就是告诉它的那条命令。修剪掉五分之一的空间，写放大从七点五降到大约二。<bookmark mark='c'/>第三，一块盘是几十个能同时工作的芯片。NVMe 给了它成千上万个队列，每个核心一个，于是核心与芯片之间不再隔着锁。",
+    # ------------------------------------------------------------------ the opening
+    "Ten light switches can be set in one thousand and twenty-four ways. You could try them all before lunch.":
+        "十个电灯开关，有一千零二十四种组合。午饭前你就能全试一遍。<bookmark mark='a'/>二十个开关就有一百万种。每次试一秒，不睡觉也要十二天。<bookmark mark='b'/>五十个，需要的时间比人类在地球上存在的时间还长。<bookmark mark='c'/>所以把什么都试一遍，很快就行不通了。要确信一样东西可靠，你需要另一种论证。",
+    # ------------------------------------------------------------------ the opening
+    "To hear the ninth song on a cassette, you wind past the other eight.":
+        "要听磁带上的第九首歌，你得先绕过前面八首。<bookmark mark='a'/>换成唱片，把唱针抬起来，想放哪儿就放哪儿。<bookmark mark='b'/>到现在为止，我们的小计算机只有磁带：那些小说从第一个字到最后一个字，只从眼前走一遍。<bookmark mark='c'/>今天，它得到了一样可以跳来跳去的东西。接下来，它得学会按名字找东西。",
+    # ------------------------------------------------------------------ the opening
+    "You could walk every receipt to the filing cabinet the moment you get it.":
+        "每拿到一张收据，你都可以马上走到文件柜前把它归档。<bookmark mark='a'/>拉开抽屉，找到对的文件夹，放进去，再走回来。一天四十趟。<bookmark mark='b'/>或者先扔进托盘。托盘满了，排一次序，一趟全部归档。<bookmark mark='c'/>第二种办法少走很多路。可现在有人来要一张收据时，就有两个地方要找了。",
+    # ------------------------------------------------------------------ the opening
+    "\"Did you post my letter?\" \"Yes.\"":
+        "“我的信你寄了吗？”“寄了。”<bookmark mark='a'/>它在门厅的桌上。或者在大衣口袋里。或者在街角的红色邮筒里，等着邮车。<bookmark mark='b'/>对某个人来说，每一种都算“寄了”。<bookmark mark='c'/>可要是大衣被送去干洗，只有其中一种能幸免。当程序说它已经保存了你的工作，它指的是哪一种？",
+    # ------------------------------------------------------------------ the opening
+    "A theatre fits forty new light bulbs on the same day, all out of the same box.":
+        "一家剧院在同一天装上四十只新灯泡，全来自同一个箱子。<bookmark mark='a'/>包装上说能用好多年。很长一段时间里，也确实什么事都没有。<bookmark mark='b'/>然后有一只灭了。舞台工人换上新的，同一个星期里又灭了两只。<bookmark mark='c'/>当然会这样。同一箱，同样的年龄，同样的热。谁要是指望它们一次只坏一只，现在就站在黑暗里了。",
+    # ------------------------------------------------------------------ the opening
+    "Three friends each remember one number: four, seven and two.":
+        "三个朋友各记住一个数：四、七和二。<bookmark mark='a'/>第四个朋友只记住总和，十三。<bookmark mark='b'/>有一个人病了，正是记着七的那位。<bookmark mark='c'/>这个数丢了吗？没有。十三减四，再减二。只多一个朋友，就保护了三个人，不管缺的是谁。这是一种非常便宜的保险。",
+    # ------------------------------------------------------------------ the opening
+    "A town needs to replace its only bridge.":
+        "一座小镇要更换唯一的一座桥。<bookmark mark='a'/>可以封桥，拆掉，然后祈祷中途别出岔子。<bookmark mark='b'/>也可以在旧桥旁边造新桥，车照样走。<bookmark mark='c'/>然后在某个夜里，把路牌一换。在那一分钟之前，人人走的都是一座完整的桥。在那之后，人人走的也是一座完整的桥。没有中间状态。",
+    # ------------------------------------------------------------------ the opening
+    "A ship's logbook is never rubbed out.":
+        "航海日志从来不擦改。<bookmark mark='a'/>船长不会翻回星期一那一页去更正船的位置。她把新位置写在下一行。<bookmark mark='b'/>这很快，因为笔总是停在该写的地方。<bookmark mark='c'/>可要知道船现在在哪儿，你得找到最新的那一条。而且簿子里大部分内容都过时了。磁盘能这样用吗？",
+    # ------------------------------------------------------------------ the opening
+    "You want to rearrange every spice jar in the kitchen, and you might be called away at any moment.":
+        "你想把厨房里每个调料瓶重新摆一遍，可随时都可能被叫走。<bookmark mark='a'/>于是你先写下每样东西要放到哪里，在最下面签上名。然后才开始搬瓶子。<bookmark mark='b'/>如果签名之前你就不见了，把纸条扔掉就行。什么都还没动。<bookmark mark='c'/>如果签名之后你不见了，谁都可以拿起纸条，把活干完。这个签名做的事可真巧妙。",
+    # ------------------------------------------------------------------ the opening
+    "At a small hotel, the clerk writes a new guest in the book, and then marks the room as taken on a board. Two steps.":
+        "在一家小旅馆，前台先把新客人写进登记簿，再到一块板上把房间标成已住。两步。<bookmark mark='a'/>今晚，电话正好在中间响了。<bookmark mark='b'/>客人已经拿着钥匙上楼。可板上写着十二号房空着，于是下一位客人也拿到了它的钥匙。<bookmark mark='c'/>没有人犯错。只是有人被打断了。第二天早上，旅馆该怎样找出这样的房间？",
+    # ------------------------------------------------------------------ the opening
+    "A good supermarket puts the pasta next to the sauce.":
+        "好的超市会把意大利面放在酱料旁边。<bookmark mark='a'/>要是酱料挨着鞋油，奶酪在最远的角落，你照样能买齐晚饭。只是要多走很多路。<bookmark mark='b'/>这件事不是定一次就完了。新货来了，哪里有空就塞在哪里。<bookmark mark='c'/>两年以后，一顿晚饭散落在整个店里。磁盘也正是这样变老的。",
+    # ------------------------------------------------------------------ the opening
+    "Moving day. Three hundred brown boxes, all alike, and somewhere in there is the kettle.":
+        "搬家这天。三百个棕色纸箱，长得一模一样，水壶就在其中某一个里。<bookmark mark='a'/>给纸箱编上号，再列一张什么在哪儿的清单。<bookmark mark='b'/>可清单也得一起搬，也要放进某个箱子。哪一个呢？<bookmark mark='c'/>这得所有人事先说好。比如，零号箱。我们马上要给一块磁盘装箱，就从这里开始。",
+    # ------------------------------------------------------------------ the opening
+    "You can save one person in your phone twice, as Mum and as Helen.":
+        "你可以在手机里把同一个人存两次，一次叫妈妈，一次叫海伦。<bookmark mark='a'/>两个名字，一个号码。<bookmark mark='b'/>删掉“妈妈”，并没有谁消失。“海伦”照样能打通。<bookmark mark='c'/>把“海伦”也删掉，你的手机就再也找不到她了。名字从来就不是那个人。文件和它们的名字也是这样。",
+    # ------------------------------------------------------------------ the opening
+    "Suppose the only way to rub anything off a whiteboard were to wipe the whole board.":
+        "假设擦白板的唯一办法，就是把整块板全擦掉。<bookmark mark='a'/>要改一个写错的电话号码，你得先把别的内容全抄到别处。<bookmark mark='b'/>你很快就会学到一招。把旧号码划掉，在空角落写上新的，继续用。<bookmark mark='c'/>直到再也没有空角落。你手机里的存储就是在这条规矩下工作的。",
+    # ------------------------------------------------------------------ the opening
+    "A courier has a hundred parcels to deliver.":
+        "一位快递员有一百个包裹要送。<bookmark mark='a'/>如果都在同一条街上，走一个上午就行：停下，放下，下一家。<bookmark mark='b'/>如果分布在全城一百个地址，还是那一百个包裹，却要送好几天。<bookmark mark='c'/>这些时间几乎都没花在递包裹上，而是花在路上。旋转的磁盘也是这样算账的。",
+    # ------------------------------------------------------------------ the opening
+    "You leave for the shop with six things to buy, all in your head.":
+        "你出门去买六样东西，全记在脑子里。<bookmark mark='a'/>在大门口，邻居拉着你聊了几句。等你再往前走，六样里已经忘了两样。<bookmark mark='b'/>所以下一次你写了张清单。写字比记在脑子里慢，还得先找到笔。<bookmark mark='c'/>可到了明天，纸上还记得。计算机也得做同样的取舍。",
     # ------------------------------------------------------------------ Hook
     "You add a line to a file, and the power fails.":
         "你往文件里加了一行，然后断电了。<bookmark mark='a'/>磁盘上现在是什么？要追加一个块，文件系统必须改动三个块：一个位图，把某个空闲块标成已用；"
@@ -337,7 +523,7 @@ ZH = {
         "<bookmark mark='c'/>总内存不变，浪费的读少了三倍半。<bookmark mark='d'/>他们的下一个设计 Dostoevsky 在一棵树里混用分层与分级；随着负载漂移，"
         "如何选择并改变这样的设计，仍是开放问题。",
     "Our checker tried every crash, and that does not scale.":
-        "我们的检查器尝试了每一种崩溃，这样做无法扩展。<bookmark mark='a'/>两次刷新之间有 k 次写，磁盘就可能处于二的 k 次方种状态：三次写九种，十次写一千多种。"
+        "我们的检查器尝试了每一种崩溃，这样做无法扩展。<bookmark mark='a'/>两次刷新之间有 k 次写，磁盘就可能处于二的 k 次方种状态：三次写八种，十次写一千多种。"
         "穷举检查适用于小操作，不适用于整个程序。<bookmark mark='b'/>所以研究者转而证明。2015 年的 FSCQ 是一个在 Coq 证明助手中被证明正确的文件系统，用的是"
         "一种关于崩溃的逻辑：无论在哪一点崩溃，恢复都会到达其规约所允许的状态。<bookmark mark='c'/>Yggdrasil 把这类证明交给 SMT 求解器，做到了一键完成。"
         "<bookmark mark='d'/>CrashMonkey 走了另一条路，在短的操作序列上系统地测试 Linux 文件系统，在广泛使用的文件系统中发现了新的缺陷。<bookmark mark='e'/>"

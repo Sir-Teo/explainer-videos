@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (FILEC, HEAD, KERN, NO, PART, YES, blk, code, grid_table, load, mono, num)
 
@@ -7,9 +10,25 @@ from videos.cs.cs34.common import (FILEC, HEAD, KERN, NO, PART, YES, blk, code, 
 class PebbleDisk(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.device()
         self.novels()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "To hear the ninth song on a cassette, you wind past the other eight. <bookmark mark='a'/> On a "
+            "record, you lift the needle and put it down where you like. <bookmark mark='b'/> Until now, our "
+            "little computer has had only a tape. <bookmark mark='c'/> Today it gets something it can jump around "
+            "in. Then it has to learn to find things by name."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("cassette"), r"wind past eight songs"),
+                B.Panel(picture("vinyl"), r"put the needle where you like"),
+                B.Panel(B.row(B.pic('cassette', 2.6), B.arrow(), D.book(2.4), buff=0.8), r"so far: only a tape"),
+                B.Panel(picture("magnifier > folder"), r"now: find it by name"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"PebbleOS gets a disk", r"Can our machine read the novels from its own file system?", part=PART, said="Chapter fifteen. PebbleOS gets a disk.")
@@ -43,16 +62,17 @@ class PebbleDisk(WatchScene):
                   rf"{d['reads']} block reads, \ in the order the Python model predicts", font_size=19, color=YES),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Now our own machine. PebbleOS gets a disk. <bookmark mark='a'/> The device is three registers on the I/O "
-            "page that only the kernel can reach: a block number, a memory address, and a command. Store a one in "
-            "the command, and the block is copied straight into memory: direct memory access. <bookmark mark='b'/> "
-            "The kernel gains a file system that reads PebbleFS, two hundred and sixty instructions of Pebble "
-            "assembly: read the superblock at boot, a buffer cache of four blocks, find an inode, and bmap, which "
-            "follows the direct, indirect and double-indirect pointers. <bookmark mark='c'/> There is a new system "
-            "call, open, that walks a path from the root, and read now works on an open file, or on standard input "
-            "when a shell has redirected it from a file. <bookmark mark='d'/> Run cat on slash novels slash emma, and "
-            "two hundred thousand bytes come out exactly, from 201 block reads, in the order the Python file system "
-            "says they should come."
+            
+            "Now our own machine. <bookmark mark='a'/> The disk appears as three registers that only the kernel "
+            "can reach: a block number, a memory address, and a command. Store a one in the command, and the "
+            "block is copied straight into memory. That's called direct memory access. <bookmark mark='b'/> The "
+            "kernel gains a file system that reads PebbleFS, in two hundred and sixty instructions of Pebble "
+            "assembly. It reads the superblock at boot, keeps four blocks in a cache, finds inodes, and follows "
+            "their pointers, direct and indirect. <bookmark mark='c'/> There's a new system call, open, that "
+            "walks a path from the root. And read now works on an open file, or on standard input when a shell "
+            "has redirected it from a file. <bookmark mark='d'/> Run cat on slash novels slash emma, and two "
+            "hundred thousand bytes come out exactly. It takes 201 block reads, in the order our Python file "
+            "system says they should come."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -135,15 +155,16 @@ class PebbleDisk(WatchScene):
                   font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.3)
         with self.voiceover(
+            
             "So the ledger gets row twelve. <bookmark mark='a'/> The tokenizer now reads the novels from the file "
-            "system instead of the tape, and pipes words to the job, as in Part 31. We fit the instruction counts "
-            "on thirty-two passages read through PebbleOS, check the fit on held-out ones, and project the corpus: "
-            "2.65 billion instructions, priced exactly as row eleven. <bookmark mark='b'/> Reading through a real "
-            "file system costs the kernel no more than the tape did, about twenty-two instructions a byte, because "
-            "the work is the same byte-by-byte copy. <bookmark mark='c'/> What is new is the disk: half a second for "
-            "the model disk to deliver twenty-five megabytes. Two point six six seconds in all. On flash the disk "
-            "time all but vanishes; on an aged disk it would be a hundred seconds, nearly fifty times the computation. Where "
-            "the blocks are matters more than the code that reads them."
+            "system, where it used to read a tape. As in Part 31, we count instructions on sample passages, "
+            "thirty-two of them, check the fit on others, and project to the whole corpus. That gives 2.65 "
+            "billion instructions, priced exactly as row eleven. <bookmark mark='b'/> A real file system costs "
+            "the kernel no more than the tape did, about twenty-two instructions a byte, because the work is the "
+            "same byte-by-byte copy. <bookmark mark='c'/> What's new is the disk: half a second for the model "
+            "disk to deliver twenty-five megabytes. Two point six six seconds in all. On flash the disk time all "
+            "but vanishes. On an aged disk it would be a hundred seconds, nearly fifty times the computation. "
+            "Where the blocks are matters more than the code that reads them."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.axis), FadeIn(tab.rows[:-1]))
             vo.wait_until("a")

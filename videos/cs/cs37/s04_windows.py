@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (ACKC, DATA, HEAD, KERN, LAM, NO, PART, SEG, WIN, YES, axes, grid_table, load,
                                    trace)
@@ -34,9 +38,25 @@ def window_frame(st, base, w, color=WIN):
 class Windows(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sliding()
         self.gbn_sr()
         self.sequence_space()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're building a house, and the brickyard is two hours away. <bookmark mark='a'/> One lorry goes to "
+            "and fro. Most of the day, nobody is laying bricks. <bookmark mark='b'/> So you put ten on the road "
+            "at once, and the bricks never stop. <bookmark mark='c'/> Then the third lorry breaks down. Do you "
+            "send for one load again, or for all the loads behind it too?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house_frame + truck"), r"bricks, two hours away"),
+                B.Panel(picture("truck + clock"), r"one lorry: mostly waiting"),
+                B.Panel(picture("truck*6 > house_frame"), r"many on the road at once"),
+                B.Panel(B.row(D.truck(2.2), D.truck(2.2), pix.cross(1.0), D.truck(2.2), buff=0.5), r"one breaks down: send what again?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Sliding windows", r"How many packets may be unacknowledged at once?", lit=(1974, 1981), extra=((1974, r"Cerf and Kahn: \ windows"),
@@ -142,17 +162,18 @@ class Windows(WatchScene):
         for k, e in enumerate(w["edge"], start=1):
             tab.cells[k][3].set_color(YES if e["correct"] == e["trials"] else NO)
         with self.voiceover(
-            "With a window, how many sequence numbers are enough? With numbers taken modulo S, Go-Back-N is correct "
-            "exactly when the window is at most S minus one, and Selective Repeat exactly when it is at most half "
-            "of S. <bookmark mark='a'/> Here is why half. Suppose the receiver has just accepted packets zero to W "
-            "minus one, and moved its window on to W through two W minus one, but every one of its ACKs was lost. "
-            "<bookmark mark='b'/> The sender, hearing nothing, resends packet zero. If two W is more than S, the "
-            "number zero is the same as S, which is inside the receiver's new window, and the receiver accepts an "
-            "old packet as new data. <bookmark mark='c'/> If two W is at most S, what the sender might send and what "
-            "the receiver might expect never share a number, so nothing is misclassified. Go-Back-N's receiver "
-            "expects only one packet, which gives W plus one at most S. <bookmark mark='d'/> We tested the edges "
-            "with three-bit numbers, S equal to eight, ten runs each. Go-Back-N with seven: always correct; with "
-            "eight: never. Selective Repeat with four: always; with five: never. The bound is exact."
+            
+            "With a window, how many sequence numbers are enough? Say they count up to S and start again. "
+            "Go-Back-N is correct exactly when the window is at most S minus one. Selective Repeat needs it to be "
+            "at most half of S. <bookmark mark='a'/> Why half? Suppose the receiver has just accepted a full "
+            "window of W packets and moved on to the next W, but every one of its ACKs was lost. <bookmark "
+            "mark='b'/> The sender hears nothing, and resends packet zero. If two W is more than S, the numbers "
+            "have already come round to zero inside the receiver's new window. So it takes an old packet for new "
+            "data. <bookmark mark='c'/> If two W is at most S, the old numbers and the new ones never overlap, "
+            "and nothing is mistaken. Go-Back-N's receiver expects only one packet, which gives W plus one at "
+            "most S. <bookmark mark='d'/> We tested the edges with eight numbers, ten runs each. Go-Back-N with a "
+            "window of seven: always correct. With eight: never. Selective Repeat with four: always. With five: "
+            "never. The bound is exact."
         ) as vo:
             self.play(FadeIn(head), FadeIn(thm))
             vo.wait_until("a")

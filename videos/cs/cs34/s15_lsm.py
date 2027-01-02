@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (FILEC, HEAD, JRN, LAM, NO, PART, YES, blk, grid_table, load)
 
@@ -25,9 +27,25 @@ def levels_fig(shape, unit=0.055, h=0.42, gap=0.12, color=FILEC, width=5.5):
 class Lsm(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.compaction()
         self.amplification()
+
+    def way_in(self):
+        with self.voiceover(
+            "You could walk every receipt to the filing cabinet as soon as you get it. <bookmark mark='a'/> Forty "
+            "times a day. <bookmark mark='b'/> Or drop them in a tray. When the tray is full, sort it once, and "
+            "file the lot in a single trip. <bookmark mark='c'/> That's far less walking. But now, when someone "
+            "asks for a receipt, there are two places to look."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("invoice > folder"), r"file it straight away"),
+                B.Panel(picture("invoice*9 > hourglass"), r"forty trips a day"),
+                B.Panel(picture("invoice*6 > folder"), r"a trayful in one trip"),
+                B.Panel(picture("magnifier > folder + invoice"), r"two places to look"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"LSM trees", r"How do you index data that arrives faster than a disk can seek?", lit=(1996, 2006), extra=((1996, r"O'Neil et al.: \ the LSM tree"), (2006, r"Bigtable")), part=PART, said="Chapter fourteen. LSM trees.")
@@ -157,16 +175,17 @@ class Lsm(WatchScene):
                   r"cannot all be minimal", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.16).next_to(btl, DOWN, buff=0.6)
         with self.voiceover(
-            "Now at scale: two hundred thousand puts over a hundred thousand keys, a memtable of a thousand, size ratio "
-            "ten. <bookmark mark='a'/> Three costs. Write amplification: bytes written to disk per byte put. Read "
-            "amplification: runs read per lookup. Space amplification: entries stored per live key. <bookmark "
-            "mark='b'/> Leveled writes each entry about twelve times; tiered about twice. But tiered leaves nineteen "
-            "runs, and without filters a lookup for a missing key reads all of them. <bookmark mark='c'/> Ten bits of "
-            "Bloom filter per key bring that down to almost nothing for both. <bookmark mark='d'/> And a B-tree, for "
-            "comparison, writes a whole four-kilobyte page to change a hundred-byte record: forty times "
-            "amplification, falling only when much of the tree fits in memory. <bookmark mark='e'/> No design wins "
-            "on all three costs. Athanassoulis and colleagues called this the RUM conjecture, and tuning an LSM tree "
-            "is choosing a point in that triangle."
+            
+            "Now at scale: two hundred thousand puts over a hundred thousand keys, a memtable of a thousand, size "
+            "ratio ten. <bookmark mark='a'/> There are three costs. How many bytes go to disk for each byte put? "
+            "How many runs must a lookup read? And how many entries are stored for each live key? <bookmark "
+            "mark='b'/> Leveled writes each entry about twelve times, tiered about twice. But tiered leaves "
+            "nineteen runs, and without filters a lookup for a missing key reads them all. <bookmark mark='c'/> "
+            "Ten bits of Bloom filter per key bring that down to almost nothing for both. <bookmark mark='d'/> A "
+            "B-tree writes a whole four-kilobyte page to change a hundred-byte record. That's forty times, less "
+            "only when much of the tree fits in memory. <bookmark mark='e'/> No design wins on all three. "
+            "Athanassoulis and colleagues called this the RUM conjecture. Tuning an LSM tree means choosing a "
+            "point in that triangle."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

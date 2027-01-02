@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (DATA, FILEC, HEAD, LAM, META, PART, YES, code, load)
 
@@ -13,9 +16,25 @@ def node(text, color, w=1.9, h=0.5, font=18):
 class Files(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tree()
         self.api()
         self.links()
+
+    def way_in(self):
+        with self.voiceover(
+            "You can save one person in your phone twice, as Mum and as Helen. <bookmark mark='a'/> Two names, "
+            "one number. <bookmark mark='b'/> Delete Mum, and nobody has disappeared. Helen still works. "
+            "<bookmark mark='c'/> Delete Helen as well, and you can't reach her any more. Files and their names "
+            "turn out to work like that."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > p1"), r"one person"),
+                B.Panel(B.row(pix.box('Mum', '#FFD166', 60), B.arrow(), B.people(1, h=2.2), pix.box('Helen', '#5AC8FA', 60), buff=0.6), r"two names, one number"),
+                B.Panel(B.row(pix.box('Helen', '#5AC8FA', 70), B.arrow(), B.people(1, h=2.2), buff=0.7), r"one name gone, still there"),
+                B.Panel(picture("phone > ?"), r"no names left"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Files and directories", r"What is a file, to the operating system?", lit=(1965, 1974), extra=((1965, r"Multics: \ a tree of directories"),

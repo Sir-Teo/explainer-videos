@@ -25,6 +25,136 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Here's the classic example. A hospital needs at least one doctor on call. Alice and Bob are both on call, and both feel ill.":
+        "这是经典的例子。一家医院要求至少有一位医生值班。爱丽丝和鲍勃都在值班，也都觉得不舒服。<bookmark mark='a'/>两人各运行同样的事务：数一数值班的医生，如果有两位，就把自己撤下来。<bookmark mark='b'/>在快照隔离下，两者从同一个快照开始，都数到二。爱丽丝把自己撤下来，鲍勃也把自己撤下来。<bookmark mark='c'/>我们在自己的数据库里，用每个隔离级别各跑了一遍。在读已提交和快照隔离下，两者都提交了，没有人值班。<bookmark mark='d'/>他们写的是不同的行，所以先提交者胜的规则从未触发。可要是一先一后，第二个就会数到一，留下来。这叫写偏斜。在可串行化级别，用两阶段锁，其中一个被中止，规则得以保持。",
+    # ------------------------------------------------------------------ the opening
+    "In practice, start with PostgreSQL. Use SQLite inside a program, and DuckDB for analysis on one machine. When a query is slow, run EXPLAIN ANALYZE and compare the estimated rows with the actual ones: a large gap means stale statistics, or correlated columns. Index the columns your queries filter, join and sort on, but every index slows every write. Know your isolation level. It's usually read committed. When a rule spans several rows, like the doctors on call, use serializable, and retry on aborts. And normalize first.":
+        "在实践中，从 PostgreSQL 开始。在程序内部用 SQLite，在单机上做分析用 DuckDB。查询慢时，运行 EXPLAIN ANALYZE，比较估计的行数和实际的行数：差距大，说明统计信息过时了，或者列之间有相关性。为查询用来过滤、连接和排序的列建索引，但每个索引都会拖慢每一次写。了解你的隔离级别，通常是读已提交。当一条规则跨越多行时，比如值班的医生，就用可串行化，并在中止时重试。还有，先规范化。",
+    # ------------------------------------------------------------------ the opening
+    "There are four classic ways to join. Three of them are the socks.":
+        "经典的连接方法有四种。其中三种就是配袜子。<bookmark mark='a'/>块嵌套循环翻遍整堆。它什么都不需要：不要索引，也不要顺序。<bookmark mark='b'/>索引嵌套循环：对 R 的每一行，到 S 上的索引里查它的键。每次查找花一两页，所以当 R 很小时它最好。<bookmark mark='c'/>排序归并：用第16部分的外部归并排序把两张表都按连接键排好，再一起走一遍。代价是排序的那几趟，但输出是有序的，后面的步骤可能正需要。<bookmark mark='d'/>哈希连接就是分小堆。把两张表都哈希进磁盘上的桶，使匹配的行落在相应的桶里，再在内存里逐对连接。它来自东京的 Grace 数据库机器。每一页被读一次、写一次、再读一次：三倍的 M 加 N，只要每个桶都放得进内存。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Long school photographs used to be taken by a camera that turned slowly from left to right.":
+        "从前拍全校长条合影，用的是一台从左慢慢转到右的相机。<bookmark mark='a'/>于是就有人站在最左边，等镜头转过去，再从后面跑到最右边。<bookmark mark='b'/>一个学生，在同一张照片里出现了两次。<bookmark mark='c'/>相机看的时候，世界动了。数据库应该让你看到多少这样的事？",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "A big airport has hundreds of gates, and you find yours without asking.":
+        "一座大机场有几百个登机口，你不用问人就能找到自己的。<bookmark mark='a'/>第一块牌子告诉你哪座航站楼。第二块告诉你哪条走廊。第三块告诉你哪扇门。<bookmark mark='b'/>每块牌子都排除掉几乎所有别的地方。<bookmark mark='c'/>要是每块牌子有一百个选项，三块就够找一百万扇门。十亿行数据，能不能也立这样的牌子？",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "You'll meet all of this again. Part 39 stretches transactions across machines. Part 43 builds services on top of a database. Part 46 turns the write-ahead log into a stream that other systems follow, and builds warehouses on column stores. Part 47 scales the inverted index to the web. And Part 48 puts shards, replicas and caches in front of a database.":
+        "这些你都会再遇到。第39部分把事务扩展到多台机器上。第43部分在数据库之上构建服务。第46部分把预写日志变成一条供其他系统跟随的流，并在列存储上建数据仓库。第47部分把倒排索引扩展到整个网络。第48部分则在数据库前面放上分片、副本和缓存。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Storing columns apart has a second payoff: they squash down.":
+        "把列分开存，还有第二个好处：它们能压得很小。<bookmark mark='a'/>有一列写着每个词来自哪本书。行是按书的顺序排的，所以它只是三十段长长的连续值。每段只存一次，四百六十万个值、三十七兆字节，就变成了四百八十字节。<bookmark mark='b'/>词这一列有五万八千个不同值，所以每个都可以换成指向字典的十六位编码。二十四兆字节变成不到十兆。<bookmark mark='c'/>一列装的是同一种类型的值，常常有序，常常重复，所以它的熵远低于一行混杂的字段。<bookmark mark='d'/>更好的是，你可以直接在压缩形式上计算：一段的和就是它的值乘以它的长度。<bookmark mark='e'/>迈克尔·斯通布雷克的 C-Store 在2005年展示了这一切。如今几乎每个分析系统都按列存储：Parquet 文件、BigQuery、Snowflake、ClickHouse，还有 DuckDB，它像 sqlite 一样在程序内部运行。",
+    # ------------------------------------------------------------------ the opening
+    "Recovery makes three passes.":
+        "恢复分三趟。<bookmark mark='a'/>分析趟正向读日志，推断出内存里原来有什么。哪些事务还在运行？这里只有 T1，即失败者。哪些页可能还没到磁盘？这告诉重做从哪里开始。<bookmark mark='b'/>重做趟再次正向读，重演历史。它施加每一个记录下的更新，连失败者的也算，除非页自己的序号表明修改已经在那里了。四个更新被重做，五个被跳过。现在各页恰好回到崩溃那一刻的样子。<bookmark mark='c'/>然后撤销趟反向走过失败者的记录，11，然后 5，然后 1，恢复修改前的值。<bookmark mark='d'/>每次撤销也记进日志，写成一条补偿记录，说明从哪里继续。如果机器在恢复中崩溃，下一次恢复会重做这些记录，而绝不会把同一个修改撤销两次。<bookmark mark='e'/>结果恰好是已提交的状态。",
+    # ------------------------------------------------------------------ the opening
+    "Part 34 made a file system survive crashes with a journal. A database needs more, and the standard answer is ARIES, published in 1992 by C. Mohan and colleagues at IBM.":
+        "第34部分用日志让文件系统挺过崩溃。数据库要求更高，标准答案是 ARIES，由 IBM 的 C. 莫汉和同事在1992年发表。<bookmark mark='a'/>页在内存里被修改，什么时候方便就什么时候写回。就连未提交事务改过的页也可以写盘。这叫窃取。所以崩溃之后，磁盘上可能有必须撤销的修改。<bookmark mark='b'/>而且提交不等数据页写盘。这叫不强制。所以磁盘上可能缺少已提交的修改，必须重做。<bookmark mark='c'/>两者之所以安全，靠的是记分员的规矩，预写日志：每个修改都先写进日志，一个页只有在它的日志记录写盘之后才能写盘。事务的提交记录写到磁盘上，它就提交了。<bookmark mark='d'/>每条日志记录有一个序号、所属事务、页、修改前后的值，以及指向该事务上一条记录的指针。每个页则记得最后一次修改的序号。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "SQL lets each transaction choose how much it's willing to see move.":
+        "SQL 让每个事务选择：愿意看到多少东西在动。<bookmark mark='a'/>我们的数据库有六个级别。我们把五种经典异常各写成一个小程序，在每个级别下运行，记下它是否发生。<bookmark mark='b'/>脏读看到了一个后来被回滚的写。不可重复读两次读同一项，得到两个值。丢失更新我们见过了。幻读是在两次计数之间冒出来的一行。写偏斜就是那两位医生。<bookmark mark='c'/>读未提交什么都允许。读已提交是 PostgreSQL、Oracle 和 SQL Server 的默认级别，只阻止脏读。可重复读给读过的东西加锁，阻止了幻读以外的一切。快照隔离阻止了幻读，却没阻止写偏斜。最后这两个在不同的地方失败，所以谁也不比谁强。<bookmark mark='d'/>只有可串行化的级别，无论靠锁还是靠 SSI，才阻止了全部五种。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "When are two transactions, mixed together, still correct? We need the order in which their steps happen. That's called a schedule.":
+        "两个事务混在一起执行，什么时候还算正确？我们需要知道各步发生的顺序。这叫做调度。<bookmark mark='a'/>这里是两笔存款。每个都读 x，加上一点，再写回去。两者都读到旧余额，两者都写。第二次覆盖了第一次，一笔存款丢了。又是那份宾客名单。<bookmark mark='b'/>如果两步来自不同的事务、涉及同一项、且至少有一步是写，它们就冲突。这时顺序就要紧了。从先发生的那个画一条箭头。<bookmark mark='c'/>这里 T1 在 T2 写 x 之前读了 x，T2 又在 T1 写 x 之前读了 x。箭头双向：一个环。没有哪种一先一后的顺序会得到这个结果。<bookmark mark='d'/>这是另一种混合，涉及 x 和 y。每个冲突都是 T1 在先，所以它等同于先运行 T1，再运行 T2。<bookmark mark='e'/>埃斯瓦兰、格雷、洛里和特雷格在1976年证明：一个调度是冲突可串行化的，当且仅当它的图没有环。",
+    # ------------------------------------------------------------------ the opening
+    "Finding the key is only half of the work. Then you have to fetch the rows.":
+        "找到键只是一半的工作。然后还得把行取出来。<bookmark mark='a'/>取从 whale 到 whales 的所有词：任务的四百六十万行中的一千七百行。<bookmark mark='b'/>表是按书的顺序存放的，所以这些行散落在966个不同的页上，每两行就超过一页。<bookmark mark='c'/>如果表按词排序，用数据库的话说就是聚簇，同样的行会挤在十八页上。少了五十倍。<bookmark mark='d'/>但一张表只能有一种顺序，所以只能在一个键上聚簇。优化器在权衡索引时会把这一点算进去。<bookmark mark='e'/>别的活需要别的索引：哈希索引只管等值，位图索引用于分析，第34部分的 LSM 树用于大量写入，倒排索引用于文本。<bookmark mark='f'/>而如果索引里已经有查询所需的全部列，就根本不用读表。",
+    # ------------------------------------------------------------------ the opening
+    "Nearly every database builds its signs as a B-tree, invented by Rudolf Bayer and Edward McCreight in 1972. This is the variant called the B-plus tree. We insert twelve words from Moby Dick into a tiny one, where each node holds at most three keys.":
+        "几乎每个数据库都用 B 树来立这些牌子，它由鲁道夫·拜尔和爱德华·麦克雷特在1972年发明。这里是叫做 B+ 树的变体。我们把《白鲸》里的十二个词插入一棵很小的树，每个节点最多放三个键。<bookmark mark='a'/>头三个按顺序进同一个叶子。<bookmark mark='b'/>第四个放不下了。叶子一分为二，右半边第一个键的副本升上去，进入新的根，当作路牌：较小的键往左，其余的往右。<bookmark mark='c'/>插入越多，分裂越多，每次分裂都给根添一块路牌。<bookmark mark='d'/>根满了，它也会分裂，上面出现一个新的根。树只在那里长高，所以每个叶子总在同样的深度。<bookmark mark='e'/>查找时，从根开始跟着牌子往下走，每层一个节点。<bookmark mark='f'/>所有的键都在叶子里，按顺序连在一起。所以查一个范围，就先找到第一个键，再沿着叶子走。",
+    # ------------------------------------------------------------------ the opening
+    "With several joins, the guesses pile up.":
+        "连接一多，猜测就层层累加。<bookmark mark='a'/>每个连接的大小都根据前面的估计来估计，所以误差会相乘。我们的链式查询就在漂移：猜四百行，实际来了376行，然后是343行，到最后，猜三万九千，实际两万。<bookmark mark='b'/>约安尼迪斯和赫里斯托杜拉基斯在1991年证明，这样的误差可以随连接的数目指数增长。<bookmark mark='c'/>2015年，维克托·莱斯和同事用真实数据测试了真实的优化器。在每个系统里，他们都发现了相差一万倍甚至更多的估计。<bookmark mark='d'/>救了我们的是：计划只要够好就行，而差两倍很少会改变选择。<bookmark mark='e'/>真的改变了选择时，如今的系统会在查询中途重新规划，或者对数据采样，或者从经验中学习。前沿就在那里。",
+    # ------------------------------------------------------------------ the opening
+    "In 1979 Patricia Selinger's team at IBM found the clever way, for System R. Nearly every optimizer since descends from it.":
+        "1979年，IBM 的帕特里夏·塞林格团队为 System R 找到了那个聪明的办法。此后几乎每个优化器都源于它。<bookmark mark='a'/>从小的表集合往大的做。对每个集合，只保留恰好连接这些表的最便宜的计划。<bookmark mark='b'/>要为一个集合做计划，就拿掉一张表。其余表的最佳计划已经知道了。再用每种算法把这张表连回去，保留最好的结果。<bookmark mark='c'/>这是第19部分的动态规划。它之所以成立，是因为一个集合的最佳计划由其各部分的最佳计划构成。<bookmark mark='d'/>还有一处改进：一个更贵的计划如果输出是有序的，也许值得保留，因为后面的归并连接或 ORDER BY 能免费得到顺序。塞林格称之为有趣的顺序。<bookmark mark='e'/>我们的优化器就是这样做的。它给395个计划算了代价，而全部尝试要一千二百个，并找到了同一个计划：从 a 的十行开始，沿着链连接下去。表再多一些，差距就变得像天文数字。",
+    # ------------------------------------------------------------------ the opening
+    "There are four classic ways to join, and you've met three of them with the socks.":
+        "经典的连接方法有四种，其中三种你在袜子那里见过了。<bookmark mark='a'/>块嵌套循环翻遍整堆。它什么都不需要：不要索引，也不要顺序。<bookmark mark='b'/>索引嵌套循环：对 R 的每一行，到 S 上的索引里查它的键。每次查找花一两页，所以当 R 很小时它最好。<bookmark mark='c'/>排序归并：用第16部分的外部归并排序把两张表都按连接键排好，再一起走一遍。代价是排序的那几趟，但输出是有序的，后面的步骤可能正需要。<bookmark mark='d'/>哈希连接就是分小堆。把两张表都哈希进磁盘上的桶，使匹配的行落在相应的桶里，再在内存里逐对连接。它最初是为东京的 Grace 数据库机器构建的。每一页被读一次、写一次、再读一次：三倍的 M 加 N，只要每个桶都放得进内存。",
+    # ------------------------------------------------------------------ the opening
+    "In a small town, find three people who all know one another.":
+        "在一座小镇上，找出互相都认识的三个人。<bookmark mark='a'/>你可以从每个人的朋友两两配对开始。对大多数人来说，没几对。<bookmark mark='b'/>可镇长认识一千个人，而一千个人能配出将近五十万对。<bookmark mark='c'/>其中几乎每一对都互不相识。答案也许很短，你却在半路上干了一大堆活。",
+    # ------------------------------------------------------------------ the opening
+    "Two cooks are asked for the same soup. Neither is told how.":
+        "两位厨师接到同样的一道汤。谁也没告诉他们怎么做。<bookmark mark='a'/>他们切菜的顺序不同，用的锅也不同。一个花了七分钟，另一个两分钟。<bookmark mark='b'/>两碗你都尝了，分不出来。<bookmark mark='c'/>这既说明了汤，也说明了厨师。我们马上要把同样的一行命令交给两个数据库。",
+    # ------------------------------------------------------------------ the opening
+    "A school keeps one card per pupil, with sixteen facts on it: name, birthday, shoe size, and so on.":
+        "一所学校给每个学生建一张卡，上面有十六项信息：姓名、生日、鞋码，等等。<bookmark mark='a'/>要查一个学生，抽出一张卡。完美。<bookmark mark='b'/>现在有人问一百万个学生的平均身高。你得翻一百万张卡，每张上面有十五项都用不着。<bookmark mark='c'/>要是有一张长长的纸，上面只有身高，那该多好。",
+    # ------------------------------------------------------------------ the opening
+    "It's the last quarter of a basketball game, and the power fails. The scoreboard is blank.":
+        "篮球赛打到最后一节，停电了。记分牌一片漆黑。<bookmark mark='a'/>可记录台前坐着一位拿铅笔的记分员，每进一个球，他都先记在纸上，牌子才变。<bookmark mark='b'/>所以从纸的最上面开始，全部重新加一遍。<bookmark mark='c'/>然后划掉最后一个球，因为裁判始终没有确认它。比分回来了，一分不差。",
+    # ------------------------------------------------------------------ the opening
+    "The long school photograph used to be taken by a camera that turned slowly from left to right.":
+        "从前拍全校长条合影，用的是一台从左慢慢转到右的相机。<bookmark mark='a'/>所以总有人站在最左边，等镜头转过去，再从后面跑到最右边。<bookmark mark='b'/>一个学生，在同一张照片里出现了两次。<bookmark mark='c'/>相机没有坏。是它看的时候，世界动了。数据库应该让你看到多少这样的事？",
+    # ------------------------------------------------------------------ the opening
+    "You sit in a café with this morning's newspaper.":
+        "你坐在咖啡馆里，拿着今天早上的报纸。<bookmark mark='a'/>在城市另一头，他们已经在写明天的了。他们不等你看完。也没有人因为新闻变了，就从你手里把第五版抽走。<bookmark mark='b'/>你手里的有一点旧。但每一版都属于同一个早晨。<bookmark mark='c'/>数据库能不能给每位读者一份自己的版次？",
+    # ------------------------------------------------------------------ the opening
+    "Two painters, one corridor, two walls that must match. One has green paint, the other blue.":
+        "两个油漆工，一条走廊，两面墙必须一样。一个拿着绿漆，一个拿着蓝漆。<bookmark mark='a'/>绿的刷完左墙，去刷右墙。蓝的跟在后面，把左墙又刷了一遍。然后两人相遇，又换了过来。<bookmark mark='b'/>结果可能一面绿，一面蓝。<bookmark mark='c'/>现在规定，每个人必须先占下两面墙，才可以放开其中任何一面。走廊要么全绿，要么全蓝。总是一样的。",
+    # ------------------------------------------------------------------ the opening
+    "Two people are planning a party, and each has a copy of the guest list.":
+        "两个人在筹备聚会，每人手里有一份宾客名单。<bookmark mark='a'/>安娜加了两个名字，发给大家。本在自己那份旧的上面加了另外三个，也发给大家。<bookmark mark='b'/>第二份名单取代了第一份。安娜的两位朋友始终没收到邀请。<bookmark mark='c'/>两个人都没干傻事。单独看，每份名单都没问题。那么到底哪里出了错？计算机又怎样才能察觉？",
+    # ------------------------------------------------------------------ the opening
+    "A big airport has hundreds of gates, and you find yours without asking anyone.":
+        "一座大机场有几百个登机口，你不用问人就能找到自己的。<bookmark mark='a'/>第一块牌子告诉你哪座航站楼。第二块告诉你哪条走廊。第三块告诉你哪扇门。<bookmark mark='b'/>每块牌子都一下子排除掉几乎所有你不要的。<bookmark mark='c'/>要是每块牌子有一百个选项，三块牌子就够找一百万扇门。给十亿行数据，你会怎样立这样的牌子？",
+    # ------------------------------------------------------------------ the opening
+    "In some town, one person in ten owns a dog, and one in ten owns a dog lead.":
+        "在某个小镇，十个人里有一个养狗，十个人里有一个有牵狗绳。<bookmark mark='a'/>那么两样都有的人有多少？乘一下，一百个人里有一个。<bookmark mark='b'/>可你知道不是这样。有绳子的就是养狗的那些人。大约还是十个里有一个。<bookmark mark='c'/>算式没错，答案却小了十倍。数据库一天到晚都在做这样的猜测。",
+    # ------------------------------------------------------------------ the opening
+    "You have five errands in town: bank, post, butcher, chemist, and ice cream.":
+        "你在城里有五件事要办：银行、寄信、买肉、买药，还有冰淇淋。<bookmark mark='a'/>先买冰淇淋，到家就成汤了。所以顺序很要紧。<bookmark mark='b'/>五件事有一百二十种顺序。有兴趣可以在纸上全试一遍。<bookmark mark='c'/>十二件事就有将近五亿种。谁也看不完，可偏偏有个聪明的办法能找到最好的那种。",
+    # ------------------------------------------------------------------ the opening
+    "Forty clean socks in a heap, and you want pairs.":
+        "四十只干净袜子堆成一堆，你想配成双。<bookmark mark='a'/>拿起一只，在整堆里找它的另一只，再从头来。这要花一个晚上。<bookmark mark='b'/>或者先按颜色排成一长溜，再从头走一遍。<bookmark mark='c'/>或者扔成十个小堆，只在小堆里找。同样的袜子，同样的配对。哪种办法最好，要看你有多少袜子，床有多大。",
+    # ------------------------------------------------------------------ the opening
+    "After a big dinner, three people do the dishes. One washes, one dries, one puts away.":
+        "一顿大餐之后，三个人洗碗。一个洗，一个擦，一个收。<bookmark mark='a'/>谁也不用等整堆洗完。一个盘子干净了，就往下传。<bookmark mark='b'/>可要是最后一个人得按大小摞盘子呢？那不等最后一个盘子到手，她就完不了工。<bookmark mark='c'/>大多数活可以边做边传。少数几样必须等齐。数据库查询就是这样一条流水线。",
+    # ------------------------------------------------------------------ the opening
+    "Your grandmother's phone number is on the fridge, in the address book, and on a note in the car.":
+        "奶奶的电话号码贴在冰箱上，写在通讯录里，车里还有一张便条。<bookmark mark='a'/>后来她搬了家，换了新号码。三处里你改了两处。<bookmark mark='b'/>半年以后，你困在高速公路上，打给了一个陌生人。<bookmark mark='c'/>你没有写错什么。你只是把一件事写在了三个地方。设计得不好的表，大多得的是同一种病。",
+    # ------------------------------------------------------------------ the opening
+    "You have a list of wedding guests. Who needs a vegetarian meal? Cross out all the other rows.":
+        "你有一份婚礼宾客名单。谁要吃素？把其他的行划掉。<bookmark mark='a'/>做座位卡，只留一列，名字。<bookmark mark='b'/>谁坐哪一桌？把宾客名单放在座位表旁边，对起来。<bookmark mark='c'/>三个简单的动作，每一个都是拿来名单，交回名单。只靠这样的动作，你能走多远？",
+    # ------------------------------------------------------------------ the opening
+    "Turn left at the red door, then go past the shop with the dog.":
+        "“在红门那儿左转，再过了那家有狗的店。”<bookmark mark='a'/>这样的指路很好用，直到有人把门重新刷了漆。<bookmark mark='b'/>地址就不一样了。你说你想去哪儿，路线交给司机。<bookmark mark='c'/>街道可以挖开，地址照样管用。有好多年，向计算机要数据，就等于给它指路。",
+    # ------------------------------------------------------------------ the opening
     "Suppose you want the twenty commonest words in thirty novels. You could write a program: cut the text into words, count them in a table, sort the table, and print the top twenty.":
         "假设你想知道三十部小说里最常见的二十个单词。你可以写一个程序：把文本切成单词，用一张表计数，给表排序，打印前二十个。<bookmark mark='a'/>其中每一步都得你自己来选。<bookmark mark='b'/>或者，你可以写下这一行。它说的是你要什么：每个单词出现了几次，最常见的二十个。它完全没说怎么做。<bookmark mark='c'/>把它交给一个存着四百六十万个单词的数据库，得到的二十个答案一模一样，<bookmark mark='d'/>在这台机器上大约两秒，而且没有任何关于表或排序的指示。",
     # ------------------------------------------------------------------ Hook

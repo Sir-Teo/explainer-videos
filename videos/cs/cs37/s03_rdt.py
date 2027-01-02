@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (ACKC, DATA, HEAD, KERN, LAM, NO, PART, SEG, YES, grid_table, load, seq_diagram)
 
@@ -7,10 +9,26 @@ from videos.cs.cs37.common import (ACKC, DATA, HEAD, KERN, LAM, NO, PART, SEG, Y
 class Rdt(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.stop_and_wait()
         self.alternating_bit()
         self.reordering()
         self.utilization()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're reading your uncle a recipe down a crackling phone line. After each step he says yes. "
+            "<bookmark mark='a'/> This time you hear nothing. Did he miss the step, or did you miss the yes? You "
+            "can't tell. <bookmark mark='b'/> So you say it again: add a spoonful of salt. <bookmark mark='c'/> "
+            "And if he'd heard you the first time, the soup now has two."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("desk_phone + speech"), r"one step, one yes"),
+                B.Panel(picture("desk_phone + ?"), r"silence: which got lost?"),
+                B.Panel(picture("repeat + salt"), r"so you say it again"),
+                B.Panel(picture("salt + salt"), r"and he adds it twice"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Reliability from scratch", r"How do you make a lossy channel lose nothing?", lit=(1969, 1969), extra=((1969, r"Bartlett, Scantlebury \\ and Wilkinson: \\ the "
@@ -129,15 +147,17 @@ class Rdt(WatchScene):
                           color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.5, -0.5, 0])
         with self.voiceover(
-            "That proof of correctness assumed something the Internet does not give: that packets arrive in the "
-            "order they were sent. <bookmark mark='a'/> Suppose an old copy of a packet with bit zero is delayed in "
-            "some queue. Meanwhile the conversation moves on, and the receiver comes to expect bit zero again. The "
-            "old copy arrives, carries the right bit, and is delivered as new data. <bookmark mark='b'/> We repeated "
-            "the test with one packet in five delayed. Not one run of twenty was correct; the first went wrong at "
-            "position eight, delivering packet six a second time. <bookmark mark='c'/> One bit is enough on a wire, "
-            "never on a network of queues. <bookmark mark='d'/> The cure is many sequence numbers, enough that a "
-            "number is reused only after any old packet carrying it must be dead. TCP numbers bytes with thirty-two "
-            "bits, and IP's time-to-live bounds how long a packet can wander."
+            
+            
+            "But that only works if packets arrive in the order they were sent, and the Internet doesn't promise "
+            "it. <bookmark mark='a'/> Suppose an old copy of packet zero is stuck in some queue. The receiver "
+            "moves on, and comes to expect a zero again. The old copy turns up with the right bit, and is "
+            "delivered as new data. <bookmark mark='b'/> We repeated the test with one packet in five delayed. "
+            "Not one run of twenty was correct. The first went wrong at position eight, where packet six was "
+            "delivered a second time. <bookmark mark='c'/> One bit is enough on a wire, never on a network of "
+            "queues. <bookmark mark='d'/> The cure is to have many sequence numbers, so that a number comes round "
+            "again only when any old packet carrying it must be dead. TCP numbers bytes with thirty-two bits, and "
+            "IP's time to live limits how long a packet can wander."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sd[:4]), FadeIn(sd.arrows[1]), FadeIn(sd.arrows[2]))
             vo.wait_until("a")

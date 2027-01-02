@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, curve, fit_right, gantt, grid_table,
                                    load, time_axis)
@@ -10,8 +12,24 @@ from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, cur
 class Share(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lottery()
         self.cfs()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two sisters buy a games console together. One paid three quarters, the other paid a quarter. "
+            "<bookmark mark='a'/> How do you split a Saturday fairly? <bookmark mark='b'/> You could put four "
+            "tickets in a hat, three with one name, and keep drawing. <bookmark mark='c'/> Or you could keep a "
+            "tally, and always hand the controller to whoever is furthest behind."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("controller + pie"), r"three quarters, one quarter"),
+                B.Panel(picture("calendar > ?"), r"one Saturday to split"),
+                B.Panel(picture("ticket*4"), r"draw a ticket"),
+                B.Panel(picture("bars_two"), r"or keep a tally"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Proportional share: \ lottery, \ stride, \ CFS", r"How do you give each job its fair share?", lit=(1994, 2007, 2023), extra=((1994, r"lottery scheduling"), (2007, r"Linux's CFS"), (2023, r"EEVDF")), part=PART, said="Chapter nine. Proportional share: lottery, stride, and Linux's completely fair "
@@ -94,18 +112,18 @@ class Share(WatchScene):
                   r"virtual deadline for latency", font_size=20, color=LAM),
         ).arrange(DOWN, buff=0.17).next_to(ax, DOWN, buff=0.4)
         with self.voiceover(
-            "Linux took a different road to proportional share. Since 2007 its main scheduler, Ingo Molnár's "
-            "completely fair scheduler, tracks a virtual runtime for each task. <bookmark mark='a'/> The virtual "
-            "runtime grows as the task runs, more slowly for tasks with more weight. <bookmark mark='b'/> The "
-            "scheduler always runs the task whose virtual runtime is smallest, and keeps the tasks sorted in a "
-            "red-black tree, the balanced tree of Part 17, so the choice takes logarithmic time. <bookmark "
-            "mark='c'/> Tasks a and b alternate. When c arrives at tick forty, it starts at the smallest virtual "
-            "runtime, not at zero, or it would monopolise the processor while it caught up. <bookmark mark='d'/> The "
-            "weights come from the nice value: each level is a factor of one point two five. A task at nice zero "
-            "against one at nice five gets seventy-five point four percent, as the weights predict. <bookmark "
-            "mark='e'/> In 2023, Linux 6.6 replaced it with EEVDF, an algorithm from 1995 that keeps the same shares "
-            "but also gives each task a virtual deadline, so that tasks needing short, frequent slices get them "
-            "promptly."
+            
+            "Linux keeps that tally too, in its own way. In 2007 Ingo Molnár gave it the completely fair "
+            "scheduler. <bookmark mark='a'/> Each task has a clock, called its virtual runtime, that runs while "
+            "the task runs. The more weight a task has, the slower its clock. <bookmark mark='b'/> The scheduler "
+            "always picks the task whose clock is furthest behind. It keeps them sorted in a red-black tree, so "
+            "finding that one is quick. <bookmark mark='c'/> Here a and b alternate. When c arrives at tick "
+            "forty, its clock starts level with the one furthest behind, not at zero. Otherwise it would hog the "
+            "processor while it caught up. <bookmark mark='d'/> You set the weight with a number called nice. "
+            "Each step is a factor of one point two five. Nice zero against nice five gets seventy-five point "
+            "four percent, just as the weights predict. <bookmark mark='e'/> In 2023, Linux switched to EEVDF, an "
+            "algorithm from 1995. The shares stay the same, but each task also gets a virtual deadline, so tasks "
+            "that need short, frequent turns get them promptly."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g.lane_labels), FadeIn(ax),
                       LaggedStart(*[FadeIn(b) for b in g.bars], lag_ratio=0.05), run_time=2.0)

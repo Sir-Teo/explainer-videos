@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono)
 
@@ -20,8 +23,24 @@ def regfile(color, title, vals=None, cw=0.66, ch=0.46):
 class Switch(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.mechanics()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your family has one table. On it is your jigsaw, half finished. <bookmark mark='a'/> Your sister "
+            "needs the table for her homework. So you slide the jigsaw onto a board, and she lays out her books. "
+            "<bookmark mark='b'/> An hour later you swap back, and every piece must be where it was. <bookmark "
+            "mark='c'/> And while you swap, nobody does any work."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("puzzle"), r"half finished"),
+                B.Panel(B.row(B.pic('puzzle', 2.4), B.arrow(), D.book(2.2), buff=0.7), r"clear it, lay out the books"),
+                B.Panel(picture("puzzle = puzzle"), r"every piece back in place"),
+                B.Panel(picture("!gear + hourglass"), r"swapping isn't work"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"The context switch", r"What does it cost to change programs?", lit=(1961,), extra=((1961, r"CTSS: \ swap to the drum"),), part=PART, said="Chapter five. The context switch.")
@@ -101,16 +120,15 @@ class Switch(WatchScene):
             label(r"so schedulers try not to switch too often: \ the quantum \ (chapter 8)", font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.22).next_to(VGroup(A, B), DOWN, buff=0.8)
         with self.voiceover(
-            "How long does a switch take on a real machine? The standard experiment: two processes joined by two "
-            "pipes, bouncing one byte back and forth. <bookmark mark='a'/> Each must block until the other answers, "
-            "so every round trip forces two context switches and four system calls. <bookmark mark='b'/> With both "
-            "processes on one processor, a round trip takes two point nine microseconds. <bookmark mark='c'/> With "
-            "the processes on different processors it is much slower, twenty-five microseconds here, because the "
-            "other core has gone to sleep and must be woken by an interrupt between processors, and on a virtual "
-            "machine that is expensive. <bookmark mark='d'/> And the largest cost is often invisible in this "
-            "measurement: the incoming process finds the caches full of the other one's data, and runs slowly until "
-            "it has refilled them. <bookmark mark='e'/> So a scheduler should not switch more often than it must. "
-            "How often it must is the question of the quantum."
+            
+            "How long does a switch take on a real machine? Join two processes with two pipes, and let them "
+            "bounce one byte back and forth. <bookmark mark='a'/> Each must wait for the other, so every round "
+            "trip forces two switches and four system calls. <bookmark mark='b'/> On one processor, a round trip "
+            "takes two point nine microseconds. <bookmark mark='c'/> On two processors it takes twenty-five. The "
+            "other core has gone to sleep and must be woken, which is expensive on a virtual machine like this "
+            "one. <bookmark mark='d'/> And the largest cost often doesn't show here. The incoming process finds "
+            "the caches full of somebody else's data, and runs slowly until it has refilled them. <bookmark "
+            "mark='e'/> So a scheduler shouldn't switch more often than it must. How often is that?"
         ) as vo:
             self.play(FadeIn(head), FadeIn(A), FadeIn(B), FadeIn(la), FadeIn(lb), GrowArrow(p1), GrowArrow(p2),
                       FadeIn(pl))

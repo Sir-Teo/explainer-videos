@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (ACKC, DATA, HEAD, KERN, LAM, NO, PART, SEG, YES, box, grid_table, load, mono)
 
@@ -7,8 +11,24 @@ from videos.cs.cs37.common import (ACKC, DATA, HEAD, KERN, LAM, NO, PART, SEG, Y
 class Transport(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.what_ip_does()
         self.udp_tcp()
+
+    def way_in(self):
+        with self.voiceover(
+            "Tear a novel into pages, and post every page on its own. <bookmark mark='a'/> Some arrive on "
+            "Tuesday. Some arrive on Thursday, in the wrong order. Two never come, and page ninety comes twice. "
+            "<bookmark mark='b'/> Your friend wanted a story. What's on the doormat is a heap of paper. <bookmark "
+            "mark='c'/> The Internet is that kind of post. Who puts the book back together?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4), B.arrow(), B.pic('envelope', 1.7), B.pic('envelope', 1.7), B.pic('envelope', 1.7), buff=0.5), r"one page per envelope"),
+                B.Panel(B.row(pix.cells(['88','91','90','87','90'], side=1.3, size=54, lit=(2,4))), r"late, mixed up, and one twice"),
+                B.Panel(picture("p1 + ?"), r"a heap of paper"),
+                B.Panel(B.row(pix.cells(['87','88','89','90','91'], side=1.3, size=54, color='#4CD98A')), r"who puts it back in order?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The transport problem", r"What does a program need that IP does not give?", lit=(1974, 1981), extra=((1974, r"Cerf and Kahn: \ TCP"), (1980, r"Postel: \ UDP"),

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (BG, DATA, HEAD, KERN, NO, PART, T0C, T1C, YES, load)
 
@@ -16,8 +18,24 @@ def bar(x0, x1, y, color, text="", h=0.55):
 class Why(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.overlap()
         self.threads()
+
+    def way_in(self):
+        with self.voiceover(
+            "You put the pasta water on. It needs ten minutes to boil. <bookmark mark='a'/> You could watch it, "
+            "or grate the cheese while it heats. That's one person, doing two things. <bookmark mark='b'/> Or a "
+            "friend could grate while you chop. That's two people, working at once. <bookmark mark='c'/> Both are "
+            "faster. And once there are two jobs in one kitchen, they can get in each other's way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("flame + hourglass"), r"ten minutes to boil"),
+                B.Panel(picture("p1 > flame + cheese"), r"one person, two jobs"),
+                B.Panel(picture("p1*2 > cheese"), r"two people, at once"),
+                B.Panel(picture("hand + hand"), r"two jobs, one kitchen"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Why concurrency", r"Why run more than one thing at a time?", lit=(1965, 2005), extra=((1965, r"Dijkstra: \ cooperating processes"), (2005, r"multicore for everyone")), part=PART, said="Chapter one. Why concurrency.")

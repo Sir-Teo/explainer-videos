@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, DATA, HEAD, LAM, NO, PART, YES, curve, fit_right, load)
 
@@ -22,10 +23,26 @@ def strip(blocks, unit=0.42, y=0.0, x0=-6.72):
 class Alloc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.buddy()
         self.traffic()
         self.machine()
         self.slab()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a chocolate bar of sixteen squares, and a friend wants three. <bookmark mark='a'/> Snap it "
+            "in half. Snap one half again. Hand over four. <bookmark mark='b'/> One square is wasted, but what's "
+            "left is big and tidy. <bookmark mark='c'/> And this bar can do what chocolate can't. When a piece "
+            "comes back, it rejoins its other half."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.grid([[1]*8,[1]*8], on='#B5743C', side=0.85), r"sixteen squares, and you want three"),
+                B.Panel(B.row(pix.grid([[1]*4,[1]*4], on='#B5743C', side=0.75), pix.grid([[1]*2,[1]*2], on='#B5743C', side=0.75), pix.grid([[1]*2,[1]*2], on='#FFD166', side=0.75), buff=0.7), r"halve it, and halve again"),
+                B.Panel(B.row(pix.grid([[1,1],[1,0]], on='#FFD166', side=0.95), B.say_(r'3 of 4', '#4CD98A', 100), buff=0.9), r"one square wasted"),
+                B.Panel(B.row(pix.grid([[1]*2,[1]*2], on='#B5743C', side=0.75), B.say_(r'+'), pix.grid([[1]*2,[1]*2], on='#B5743C', side=0.75), B.say_(r'='), pix.grid([[1]*4,[1]*4], on='#B5743C', side=0.75), buff=0.5), r"and the halves rejoin"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Kernel allocators", r"How does the kernel hand out its own memory?", lit=(1965, 1994), extra=((1965, r"Knowlton: \ buddy system"), (1994, r"Bonwick: \ slab")), part=PART, said="Chapter eleven. How the kernel allocates memory for itself.")

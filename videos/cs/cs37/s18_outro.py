@@ -57,11 +57,12 @@ class Outro(WatchScene):
             (r"retries, \ timeouts, \ backoff and load shedding in services: \ CoDel again", [49, 50]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 38 asks machines to agree over a network that loses and delays messages, "
-            "where a timeout can never tell a dead machine from a slow one. Part 39 replicates data across these "
-            "round trips, and runs the Job on many machines. Part 42 builds the browser on top of QUIC and TLS. "
-            "Part 45 rents load balancers and content networks by the hour. And Parts 49 and 50 find retries, "
-            "backoff and CoDel's ideas inside every large service."
+            
+            "Part 38 asks machines to agree over a network that loses and delays messages, where a timeout can "
+            "never tell a dead machine from a slow one. Part 39 copies data across these round trips, and runs "
+            "the Job on many machines. Part 42 builds a browser on top of QUIC and TLS. Part 45 rents load "
+            "balancers and content networks by the hour. And Parts 49 and 50 find retries, backoff and CoDel's "
+            "ideas inside every large service."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -80,12 +81,12 @@ class Outro(WatchScene):
             (r"DNS", r"choose TTLs on purpose; \ validate DNSSEC; \ watch resolver hit rates"),
         ])
         with self.voiceover(
-            "In practice. On long, fast paths, make sure socket buffers can hold a bandwidth-delay product, and try "
-            "BBR, which on Linux is one setting. At home, turn on fq_codel or CAKE, shaping just below the link's "
-            "rate, and bufferbloat disappears. Reuse connections: every new one costs round trips and a slow start. "
-            "To see what TCP is doing, ss with the t and i flags shows each connection's window, round trip and "
-            "retransmissions, and Wireshark draws its sequence numbers over time. And choose DNS times to live on "
-            "purpose."
+            
+            "In practice, on long, fast paths, make sure socket buffers can hold a bandwidth-delay product, and "
+            "try BBR, which on Linux is one setting. At home, turn on fq_codel or CAKE, with the limit just below "
+            "your link's rate, and bufferbloat disappears. Reuse connections, since every new one costs round "
+            "trips and a slow start. To see what TCP is doing, use ss with the t and i flags, and Wireshark to "
+            "draw its sequence numbers over time. And choose DNS times to live on purpose."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)

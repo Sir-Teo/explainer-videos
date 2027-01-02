@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (FILEC, HEAD, JRN, META, NO, PART, YES, blk, grid_table, load)
 from videos.cs.cs34.s08_crash import row_of
@@ -11,10 +13,26 @@ KIND = {"data": (r"data", FILEC), "descriptor": (r"descriptor", JRN), "copy": (r
 class Journal(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.protocol()
         self.recovery()
         self.modes()
         self.barriers()
+
+    def way_in(self):
+        with self.voiceover(
+            "You want to rearrange every spice jar, but you might be called away at any moment. <bookmark "
+            "mark='a'/> So first you write down where everything will go, and sign it. Then you start. <bookmark "
+            "mark='b'/> If you vanish before signing, bin the note. Nothing has moved. <bookmark mark='c'/> If "
+            "you vanish after signing, anybody can pick up the note and finish the job."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("shelf + phone"), r"you may be called away"),
+                B.Panel(picture("quill > clipboard > seal"), r"write the plan, sign it, begin"),
+                B.Panel(picture("!clipboard > shelf"), r"not signed: nothing moved"),
+                B.Panel(picture("seal > p1 > shelf"), r"signed: anyone can finish"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Journaling", r"Can several block writes be made atomic?", lit=(1987, 2001), extra=((1987, r"Hagmann: \ Cedar's log"), (2001, r"ext3")), part=PART, said="Chapter eight. Journaling.")

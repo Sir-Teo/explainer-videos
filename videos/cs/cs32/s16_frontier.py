@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (HEAD, LAM, NO, PART, YES, fit_right, grid_table, load)
 
@@ -21,11 +22,28 @@ def size_text(b):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.reach()
         self.research()
         self.tiers()
         self.formal()
         self.open_()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a small village, a notebook with sixty-four addresses covers everybody you know. <bookmark "
+            "mark='a'/> Then you move to a city of millions, and you still have the same notebook. <bookmark "
+            "mark='b'/> You spend your days looking people up. <bookmark mark='c'/> Our computers have this "
+            "problem. Memory has grown enormously, and the little list that makes it fast has hardly grown at "
+            "all."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house*6 > clipboard"), r"64 addresses: everybody"),
+                B.Panel(B.row(B.city(4.4), B.arrow(), B.pic('clipboard', 2.4), buff=0.8), r"a city, and the same notebook"),
+                B.Panel(picture("magnifier + hourglass"), r"looking people up all day"),
+                B.Panel(B.row(D.chip(1.4), B.arrow(), D.chip(3.2), buff=0.8), r"memory grew, the list didn't"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ translation reach and memory tiers", r"What is still unsolved in virtual memory?", lit=(2013, 2019, 2023), extra=((2013, r"direct segments"), (2019, r"CXL"), (2023, r"TPP; \ Mosaic pages")), part=PART, said="Chapter fifteen. The frontier: translation reach, and memory in tiers.")
@@ -114,15 +132,16 @@ class Frontier(WatchScene):
         line = label(r"chapter 2's segments, \ back in a new role: \ big contiguous ranges are cheap to translate",
                      font_size=21, color=YES).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Research attacks reach from several sides. <bookmark mark='a'/> Direct segments, in 2013: give a big "
-            "server's heap one base-and-bounds register, beside ordinary paging. <bookmark mark='b'/> Redundant memory "
-            "mappings: a small TLB of ranges, each covering a large contiguous extent. <bookmark mark='c'/> Ingens and "
-            "HawkEye: policies for when the kernel should promote small pages to huge ones, fairly between processes "
-            "and without bloating memory. <bookmark mark='d'/> Midgard: let the caches work in an intermediate "
-            "address space, and translate only on the way to memory. <bookmark mark='e'/> And Mosaic pages, in 2023: "
-            "restrict each page to a few possible frames, chosen by hashing, so one entry can describe several pages. "
-            "<bookmark mark='f'/> Notice chapter two's segments returning: a large contiguous range is cheap to "
-            "translate."
+            
+            "People are attacking this from several sides. <bookmark mark='a'/> One idea from 2013 gives a "
+            "server's huge heap a single base and bound, beside ordinary paging. <bookmark mark='b'/> Another "
+            "keeps a small list of ranges, each covering one long stretch of memory. <bookmark mark='c'/> Ingens "
+            "and HawkEye decide when the kernel should join small pages into a huge one, without wasting memory "
+            "or favouring one process. <bookmark mark='d'/> Midgard translates late: the caches use an address in "
+            "between, and only a trip to memory needs the real one. <bookmark mark='e'/> And Mosaic pages, in "
+            "2023, allow each page only a few possible frames, so that one entry can describe several pages. "
+            "<bookmark mark='f'/> Look at the first two again. They are chapter two's segments, back in a new "
+            "role."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             for mk, r in zip("abcde", tab.cells[1:]):
@@ -152,15 +171,15 @@ class Frontier(WatchScene):
                   r"\ is open", font_size=21, color=LAM),
         ).arrange(DOWN, buff=0.16).next_to(tiers, DOWN, buff=0.45)
         with self.voiceover(
-            "The second frontier is that memory is no longer one thing. <bookmark mark='a'/> Beside the DRAM on the "
-            "processor's own channels, servers can now attach more memory over CXL, a protocol on the PCI Express "
-            "link, at two or three times the latency. Beyond that, the disk. <bookmark mark='b'/> So the operating "
-            "system faces chapter seven's question again, with a new twist: not which page to evict, but which pages "
-            "deserve the fast tier. <bookmark mark='c'/> And it is nearly blind. The kernel learns about use only from "
-            "the accessed bits, and to read them fresh it must clear them and flush the TLBs of every core. <bookmark "
-            "mark='d'/> Meta's TPP, in 2023, demotes cold pages to the slow tier and promotes pages that fault there "
-            "often; it is now part of Linux. <bookmark mark='e'/> Processors can also sample memory accesses in "
-            "hardware. How accurately, and how cheaply, the kernel can find hot pages that way is an open question."
+            
+            "The second frontier: memory comes in more than one speed now. <bookmark mark='a'/> Servers can "
+            "attach extra memory over a link called CXL, two or three times slower than their own. Beyond that is "
+            "the disk. <bookmark mark='b'/> So chapter seven's question is back, with a twist: which pages "
+            "deserve the fast memory? <bookmark mark='c'/> The kernel is nearly blind here. It only sees the "
+            "accessed bits, and to read them fresh it must clear them and flush the TLB of every core. <bookmark "
+            "mark='d'/> In 2023, Meta's TPP moved cold pages to the slow memory, and brought back those that "
+            "fault there often. It's now part of Linux. <bookmark mark='e'/> Processors can also sample memory "
+            "accesses in hardware. How well, and how cheaply, that finds the hot pages is an open question."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import random
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer import storyboard as B
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load)
@@ -10,9 +11,25 @@ from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, grid_ta
 class Bgp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.policy()
         self.hijack()
         self.rpki()
+
+    def way_in(self):
+        with self.voiceover(
+            "The quickest way from your street to the station is straight through the lobby of a grand hotel. "
+            "<bookmark mark='a'/> It would save you ten minutes. <bookmark mark='b'/> But the doorman lets guests "
+            "through, and you aren't one. So you walk round. <bookmark mark='c'/> Between the Internet's "
+            "networks, somebody is always asking who pays."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house > hotel > locomotive"), r"the shortest way"),
+                B.Panel(picture("door + clock"), r"ten minutes saved"),
+                B.Panel(picture("p1 > stop_sign > hotel"), r"guests only"),
+                B.Panel(picture("coin*5 > ?"), r"who pays?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"BGP", r"How do 75{,}000 independent networks agree on routes?", lit=(1989, 2001, 2008), extra=((1989, r"BGP"), (2001, r"Gao and Rexford: \ stable policies"),
@@ -56,17 +73,20 @@ class Bgp(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to([3.4, 0.2, 0])
         rules.move_to([3.5, 0.2, 0])
         with self.voiceover(
-            "Between networks, the Internet routes by policy, not by distance. <bookmark mark='a'/> It is made of "
-            "about seventy-five thousand autonomous systems, each a network under one administration, connected as "
-            "customers and providers, or as peers who exchange traffic for free. At the top, a handful of tier-one "
-            "networks peer with each other and buy from nobody. <bookmark mark='b'/> They speak BGP. A route carries "
-            "its whole path of systems, so a system that sees itself in a path rejects it: no counting to infinity. "
-            "<bookmark mark='c'/> Then money decides. Prefer routes learned from customers, who pay you; then peers; "
-            "then providers, whom you pay. <bookmark mark='d'/> And never carry traffic between two of your providers "
-            "for free: export peer and provider routes only to customers. <bookmark mark='e'/> Lixin Gao and Jennifer "
-            "Rexford proved in 2001 that these economic rules guarantee BGP converges. <bookmark mark='f'/> On our "
-            "synthetic internet of a hundred and twenty-five systems, a stub's prefix reaches every system in six "
-            "rounds, over paths of three or four."
+            
+            
+            
+            "Between networks, what counts is policy. The shortest way comes second. <bookmark mark='a'/> The "
+            "Internet is about seventy-five thousand autonomous systems, each run by one administration. Some are "
+            "customers, some providers, and some are peers, who exchange traffic for free. At the top, a handful "
+            "of tier-one networks peer with each other and buy from nobody. <bookmark mark='b'/> They speak BGP. "
+            "A route lists every system on its path, and a system that sees itself there rejects it. So there's "
+            "no counting to infinity. <bookmark mark='c'/> Then money decides. Prefer routes learned from "
+            "customers, who pay you. Then peers. Then providers, whom you pay. <bookmark mark='d'/> And never "
+            "carry traffic between two of your providers for free: export peer and provider routes only to "
+            "customers. <bookmark mark='e'/> Lixin Gao and Jennifer Rexford proved in 2001 that these economic "
+            "rules guarantee that BGP converges. <bookmark mark='f'/> On our synthetic internet of a hundred and "
+            "twenty-five systems, a stub's prefix reaches everyone in six rounds, over paths of three or four."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (HEAD, KERN, LAM, NO, PART, YES, code, fit_right, grid_table, load)
 
@@ -23,10 +25,26 @@ HANDLER = [
 class PebbleVM(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.kernel()
         self.space()
         self.four()
         self.pipeline()
+
+    def way_in(self):
+        with self.voiceover(
+            "Here's a guess for you. Our kernel is two hundred and eighty-four instructions long. <bookmark "
+            "mark='a'/> Now we want every program to have a memory of its own, built on demand. <bookmark "
+            "mark='b'/> How many instructions would you add? As many again? A thousand? <bookmark mark='c'/> The "
+            "answer is forty-six. The hardware does the hard part, and the kernel only fills in a table."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'284', '#5AC8FA', 190)), r"our kernel so far"),
+                B.Panel(picture("code_page > lock"), r"private memory for everyone"),
+                B.Panel(B.row(B.say_(r'284?', '#FFD166', 120), B.say_(r'1000?', '#FF7A7A', 120), buff=1.2), r"how many more?"),
+                B.Panel(B.row(B.say_(r'+46', '#4CD98A', 190)), r"the hardware does the hard part"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"PebbleOS gains virtual memory", r"What did our kernel need?", lit=(), extra=(), part=PART, said="Chapter fourteen. PebbleOS gains virtual memory.")
@@ -47,16 +65,17 @@ class PebbleVM(WatchScene):
         )]).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(sg, RIGHT, buff=0.4).align_to(sg, UP)
         fit_right(items)
         with self.voiceover(
-            "Our own machine has had all of this since chapter three. Here is what it took. <bookmark mark='a'/> The "
-            "hardware: a memory-management unit for Pebble, with the two-level walk, a sixteen-entry TLB, and three "
-            "new kinds of fault. <bookmark mark='b'/> The boot loader builds one page table per process, with the "
-            "kernel's superpage in entry zero, the code pages readable and executable, and the data pages readable "
-            "and writable. <bookmark mark='c'/> The context switch gains two instructions, to load and write the page-table "
-            "base register, which also flushes the TLB. <bookmark mark='d'/> And the trap handler gains this: a page "
-            "fault at an address inside the process's range, on a page not yet mapped, gets a fresh frame, zeroed, "
-            "mapped, and the instruction runs again. <bookmark mark='e'/> Any other fault kills the process, as it "
-            "did in Part 31. <bookmark mark='f'/> In all, forty-six instructions: the kernel grew from two hundred and "
-            "eighty-four to three hundred and thirty."
+            
+            "So here are the forty-six, and the hardware beneath them. <bookmark mark='a'/> Pebble gets a "
+            "memory-management unit, with the two-level walk, a sixteen-entry TLB, and three new kinds of fault. "
+            "<bookmark mark='b'/> When it starts up, the kernel builds one table for each process. Entry zero is "
+            "the kernel, the code pages can be read and executed, and the data pages can be read and written. "
+            "<bookmark mark='c'/> The context switch gains two instructions. They load and write the page-table "
+            "register, which also flushes the TLB. <bookmark mark='d'/> And the trap handler gains this. If a "
+            "fault lands inside the process's own range, on a page not yet mapped, give it a fresh frame full of "
+            "zeros, and run the instruction again. <bookmark mark='e'/> Any other fault kills the process, as "
+            "before. <bookmark mark='f'/> That takes the kernel from two hundred and eighty-four instructions to "
+            "three hundred and thirty."
         ) as vo:
             self.play(FadeIn(head))
             for mk, it in zip("abcdef", items):
@@ -103,16 +122,16 @@ class PebbleVM(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Here is the whole page table of the hook's first process, read out of our machine. <bookmark mark='a'/> "
-            "The library's code, then three pages of buffers for input and output, then the program's own code, and "
-            "its data page, holding the cell from the hook. <bookmark mark='b'/> Then two hundred and forty-nine "
-            "pages that were never mapped, and at the very top, the stack. <bookmark mark='c'/> The bits tell the "
-            "story. Code is readable and executable, never writable; data is writable, never executable; every page "
-            "is marked for user mode; and the hardware has set accessed and dirty as the program ran. The output "
-            "buffer is dirty because the program printed. <bookmark mark='d'/> Seven pages of the two hundred and "
-            "fifty-six are mapped: twenty-eight kibibytes of memory for a one-mebibyte address space. <bookmark "
-            "mark='e'/> And the stack sits a whole mebibyte above the code, with nothing in between to pay for: room "
-            "for both to grow."
+            
+            "Let's open one of those tables. It belongs to the first process from the opening. <bookmark "
+            "mark='a'/> The library's code comes first, then three pages of buffers, then the program's own code, "
+            "and its data page. <bookmark mark='b'/> Then two hundred and forty-nine pages that were never "
+            "mapped, and at the very top, the stack. <bookmark mark='c'/> The bits tell you what each page is "
+            "for. Code can be read and executed, never written. Data can be written, never executed. And the "
+            "hardware has marked what was used, and what was changed. <bookmark mark='d'/> Only seven pages of "
+            "two hundred and fifty-six are mapped. That's twenty-eight kibibytes of memory for a one-mebibyte "
+            "address space. <bookmark mark='e'/> The stack sits a whole mebibyte above the code. The gap costs "
+            "nothing, and leaves both room to grow."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

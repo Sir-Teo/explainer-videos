@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (HEAD, NO, PART, T0C, T1C, YES, grid_table, load, mono, num)
 
@@ -7,9 +10,25 @@ from videos.cs.cs33.common import (HEAD, NO, PART, T0C, T1C, YES, grid_table, lo
 class Race(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tree()
         self.checker()
         self.counts()
+
+    def way_in(self):
+        with self.voiceover(
+            "Take three red cards and three black ones, and shuffle them together without changing the order "
+            "within each colour. <bookmark mark='a'/> There are twenty ways to do it. <bookmark mark='b'/> With a "
+            "full pack, twenty-six of each, there are about five hundred trillion. <bookmark mark='c'/> Suppose a "
+            "handful of those shuffles crash your program. Would running it a few times tell you?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.cells(['1','1','2','2','3','3'], colors=['#FF7A7A','#C9D3E0']*3, side=1.3, size=60), r"keep each colour in order"),
+                B.Panel(B.row(B.say_(r'20', '#4CD98A', 200)), r"three and three: twenty ways"),
+                B.Panel(B.row(B.say_(r'500 trillion', '#FF7A7A', 130)), r"a full pack"),
+                B.Panel(picture("dice > bug"), r"would a few tries find it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"The race", r"How many ways can two threads interleave?", lit=(1981,), extra=((1981, r"Clarke, \ Emerson; \ Queille, \ Sifakis: \ model checking"),), part=PART, said="Chapter two. The race.")
@@ -145,15 +164,15 @@ class Race(WatchScene):
                   rf"{fx['fai']['outcomes'][0]}, \ for $k = 3$", font_size=21, color=YES),
         ).arrange(DOWN, buff=0.16).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Here is what the checker finds as each thread does more increments. <bookmark mark='a'/> The number of "
-            "schedules is a binomial coefficient, and grows exponentially: two point seven million for four increments "
-            "each. <bookmark mark='b'/> But the number of distinct states grows only polynomially, under two "
-            "thousand, because many schedules arrive at the same state, and the checker visits each state once. That "
-            "is what makes model checking feasible. <bookmark mark='c'/> And it finds a surprise. With k increments "
-            "each, the final count can be as low as two, whatever k is. Thread A loads zero and stalls; B does all but "
-            "its last increment; A stores one, so B's last load reads one; then A finishes; and finally B stores two. "
-            "<bookmark mark='d'/> Make the increment atomic, with a fetch-and-add instruction or a lock around the "
-            "three steps, and the checker proves that only the right answer remains."
+            
+            "What does the checker find as each thread does more additions? <bookmark mark='a'/> The number of "
+            "schedules explodes: two point seven million for only four additions each. <bookmark mark='b'/> But "
+            "many schedules lead to the same state, and the checker visits each state once. There are fewer than "
+            "two thousand of those, and that's why this can be done at all. <bookmark mark='c'/> And there's a "
+            "surprise. However many additions each thread does, the count can end as low as two. Thread A loads "
+            "zero and stalls. B does all but its last addition. A stores one. B's last load reads that one. Then "
+            "A finishes, and B stores two. <bookmark mark='d'/> Now make the addition a single step, with a "
+            "fetch-and-add instruction or a lock. The checker proves that only the right answer is left."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

@@ -68,18 +68,18 @@ class Wild(WatchScene):
                   r"\ Rust rejects data races at compile time", font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Tools now catch many of these. <bookmark mark='a'/> Here is ThreadSanitizer, built into the C compiler, "
-            "run on the hook's program on this machine. It reports a data race on count, on line four, between a "
-            "read in one thread and a write in another. <bookmark mark='b'/> It works by keeping a vector clock for "
-            "every thread and every variable, Lamport's happens-before relation made concrete, which Part 38 builds. "
-            "Two accesses that the clocks do not order are a race. <bookmark mark='c'/> But notice what happens if we "
-            "make count an atomic variable and keep the same code. ThreadSanitizer is silent, because every load and "
-            "every store is now atomic. And the program still loses updates: it printed one point two million, "
-            "out of two million. <bookmark mark='d'/> Using the atomic increment, plus-equals, gives exactly two "
-            "million. <bookmark mark='e'/> So a detector finds data races, not every race: atomic steps can still be "
-            "combined wrongly, and only reasoning, or a model checker, finds that. <bookmark mark='f'/> Detectors go "
-            "back to Eraser in 1997. Go has one built in, and Rust's type system rejects data races before the "
-            "program even runs."
+            
+            "Can a tool catch these? Many of them. <bookmark mark='a'/> Here is ThreadSanitizer, which comes with "
+            "the C compiler, run on the program from the opening. It reports a data race on count, on line four, "
+            "between a read in one thread and a write in another. <bookmark mark='b'/> It keeps track of what "
+            "happened before what, for every thread and every variable. Two accesses that nothing puts in order "
+            "are a race. <bookmark mark='c'/> But watch. Make count an atomic variable, and keep the code the "
+            "same. Every load and every store is now atomic, so the tool is silent. And the program still loses "
+            "updates: it printed one point two million, out of two million. <bookmark mark='d'/> Use the atomic "
+            "increment, plus-equals, and you get exactly two million. <bookmark mark='e'/> So the tool finds data "
+            "races, and not every race. Atomic steps can still be put together wrongly, and only reasoning or a "
+            "model checker finds that. <bookmark mark='f'/> Go has a detector built in. And Rust's type system "
+            "refuses data races before the program even runs."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -57,11 +57,10 @@ class Outro(WatchScene):
             (r"Erlang C and capacity planning; \ off-CPU time and eBPF", [45, 50]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 32 gives every process its own addresses, which makes fork cheap and lets "
-            "one machine pretend to be several. Part 33 deals with the races that preemption creates. Part 34 adds a "
-            "disk, its interrupts and a file system to PebbleOS. Part 40 applies Little's law to work in progress, "
-            "and Part 43 to queues between services. And Parts 45 and 50 plan capacity with queueing theory, and "
-            "find where time goes with eBPF."
+            
+            "You'll meet all of this again. Part 32 gives every process its own addresses, and lets one machine "
+            "pretend to be several. Part 33 deals with the races that interruptions create. Part 34 adds a disk "
+            "and a file system. And when we plan real services, in Parts 43, 45 and 50, we'll need those queues."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)

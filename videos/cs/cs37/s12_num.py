@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (DATA, HEAD, KERN, LAM, NO, PART, WIN, YES, axes, box, grid_table, load, trace)
 
@@ -7,10 +9,26 @@ from videos.cs.cs37.common import (DATA, HEAD, KERN, LAM, NO, PART, WIN, YES, ax
 class Num(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.dual()
         self.ascent()
         self.meaning()
+
+    def way_in(self):
+        with self.voiceover(
+            "By ten on Saturday, the market has sold out of lemons. The next week they cost a little more. "
+            "<bookmark mark='a'/> Some people buy fewer. Nobody asked them to. <bookmark mark='b'/> Nobody knows "
+            "how many lemons the town needs. Yet it comes out about right. <bookmark mark='c'/> Could a network "
+            "share its links like that? Something would have to play the price."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("shop > coin*5"), r"sold out, so the price rises"),
+                B.Panel(picture("coin + handbag"), r"some people buy fewer"),
+                B.Panel(picture("p1*5 + scales"), r"nobody knows, yet it balances"),
+                B.Panel(picture("coin > server_rack"), r"what could be a link's price?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"TCP as optimization", r"What is congestion control maximizing?", lit=(1997, 1999), extra=((1997, r"Kelly: \ charging and rate control"),
@@ -186,17 +204,18 @@ class Num(WatchScene):
                              r"had built, \ and now guides new designs", 12.4, font_size=21,
                              color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "And here is the surprise. Real TCPs are this algorithm, in disguise. <bookmark mark='a'/> The price "
-            "of a link is something the flows can observe: for Reno and CUBIC, the probability that a packet is "
-            "dropped; for delay-based algorithms like Vegas, the time packets spend in the queue. "
-            "<bookmark mark='b'/> Each flow adjusts its rate to the total price on its path. "
-            "<bookmark mark='c'/> And each algorithm turns out to maximize a particular utility. Reno's, as Steven "
-            "Low, Srinivas Kunniyur and Rayadurgam Srikant worked out, is approximately minus three halves over the "
-            "round trip squared times the rate: setting its derivative equal to the loss rate gives back the Mathis "
-            "formula, and the unfairness to long round trips is built "
-            "into the utility itself. <bookmark mark='d'/> Vegas keeps a fixed number of its own packets queued, "
-            "and is exactly proportionally fair. <bookmark mark='e'/> No one designed TCP this way. The engineering "
-            "came first, and a decade later the theory explained what it had built."
+            
+            
+            "And here's the surprise. Real TCPs are this algorithm in disguise. <bookmark mark='a'/> The price of "
+            "a link is something the flows can observe. For Reno and CUBIC, it's the chance that a packet is "
+            "dropped. For delay-based algorithms like Vegas, it's the time packets spend in the queue. <bookmark "
+            "mark='b'/> Each flow adjusts its rate to the total price on its path. <bookmark mark='c'/> And each "
+            "algorithm turns out to maximize a utility of its own. Steven Low, Srinivas Kunniyur and Rayadurgam "
+            "Srikant worked out Reno's. It's approximately minus three halves, over the round trip squared times "
+            "the rate. Set its derivative equal to the loss rate, and back comes the Mathis formula. So the "
+            "unfairness to long round trips is built in. <bookmark mark='d'/> Vegas keeps a fixed number of its "
+            "own packets queued, and is exactly proportionally fair. <bookmark mark='e'/> No one designed TCP "
+            "this way. The engineering came first, and a decade later the theory explained what it had built."
         ) as vo:
             self.play(FadeIn(head))
             for mk, r in zip("abcd", rows):

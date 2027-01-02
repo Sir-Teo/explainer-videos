@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES)
 
@@ -19,8 +22,23 @@ def region_bar(parts, y, total=6.0, x0=-5.5, h=0.6):
 class Problem(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.why()
         self.atlas()
+
+    def way_in(self):
+        with self.voiceover(
+            "Once, a phone number belonged to a wall. Move house, and your friends had the wrong one. <bookmark "
+            "mark='a'/> A mobile number stays the same wherever you go, and the network looks up where you are. "
+            "<bookmark mark='b'/> Programs used to have the old kind of address, tied to one spot in memory. What "
+            "would it take to give them the new kind?"
+        ) as vo:
+            B.storyboard(self, vo, "ab", [
+                B.Panel(picture("desk_phone = house"), r"a number tied to a wall"),
+                B.Panel(picture("phone > cell_tower > map_dots"), r"the network finds you"),
+                B.Panel(B.row(D.chip(2.4), B.arrow(), B.pic('pin', 2.4), buff=0.7), r"an address tied to one spot"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Protection and relocation", r"Why not let programs use physical addresses?", lit=(1962,), extra=((1962, r"Atlas: \ paging"),), part=PART, said="Chapter one. Protection, and relocation.")

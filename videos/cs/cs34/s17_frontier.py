@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (FILEC, HEAD, LAM, NO, PART, YES, curve, load, num)
 
@@ -9,9 +12,26 @@ from videos.cs.cs34.common import (FILEC, HEAD, LAM, NO, PART, YES, curve, load,
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.design_space()
         self.verified()
         self.zoned()
+
+    def way_in(self):
+        with self.voiceover(
+            "Ten light switches can be set in one thousand and twenty-four ways. You could try them all before "
+            "lunch. <bookmark mark='a'/> Twenty switches make a million. Give each try one second, and it takes "
+            "twelve days without sleep. <bookmark mark='b'/> With fifty, you'd need longer than people have been "
+            "on Earth. <bookmark mark='c'/> So trying everything soon stops working. To be certain, you need "
+            "another kind of argument."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.grid([[1,0,1,1,0,0,1,0,1,1]], side=0.9)), r"ten switches: 1,024 ways"),
+                B.Panel(picture("calendar + bulb"), r"twenty: twelve days"),
+                B.Panel(picture("p10 + hourglass"), r"fifty: longer than all of us"),
+                B.Panel(picture("scales > seal"), r"so how can you be certain?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ storage that can be trusted", r"What is still unsolved?", lit=(2015, 2017, 2020), extra=((2015, r"FSCQ: \ a verified file system"),
@@ -47,15 +67,16 @@ class Frontier(WatchScene):
         foot = label(rf"a leveled tree of {d['levels']} levels, \ ratio {d['ratio']}: \ the analytic model of the paper",
                      font_size=16, color=GREY_B).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "Chapter 14 found that no LSM design wins on every cost. Research now treats the whole space as one "
-            "continuum to be navigated. <bookmark mark='a'/> A small example. The usual tree gives every run the same "
-            "number of Bloom filter bits per key, so every level has the same false-positive rate, and a lookup for "
-            "an absent key wastes that much at each level. <bookmark mark='b'/> Dayan, Athanassoulis and Idreos "
-            "observed in 2017 that the levels differ enormously in size. Bits spent on a small level are cheap, so "
-            "give the small levels more and the big one fewer, until each level's false-positive rate is proportional "
-            "to its size. <bookmark mark='c'/> With the same total memory, the wasted reads fall three and a half "
-            "times. <bookmark mark='d'/> Their next design, Dostoevsky, mixed leveling and tiering within one tree; "
-            "how to choose and change such a design as a workload drifts is still open."
+            
+            "Chapter 14 found that no LSM design wins on every cost. Could you at least spend the memory better? "
+            "<bookmark mark='a'/> The usual tree gives every key the same number of Bloom filter bits, at every "
+            "level. So every level is wrong equally often, and a lookup for a missing key wastes that much at "
+            "each one. <bookmark mark='b'/> In 2017 Dayan, Athanassoulis and Idreos noticed how different the "
+            "levels are in size. Extra bits for a small level cost almost nothing. So give the small levels more "
+            "bits per key, and the big one fewer, until each level's false-positive rate is proportional to its "
+            "size. <bookmark mark='c'/> With the same memory in total, the wasted reads fall three and a half "
+            "times. <bookmark mark='d'/> Their next design, Dostoevsky, mixed leveling and tiering within one "
+            "tree. How to choose a design, and change it as the work changes, is still open."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl), FadeIn(foot))
             vo.wait_until("a")
@@ -75,7 +96,8 @@ class Frontier(WatchScene):
                  reveal="Two to the k: any subset may have landed.")
         d = load("frontier")
         head = label(r"Verified crash consistency", font_size=36).to_edge(UP, buff=0.3)
-        g = d["grow"]
+        # the checker also counts the finished operation, which is the last of the 2^k once more
+        g = [{**r, "states": r["states"] - 1} for r in d["grow"]]
         W = 5.0
         mx = math.log10(max(r["states"] for r in g))
         bars = VGroup()
@@ -103,7 +125,7 @@ class Frontier(WatchScene):
         )]).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.4).to_edge(LEFT, buff=0.8)
         with self.voiceover(
             "Our checker tried every crash, and that does not scale. <bookmark mark='a'/> With k writes between "
-            "flushes the disk can be left in two to the k states: nine for three writes, over a thousand for ten. "
+            "flushes the disk can be left in two to the k states: eight for three writes, over a thousand for ten. "
             "Exhaustive checking works for small operations, not for whole programs. <bookmark mark='b'/> So "
             "researchers prove instead. FSCQ, in 2015, was a file system proved correct in the Coq proof assistant, "
             "with a logic for crashes: whatever point it crashes at, recovery leads to a state its specification "
@@ -165,4 +187,3 @@ class Frontier(WatchScene):
                 self.play(FadeIn(ln))
         self.wait(0.3)
         self.clear_scene()
-

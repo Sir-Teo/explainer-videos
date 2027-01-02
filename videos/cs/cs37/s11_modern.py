@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (CCC, CCN, DATA, HEAD, KERN, LAM, NO, PART, WIN, YES, axes, grid_table, load,
                                    trace)
@@ -8,10 +10,26 @@ from videos.cs.cs37.common import (CCC, CCN, DATA, HEAD, KERN, LAM, NO, PART, WI
 class Modern(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cubic()
         self.kleinrock()
         self.bbr()
         self.compare()
+
+    def way_in(self):
+        with self.voiceover(
+            "Try filling a glass in the dark. <bookmark mark='a'/> You could pour until your fingers get wet, "
+            "which is always too late. <bookmark mark='b'/> Or you could listen. The note climbs as the water "
+            "does, and you can stop just below the rim. <bookmark mark='c'/> So far our senders have all poured "
+            "until it spilled. Can one learn to listen?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("moon + teacup"), r"filling up in the dark"),
+                B.Panel(picture("hand + rain"), r"wet fingers: too late"),
+                B.Panel(picture("ear + wave"), r"or listen to the note"),
+                B.Panel(picture("server_rack > ear"), r"can a sender listen?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Modern congestion control", r"Must a sender fill the queue to find the pipe?", lit=(1994, 2016), extra=((1994, r"Brakmo and Peterson: \ Vegas"),
@@ -142,18 +160,19 @@ class Modern(WatchScene):
             wrapped_label(r"a loss is \textit{not} taken as congestion", 5.8, font_size=19, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to([3.5, -0.3, 0])
         with self.voiceover(
-            "In 2016 Neal Cardwell, Yuchung Cheng, Van Jacobson and their colleagues at Google published BBR, a "
-            "congestion control that aims for Kleinrock's point. Instead of reacting to losses, it builds a model "
-            "of the path. <bookmark mark='a'/> The bottleneck bandwidth is estimated as the highest rate at which "
-            "ACKs have come back in the last ten round trips. <bookmark mark='b'/> The propagation delay is the "
-            "lowest round trip seen in the last ten seconds. <bookmark mark='c'/> BBR then paces its packets out at "
-            "the estimated bandwidth, keeps about one bandwidth-delay product in flight, and every eight round trips "
-            "sends a little faster for one round, to see if the pipe has grown, and a little slower for the next, "
-            "to drain what that added. <bookmark mark='d'/> It starts up by doubling, like slow start, then drains "
-            "the queue that built; and every ten seconds it briefly empties the pipe, to measure the delay again. "
-            "Here is our BBR's window on the transatlantic path: the startup spike, then a steady cap at two "
-            "pipes, while pacing keeps about one pipe actually in flight, with the dips of those re-measurements. <bookmark mark='e'/> And losses it does not treat as "
-            "congestion at all."
+            
+            
+            "BBR listens. Neal Cardwell, Yuchung Cheng, Van Jacobson and their colleagues at Google published it "
+            "in 2016, and it aims for Kleinrock's point. It doesn't react to losses. It builds a model of the "
+            "path. <bookmark mark='a'/> The bottleneck's bandwidth is the highest rate at which ACKs have come "
+            "back in the last ten round trips. <bookmark mark='b'/> The propagation delay is the shortest round "
+            "trip of the last ten seconds. <bookmark mark='c'/> BBR then sends at that bandwidth, and keeps about "
+            "one bandwidth-delay product in flight. Every eight round trips it goes a little faster for one, to "
+            "see if the pipe has grown, and then a little slower, to drain what that added. <bookmark mark='d'/> "
+            "It starts by doubling, and then drains the queue it built. Every ten seconds it briefly empties the "
+            "pipe, to measure the delay again. Here is our BBR's window on the transatlantic path. First the "
+            "startup spike, then a cap at two pipes, with about one actually in flight, and a dip at each new "
+            "measurement. <bookmark mark='e'/> And a loss, on its own, isn't treated as congestion at all."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), Create(bd))
             for mk, s in zip("abcd", steps):

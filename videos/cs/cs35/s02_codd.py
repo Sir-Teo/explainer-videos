@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (CODE, DATA, HEAD, LAM, NO, PART, YES, box, code, load, mono)
 
@@ -11,9 +12,25 @@ from videos.cs.cs35.common import (CODE, DATA, HEAD, LAM, NO, PART, YES, box, co
 class Codd(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.before()
         self.relations()
         self.independence()
+
+    def way_in(self):
+        with self.voiceover(
+            "Turn left at the red door, then go past the shop with the dog. <bookmark mark='a'/> That works well, "
+            "until somebody paints the door. <bookmark mark='b'/> An address works differently. You say where you "
+            "want to be, and leave the route to the driver. <bookmark mark='c'/> Dig up the street, and the "
+            "address is still good. For years, asking a computer for data meant giving directions."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("door > shop + dog"), r"left at the red door"),
+                B.Panel(B.row(D.paint_can(2.4), B.arrow(), B.door(), buff=0.7), r"until somebody paints it"),
+                B.Panel(picture("house > taxi"), r"an address, and a driver"),
+                B.Panel(picture("crane + house"), r"the address still works"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Ask for what, \ not how", r"Can a program stop caring where the data is?", lit=(1968, 1970), extra=((1968, r"IBM's IMS"), (1970, r"Codd: \ the relational model")), part=PART, said="Chapter one. Ask for what, not how.")

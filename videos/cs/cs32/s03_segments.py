@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, COST, DATA, HEAD, LAM, NO, PART, YES, load, mono)
 
@@ -7,8 +10,24 @@ from videos.cs.cs32.common import (BG, COST, DATA, HEAD, LAM, NO, PART, YES, loa
 class Segments(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.base_bounds()
         self.fragmentation()
+
+    def way_in(self):
+        with self.voiceover(
+            "On a street with no marked bays, people park wherever there is room. <bookmark mark='a'/> Cars come "
+            "and go, and leave gaps between them. <bookmark mark='b'/> Now a bus arrives. Add up the gaps, and "
+            "there's room for two. But no single gap is long enough. <bookmark mark='c'/> Memory can go wrong in "
+            "exactly this way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car*3"), r"park wherever there's room"),
+                B.Panel(B.row(D.car(2.6), D.car(2.6), D.car(2.6), buff=1.3), r"gaps between them"),
+                B.Panel(picture("bus > ?"), r"enough space, in pieces"),
+                B.Panel(picture("!bus"), r"free, and useless"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Base and bounds, \ and segments", r"What is the simplest translation that works?", lit=(1961, 1978), extra=((1961, r"B5000: \ segments"), (1978, r"8086: \ segment registers")), part=PART, said="Chapter two. Base and bounds, and segments.")

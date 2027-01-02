@@ -24,6 +24,150 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "You'll meet all of this again. In Part 33, threads share one address space, and that brings races. Part 34 puts a disk under PebbleOS. Part 35's databases choose for themselves which pages to keep. Part 45 builds the cloud out of tiny virtual machines. And Part 55 is about attacks on memory, and how scattered addresses defend it.":
+        "这些你都会再遇到。第33部分里，线程共享同一个地址空间，竞争也就来了。第34部分在 PebbleOS 下面放上磁盘。第35部分的数据库自己决定留下哪些页。第45部分用微小的虚拟机搭起云。第55部分讲对内存的攻击，以及打散地址怎样防住它。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "In a bank, the vault is in the same building as the customers, behind a thick door.":
+        "在银行里，金库和顾客在同一栋楼里，隔着一扇厚门。<bookmark mark='a'/>几十年来，人人都信任那扇门。<bookmark mark='b'/>后来有人发现，拉一下门把，再把耳朵贴在墙上，就能听见里面的数字。<bookmark mark='c'/>门从来没有打开过。2018年，一个这样的发现让各大操作系统的制造者都重新忙了起来。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "How does a letter find one house in all the world?":
+        "一封信怎么在全世界的房子里找到那一栋？<bookmark mark='a'/>没有人有一份所有地址的清单。第一位分拣员只看国家。<bookmark mark='b'/>在那个国家，有人看城市；到了城里，有人看街道。<bookmark mark='c'/>而一座不存在的城市，没有人会给它列街道。一张几乎全空的巨大表格，就该这样存。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Once, a phone number belonged to a wall. Move house, and your friends had the wrong one.":
+        "从前，电话号码属于一面墙。一搬家，朋友们手里的号码就都错了。<bookmark mark='a'/>手机号码走到哪里都不变，由网络去查你在哪儿。<bookmark mark='b'/>程序从前用的是老式的那种地址，绑在内存的某个位置上。要给它们新式的那种，需要什么？",
+    # ------------------------------------------------------------------ the opening
+    "Here's the trick, done by hand on eight references.":
+        "这就是那个窍门，用手在八次引用上做一遍。<bookmark mark='a'/>把页摞成一叠，最近用过的在最上面。每次引用，数一数那一页在多深的地方。这叫做栈距离。从没见过的页算作无穷大。<bookmark mark='b'/>然后把它移到最上面。b 页在深度二找到，a 在三，c 在四。<bookmark mark='c'/>有 k 个页框的 LRU，恰好持有这一叠最上面的 k 页。所以只要距离不超过 k，就会命中。<bookmark mark='d'/>数一数大于 k 的距离，就是未命中数：一个页框八次，两个七次，三个五次，四个四次。<bookmark mark='e'/>把序列过一遍，就知道了每一种内存大小的答案。",
+    # ------------------------------------------------------------------ the opening
+    "The second frontier: memory comes in more than one speed now.":
+        "第二个前沿：内存如今不止一种速度。<bookmark mark='a'/>服务器可以通过一种叫 CXL 的链路接上额外的内存，比自己的慢两三倍。再往外是磁盘。<bookmark mark='b'/>于是第七章的问题又回来了，只是换了个样：哪些页配得上快的内存？<bookmark mark='c'/>内核在这里几乎是瞎的。它只看得见访问位，而要读到新鲜的，就得把它们清掉，并清空每个核的 TLB。<bookmark mark='d'/>2023年，Meta 的 TPP 把冷的页挪到慢内存，再把在那里频繁缺页的搬回来。它现在是 Linux 的一部分。<bookmark mark='e'/>处理器也能在硬件里对内存访问取样。用这种办法找热页，能有多准、多便宜，还没有答案。",
+    # ------------------------------------------------------------------ the opening
+    "When a page is thrown out, where does it go?":
+        "一页被扔出去时，它去了哪里？<bookmark mark='a'/>这要看脏位，它说明这一页有没有被改过。<bookmark mark='b'/>干净的页来自文件，而且和文件一样，直接丢掉就行。<bookmark mark='c'/>脏页得先写出去。堆或栈的页根本没有文件，所以它去交换空间，磁盘上专门留出的一块地方。<bookmark mark='d'/>这让缺页的代价翻倍。在那项任务的序列上，八个页框时，LRU 扔掉的页有百分之四十四是脏的。<bookmark mark='e'/>所以内核不会干等。一个帮手在后台成批写回脏页，并备好一池空闲页框。这样缺页时只要读就行了。",
+    # ------------------------------------------------------------------ the opening
+    "Let's open one of those tables. It belongs to the first process from the opening.":
+        "我们打开其中一张表看看。它属于开头的第一个进程。<bookmark mark='a'/>先是库的代码，然后是三页缓冲区，再是程序自己的代码，和它的数据页。<bookmark mark='b'/>接着是二百四十九个从没映射过的页，最顶上是栈。<bookmark mark='c'/>这些位告诉你每一页是做什么用的。代码可以读、可以执行，绝不能写。数据可以写，绝不能执行。硬件还标出了哪些用过，哪些改过。<bookmark mark='d'/>二百五十六页里只映射了七页。一个一 MiB 的地址空间，只用了二十八 KiB 内存。<bookmark mark='e'/>栈比代码高出整整一 MiB。中间的空隙不花钱，还给两边都留了生长的余地。",
+    # ------------------------------------------------------------------ the opening
+    "On Linux, those inside walls are called namespaces.":
+        "在 Linux 上，这些隔墙叫做命名空间。<bookmark mark='a'/>我们在这台机器上造一个，不用任何特权，再在里面启动一个 shell。<bookmark mark='b'/>这个 shell 以为自己是一号进程，还以为自己是 root。让它列出进程，它只看见三个：它自己，和刚运行的两条命令。而在外面，这台机器正运行着八十二个。<bookmark mark='c'/>命名空间有八种，分别管进程、文件、网络、用户号，还有四样小一点的东西。<bookmark mark='d'/>墙拦不住有人把热水用光。这要靠控制组，它限制一组进程能用多少处理器时间或内存。<bookmark mark='e'/>再加上一棵用来运行的文件树，就有了容器。2013年，Docker 把这三样合在一起，做成了人人能用的样子。",
+    # ------------------------------------------------------------------ the opening
+    "Which should you choose? <bookmark mark='a'/> A virtual machine boots a kernel, in seconds. A container starts a process, in milliseconds. <bookmark mark='b'/> Each virtual machine holds a whole kernel in memory. Containers share one. <bookmark mark='c'/> But a virtual machine's only door to the host is the hypervisor, which has few kinds of exit. A container's door is the whole of Linux, some four hundred and fifty system calls. <bookmark mark='d'/> So one kernel bug can break out of every container. <bookmark mark='e'/> It happened in 2016. Dirty COW, a race in the copy-on-write code from chapter nine, let any process write to files it could only read. <bookmark mark='f'/> The industry looked for a middle way. Google's gVisor puts a second kernel in user space. Amazon's Firecracker builds virtual machines so small that they boot in about a hundred and twenty-five milliseconds. <bookmark mark='g'/> Amazon's serverless functions each run in one.":
+        "该选哪一种？<bookmark mark='a'/>虚拟机要启动一个内核，以秒计。容器只启动一个进程，以毫秒计。<bookmark mark='b'/>每台虚拟机在内存里都有一整个内核。容器共用一个。<bookmark mark='c'/>但虚拟机通向宿主的唯一一扇门是监控器，退出的种类很少。容器的门是整个 Linux，大约四百五十个系统调用。<bookmark mark='d'/>所以一个内核漏洞就能让所有容器失守。<bookmark mark='e'/>2016年就发生过。Dirty COW，第九章写时复制代码里的一个竞态，让任何进程都能写它本来只能读的文件。<bookmark mark='f'/>业界在找中间道路。谷歌的 gVisor 在用户空间放了第二个内核。亚马逊的 Firecracker 造的虚拟机非常小，大约一百二十五毫秒就能启动。<bookmark mark='g'/>亚马逊的每个无服务器函数都在其中一台里运行。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "People are attacking this from several sides.":
+        "人们从几个方向来攻克它。<bookmark mark='a'/>2013年的一个想法，在普通分页之外，给服务器巨大的堆单独配一对基址和界限。<bookmark mark='b'/>另一个想法是保留一张小小的区间表，每项覆盖一长段内存。<bookmark mark='c'/>Ingens 和 HawkEye 决定内核什么时候该把小页合成大页，既不浪费内存，也不偏袒某个进程。<bookmark mark='d'/>Midgard 推迟翻译：缓存使用一种中间的地址，只有真正去内存时才需要真实的地址。<bookmark mark='e'/>2023年的 Mosaic 页，只允许每页放在少数几个页框里，这样一项就能描述好几页。<bookmark mark='f'/>再看看前两个。它们就是第二章的段，换了个角色又回来了。",
+    # ------------------------------------------------------------------ the opening
+    "So here are the forty-six, and the hardware beneath them.":
+        "这就是那四十六条，以及它们下面的硬件。<bookmark mark='a'/>Pebble 得到一个内存管理单元，有两级遍历、十六项的 TLB 和三种新的缺页。<bookmark mark='b'/>启动时，内核为每个进程建一张表。第零项是内核，代码页可读可执行，数据页可读可写。<bookmark mark='c'/>上下文切换多了两条指令。它们取出并写入页表寄存器，这同时会清空 TLB。<bookmark mark='d'/>陷阱处理程序多了这一段。如果缺页落在进程自己的范围内，而那一页还没有映射，就给它一个填满零的新页框，再把那条指令运行一遍。<bookmark mark='e'/>其他任何缺页都会让进程被杀掉，和以前一样。<bookmark mark='f'/>内核就这样从二百八十四条指令变成三百三十条。",
+    # ------------------------------------------------------------------ the opening
+    "Memory needs the same trick, and now there are two sets of tables. The guest's table leads to what it thinks is real memory. The hypervisor's table leads from there to the real thing.":
+        "内存也需要同样的办法，于是有了两套表。客户机的表通向它以为的真实内存。监控器的表再从那里通向真正的内存。<bookmark mark='a'/>现代硬件两套都走。要读客户机表里的一项，先得找到那张表真正在哪里，而这本身就是一整次遍历。<bookmark mark='b'/>客户机四级，每级读五次，再为最终地址读四次：一共二十四次内存读取，而普通的遍历只要四次。<bookmark mark='c'/>一般地，是 n 加一乘以 m 加一，再减一。<bookmark mark='d'/>在有这种硬件之前，监控器维护一张合并的表，叫做影子页表，还得捕捉客户机对自己表的每一次修改。<bookmark mark='e'/>嵌套分页，AMD 在2007年、英特尔在2008年推出，结束了这种做法。代价是更长的遍历，所以大页在虚拟机里更加重要。",
+    # ------------------------------------------------------------------ the opening
+    "The x86, the processor in most PCs, failed the test.":
+        "x86，大多数个人电脑里的处理器，没有通过这个检验。<bookmark mark='a'/>它有十七条敏感指令不会陷入。其中一条 popf，会悄悄忽略关中断的那一位，所以客户机内核甚至不知道自己失败了。杆动了，铃却没响。<bookmark mark='b'/>1999年，VMware 绕了过去：在客户机内核运行时改写它的代码，替换掉麻烦的指令。用户代码则直接运行。<bookmark mark='c'/>2003年，Xen 修改了客户机内核，让它公开地调用监控器。<bookmark mark='d'/>后来英特尔和 AMD 在内核之下加了一种新模式，x86 通过了检验。<bookmark mark='e'/>可测下来，第一代硬件方案比 VMware 的软件还慢，因为每次退出到监控器都太昂贵了。",
+    # ------------------------------------------------------------------ the opening
+    "IBM sold simulators like that for whole computers in 1972. The system was called VM three-seventy.":
+        "1972年，IBM 就在卖这样的模拟器，模拟的是整台计算机。那个系统叫做 VM/370。<bookmark mark='a'/>做法是这样。让客户机的内核原封不动地在用户态运行。它下面有一个小程序，握着真正的权力，叫做虚拟机监控器。<bookmark mark='b'/>客户机内核要做特权操作时，比如写控制寄存器，它就会陷入。监控器在它为这个客户机保存的寄存器副本上把事办好，然后返回。<bookmark mark='c'/>1974年，波佩克和戈德堡弄清了什么时候能这样做。如果一条指令读取或改变机器的模式、控制状态或设备，就称它为敏感指令。<bookmark mark='d'/>如果它在用户态会陷入，就称它为特权指令。<bookmark mark='e'/>如果每条敏感指令都是特权指令，这个办法就行得通：每根重要的杆都会响铃。<bookmark mark='f'/>Pebble 通过了。四条特权指令在用户态都会陷入，碰设备页也一样。<bookmark mark='g'/>当客户机里的程序发起系统调用时，监控器把它转交过去。它像硬件那样设置好客户机的寄存器副本，然后跳到客户机内核。",
+    # ------------------------------------------------------------------ the opening
+    "In 2018 the walls turned out to be thin.":
+        "2018年，人们发现墙其实很薄。<bookmark mark='a'/>这种攻击叫做 Meltdown。在许多英特尔处理器上，程序读取内核地址时会被拦下，但太晚了：处理器已经抢先往前跑，用上了那个数据。<bookmark mark='b'/>数据在缓存里留下了痕迹，程序可以在那里找到它。光靠那个特权位，已经保不住内核的秘密。<bookmark mark='c'/>补救办法是给每个进程两张表。在用户态，几乎不映射内核，只留下处理入口的那几页。<bookmark mark='d'/>于是每次系统调用和中断都得换表。有带标识的 TLB 项，这很便宜。没有的话，每次都要清空 TLB，有些工作负载慢了三分之一。<bookmark mark='e'/>这台机器报告自己不受影响。新的芯片在硬件里修好了这个缺陷，所以 Linux 在这里省去了隔离。",
+    # ------------------------------------------------------------------ the opening
+    "How do these rules do on a real program?":
+        "这些规则在真实程序上表现如何？<bookmark mark='a'/>我们记录了那项任务的十二万次内存引用，涉及三十九个页，并在每种内存大小下重放。<bookmark mark='b'/>八个页框时，最优解缺页一万二千次，LRU 两万三千次，FIFO 两万九千次。<bookmark mark='c'/>LRU 总在另外两者之间，时钟算法紧跟其后。<bookmark mark='d'/>而 LRU 的整条曲线，只要把记录读一遍就能得到。马特森和同事在1970年发现了这个窍门，至今人们还用它来决定缓存多大。<bookmark mark='e'/>四十个页框时，一切都装得下，只有第一次碰到时才缺页。",
+    # ------------------------------------------------------------------ the opening
+    "How bad can this guess be?":
+        "这个猜法能糟到什么程度？<bookmark mark='a'/>让四个页循环使用，只有三个位置。最近最少使用，也就是 LRU，总是恰好扔掉下一个要用的页。所以每一次都缺页。<bookmark mark='b'/>最好的规则知道未来，LRU 缺页一百二十次时，它只缺四十二次。有 k 个页框时，一个足够刁钻的序列，能让任何固定的规则缺页约为最优的 k 倍。<bookmark mark='c'/>1985年，斯利特和塔扬证明，LRU 绝不会比这更糟，而且没有哪条固定的规则能保证更好。但如果给 LRU 两倍于最优解的内存，倍数就降到二以下。<bookmark mark='d'/>在那项任务的真实序列上，它还要更好。有两倍内存时，LRU 直接胜过最优解。真实的程序并不存心为难你。",
+    # ------------------------------------------------------------------ the opening
+    "When memory is full, some page has to go.":
+        "内存满了，总得有一页离开。<bookmark mark='a'/>哪一页？<bookmark mark='b'/>1966年，拉斯洛·贝拉迪证明，最好的选择是你最晚才会用到的那一页。<bookmark mark='c'/>这是它在他自己的例子上、三个页框时的表现。缺页七次，没有什么能做得更好。<bookmark mark='d'/>证明靠一次交换。假设某个方案扔掉了 f 页，而最好的规则说该扔 e。也就是说 f 会比 e 更早被用到。<bookmark mark='e'/>那就改成扔掉 e，然后照搬原来的方案。下一次要用 f 时，我们要么有它，要么付出原方案本来也要付的那一次缺页。所以我们绝不会更差，而且和最好的规则多一致了一步。这样重复下去，任何方案都会变成最好的规则。<bookmark mark='f'/>但这条规则需要知道未来。它是一把尺子，用来衡量那些只能从过去猜测的策略。",
+    # ------------------------------------------------------------------ the opening
+    "So how does the room get built? A program touches a page that isn't there.":
+        "那么，房间是怎么搭起来的？一个程序碰了一个不存在的页。<bookmark mark='a'/>它想存点东西。硬件遍历页表，发现这一项无效。<bookmark mark='b'/>它陷入内核，并记下原因和地址。<bookmark mark='c'/>内核检查这个地址属于这个进程，然后取一个空页框。往里面填零，或者填从磁盘读来的数据。它写好表项，返回到刚才那条存储指令，这次就成功了。<bookmark mark='d'/>失败的那条指令等于没发生过，所以可以再来一次。<bookmark mark='e'/>这叫做按需分页：不碰就不映射。<bookmark mark='f'/>PebbleOS 现在就会这样做。碰十六个新页，就有十六次缺页。每次大约三千三百条内核指令，几乎全是在写零。",
+    # ------------------------------------------------------------------ the opening
+    "A walk costs our machine two extra memory reads for every access, and a modern one up to five. So the hardware keeps its own slip of paper: a small cache of recent translations, called the translation lookaside buffer, or TLB.":
+        "一次遍历让我们的机器每次访问多读两次内存，现代机器最多五次。所以硬件也有自己的小纸条：一个存放最近翻译的小缓存，叫做翻译后备缓冲器，简称 TLB。<bookmark mark='a'/>我们把那项任务作为两个进程来运行，用不同大小的 TLB。<bookmark mark='b'/>四项时，百分之三点五的访问未命中。八项时，不到百分之一。十六项时，一万一千次里才有一次。<bookmark mark='c'/>但每个进程有自己的翻译，所以我们的机器一切换进程，就把整张纸条扔掉。每五百条指令切换一次，未命中就增加到八倍。补救办法是给每一项标上它属于哪个进程。这样表项就能熬过切换：四十三次未命中，而不是五百零八次。<bookmark mark='d'/>真实的处理器有两级 TLB，都带标识。",
+    # ------------------------------------------------------------------ the opening
+    "Real machines have far more addresses to cover.":
+        "真实的机器要覆盖的地址多得多。<bookmark mark='a'/>对 x86-64 的四十八位来说，一张平铺的表要五百一十二 GiB，而且每个进程一张。我们的只要四 MiB。<bookmark mark='b'/>所以 x86-64 用四级，每级九位。<bookmark mark='c'/>从2019年起，服务器可以用五级。那样一个地址在真正读到之前，可能要多读五次内存。<bookmark mark='d'/>少数设计，比如 PowerPC 和 Itanium，把表反了过来：每个物理页框一项，用哈希来找。",
+    # ------------------------------------------------------------------ the opening
+    "Suppose we did keep one long list. A thirty-two-bit address space has a million pages, so that's four mebibytes of table for every process, nearly all of it saying not mapped.":
+        "假设我们真的留一张长长的清单。三十二位的地址空间有一百万个页，所以每个进程要四 MiB 的表，而且几乎每一项都写着未映射。<bookmark mark='a'/>那就把它变成一棵树。第一级有一千零二十四项，每项覆盖四 MiB。<bookmark mark='b'/>我们的进程只用到其中两项。第零项用一个大页映射内核。<bookmark mark='c'/>第一项指向第二张表，那里列着真正存在的页。<bookmark mark='d'/>每一级读页号的十位。<bookmark mark='e'/>而最上面的一个空项，不用第二张表就覆盖了四 MiB。<bookmark mark='f'/>所以我们的进程只要八 KiB 的表，而不是四 MiB。<bookmark mark='g'/>代价是每次翻译，每一级都要读一次内存。",
+    # ------------------------------------------------------------------ the opening
+    "Now watch one address being looked up. The hardware does this by itself.":
+        "现在看一个地址是怎么查的。这件事硬件自己就会做。<bookmark mark='a'/>一个控制寄存器，ptbr，说明这个进程的第一张表在哪里。地址的前十位在里面选一项，指向第二张表。<bookmark mark='b'/>接下来的十位在那张表里选一项，它给出页框。加上偏移，就得到真正的地址。<bookmark mark='c'/>两个进程用的位完全一样。但内核给了它们不同的表，通向不同的页框。所以同一个地址，在一个进程里是一，在另一个里是二。<bookmark mark='d'/>每张第一级表的第零项都一样。它映射的是内核，原因第十章再讲。",
+    # ------------------------------------------------------------------ the opening
+    "In a small village, a notebook with sixty-four addresses covers everybody you know.":
+        "在一个小村子里，一本记着六十四个地址的本子，就够装下你认识的所有人。<bookmark mark='a'/>后来你搬进一座几百万人的城市，手里还是那本本子。<bookmark mark='b'/>你整天都在查人住哪儿。<bookmark mark='c'/>我们的计算机就是这样。内存大了无数倍，而让它变快的那张小清单几乎没有变长。",
+    # ------------------------------------------------------------------ the opening
+    "Here's a guess for you. Our kernel is two hundred and eighty-four instructions long.":
+        "请你猜一猜。我们的内核有二百八十四条指令。<bookmark mark='a'/>现在我们想让每个程序都有自己的内存，用到时才建，代码还要锁住不许改。<bookmark mark='b'/>你觉得要加多少条指令？再来一倍？一千条？<bookmark mark='c'/>答案是四十六条。难的部分由硬件去做，每次访问都做；内核只管填一张表。",
+    # ------------------------------------------------------------------ the opening
+    "You need somewhere for fifty guests to sleep.":
+        "你得给五十位客人安排住处。<bookmark mark='a'/>你可以盖五十栋小房子，每栋都有自己的锅炉。很私密，也又慢又贵。<bookmark mark='b'/>也可以在一栋大楼里隔出墙来，大家共用一个锅炉。一个下午就好了。<bookmark mark='c'/>但要是那个锅炉爆了，所有人都会湿透。",
+    # ------------------------------------------------------------------ the opening
+    "A trainee pilot sits in a flight simulator.":
+        "一名见习飞行员坐在飞行模拟器里。<bookmark mark='a'/>推动操纵杆，发动机轰鸣。向左倾斜，地平线也歪了。<bookmark mark='b'/>没有一根杆连着发动机。每一根都会在隔壁房间响一声铃，那里的计算机算出该发生什么。<bookmark mark='c'/>你能把一整个操作系统放进模拟器吗？它又能不能发现？",
+    # ------------------------------------------------------------------ the opening
+    "You have a chocolate bar of sixteen squares, and a friend wants three.":
+        "你有一块十六格的巧克力，朋友想要三格。<bookmark mark='a'/>掰成两半。把其中一半再掰开。给出四格。<bookmark mark='b'/>浪费了一格，但你手里剩下的都又大又整齐。<bookmark mark='c'/>而且这块巧克力有一个真巧克力没有的本事。一块还回来时，会和它的另一半重新接上，可以再掰一次。",
+    # ------------------------------------------------------------------ the opening
+    "In a bank, the vault is in the same building as the customers. A thick door keeps them out.":
+        "在银行里，金库和顾客在同一栋楼里。一扇厚门把他们挡在外面。<bookmark mark='a'/>几十年来，人人都信任那扇门。<bookmark mark='b'/>后来有人发现，拉一下门把，再把耳朵贴在墙上，就能听见里面的数字。<bookmark mark='c'/>门从来没有打开过。2018年，就因为一个这样的发现，许多计算机的系统不得不改造。",
+    # ------------------------------------------------------------------ the opening
+    "Thirty pupils need the same worksheet.":
+        "三十个学生需要同一份练习。<bookmark mark='a'/>你可以复印三十份。<bookmark mark='b'/>也可以把一份钉在墙上，让大家都去看。<bookmark mark='c'/>要是有人想在上面写字，那时再给他复印，而且只复印他要写的那一页。大多数人根本不会写。",
+    # ------------------------------------------------------------------ the opening
+    "Three friends do their homework at one small table, and it works.":
+        "三个朋友在一张小桌上写作业，还行。<bookmark mark='a'/>第四个人坐了下来。现在放不下所有人的书了。<bookmark mark='b'/>要摊开你的书，就得把别人的推到地上。他捡起来，又把你的推下去。<bookmark mark='c'/>四个人看上去都很忙，却没有人在写作业。每个人到底需要多大的桌面？",
+    # ------------------------------------------------------------------ the opening
+    "Your worktop holds three jars, and the rest are down in the cellar.":
+        "你的台面只放得下三个罐子，其余的都在地窖里。<bookmark mark='a'/>你需要第四个，所以三个里得拿走一个。<bookmark mark='b'/>要是你知道今天要做的所有菜，那就简单了：把最晚才用到的那个拿下去。<bookmark mark='c'/>可你不知道。那你猜哪一个？猜错了，就得再跑一趟楼梯。",
+    # ------------------------------------------------------------------ the opening
+    "The town in an old western is mostly painted fronts, with nothing behind the doors.":
+        "老西部片里的小镇大多只是画好的门面，门后什么都没有。<bookmark mark='a'/>假如一个演员伸手去开一扇通向虚无的门。所有人都定住。<bookmark mark='b'/>木匠冲进来，把房间搭好，再冲出去。<bookmark mark='c'/>演员再次伸手握住门把，走了进去。他根本不知道那间屋子本来不存在。程序的内存也可以这样搭。",
+    # ------------------------------------------------------------------ the opening
+    "You're reading a novel in a language you barely know.":
+        "你在读一本小说，用的是你几乎不懂的语言。<bookmark mark='a'/>每个词都去查，比读还慢。<bookmark mark='b'/>可总是那几个词反复出现。于是你把它们写在一张纸条上，当书签用。<bookmark mark='c'/>很快你就几乎不碰词典了。纸条上只有二十个词，却几乎总是够用。",
+    # ------------------------------------------------------------------ the opening
+    "How does a letter find one house among all the houses in the world?":
+        "一封信怎么在全世界的房子里找到那一栋？<bookmark mark='a'/>没有人有一份所有地址的清单。第一位分拣员只看国家。<bookmark mark='b'/>在那个国家，有人看城市。在那座城市，有人看街道。<bookmark mark='c'/>而一座不存在的城市，没有人会给它留一份街道清单。一张几乎全空的巨大表格，就该这样存。",
+    # ------------------------------------------------------------------ the opening
+    "Somebody drops a novel, and the pages scatter across the floor.":
+        "有人把一本小说掉在地上，书页散了一地。<bookmark mark='a'/>你不去按顺序排好。你把它们放到任何空着的架子上，再列一张表：第一页在七号架，第二页在三号架。<bookmark mark='b'/>要读第二页第十二行，先查是哪个架子。第十二行还是第十二行。<bookmark mark='c'/>有了这张表，任何一页都不必挨着另一页。",
+    # ------------------------------------------------------------------ the opening
+    "On a street with no marked bays, people park wherever there is room.":
+        "在一条没有画车位的街上，大家见空就停。<bookmark mark='a'/>车来车走，中间留下一段段空隙。<bookmark mark='b'/>这时来了一辆公交车。把所有空隙加起来，够停两辆公交车。可没有一段空隙放得下一辆。<bookmark mark='c'/>地方是有的，却派不上用场。内存也会出一模一样的毛病。",
+    # ------------------------------------------------------------------ the opening
+    "Once, a phone number belonged to a wall. Move house, and everyone who knew your number had the wrong one.":
+        "从前，电话号码属于一面墙。一搬家，所有知道你号码的人手里的号码就都错了。<bookmark mark='a'/>手机号码属于你自己。你走到哪里它都不变，由网络去查你在哪儿。<bookmark mark='b'/>程序从前用的是老式的那种地址，绑在内存的某个位置上。要给它们新式的那种，需要什么？",
+    # ------------------------------------------------------------------ the opening
     "Two people live at number twelve, High Street. They are both at home, and they have never met.":
         "有两个人都住在高街十二号。他们都在家，却从没见过面。<bookmark mark='a'/>这不奇怪。同一个地址，在两座不同的镇子里。<bookmark mark='b'/>你计算机上的每个程序都是这样生活的。每一个都以为整块内存归自己所有，门牌号都从同一处开始。<bookmark mark='c'/>它用的地址没有一个是真的。有个东西在翻译每一个地址，每秒几十亿次，从不弄混。我们来当场抓住它。",
     # ------------------------------------------------------------------ Hook

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (BG, HEAD, LAM, NO, PART, T0C, T1C, T2C, YES, load, mono, num)
 
@@ -7,8 +9,24 @@ from videos.cs.cs33.common import (BG, HEAD, LAM, NO, PART, T0C, T1C, T2C, YES, 
 class Monitors(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.monitor()
         self.mesa()
+
+    def way_in(self):
+        with self.voiceover(
+            "A friend texts you: the bakery has one loaf left. <bookmark mark='a'/> You wake up, get dressed, and "
+            "walk over. <bookmark mark='b'/> The message was true when it was sent. But somebody else was "
+            "quicker. <bookmark mark='c'/> So you look at the shelf before you get out your wallet. Programs "
+            "often forget to look."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > loaf"), r"one loaf left"),
+                B.Panel(picture("bed > clock"), r"by the time you get there"),
+                B.Panel(picture("!loaf + p1"), r"someone was quicker"),
+                B.Panel(picture("eye > shelf"), r"so look again before you pay"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Monitors and condition variables", r"Why \texttt{while} and not \texttt{if}?", lit=(1974, 1980), extra=((1974, r"Hoare: \ monitors"), (1980, r"Lampson and Redell: \ Mesa")), part=PART, said="Chapter seven. Monitors and condition variables.")

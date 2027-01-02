@@ -56,11 +56,11 @@ class Outro(WatchScene):
             (r"memory-safety attacks, \ and ASLR", [55]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. In Part 33, threads share one address space, which brings races, and the TLB "
-            "shootdowns we just met. Part 34 adds a disk to PebbleOS, with a page cache and memory-mapped files. Part "
-            "35's databases keep their own buffer pool, with their own replacement policy. Part 45 builds the cloud "
-            "from microVMs and containers. Part 48 meets LRU again, as caches in front of services. And Part 55 "
-            "attacks memory safety, and the address-space randomisation that defends it."
+            
+            "You'll meet all of this again. In Part 33, threads share one address space, and that brings races. "
+            "Part 34 puts a disk under PebbleOS. Part 35's databases choose for themselves which pages to keep. "
+            "Part 45 builds the cloud out of tiny virtual machines. And Part 55 is about attacks on memory, and "
+            "how scattered addresses defend it."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)

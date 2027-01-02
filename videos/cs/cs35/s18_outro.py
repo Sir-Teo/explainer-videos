@@ -57,11 +57,11 @@ class Outro(WatchScene):
             (r"shards, \ replicas and caches in front of a database", [48]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 39 stretches transactions across machines, with two-phase commit and "
-            "Spanner's clocks. Part 43 builds services on top of a database, with idempotent requests and sagas in "
-            "place of distributed transactions. Part 46 turns the write-ahead log into a stream that other systems "
-            "follow, and builds warehouses on column stores. Part 47 scales the inverted index to the web. And Part 48 "
-            "puts shards, replicas and caches in front of a database."
+            
+            "You'll meet all of this again. Part 39 stretches transactions across machines. Part 43 builds "
+            "services on top of a database. Part 46 turns the write-ahead log into a stream that other systems "
+            "follow, and builds warehouses on column stores. Part 47 scales the inverted index to the web. And "
+            "Part 48 puts shards, replicas and caches in front of a database."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -81,12 +81,13 @@ class Outro(WatchScene):
                         r"constraints"),
         ])
         with self.voiceover(
-            "In practice. Start with PostgreSQL; use SQLite inside a program and DuckDB for analysis on one machine. "
-            "When a query is slow, run EXPLAIN ANALYZE and compare the estimated rows with the actual rows: a large gap "
-            "means the statistics are stale or the columns are correlated. Index the columns your queries filter, join "
-            "and sort on, and remember that every index slows every write. Know your isolation level, which is usually "
-            "read committed, and when an invariant spans several rows, like the doctors on call, use serializable and "
-            "retry on aborts. And normalize first; denormalize only when you have measured why."
+            
+            "In practice, start with PostgreSQL. Use SQLite inside a program, and DuckDB for analysis on one "
+            "machine. When a query is slow, run EXPLAIN ANALYZE and compare the estimated rows with the actual "
+            "ones: a large gap means stale statistics, or correlated columns. Index the columns your queries "
+            "filter, join and sort on, but every index slows every write. Know your isolation level. It's usually "
+            "read committed. When a rule spans several rows, like the doctors on call, use serializable, and "
+            "retry on aborts. And normalize first."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)

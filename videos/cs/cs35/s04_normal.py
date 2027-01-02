@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, load, rel_table)
 
@@ -13,9 +16,25 @@ def attrs(s: str) -> str:
 class Normal(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.anomalies()
         self.dependencies()
         self.decompose()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your grandmother's phone number is on the fridge, in the address book, and on a note in the car. "
+            "<bookmark mark='a'/> Then she moves, and gets a new number. You change two of the three. <bookmark "
+            "mark='b'/> Six months later, you're stuck on a motorway, calling a stranger. <bookmark mark='c'/> "
+            "You wrote one thing in three places. Badly designed tables have the same illness."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clipboard*3"), r"one number, three places"),
+                B.Panel(B.row(B.pic('clipboard', 2.2), pix.tick(1.0), B.pic('clipboard', 2.2), pix.tick(1.0), B.pic('clipboard', 2.2), pix.cross(1.0) if hasattr(pix, 'cross') else B.say_('?', '#FF7A7A', 130), buff=0.5), r"two changed, one forgotten"),
+                B.Panel(picture("car + phone > ?"), r"wrong number"),
+                B.Panel(B.row(B.say_('1', '#FFD166', 150), B.arrow(), B.say_('3', '#FF7A7A', 150), buff=0.9), r"one fact, written three times"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Dependencies and normal forms", r"What makes a table design wrong?", lit=(1974,), extra=((1974, r"Armstrong; \ Boyce--Codd normal form"),), part=PART, said="Chapter three. Dependencies and normal forms.")

@@ -57,11 +57,11 @@ class Outro(WatchScene):
             (r"availability arithmetic and failure in production", [50]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 35's database keeps a write-ahead log, recovers with ARIES, and indexes with "
-            "B-plus trees and this part's LSM trees. Part 39 puts copies on other machines, because one machine's "
-            "disks are never enough. Part 45 prices durability in the cloud. Part 46 builds streaming systems on the "
-            "partitioned log, the sequential write at datacenter scale. And Part 50 does availability arithmetic "
-            "with the failure rates of chapter 12."
+            
+            "You'll meet all of this again. Part 35's database keeps a write-ahead log, and indexes with B-plus "
+            "trees and this part's LSM trees. Part 39 puts copies on other machines. Part 45 prices durability in "
+            "the cloud. Part 46 builds streaming systems on one long sequential log. And Part 50 works out "
+            "availability from failure rates like those in chapter 12."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -79,12 +79,12 @@ class Outro(WatchScene):
             (r"engines", r"LSM for write-heavy data, \ B-trees for reads; \ tune compaction for the workload"),
         ])
         with self.voiceover(
-            "In practice. Use ext4 or XFS unless you need checksums and snapshots, which ZFS and btrfs give. To "
-            "replace a file durably, write a new one, fsync it, rename it over the old, and fsync the directory; and "
-            "if fsync ever fails, treat the data as lost. Leave flash some spare room, keep TRIM on, and watch its "
-            "wear. Protect large disks with RAID 6 or mirrors, scrub them, and remember that RAID is not a backup: it "
-            "faithfully copies your mistakes. And pick an LSM engine for write-heavy data, a B-tree for read-heavy, "
-            "and tune compaction to the workload."
+            
+            "In practice, use ext4 or XFS, or ZFS or btrfs if you need checksums and snapshots. To replace a file "
+            "safely: write a new one, fsync it, rename it over the old, and fsync the directory. If fsync ever "
+            "fails, treat the data as lost. Leave flash some spare room, and keep TRIM on. Protect large disks "
+            "with RAID 6 or mirrors, and scrub them. RAID is no backup: it faithfully copies your mistakes. And "
+            "pick an LSM engine for write-heavy data, a B-tree for read-heavy."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -11,23 +12,41 @@ from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, gri
 class Protection(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.danger()
         self.hardware()
         self.experiment()
+
+    def way_in(self):
+        with self.voiceover(
+            "Four friends share a flat. <bookmark mark='a'/> One leaves the gas on, and nobody can use the "
+            "kitchen. <bookmark mark='b'/> One eats whatever is in the fridge, whoever it belongs to. <bookmark "
+            "mark='c'/> And one gets into the shower and never comes out. <bookmark mark='d'/> What would have to "
+            "be built into the flat to stop them?"
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("house + p1*4"), r"one flat, four friends"),
+                B.Panel(picture("flame"), r"one stops everything"),
+                B.Panel(picture("burger"), r"one takes what isn't theirs"),
+                B.Panel(picture("drop + hourglass"), r"one never lets go"),
+                B.Panel(picture("lock + door"), r"build the rules into the walls"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Protection: \ the mode bit", r"What stops one program from wrecking another?", lit=(1961, 1964), extra=((1961, r"CTSS"), (1964, r"System/360: \ supervisor state")), part=PART, said="Chapter two. Protection, and the mode bit.")
 
     def danger(self):
         with self.voiceover(
-            "Before time-sharing, the one program running owned the machine, and could do anything. With several "
-            "programs at once, any one of them can ruin everybody's day, in three ways. <bookmark mark='a'/> By an "
-            "instruction: halting the machine, or reprogramming a device. <bookmark mark='b'/> By memory: storing "
-            "over the kernel, or over another program's data. <bookmark mark='c'/> And by time: a loop that never "
-            "gives the processor back. <bookmark mark='d'/> On the Pebble we have built so far, a single halt in "
-            "any program stops everything. <bookmark mark='e'/> So the hardware must take three things away from "
-            "ordinary programs: some instructions, most of memory, and control of time. <bookmark mark='f'/> And "
-            "there must be exactly one way to ask for them back, through the kernel."
+            
+            "When a computer ran one program at a time, that program owned the machine. Run several together, and "
+            "any one of them can ruin everybody's day. <bookmark mark='a'/> It can execute a bad instruction: "
+            "halt the machine, or reprogram a device. <bookmark mark='b'/> It can write over somebody else's "
+            "memory, or the kernel's. <bookmark mark='c'/> And it can loop, and never give the processor back. "
+            "<bookmark mark='d'/> On the Pebble we've built so far, one halt in any program stops everything. "
+            "<bookmark mark='e'/> So the hardware must take three things away from ordinary programs: some "
+            "instructions, most of memory, and control of time. <bookmark mark='f'/> And there must be exactly "
+            "one way to ask for them back, through the kernel."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.pair(B.pic("code_page"), D.laptop(2.4), h=2.6, w=3.6, buff=0.7), r"one program, alone, can do anything"),
@@ -68,16 +87,17 @@ class Protection(WatchScene):
                   r"back to the kernel", font_size=21, color=LAM),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Here is what Pebble gains, in under two hundred lines of the emulator. <bookmark mark='a'/> Four "
-            "instructions, in the opcodes we left free in Part 6. E-call traps into the kernel; it is the one door. "
-            "E-ret returns from a trap. And two instructions read and write control registers. <bookmark mark='b'/> "
-            "The control registers hold the mode, where a trap happened and why, where traps should go, a countdown "
-            "timer, and the bounds of the memory the running program may touch. <bookmark mark='c'/> And one bit of "
-            "state, the mode. The machine starts in kernel mode, and the only way down to user mode is e-ret. "
-            "<bookmark mark='d'/> In user mode, the privileged instructions are illegal, and any address outside "
-            "the bounds, or in the device page, is a fault. <bookmark mark='e'/> The timer counts instructions down; "
-            "at zero it interrupts whatever is running, and hands the processor back to the kernel. IBM's System/360 "
-            "had the same idea in 1964, and called the two modes the problem state and the supervisor state."
+            
+            "So let's add that door to Pebble. It takes under two hundred lines of the emulator. <bookmark "
+            "mark='a'/> There are four new instructions. E-call is the door: it takes a program into the kernel. "
+            "E-ret comes back. The other two read and write a set of private notes, called control registers. "
+            "<bookmark mark='b'/> Those notes say why we entered the kernel and where to go back to, how long "
+            "until the timer rings, and which memory the running program may touch. <bookmark mark='c'/> One bit "
+            "matters most: the mode. The machine starts in kernel mode, and the only way down to user mode is "
+            "e-ret. <bookmark mark='d'/> In user mode, the powerful instructions are illegal, and so is any "
+            "address outside your own memory. Try one, and the hardware stops you. <bookmark mark='e'/> The timer "
+            "counts instructions down. At zero it interrupts whatever is running, and the kernel has the "
+            "processor back. IBM's System/360 had the same two modes in 1964."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

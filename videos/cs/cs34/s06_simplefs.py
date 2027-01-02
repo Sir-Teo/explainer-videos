@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (BITS, FILEC, GREY_B, HEAD, JRN, KERN, META, PART, ROLEC, YES, blk, layout_bar,
                                    load, mono, num)
@@ -8,9 +11,25 @@ from videos.cs.cs34.common import (BITS, FILEC, GREY_B, HEAD, JRN, KERN, META, P
 class SimpleFS(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.layout()
         self.inode()
         self.lookup()
+
+    def way_in(self):
+        with self.voiceover(
+            "Moving day. Three hundred brown boxes, all alike, and somewhere in there is the kettle. <bookmark "
+            "mark='a'/> Number the boxes, and keep a list of what is where. <bookmark mark='b'/> But the list has "
+            "to travel too, in one of the boxes. Which one? <bookmark mark='c'/> Agree on that beforehand. Say, "
+            "box zero. We're about to pack a disk in the same way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("parcel*12 > teacup"), r"where is the kettle?"),
+                B.Panel(picture("clipboard > parcel*6"), r"number them, keep a list"),
+                B.Panel(picture("clipboard > parcel > ?"), r"which box holds the list?"),
+                B.Panel(B.row(D.parcel(2.6), B.say_('0', '#4CD98A', 190), buff=0.9), r"box zero. Agreed"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"A simple file system", r"Where do the inodes and the blocks go?", lit=(1974,), extra=((1974, r"the Unix file system"),), part=PART, said="Chapter five. A simple file system.")

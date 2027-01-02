@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, code, fit_right, load, mono)
 
@@ -7,9 +9,25 @@ from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, cod
 class Fork(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.api()
         self.shell()
         self.costs()
+
+    def way_in(self):
+        with self.voiceover(
+            "You own a bakery, and you'd like to open a bookshop next door. <bookmark mark='a'/> Here's an odd "
+            "way to do it. First build an exact copy of the bakery, half-baked bread and all. <bookmark "
+            "mark='b'/> Then throw out the bread, and bring in the books. <bookmark mark='c'/> It sounds absurd. "
+            "It's how Unix starts a new program, and there is a good reason."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("loaf + shop"), r"you have a bakery"),
+                B.Panel(picture("shop > shop + shop"), r"first, copy all of it"),
+                B.Panel(picture("!loaf > bookshelf"), r"then swap what's inside"),
+                B.Panel(picture("two_docs > wheelie_bin"), r"copy it, then bin the copy?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"fork, \ exec and wait", r"How does one process start another?", lit=(1969, 1973, 2019), extra=((1973, r"pipes"), (2019, r"``A fork() in the road''")), part=PART, said="Chapter six. Fork, exec, and wait.")
@@ -145,17 +163,16 @@ class Fork(WatchScene):
                   r"\ (Part 32 fixes it)", font_size=21, color=KERN),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "What does a new process cost? <bookmark mark='a'/> On this machine, a fork whose child exits at once "
-            "takes a hundred and fifty microseconds. Fork followed by exec of a tiny program takes about a "
-            "millisecond and a quarter, and posix-spawn, which does both in one call, about the same. <bookmark "
-            "mark='b'/> But watch what happens when the parent is using memory. With a gibibyte in use, fork takes "
-            "thirty-three milliseconds. <bookmark mark='c'/> Fork does not copy the memory itself: it copies the map "
-            "of it, and marks every page to be copied later, only if someone writes. That trick is Part 32's. But "
-            "the map grows with the memory. <bookmark mark='d'/> In 2019 researchers from Microsoft, Boston University and ETH "
-            "Zurich argued that fork no longer fits modern systems, and that new code should use spawn. "
-            "<bookmark mark='e'/> PebbleOS has no fork at all. With bounds but no relocation, a copy of a process "
-            "would need the very same addresses. Part 32 gives each process its own addresses, and then fork "
-            "becomes possible."
+            
+            "So what does all that copying cost? <bookmark mark='a'/> On this machine, a fork whose child exits "
+            "at once takes a hundred and fifty microseconds. Fork and then exec takes about a millisecond and a "
+            "quarter, and posix-spawn, one call that does both, about the same. <bookmark mark='b'/> But with a "
+            "gibibyte in use, fork alone takes thirty-three milliseconds. <bookmark mark='c'/> It doesn't copy "
+            "the memory. It copies the map of it, and a page is only copied later, if somebody writes to it. But "
+            "a bigger memory has a bigger map. <bookmark mark='d'/> In 2019 researchers from Microsoft, Boston "
+            "University and ETH Zurich argued that fork no longer fits modern systems, and that new code should "
+            "use spawn. <bookmark mark='e'/> PebbleOS has no fork at all. A copy of a process would need the very "
+            "same addresses. Part 32 gives each process its own, and then fork becomes possible."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

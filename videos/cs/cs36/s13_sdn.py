@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load, mono)
 
@@ -7,9 +9,25 @@ from videos.cs.cs36.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, b
 class Sdn(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.split()
         self.fabrics()
         self.pipeline()
+
+    def way_in(self):
+        with self.voiceover(
+            "In an old town, every traffic light runs on its own timer. <bookmark mark='a'/> Each one does a "
+            "sensible job at its own corner. And on match days, the whole centre locks solid. <bookmark "
+            "mark='b'/> Then the town builds a control room. One screen shows every street, and one desk can "
+            "change every light. <bookmark mark='c'/> Could you run a network from a room like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[VGroup(RoundedRectangle(width=0.9, height=2.3, corner_radius=0.2, color='#9AA5B1', fill_color='#222B36', fill_opacity=1), *[Circle(radius=0.27, stroke_width=0, fill_color=c, fill_opacity=o).shift(UP * y) for c, y, o in zip(('#FF7A7A', '#FFD166', '#4CD98A'), (0.72, 0, -0.72), ops)]) for ops in ((1, .2, .2), (.2, .2, 1), (.2, 1, .2))], buff=1.1), r"every light on its own"),
+                B.Panel(picture("stadium > car*9"), r"and then it locks solid"),
+                B.Panel(picture("p1 > laptop > car*4"), r"one screen, every street"),
+                B.Panel(picture("laptop > server_rack*3"), r"a control room for a network"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Software-defined networks", r"What if the network were a program?", lit=(2008, 2014), extra=((2008, r"OpenFlow"), (2014, r"P4")), part=PART, said="Chapter twelve. Software-defined networks.")
@@ -93,15 +111,17 @@ class Sdn(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "Inside a data centre the network looks different again. <bookmark mark='a'/> Instead of a few huge "
-            "routers, thousands of small identical switches are wired in layers, a Clos network, so that between any "
-            "two racks there are many equally short paths. A four-port fat tree already gives four between every pair "
-            "of pods. <bookmark mark='b'/> Switches spread traffic over the paths by hashing each flow's addresses and "
-            "ports, equal-cost multipath, so that one flow's packets follow one path and stay in order. "
-            "<bookmark mark='c'/> But hashing is the balls-into-bins game of Part 20. With equal flows, the busiest "
-            "path carries one and a half to two times its share. Real flows are heavy-tailed, and a few elephants "
-            "make it two to five times. <bookmark mark='d'/> So fabrics split flows at natural pauses, spray packets "
-            "and reorder them at the receiver, or let a controller with the whole picture place the elephants."
+            
+            
+            "Inside a data centre, the network looks different again. <bookmark mark='a'/> Thousands of small "
+            "identical switches are wired in layers, so that between any two racks there are many equally short "
+            "paths. That's a Clos network. A small one, with four-port switches, already gives four paths between "
+            "every pair of pods. <bookmark mark='b'/> Which path should a packet take? Switches hash each flow's "
+            "addresses and ports, so one flow keeps to one path, in order. That's equal-cost multipath. <bookmark "
+            "mark='c'/> But hashing is Part 20's game of balls and bins. With equal flows, the busiest path "
+            "carries one and a half to two times its share. Real flows are heavy-tailed, and a few elephants make "
+            "it two to five times. <bookmark mark='d'/> So fabrics split flows at natural pauses, or spray "
+            "packets and reorder them at the receiver, or let a controller place the elephants."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono)
 
@@ -15,10 +18,27 @@ def page(color=GREY_D, fill=0.0, w=0.62, h=0.4, text=""):
 class Flash(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cells()
         self.ftl()
         self.amplification()
         self.wear()
+
+    def way_in(self):
+        with self.voiceover(
+            "Suppose the only way to rub anything off a whiteboard were to wipe the whole board. <bookmark "
+            "mark='a'/> To fix one phone number, you'd have to copy everything else first. <bookmark mark='b'/> "
+            "So you'd learn a trick. Cross the old number out, and write the new one in an empty corner. "
+            "<bookmark mark='c'/> Until there are no empty corners left. The memory in your phone works under "
+            "exactly that rule."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("chalkboard"), r"wipe all of it, or nothing"),
+                B.Panel(picture("chalkboard > hand > chalkboard"), r"one number, and a lot of copying"),
+                B.Panel(B.row(pix.cells(['5','5','1','2'], side=1.0, size=60, color='#FF7A7A'), B.arrow(), pix.cells(['5','5','1','7'], side=1.0, size=60, color='#4CD98A'), buff=0.6), r"cross it out, write it elsewhere"),
+                B.Panel(picture("phone > chalkboard"), r"and then the board is full"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Flash", r"How do you rewrite a disk that can only be erased in bulk?", lit=(1984, 1987), extra=((1984, r"Masuoka: \ flash"), (1987, r"NAND flash")), part=PART, said="Chapter three. Flash.")
@@ -99,14 +119,16 @@ class Flash(WatchScene):
         seq = [("A", 0, 0), ("B", 0, 1), ("C", 0, 2), ("D", 0, 3), ("B'", 1, 0), ("A'", 1, 1)]
         cells = {}
         with self.voiceover(
-            "The answer is a piece of software inside every drive, the flash translation layer, and it is a log. "
-            "<bookmark mark='a'/> The host writes logical pages A, B, C, D, and they go to the next free pages, in "
-            "order. <bookmark mark='b'/> Now the host rewrites B. The drive does not touch the old page: it writes "
-            "the new B to the next free page, marks the old one dead, and updates its map from logical to physical "
-            "pages. The same for A. <bookmark mark='c'/> Free pages run out, so a garbage collector picks a victim "
-            "block, copies the pages still alive in it to a fresh block, and erases it. <bookmark mark='d'/> Those "
-            "copies are writes the host never asked for. The ratio of what the flash writes to what the host writes "
-            "is the write amplification, and it costs both speed and lifetime."
+            
+            "The answer is that trick with the crossed-out number. It's a piece of software inside every drive, "
+            "called the flash translation layer. <bookmark mark='a'/> The computer writes pages A, B, C, D, and "
+            "they go to the next free pages, in order. <bookmark mark='b'/> Now it rewrites B. The drive leaves "
+            "the old page alone. It writes the new B to the next free page, marks the old one dead, and updates "
+            "its map of what is where. The same for A. <bookmark mark='c'/> When free pages run out, a garbage "
+            "collector picks a block, copies the pages that are still alive to a fresh one, and erases it. "
+            "<bookmark mark='d'/> Nobody asked for those copies. For every page the computer writes, how many "
+            "does the flash write? That ratio is called write amplification, and it costs both speed and "
+            "lifetime."
         ) as vo:
             self.play(FadeIn(head), FadeIn(grid), FadeIn(host), FadeIn(mapl))
             vo.wait_until("a")
@@ -237,15 +259,16 @@ class Flash(WatchScene):
                      r"than average: \\ \textbf{wear leveling} moves cold data onto worn blocks", font_size=19,
                      color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Three more things every drive must handle. <bookmark mark='a'/> Real traffic is skewed. With writes "
-            "spread evenly, the blocks wear evenly. Send ninety percent of the writes to a tenth of the data, and the "
-            "amplification hardly changes, but the busiest blocks are erased almost three times as often as the "
-            "average, and would die first. So drives practise wear leveling, moving cold data onto worn blocks to rest "
-            "them. <bookmark mark='b'/> Second, the drive cannot know which pages hold files you have deleted, and "
-            "faithfully copies them forward. TRIM is the command by which the file system tells it. With a fifth of "
-            "the drive trimmed, amplification falls from seven and a half to about two. <bookmark mark='c'/> And "
-            "third, a drive is dozens of chips that can all work at once. NVMe gives it tens of thousands of queues, "
-            "one per core, so no lock stands between the cores and the chips."
+            
+            "A drive has three more jobs. <bookmark mark='a'/> First, sharing out the wear. Send ninety percent "
+            "of the writes to a tenth of the data, and the amplification hardly changes. But the busiest blocks "
+            "are erased almost three times as often as the average, and would die first. So the drive rests its "
+            "worn blocks by moving rarely changed data onto them. That's wear leveling. <bookmark mark='b'/> "
+            "Second, a drive can't know which files you've deleted, so it faithfully keeps copying them. TRIM is "
+            "the command that tells it. With a fifth of the drive trimmed, amplification falls from seven and a "
+            "half to about two. <bookmark mark='c'/> Third, a drive is dozens of chips that can work at once. "
+            "NVMe gives it tens of thousands of queues, one per core, so no lock stands between the cores and the "
+            "chips."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

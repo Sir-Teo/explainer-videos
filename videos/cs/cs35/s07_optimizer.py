@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (CODE, DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load, mono, num)
 
@@ -15,9 +17,25 @@ def big(v: int) -> str:
 class Optimizer(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.space()
         self.orders()
         self.dp()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have five errands in town: bank, post, butcher, chemist, and ice cream. <bookmark mark='a'/> Buy "
+            "the ice cream first, and you'll carry soup home. So the order matters. <bookmark mark='b'/> Five "
+            "errands have a hundred and twenty orders. <bookmark mark='c'/> Twelve errands have nearly half a "
+            "billion. Yet there's a clever way to find the best."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bank_building + envelope + shop + pharmacy"), r"five errands"),
+                B.Panel(picture("sun > drop"), r"the ice cream melts"),
+                B.Panel(B.row(B.say_('120', '#4CD98A', 190)), r"five errands: 120 orders"),
+                B.Panel(B.row(B.say_('479,001,600', '#FF7A7A', 130)), r"twelve errands"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"The optimizer", r"How do you find the cheapest plan without trying them all?", lit=(1979,), extra=((1979, r"Selinger et al.: \ System R's optimizer"),), part=PART, said="Chapter six. The optimizer.")
@@ -154,17 +172,18 @@ class Optimizer(WatchScene):
                     rf"search; \ both find cost {o['best_cost']:.0f}", font_size=21, color=YES)
         res.next_to(levels, DOWN, buff=0.35)
         with self.voiceover(
-            "Patricia Selinger's team at IBM found the method in 1979, for System R, and nearly every optimizer since "
-            "descends from it. <bookmark mark='a'/> Work up from small sets of tables to large. For each set, keep only "
-            "the cheapest plan that joins exactly those tables. <bookmark mark='b'/> To plan a set of tables, take "
-            "away one table, look up the best plan for the rest, which is already known, and join the table back "
-            "on, with every algorithm; keep the best result. <bookmark mark='c'/> This is dynamic programming, from "
-            "Part 19, and it works because the best plan for a set is built from the best plans for its parts. "
-            "<bookmark mark='d'/> One refinement: a more expensive sub-plan may be worth keeping if its output is "
-            "sorted, because a later merge join or ORDER BY gets the order for free. Selinger called these interesting "
-            "orders. <bookmark mark='e'/> Our database's optimizer does this. It costed 395 plans, where trying "
-            "every order and algorithm costs twelve hundred, and found the same plan: start with a's ten rows, join "
-            "along the chain. With more tables the gap becomes astronomical."
+            
+            "In 1979 Patricia Selinger's team at IBM found the clever way, for System R. Nearly every optimizer "
+            "since descends from it. <bookmark mark='a'/> Work up from small sets of tables to large. For each "
+            "set, keep only the cheapest plan that joins exactly those tables. <bookmark mark='b'/> To plan a "
+            "set, take away one table. The best plan for the rest is already known. Join the table back on, with "
+            "every algorithm, and keep the best result. <bookmark mark='c'/> This is dynamic programming, from "
+            "Part 19. It works because the best plan for a set is built from the best plans for its parts. "
+            "<bookmark mark='d'/> One refinement: a more expensive plan may be worth keeping if its output is "
+            "sorted, because a later merge join or ORDER BY gets the order for free. Selinger called these "
+            "interesting orders. <bookmark mark='e'/> Our optimizer does this. It costed 395 plans, where trying "
+            "everything takes twelve hundred, and found the same one: start with a's ten rows, and join along the "
+            "chain. With more tables, the gap becomes astronomical."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

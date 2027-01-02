@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, graph, grid_table, load)
 
@@ -10,10 +12,26 @@ POS6 = {"u": [-5.4, 0.2, 0], "v": [-4.0, 1.5, 0], "x": [-4.0, -1.1, 0], "w": [-2
 class Dv(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bellman_ford()
         self.count()
         self.fixes()
         self.ours()
+
+    def way_in(self):
+        with self.voiceover(
+            "Ana says the bakery's open. How does she know? Ben told her. <bookmark mark='a'/> And how does Ben "
+            "know? He heard it from Ana, last week. <bookmark mark='b'/> The bakery closed on Monday. But the two "
+            "of them will go on reassuring each other for quite a while. <bookmark mark='c'/> News passed between "
+            "neighbours is cheap, and it mostly works. Mostly."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > loaf"), r"the bakery's open"),
+                B.Panel(B.row(B.people(1, color='#5AC8FA', h=2.0, cols=1), B.pic('repeat', 2.2), B.people(1, color='#FFD166', h=2.0, cols=1), buff=0.6), r"each heard it from the other"),
+                B.Panel(picture("!shop + calendar"), r"it closed on Monday"),
+                B.Panel(picture("speech > speech > speech"), r"cheap, and mostly right"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Distance vector", r"Can routers find shortest paths by gossip?", lit=(1957, 1969, 1988), extra=((1957, r"Bellman"), (1969, r"ARPANET routing"), (1988, r"RIP")), part=PART, said="Chapter nine. Distance vector.")
@@ -96,13 +114,15 @@ class Dv(WatchScene):
             if ln.width > 12.8:
                 ln.width = 12.8
         with self.voiceover(
-            "Distance vector has a famous flaw. Take three routers in a line. <bookmark mark='a'/> The link from B to "
-            "C fails. B knows at once that its direct route is gone. <bookmark mark='b'/> But A has been telling B, "
-            "every round, that A can reach C at distance two. B does not know that A's route runs through B itself, "
-            "so B concludes it can reach C through A, at three. Then A hears B say three, and updates to four. "
-            "<bookmark mark='c'/> Good news spreads in a few rounds; bad news crawls, one step a round, while packets "
-            "for C bounce between A and B. It ends only at the number the protocol calls infinity: sixteen, in RIP, "
-            "which is why RIP networks are limited to fifteen hops."
+            
+            
+            "Now the bakery. Take three routers in a line. <bookmark mark='a'/> The link from B to C fails. B "
+            "knows at once that its direct route is gone. <bookmark mark='b'/> But A has been telling B, every "
+            "round, that A can reach C at distance two. B doesn't know that A's route runs through B itself. So B "
+            "settles on going through A, at three. A hears that, and updates to four. <bookmark mark='c'/> Good "
+            "news spreads in a few rounds. Bad news crawls, one step a round, while packets for C bounce between "
+            "A and B. It ends only at the number the protocol calls infinity. In RIP that's sixteen, so networks "
+            "stop at fifteen hops."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")

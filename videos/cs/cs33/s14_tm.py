@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (LAM, NO, PART, YES, grid_table, load, mono, num)
 
@@ -11,8 +12,24 @@ from videos.cs.cs33.common import (LAM, NO, PART, YES, grid_table, load, mono, n
 class Tm(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tm()
         self.messages()
+
+    def way_in(self):
+        with self.voiceover(
+            "Do a hard sum in pencil first. <bookmark mark='a'/> If nobody has changed the numbers by the time "
+            "you finish, go over it in ink. <bookmark mark='b'/> If they have, rub it out and start again. "
+            "<bookmark mark='c'/> No queue, no key, no asking for permission. Could programs work in pencil, so "
+            "that nobody has to write another lock?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'$37 \times 48$', GREY_B, 130)), r"in pencil first"),
+                B.Panel(picture("quill > seal"), r"nothing changed? ink it"),
+                B.Panel(picture("repeat"), r"changed? rub it out, try again"),
+                B.Panel(picture("!lock"), r"no more locks?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Transactional memory, \ channels and actors", r"Can we stop writing locks altogether?", lit=(1973, 1978, 1993), extra=((1973, r"Hewitt: \ actors"), (1978, r"Hoare: \ CSP"),
@@ -24,16 +41,17 @@ class Tm(WatchScene):
                  say="Intel shipped hardware transactional memory in 2013. How widely is it used today?",
                  reveal="It's mostly switched off, after bugs and side-channel attacks.")
         with self.voiceover(
-            "What if we could mark a block of code atomic, and let the hardware make it so? <bookmark mark='a'/> That "
-            "is transactional memory, proposed by Herlihy and Moss in 1993. The block runs speculatively, its writes "
-            "kept private, and commits all at once at the end. <bookmark mark='b'/> If another core touches any of "
-            "its cache lines in the meantime, the coherence protocol notices, and the transaction aborts and starts "
-            "again. <bookmark mark='c'/> This machine has Intel's version. We ran a million tiny transactions, and "
-            "all but seventy-three committed. <bookmark mark='d'/> But hardware transactions have had a hard life. A "
-            "bug forced Intel to disable them on its 2014 processors; in 2019 they turned out to leak data, and were "
-            "switched off by default; and Intel's consumer processors no longer have them. <bookmark mark='e'/> And a "
-            "transaction can abort forever, say because its data does not fit in the cache, so every use still needs "
-            "an ordinary lock as a fallback."
+            
+            "What if the hardware could do the pencil part? <bookmark mark='a'/> That's transactional memory, "
+            "proposed by Herlihy and Moss in 1993. You mark a block of code. It runs with its writes kept "
+            "private, and commits them all at once at the end. <bookmark mark='b'/> If another core touches the "
+            "same cache lines in the meantime, the transaction is thrown away and starts again. <bookmark "
+            "mark='c'/> This machine has Intel's version. We ran a million tiny transactions, and all but "
+            "seventy-three committed. <bookmark mark='d'/> But it has had a hard life. A bug forced Intel to "
+            "disable it on its 2014 processors. In 2019 it turned out to leak data, and was switched off by "
+            "default. Intel's consumer processors no longer have it. <bookmark mark='e'/> And some transactions "
+            "never succeed, say because the data doesn't fit in the cache. So you still need an ordinary lock to "
+            "fall back on."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.pair(pix.box("atomic", "#F6C453", 72), B.say_(r"?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"just say: do this all at once"),

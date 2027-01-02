@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (DATA, HEAD, KERN, LAM, NO, PART, T1C, T2C, YES, load, precedence_view,
                                    schedule_view)
@@ -12,9 +13,25 @@ from videos.cs.cs35.common import (DATA, HEAD, KERN, LAM, NO, PART, T1C, T2C, YE
 class Txn(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.acid()
         self.conflicts()
         self.view()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people are planning a party, and each has a copy of the guest list. <bookmark mark='a'/> Ana "
+            "adds two names, and sends it round. Ben adds three to his old copy, and sends that. <bookmark "
+            "mark='b'/> The second list replaces the first. Ana's two friends never get an invitation. <bookmark "
+            "mark='c'/> Each list was fine on its own. So what exactly went wrong?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clipboard > p1 + p1"), r"one list, two copies"),
+                B.Panel(picture("quill > clipboard + clipboard"), r"each adds some names"),
+                B.Panel(picture("!clipboard + clipboard"), r"the second replaces the first"),
+                B.Panel(picture("p1*2 > ?"), r"so who made the mistake?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Transactions", r"What does it mean for concurrent work to be correct?", lit=(1976, 1981), extra=((1976, r"Eswaran et al.: \ serializability"),
@@ -65,17 +82,18 @@ class Txn(WatchScene):
         lost_note = label(r"cycle: \ \textbf{lost update}", font_size=19, color=NO).next_to(g1, DOWN, buff=0.15)
         ok_note = label(r"no cycle: \ same as $T_1$ then $T_2$", font_size=19, color=YES).next_to(g2, DOWN, buff=0.15)
         with self.voiceover(
-            "What does it mean for interleaved transactions to be correct? A schedule is the order in which their "
-            "steps happen. <bookmark mark='a'/> Here two transactions each read x and write it back, plus something: "
-            "two deposits. Both read the old balance; both write; the second write overwrites the first, and one "
-            "deposit is lost. <bookmark mark='b'/> Two steps conflict if they come from different transactions, touch "
-            "the same item, and at least one writes; then their order matters. Draw an arrow from the transaction "
-            "that went first to the one that went second. <bookmark mark='c'/> Here T1 read x before T2 wrote it, and "
-            "T2 read x before T1 wrote it: arrows both ways, a cycle. No serial order is equivalent. "
-            "<bookmark mark='d'/> Here is another interleaving, of two transactions touching x and y. Every conflict "
-            "has T1 first, so the graph is one arrow, and the schedule is equivalent to running T1, then T2. "
-            "<bookmark mark='e'/> That is the theorem of Eswaran, Gray, Lorie and Traiger, from 1976: a schedule is "
-            "conflict-serializable exactly when its graph has no cycle."
+            
+            "When are two transactions, mixed together, still correct? We need the order in which their steps "
+            "happen. That's called a schedule. <bookmark mark='a'/> Here are two deposits. Each reads x and "
+            "writes it back with something added. Both read the old balance, and both write. The second "
+            "overwrites the first, and one deposit is lost. That's the guest list again. <bookmark mark='b'/> Two "
+            "steps conflict if they come from different transactions, touch the same item, and at least one "
+            "writes. Then their order matters. Draw an arrow from the one that went first. <bookmark mark='c'/> "
+            "Here T1 read x before T2 wrote it, and T2 read x before T1 wrote it. Arrows both ways: a cycle. No "
+            "order, one after the other, would give this. <bookmark mark='d'/> Here is another mixture, touching "
+            "x and y. Every conflict has T1 first, so it's the same as running T1, then T2. <bookmark mark='e'/> "
+            "Eswaran, Gray, Lorie and Traiger proved it in 1976: a schedule is conflict-serializable exactly when "
+            "its graph has no cycle."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

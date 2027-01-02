@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, DATA, HEAD, KERN, L2C, LAM, NO, OFFC, PART, YES, addr_bits, grid_table,
                                    hx, load, mono)
@@ -21,9 +25,25 @@ def table_box(title, rows, color, hl):
 class Paging(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.split()
         self.bits()
         self.walk()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody drops a novel, and the pages scatter across the floor. <bookmark mark='a'/> You put them on "
+            "any free shelf, and make a list: page one is on shelf seven, page two on shelf three. <bookmark "
+            "mark='b'/> To read line twelve of page two, look up the shelf. Line twelve is still line twelve. "
+            "<bookmark mark='c'/> So no page ever has to be next to another."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.2), B.arrow(), B.many(lambda i: pix.box(str([3,1,4,2][i]), '#5AC8FA', 50), 4, 4), buff=0.6), r"the pages are everywhere"),
+                B.Panel(B.row(pix.box('page 2', '#5AC8FA', 56), B.arrow(), pix.box('shelf 3', '#FFD166', 56), buff=0.6), r"a list of where each one is"),
+                B.Panel(B.row(B.say_(r'line 12', '#4CD98A', 100), B.say_(r'='), B.say_(r'line 12', '#4CD98A', 100), buff=0.5), r"inside the page, nothing moves"),
+                B.Panel(picture("shelf + clipboard"), r"any page, on any shelf"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Paging", r"How do you translate an address in pieces?", lit=(1962,), extra=((1962, r"Atlas"),), part=PART, said="Chapter three. Paging.")
@@ -141,14 +161,15 @@ class Paging(WatchScene):
             label(r"entry 0 of every L1 table maps the kernel \ (chapter 10)", font_size=20, color=KERN),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Now the walk itself, done in hardware on every access that misses the cache of chapter five. <bookmark "
-            "mark='a'/> The control register p-t-b-r holds the physical address of the current process's first-level "
-            "table. The first ten bits of the address pick an entry there, which points to a second-level table. "
-            "<bookmark mark='b'/> The next ten bits pick an entry in that, which names the frame. Add the offset, and "
-            "that is the physical address. <bookmark mark='c'/> The two processes use the same indexes, but their "
-            "tables, built by the kernel, point to different frames, so the same address holds one in one process and "
-            "two in the other. <bookmark mark='d'/> Entry zero of every first-level table is the same: it maps the "
-            "kernel, as chapter ten explains."
+            
+            "Now watch one address being looked up. The hardware does this by itself. <bookmark mark='a'/> A "
+            "control register, p-t-b-r, says where this process's first table is. The first ten bits of the "
+            "address pick an entry there, which points to a second table. <bookmark mark='b'/> The next ten bits "
+            "pick an entry in that, and it names the frame. Add the offset, and we have the real address. "
+            "<bookmark mark='c'/> Both processes use the same bits. But the kernel gave them different tables, "
+            "which lead to different frames. So the same address holds one in one process, and two in the other. "
+            "<bookmark mark='d'/> Entry zero of every first table is the same. It maps the kernel, and chapter "
+            "ten explains why."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(cols[0][:2], cols[1][:2])))
             vo.wait_until("a")

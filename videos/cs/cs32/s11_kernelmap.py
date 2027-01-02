@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (DATA, HEAD, KERN, NO, PART, YES, load)
 
@@ -17,8 +19,25 @@ def space(title, parts, color, pos, w=3.2):
 class KernelMap(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shared()
         self.meltdown()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a bank, the vault is in the same building as the customers, behind a thick door. <bookmark "
+            "mark='a'/> Everyone trusted that door for decades. <bookmark mark='b'/> Then somebody noticed that "
+            "if you pulled the handle and put your ear to the wall, you could hear the numbers inside. <bookmark "
+            "mark='c'/> The door never opened. In 2018, a discovery like that sent the makers of every major "
+            "operating system back to work."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bank_building > safe"), r"the vault is right there"),
+                B.Panel(picture("lock + door"), r"a door everyone trusted"),
+                B.Panel(picture("ear > safe"), r"but the walls whisper"),
+                B.Panel(picture("safe > megaphone"), r"the door held, the secret didn't"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"The kernel's own mapping", r"Where does the kernel live?", lit=(2018,), extra=((2018, r"Meltdown; \ KPTI"),), part=PART, said="Chapter ten. The kernel's own mapping.")
@@ -83,15 +102,16 @@ class KernelMap(WatchScene):
                   r"silicon, \ and the kernel skips KPTI", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "In 2018 that arrangement broke. <bookmark mark='a'/> Meltdown, which Part 8 previewed: on many Intel "
-            "processors, a user-mode load from a kernel address did fault, but only after the out-of-order core had "
-            "already used the data speculatively. <bookmark mark='b'/> The data leaked through the cache, so the "
-            "supervisor bit alone no longer kept the kernel secret. <bookmark mark='c'/> The fix was kernel page-table "
-            "isolation. Each process gets two tables: in user mode almost none of the kernel is mapped, just the few "
-            "pages that handle the entry. <bookmark mark='d'/> Every system call and interrupt must now switch tables. "
-            "With address-space tags the switch is cheap; without them, it flushes the TLB each time, and some "
-            "workloads slowed by a third. <bookmark mark='e'/> This machine's processor reports itself not affected, "
-            "because newer chips fixed the flaw in hardware, and Linux skips the isolation here."
+            
+            "In 2018 the walls turned out to be thin. <bookmark mark='a'/> The attack is called Meltdown. On many "
+            "Intel processors, a program that read a kernel address was stopped, but too late: the processor had "
+            "already run ahead and used the data. <bookmark mark='b'/> The data left a trace in the cache, where "
+            "the program could find it. The supervisor bit alone no longer kept the kernel secret. <bookmark "
+            "mark='c'/> The fix was to give each process two tables. In user mode, almost none of the kernel is "
+            "mapped, just the few pages that handle the entry. <bookmark mark='d'/> So every system call and "
+            "interrupt must switch tables. With tagged TLB entries that's cheap. Without them it flushes the TLB "
+            "each time, and some workloads slowed by a third. <bookmark mark='e'/> This machine reports that it "
+            "isn't affected. Newer chips fixed the flaw in hardware, so Linux skips the isolation here."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

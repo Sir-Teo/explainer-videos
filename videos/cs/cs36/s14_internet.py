@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NAMES, NO, PART, YES, grid_table, load, world)
 
@@ -7,9 +10,25 @@ from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NAMES, NO, PART, YES, 
 class Internet(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.matrix()
         self.load()
         self.failure()
+
+    def way_in(self):
+        with self.voiceover(
+            "You've built every piece of a model railway on the kitchen table: the points, the signals, the "
+            "engines. Each one works. <bookmark mark='a'/> Now lay out the whole line, and run four trains to a "
+            "timetable. <bookmark mark='b'/> Then, while they're running, pick up a piece of track. <bookmark "
+            "mark='c'/> Now you learn something. We're about to do this to an internet."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("locomotive + railcar"), r"every piece works alone"),
+                B.Panel(picture("locomotive*4"), r"now all of them together"),
+                B.Panel(VGroup(Line(LEFT * 3 + UP * 0.5, LEFT * 0.7 + UP * 0.5, color=GREY_B, stroke_width=10), Line(LEFT * 3 + DOWN * 0.5, LEFT * 0.7 + DOWN * 0.5, color=GREY_B, stroke_width=10), Line(RIGHT * 0.7 + UP * 0.5, RIGHT * 3 + UP * 0.5, color=GREY_B, stroke_width=10), Line(RIGHT * 0.7 + DOWN * 0.5, RIGHT * 3 + DOWN * 0.5, color=GREY_B, stroke_width=10), *[Line(RIGHT * x + UP * 0.8, RIGHT * x + DOWN * 0.8, color='#C68B4F', stroke_width=14) for x in (-2.7, -2.0, -1.3, 1.3, 2.0, 2.7)]), r"take away a piece"),
+                B.Panel(pix.ring(8, r=1.6), r"and now to an internet"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Our internet", r"Does it all work together?", lit=(1983,), extra=((1983, r"the flag day"),), part=PART, said="Chapter thirteen. Our internet.")

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (CCC, CCN, DATA, HEAD, KERN, NO, PART, WIN, YES, grid_table, load, window_axes)
 
@@ -7,9 +10,25 @@ from videos.cs.cs37.common import (CCC, CCN, DATA, HEAD, KERN, NO, PART, WIN, YE
 class OurTcp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.traces()
         self.breakdown()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three drivers take the same car down the same road. It has thirteen bumps in it. <bookmark "
+            "mark='a'/> The first brakes to half speed at every bump, and is slow to speed up again. <bookmark "
+            "mark='b'/> The second brakes too, but picks up sooner. <bookmark mark='c'/> The third decides that "
+            "they're only bumps. Guess how far apart they finish. Then look at our three transfers."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(Line(LEFT * 3.4 + DOWN * 0.8, RIGHT * 3.4 + DOWN * 0.8, color=GREY_B, stroke_width=10), *[Ellipse(width=0.34, height=0.34, stroke_width=0, fill_color='#FF9F43', fill_opacity=1).move_to(RIGHT * (-3 + 0.5 * i) + DOWN * 0.68) for i in range(13)], *[D.car(1.5).move_to(RIGHT * x + UP * 0.3) for x in (-2.1, 0, 2.1)]), r"one road, thirteen bumps"),
+                B.Panel(picture("car + stop_sign"), r"half speed, every time"),
+                B.Panel(picture("car + gauge_face"), r"brakes, then picks up sooner"),
+                B.Panel(picture("race_car"), r"they're only bumps"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"The novels, \ over our TCP", r"Where do the thirty-five seconds go?", lit=(2026, 2026), extra=((2026, r"ledger row 14"),), part=PART, said="Chapter fifteen. The novels, over our TCP.")

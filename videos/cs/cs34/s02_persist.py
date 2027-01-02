@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (DATA, FILEC, HEAD, KERN, LAM, NO, PART, YES, blk, load, mono, num)
 
@@ -13,9 +14,25 @@ from videos.cs.cs34.common import (DATA, FILEC, HEAD, KERN, LAM, NO, PART, YES, 
 class Persist(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ladder()
         self.volatile()
         self.blocks()
+
+    def way_in(self):
+        with self.voiceover(
+            "You leave for the shop with six things to buy, all in your head. <bookmark mark='a'/> A neighbour "
+            "stops you for a chat, and two of the six are gone. <bookmark mark='b'/> So next time you write a "
+            "list. Writing is slower than remembering. <bookmark mark='c'/> But the paper still knows tomorrow. A "
+            "computer has to make the same trade."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("brain > loaf + cheese + banana"), r"six things, in your head"),
+                B.Panel(picture("speech + speech"), r"one chat, two things gone"),
+                B.Panel(picture("quill > clipboard"), r"slower, but on paper"),
+                B.Panel(picture("calendar + clipboard"), r"still there tomorrow"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Persistence", r"Where does data go when the power does?", lit=(1956,), extra=((1956, r"IBM 350: \ the first disk"),), part=PART, said="Chapter one. Persistence.")

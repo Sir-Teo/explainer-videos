@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (BITS, FILEC, HEAD, KERN, LAM, META, NO, PART, YES, grid_table, load, num)
 
@@ -18,10 +19,26 @@ def row_of(c, mode, **kw):
 class Crash(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.invariants()
         self.checker()
         self.careful()
         self.fsck()
+
+    def way_in(self):
+        with self.voiceover(
+            "At a small hotel, the clerk writes a new guest in the book, then marks the room as taken on a board. "
+            "<bookmark mark='a'/> Tonight the phone rings in between. <bookmark mark='b'/> The board still says "
+            "room twelve is free, and the next guest gets a key to it too. <bookmark mark='c'/> Somebody was "
+            "interrupted, that's all. How should the hotel find such rooms in the morning?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('quill', 2.2), B.arrow(), D.book(2.4), B.arrow(), D.chalkboard(2.4), buff=0.6), r"first the book, then the board"),
+                B.Panel(picture("phone"), r"interrupted in between"),
+                B.Panel(picture("p1 + bed + p1"), r"two guests, room twelve"),
+                B.Panel(picture("clipboard + magnifier"), r"how would you find them?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Crash consistency", r"What must be true after a crash at any moment?", lit=(1994,), extra=((1994, r"Ganger and Patt: \ soft updates"),), part=PART, said="Chapter seven. Crash consistency.")
@@ -140,15 +157,16 @@ class Crash(WatchScene):
                   rf"updates}} \ (Ganger and Patt, 1994) \ keep the order without waiting", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.13).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "The first defence is order. Most of the damage comes from a pointer reaching the disk before the thing it "
-            "points to. <bookmark mark='a'/> So when allocating, write the data first, then the bitmap, then any "
-            "indirect block, then the inode, then the directory entry, and flush between them. <bookmark mark='b'/> "
-            "When freeing, go the other way: clear the pointer before freeing what it pointed to. <bookmark "
-            "mark='c'/> The checker confirms it. With careful ordering, no crash point is corrupt, and no file shows "
-            "the wrong bytes. The worst a crash can do is leak a block or an inode, which fsck can reclaim at leisure. "
-            "<bookmark mark='d'/> The price is waiting: thirteen flushes instead of five. Ganger and Patt's soft "
-            "updates keep the same order without the waits, by tracking which buffered blocks depend on which, and "
-            "FreeBSD has used them for decades."
+            
+            "The first defence is order. Most of the damage comes from a pointer that reaches the disk before the "
+            "thing it points to, like a guest in the book whose room was never marked. <bookmark mark='a'/> So "
+            "when you allocate, write the data first, then the bitmap, then any indirect block, then the inode, "
+            "then the directory entry, and flush between them. <bookmark mark='b'/> When you free, go the other "
+            "way: clear the pointer first. <bookmark mark='c'/> The checker confirms it. With careful ordering, "
+            "no crash corrupts anything, and no file shows the wrong bytes. At worst a block or an inode leaks, "
+            "and fsck can reclaim it at leisure. <bookmark mark='d'/> The price is waiting: thirteen flushes "
+            "instead of five. Ganger and Patt's soft updates keep the order without the waits, by tracking which "
+            "buffered blocks depend on which. FreeBSD has used them for decades."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

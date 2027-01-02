@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, gantt, grid_table, load, time_axis)
 
@@ -11,10 +13,26 @@ def mean_tag(m, color, g):
 class Scheduling(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.metrics()
         self.convoy()
         self.exchange()
         self.preempt()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're at the supermarket till with a full trolley. Behind you, somebody is holding one bottle of "
+            "milk. <bookmark mark='a'/> If you go first, they wait ten minutes. <bookmark mark='b'/> If they go "
+            "first, you wait ten seconds. <bookmark mark='c'/> Most people would wave them through. A computer "
+            "can work out exactly how much that kindness is worth."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("cart vs bottle"), r"who should go first?"),
+                B.Panel(picture("cart > bottle"), r"ten minutes of waiting"),
+                B.Panel(picture("bottle > cart"), r"ten seconds of waiting"),
+                B.Panel(picture("scales"), r"what is that kindness worth?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Scheduling: \ FCFS, \ SJF, \ SRTF", r"Which job should run next?", lit=(1968,), extra=((1968, r"Schrage: \ SRPT is optimal"),), part=PART, said="Chapter seven. Scheduling: first come first served, shortest job first, and shortest "

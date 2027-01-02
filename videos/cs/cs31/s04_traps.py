@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, curve, fit_right, log_axes, load,
                                    mono)
@@ -12,9 +14,25 @@ PH = {"save": DATA, "dispatch": HEAD, "handle": YES, "restore": LAM}
 class Traps(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sequence()
         self.dive()
         self.costs()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a pharmacy, the strong medicines are behind the counter. <bookmark mark='a'/> You hand over a "
+            "slip of paper. <bookmark mark='b'/> The pharmacist checks it, and fetches exactly what you may have. "
+            "<bookmark mark='c'/> It's safe, because somebody always looks at the slip. It's also slower than "
+            "reaching out your hand."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("pharmacy"), r"you can't go behind the counter"),
+                B.Panel(picture("p1 > clipboard"), r"hand over a slip"),
+                B.Panel(picture("clipboard > shelf > pill_bottle"), r"checked, then fetched"),
+                B.Panel(picture("shield_check + hourglass"), r"safe, but slower"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Traps and the system call", r"How does a program ask the kernel for anything?", lit=(1961, 1974), extra=((1961, r"CTSS"), (1974, r"Unix's system calls")), part=PART, said="Chapter three. Traps, and the system call.")
@@ -52,17 +70,17 @@ class Traps(WatchScene):
                   r"36): \ the same five steps", font_size=20, color=GREY_A),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "A program asks the kernel for something by setting up its request in registers, here call number three, "
-            "get my process id, and executing e-call. <bookmark mark='a'/> The hardware then does five things in a "
-            "single step. It saves the program counter, so it knows where to come back. It records the cause: an "
-            "e-call, or for a fault, the bad address too. It turns interrupts off. It switches to kernel mode, "
-            "remembering the old mode. And it jumps to the one address the kernel chose at boot. <bookmark mark='b'/> "
-            "The program cannot choose where in the kernel it lands, and that is the point: every request goes "
-            "through one gate the kernel controls. <bookmark mark='c'/> E-ret reverses the last three steps, and "
-            "the program continues after its e-call. <bookmark mark='d'/> The same mechanism serves every event the "
-            "instruction itself causes, from an e-call to a division by zero. <bookmark mark='e'/> Interrupts from "
-            "outside, like the timer, use the same five steps, between two instructions of whatever program is "
-            "running."
+            
+            "Say a program wants to know its own process number. It puts call number three in a register, and "
+            "executes e-call. <bookmark mark='a'/> The hardware then does five things in one step. It saves the "
+            "program counter, so it knows where to come back. It notes the cause. It turns interrupts off. It "
+            "switches to kernel mode, remembering the old mode. And it jumps to the one address the kernel chose "
+            "at boot. <bookmark mark='b'/> The program can't choose where in the kernel it lands. Every request "
+            "goes through the one gate. <bookmark mark='c'/> E-ret undoes this, and the program carries on after "
+            "its e-call. <bookmark mark='d'/> The same five steps happen when an instruction goes wrong, such as "
+            "a division by zero. All of these are called traps. <bookmark mark='e'/> And they happen when "
+            "something outside wants attention, like the timer. That's called an interrupt, and it comes between "
+            "two instructions of whatever is running."
         ) as vo:
             self.play(FadeIn(head), FadeIn(U))
             vo.wait_until("a")
@@ -112,16 +130,16 @@ class Traps(WatchScene):
                   r"into kernel memory is refused)", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Now follow one system call all the way down. A process calls get-pid, and we record every instruction "
-            "the kernel executes before the process runs again. <bookmark mark='a'/> Each bar is one instruction, "
-            "coloured by what it is for. <bookmark mark='b'/> First, twenty-six instructions save the program's "
-            "registers into its process control block, because the kernel is about to use those registers itself. "
-            "<bookmark mark='c'/> Then twenty-three find out which call this is. <bookmark mark='d'/> The work "
-            "itself takes three instructions: load the process id, and store it where the program's a-zero will be "
-            "restored from. <bookmark mark='e'/> Then twenty-six more put every register back, and e-ret returns. "
-            "<bookmark mark='f'/> Seventy-eight instructions, to return one number. <bookmark mark='g'/> And for "
-            "calls that take a buffer, the kernel first checks that the buffer lies inside the caller's memory. A "
-            "program that passes a pointer into the kernel gets an error, not the kernel's secrets."
+            
+            "Let's follow one call all the way down, and record every instruction the kernel executes. <bookmark "
+            "mark='a'/> Each bar is one instruction, coloured by what it's for. <bookmark mark='b'/> First, "
+            "twenty-six instructions save the program's registers, because the kernel is about to use them "
+            "itself. <bookmark mark='c'/> Then twenty-three work out which call this is. <bookmark mark='d'/> The "
+            "work itself takes three: load the process number, and store it where the program will find it. "
+            "<bookmark mark='e'/> Then twenty-six more put every register back, and e-ret returns. <bookmark "
+            "mark='f'/> Seventy-eight instructions, to return one number. <bookmark mark='g'/> Some calls hand "
+            "the kernel a buffer. Then it first checks that the buffer lies inside the caller's own memory. Point "
+            "it at the kernel, and you get an error, not the kernel's secrets."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -180,4 +198,3 @@ class Traps(WatchScene):
             self.play(FadeIn(bars[1]), FadeIn(lines[1]), FadeIn(lines[2]))
         self.wait(0.3)
         self.clear_scene()
-

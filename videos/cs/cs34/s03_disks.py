@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs34.common import (HEAD, LAM, NO, PART, YES, grid_table, load, platter)
 
@@ -7,10 +9,26 @@ from videos.cs.cs34.common import (HEAD, LAM, NO, PART, YES, grid_table, load, p
 class Disks(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.mechanics()
         self.sequential()
         self.schedule()
         self.load_()
+
+    def way_in(self):
+        with self.voiceover(
+            "A courier has a hundred parcels to deliver. <bookmark mark='a'/> If they're all for one street, it's "
+            "a morning's walk: stop, drop, next door. <bookmark mark='b'/> If they're all over the city, the same "
+            "hundred parcels take days. <bookmark mark='c'/> Nearly all of that time goes on driving. A spinning "
+            "disk lives by the same arithmetic."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("van + parcel*9"), r"a hundred parcels"),
+                B.Panel(picture("house*5"), r"one street: a morning"),
+                B.Panel(picture("house > van > house > van > house"), r"all over town: days"),
+                B.Panel(picture("parcel vs van"), r"the time goes on driving"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Disks", r"Why is reading in order hundreds of times faster?", lit=(1956, 1973), extra=((1956, r"IBM 350"), (1973, r"IBM 3340, \ ``Winchester''")), part=PART, said="Chapter two. Disks.")

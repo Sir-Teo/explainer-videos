@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (DATA, HEAD, KERN, NO, PART, YES, fit_right, grid_table, load)
 
@@ -13,10 +15,26 @@ def layer(text, color, w=5.2, h=0.8):
 class Virt(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.popek()
         self.measured()
         self.x86()
         self.nested()
+
+    def way_in(self):
+        with self.voiceover(
+            "A trainee pilot sits in a flight simulator. <bookmark mark='a'/> Pull the lever, and the engine "
+            "roars. Bank left, and the horizon tilts. <bookmark mark='b'/> But no lever is connected to an "
+            "engine. Each rings a bell in the next room, where somebody works out what should happen. <bookmark "
+            "mark='c'/> Could you put a whole operating system in a simulator, and could it ever find out?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > controller"), r"a pilot who never leaves the ground"),
+                B.Panel(picture("lever > plane"), r"everything feels real"),
+                B.Panel(picture("lever > bell_ring > laptop"), r"but every lever rings a bell"),
+                B.Panel(picture("laptop > ?"), r"could it find out?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Virtual machines", r"Can one machine pretend to be several?", lit=(1972, 1974, 1999), extra=((1972, r"IBM VM/370"), (1974, r"Popek and Goldberg"), (1999, r"VMware")), part=PART, said="Chapter twelve. Virtual machines.")
@@ -50,19 +68,19 @@ class Virt(WatchScene):
                   r"hardware would, \ to the virtual registers", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Virtual memory gives each process a private memory. The same trick, applied to the whole machine, gives "
-            "each operating system a private computer. IBM's VM three-seventy did it in 1972. <bookmark mark='a'/> "
-            "Run the guest kernel, unmodified, in user mode, under a small hypervisor that alone has the real "
-            "privilege. <bookmark mark='b'/> Whenever the guest kernel does something privileged, such as writing a "
-            "control register, it traps. The hypervisor performs the operation on a copy of the registers it keeps "
-            "for that guest, and returns. <bookmark mark='c'/> Popek and Goldberg made the condition precise in 1974. "
-            "Call an instruction sensitive if it reads or changes the machine's mode, its control state or its "
-            "devices. <bookmark mark='d'/> Call it privileged if it traps in user mode. <bookmark mark='e'/> If every "
-            "sensitive instruction is privileged, trap-and-emulate works. <bookmark mark='f'/> Pebble passes: all four "
-            "privileged instructions, and every touch of the device page, trap in user mode. <bookmark mark='g'/> "
-            "And when a guest's own process makes a system call, the hypervisor reflects it: it saves the program "
-            "counter and sets the cause in the guest's virtual registers, as the hardware would, and jumps to the "
-            "guest kernel."
+            
+            "IBM sold simulators like that for whole computers in 1972. The system was called VM three-seventy. "
+            "<bookmark mark='a'/> Here's how. Run the guest's kernel, unchanged, in user mode. Under it sits a "
+            "small program with the real power, called a hypervisor. <bookmark mark='b'/> When the guest kernel "
+            "does something privileged, such as writing a control register, it traps. The hypervisor does the job "
+            "on a copy of the registers it keeps for that guest, and returns. <bookmark mark='c'/> In 1974 Popek "
+            "and Goldberg worked out when this is possible. Call an instruction sensitive if it reads or changes "
+            "the machine's mode, its control state or its devices. <bookmark mark='d'/> Call it privileged if it "
+            "traps in user mode. <bookmark mark='e'/> If every sensitive instruction is privileged, the trick "
+            "works: every important lever rings the bell. <bookmark mark='f'/> Pebble passes. All four privileged "
+            "instructions trap in user mode, and so does every touch of the device page. <bookmark mark='g'/> And "
+            "when a program inside the guest makes a system call, the hypervisor passes it on. It sets the "
+            "guest's copies of the registers as the hardware would, and jumps to the guest kernel."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -148,15 +166,15 @@ class Virt(WatchScene):
         ], widths=[1.6, 3.2, 8.2], row_h=0.6, font_size=19, mono_cols=())
         tab.next_to(head, DOWN, buff=0.45)
         with self.voiceover(
-            "The x86, the processor in most computers, failed Popek and Goldberg's test. <bookmark mark='a'/> Robin "
-            "and Irvine later counted seventeen sensitive instructions that do not trap. One, pop-flags, run in user "
-            "mode, silently ignores the bit that turns interrupts off, so a guest kernel cannot even tell that it "
-            "failed. <bookmark mark='b'/> VMware's answer, in 1999, was binary translation: rewrite the guest "
-            "kernel's code as it runs, replacing the troublesome instructions, while letting user code run directly. "
-            "<bookmark mark='c'/> Xen's answer, in 2003, was to modify the guest kernel to call the hypervisor "
-            "openly. <bookmark mark='d'/> Then Intel and AMD added a new mode beneath the kernel, and x86 passed the "
-            "test. <bookmark mark='e'/> Surprisingly, Adams and Agesen measured the first hardware version as slower "
-            "than VMware's software, because every exit was so expensive."
+            
+            "The x86, the processor in most PCs, failed the test. <bookmark mark='a'/> It has seventeen sensitive "
+            "instructions that don't trap. One, pop-flags, simply ignores the bit that turns interrupts off, so a "
+            "guest kernel can't even tell that it failed. The lever moves, and no bell rings. <bookmark "
+            "mark='b'/> In 1999 VMware got round it by rewriting the guest kernel's code as it ran, replacing the "
+            "troublesome instructions. User code ran directly. <bookmark mark='c'/> In 2003 Xen changed the guest "
+            "kernel to call the hypervisor openly. <bookmark mark='d'/> Then Intel and AMD added a new mode "
+            "beneath the kernel, and x86 passed the test. <bookmark mark='e'/> Yet the first hardware version was "
+            "measured as slower than VMware's software, because every exit to the hypervisor cost so much."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule), FadeIn(VGroup(*tab.cells[1])))
             for mk, r in zip("abcde", tab.cells[2:]):
@@ -198,16 +216,17 @@ class Virt(WatchScene):
                   r"references, \ not 4", font_size=20, color=NO),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Memory needs virtualising too. The guest kernel builds page tables from what it thinks are physical "
-            "addresses; the hypervisor has its own table from those to the real ones. <bookmark mark='a'/> Modern "
-            "hardware walks both. Each guest table entry lives at a guest-physical address, so before the hardware "
-            "can read it, it must walk the host's four levels to find it, and only then read it. <bookmark "
-            "mark='b'/> Four guest levels times five references, plus four more to translate the final address: "
-            "twenty-four memory references for one TLB miss, where a native walk takes four. <bookmark mark='c'/> In "
-            "general, n plus one times m plus one, minus one. <bookmark mark='d'/> Before this hardware existed, "
-            "hypervisors kept shadow page tables, combining the two, and had to catch every change the guest made to "
-            "its own tables. <bookmark mark='e'/> Nested paging, from AMD in 2007 and Intel in 2008, ended that, at "
-            "the price of the two-dimensional walk, which is why huge pages matter even more inside virtual machines."
+            
+            "Memory needs the same trick, and now there are two sets of tables. The guest's table leads to what "
+            "it thinks is real memory. The hypervisor's table leads from there to the real thing. <bookmark "
+            "mark='a'/> Modern hardware walks both. To read one entry of the guest's table, it must first find "
+            "out where that table really is, and that's a whole walk of its own. <bookmark mark='b'/> Four guest "
+            "levels at five reads each, plus four more for the final address: twenty-four memory reads, where an "
+            "ordinary walk takes four. <bookmark mark='c'/> In general, n plus one times m plus one, minus one. "
+            "<bookmark mark='d'/> Before this hardware existed, hypervisors kept a combined table, called a "
+            "shadow, and had to catch every change the guest made to its own. <bookmark mark='e'/> Nested paging, "
+            "from AMD in 2007 and Intel in 2008, ended that. The price is the longer walk, so huge pages matter "
+            "even more inside a virtual machine."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rl), FadeIn(cl), FadeIn(ctop))
             vo.wait_until("a")

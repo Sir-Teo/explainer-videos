@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, COST, DATA, HEAD, KERN, LAM, NO, PART, YES, curve, fit_right, gantt, load,
                                    time_axis)
@@ -16,9 +18,25 @@ def tagged(segs):
 class RealTime(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.two_tasks()
         self.bound()
         self.pathfinder()
+
+    def way_in(self):
+        with self.voiceover(
+            "A circus performer keeps five plates spinning on sticks. <bookmark mark='a'/> Each needs a flick "
+            "every few seconds, and some slow down sooner than others. <bookmark mark='b'/> A late flick is no "
+            "use. The plate is on the floor. <bookmark mark='c'/> So where do you run next: to the plate that "
+            "always slows fastest, or to the one that will fall soonest?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.many(lambda i: VGroup(Line(DOWN * 1.2, UP * 0.5, color=GREY_B, stroke_width=6), Ellipse(width=1.5, height=0.42, fill_color='#5AC8FA', fill_opacity=1, stroke_color=WHITE, stroke_width=3).move_to(UP * 0.5)), 5, 5, buff=0.35), r"five spinning plates"),
+                B.Panel(B.row(VGroup(Line(DOWN * 1.2, UP * 0.5, color=GREY_B, stroke_width=6), Ellipse(width=1.5, height=0.42, fill_color='#5AC8FA', fill_opacity=1, stroke_color=WHITE, stroke_width=3).move_to(UP * 0.5)).scale(1.2), B.pic('clock', 2.4), buff=1.1), r"each needs its own flick, in time"),
+                B.Panel(B.row(VGroup(Line(DOWN * 1.2, UP * 0.5, color=GREY_B, stroke_width=6), Ellipse(width=1.5, height=0.42, fill_color='#5AC8FA', fill_opacity=1, stroke_color=WHITE, stroke_width=3).move_to(UP * 0.5)).scale(1.2), B.arrow(), B.pic('explosion', 2.4), buff=0.8), r"late is the same as never"),
+                B.Panel(picture("two_paths"), r"which one next?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Real time", r"How do you promise a deadline?", lit=(1973, 1997), extra=((1973, r"Liu and Layland"), (1997, r"Mars Pathfinder")), part=PART, said="Chapter eleven. Real time.")
@@ -53,20 +71,19 @@ class RealTime(WatchScene):
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "In a car's brakes or an aircraft's controls, a late answer is a wrong answer. Real-time systems run "
-            "periodic tasks, each needing some work every period, finished before the next one starts. <bookmark "
-            "mark='a'/> Task one needs two ticks every five, and task two four ticks every seven. Together they keep "
-            "the processor ninety-seven percent busy. <bookmark mark='b'/> The classic scheme gives fixed priorities "
-            "by rate: the shorter the period, the higher the priority. That is rate-monotonic scheduling. <bookmark "
-            "mark='c'/> At tick seven, task two has had only three of its four ticks, because task one keeps "
-            "preempting it. It misses its deadline. <bookmark mark='d'/> Earliest deadline first instead runs "
-            "whichever task's deadline is nearest, so priorities change from moment to moment. It meets every "
-            "deadline. <bookmark mark='e'/> Liu and Layland proved in 1973 that on one processor, earliest deadline "
-            "first succeeds whenever the total utilisation is at most one for independent, preemptible tasks "
-            "whose deadlines equal their periods, with no blocking or scheduling overhead. <bookmark "
-            "mark='f'/> Fixed priorities are still the common choice: they are simple, and when the system is "
-            "overloaded only by lower-priority work, the higher-priority tasks remain protected. If their own "
-            "demand is excessive, higher-priority tasks can miss deadlines too."
+            
+            "Car brakes and aircraft controls are spinning plates. Each job comes round every so often, and must "
+            "be finished before it comes round again. <bookmark mark='a'/> Task one needs two ticks in every "
+            "five, and task two needs four in every seven. Together they keep the processor ninety-seven percent "
+            "busy. <bookmark mark='b'/> The classic rule gives the higher priority to whichever task comes round "
+            "more often. That is rate-monotonic scheduling. <bookmark mark='c'/> At tick seven, task two has had "
+            "only three of its four ticks, because task one keeps cutting in. It's late. <bookmark mark='d'/> The "
+            "other rule runs whichever task's deadline is nearest: earliest deadline first. It meets every "
+            "deadline. <bookmark mark='e'/> In 1973 Liu and Layland proved that on one processor this always "
+            "works if the total load is at most one. The tasks must be independent and interruptible, each due by "
+            "the end of its period, with no blocking or overhead. <bookmark mark='f'/> Fixed priorities are still "
+            "the common choice. They're simple, and an overload of low-priority work can't hurt the tasks above "
+            "it. But if the high-priority tasks ask for too much themselves, they can be late too."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -128,21 +145,19 @@ class RealTime(WatchScene):
         ).arrange(DOWN, buff=0.2, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP).shift(UP * 0.4)
         fit_right(notes)
         with self.voiceover(
-            "For rate-monotonic scheduling, Liu and Layland found a simple sufficient test. <bookmark mark='a'/> If "
-            "the utilisation is at most n times two to the one over n, minus one, every deadline is met. For one "
-            "task that is a hundred percent; for two, eighty-three; for four, seventy-six; and as n grows it falls to "
-            "the natural logarithm of two, about sixty-nine percent. <bookmark mark='b'/> The proof sketch: the worst "
-            "moment is when all tasks are released together, and the worst task set has periods within a factor of "
-            "two, each task's work just filling the gap between the next two periods. <bookmark mark='c'/> But the "
-            "test is only sufficient. We generated random sets of four tasks at each target utilisation and "
-            "rounded their work to whole ticks, changing the realized load. <bookmark "
-            "mark='d'/> The sufficient utilization bound admits fewer samples than response-time analysis, which "
-            "computes each task's worst response time. "
-            "<bookmark mark='e'/> Earliest deadline first accepts exactly the generated sets with realized load "
-            "at most one. Rounding can make that fraction less than one near a target of one hundred percent. "
-            "<bookmark mark='f'/> And "
-            "when the periods divide one another, rate monotonic can use the whole processor: periods of ten, twenty "
-            "and forty, at eighty-seven and a half percent, are comfortably on time."
+            
+            "How busy can you make the processor and still be safe with fixed priorities? <bookmark mark='a'/> "
+            "Liu and Layland found a simple test. Stay under this line, and every deadline is met. For one task "
+            "the limit is a hundred percent. For two it's eighty-three, for four it's seventy-six, and for many "
+            "it falls to about sixty-nine: the natural logarithm of two. <bookmark mark='b'/> The worst case is "
+            "when all the tasks start together, with periods within a factor of two, and each task's work just "
+            "fills the gap to the next period. <bookmark mark='c'/> But failing the test doesn't mean failing. We "
+            "made random sets of four tasks at each load, rounding their work to whole ticks. <bookmark "
+            "mark='d'/> The simple test passes far fewer of them than an exact one, which works out each task's "
+            "worst response time. <bookmark mark='e'/> Earliest deadline first accepts every set whose real load "
+            "is at most one. Near a hundred percent, the rounding pushes some sets over. <bookmark mark='f'/> And "
+            "if the periods divide one another, fixed priorities can use the whole processor. Periods of ten, "
+            "twenty and forty, at eighty-seven and a half percent, are comfortably on time."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (CCC, DATA, HEAD, KERN, LAM, NO, PART, WIN, YES, axes, grid_table, load)
 
@@ -9,9 +11,25 @@ from videos.cs.cs37.common import (CCC, DATA, HEAD, KERN, LAM, NO, PART, WIN, YE
 class Mathis(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.derive()
         self.measured()
         self.unfair()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're climbing a ladder, one rung at a time. Every so often you slip, and slide halfway down. "
+            "<bookmark mark='a'/> How high will you be on average? The ladder's length doesn't matter. <bookmark "
+            "mark='b'/> What counts is how often you slip, and how long each step takes you. <bookmark mark='c'/> "
+            "Give me those two numbers, and I can work it out without watching you climb."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(Line(LEFT * 0.6 + DOWN * 1.6, LEFT * 0.6 + UP * 1.6, color='#C68B4F', stroke_width=12), Line(RIGHT * 0.6 + DOWN * 1.6, RIGHT * 0.6 + UP * 1.6, color='#C68B4F', stroke_width=12), *[Line(LEFT * 0.6 + UP * y, RIGHT * 0.6 + UP * y, color='#C68B4F', stroke_width=10) for y in (-1.25, -0.75, -0.25, 0.25, 0.75, 1.25)]), r"one rung at a time"),
+                B.Panel(VGroup(*[Line(LEFT * (3 - 1.5 * i) + DOWN * 0.5, LEFT * (1.5 - 1.5 * i) + UP * 1, color='#4CD98A', stroke_width=8) for i in range(4)], *[Line(LEFT * (1.5 - 1.5 * i) + UP * 1, LEFT * (1.5 - 1.5 * i) + DOWN * 0.5, color='#FF7A7A', stroke_width=8) for i in range(3)]), r"climb, slip, climb (schematic)"),
+                B.Panel(picture("calendar + clock"), r"how often, and how slowly"),
+                B.Panel(picture("calculator > ruler"), r"two numbers are enough"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"The Mathis formula", r"How fast can a TCP go, given its loss rate?", lit=(1997, 1998), extra=((1997, r"Mathis, Semke, \\ Mahdavi and Ott"),
@@ -49,16 +67,17 @@ class Mathis(WatchScene):
             if s.width > 6.4:
                 s.width = 6.4
         with self.voiceover(
-            "In 1997 Matt Mathis and his colleagues asked how fast a Reno flow can go if the network drops a "
-            "fraction p of its packets at random. <bookmark mark='a'/> In steady state, the window climbs from half "
-            "of some peak W to W, one packet per round trip, then a loss halves it. Each tooth lasts W over two "
-            "round trips. <bookmark mark='b'/> The packets sent in one tooth are the area under it: W over two round "
-            "trips, at an average window of three quarters of W. That is three eighths of W squared. "
-            "<bookmark mark='c'/> One of those packets is the loss, so three eighths W squared is one over p, and W "
-            "is the square root of eight over three p. <bookmark mark='d'/> The rate is the average window, a "
-            "packet's size each, per round trip. Out comes the Mathis formula: the packet size over the round "
-            "trip, times the square root of three over two p. Throughput falls only as the square root of the loss "
-            "rate, and directly as the round trip."
+            
+            "In 1997 Matt Mathis and his colleagues asked this of a Reno flow. The network drops a fraction p of "
+            "its packets at random. How fast can it go? <bookmark mark='a'/> The window climbs from half its peak "
+            "to its peak, W, adding one packet per round trip. Then a loss halves it. So each tooth lasts W over "
+            "two round trips. <bookmark mark='b'/> The packets sent in one tooth are the area under it: W over "
+            "two round trips, with three quarters of W in the air on average. That's three eighths of W squared. "
+            "<bookmark mark='c'/> One of those packets is the lost one. So three eighths of W squared is one over "
+            "p, and W is the square root of eight over three p. <bookmark mark='d'/> The rate is the average "
+            "window for each round trip. That gives the Mathis formula: packet size over round trip, times the "
+            "square root of three over two p. Double the round trip, and you get half the speed. To lose half the "
+            "speed through losses, you'd need four times as many."
         ) as vo:
             self.play(FadeIn(head), Create(ax))
             vo.wait_until("a")

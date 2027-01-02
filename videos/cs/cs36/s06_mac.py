@@ -5,6 +5,7 @@ import random
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer import storyboard as B
 from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, grid_table, load)
@@ -13,10 +14,26 @@ from videos.cs.cs36.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, box, gr
 class Mac(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.aloha_timeline()
         self.aloha_curve()
         self.csma()
         self.hidden()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're on a call with friends. Two of you start to speak at the same moment, and both stop. "
+            "<bookmark mark='a'/> Each says: sorry, you first. Then you both start again, at the same moment. "
+            "<bookmark mark='b'/> Nobody is in charge. <bookmark mark='c'/> Yet you sort it out, usually because "
+            "one of you happens to wait a little longer. Could strangers on one wire do the same?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("speech + speech"), r"both start, both stop"),
+                B.Panel(picture("speech + repeat"), r"and again, together"),
+                B.Panel(picture("!megaphone + p1*5"), r"nobody in charge"),
+                B.Panel(picture("p1 + hourglass"), r"one waits a little longer"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Sharing a channel", r"How do strangers take turns on one wire?", lit=(1970, 1976), extra=((1970, r"Abramson: \ ALOHAnet"), (1976, r"Metcalfe and Boggs: \ Ethernet")), part=PART, said="Chapter five. Sharing a channel.")
@@ -149,15 +166,17 @@ class Mac(WatchScene):
         if foot.width > 12.8:
             foot.width = 12.8
         with self.voiceover(
-            "Bob Metcalfe's Ethernet, at Xerox in 1973, improved on ALOHA in three ways. <bookmark mark='a'/> Listen "
-            "before sending, and wait if the cable is busy. <bookmark mark='b'/> While sending, keep listening; if "
-            "the signal is garbled, someone else started too, so stop at once. <bookmark mark='c'/> Then wait a random "
-            "number of slots, doubling the range after each collision, so the more crowded the cable, the more the "
-            "stations spread out. <bookmark mark='d'/> A slot is the time for a signal to cross the longest cable and "
-            "come back, and a frame must last at least that long, or a sender could finish before hearing the "
-            "collision. That is why frames are at least sixty-four bytes. <bookmark mark='e'/> We simulated twenty "
-            "busy stations. With delay small relative to the frame, efficiency is over ninety percent. Metcalfe and "
-            "Boggs's formula matches the idealized protocol exactly, and real backoff does as well or better."
+            
+            
+            "In 1973, at Xerox, Bob Metcalfe's Ethernet gave ALOHA better manners. <bookmark mark='a'/> Listen "
+            "before you send, and wait if the cable is busy. <bookmark mark='b'/> Keep listening while you send. "
+            "If the signal is garbled, someone else started too, so stop at once. <bookmark mark='c'/> Then wait "
+            "a random number of slots, and double the range after each collision, so a crowd spreads out. "
+            "<bookmark mark='d'/> A slot is the time a signal needs to cross the longest cable and come back. A "
+            "frame must last at least that long, or a sender could finish before hearing the collision. That's "
+            "why frames are at least sixty-four bytes. <bookmark mark='e'/> We simulated twenty busy stations. "
+            "When the delay is small beside the frame, efficiency is over ninety percent. Metcalfe and Boggs's "
+            "formula matches the idealized protocol exactly, and real backoff does as well or better."
         ) as vo:
             self.play(FadeIn(head))
             for mk, r in zip("abcd", rules):
@@ -194,14 +213,15 @@ class Mac(WatchScene):
                   r"acknowledges every frame", font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Radio breaks carrier sense. <bookmark mark='a'/> Stations A and C can both reach the access point B, "
-            "but not each other. Each listens, hears silence, and sends, and their frames collide at B. "
-            "<bookmark mark='b'/> To each other they are back to ALOHA, and the throughput collapses as the load "
-            "grows. <bookmark mark='c'/> The fix is to ask first: a short request to send, which can still collide "
-            "but costs little, and B's reply, clear to send, which both A and C hear, and which reserves the air for "
-            "the frame. In our simulation, at a load of two, it more than doubles the throughput. <bookmark mark='d'/> And because "
-            "a radio cannot listen while it transmits, Wi-Fi cannot detect collisions as Ethernet does. It avoids "
-            "them, and acknowledges every frame."
+            
+            "With radio, listening first isn't enough. <bookmark mark='a'/> Stations A and C can both reach the "
+            "access point B, but they can't hear each other. Each listens, hears silence, and sends. Their frames "
+            "collide at B. <bookmark mark='b'/> So they're back to ALOHA, and the throughput collapses as the "
+            "load grows. <bookmark mark='c'/> The fix is to ask first. A short request to send can still collide, "
+            "but costs little. B answers: clear to send. Both A and C hear that, and it reserves the air for the "
+            "frame. In our simulation, at a load of two, it more than doubles the throughput. <bookmark "
+            "mark='d'/> And a radio can't listen while it transmits, so Wi-Fi can't detect collisions as Ethernet "
+            "does. It avoids them, and acknowledges every frame."
         ) as vo:
             self.play(FadeIn(head), FadeIn(A), FadeIn(B), FadeIn(C), Create(rA), Create(rC))
             vo.wait_until("a")

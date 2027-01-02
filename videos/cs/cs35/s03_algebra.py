@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono, rel_table)
 
@@ -11,8 +14,24 @@ def T(d, color=DATA, font=17):
 class Algebra(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.operators()
         self.compose()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have a list of wedding guests. Who needs a vegetarian meal? Cross out all the other rows. "
+            "<bookmark mark='a'/> For the place cards, keep one column, the names. <bookmark mark='b'/> Who sits "
+            "at which table? Match the list with the seating plan. <bookmark mark='c'/> Each move takes lists, "
+            "and gives you back a list. How far could you get with moves like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.grid([[0,0,0],[1,1,1],[0,0,0],[1,1,1]], side=0.75), r"keep some rows"),
+                B.Panel(pix.grid([[1,0,0],[1,0,0],[1,0,0],[1,0,0]], side=0.75), r"keep one column"),
+                B.Panel(B.row(pix.grid([[1,1],[1,1],[1,1]], side=0.75), B.say_('$+$'), pix.grid([[1,1],[1,1],[1,1]], side=0.75, on='#4CD98A'), buff=0.6), r"match two lists"),
+                B.Panel(picture("clipboard > clipboard"), r"lists in, a list out"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Relational algebra", r"What can you compute with tables alone?", lit=(1970, 1974), extra=((1974, r"Chamberlin and Boyce: \ SEQUEL"),), part=PART, said="Chapter two. Relational algebra.")

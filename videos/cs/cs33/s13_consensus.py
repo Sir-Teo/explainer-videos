@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (GREY_B, HEAD, LAM, NO, PART, T0C, T1C, T2C, YES, load, mono)
 
@@ -7,10 +9,26 @@ from videos.cs.cs33.common import (GREY_B, HEAD, LAM, NO, PART, T0C, T1C, T2C, Y
 class Consensus(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.ladder()
         self.universal()
         self.valency()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three friends are texting to pick one café. Any of them may fall asleep at any moment, so nobody may "
+            "wait for a reply. <bookmark mark='a'/> With messages alone, it can't be done reliably. <bookmark "
+            "mark='b'/> Now give them one sticky note on which only the first person can write. Everyone goes "
+            "where it says. <bookmark mark='c'/> Why does a note succeed where all the messages fail?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone*3 > teacup"), r"three friends, one café"),
+                B.Panel(picture("bed + speech"), r"somebody may have fallen asleep"),
+                B.Panel(picture("quill > clipboard > p1*3"), r"first to write decides"),
+                B.Panel(picture("clipboard vs speech"), r"why does the note win?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Consensus numbers", r"Which atomic instructions are more powerful?", lit=(1991,), extra=((1991, r"Herlihy: \ wait-free synchronization"),), part=PART, said="Chapter twelve. Consensus numbers.")
@@ -42,16 +60,17 @@ class Consensus(WatchScene):
                   font_size=20, color=YES),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Maurice Herlihy asked in 1991 which atomic instructions are more powerful than others, and found an "
-            "exact answer through one problem: consensus. <bookmark mark='a'/> Each of n threads proposes a value and "
-            "must decide one. All must decide the same value, and it must be one of the proposals. <bookmark "
-            "mark='b'/> And it must be wait-free: each thread decides within a bounded number of its own steps, even "
-            "if the others stop. No locks. <bookmark mark='c'/> With test-and-set, two threads can do it: write your "
-            "proposal where the other can see it, then test-and-set a flag. The winner decides its own value, and the "
-            "loser decides the winner's. The checker confirms agreement. <bookmark mark='d'/> But with three threads, "
-            "a loser knows only that it lost, not which of the other two won, and the checker finds disagreement. "
-            "<bookmark mark='e'/> Compare-and-swap does it for any number: the first to swap its value into an empty "
-            "decision wins, and everyone reads the decision."
+            
+            "In 1991 Maurice Herlihy turned the café puzzle into a way of measuring instructions. He called the "
+            "problem consensus. <bookmark mark='a'/> Each thread proposes a value, and all must decide on the "
+            "same one. It must be one that somebody proposed. <bookmark mark='b'/> And nobody may wait. Each "
+            "thread decides within a fixed number of its own steps, even if the others stop. So no locks. "
+            "<bookmark mark='c'/> With test-and-set, two threads can do it. Write your proposal where the other "
+            "can see it, then test-and-set a flag. The winner takes its own value, and the loser takes the "
+            "winner's. The checker agrees. <bookmark mark='d'/> With three threads, a loser knows that it lost, "
+            "but not which of the other two won. The checker finds them disagreeing. <bookmark mark='e'/> "
+            "Compare-and-swap works for any number. It's the sticky note: the first to put a value in an empty "
+            "box wins, and everybody reads the box."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -195,18 +214,19 @@ class Consensus(WatchScene):
                   r"(Part 38)", font_size=20, color=YES),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Why can't reads and writes solve consensus for two threads? The proof is a beautiful argument about "
-            "valency. <bookmark mark='a'/> Call a state bivalent if both decisions are still possible from it. Some "
-            "initial state must be bivalent, because which proposal wins depends on the schedule. <bookmark "
-            "mark='b'/> Follow bivalent states as far as possible, and you reach a critical state, where thread zero's "
-            "next step would make the decision zero, and thread one's next step would make it one. <bookmark "
-            "mark='c'/> But those steps are reads or writes. Two reads, or steps on different registers, commute, so "
-            "the order cannot matter. If one is a write that overwrites the other's, then a thread running on alone "
-            "afterwards sees the same memory in both cases and must decide the same way. Either way, a contradiction. "
-            "<bookmark mark='d'/> Our checker shows it on one natural protocol: write your proposal, read the other's, "
-            "take the smaller one seen. Some schedule makes them disagree. <bookmark mark='e'/> The same argument, "
-            "applied to messages and crashing computers, is the famous impossibility result of Fischer, Lynch and "
-            "Paterson, which Part 38 meets."
+            
+            "Why can't plain reads and writes do it, even for two threads? The proof is lovely. <bookmark "
+            "mark='a'/> Call a state open if either decision could still happen. Some starting state must be "
+            "open, because who wins depends on the schedule. The technical word is bivalent. <bookmark mark='b'/> "
+            "Follow open states as far as you can. You come to a last one, where thread zero's next step settles "
+            "it as zero, and thread one's next step settles it as one. <bookmark mark='c'/> But each of those "
+            "steps is only a read or a write. If they don't touch the same place, or both only read, the order "
+            "makes no difference. If one overwrites the other, the overwritten step leaves no trace, and the "
+            "thread running on alone can't tell that it happened. Either way, the same memory would have to lead "
+            "to two decisions. It can't. <bookmark mark='d'/> Our checker shows it on one natural attempt: write "
+            "yours, read the other's, take the smaller. Some schedule makes them disagree. <bookmark mark='e'/> "
+            "The same argument, for messages and crashing computers, gives a famous result of Fischer, Lynch and "
+            "Paterson. Part 38 meets it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(root))
             vo.wait_until("a")

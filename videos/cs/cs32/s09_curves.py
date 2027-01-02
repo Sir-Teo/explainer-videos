@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 
 from explainer.ai.viz import grow_type
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, COST, DATA, HEAD, LAM, NO, PART, YES, curve, fit_right, grid_table, load,
                                    mono)
@@ -25,11 +27,27 @@ def faults_axes(xmax, ymin, ymax, xstep, xlabel):
 class Curves(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.job()
         self.stack()
         self.scans()
         self.wset()
         self.thrash()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three friends do their homework at one small table, and it works. <bookmark mark='a'/> A fourth sits "
+            "down. Now there isn't room for everybody's books. <bookmark mark='b'/> To open yours, you push "
+            "somebody else's onto the floor. Then they do the same to you. <bookmark mark='c'/> All four are very "
+            "busy, and nobody is doing any homework."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1*3 + bookshelf"), r"three at one table"),
+                B.Panel(picture("p1*4 + !bookshelf"), r"a fourth, and no room"),
+                B.Panel(picture("swap"), r"push theirs off, pick yours up"),
+                B.Panel(picture("p1*4 > hourglass"), r"all busy, nothing done"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Working sets and thrashing", r"How much memory does a program need?", lit=(1968, 1970), extra=((1968, r"Denning: \ the working set"), (1970, r"Mattson's stack "
@@ -62,15 +80,14 @@ class Curves(WatchScene):
         ).arrange(DOWN, buff=0.22, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "How do the policies compare on a real program? <bookmark mark='a'/> We recorded every memory reference of "
-            "the Job on a sixteen-kilobyte passage, a hundred and twenty thousand of them, to thirty-nine pages of one "
-            "kibibyte, and replayed them through each policy at every memory size. <bookmark mark='b'/> With eight "
-            "frames, the optimum takes twelve thousand faults, LRU twenty-three thousand, and FIFO twenty-nine "
-            "thousand. <bookmark mark='c'/> LRU sits between the optimum and FIFO, with CLOCK close behind it. "
-            "<bookmark mark='d'/> And because LRU is a stack algorithm, its whole curve comes from a single pass over "
-            "the trace, by recording how deep each page is in the recency stack when it is used again: Mattson and "
-            "his colleagues' trick from 1970, which caches are still sized with. <bookmark mark='e'/> With forty "
-            "frames everything fits, and only the first touches fault."
+            
+            "How do these rules do on a real program? <bookmark mark='a'/> We recorded a hundred and twenty "
+            "thousand memory references of the Job, to thirty-nine pages, and replayed them at every memory size. "
+            "<bookmark mark='b'/> With eight frames, the optimum takes twelve thousand faults, LRU twenty-three "
+            "thousand, and FIFO twenty-nine thousand. <bookmark mark='c'/> LRU always sits between the other two, "
+            "with CLOCK close behind it. <bookmark mark='d'/> And LRU's whole curve comes from reading the trace "
+            "just once. Mattson and his colleagues found the trick in 1970, and caches are still sized with it. "
+            "<bookmark mark='e'/> With forty frames everything fits, and only the first touches fault."
         ) as vo:
             self.play(FadeIn(head), FadeIn(axes))
             vo.wait_until("a")
@@ -124,15 +141,15 @@ class Curves(WatchScene):
                   font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Here is that trick worked by hand, on eight references. <bookmark mark='a'/> Keep the pages in a stack, "
-            "most recently used on top. For each reference, find how deep its page is: that depth is its stack "
-            "distance. A page never seen before has distance infinity. <bookmark mark='b'/> Then move it to the top. "
-            "Page b is found at depth two, a at depth three, c at depth four. <bookmark mark='c'/> Now the key fact. "
-            "LRU with k frames holds exactly the top k pages of this stack, so a reference hits precisely when its "
-            "distance is at most k. <bookmark mark='d'/> Count the distances greater than k, and you have LRU's "
-            "misses: eight with one frame, seven with two, five with three, four with four. <bookmark mark='e'/> One "
-            "pass gives every memory size at once. That is how the whole LRU curve came from a single pass over the "
-            "Job's trace, and how cache sizes are still chosen."
+            
+            "Here's the trick, done by hand on eight references. <bookmark mark='a'/> Keep the pages in a pile, "
+            "the most recently used on top. For each reference, count how deep in the pile its page is. That's "
+            "called its stack distance. A page never seen before counts as infinity. <bookmark mark='b'/> Then "
+            "move it to the top. Page b is found at depth two, a at three, c at four. <bookmark mark='c'/> LRU "
+            "with k frames holds exactly the top k pages of this pile. So a reference hits whenever its distance "
+            "is at most k. <bookmark mark='d'/> Count the distances greater than k, and you have the misses: "
+            "eight with one frame, seven with two, five with three, four with four. <bookmark mark='e'/> One pass "
+            "over the trace, and you know the answer for every size of memory."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sl))
             vo.wait_until("a")

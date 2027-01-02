@@ -57,11 +57,11 @@ class Outro(WatchScene):
             (r"the LOCAL model and distributed lower bounds", [59]),
         ], font_size=23)
         with self.voiceover(
-            "Where this comes back. Part 34 faces the cousin of the race: a crash in the middle of a write. Part 35's "
-            "databases turn locks into transactions. Part 38 asks this part's consensus question between computers "
-            "that can fail, and meets Fischer, Lynch and Paterson. Part 39 weakens consistency deliberately, for "
-            "speed. Part 54 builds the verification methods we used informally here, and Part 59 the theory of "
-            "distributed computation."
+            
+            "You'll meet all of this again. Part 34 faces the cousin of the race: a crash in the middle of a "
+            "write. In Part 35, databases turn locks into transactions. Part 38 asks for agreement between "
+            "computers that can fail. Part 39 loosens the rules on purpose, for speed. And Part 54 turns our "
+            "informal checking into proof."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)

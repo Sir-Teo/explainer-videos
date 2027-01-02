@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (ACKC, DATA, HEAD, KERN, LAM, NO, PART, SEG, YES, axes, grid_table, load,
                                    seq_diagram, trace)
@@ -8,8 +10,24 @@ from videos.cs.cs37.common import (ACKC, DATA, HEAD, KERN, LAM, NO, PART, SEG, Y
 class Rtt(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.samples()
         self.estimators()
+
+    def way_in(self):
+        with self.voiceover(
+            "One of your friends always answers within a minute. After ten, you wonder if your message got lost. "
+            "<bookmark mark='a'/> Another takes anything from an hour to two days. Ten minutes means nothing. "
+            "<bookmark mark='b'/> You learnt those limits from how long each friend usually takes, and how much "
+            "it varies. <bookmark mark='c'/> A computer has to learn the same about a road it can't see."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone + clock"), r"usually within a minute"),
+                B.Panel(picture("phone + calendar"), r"an hour, or two days"),
+                B.Panel(B.row(VGroup(*[Dot(RIGHT * x, radius=0.13, color='#4CD98A') for x in (0, .18, .3, .45, .2)]), B.say_('vs', WHITE, 60), VGroup(*[Dot(RIGHT * x, radius=0.13, color='#FFD166') for x in (0, .9, 1.5, 2.7, 3.8)]), buff=0.9), r"how long, and how scattered"),
+                B.Panel(picture("laptop > ?"), r"a road it can't see"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Timers that learn", r"How long should a sender wait before resending?", lit=(1981, 1988), extra=((1981, r"RFC 793: \ $\beta \cdot$ SRTT"),
@@ -85,16 +103,17 @@ class Rtt(WatchScene):
                              r"trigger-happy or slow; \ tracking the \textit{variation} is both safe and quick", 5.6,
                              font_size=19, color=WHITE).move_to([3.9, -2.6, 0])
         with self.voiceover(
-            "The original TCP specification kept a smoothed average of the samples, and waited a fixed multiple, "
-            "beta, of it, with beta between one point three and two. <bookmark mark='a'/> Van Jacobson and Mike "
-            "Karels, in 1988, also kept a smoothed average of how far each sample strays from the mean, and waited "
-            "the mean plus four of those deviations. <bookmark mark='b'/> Here are the two timers over our samples. "
-            "The fixed multiple of two stays far above the samples, all the time. Jacobson's hugs them when they are "
-            "steady and opens up when they swing. <bookmark mark='c'/> Count the samples that arrived after the "
-            "timer would have fired, each a needless retransmission. With beta one point three, fifteen. With beta "
-            "two, none, but it waits almost half a second on average before recovering a real loss. Jacobson's "
-            "timer fires early once, and waits a third less. Measuring the variance is what makes a timer both safe "
-            "and quick, and the same estimator still runs in every TCP today."
+            
+            "The first TCP kept a running average of the round trips, and waited a fixed multiple of it, called "
+            "beta, between one point three and two. <bookmark mark='a'/> In 1988 Van Jacobson and Mike Karels "
+            "also tracked how far each sample strays from that average. They waited the average plus four of "
+            "those deviations. <bookmark mark='b'/> Here are both timers on our samples. Twice the average stays "
+            "far above them, all the time. Jacobson's hugs them when they're steady, and opens up when they "
+            "swing. <bookmark mark='c'/> Now count the samples that arrived after the timer would have fired. "
+            "Each is a needless retransmission. With beta at one point three there are fifteen. With beta at two "
+            "there are none, but it waits almost half a second, on average, before it repairs a real loss. "
+            "Jacobson's timer fires early once, and waits a third less. Measuring the variation makes a timer "
+            "both safe and quick, and every TCP today still does it this way."
         ) as vo:
             self.play(FadeIn(head), FadeIn(eqs[0]))
             vo.wait_until("a")

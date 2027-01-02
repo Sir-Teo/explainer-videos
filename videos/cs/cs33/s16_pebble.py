@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (HEAD, KERN, NO, PART, YES, code, grid_table,
                                    load, mono, num)
@@ -8,10 +11,26 @@ from videos.cs.cs33.common import (HEAD, KERN, NO, PART, YES, code, grid_table,
 class PebbleThreads(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.isa()
         self.threads()
         self.results()
         self.sweep()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people count visitors at two doors, with one number on a shared whiteboard. <bookmark mark='a'/> "
+            "Read it, add one, wipe, write. When both do that at once, a visitor disappears. <bookmark mark='b'/> "
+            "Now give them a clicker with a single button. <bookmark mark='c'/> One press, one visitor. There's "
+            "nothing to interrupt halfway. Our machine needs a button like that."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("door + chalkboard + door"), r"two doors, one number"),
+                B.Panel(picture("eye > quill"), r"read, add, wipe, write"),
+                B.Panel(B.row(B.pic('hand', 2.4), B.arrow(), pix.box('+1', '#4CD98A', 110), buff=0.7), r"one button"),
+                B.Panel(B.row(pix.cells(['3','9','9','9'], side=1.0, size=56), B.arrow(), pix.cells(['4','0','0','0'], side=1.0, size=56, color='#4CD98A'), buff=0.6), r"nothing to interrupt"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"PebbleOS gains threads and CAS", r"What does our machine need?", lit=(), extra=(), part=PART, said="Chapter fifteen. PebbleOS gains threads, and an atomic instruction.")
@@ -122,15 +141,15 @@ class PebbleThreads(WatchScene):
                   font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.16).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "Now the hook's experiment on our own machine: two threads, each adding one to a shared counter two "
-            "thousand times, under three timer quanta. <bookmark mark='a'/> With load, add and store, the count comes "
-            "out short at quanta of five hundred and three thousand, whenever the timer interrupt lands between a "
-            "thread's load and its store. At ninety-seven instructions it happens, by luck of the arithmetic, never to "
-            "land there, and the answer is right. <bookmark mark='b'/> With the atomic add, or with the "
-            "compare-and-swap lock, the answer is always four thousand. The lock is not free: at quantum five hundred "
-            "it costs nearly three times the instructions, with every failed attempt a yield. <bookmark mark='c'/> And "
-            "notice the lucky quantum. A test that happens to pass proves very little; the race only needs the right "
-            "schedule, which is why chapter two's checker tries them all."
+            
+            "Now the experiment from the opening, on our own machine. Two threads each add one to a counter two "
+            "thousand times, under three timer settings. <bookmark mark='a'/> With load, add and store, the count "
+            "falls short whenever the timer cuts in between a thread's load and its store. That happens at five "
+            "hundred and at three thousand instructions. At ninety-seven, by luck of the arithmetic, it never "
+            "lands there, and the answer is right. <bookmark mark='b'/> With the atomic add, or with the lock, "
+            "it's always four thousand. The lock isn't free: at five hundred it takes nearly three times the "
+            "instructions. <bookmark mark='c'/> And remember the lucky setting. A test that happens to pass "
+            "proves very little, which is why chapter two's checker tries every schedule."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

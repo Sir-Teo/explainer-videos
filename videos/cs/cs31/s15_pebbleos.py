@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, COST, DATA, HEAD, KERN, LAM, NO, PART, YES, code, fit_right, flow_box, gantt,
                                    load, time_axis)
@@ -9,10 +11,26 @@ from videos.cs.cs31.compute import TOK
 class PebbleOS(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pipeline()
         self.timeline()
         self.breakdown()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people work on one letter, in separate rooms. <bookmark mark='a'/> Every page goes through a "
+            "clerk in the corridor, who copies it out by hand, letter by letter. <bookmark mark='b'/> Nobody can "
+            "spoil anybody else's work. <bookmark mark='c'/> But one person at one desk would have finished long "
+            "ago. How much does the clerk cost?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > envelope > p1"), r"two rooms, one letter"),
+                B.Panel(picture("two_docs + quill"), r"copied out, letter by letter"),
+                B.Panel(picture("shield_check"), r"nobody can spoil the other's work"),
+                B.Panel(picture("quill > hourglass"), r"what does the clerk cost?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"PebbleOS runs the Job", r"What does a kernel cost the Job?", lit=(1973,), extra=((1973, r"pipes"),), part=PART, said="Chapter fourteen. PebbleOS runs the Job.")
@@ -149,17 +167,18 @@ class PebbleOS(WatchScene):
         ).arrange(DOWN, buff=0.18, aligned_edge=LEFT).next_to(r8, DOWN, buff=0.55).to_edge(LEFT, buff=0.9)
         fit_right(notes)
         with self.voiceover(
-            "What does all this cost? We ran the pipeline on thirty-two passages and counted every instruction, in "
-            "each process and in the kernel, then fitted the counts and projected them to all thirty novels. "
-            "<bookmark mark='a'/> Per byte of text: thirty-four instructions in tok, fifty in job, and twenty-three "
-            "in the kernel. A hundred and seven in all. <bookmark mark='b'/> The bare program of Part 17 needed "
-            "thirty-nine. <bookmark mark='c'/> The kernel's share is almost all copying, one byte at a time: from the "
-            "tape into tok, from tok into the pipe, from the pipe into job. <bookmark mark='d'/> Tok is extra work the "
-            "single program never did, and job pays eleven more instructions a byte because every get-c is now a "
-            "function call. <bookmark mark='e'/> Run alone under PebbleOS, the job needs one point four four times "
-            "its bare instructions. <bookmark mark='f'/> The fitted counts match passages held out of the fit to "
-            "within about two percent. <bookmark mark='g'/> Copying is the price here, and later parts remove it: Part 32 "
-            "lets processes share pages, and Part 34 moves data without the processor touching each byte."
+            
+            "So what does the clerk cost? We ran the pipeline on thirty-two passages, counted every instruction, "
+            "fitted the counts, and projected them to all thirty novels. <bookmark mark='a'/> For each byte of "
+            "text, tok runs thirty-four instructions, job runs fifty, and the kernel twenty-three. That's a "
+            "hundred and seven. <bookmark mark='b'/> The bare program needed thirty-nine. <bookmark mark='c'/> "
+            "The kernel's share is almost all copying, one byte at a time: tape to tok, tok to pipe, pipe to job. "
+            "<bookmark mark='d'/> Tok is extra work the single program never did, and job pays eleven more a "
+            "byte, because every get-c is now a function call. <bookmark mark='e'/> Run alone under PebbleOS, the "
+            "job needs one point four four times its bare instructions. <bookmark mark='f'/> On passages we kept "
+            "out of the fit, the prediction is right to within about two percent. <bookmark mark='g'/> Copying is "
+            "the price here, and it can be avoided. Part 32 lets processes share pages, and Part 34 moves data "
+            "without the processor touching each byte."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

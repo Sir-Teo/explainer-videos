@@ -141,7 +141,7 @@ def compute_phy() -> dict:
         s = P.qam_simulate(M, snr, 600, rng)
         clouds[f"{M}@{snr}"] = {"pts": s["sample"], "tx": s["sample_tx"], "ser": s["ser"]}
     pts16, lab16 = P.qam(16)
-    routes = [("San Francisco to New York", 4700), ("New York to London", 5570), ("London to Singapore", 12000),
+    routes = [("San Francisco to New York", 4700), ("New York to London", 5570), ("London to Singapore", 10850),
               ("around the Earth", 40075 / 2)]
     rtts = [{"name": n, "km": km, "rtt_ms": P.fibre_rtt(km) * 1000} for n, km in routes]
     bdp = [{"rate": r, "rtt_ms": 55, "bytes": P.bdp(r, 0.055)} for r in (1e6, 1e9, 100e9)]

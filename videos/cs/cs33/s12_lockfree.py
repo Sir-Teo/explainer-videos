@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (DATA, HEAD, NO, PART, T0C, T1C, YES, grid_table, load, mono, num)
 
@@ -26,9 +28,25 @@ def stack_pic(nodes, x, y_top=1.4, owned=None, color=DATA):
 class LockFree(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.treiber()
         self.aba()
         self.fixes()
+
+    def way_in(self):
+        with self.voiceover(
+            "You leave your drink on a table and go to dance. <bookmark mark='a'/> When you come back, the glass "
+            "is there, and just as full. <bookmark mark='b'/> So nothing has happened to it. Or somebody drank "
+            "it, washed the glass, and poured something else. <bookmark mark='c'/> Looking the same isn't proof. "
+            "One of the cleverest tricks in programming trips on exactly this."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(Line(LEFT * 0.55 + UP, LEFT * 0.4 + DOWN, color=WHITE, stroke_width=6), Line(RIGHT * 0.55 + UP, RIGHT * 0.4 + DOWN, color=WHITE, stroke_width=6), Line(LEFT * 0.4 + DOWN, RIGHT * 0.4 + DOWN, color=WHITE, stroke_width=6), Polygon([-0.49, 0.6, 0], [0.49, 0.6, 0], [0.38, -0.92, 0], [-0.38, -0.92, 0], stroke_width=0, fill_color='#FF9F43', fill_opacity=0.9)), r"you leave your drink"),
+                B.Panel(B.row(VGroup(Line(LEFT * 0.55 + UP, LEFT * 0.4 + DOWN, color=WHITE, stroke_width=6), Line(RIGHT * 0.55 + UP, RIGHT * 0.4 + DOWN, color=WHITE, stroke_width=6), Line(LEFT * 0.4 + DOWN, RIGHT * 0.4 + DOWN, color=WHITE, stroke_width=6), Polygon([-0.49, 0.6, 0], [0.49, 0.6, 0], [0.38, -0.92, 0], [-0.38, -0.92, 0], stroke_width=0, fill_color='#FF9F43', fill_opacity=0.9)), B.say_(r'='), VGroup(Line(LEFT * 0.55 + UP, LEFT * 0.4 + DOWN, color=WHITE, stroke_width=6), Line(RIGHT * 0.55 + UP, RIGHT * 0.4 + DOWN, color=WHITE, stroke_width=6), Line(LEFT * 0.4 + DOWN, RIGHT * 0.4 + DOWN, color=WHITE, stroke_width=6), Polygon([-0.49, 0.6, 0], [0.49, 0.6, 0], [0.38, -0.92, 0], [-0.38, -0.92, 0], stroke_width=0, fill_color='#FF9F43', fill_opacity=0.9)), buff=0.9), r"it looks just the same"),
+                B.Panel(B.row(VGroup(Line(LEFT * 0.55 + UP, LEFT * 0.4 + DOWN, color=WHITE, stroke_width=6), Line(RIGHT * 0.55 + UP, RIGHT * 0.4 + DOWN, color=WHITE, stroke_width=6), Line(LEFT * 0.4 + DOWN, RIGHT * 0.4 + DOWN, color=WHITE, stroke_width=6), Polygon([-0.49, 0.6, 0], [0.49, 0.6, 0], [0.38, -0.92, 0], [-0.38, -0.92, 0], stroke_width=0, fill_color='#FF9F43', fill_opacity=0.9)), B.arrow(), VGroup(Line(LEFT * 0.55 + UP, LEFT * 0.4 + DOWN, color=WHITE, stroke_width=6), Line(RIGHT * 0.55 + UP, RIGHT * 0.4 + DOWN, color=WHITE, stroke_width=6), Line(LEFT * 0.4 + DOWN, RIGHT * 0.4 + DOWN, color=WHITE, stroke_width=6), Polygon([-0.49, 0.6, 0], [0.49, 0.6, 0], [0.38, -0.92, 0], [-0.38, -0.92, 0], stroke_width=0, fill_color='#FF9F43', fill_opacity=0.9)).set_fill('#4CD98A'), buff=0.9), r"but what happened in between?"),
+                B.Panel(picture("eye > ?"), r"looking the same is no proof"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Lock-free data structures", r"Can threads share a stack without a lock?", lit=(1986, 1996, 2001), extra=((1986, r"Treiber stack"), (1996, r"Michael--Scott queue"),
@@ -144,18 +162,18 @@ class LockFree(WatchScene):
                   r"\textbf{lock-free} \ $\supset$ \textbf{obstruction-free}", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.15).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "There are several cures. <bookmark mark='a'/> Tag the pointer with a version number that every "
-            "successful compare-and-swap increments. Then a top that comes back is still different. Our checker "
-            "confirms that the tagged stack is never corrupted. <bookmark mark='b'/> Underneath ABA is a harder "
-            "problem: when is it safe to free a node another thread might be reading? Hazard pointers let each thread "
-            "announce the nodes it is reading, so nobody frees them. <bookmark mark='c'/> Epochs free a node only "
-            "after every thread has passed a point where it could still hold one. <bookmark mark='d'/> And read-copy-"
-            "update, used more than ten thousand times inside Linux, lets readers take no lock at all: a writer copies "
-            "the data, publishes the new version, waits for every reader that might see the old one, and only then "
-            "frees it. <bookmark mark='e'/> The Michael and Scott queue of 1996 applies the same ideas to a queue, and "
-            "Java's concurrent queue is built on it. <bookmark mark='f'/> These designs are classified by the "
-            "progress they guarantee: wait-free, the strongest, means every thread finishes in a bounded number of "
-            "its own steps."
+            
+            "So how can you tell that the glass was refilled? <bookmark mark='a'/> Put a version number on it. "
+            "Every successful change adds one, so a top that comes back still looks different. Our checker "
+            "confirms that this stack is never corrupted. <bookmark mark='b'/> Underneath is a harder problem. "
+            "When is it safe to throw a node away, if somebody might still be reading it? With hazard pointers, "
+            "each thread announces what it's reading, and nobody frees that. <bookmark mark='c'/> With epochs, "
+            "you wait until every thread has moved on. <bookmark mark='d'/> Read-copy-update lets readers take no "
+            "lock at all. A writer makes a copy, changes it, publishes it, and waits for the old readers to "
+            "finish before freeing the old version. Linux uses it in more than ten thousand places. <bookmark "
+            "mark='e'/> The Michael and Scott queue of 1996 does the same for a queue, and Java's concurrent "
+            "queue is built on it. <bookmark mark='f'/> The strongest promise of all is called wait-free: every "
+            "thread finishes within a fixed number of its own steps."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             for mk, r in zip("abcd", tab.cells[1:]):

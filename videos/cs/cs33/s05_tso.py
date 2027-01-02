@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs33.common import (BG, HEAD, LAM, NO, PART, T0C, T1C, YES, grid_table, load, mono, num)
 
@@ -13,9 +15,25 @@ def core_box(name, color, pos):
 class Tso(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.buffer()
         self.trace()
         self.table()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two drivers are coming to a bridge with room for one. Each has agreed to send a text before "
+            "crossing. <bookmark mark='a'/> Each presses send, sees nothing from the other, and drives on. "
+            "<bookmark mark='b'/> Both messages were still in the phones, waiting for a signal. <bookmark "
+            "mark='c'/> The rule was perfect. The phones broke it. Processors do this too."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car > bridge"), r"room for one car"),
+                B.Panel(picture("phone + phone"), r"sent. And nothing from them"),
+                B.Panel(picture("phone > hourglass > cell_tower"), r"but it hasn't left yet"),
+                B.Panel(picture("crash"), r"a good rule, a bad phone"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Peterson meets the store buffer", r"Does the hardware keep your program's order?", lit=(1979, 2010), extra=((1979, r"Lamport: \ sequential consistency"),
@@ -147,15 +165,16 @@ class Tso(WatchScene):
             notes.scale((6.9 - left) / notes.width).align_to(tab, UP)
             notes.shift(RIGHT * (left - notes.get_left()[0]))
         with self.voiceover(
-            "Here is the whole picture. <bookmark mark='a'/> Under sequential consistency, Lamport's name for simple "
-            "interleaving, Peterson is safe with no fences. <bookmark mark='b'/> Under total store order it breaks, "
-            "and one fence before the loads repairs it. <bookmark mark='c'/> A weaker model, partial store order, "
-            "lets stores to different addresses drain in either order. Now thread one's turn can reach memory before "
-            "its flag, and Peterson breaks even with that fence. It needs a second fence, between the two stores. "
-            "<bookmark mark='d'/> The same weakness breaks the most common pattern of all, message passing: write the "
-            "data, then raise a flag. Under partial store order, a reader can see the flag and still read the old "
-            "data. Arm and Power processors are weaker still, which is why every language now needs a memory model, "
-            "the subject of chapter nine."
+            
+            "We tried Peterson's lock on three kinds of machine. <bookmark mark='a'/> On the first, instructions "
+            "simply take turns. That's called sequential consistency, and there Peterson is safe. <bookmark "
+            "mark='b'/> The second has store buffers, as x86 does. There it breaks, and one fence before the "
+            "loads repairs it. <bookmark mark='c'/> The third is looser: stores to different addresses may drain "
+            "in either order. Now a thread's turn can reach memory before its flag, and Peterson breaks again. It "
+            "needs a second fence, between the two stores. <bookmark mark='d'/> The same looseness breaks the "
+            "commonest pattern of all: write the data, then raise a flag. A reader can see the flag, and still "
+            "read the old data. Arm and Power processors are looser still. That's why every language now needs "
+            "rules about this, and chapter nine has them."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             groups = [tab.cells[1:4], tab.cells[4:7], tab.cells[7:10]]

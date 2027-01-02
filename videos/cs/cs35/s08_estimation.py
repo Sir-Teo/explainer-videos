@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (CODE, COST, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, num)
 
@@ -9,9 +11,25 @@ from videos.cs.cs35.common import (CODE, COST, DATA, HEAD, KERN, LAM, NO, PART, 
 class Estimation(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.statistics()
         self.skew()
         self.compound()
+
+    def way_in(self):
+        with self.voiceover(
+            "In some town, one person in ten owns a dog, and one in ten owns a dog lead. <bookmark mark='a'/> So "
+            "how many own both? Multiply, and you get one in a hundred. <bookmark mark='b'/> But the people with "
+            "the leads are the people with the dogs. It's about one in ten. <bookmark mark='c'/> The guess was "
+            "ten times too small. A database makes guesses like that all day long."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("dog + p10"), r"one in ten has a dog"),
+                B.Panel(B.row(B.say_(r'$\frac{1}{10} \times \frac{1}{10} = \frac{1}{100}$', '#FFD166', 120)), r"multiply, and get this"),
+                B.Panel(picture("p1 + dog"), r"but they're the same people"),
+                B.Panel(B.row(B.say_('10', '#FF7A7A', 170), B.say_(r'$\times$', '#FF7A7A', 170), buff=0.2), r"ten times too small"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Guessing sizes", r"How many rows will this return?", lit=(1991, 2015), extra=((1991, r"Ioannidis and Christodoulakis: \ errors compound"),
@@ -146,16 +164,16 @@ class Estimation(WatchScene):
                   font_size=20, color=LAM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
-            "In a query with several joins, the errors compound. <bookmark mark='a'/> Each join's output is "
-            "estimated from the estimates of its inputs, times a guessed fraction, so the errors multiply. "
-            "Our chain query's guesses drift: four hundred rows guessed where 376 came, then 343, and by the end, "
-            "thirty-nine thousand guessed for twenty thousand. <bookmark mark='b'/> Ioannidis and Christodoulakis "
-            "proved in 1991 that such errors can grow exponentially with the number of joins. <bookmark mark='c'/> "
-            "And when Viktor Leis and colleagues tested real optimizers on real data in 2015, they found estimates "
-            "wrong by factors of ten thousand and more in every system. <bookmark mark='d'/> What saves us is that a "
-            "plan only has to be good, not perfect, and a factor of two rarely changes the choice. <bookmark mark='e'/> "
-            "When it does, systems now re-optimize in the middle of a query, or sample the data, or learn the "
-            "estimates from experience, which is where the frontier is."
+            
+            "With several joins, the guesses pile up. <bookmark mark='a'/> Each join's size is estimated from the "
+            "estimates before it, so the errors multiply. Our chain query drifts: four hundred rows guessed where "
+            "376 came, then 343, and by the end, thirty-nine thousand guessed for twenty thousand. <bookmark "
+            "mark='b'/> Ioannidis and Christodoulakis proved in 1991 that such errors can grow exponentially with "
+            "the number of joins. <bookmark mark='c'/> In 2015 Viktor Leis and colleagues tested real optimizers "
+            "on real data. In every system, they found estimates wrong by factors of ten thousand and more. "
+            "<bookmark mark='d'/> What saves us is that a plan only has to be good, and a factor of two rarely "
+            "changes the choice. <bookmark mark='e'/> When it does, systems now re-plan in the middle of a query, "
+            "or sample the data, or learn from experience. That's where the frontier is."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
             for mk, ln in zip("abcde", lines):

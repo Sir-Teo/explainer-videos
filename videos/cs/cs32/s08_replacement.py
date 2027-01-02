@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, HEAD, NO, PART, YES, grid_table, load, mono)
 
@@ -58,11 +60,27 @@ def fmt_k(v):
 class Replacement(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.opt()
         self.anomaly()
         self.lru()
         self.competitive()
         self.clock()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your worktop holds three jars, and the rest are down in the cellar. <bookmark mark='a'/> You need a "
+            "fourth, so one of the three must go. <bookmark mark='b'/> If you knew today's whole menu, it would "
+            "be easy: take down the one you'll need last. <bookmark mark='c'/> You don't. So you guess, and a "
+            "wrong guess means another trip down the stairs."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bottle*3"), r"room for only three"),
+                B.Panel(picture("bottle > ? + bottle*3"), r"a fourth: who leaves?"),
+                B.Panel(picture("crystal > calendar"), r"easy, if you knew the future"),
+                B.Panel(picture("steps + hourglass"), r"guess wrong, and climb again"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Which page to evict", r"When memory is full, which page should go?", lit=(1966, 1969, 2003), extra=((1966, r"Belady: \ OPT"), (1969, r"Belady's anomaly"),
@@ -91,16 +109,16 @@ class Replacement(WatchScene):
                   r"the past", font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "When memory is full and a fault needs a frame, some page must go. <bookmark mark='a'/> Which one? "
-            "<bookmark mark='b'/> László Belady showed in 1966 that the best choice is the page whose next use lies "
-            "farthest in the future. <bookmark mark='c'/> Here it is on the reference string Belady used, with three "
-            "frames: seven faults, and no policy can do better. <bookmark mark='d'/> The proof is an exchange, like "
-            "the one for shortest-first scheduling in Part 31. Suppose some schedule, at a fault, evicts a page f, "
-            "where the optimum would evict e, so f is needed again before e. <bookmark mark='e'/> Change it to evict e, "
-            "and then copy the old schedule. When f is next requested, the new schedule either hits, or pays the "
-            "single fault the old one would have paid anyway. So the new schedule is never worse, and agrees with the "
-            "optimum one step longer. <bookmark mark='f'/> But this optimum needs to know the future. It is a "
-            "yardstick, not a policy. Real policies guess the future from the past."
+            
+            "When memory is full, some page has to go. <bookmark mark='a'/> Which one? <bookmark mark='b'/> In "
+            "1966 László Belady showed that the best choice is the page you'll need latest. <bookmark mark='c'/> "
+            "Here it is on his own example, with three frames. It faults seven times, and nothing can do better. "
+            "<bookmark mark='d'/> The proof is a swap. Suppose some plan throws out page f, when the best rule "
+            "says e. So f is needed again before e. <bookmark mark='e'/> Throw out e instead, and then copy the "
+            "old plan. When f is next needed, we either have it, or pay the one fault the old plan would have "
+            "paid anyway. So we're never worse, and we match the best rule for one step longer. Repeat, and any "
+            "plan turns into the best rule. <bookmark mark='f'/> But that rule needs to know the future. It's a "
+            "yardstick for policies that can only guess from the past."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -238,16 +256,16 @@ class Replacement(WatchScene):
                   color=YES),
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "How far from the optimum can LRU be? <bookmark mark='a'/> Take four pages used in a cycle, with three "
-            "frames. LRU always evicts exactly the page that comes next, so it faults on every single reference. "
-            "<bookmark mark='b'/> The optimum, knowing the future, faults only once in every three. Over a hundred "
-            "and twenty references: a hundred and twenty faults against forty-two. With k frames, an adversary can "
-            "make any deterministic policy fault about k times as often as the optimum. <bookmark mark='c'/> Sleator and "
-            "Tarjan proved in 1985 that this is the worst: LRU, and FIFO too, are within a factor k of the optimum, "
-            "and no deterministic policy can promise better. More usefully, give LRU k frames and the optimum only h: "
-            "the factor falls to k over k minus h plus one, under two when LRU has twice the memory. <bookmark "
-            "mark='d'/> On the Job's real trace it is better still. With twice the memory, LRU does not merely come "
-            "within a factor of two. It beats the optimum outright. Real programs are not adversaries."
+            
+            "How bad can this guess be? <bookmark mark='a'/> Use four pages in a circle, with room for three. "
+            "Least recently used, or LRU, always throws out exactly the page that comes next. So it faults every "
+            "single time. <bookmark mark='b'/> The best rule, knowing the future, takes forty-two faults where "
+            "LRU takes a hundred and twenty. With k frames, a cruel enough sequence makes any fixed rule fault "
+            "about k times as often as the best. <bookmark mark='c'/> In 1985 Sleator and Tarjan proved that LRU "
+            "is never worse than that, and that no fixed rule can promise better. But give LRU twice the memory "
+            "of the optimum, and the factor drops below two. <bookmark mark='d'/> On the Job's real trace, it "
+            "does better still. With twice the memory, LRU beats the optimum outright. Real programs aren't out "
+            "to get you."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

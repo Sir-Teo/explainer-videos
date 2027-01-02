@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, flow_box, grid_table, load)
 
@@ -13,9 +15,25 @@ def fmt_n(v):
 class Faults(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.flow()
         self.swap()
         self.costs()
+
+    def way_in(self):
+        with self.voiceover(
+            "The town in an old western is mostly painted fronts, with nothing behind the doors. <bookmark "
+            "mark='a'/> An actor reaches for one of them. Everybody freezes. <bookmark mark='b'/> Carpenters rush "
+            "in, build the room, and rush out. <bookmark mark='c'/> The actor reaches for the handle again, and "
+            "walks in. A program's memory can be built the same way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("shop*3"), r"painted fronts, nothing behind"),
+                B.Panel(picture("hand > door > ?"), r"everybody freeze"),
+                B.Panel(picture("wrench > house_frame"), r"build it now"),
+                B.Panel(picture("p1 > door"), r"try again, and walk in"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Page faults", r"What happens when the page is not there?", lit=(1962,), extra=((1962, r"Atlas: \ demand paging"),), part=PART, said="Chapter six. Page faults.")
@@ -45,16 +63,16 @@ class Faults(WatchScene):
                   r"3{,}300 kernel instructions each, \ mostly zeroing", font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "What happens when a program touches a page that is not mapped? <bookmark mark='a'/> It executes a store. "
-            "The TLB has no entry, so the hardware walks the table, and finds the entry not valid. <bookmark mark='b'/> "
-            "It traps, with cause fifteen and the address in t-val. <bookmark mark='c'/> The kernel checks that the "
-            "address lies inside the process's memory, and takes a free frame. It fills the frame: with zeros for a new "
-            "page of heap or stack, or with data read from the disk. It writes the entry, and returns with e-ret to the "
-            "very same store, which now succeeds. <bookmark mark='d'/> The faulting instruction never happened, so it "
-            "can simply happen again. <bookmark mark='e'/> This is demand paging: map nothing until it is touched. "
-            "<bookmark mark='f'/> PebbleOS now does it. A program that touches sixteen new pages of heap takes "
-            "sixteen faults, each about three thousand three hundred kernel instructions, nearly all of them writing "
-            "the zeros."
+            
+            "So how does the room get built? A program touches a page that isn't there. <bookmark mark='a'/> It "
+            "tries to store something. The hardware walks the table, and finds the entry not valid. <bookmark "
+            "mark='b'/> It traps into the kernel, and notes the cause and the address. <bookmark mark='c'/> The "
+            "kernel checks that the address belongs to this process, and takes a free frame. It fills it with "
+            "zeros, or with data read from the disk. It writes the entry, and returns to the very same store, "
+            "which now works. <bookmark mark='d'/> The instruction that failed never happened, so it can simply "
+            "happen again. <bookmark mark='e'/> This is called demand paging: map nothing until it's touched. "
+            "<bookmark mark='f'/> PebbleOS now does it. Touch sixteen new pages, and you get sixteen faults. Each "
+            "takes about three thousand three hundred kernel instructions, nearly all of them writing zeros."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -112,15 +130,15 @@ class Faults(WatchScene):
                   r"free frames ready", font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "When memory is full, a fault must first free a frame, and the page in it has to go somewhere. <bookmark "
-            "mark='a'/> The dirty bit from chapter three decides where. <bookmark mark='b'/> A clean page, unchanged "
-            "since it was read from a file, can simply be dropped: if it is needed again, it is read again. <bookmark "
-            "mark='c'/> A dirty page must be written out first, and a page of heap or stack has no file at all, so it "
-            "goes to swap space, a partition or file set aside for exactly this. <bookmark mark='d'/> That doubles the "
-            "cost of the fault. On the Job's trace, with eight frames under LRU, forty-four percent of evictions are "
-            "dirty. <bookmark mark='e'/> So kernels do not wait for the fault. A page-out daemon, kswapd in Linux, "
-            "writes dirty pages back in the background, in batches, and keeps a pool of free frames ready, so that a "
-            "fault only has to read."
+            
+            "When a page is thrown out, where does it go? <bookmark mark='a'/> That depends on the dirty bit, "
+            "which says whether the page has changed. <bookmark mark='b'/> A clean page came from a file and "
+            "still matches it, so just drop it. <bookmark mark='c'/> A dirty page must be written out first. A "
+            "page of heap or stack has no file at all, so it goes to swap space, a part of the disk set aside for "
+            "this. <bookmark mark='d'/> That doubles the cost of the fault. On the Job's trace, with eight "
+            "frames, forty-four percent of the pages LRU throws out are dirty. <bookmark mark='e'/> So kernels "
+            "don't wait. In the background, a helper writes dirty pages back in batches and keeps a pool of free "
+            "frames ready. Then a fault only has to read."
         ) as vo:
             self.play(FadeIn(head), FadeIn(fl), LaggedStart(*[FadeIn(f[:2]) for f in frames], lag_ratio=0.1))
             vo.wait_until("a")

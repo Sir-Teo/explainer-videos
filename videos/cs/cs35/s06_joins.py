@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs35.common import (COST, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, num)
 
@@ -17,9 +20,26 @@ def pages(n, color, w=0.32, h=0.42, cols=10):
 class Joins(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.algorithms()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Forty clean socks in a heap, and you want pairs. <bookmark mark='a'/> Pick one up, search the whole "
+            "heap for its partner, and start again. <bookmark mark='b'/> Or line them all up by colour first, and "
+            "then walk along once. <bookmark mark='c'/> Or throw them into ten small piles, and search only "
+            "inside a pile. The pairs come out the same. Which way is best depends on how many socks you have, "
+            "and how big the bed is."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.cells(['']*8, colors=['#FF7A7A','#5AC8FA','#FFD166','#4CD98A','#5AC8FA','#FFD166','#4CD98A','#FF7A7A'], side=0.95)), r"forty socks, all mixed up"),
+                B.Panel(picture("magnifier > hourglass"), r"search the whole heap, each time"),
+                B.Panel(B.row(pix.cells(['']*8, colors=['#FF7A7A','#FF7A7A','#5AC8FA','#5AC8FA','#FFD166','#FFD166','#4CD98A','#4CD98A'], side=0.95)), r"or sort by colour first"),
+                B.Panel(B.row(*[pix.cells(['','']  , colors=[c,c], side=0.95) for c in ('#FF7A7A','#5AC8FA','#FFD166','#4CD98A')], buff=0.7), r"or make small piles"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Joins, \ page by page", r"Which way of matching two tables is cheapest?", lit=(1983,), extra=((1983, r"Kitsuregawa: \ the Grace hash join"),), part=PART, said="Chapter five. Joins, page by page.")
@@ -104,15 +124,17 @@ class Joins(WatchScene):
             cards.add(VGroup(frame, g))
         cards.arrange_in_grid(rows=2, cols=2, buff=(0.35, 0.3)).next_to(head, DOWN, buff=0.35)
         with self.voiceover(
-            "There are four classic ways to join. <bookmark mark='a'/> Block nested loops, which needs nothing: no "
-            "index, no order. <bookmark mark='b'/> Index nested loops: for each row of R, look its key up in an index "
-            "on S. Each lookup costs a page or two, so it wins when R is small. <bookmark mark='c'/> Sort-merge: sort "
-            "both tables on the join key, with Part 16's external merge sort, then walk them together once. Its cost "
-            "is the sorting passes, and its output comes out in order, which a later operator may want. "
-            "<bookmark mark='d'/> And the hash join, in the form first built for the Grace database machine in Tokyo: "
-            "hash both tables into buckets on disk, so that matching rows land in matching buckets, then join each "
-            "pair of buckets in memory. Every page is read, written and read again: three times M plus N, as long as "
-            "each bucket fits in memory."
+            
+            
+            "There are four classic ways to join. Three of them are the socks. <bookmark mark='a'/> Block nested "
+            "loops searches the whole heap. It needs nothing: no index, no order. <bookmark mark='b'/> Index "
+            "nested loops: for each row of R, look its key up in an index on S. Each lookup costs a page or two, "
+            "so it wins when R is small. <bookmark mark='c'/> Sort-merge: sort both tables on the join key, with "
+            "Part 16's external merge sort, then walk them together once. You pay for the sorting passes, but the "
+            "output comes out in order, which a later step may want. <bookmark mark='d'/> And the hash join makes "
+            "the small piles. Hash both tables into buckets on disk, so that matching rows land in matching "
+            "buckets, then join each pair in memory. It comes from Tokyo's Grace database machine. Every page is "
+            "read, written and read again: three times M plus N, as long as each bucket fits in memory."
         ) as vo:
             self.play(FadeIn(head))
             for mk, c in zip("abcd", cards):

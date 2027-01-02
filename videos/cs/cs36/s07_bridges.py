@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs36.common import (DATA, ETH, HEAD, KERN, LAM, NO, PART, YES, graph, load, num)
 
@@ -13,9 +14,25 @@ POS = {1: [-4.6, 1.6, 0], 2: [-2.4, 1.6, 0], 3: [-4.6, -0.4, 0], 4: [-2.4, -0.4,
 class Bridges(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.storm()
         self.stp()
         self.learning()
+
+    def way_in(self):
+        with self.voiceover(
+            "A message arrives: send this to five friends. <bookmark mark='a'/> You do. Each of them sends it to "
+            "five more. <bookmark mark='b'/> By the tenth round, that's nearly ten million messages, and some are "
+            "coming back to you. <bookmark mark='c'/> Nobody meant any harm. Now suppose the senders were "
+            "machines that never get bored."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > p1*5"), r"send it to five friends"),
+                B.Panel(picture("p1*5 > p10"), r"and each of them does too"),
+                B.Panel(B.row(B.say_('9,765,625', '#FF7A7A', 140)), r"the tenth round"),
+                B.Panel(picture("server_rack + repeat"), r"machines never get bored"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Bridges and switches", r"How do you join links without loops killing you?", lit=(1985,), extra=((1985, r"Perlman: \ the spanning tree"),), part=PART, said="Chapter six. Bridges and switches.")

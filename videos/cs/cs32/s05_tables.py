@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs32.common import (BG, HEAD, KERN, L1C, L2C, LAM, NO, OFFC, PART, YES, grid_table, load)
 
@@ -21,8 +24,24 @@ def slots(n, used, color, w=0.11, h=0.34):
 class Tables(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tree()
         self.sizes()
+
+    def way_in(self):
+        with self.voiceover(
+            "How does a letter find one house in all the world? <bookmark mark='a'/> Nobody has a list of every "
+            "address. The first sorter reads only the country. <bookmark mark='b'/> In that country, somebody "
+            "reads the city, and there, somebody reads the street. <bookmark mark='c'/> And nobody lists the "
+            "streets of a city that doesn't exist. That's how to store a giant table that is almost empty."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope > house*16"), r"one house, in all the world"),
+                B.Panel(B.row(B.pic('envelope', 2.0), B.arrow(), B.pic('world', 2.4), B.pic('pin', 1.8), buff=0.5), r"first: which country?"),
+                B.Panel(B.row(B.city(3.4), B.arrow(), D.house(2.2), buff=0.8), r"then the city, then the street"),
+                B.Panel(picture("!clipboard"), r"no list for what isn't there"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Multi-level page tables", r"How big must a page table be?", lit=(2019,), extra=((2019, r"five-level paging"),), part=PART, said="Chapter four. Multi-level page tables.")
@@ -57,16 +76,16 @@ class Tables(WatchScene):
             label(r"the price: \ a translation now takes one memory read per level", font_size=21, color=NO),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Why two levels? A flat table, one entry for each of the million pages in a thirty-two-bit address space, "
-            "would need four mebibytes per process, almost all of it saying not mapped. <bookmark mark='a'/> Instead "
-            "the table is a tree. The first level has a thousand and twenty-four entries, each covering four "
-            "mebibytes. <bookmark mark='b'/> In our processes only two are used: entry zero maps the kernel with one "
-            "large page, and entry one points to the process's second-level table. <bookmark mark='c'/> That table "
-            "has entries for the pages actually mapped. <bookmark mark='d'/> Each level resolves ten bits of the page "
-            "number, like the tries of Part 21. <bookmark mark='e'/> An empty first-level entry covers four mebibytes "
-            "with no second-level table at all. <bookmark mark='f'/> So our process needs eight kibibytes of table "
-            "instead of four mebibytes. <bookmark mark='g'/> The price is a memory read per level on every "
-            "translation."
+            
+            "Suppose we did keep one long list. A thirty-two-bit address space has a million pages, so that's "
+            "four mebibytes of table for every process, nearly all of it saying not mapped. <bookmark mark='a'/> "
+            "So make it a tree. The first level has a thousand and twenty-four entries, each covering four "
+            "mebibytes. <bookmark mark='b'/> Our processes use only two of them. Entry zero maps the kernel, with "
+            "one large page. <bookmark mark='c'/> Entry one points to a second table, which lists the pages that "
+            "exist. <bookmark mark='d'/> Each level reads ten bits of the page number. <bookmark mark='e'/> And "
+            "an empty entry at the top covers four mebibytes with no second table at all. <bookmark mark='f'/> So "
+            "our process needs eight kibibytes of table instead of four mebibytes. <bookmark mark='g'/> The price "
+            "is one memory read per level, on every translation."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -103,13 +122,13 @@ class Tables(WatchScene):
                   r"the virtual page", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Real machines go deeper. <bookmark mark='a'/> For our thirty-two-bit addresses, a flat table would be four "
-            "mebibytes. For x86-64's forty-eight bits, five hundred and twelve gibibytes, per process. <bookmark "
-            "mark='b'/> So x86-64 uses four levels of nine bits each, with five hundred and twelve eight-byte entries "
-            "in each four-kibibyte table. <bookmark mark='c'/> Since 2019, servers can use five levels, for "
-            "fifty-seven-bit addresses, so a miss in the translation cache can cost five memory reads before the real "
-            "one. <bookmark mark='d'/> Some designs invert the table instead, with one entry per physical frame, found "
-            "by hashing the virtual page number; PowerPC and Itanium did this."
+            
+            "Real machines have far more addresses to cover. <bookmark mark='a'/> For x86-64's forty-eight bits, "
+            "a flat table would be five hundred and twelve gibibytes, for each process. Ours would be four "
+            "mebibytes. <bookmark mark='b'/> So x86-64 uses four levels, of nine bits each. <bookmark mark='c'/> "
+            "Since 2019, servers can use five. Then one address can cost five extra memory reads before the real "
+            "one. <bookmark mark='d'/> A few designs, such as PowerPC and Itanium, turned the table round: one "
+            "entry for each physical frame, found by hashing."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

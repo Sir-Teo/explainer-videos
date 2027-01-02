@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs31.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, curve, fit_right, grid_table, load)
 
@@ -22,12 +24,28 @@ def fcfs(arr, svc):
 class Queueing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.little()
         self.mm1()
         self.hockey()
         self.paths()
         self.variance()
         self.srpt()
+
+    def way_in(self):
+        with self.voiceover(
+            "A coffee stall has one barista, who can make sixty cups an hour. <bookmark mark='a'/> On a slow day, "
+            "thirty people come, and there's hardly ever a line. <bookmark mark='b'/> On a busy day, fifty-four "
+            "come. That's still fewer than the barista can serve. <bookmark mark='c'/> Yet now about nine people "
+            "are standing there. Where did they all come from?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("teacup"), r"sixty cups an hour"),
+                B.Panel(picture("p1 > teacup"), r"thirty an hour: no line"),
+                B.Panel(B.row(B.say_(r'54 $<$ 60', '#4CD98A', 150)), r"fifty-four: still fewer than sixty"),
+                B.Panel(picture("p1*9 > teacup"), r"so why is there a crowd?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Queueing theory", r"Why is a busy server so slow?", lit=(1909, 1961, 1968), extra=((1909, r"Erlang"), (1961, r"Little's law"), (1968, r"SRPT is optimal")), part=PART, said="Chapter twelve. Queueing theory.")
@@ -70,16 +88,17 @@ class Queueing(WatchScene):
         ).arrange(DOWN, buff=0.25, aligned_edge=LEFT).next_to(ax, RIGHT, buff=0.5).align_to(ax, UP)
         fit_right(notes)
         with self.voiceover(
-            "Queueing theory begins with a law so general it is almost a tautology. <bookmark mark='a'/> Plot the "
-            "number of customers who have arrived at a server, and below it the number who have left. <bookmark "
-            "mark='b'/> Between the two curves, each horizontal strip is one customer, from arrival to departure: "
-            "its width is that customer's time in the system. <bookmark mark='c'/> Now read the same area by "
-            "columns: at any moment the height between the curves is the number of customers inside. <bookmark "
-            "mark='d'/> So the total of everyone's time equals the integral of the number present. <bookmark "
-            "mark='e'/> Divide both sides by the length of time. On the left, arrivals per unit time times the mean "
-            "time each spends; on the right, the mean number inside. L equals lambda W. John Little proved it in "
-            "general in 1961: it holds for any queue, any order, any distribution. <bookmark mark='f'/> In our "
-            "simulation at eighty percent load, the two sides agree to three decimal places."
+            
+            "Start with a law so general that it almost goes without saying. <bookmark mark='a'/> Draw a line "
+            "that climbs each time a customer arrives. Below it, draw one that climbs each time a customer "
+            "leaves. <bookmark mark='b'/> Between the two, each horizontal strip is one customer. Its width is "
+            "how long they stayed. <bookmark mark='c'/> Now look at the same area in columns. At any moment, the "
+            "height of the gap is how many customers are inside. <bookmark mark='d'/> One area, measured two "
+            "ways. So everybody's time added up equals the number inside, added up over the day. <bookmark "
+            "mark='e'/> Divide both by the length of the day. The average number inside is the rate of arrivals "
+            "times the average stay. L equals lambda W. John Little proved it in general in 1961. It holds for "
+            "any queue, in any order. <bookmark mark='f'/> In our simulation at eighty percent load, the two "
+            "sides agree to three decimal places."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl))
             vo.wait_until("a")
@@ -127,15 +146,16 @@ class Queueing(WatchScene):
             (r"flow across each cut balances", r"so the states fall off geometrically", r"the mean number inside",
              r"Little's law: \ the mean time inside"), eqs)])
         with self.voiceover(
-            "The simplest queue with randomness in it is called M/M/1: customers arrive at random, at rate lambda; "
-            "one server works on them at rate mu, each job taking a random, exponentially distributed time. "
-            "<bookmark mark='a'/> Its state is just the number of customers inside. Arrivals push it up one, at rate "
-            "lambda; completions pull it down one, at rate mu. <bookmark mark='b'/> In the long run, the flow across "
-            "each cut between neighbouring states must balance: lambda times the probability of n equals mu times "
-            "the probability of n plus one. <bookmark mark='c'/> So the probabilities fall off geometrically, by the "
-            "ratio rho, lambda over mu, which is the fraction of time the server is busy. <bookmark mark='d'/> The "
-            "mean number inside is rho over one minus rho. <bookmark mark='e'/> And by Little's law, the mean time "
-            "inside is one over mu minus lambda."
+            
+            "Now the coffee stall, as a formula. Customers arrive at random, at a rate we call lambda. One server "
+            "works at a rate called mu, and each job takes a random time. This simplest of random queues is "
+            "called M/M/1. <bookmark mark='a'/> All that matters is how many customers are there. An arrival "
+            "moves us one step right, and a finished job moves us one step left. <bookmark mark='b'/> In the long "
+            "run, the steps right across any line must balance the steps left. <bookmark mark='c'/> So each "
+            "longer queue is rarer than the one before, always by the same factor. That factor is rho, lambda "
+            "over mu: the fraction of time the server is busy. <bookmark mark='d'/> Add it all up, and the "
+            "average number of people is rho over one minus rho. At ninety percent busy, that's nine. <bookmark "
+            "mark='e'/> Little's law turns it into the average time: one over mu minus lambda."
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[FadeIn(s) for s in states], lag_ratio=0.15), FadeIn(dots_))
             vo.wait_until("a")
@@ -266,14 +286,16 @@ class Queueing(WatchScene):
                   r"probability", font_size=21, color=WHITE),
         ).arrange(DOWN, buff=0.15).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
-            "Exponential service times are a convenient assumption. Felix Pollaczek and Aleksandr Khinchine found the "
-            "mean response time for any distribution of service times. <bookmark mark='a'/> It depends on the "
-            "variance, through the squared coefficient of variation, C squared. <bookmark mark='b'/> At eighty "
-            "percent load, with mean service time one: if every job takes exactly one, the mean response is three. "
-            "With exponential times, five. With a mix of many short jobs and a few long ones, twenty-three. "
-            "<bookmark mark='c'/> Same load, same mean, and the variable server is nearly eight times slower than "
-            "the steady one. <bookmark mark='d'/> The few long jobs block everyone behind them: the convoy effect "
-            "from chapter seven, now as a formula."
+            
+            "So far, short jobs were common and long ones rare, in one particular way. What if every job takes "
+            "the same time, or a few are enormous? <bookmark mark='a'/> Felix Pollaczek and Aleksandr Khinchine "
+            "found the formula for any mix. What counts is how much the jobs vary, through a number called C "
+            "squared. <bookmark mark='b'/> Take eighty percent load, with jobs of length one on average. If every "
+            "job takes exactly one, the mean response is three. With our usual random times, five. With many "
+            "short jobs and a few long ones, twenty-three. <bookmark mark='c'/> The load is the same and the "
+            "average is the same, yet the variable server is nearly eight times slower than the steady one. "
+            "<bookmark mark='d'/> The few long jobs block everyone behind them. It's the full trolley from "
+            "chapter seven, now as a formula."
         ) as vo:
             self.play(FadeIn(head), FadeIn(pk))
             vo.wait_until("a")
@@ -309,15 +331,15 @@ class Queueing(WatchScene):
                   r"2003)", font_size=21, color=GREY_A),
         ).arrange(DOWN, buff=0.18).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
-            "The order of service matters as much. Same load, same jobs, three disciplines. <bookmark mark='a'/> "
-            "Processor sharing, round robin with a tiny quantum, has a remarkable property: its mean response time "
-            "is the mean size over one minus rho, whatever the distribution of sizes. Variance does not hurt it. "
-            "<bookmark mark='b'/> Shortest remaining processing time first is optimal, by chapter seven's exchange "
-            "argument, as Schrage proved in 1968: two point three six against five, for exponential sizes. "
-            "<bookmark mark='c'/> With heavy-tailed sizes, the kind measured for files, web pages and jobs in data "
-            "centres, first come first served is thirteen times worse than SRPT. <bookmark mark='d'/> The usual worry "
-            "is that big jobs starve. Mor Harchol-Balter and her colleagues showed that for web servers they "
-            "barely suffer, and built a server that schedules its connections this way."
+            
+            "The order you serve people in matters just as much. Same load, same jobs, three rules. <bookmark "
+            "mark='a'/> Take turns in tiny slices, and something remarkable happens: the mean response time "
+            "depends only on the mean size. Variety doesn't hurt. <bookmark mark='b'/> Serve whoever has least "
+            "work left, and you get the best mean possible, as the swap in chapter seven showed: two point three "
+            "six against five, for our usual random sizes. <bookmark mark='c'/> Real files, web pages and "
+            "data-centre jobs include a few giants. With sizes like those, first come first served is thirteen "
+            "times worse. <bookmark mark='d'/> Do the big jobs starve? Mor Harchol-Balter and her colleagues "
+            "showed that on web servers they barely suffer, and built a server that works this way."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule),
                       LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.4), run_time=2.0)

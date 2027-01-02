@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (CCC, DATA, HEAD, KERN, LAM, NO, PART, SEG, WIN, YES, axes, load, trace)
 
@@ -9,10 +13,26 @@ from videos.cs.cs37.common import (CCC, DATA, HEAD, KERN, LAM, NO, PART, SEG, WI
 class Collapse(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.story()
         self.ours()
         self.jacobson()
         self.slow_start()
+
+    def way_in(self):
+        with self.voiceover(
+            "The office printer is slow today. Your page doesn't come, so you press print again. <bookmark "
+            "mark='a'/> So does everybody else. Now half the queue is copies. <bookmark mark='b'/> That makes the "
+            "printer slower still, so people press print a third time. <bookmark mark='c'/> It has never worked "
+            "harder, and nobody has their page. In 1986, that was the Internet."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.laptop(2.4), B.arrow(), VGroup(Rectangle(width=1.3, height=1.0, stroke_width=0, fill_color='#F4F1E8', fill_opacity=1).shift(UP * 0.9), RoundedRectangle(width=2.6, height=1.2, corner_radius=0.15, stroke_width=0, fill_color='#9AA5B1', fill_opacity=1), Rectangle(width=1.7, height=0.16, stroke_width=0, fill_color='#222B36', fill_opacity=1).shift(DOWN * 0.3), Circle(radius=0.09, stroke_width=0, fill_color='#4CD98A', fill_opacity=1).shift(RIGHT * 1.0 + UP * 0.3)), buff=0.6), r"you press print again"),
+                B.Panel(B.row(pix.cells(['A','A','B','B','C','C'], side=1.2, size=56, lit=(1,3,5), hue='#FF7A7A')), r"half the queue is copies"),
+                B.Panel(B.row(pix.cells(['A','A','A','B','B','B','C','C','C'], side=1.0, size=48, lit=(1,2,4,5,7,8), hue='#FF7A7A')), r"and then a third time"),
+                B.Panel(B.row(VGroup(Rectangle(width=1.3, height=1.0, stroke_width=0, fill_color='#F4F1E8', fill_opacity=1).shift(UP * 0.9), RoundedRectangle(width=2.6, height=1.2, corner_radius=0.15, stroke_width=0, fill_color='#9AA5B1', fill_opacity=1), Rectangle(width=1.7, height=0.16, stroke_width=0, fill_color='#222B36', fill_opacity=1).shift(DOWN * 0.3), Circle(radius=0.09, stroke_width=0, fill_color='#4CD98A', fill_opacity=1).shift(RIGHT * 1.0 + UP * 0.3)), pix.cross(1.0), buff=0.9), r"flat out, and no pages"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Congestion collapse", r"What happens when everyone sends as fast as the receiver "
@@ -98,17 +118,18 @@ class Collapse(WatchScene):
                           font_size=19, color=CCC["reno"]),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.24).move_to([4.3, -0.3, 0])
         with self.voiceover(
-            "We can make it happen. Four flows share a two-megabit link, with hundred-millisecond round trips and a "
-            "queue of thirty packets. <bookmark mark='a'/> Each runs a TCP of 1986: a fixed window, a fixed timer "
-            "of two hundred milliseconds, and on a timeout, resend everything outstanding. We raise the window and "
-            "measure the goodput, the rate of new data delivered. <bookmark mark='b'/> While the total window is "
-            "small, goodput rises with it. Then the windows outgrow the pipe by so much that packets wait in the "
-            "queue longer than the timer allows: the timers fire, and copies of waiting packets join the queue "
-            "behind them. <bookmark mark='c'/> Goodput falls off a cliff, to a little over one megabit, while the "
-            "link stays almost perfectly busy, carrying eleven thousand retransmissions a minute, most of them "
-            "packets that were never lost. Our collapse is fifty percent, not a thousandfold, because we have one "
-            "hop, not three, and a gentler timer. <bookmark mark='d'/> Now replace each sender with Jacobson's TCP. "
-            "Goodput is one point nine four megabits at every load: the link's capacity, minus headers."
+            
+            "We can make it happen. Four flows share a two-megabit link, with round trips of a hundred "
+            "milliseconds and a queue of thirty packets. <bookmark mark='a'/> Each runs a TCP of 1986. The window "
+            "is fixed, the timer is fixed at two hundred milliseconds, and on a timeout it resends everything "
+            "outstanding. We raise the window and measure goodput: the new data that gets through. <bookmark "
+            "mark='b'/> At first, goodput rises with the window. Then packets start to wait in the queue for "
+            "longer than the timer allows. The timers fire, and copies join the queue behind the originals. "
+            "<bookmark mark='c'/> Goodput falls off a cliff, to a little over one megabit. The link is almost "
+            "perfectly busy, and the senders make eleven thousand retransmissions a minute, most of them for "
+            "packets that were never lost. We lose half, not a thousandfold, because we have one hop and not "
+            "three, and a gentler timer. <bookmark mark='d'/> Now give each sender Jacobson's TCP. Goodput is one "
+            "point nine four megabits at every load: the whole link, minus headers."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g), FadeIn(side[0]))
             vo.wait_until("a")
@@ -150,16 +171,17 @@ class Collapse(WatchScene):
                           font_size=21, color=KERN),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(pl, DOWN, buff=0.45)
         with self.voiceover(
-            "Van Jacobson, at the Berkeley lab, and Mike Karels diagnosed the collapse and published the cure in "
-            "1988. The idea is conservation. <bookmark mark='a'/> A connection in equilibrium should put a new "
-            "packet into the network only when an old one leaves it. <bookmark mark='b'/> An ACK is the evidence "
-            "that a packet has left, so each ACK releases one new packet. The ACKs return at the rate the "
-            "bottleneck delivers, so the sender's pace automatically becomes the bottleneck's. "
-            "<bookmark mark='c'/> Conservation fails if packets are resent while still in the network: hence the "
-            "timer of the last chapter. <bookmark mark='d'/> And the right amount in flight must be found. A new "
-            "variable, the congestion window, limits it. In a network of reliable links, a lost packet almost "
-            "always means some queue overflowed, so a loss halves the window, and each round trip without loss "
-            "adds one packet. <bookmark mark='e'/> Finally, slow start, to reach equilibrium in the first place."
+            
+            "Van Jacobson, at the Berkeley lab, and Mike Karels found the cause and published the cure in 1988. "
+            "The idea is conservation. <bookmark mark='a'/> Once a connection is running smoothly, it should put "
+            "a new packet in only when an old one has left. <bookmark mark='b'/> An ACK is the evidence that one "
+            "has left, so each ACK releases one new packet. ACKs come back at the rate the bottleneck delivers, "
+            "so the sender falls into step with it. <bookmark mark='c'/> That breaks if you resend packets that "
+            "are still on their way: hence the timer of the last chapter. <bookmark mark='d'/> And how much "
+            "should be in flight? A new variable, the congestion window, limits it. Where links are reliable, a "
+            "lost packet almost always means that some queue overflowed. So a loss halves the window, and each "
+            "round trip without one adds a packet. <bookmark mark='e'/> Last comes slow start, to get up to speed "
+            "in the first place."
         ) as vo:
             self.play(FadeIn(head), Create(pipe))
             vo.wait_until("a")
