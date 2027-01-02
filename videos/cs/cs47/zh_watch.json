@@ -36,5 +36,6 @@
  "Graph-based vector search runs in production everywhere. Is its accuracy proved on real data?": "基于图的向量搜索在生产环境里随处可见。它的准确性在真实数据上被证明过吗？",
  "Mostly not. Practice is far ahead of theory here.": "大多没有。这里实践远远走在理论前面。",
  "Last checkpoint. Why do engines partition by document? And how does product quantization save space?": "最后一个检查点。为什么搜索引擎按文档来划分？乘积量化怎样节省空间？",
- "Each shard scores its own documents with balanced load, at the price of waiting for the slowest. And each vector becomes a few bytes: codes for its pieces from small codebooks.": "每个分片给它自己的文档打分，负载均衡，代价是要等最慢的那个。而乘积量化让每个向量变成几个字节：用小码本给它的各个分段编码。"
+ "Each shard scores its own documents with balanced load, at the price of waiting for the slowest. And each vector becomes a few bytes: codes for its pieces from small codebooks.": "每个分片给它自己的文档打分，负载均衡，代价是要等最慢的那个。而乘积量化让每个向量变成几个字节：用小码本给它的各个分段编码。",
+ "Next time, Part 48: system design, and its building blocks. <bookmark mark='a'/> The numbers every designer should carry, <bookmark mark='b'/> load balancers and caches <bookmark mark='c'/> and the arithmetic of their hit rates, <bookmark mark='d'/> sharding and replication, <bookmark mark='e'/> rate limiters and queues, <bookmark mark='f'/> and how to put them together into the shape of a design.": "下一次，第48部分：系统设计，和它的积木。<bookmark mark='a'/>每个设计者都该记住的数字；<bookmark mark='b'/>负载均衡器和缓存，<bookmark mark='c'/>以及命中率的算术；<bookmark mark='d'/>分片和复制；<bookmark mark='e'/>限流器和队列；<bookmark mark='f'/>还有怎样把它们拼成一个设计的样子。"
 }
