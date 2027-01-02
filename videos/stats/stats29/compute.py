@@ -471,10 +471,16 @@ def compute_shape():
                  "gren_knots": G["knots"], "gren_density": G["density"], "chernoff_sd": chern, "n_blocks": int(len(np.unique(np.round(iso, 10))))})
 
 
+def compute_board():
+    """The Coverage Board's rows, which ``rbc`` computes: later parts ask for them under this name."""
+    return {"rows": CACHE.load("rbc")["rows"]}
+
+
 ITEMS = {
     "faithful": compute_faithful, "histmise": compute_histmise, "kdemise": compute_kdemise, "selectors": compute_selectors,
     "curse": compute_curse, "locpoly": compute_locpoly, "spline": compute_spline, "lamsim": compute_lamsim,
     "rkhs": compute_rkhs, "wavelets": compute_wavelets, "gam": compute_gam, "rbc": compute_rbc, "shape": compute_shape,
+    "board": compute_board,
 }
 
 if __name__ == "__main__":
