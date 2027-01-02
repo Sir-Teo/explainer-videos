@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble import parallel as Pa
 from videos.cs.cs10.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, grid_table, load,
@@ -11,10 +13,26 @@ from videos.cs.cs10.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Sorting(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.comparator()
         self.bitonic()
         self.principle()
         self.checked()
+
+    def way_in(self):
+        with self.voiceover(
+            "Eight children stand in a row, and you want them in order of height. You write orders on a card: "
+            "compare one and two, compare three and four, swap if the taller is on the left. <bookmark mark='a'/> "
+            "The card was written the night before, without meeting the children. <bookmark mark='b'/> Can one "
+            "card put any eight children in order? <bookmark mark='c'/> And how would you check?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(8, cols=8), B.pic('swap', 1.9), buff=0.7), r"compare two, maybe swap"),
+                B.Panel(picture("clipboard + moon"), r"written the night before"),
+                B.Panel(picture("heights"), r"can one card sort anyone?"),
+                B.Panel(picture("magnifier > clipboard"), r"and how would you check?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Sorting networks", r"Can a fixed wiring of comparisons sort anything?", lit=(1968, 1983), extra=((1968, r"Batcher"), (1983, r"Ajtai, \ Koml\'os, \ "
@@ -173,15 +191,15 @@ class Sorting(WatchScene):
                     rf"{''.join(map(str, br['output']))}", font_size=20, color=NO).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             (
-            "With the principle, we checked networks exhaustively. <bookmark mark='a'/> For ten wires, one "
-            "thousand and twenty-four inputs instead of three point six million orders. For each n up to ten we "
-            "built two networks: the insertion network, which mimics insertion sort, and Batcher's odd-even merge "
-            "network. Both sort all zero-one inputs, and the Batcher networks through eight wires were separately "
-            "checked on every permutation. Beside them, the smallest sizes and depths known. <bookmark mark='b'/> "
-            "That column is a research story of its own: the remaining nine- and ten-wire minimum-size cases were "
-            "proved optimal in the 2014 work, by a computer search that relied on this same principle. <bookmark "
-            "mark='c'/> And the principle catches mistakes. Remove a single comparator from Batcher's network for "
-            "eight wires, and the check immediately produces a zero-one input it fails to sort."
+            
+            "So we checked some networks completely. <bookmark mark='a'/> With ten wires, that's one thousand and "
+            "twenty-four inputs, where trying every order would take three point six million. For each size up to "
+            "ten we tested two designs, one that copies insertion sort and one by Batcher. Both passed. Next to "
+            "them are the smallest networks anyone knows. <bookmark mark='b'/> Proving that those really are the "
+            "smallest is hard. For nine and ten wires it was settled only in 2014, by a huge computer search "
+            "built on this same principle. <bookmark mark='c'/> And the test does catch mistakes. Take one "
+            "comparator out of Batcher's network for eight wires, and at once we get an input of zeros and ones "
+            "that it fails to sort."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*t.cells[0])), FadeIn(t.rule))
@@ -194,4 +212,3 @@ class Sorting(WatchScene):
             self.play(FadeIn(bad))
         self.wait(0.3)
         self.clear_scene()
-

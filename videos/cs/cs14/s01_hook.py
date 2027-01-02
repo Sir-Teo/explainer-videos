@@ -51,7 +51,6 @@ class Hook(WatchScene):
         poly = label(r"$'a$: \ \textit{any} type \ --- \ \texttt{bump} works for words, \ numbers, \ anything with "
                      r"$=$", font_size=19, color=HEAD).next_to(ty_l, RIGHT, buff=0.8)
         with self.voiceover(
-            
             "Now build a real language on top of that idea. This is a program that counts the words in a book, "
             "and it has functions, lists and pairs, and nothing else worth mentioning. <bookmark mark='a'/> "
             "Notice what is missing. Nowhere does it say what kind of thing anything is. <bookmark mark='b'/> Yet "

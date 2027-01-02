@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bar_chart,
                                    grid_table, load, mono, timeline)
@@ -14,9 +15,25 @@ from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD
 class Atomics(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lost()
         self.instructions()
         self.costs()
+
+    def way_in(self):
+        with self.voiceover(
+            "A note on the savings jar says one hundred. Two people come in at the same moment, each with ten to "
+            "put in. <bookmark mark='a'/> Both read the note. Both add ten in their heads. Both write one hundred "
+            "and ten. <bookmark mark='b'/> But there's one hundred and twenty in the jar. <bookmark mark='c'/> "
+            "Each of them did the sum correctly. So what went wrong?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('piggy', 2.8), B.say_(r'100', '#FFD166', 130), buff=0.8), r"two people, ten each"),
+                B.Panel(B.row(B.say_(r'110', '#FF7A7A', 130), B.say_(r'110', '#FF7A7A', 130), buff=1.4), r"both write the same"),
+                B.Panel(B.row(B.pic('piggy', 2.8), B.say_(r'120', '#4CD98A', 130), buff=0.8), r"what's really inside"),
+                B.Panel(picture("calculator > ?"), r"every sum was right"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Atomic instructions", r"How do two cores agree on anything?", lit=(1964, 1991), extra=((1964, r"test-and-set, \ IBM System/360"), (1991, r"Herlihy: \ wait-free "
@@ -64,19 +81,16 @@ class Atomics(WatchScene):
     def instructions(self):
         with self.voiceover(
             (
-            "The fix needs the hardware's help: instructions that read, modify and write a location as a single "
-            "step no other core can interrupt. <bookmark mark='a'/> The oldest is test-and-set, on IBM's "
-            "System/360 in 1964: atomically test and set the high bit of a byte, reporting its previous "
-            "condition. Our pseudocode shows an abstract lock flag. A lock is a word that test-and-set turns from "
-            "zero to one; whoever got zero back holds the lock. <bookmark mark='b'/> Fetch-and-add adds to a word "
-            "and returns the old value: exactly the counter, in one instruction. <bookmark mark='c'/> "
-            "Compare-and-swap stores a new value only if the word still holds the value you expect, and reports "
-            "whether it did. <bookmark mark='d'/> And load-linked and store-conditional split it in two: a "
-            "store-conditional can succeed only while its reservation remains valid. It may fail for other "
-            "reasons too, so code must retry. <bookmark mark='e'/> Implementations differ. A cache-coherent "
-            "read-modify-write can obtain exclusive ownership while updating the line; LL/SC uses reservations, "
-            "and some operations use other mechanisms. Coherence alone does not make a multi-instruction sequence "
-            "atomic."
+            
+            "The fix needs help from the hardware: one instruction that reads, changes and writes a place in "
+            "memory, with nobody able to cut in. <bookmark mark='a'/> The oldest is test-and-set, on IBM's "
+            "System/360 in 1964. It sets a flag, and tells you whether it was set already. That makes a lock: "
+            "whoever finds it unset has the key. <bookmark mark='b'/> Fetch-and-add adds to a number and hands "
+            "back the old value. That's our counter, in one go. <bookmark mark='c'/> Compare-and-swap writes a "
+            "new value only if the old one is still what you expect, and says whether it did. <bookmark "
+            "mark='d'/> Some chips split the job into two halves, and the second half fails if anyone touched the "
+            "place in between. Then you try again. <bookmark mark='e'/> Underneath, the core usually takes the "
+            "cache line for itself and holds on to it until it has finished."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [
@@ -123,4 +137,3 @@ class Atomics(WatchScene):
                       *[FadeIn(c.vals[k]) for k in range(4, 8)], *[FadeIn(c.names[k]) for k in range(4, 8)])
         self.wait(0.3)
         self.clear_scene()
-

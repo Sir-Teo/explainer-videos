@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, REFERENCE_GHZ, YES, bar_chart, fmt,
                                   load, sci, size_label)
@@ -14,10 +15,26 @@ from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.scans()
         self.without()
         self.price()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "A delivery driver complains that the van is too slow. <bookmark mark='a'/> Before you buy a new one, "
+            "ride along for a day with a stopwatch. <bookmark mark='b'/> How much of the day is driving, how much "
+            "is waiting, and how much is calling at houses that never needed a visit? <bookmark mark='c'/> We "
+            "have a program to speed up. Let's ride along with it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("van"), r"is the van too slow?"),
+                B.Panel(B.row(D.van(2.8), B.pic('clock', 2.4), buff=0.9), r"ride along with a stopwatch"),
+                B.Panel(picture("pie"), r"where does the day go?"),
+                B.Panel(picture("code_page > clock"), r"now time the program"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"The Job meets memory", "What does the sampled memory model project?", part=PART, said="Chapter fourteen. The Job meets memory.")
@@ -50,15 +67,14 @@ class Job(WatchScene):
         lf = label("pin $C-1$ lines; \\ one transient slot", font_size=20, color=YES).next_to(ax.c2p(5, rows[5]["keep_front"]),
                                                                                    LEFT, buff=0.1)
         with self.voiceover(
-            "The table-only prefix model allows exact LRU counting without expanding billions of visits. <bookmark "
-            "mark='a'/> A scan touches lines zero through its end index. This is an abstract line stream, excluding "
-            "letter traffic and stores. <bookmark mark='b'/> Between two references to line l, let e be the end "
-            "index of the latest earlier scan that reached l. Exactly e distinct other lines intervene. A repeated "
-            "reference therefore hits a fully associative C-line LRU cache if e is less than C, equivalently if that "
-            "earlier covering scan had at most C lines. <bookmark mark='c'/> The cached-prefix method evaluates this model "
-            "over all recorded scan ends. <bookmark mark='d'/> The green comparator pins C minus one front lines and "
-            "uses one transient slot. Its achievable miss count upper-bounds MIN under matching forced-insertion "
-            "rules; it is not MIN's exact miss count."
+            "How can we count misses over billions of visits? By noticing a pattern. <bookmark mark='a'/> Every "
+            "scan starts at the top of the table and stops somewhere. Just look at the table, and leave out the "
+            "letters. <bookmark mark='b'/> Suppose we come back to line l. What has been touched since? Exactly "
+            "what the last scan that got this far touched. So it's a hit if that scan fitted in the cache, and a "
+            "miss if it didn't. <bookmark mark='c'/> One number for each scan settles everything, so the whole "
+            "count takes seconds. <bookmark mark='d'/> The green curve shows what a smarter rule could do: keep "
+            "the front of the table for good, and use one spare place for the rest. Perfect foresight would do at "
+            "least as well."
         ) as vo:
             self.play(FadeIn(head))
             for mk, it in zip("abc", idea):
@@ -112,15 +128,12 @@ class Job(WatchScene):
                   rf"$+{100 * n['prefetch']['extra_cycles'] / j['row2']['cycles']:.0f}\%$", font_size=24, color=NO),
         ).arrange(DOWN, buff=0.35).move_to(DOWN * 0.1)
         with self.voiceover(
-            "This projection combines four sampled corpus windows with synthetic scan and first-letter benchmarks on "
-            "the functional core. The abstract corpus table and pool are relocated into disjoint regions; this is "
-            "not a full execution of the unchanged Pebble memory image. <bookmark mark='a'/> The fractions describe "
-            "coalesced table events and first-letter pool events in those windows. Later matching bytes, target "
-            "reads and stores are omitted from that sampling model. <bookmark mark='b'/> Weight the measured model "
-            "increments at the Pebble clock to obtain the displayed extra cycles. <bookmark mark='c'/> "
-            "Disabling the immediate free prefetch rule gives a separate projection. <bookmark mark='d'/> Bandwidth, prefetch "
-            "lead time, queuing and complete write traffic are absent, so small fitted overheads are conditional "
-            "model results, not hardware guarantees."
+            "So what do the misses cost our word counter? We can't run all thirty novels on the simulator, so we "
+            "sample four stretches of the text, and time short scans. <bookmark mark='a'/> First, how often the "
+            "nearest cache misses, in those samples. <bookmark mark='b'/> Then price each miss at Pebble's clock "
+            "speed. That's the extra time. <bookmark mark='c'/> Turn off the prefetcher, and the bill goes up. "
+            "<bookmark mark='d'/> With a faster clock it goes up too, since each wait costs more ticks. This is "
+            "an estimate. It leaves out traffic jams on the way to memory, so a real machine could pay more."
         ) as vo:
             self.play(FadeIn(head))
             for mk, l in zip("abcd", lines):
@@ -143,14 +156,12 @@ class Job(WatchScene):
                     r"conditional model increment; \ no full-corpus run or error bound", font_size=24,
                     color=COST).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Row three adds the modeled memory increments to Part 8's fitted corpus cycle estimate and divides by "
-            "the same assumed clock. It remains a projection from counts, samples and short benchmarks, without a "
-            "full-corpus run or an error bound. <bookmark mark='a'/> The abstract table-only stream still exposes a "
-            "large amount of scanning work. Caching, overlap and prefetching affect the cost of that work under "
-            "different assumptions; they do not change how many table entries the algorithm examines. Better data "
-            "structures can reduce the work itself, which later parts investigate. Pointer-heavy programs, different "
-            "clocks and finite-bandwidth memory systems require their own models and measurements. The near-equal "
-            "ledger rows should motivate that investigation, not a conclusion that real memory is generally free."
+            "So here is row three of the ledger: our last estimate, with the cost of the misses added. It's an "
+            "estimate built from counts and samples, since nobody has run the whole thing. <bookmark mark='a'/> "
+            "And it hardly moved. Caches and prefetching make each look cheap. What they can't do is change how "
+            "many looks there are. The program still reads the table far too often. The cure for that is a better "
+            "way to store the words, and that comes later. A program that hops around memory, or a faster clock, "
+            "would pay much more."
         ) as vo:
             self.play(FadeIn(head), FadeIn(led.axis), LaggedStart(*[FadeIn(r) for r in led.rows], lag_ratio=0.1))
             vo.wait_until("a")

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -11,10 +12,26 @@ from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, Y
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.inference()
         self.refinement()
         self.hott()
         self.effects()
+
+    def way_in(self):
+        with self.voiceover(
+            "A spelling checker finds words that don't exist. Then came checkers for grammar. <bookmark "
+            "mark='a'/> A letter with no mistakes in it can still promise somebody the wrong day. <bookmark "
+            "mark='b'/> Could a checker find that? Only if you told it what you meant to promise. <bookmark "
+            "mark='c'/> So how far can it go, before anybody has read the letter?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.crossed(B.say_(r'helo', '#FF7A7A', 130)), B.arrow(), B.say_(r'hello', '#4CD98A', 130), buff=0.6), r"spelling is the easy part"),
+                B.Panel(B.row(B.pic('envelope', 2.4), B.pic('calendar', 2.3), B.say_(r'?', '#FF7A7A', 150), buff=0.5), r"no mistakes, and the wrong day"),
+                B.Panel(picture("speech > robot_head"), r"tell it what you meant"),
+                B.Panel(picture("compass"), r"how far can it go?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ the edges of type theory", r"What can types not yet do?", lit=(2013,), extra=((2013, r"Homotopy Type Theory"),), part=PART, said="Chapter fifteen. Frontier: the edges of type theory.")
@@ -54,17 +71,15 @@ class Frontier(WatchScene):
         side.to_edge(RIGHT, buff=0.4).shift(DOWN * 0.2)
         with self.voiceover(
             (
-            "Worst-case inference complexity and a measured workload answer different questions. <bookmark "
-            "mark='a'/> We repeat the Job's eleven definitions in up to thirty-two copies, giving three hundred "
-            "and fifty-two definitions. The graph shows recorded host times for this synthetic family. "
-            "Unification-call counts grow exactly with the copy count; elapsed times also include implementation "
-            "and scheduling effects and need not form a straight line. <bookmark mark='b'/> Shared type graphs "
-            "avoid expanding repeated subtypes in the nested-let example. Complexity analyses parameterize more "
-            "than source size, including type-scheme size and let structure; bounded nesting alone is not a "
-            "complete universal linear-time guarantee. McAllester's 2003 work is one source for that analysis. "
-            "<bookmark mark='c'/> To investigate an implementation, state the family and representation, measure "
-            "work as well as wall time, and vary the parameters. A small favorable graph cannot establish how "
-            "every real program behaves."
+            
+            "How long does all this guessing take? <bookmark mark='a'/> We copied the Job's eleven definitions "
+            "again and again, up to three hundred and fifty-two of them, and timed it. Twice the program takes "
+            "about twice the equations. <bookmark mark='b'/> There are nasty programs, though. In this one, each "
+            "line doubles the type of the line before. Written out, the types get enormous. If equal pieces are "
+            "shared, they stay small. David McAllester worked out in 2003 when things go well: it depends on how "
+            "large the types are, and how deeply the lets are nested. <bookmark mark='c'/> One friendly graph "
+            "can't speak for every program. So if you ever test a compiler of your own, count the work as well as "
+            "the seconds, and try the nasty ones too."
         )
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(ticks), FadeIn(xl), FadeIn(yl))
@@ -97,17 +112,15 @@ class Frontier(WatchScene):
         ).arrange(DOWN, buff=0.25).next_to(t, DOWN, buff=0.6)
         with self.voiceover(
             (
-            "Refinement types attach logical predicates to values. <bookmark mark='a'/> In the displayed "
-            "interface, get receives an array and an index satisfying zero less than or equal to i, and i less "
-            "than the array length. The caller must establish that condition. <bookmark mark='b'/> Type checking "
-            "generates verification conditions for a selected logic. An SMT solver may prove them, find a "
-            "countermodel, or return unknown or a timeout. Solver failure to prove a condition does not by itself "
-            "prove the program wrong. <bookmark mark='c'/> LiquidHaskell, F star and Dafny combine types, "
-            "specifications and automated proof in different ways. Their verified properties depend on the stated "
-            "specifications, supported theories and trust boundaries. <bookmark mark='d'/> The engineering "
-            "challenge is to choose useful predicates and automation while keeping proof obligations "
-            "understandable. Refinements can automate some proofs; they do not remove the need to define or "
-            "justify the property."
+            
+            "What if the label could say more: a number, and smaller than the length of this list? <bookmark "
+            "mark='a'/> That's a refinement type. Here get wants a position that really exists, from zero up to "
+            "the length, and whoever calls it has to show that it does. <bookmark mark='b'/> The compiler turns "
+            "that into a question of logic, and hands it to a solver. The solver may prove it. It may find a case "
+            "where it fails. Or it may give up. If it gives up, that doesn't mean your program is wrong. "
+            "<bookmark mark='c'/> LiquidHaskell, F star and Dafny all work like this, each in its own way. They "
+            "check what you wrote down. They can't know what you meant. <bookmark mark='d'/> So the art is to say "
+            "just enough: enough to catch the mistakes, and little enough for a machine to check."
         )
         ) as vo:
             self.play(FadeIn(head), Write(t))
@@ -132,18 +145,17 @@ class Frontier(WatchScene):
             return VGroup(*es, *[Line(p, p + o, stroke_width=5, color=LAM) for p in f])
         with self.voiceover(
             (
-            "Identity types give equality mathematical structure. <bookmark mark='a'/> A proof that a equals b is "
-            "itself a term of an identity type, and proofs can have further equalities between them. <bookmark "
-            "mark='b'/> Homotopy type theory interprets these witnesses as paths and higher paths. Voevodsky's "
-            "univalent foundations helped develop this connection. <bookmark mark='c'/> Univalence relates "
-            "equality of types to equivalence of types: the canonical map from type equalities to equivalences is "
-            "itself an equivalence. This makes precise a way of transporting mathematical structure across "
-            "equivalences. <bookmark mark='d'/> Adding an axiom without computation rules can leave closed data "
-            "expressions without a canonical numeral normal form. That is a question about computation and "
-            "canonicity in the extended theory, not a counterexample to the earlier theorem about our original "
-            "simply typed calculus. <bookmark mark='e'/> Cubical type theories provide computational treatments "
-            "of univalence. Their exact normalization and canonicity results depend on the chosen calculus. "
-            "Implementations such as Cubical Agda turn these ideas into proof-assistant tools."
+            
+            "What does it mean to say that two things are equal? <bookmark mark='a'/> In these systems, a equals "
+            "b is a type, and a proof of it is a value. And there can be more than one proof. <bookmark "
+            "mark='b'/> So people began to picture a proof as a path, leading from a to b. Two paths can "
+            "themselves be joined by a path. That's homotopy type theory, and the mathematician Vladimir "
+            "Voevodsky helped to start it. <bookmark mark='c'/> Its great idea is called univalence. If two types "
+            "match perfectly, you may treat them as equal, and carry everything you know about one over to the "
+            "other. Mathematicians do that all the time. Here it becomes a rule. <bookmark mark='d'/> At first it "
+            "was only assumed. So a program that used it could get stuck, and never come out as a plain number. "
+            "<bookmark mark='e'/> Newer systems, called cubical, made it really compute. You can try it today, in "
+            "Cubical Agda."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [
@@ -159,17 +171,14 @@ class Frontier(WatchScene):
     def effects(self):
         with self.voiceover(
             (
-            "In a language with unrestricted effects, an ordinary int-to-int type does not list every action a "
-            "function may perform. <bookmark mark='a'/> It might read a file, raise an exception or diverge. An "
-            "effect system adds information about such behavior; its guarantees depend on which effects it "
-            "tracks. <bookmark mark='b'/> An algebraic effect operation sends a request to a handler. The handler "
-            "receives the operation's data and a captured delimited continuation, which it may resume according "
-            "to the language's rules. The handler is not itself just the continuation. <bookmark mark='c'/> OCaml "
-            "5 introduced effect handlers in 2022, while languages such as Koka track effects in types. These "
-            "systems differ in typing and continuation discipline. <bookmark mark='d'/> Usable interfaces, "
-            "compositional reasoning and efficient implementations remain active design problems. Stating the "
-            "operation and resumption rules lets us reason about a specific mechanism instead of treating all "
-            "effects as interchangeable."
+            
+            "One more thing a type doesn't tell you. <bookmark mark='a'/> A function from int to int might also "
+            "read a file, or fail, or run for ever. The type says nothing about it. An effect system writes that "
+            "down too. <bookmark mark='b'/> The newest idea is to let a function ask. It says: I need this. Then "
+            "it stops and waits. Somebody outside, called the handler, answers, and the function carries on from "
+            "where it was. <bookmark mark='c'/> OCaml has had handlers since 2022. Koka goes further, and writes "
+            "the effects into the types. <bookmark mark='d'/> Can it be easy to use, easy to combine, and fast, "
+            "all at the same time? People are working on that right now."
         )
         ) as vo:
             B.storyboard(self, vo, "abcd", [
@@ -180,4 +189,3 @@ class Frontier(WatchScene):
                 B.Panel(B.row(B.named(B.pic("clipboard", 1.9), r"usable", HEAD, 46), B.named(B.pic("blocks_tower", 1.9), r"composable", HEAD, 46), B.named(B.pic("gauge_face", 1.7), r"fast", HEAD, 46), buff=1.3), r"still open: all three at once", HEAD),
             ])
         self.clear_scene()
-

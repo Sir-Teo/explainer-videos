@@ -2,6 +2,9 @@ from __future__ import annotations
 
 from math import factorial
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, frame_box, grid_table,
                                    load, region)
@@ -10,10 +13,26 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Stack(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.convention()
         self.frame()
         self.fact()
         self.debugger()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're reading when the phone rings. You put a bookmark in, and answer. <bookmark mark='a'/> While "
+            "you're talking, somebody knocks at the door, so you ask the caller to hold on. <bookmark mark='b'/> "
+            "The visitor leaves. You finish the call, and then you go back to the book. <bookmark mark='c'/> The "
+            "last thing interrupted is the first one you return to. Programs live by that rule."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4), B.arrow(), D.phone(2.5), buff=0.7), r"the phone rings"),
+                B.Panel(B.row(D.book(2.1), B.arrow(), D.phone(2.1), B.arrow(), B.door(), buff=0.5), r"then somebody knocks"),
+                B.Panel(B.row(B.door(), B.arrow(), D.phone(2.1), B.arrow(), D.book(2.1), buff=0.5), r"and back, in reverse"),
+                B.Panel(picture("blocks_tower"), r"last in, first out"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"The call stack", r"How can separately written functions call each other?", part=PART, said="Chapter four. The call stack.")
@@ -36,15 +55,15 @@ class Stack(WatchScene):
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)
         with self.voiceover(
             (
-            "Separately compiled functions need a shared calling convention. This table specifies Pebble's "
-            "contract. <bookmark mark='a'/> Arguments use a0 through a5, a0 returns a value, and call writes the "
-            "return address into ra. <bookmark mark='b'/> A caller preserves any t-register or argument register "
-            "whose old value it still needs after a call. A callee that changes s0 through s2 restores their "
-            "incoming values before returning. Stack alignment must meet the convention at the required "
-            "boundaries. <bookmark mark='c'/> The hardware executes instructions; interoperability depends on "
-            "following the same ABI. Real conventions depend on architecture and operating system: System V AMD64 "
-            "on many Unix systems, Microsoft x64, RISC-V's psABI and Apple's platform conventions. Mixing "
-            "conventions requires an explicit bridge."
+            
+            "Two functions, written by people who never met, have to share the same few registers. So everybody "
+            "follows a set of rules, called a calling convention. Here are Pebble's. <bookmark mark='a'/> "
+            "Arguments go in a0 to a5, the answer comes back in a0, and ra holds the address to return to. "
+            "<bookmark mark='b'/> Some registers are like a shared table: whoever you call may use them, so save "
+            "anything you still need. Others, s0 to s2, are borrowed: if a function uses them, it must put back "
+            "what it found. <bookmark mark='c'/> The hardware doesn't enforce any of this. Linux, Windows and "
+            "Apple each have their own version, and two pieces of code that follow different ones can't simply "
+            "call each other."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*t.cells[0])), FadeIn(t.rule))
@@ -78,7 +97,12 @@ class Stack(WatchScene):
         down = label(r"addresses fall \\ as the stack grows", font_size=17, color=GREY_B).next_to(stack, DOWN,
                                                                                                buff=0.2)
         with self.voiceover(
-            "Here is lookup's explicit Pebble frame. <bookmark mark='a'/> The function changes s0, s1 and s2 and calls alloc, which changes ra. It subtracts sixteen from sp and saves those four registers in the new frame. <bookmark mark='b'/> Above it is main's frame, containing the input word buffer. This drawing follows this program's downward-growing stack. <bookmark mark='c'/> Before returning, lookup restores the registers and releases its frame. These ordinary calls make the stack reflect the active call chain. Leaf functions and optimized tail calls can avoid a new frame; the next chapter compares those cases."
+            "Here is one real frame: the one our lookup function makes. <bookmark mark='a'/> It's going to use "
+            "s0, s1 and s2, and it's going to call another function, which will overwrite ra. So first it moves "
+            "the stack pointer down by sixteen bytes, and saves all four. <bookmark mark='b'/> Just above is the "
+            "frame of main, which called it. <bookmark mark='c'/> When lookup has finished, it puts the four "
+            "values back and gives up the space. Calls pile frames up, and returns take them off, so at any "
+            "moment the stack shows who called whom."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lst))
             vo.wait_until("a")
@@ -150,7 +174,14 @@ class Stack(WatchScene):
                           color=GREY_A if ra == fact_ra else FUNC).next_to(b, RIGHT, buff=0.2))
         size = label(rf"{bt['frame_bytes']} bytes apart: \ one frame each", font_size=18, color=YES).next_to(
             sps, UP, buff=0.25).align_to(sps, LEFT)
-        with self.voiceover("A debugger reads the same structure on a real machine. <bookmark mark='a'/> We compiled a C factorial on this computer, ran it under gdb, and stopped it at its deepest call, fact of one. <bookmark mark='b'/> Asked for a backtrace, gdb lists six frames: five calls of fact and main. <bookmark mark='c'/> It finds them by walking the stack. Each frame keeps its caller's frame address and its own return address, so from the stack pointer the debugger can step from frame to frame. The stack pointers it reports are thirty-two bytes apart, one frame of fact each. <bookmark mark='d'/> And the saved return addresses tell the story of the calls: four of them point to the same instruction in fact, the one just after the recursive call; the fifth returns into main, and main's into the C library that started it. That is all a backtrace is.") as vo:
+        with self.voiceover(
+            "A debugger reads that same pile. <bookmark mark='a'/> We compiled a factorial on this computer, and "
+            "stopped it at its deepest call, fact of one. <bookmark mark='b'/> Ask gdb where it is, and it lists "
+            "six frames: five calls of fact, and main. That list is called a backtrace. <bookmark mark='c'/> It "
+            "walks the stack. Each frame holds its own return address, and the place where the caller's frame is, "
+            "so the debugger can step from one to the next. Here they're thirty-two bytes apart. <bookmark "
+            "mark='d'/> And the return addresses tell the story. Four point back into fact, just after the call, "
+            "and the fifth points into main.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(lst[0]), FadeIn(lst[1]), run_time=0.6)
             vo.wait_until('a')

@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FIELD_COLOR, FUNC, HEAD, HIST, INF, NO, PART, YES,
                                   Shelves, address_bits, box, fmt, load, mono)
@@ -18,10 +19,26 @@ ACCESSES = [0x14, 0x18, 0x24, 0x94, 0x14, 0x60, 0x64, 0xA4, 0x24]
 class Direct(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.split()
         self.lookup()
         self.walk()
         self.real()
+
+    def way_in(self):
+        with self.voiceover(
+            "A porter sorts letters into ten small boxes, by the last digit of the flat. Flat fourteen's letter "
+            "goes in box four. <bookmark mark='a'/> Nobody ever has to search. <bookmark mark='b'/> But a box "
+            "holds one letter, and flat twenty-four uses box four as well. It pushes the other one out. <bookmark "
+            "mark='c'/> So when you look in box four, check whose name is on it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('envelope', 2.4), B.arrow(), B.say_(r'14', '#FFD166', 130), B.arrow(), B.say_(r'box 4', '#4CD98A', 110), buff=0.5), r"the last digit picks the box"),
+                B.Panel(picture("!magnifier"), r"no searching"),
+                B.Panel(B.row(B.say_(r'24', '#FF7A7A', 130), B.arrow(), B.say_(r'box 4', '#4CD98A', 110), B.arrow(), B.crossed(B.say_(r'14', '#FFD166', 130)), buff=0.5), r"two flats, one box"),
+                B.Panel(picture("envelope > eye"), r"check the name"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"A direct-mapped cache", r"Where in the cache does an address go?", lit=(1965,), extra=((1965, r"Wilkes: \ slave memories"),), part=PART, said="Chapter three. A direct-mapped cache.")
@@ -93,13 +110,12 @@ class Direct(WatchScene):
         a6 = CurvedArrow(a.fields["offset"].get_right(), mux.get_right() + RIGHT * 0.05, angle=-1.2,
                          color=FIELD_COLOR["offset"], stroke_width=3)
         with self.voiceover(
-            "A direct-mapped lookup combines an indexed data array with metadata checks. <bookmark mark='a'/> The "
-            "index selects one row containing data, a tag and a valid bit. Real implementations may also have "
-            "protection and coherence state. <bookmark mark='b'/> Compare the stored and requested tags, and require "
-            "the row to be valid before declaring a hit. <bookmark mark='c'/> The byte offset selects the requested "
-            "portion of the line. Array access, tag comparison, selection, wiring and address translation constrain "
-            "timing. Their overlap and pipelining depend on the design; this block diagram does not derive a "
-            "four-cycle L1 latency from one cycle of gates."
+            "Now let's look something up. Each row of the cache holds sixty-four bytes of data, a tag saying "
+            "whose they are, and a valid bit saying whether there's anything there at all. <bookmark mark='a'/> "
+            "The index picks one row. <bookmark mark='b'/> Compare the tag in that row with the tag you want. If "
+            "they match and the row is valid, it's a hit. <bookmark mark='c'/> Then the offset picks out the "
+            "bytes you asked for. Much of this can go on at the same time, which is how real caches keep it to a "
+            "few cycles."
         ) as vo:
             self.play(FadeIn(head), FadeIn(a.cells), FadeIn(a.braces))
             self.play(FadeIn(rows), FadeIn(heads))

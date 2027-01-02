@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, SECTION_COLOR, YES, code, grid_table,
                                    load, region)
@@ -8,9 +10,25 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, S
 class Loading(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.maps()
         self.aslr()
         self.argv()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody moves house every single day. The bed goes by the window, the table by the door, always the "
+            "same. <bookmark mark='a'/> Only the address is different. <bookmark mark='b'/> Why would anybody "
+            "live like that? Because somebody unfriendly is looking for them. <bookmark mark='c'/> Your computer "
+            "does this with the programs it runs."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bed + house"), r"the same rooms every time"),
+                B.Panel(B.row(B.pic('pin', 2.2), B.arrow(), B.pic('map_dots', 2.6), buff=0.7), r"a new address every day"),
+                B.Panel(picture("eye > ?"), r"somebody is looking"),
+                B.Panel(picture("laptop > shuffle"), r"programs move house too"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Loading \ and the address space", r"What does a running process look like?", lit=(2001,), extra=((2001, r"PaX: \ address-space randomization"),), part=PART, said="Chapter twelve. Loading and the address space.")
@@ -99,15 +117,14 @@ class Loading(WatchScene):
             fixed = note(r"setarch -R was rejected here; fixed-address comparison unavailable", font_size=18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "The compiled probe prints five kinds of address across three runs. <bookmark mark='a'/> Here the PIE "
-            "program, global, heap, stack and printf addresses vary. The executable's PIE configuration matters: "
-            "non-PIE text can remain fixed while other regions move. <bookmark mark='b'/> Address-space layout "
-            "randomization makes useful addresses less predictable; the PaX project introduced an influential "
-            "implementation in 2001. Coverage and entropy depend on platform and configuration. Leaks, limited "
-            "entropy and repeated guesses can weaken it. <bookmark mark='c'/> The final panel records whether "
-            "disabling randomization with setarch was permitted. This environment may reject that request. A "
-            "rejected request is not evidence of a successful fixed-address comparison, and ASLR does not itself "
-            "prevent an out-of-bounds write."
+            
+            "We ran one small program three times, and printed where things were. <bookmark mark='a'/> The code, "
+            "the data, the heap, the stack, even the library: every one moved. <bookmark mark='b'/> The idea is "
+            "called address-space layout randomization. A project called PaX made it well known in 2001. An "
+            "attacker who needs to know an address now has to guess. It isn't perfect. If the program leaks one "
+            "address, or the attacker can guess again and again, the protection wears thin. <bookmark mark='c'/> "
+            "You can ask for it to be switched off, and the note shows what happened when we did. Remember that "
+            "it doesn't stop anybody writing past the end of a buffer. It only makes that harder to use."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*t.cells[0])), FadeIn(t.rule))
@@ -142,7 +159,12 @@ class Loading(WatchScene):
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
-            "The initial stack is an interface between the operating system and runtime startup. <bookmark mark='a'/> Our diagram simplifies a Unix-style arrangement to argument strings, an array of pointers ending in null, and an argument count. A real Linux initial stack also includes environment pointers and an auxiliary vector, with architecture-specific alignment. <bookmark mark='b'/> The entry routine runs before main and passes the arguments according to the platform's conventions. It is runtime startup, not a universal direct loader call to main. <bookmark mark='c'/> Pebble's small loader implements the argument-only teaching layout and supplies argc and argv in a0 and a1. Its tests check the strings and pointer array; it is not a complete implementation of Linux process startup."
+            "You type a command with a file name after it. How does the program get to see that name? <bookmark "
+            "mark='a'/> Before it starts, the system puts your words at the top of the stack. Below them goes a "
+            "list of pointers, one to each word, and then the number of words. Real Linux adds a few more things. "
+            "<bookmark mark='b'/> And main isn't the first thing to run. A little start-up code goes first. It "
+            "picks up the list and the number, and then it calls main. <bookmark mark='c'/> Pebble's loader does "
+            "the same in a simpler way, and hands main the two of them in a0 and a1."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cmd))
             vo.wait_until("a")

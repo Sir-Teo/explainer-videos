@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region)
 
@@ -24,11 +26,27 @@ def dfa5(delta, accept):
 class Subset(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.subsets()
         self.minimize()
         self.blowup()
         self.nerode()
         self.lazy()
+
+    def way_in(self):
+        with self.voiceover(
+            "Where is the cat? It was in the kitchen, with the door open. So now it's there or in the hall. "
+            "<bookmark mark='a'/> You hear the back door. Now it could be in the garden too. <bookmark mark='b'/> "
+            "You have no idea where the cat is. But you know exactly which places it could be. <bookmark "
+            "mark='c'/> Could a machine keep just the list?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'kitchen', '#FFD166', 90), B.say_(r'or', '#FFFFFF', 70), B.say_(r'hall', '#5AC8FA', 90), B.say_(r'?', '#FFFFFF', 130), buff=0.5), r"where is the cat?"),
+                B.Panel(picture("door > leaf"), r"the back door opens"),
+                B.Panel(B.row(B.pic('eye_crossed', 2.3), B.pic('clipboard', 2.3), buff=1.1), r"unsure of the cat, sure of the list"),
+                B.Panel(picture("clipboard > robot_head"), r"remember only the list"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"The subset construction", r"Can a deterministic machine do what an NFA does?", lit=(1959,), extra=((1959, r"Rabin and Scott"),), part=PART, said="Chapter four. The subset construction, and minimization.")
@@ -178,7 +196,14 @@ class Subset(WatchScene):
                        mono_cols=(0, 1, 2)).next_to(pts, DOWN, buff=0.4)
         cap = label(rf"all {len(m['table'])} pairs of 3-bit strings checked: \ every one is told apart", font_size=19,
                     color=GREY_B).next_to(t, DOWN, buff=0.15)
-        with self.voiceover("A distinguishability argument proves the deterministic-state lower bound. <bookmark mark='a'/> Choose any two different strings of n bits. Number positions from zero at the left, and let i be a position where the strings differ. <bookmark mark='b'/> Append exactly i zeros. The differing bit is now the n-th bit from the end: the extended length is n plus i and that bit's zero-based index is i. <bookmark mark='c'/> One extension belongs to the language and the other does not. A deterministic machine must therefore be in different states after the two original strings. <bookmark mark='d'/> There are two to the n such prefixes, pairwise distinguishable, so at least two to the n states are necessary. The n equals three enumeration checks the implementation of these witnesses; the argument proves the result for every n.") as vo:
+        with self.voiceover(
+            "Could a cleverer machine need fewer states? No, and here's why. <bookmark mark='a'/> Take any two "
+            "different strings of n bits. Somewhere they differ. Count the places from zero, and call that place "
+            "i. <bookmark mark='b'/> Now add i zeros to the end of both. That pushes the place where they differ "
+            "to exactly the n-th from the end. <bookmark mark='c'/> So one of them is now in the language, and "
+            "the other isn't. The machine has to say yes to one and no to the other. So it must have been in two "
+            "different states before the zeros came. <bookmark mark='d'/> That's true of every pair, and there "
+            "are two to the n strings. So it needs at least two to the n states.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             for mk, p in zip('abc', pts):
                 if mk != 'a':
@@ -208,7 +233,14 @@ class Subset(WatchScene):
         cap = label(rf"every match checked against counting the \texttt{{e}}'s directly: \ "
                     rf"{'all agree' if ok else 'disagree'}", font_size=19, color=GREY_B).next_to(t, DOWN, buff=0.2)
         punch = label("this text visits fewer states; exponential worst cases remain, and caches need budgets", font_size=21, color=YES).to_edge(DOWN, buff=0.4)
-        with self.voiceover("Lazy determinization can trade time for memory. <bookmark mark='a'/> Cache an encountered NFA state set and its transitions. A repeated transition can then use a table lookup. Engines such as RE2 can use this strategy alongside other execution paths, subject to memory budgets. <bookmark mark='b'/> Our experiment reads the first three hundred thousand characters of Pride and Prejudice, asking whether the n-th character from the end is e. <bookmark mark='c'/> The table shows how many distinct sets this particular text reaches, compared with the exponential space of possible histories. <bookmark mark='d'/> Caching helps on this sample. It does not remove the exponential worst case or guarantee that a few thousand states suffice for other patterns and texts. Real engines need cache limits and fallback strategies.") as vo:
+        with self.voiceover(
+            "There's a way to have both. Build the big machine lazily. <bookmark mark='a'/> Work out a state only "
+            "when the text first takes you there, and write it down for next time. Google's RE2 is one engine "
+            "that does this, within a limit on memory. <bookmark mark='b'/> We tried it on the first three "
+            "hundred thousand characters of Pride and Prejudice, asking whether the n-th character from the end "
+            "is an e. <bookmark mark='c'/> The table shows how many states the book really visits. Beside all the "
+            "possible ones, that's very few. <bookmark mark='d'/> No promises, though. Another text could visit "
+            "far more, so a real engine must be ready to forget what it has saved and start again.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(pts[0]), run_time=0.6)
             vo.wait_until('a')

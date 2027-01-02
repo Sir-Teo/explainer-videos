@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono,
                                    words)
@@ -12,9 +13,25 @@ from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Practice(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.timsort()
         self.bug()
         self.external()
+
+    def way_in(self):
+        with self.voiceover(
+            "A bookshelf is in perfect order, except that a visitor has put three books back in the wrong place. "
+            "<bookmark mark='a'/> You could take every book down, and sort them all from the beginning. <bookmark "
+            "mark='b'/> Or you could look first. Most of the work was done long ago. <bookmark mark='c'/> Real "
+            "lists are often like that shelf. Does your method notice?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bookshelf"), r"three books in the wrong place"),
+                B.Panel(picture("!bookshelf"), r"start all over?"),
+                B.Panel(picture("eye > bookshelf"), r"or look first"),
+                B.Panel(B.row(pix.cells(('1', '2', '4', '3', '5'), side=1.2, size=58, lit=(2, 3)), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"does your method notice?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Sorting in practice", r"What do real libraries do?", lit=(2002,), extra=((2002, r"Peters: \ Timsort"),), part=PART, said="Chapter fourteen. Sorting in practice.")
@@ -41,16 +58,15 @@ class Practice(WatchScene):
         ).arrange(DOWN, buff=0.13).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Existing order is useful information. <bookmark mark='a'/> We count comparisons made by this Python "
-            "interpreter's sorted function through a comparison wrapper. These are comparison counts, not elapsed "
-            "times. One input uses exactly a thousand random transpositions of an initially sorted "
-            "hundred-thousand-element array; that is not exactly one percent of positions shuffled. <bookmark "
-            "mark='b'/> Python's sort detects natural runs, extends short runs and merges them. Current "
-            "measurements here use the interpreter reported on screen; its modern merge policy is powersort, "
-            "within the Timsort family. <bookmark mark='c'/> Implementations evolve. Rust changed both standard "
-            "sorting implementations in version one point eight one, so the old Timsort and pattern-defeating "
-            "quicksort labels should not be read as current Rust guarantees. Go's inspected sort source uses a "
-            "pattern-defeating quicksort variant with a heapsort fallback."
+            
+            
+            "Python's sort looks at the shelf first. <bookmark mark='a'/> It finds stretches that are already in "
+            "order, and only joins those together. We counted its comparisons. A sorted list takes about one "
+            "comparison for each item. One with a thousand random swaps in a hundred thousand items still takes "
+            "far fewer than a shuffled list. <bookmark mark='b'/> It's called Timsort, after Tim Peters, who "
+            "wrote it in 2002. The way it chooses what to join next has been improved since. <bookmark mark='c'/> "
+            "Java uses it too, for objects. Other languages have gone their own way, and they change from time to "
+            "time. So look up what yours does today."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -69,14 +85,15 @@ class Practice(WatchScene):
             return VGroup(*[Rectangle(width=0.62 * x, height=0.46, stroke_width=0, fill_color=NO if k in bad else YES, fill_opacity=0.9) for k, x in reversed(list(enumerate(v)))]).arrange(DOWN, buff=0.1)
         with self.voiceover(
             (
-            "The historical Timsort bug shows why an invariant must hold everywhere it is needed. <bookmark "
-            "mark='a'/> The old merge policy intended run lengths to grow fast enough down the pending stack to "
-            "keep its height logarithmic. <bookmark mark='b'/> In 2015, de Gouw and colleagues found that local "
-            "repairs near the top did not always restore the required invariant deeper down. Their verification "
-            "work led to a constructed input that exhausted the allocated Java run stack. <bookmark mark='c'/> "
-            "Implementations adopted repairs, and merge policies later evolved; this is a historical case study, "
-            "not a claim that the measured modern Python sort still has that failure. Part 54 returns to the role "
-            "of machine-checked proofs."
+            
+            
+            "Timsort hid a mistake for years. <bookmark mark='a'/> It keeps a pile of stretches waiting to be "
+            "joined, and a rule says that the lengths must grow quickly as you go down. Then the pile can never "
+            "get high, and a small fixed space is enough. <bookmark mark='b'/> In 2015 Stijn de Gouw and his "
+            "colleagues tried to prove that. The proof wouldn't go through. The code mended the rule at the top "
+            "of the pile, and it could still be broken further down. From the failed proof they built a list that "
+            "crashed Java's sort. <bookmark mark='c'/> It's been mended since. It had been in use for years, and "
+            "it took a proof to find it."
         )
         ) as vo:
             B.storyboard(self, vo, "abc", [

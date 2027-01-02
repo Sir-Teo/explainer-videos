@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bar_chart, code, load, region)
 
@@ -9,9 +11,25 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Heap(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.why()
         self.freelist()
         self.trace()
+
+    def way_in(self):
+        with self.voiceover(
+            "Things written on a meeting-room whiteboard are wiped when the meeting ends. <bookmark mark='a'/> "
+            "But some things have to outlive the meeting. <bookmark mark='b'/> So you rent a locker, and get a "
+            "key. It's yours until you hand the key back. <bookmark mark='c'/> Forget to, and the locker stays "
+            "taken for ever. Open it after you've handed it back, and you may find somebody else's things."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("chalkboard"), r"wiped after the meeting"),
+                B.Panel(picture("briefcase > ?"), r"but this must last"),
+                B.Panel(picture("lock > key"), r"yours until you return the key"),
+                B.Panel(B.row(B.crossed(B.pic('key', 2.4)), B.pic('lock', 2.4), buff=0.9), r"lost, or somebody else's now"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"The heap", r"Where does memory come from when you don't know how much you need?", lit=(1965, 1968), extra=((1965, r"Knowlton: \ the buddy system"), (1968, r"Knuth: \ "
@@ -52,15 +70,15 @@ class Heap(WatchScene):
         life = VGroup(axis, tl, mainbar, mt, calls, ct, st)
         with self.voiceover(
             (
-            "The stack naturally serves data whose lifetime follows a call. <bookmark mark='a'/> Many objects "
-            "have different lifetimes. <bookmark mark='b'/> The Job's word table survives the functions that add "
-            "entries, and its eventual size depends on input. <bookmark mark='c'/> Dynamic allocation requests "
-            "storage whose lifetime lasts until it is released. In C, malloc may fail and return null; a "
-            "successful allocation does not initialize its bytes. After free, aliases no longer authorize access "
-            "to that object. <bookmark mark='d'/> Our allocator handles requests online, without future "
-            "knowledge. With ordinary raw pointers it cannot transparently relocate a live block: existing "
-            "pointers would still name its old location. Moving collectors and handle-based systems use extra "
-            "machinery to update or redirect references."
+            
+            "The stack is perfect for things that die when a function returns. <bookmark mark='a'/> But not "
+            "everything does. <bookmark mark='b'/> Our table of words has to outlive every call that adds to it, "
+            "and nobody knows beforehand how big it will get. <bookmark mark='c'/> So C lets you ask. You call "
+            "malloc with a size, and get back an address. Those bytes are yours until you call free. There may be "
+            "no room, in which case you get nothing. And after free, you must never use that address again. "
+            "<bookmark mark='d'/> The allocator has a hard life. It has to place each request without knowing "
+            "what's coming. And it can't tidy up later by moving things, because your program is holding their "
+            "addresses."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(pts[0], shift=RIGHT * 0.1), FadeIn(life))
@@ -109,7 +127,14 @@ class Heap(WatchScene):
         merged = Rectangle(width=2.0 + 2.5, height=0.8, stroke_color=YES, stroke_width=2.5, fill_color=GREY_E,
                            fill_opacity=0.25).move_to(VGroup(heap[3][0], heap[4][0]))
         ml = label(r"C and its free neighbour: \ one free block", font_size=19, color=YES).move_to(merged)
-        with self.voiceover("This diagram explains a classic free-list design. <bookmark mark='a'/> Divide storage into blocks with metadata recording size and allocation state. <bookmark mark='b'/> Link the free blocks into a searchable structure. <bookmark mark='c'/> To allocate, find a sufficiently large hole and split it if the remainder can form a useful free block. The request must first account for metadata and alignment. <bookmark mark='d'/> To free, coalesce adjacent free blocks. This reduces separated holes but cannot combine holes across a live object. <bookmark mark='e'/> Boundary tags record information at block boundaries so a neighbor can be found efficiently. The Python simulator represents those relationships with dictionaries and ordered lists: its eight-byte-header accounting does not charge a literal footer or reproduce native execution time.") as vo:
+        with self.voiceover(
+            "Here is the classic way to run a heap. <bookmark mark='a'/> Cut it into blocks, and start each one "
+            "with a note: how big it is, and whether it's in use. <bookmark mark='b'/> String the free blocks "
+            "together in a list. <bookmark mark='c'/> When a request comes, walk down the list to a block that's "
+            "big enough. If there's a good piece left over, split it off. <bookmark mark='d'/> When a block is "
+            "freed, look at its neighbours. If they're free too, melt them into one big block. <bookmark "
+            "mark='e'/> But how do you find the block before this one? Knuth's trick was to write the size at the "
+            "far end of each block as well, so you can look backwards in one step.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(heap), FadeIn(tagl), run_time=0.6)
             vo.wait_until('a')

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, mono)
 
@@ -15,9 +16,25 @@ def sched_row(rows, job, code_, pred):
 class Schedule(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.dag()
         self.listsched()
         self.measure()
+
+    def way_in(self):
+        with self.voiceover(
+            "You want tea and toast. You make the toast, then put the kettle on, and wait. <bookmark mark='a'/> "
+            "Tomorrow you put the kettle on first, and make the toast while it boils. <bookmark mark='b'/> It's "
+            "the same work, and breakfast is ready sooner. <bookmark mark='c'/> But you can't pour the tea before "
+            "the water boils. So which orders are allowed, and which is quickest?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("loaf > teacup > hourglass"), r"toast, kettle, wait"),
+                B.Panel(picture("teacup + loaf"), r"both at once"),
+                B.Panel(B.row(B.say_(r'same work', '#5AC8FA', 90), B.pic('clock', 2.2), buff=0.9), r"the same work, and sooner"),
+                B.Panel(B.row(B.pic('steps', 2.4), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"which order is best?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Scheduling and the pipeline", r"In what order should the instructions run?", lit=(1981,), extra=((1981, r"Chaitin's colouring; \ Rau's modulo scheduling"),), part=PART, said="Chapter twelve. Scheduling and the pipeline.")
@@ -123,5 +140,3 @@ class Schedule(WatchScene):
             self.play(FadeIn(pts[2]), *[Indicate(tab.cells[k][3], color=NO) for k in (2, 3, 4)])
         self.wait(0.3)
         self.clear_scene()
-
-

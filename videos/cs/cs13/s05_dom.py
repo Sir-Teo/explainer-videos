@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, DEMO_POS_SMALL, FUNC, HEAD, NO, PART, YES, cfg_view, grid_table,
                                    load, mono)
@@ -25,9 +27,25 @@ def small_cfg(at=LEFT * 4.2, colors=None):
 class Dominators(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.define()
         self.tree()
         self.frontier()
+
+    def way_in(self):
+        with self.voiceover(
+            "A friend is driving to your house on an island. They might take the coast road, or the hills, or get "
+            "lost. <bookmark mark='a'/> You'd like to meet them on the way. But where can you be sure of not "
+            "missing them? <bookmark mark='b'/> On the bridge. Every road to your door goes over it. <bookmark "
+            "mark='c'/> In a tangle of paths, which places can nobody avoid?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car > maze > house"), r"many ways to get there"),
+                B.Panel(picture("compass > ?"), r"where can't you miss them?"),
+                B.Panel(picture("bridge"), r"every road crosses it"),
+                B.Panel(B.row(B.pic('two_paths', 2.6), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"what can nobody avoid?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Dominators", r"Which blocks must run before this one?", lit=(1979,), extra=((1979, r"Lengauer--Tarjan dominators"),), part=PART, said="Chapter four. Dominators.")
@@ -152,16 +170,15 @@ class Dominators(WatchScene):
                     font_size=20, color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "One more idea, and it is the one SSA needs. <bookmark mark='a'/> The dominance frontier of d "
-            "contains blocks n where d dominates a predecessor of n, but does not strictly dominate n. Strictly "
-            "matters: a block dominates itself, yet a loop header can belong to its own frontier. <bookmark "
-            "mark='b'/> Then five's frontier is endif. Then five dominates itself, a predecessor of endif, but a "
-            "path through else reaches endif without visiting then. <bookmark mark='c'/> Body two's frontier "
-            "contains the loop test, while one, reached around the back edge. While one is also in its own "
-            "frontier: it dominates the back-edge predecessor, without strictly dominating itself. <bookmark "
-            "mark='d'/> These are join points where definitions from different incoming paths may meet. Taking "
-            "the frontier again for newly inserted definitions tells SSA where further phi functions may be "
-            "needed."
+            
+            "One more idea. Where does a block's control end? <bookmark mark='a'/> Block d is in charge of "
+            "everything it dominates. Its frontier is the first place just outside: a block that d can step into, "
+            "but that can also be reached without d. <bookmark mark='b'/> Take then five. It leads to endif. But "
+            "you can get to endif by way of else, too. So endif is its frontier. <bookmark mark='c'/> Body two's "
+            "frontier is the loop test, while one, which it reaches by going round. And while one is in its own "
+            "frontier, because the loop leads back to it. <bookmark mark='d'/> These are the meeting places, "
+            "where values from different paths come together. That's just where the next chapter needs to do "
+            "something."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(cfg))

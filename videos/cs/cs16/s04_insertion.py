@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table, load,
                                    mono, value_bars, words)
@@ -12,9 +13,25 @@ from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Insertion(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.invariant()
         self.inversions()
         self.binary()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're dealt a hand of cards, one at a time. <bookmark mark='a'/> You hold the cards in order, pick "
+            "up the next one, and slide it in where it belongs. <bookmark mark='b'/> With seven cards it's no "
+            "trouble. <bookmark mark='c'/> With a thousand, every new card would mean shuffling along hundreds of "
+            "others. So how much work is it, exactly?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("four_cards"), r"one card at a time"),
+                B.Panel(B.row(pix.cells(('3', '5', '9'), side=1.2, size=60), B.say_(r'$\leftarrow$', '#FFFFFF', 130), pix.cells(('7',), side=1.2, size=60, lit=(0,)), buff=0.5), r"slide it in where it belongs"),
+                B.Panel(B.row(B.say_(r'7', '#4CD98A', 170), B.pic('seal', 2.2), buff=0.8), r"seven is no trouble"),
+                B.Panel(B.row(B.say_(r'1000', '#FF7A7A', 150), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"and a thousand?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Insertion sort and its invariant", r"How do we know a loop is right?", lit=(1969,), extra=((1969, r"Hoare's logic"),), part=PART, said="Chapter three. Insertion sort and its invariant.")
@@ -105,14 +122,14 @@ class Insertion(WatchScene):
                     color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Count the shifts first. <bookmark mark='a'/> An inversion is a pair of positions whose keys are in "
-            "reverse order. Each shift past the saved key removes one inversion, so there are exactly I shifts. "
-            "Comparisons are at most I plus n minus one, and total work is Theta of n plus I. <bookmark "
-            "mark='b'/> For a uniform random permutation of distinct keys, each pair is inverted with probability "
-            "one half. Linearity of expectation gives n times n minus one over four inversions. <bookmark "
-            "mark='c'/> The table compares that expectation with finite sample averages, which need not equal it "
-            "exactly. <bookmark mark='d'/> Sorted input is linear, reverse order is quadratic, and nearly sorted "
-            "input can make insertion sort useful even though its worst case is quadratic."
+            
+            "How much sliding is there? <bookmark mark='a'/> Call it an inversion when two cards are the wrong "
+            "way round. Every slide mends exactly one of them. So the number of slides is the number of "
+            "inversions, and there's about one comparison for each slide, and one for each card. <bookmark "
+            "mark='b'/> In a shuffled pack, any two cards are the wrong way round half the time. So that's n "
+            "times n minus one, over four. <bookmark mark='c'/> Our measurements come close to it. <bookmark "
+            "mark='d'/> If the cards are already in order, there's almost nothing to do. If they're backwards, "
+            "it's as bad as it gets. And if they're nearly in order, this simple method is hard to beat."
         )
         ) as vo:
             self.play(FadeIn(head))

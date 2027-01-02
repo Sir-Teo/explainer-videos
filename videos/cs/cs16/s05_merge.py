@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table, load,
                                    mono, words)
@@ -10,9 +13,25 @@ from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Merge(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.merging()
         self.tree()
         self.substitution()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two school classes are waiting for a photo. Each one is already lined up by height. Now they want "
+            "one long line. <bookmark mark='a'/> Look at the two children at the front. The shorter one steps "
+            "out. <bookmark mark='b'/> Then look again at the two in front. <bookmark mark='c'/> One question for "
+            "each child, and it's done. But where do lines in order come from?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('heights', 2.4), B.say_(r'+', '#FFFFFF', 120), B.pic('heights', 2.4), buff=0.6), r"two lines, each in order"),
+                B.Panel(B.row(D.person(1.7), B.say_(r'$<$', '#FFFFFF', 130), D.person(2.3), buff=0.6), r"only the two in front"),
+                B.Panel(picture("repeat"), r"and again"),
+                B.Panel(B.row(B.pic('heights', 2.4), B.arrow(), B.pic('heights', 2.4), B.say_(r'?', '#FFFFFF', 150), buff=0.5), r"where do sorted lines come from?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Merge sort and the recursion tree", r"What does dividing buy?", lit=(1945,), extra=((1945, r"von Neumann's merge sort"),), part=PART, said="Chapter four. Merge sort and the recursion tree.")
@@ -102,12 +121,13 @@ class Merge(WatchScene):
         tot = MathTex(r"T(n) = n \lg n + n \quad(n=2^h,\ T(1)=1)", font_size=30, color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "Merge sort splits, sorts each half, then merges. We will draw a simple work recurrence, with n a "
-            "power of two and base cost T of one equal to one. <bookmark mark='a'/> The root pays n for "
-            "combining. <bookmark mark='b'/> At each internal level the subproblem sizes sum to n, so the level "
-            "pays n again. <bookmark mark='c'/> There are log base two n internal levels, plus n leaves of unit "
-            "cost. <bookmark mark='d'/> The sum is n log n plus n. This is the chosen toll model; the exact "
-            "number of key comparisons is a different count, measured next."
+            
+            "Where do the two sorted lines come from? From the same trick, on lines half as long. <bookmark "
+            "mark='a'/> At the top, joining costs n. <bookmark mark='b'/> One level down there are two joins of "
+            "half the size, so that's n again. And so on: every level costs n. <bookmark mark='c'/> How many "
+            "levels? As often as you can halve n until only one is left. That's log n. Then add n for the single "
+            "items at the bottom. <bookmark mark='d'/> Altogether, n log n plus n. Here we've charged n for every "
+            "join. The exact number of comparisons is a little less, and we'll count it next."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes[0]), FadeIn(sums[0]))
@@ -140,12 +160,13 @@ class Merge(WatchScene):
         pts = label(r"worst case: $n\lg n-n+1$; \ gap to the information bound is $O(n)$, ratio tends to one", font_size=21, color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "A guessed bound also needs a base case. <bookmark mark='a'/> For this recurrence use c n log n plus "
-            "n, which covers T of one equal to one. Substitute the bound into the two half-size calls: the extra "
-            "linear terms leave the inequality true when c is at least one. <bookmark mark='b'/> Our measured "
-            "sort counts key comparisons instead of charging n at every merge. For powers of two its worst case "
-            "is exactly n log n minus n plus one. <bookmark mark='c'/> Compare that with the information lower "
-            "bound in the last column. The gap is linear in n, so the ratio approaches one as n grows."
+            
+            "We drew it. Now prove it. <bookmark mark='a'/> Guess that the cost is at most c n log n plus n. "
+            "Check it for one item. Then put the guess in for both halves, and see that it still holds for the "
+            "whole. That's induction. <bookmark mark='b'/> And the exact count? At worst, for powers of two, it's "
+            "n log n minus n plus one comparisons. <bookmark mark='c'/> The last column shows the fewest that any "
+            "sort by comparing could need. We'll prove that soon. The gap is small, and compared with the whole "
+            "it gets smaller and smaller."
         )
         ) as vo:
             self.play(FadeIn(head))

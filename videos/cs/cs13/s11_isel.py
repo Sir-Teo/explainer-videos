@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, mono, region)
 
@@ -19,9 +23,25 @@ def mi_text(ins):
 class ISel(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tiles()
         self.munch()
         self.fusion()
+
+    def way_in(self):
+        with self.voiceover(
+            "You owe eighty pence. You could pay with eight tens. <bookmark mark='a'/> Or take the biggest coin "
+            "that fits, again and again: fifty, twenty, ten. Three coins. <bookmark mark='b'/> In a country with "
+            "coins of forty, thirty and ten, pay sixty. Biggest first takes three. Two thirties would have done. "
+            "<bookmark mark='c'/> Machines also have big instructions and small ones. How should they pay?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.many(lambda k: D.coin(0.55), 8, 4), r"eighty pence in tens"),
+                B.Panel(pix.cells(('50', '20', '10'), lit=(0, 1, 2), side=1.8, size=72, buff=0.4), r"biggest first: three coins"),
+                B.Panel(B.row(pix.cells(('40', '10', '10'), side=1.3, size=60, buff=0.2), B.say_(r'or', '#FFFFFF', 64), pix.cells(('30', '30'), lit=(0, 1), side=1.3, size=60, buff=0.2), buff=0.6), r"here, biggest first loses"),
+                B.Panel(picture("chip > ?"), r"how should a machine pay?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Instruction selection", r"Which machine instructions say this?", lit=(1976,), extra=((1976, r"Aho--Johnson: \ optimal tree tiling"),), part=PART, said="Chapter ten. Instruction selection.")

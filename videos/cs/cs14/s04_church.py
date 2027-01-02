@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import (CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, church_boxes,
                                    grid_table, load, mono)
@@ -12,11 +13,27 @@ from videos.cs.cs14.common import (CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, 
 class Church(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.booleans()
         self.numerals()
         self.arithmetic()
         self.pairs_pred()
         self.lists()
+
+    def way_in(self):
+        with self.voiceover(
+            "How would you teach somebody what three is, without any word for it? <bookmark mark='a'/> You could "
+            "clap: clap, clap, clap. Then knock on the table, three times. <bookmark mark='b'/> After a while "
+            "they get it. Three is how often you do a thing. <bookmark mark='c'/> So you can have numbers with "
+            "nothing to count. Could you have yes and no in the same way?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('brain', 2.4), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"what is three?"),
+                B.Panel(B.row(B.pic('hand', 1.8), B.pic('hand', 1.8), B.pic('hand', 1.8), buff=0.8), r"clap, clap, clap"),
+                B.Panel(B.row(B.pic('repeat', 2.2), B.say_(r'$\times\; 3$', '#FFD166', 150), buff=0.6), r"three is how often"),
+                B.Panel(B.row(B.say_(r'yes', '#4CD98A', 130), B.say_(r'no', '#FF7A7A', 130), B.say_(r'?', '#FFFFFF', 150), buff=0.9), r"what about yes and no?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Programming with nothing", r"Can functions alone be data?", lit=(1936,), part=PART, said="Chapter three. Programming with nothing.")
@@ -134,7 +151,15 @@ class Church(WatchScene):
                        gap=0.25, fmt_=lambda v: f"{v:.0f}", font_size=16).next_to(trick, DOWN, buff=0.5)
         cl = label(r"$\beta$-steps for $\mathsf{pred}\;\underline{n}$: \ linear in $n$", font_size=19,
                    color=GREY_B).next_to(ch, DOWN, buff=0.15)
-        with self.voiceover("Pairs encode two values behind a selector. <bookmark mark='a'/> First applies the pair to true; second applies it to false. These are functions selecting one component. <bookmark mark='b'/> For predecessor, counting forward is easier than undoing a function application. Kleene's construction carries two consecutive counts. <bookmark mark='c'/> Start at zero, zero, and update a, b to b, successor b, once per input iteration. For a positive numeral n the first component ends at n minus one. At zero it stays zero, so predecessor saturates rather than producing a negative numeral. <bookmark mark='d'/> Our full normal-order reducer uses nine beta steps for zero, then ten n plus six for the displayed positive numerals. Those counts belong to this encoding and reduction strategy. They count beta contractions, not the cost of copying syntax trees, memory allocation or machine time.") as vo:
+        with self.voiceover(
+            "A pair holds two things, and hands over whichever you ask for. <bookmark mark='a'/> Give it true and "
+            "you get the first, give it false and you get the second. <bookmark mark='b'/> Now a real puzzle: how "
+            "do you subtract one? A number here can only repeat something. It can't undo. Stephen Kleene found "
+            "the way: count upwards, and always remember the number before. <bookmark mark='c'/> Start with zero "
+            "and zero. At every step, the new first is the old second, and the new second is one more. When "
+            "you've counted to n, the first is n minus one. From zero you can't go lower, so it stays at zero. "
+            "<bookmark mark='d'/> On our machine that takes nine steps for zero, and ten n plus six for the "
+            "others shown. It counts steps of the rule, and says nothing about seconds.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(pair), run_time=0.6)
             vo.wait_until('a')

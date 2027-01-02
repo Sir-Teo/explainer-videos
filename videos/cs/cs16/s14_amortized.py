@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono,
                                    words)
@@ -8,10 +11,26 @@ from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Amortized(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.costs()
         self.counter()
         self.methods()
         self.factor()
+
+    def way_in(self):
+        with self.voiceover(
+            "One morning the car won't start, and the garage wants three hundred pounds. <bookmark mark='a'/> It "
+            "happens about once in three years. <bookmark mark='b'/> Put away ten pounds a month, and the money "
+            "is there when you need it. <bookmark mark='c'/> So what does the car cost you? Three hundred on one "
+            "terrible day, or ten pounds a month? Both are true. Which is more useful?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.car(2.5), B.say_(r'300', '#FF7A7A', 140), buff=0.7), r"one terrible day"),
+                B.Panel(picture("calendar"), r"once in three years"),
+                B.Panel(picture("piggy"), r"ten pounds a month"),
+                B.Panel(B.row(B.say_(r'300', '#FF7A7A', 130), B.say_(r'$=$', '#FFFFFF', 110), B.say_(r'$30 \times 10$', '#4CD98A', 130), buff=0.5), r"the same money, seen twice"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Amortized analysis", r"Can an expensive step be cheap on average?", lit=(1985,), extra=((1985, r"Tarjan: \ amortized complexity"),), part=PART, said="Chapter thirteen. Amortized analysis.")
@@ -131,14 +150,15 @@ class Amortized(WatchScene):
                      font_size=20, color=GREY_B).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             (
-            "Three proofs describe the same guarantee. <bookmark mark='a'/> Aggregate the copies: one plus two "
-            "plus four, up to the last full capacity, is less than twice the number of appends. Include the "
-            "insertions and the total is below three n. <bookmark mark='b'/> Accounting charges three units per "
-            "append and saves the unused credit for later copying. <bookmark mark='c'/> For a potential proof "
-            "starting from size zero and capacity one, use the maximum of zero and twice the size minus capacity. "
-            "This potential starts at zero and stays nonnegative. Actual cost plus its change is at most three "
-            "for every append, including the first. <bookmark mark='d'/> Summing cancels the intermediate "
-            "potentials, giving a bound for every append sequence, without an input distribution."
+            
+            "There are three ways to prove it, and you've already met one. <bookmark mark='a'/> Add it all up. "
+            "The copies make one plus two plus four and so on, which is less than twice the number of appends. "
+            "With the appends themselves, it's below three each. <bookmark mark='b'/> Or save up, as you did for "
+            "the car. Charge three for every append. One pays for the work now, and the rest goes into a jar for "
+            "the next move. <bookmark mark='c'/> Or keep an eye on the jar itself. It's empty at the start, it "
+            "fills as the array fills, and it's never below zero. That's called a potential. <bookmark mark='d'/> "
+            "All three say the same. Whatever order you do things in, and however unlucky you are, n appends cost "
+            "at most three n."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -170,13 +190,13 @@ class Amortized(WatchScene):
         ).arrange(DOWN, buff=0.15).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
             (
-            "A fixed growth factor greater than one gives constant amortized copying cost. <bookmark mark='a'/> "
-            "Our million-append examples compare factors two and one point five, including integer rounding. The "
-            "smaller factor copies more often. <bookmark mark='b'/> The last row only tests aggregate freed size. "
-            "For doubling, all previously freed blocks together are too small for the next request. Below the "
-            "golden ratio, their total can eventually be large enough. "
-            "<bookmark mark='c'/> Libraries choose growth policies under these competing costs, and the exact "
-            "policy depends on implementation and version."
+            
+            "Why double? Why not grow by half? <bookmark mark='a'/> Any fixed factor works. We tried two, and one "
+            "and a half, with a million appends. The smaller one copies more often, and wastes less room. "
+            "<bookmark mark='b'/> There's a curious detail. When you double, the new block is always bigger than "
+            "all the old ones together, so the space you've left behind never fits. With a factor below the "
+            "golden ratio, one day it can. <bookmark mark='c'/> Libraries choose differently. C plus plus leaves "
+            "it to whoever writes the library, and they don't all agree."
         )
         ) as vo:
             self.play(FadeIn(head))

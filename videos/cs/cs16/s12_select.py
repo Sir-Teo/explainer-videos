@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono,
                                    words)
@@ -12,9 +13,25 @@ from videos.cs.cs16.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Select(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.quickselect()
         self.mom()
         self.five()
+
+    def way_in(self):
+        with self.voiceover(
+            "A thousand and one people are standing in a field. Who is the middle one in height? <bookmark "
+            "mark='a'/> You could line them all up, and walk to the centre. <bookmark mark='b'/> But you don't "
+            "care who is third, or who is nine-hundredth. <bookmark mark='c'/> You want one person. Is there a "
+            "way to find them without putting everyone else in order?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.people(21, cols=7), r"who is in the middle?"),
+                B.Panel(picture("heights"), r"line them all up?"),
+                B.Panel(B.row(B.crossed(B.say_(r'3rd', '#5AC8FA', 120)), B.crossed(B.say_(r'900th', '#5AC8FA', 120)), buff=1.0), r"answers nobody asked for"),
+                B.Panel(B.people(9, cols=9, lit=(4,)), r"just this one"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Selection and the median of medians", r"Can we find the median without sorting?", lit=(1973,), extra=((1973, r"Blum, Floyd, Pratt, Rivest and Tarjan"),), part=PART, said="Chapter eleven. Selection and the median of medians.")
@@ -40,14 +57,13 @@ class Select(WatchScene):
                          colors=[[WHITE, YES, YES, GREY_B]] * len(rows)).next_to(pts, DOWN, buff=0.4)
         with self.voiceover(
             (
-            "Selection needs one rank, not every rank. <bookmark mark='a'/> Quickselect partitions around a pivot "
-            "and continues only in the side containing the requested rank. Our count charges one logical "
-            "partition comparison per nonpivot key. <bookmark mark='b'/> For distinct keys and a uniform pivot, "
-            "the expected larger side is at most three quarters of the current size. Bounding the chosen side by "
-            "that larger side gives a crude linear bound, about four n; it is an expectation argument, not a "
-            "guaranteed shrink at each step. <bookmark mark='c'/> For the median, the leading expected term is "
-            "two plus two natural log two, times n, with lower-order corrections. The finite sample means need "
-            "not equal that asymptotic coefficient exactly."
+            
+            "You want one person, so throw the others away. <bookmark mark='a'/> Pick somebody, and split the "
+            "crowd into shorter and taller, as in quicksort. But now look only at the side where your person must "
+            "be. <bookmark mark='b'/> On average, even the larger side is at most three quarters of the crowd. So "
+            "the work shrinks each time, and it all adds up to no more than about four times n. That's an "
+            "average. One pick can always be unlucky. <bookmark mark='c'/> A careful count gives two plus two log "
+            "two, which is about three point four, times n. Our runs come close to it."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -70,13 +86,14 @@ class Select(WatchScene):
             return VGroup(x, y, base, *[MathTex(rf"\frac{{{n}}}{{{d}}}", font_size=76, color=c).next_to(m, DOWN, buff=0.25) for (n, d), m, c in ((p, x, DATA), (q, y, LAM))])
         with self.voiceover(
             (
-            "The group size changes what this proof can establish. <bookmark mark='a'/> With groups of three, the "
-            "elementary upper-bound recurrence has fractions one third and two thirds. Their sum is one, giving "
-            "an O of n log n bound by this argument. <bookmark mark='b'/> With five, one fifth plus seven tenths is less than "
-            "one, so a linear toll gives a linear upper bound after accounting for rounding. <bookmark mark='c'/> "
-            "Seven also gives a sum below one, with a different small-group cost. <bookmark mark='d'/> This "
-            "shrinking-sum test applies to these linear-toll recurrences. It is not a universal characterization "
-            "of all divide-and-conquer algorithms."
+            
+            
+            "Why five? <bookmark mark='a'/> With groups of three, the two fractions are a third and two thirds. "
+            "They add up to one. Nothing shrinks, and the proof gives only n log n. <bookmark mark='b'/> With "
+            "five, they add up to nine tenths, and it works. <bookmark mark='c'/> Seven works too, but sorting "
+            "the little groups costs more. <bookmark mark='d'/> So the whole secret is that the pieces must add "
+            "up to less than the whole. That's a test for recurrences like this one, and not for every one you'll "
+            "meet."
         )
         ) as vo:
             B.storyboard(self, vo, "abcd", [
@@ -116,7 +133,15 @@ class Select(WatchScene):
         if steps.width>6.2:steps.scale_to_fit_width(6.2)
         r=d['rows'][-1]
         measured=label(rf"this implementation, $n={words(r['n'])}$: {r['mom']/r['n']:.2f} comparisons/key; quickselect sample mean {r['quick']/r['n']:.2f}",font_size=19,color=GREY_A).to_edge(DOWN,buff=0.3)
-        with self.voiceover("We can guarantee linear worst-case work. <bookmark mark='a'/> Divide distinct keys into groups of five and sort each small group to find its median. Every less-than comparison in that routine is now counted. <bookmark mark='b'/> Recursively select the median of those medians as the pivot. In the picture, at least half the group medians lie on either side. <bookmark mark='c'/> Each such full group contributes three keys on the corresponding side, apart from the pivot group and a possible incomplete group. This gives three n over ten minus a constant protected on each side. <bookmark mark='d'/> The recurrence therefore uses a ceiling for the medians call and seven n over ten plus a constant for the remaining side. <bookmark mark='e'/> The fractions sum to nine tenths, so a sufficiently large linear bound closes by induction. The displayed finite implementation count is an example, not a universal comparison constant.") as vo:
+        with self.voiceover(
+            "Could we do it with no luck at all? <bookmark mark='a'/> Yes. Put everybody in groups of five, and "
+            "sort each little group. Now you know the middle one of each. <bookmark mark='b'/> Find the middle "
+            "one of those middle ones, by the very same method. That's the pivot. Half of the groups have a "
+            "smaller middle, and half have a larger one. <bookmark mark='c'/> And each of those groups has three "
+            "people who are surely on the right side. So about three tenths of the crowd are surely below, and "
+            "three tenths surely above. <bookmark mark='d'/> At worst, then, seven tenths are left to search, "
+            "plus the fifth we used for finding the pivot. <bookmark mark='e'/> A fifth and seven tenths make "
+            "nine tenths. That's less than one, so the work keeps shrinking, and the total is linear. Always.") as vo:
             self.play(FadeIn(head),FadeIn(title))
             vo.wait_until("a")
             self.play(FadeIn(grid),FadeIn(steps[0]))

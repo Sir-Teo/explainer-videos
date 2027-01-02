@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart,
                                    grid_table, load, mono, words)
@@ -8,9 +10,25 @@ from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Generations(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.hypothesis()
         self.nursery()
         self.barrier()
+
+    def way_in(self):
+        with self.voiceover(
+            "Look at a hall table. There's a flyer from this morning, and a bowl that has been there for thirty "
+            "years. <bookmark mark='a'/> Which one will be gone tomorrow? You'd guess the flyer, and you'd nearly "
+            "always be right. <bookmark mark='b'/> So you clear the new post every day, and hardly ever think "
+            "about the bowl. <bookmark mark='c'/> Could a program tidy its memory in that way?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope + teacup"), r"one is new, one is old"),
+                B.Panel(picture("envelope > ?"), r"which goes first?"),
+                B.Panel(B.row(B.pic('envelope', 2.1), B.pic('calendar', 2.2), B.say_(r'daily', '#FFD166', 90), buff=0.6), r"clear the new things often"),
+                B.Panel(picture("brain > chip"), r"is it true of memory?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Generations", r"Do most objects die young?", lit=(1984,), extra=((1984, r"Ungar: \ generation scavenging"),), part=PART, said="Chapter nine. Generations.")
@@ -49,15 +67,14 @@ class Generations(WatchScene):
         tl.add(label('separate run: [1;2;3]', font_size=18, color=GREY_A).move_to(DOWN*1.7))
         with self.voiceover(
             (
-            "Can allocation ages guide collection? <bookmark mark='a'/> We record when each object is allocated "
-            "and the last collection that observes it live. The histogram reports lower bounds on observed live "
-            "age, measured in later words allocated. It does not record exact death times. <bookmark mark='b'/> "
-            "Never observed at a collection does not mean dead: our three-cell result stays live at the end of a "
-            "run with no collections, yet all three recorded ages are zero. The timeline shows this sampling gap. "
-            "<bookmark mark='c'/> Objects reachable when measurement ends are end-censored. The displayed counts "
-            "distinguish those cases. <bookmark mark='d'/> Many workloads do produce abundant short-lived "
-            "objects, motivating generations. Treat that as an empirical hypothesis to test, not a universal law "
-            "proved by this histogram."
+            
+            "Do new things really die first? Let's look. <bookmark mark='a'/> For every object in the Job, we "
+            "noted when it was made, and the last time the cleaner saw it alive. Here are the ages. They're at "
+            "least this old. We can't see the exact moment when a thing dies. <bookmark mark='b'/> There's a trap "
+            "here. In this tiny run nobody cleaned at all, so every age says zero, and yet all three objects are "
+            "still alive. Not seen doesn't mean dead. <bookmark mark='c'/> And some were still alive at the end, "
+            "so they're counted separately. <bookmark mark='d'/> In many programs, most objects do die young. "
+            "It's called the generational hypothesis. It's a habit, and not a law."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(yl), FadeIn(xl))
@@ -104,15 +121,14 @@ class Generations(WatchScene):
                     color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Keep new objects in a nursery. <bookmark mark='a'/> A minor collection copies its reachable objects "
-            "into old space. When old space may not fit another nursery, our full collection copies both regions "
-            "together. It already empties the nursery, so there is no second, zero-work minor event. <bookmark "
-            "mark='b'/> The table compares nursery sizes. Its percentage is promoted words divided by actual "
-            "nursery words consumed in minor cycles, not a fraction of objects. <bookmark mark='c'/> The "
-            "comparison below uses the same total reserved memory: nursery plus two old semispaces versus two "
-            "Cheney semispaces. Work and pause columns count model words, not milliseconds. <bookmark mark='d'/> "
-            "Generations are common, but not universal. Go's current collector, for example, is explicitly "
-            "non-generational. Choose and measure the policy for the workload."
+            
+            "So give the new things a small room of their own, the nursery. <bookmark mark='a'/> When it's full, "
+            "carry out the few that are still wanted into the old room, and the nursery is empty again. Only when "
+            "the old room fills up do we tidy everything. <bookmark mark='b'/> The table tries different sizes. "
+            "The percentage says how much of each nursery had to be kept. The smaller it is, the better the guess "
+            "was. <bookmark mark='c'/> Below, we gave both methods the same memory in total, and counted words "
+            "moved, and the longest wait. <bookmark mark='d'/> Many languages work like this, but not all of "
+            "them. Go chose not to. It depends on how your programs behave."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes))
@@ -153,15 +169,15 @@ class Generations(WatchScene):
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "A young-only collection needs to know about older references into the nursery. <bookmark mark='a'/> "
-            "If an old object stores a young pointer, scanning only roots and nursery objects would miss that "
-            "edge. <bookmark mark='b'/> A write barrier records relevant stores in a remembered set or card "
-            "table, which the minor collector scans as additional roots. Exact barriers vary by runtime. "
-            "<bookmark mark='c'/> In our immutable core, fully initialized objects point only to values that "
-            "already existed. Under this allocation and promotion model there are no old-to-young mutation edges, "
-            "and measured barrier hits are zero. <bookmark mark='d'/> That removes this particular barrier "
-            "requirement. Lazy updates, mutable fields and runtime bookkeeping can reintroduce it; immutability "
-            "does not make every part of collection free."
+            
+            "There's a catch. <bookmark mark='a'/> Suppose an old object is made to point at a new one. If we "
+            "only look in the nursery, we'd miss that pointer, and throw away something that's still wanted. "
+            "<bookmark mark='b'/> So every time the program stores a pointer, a tiny piece of extra code makes a "
+            "note: an old thing now points at a new one. The cleaner reads those notes. That extra code is called "
+            "a write barrier. <bookmark mark='c'/> In our little language, nothing ever changes once it's made. A "
+            "new thing can only point at things that were there before it. So it never happens, and we counted "
+            "zero notes. <bookmark mark='d'/> Most languages let you change things, and pay that toll on every "
+            "store."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(old), FadeIn(yng))

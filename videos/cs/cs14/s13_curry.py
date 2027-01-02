@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from explainer import storyboard as B
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono
@@ -8,10 +10,26 @@ from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, Y
 class CurryHoward(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.dictionary()
         self.programs()
         self.missing()
         self.kripke()
+
+    def way_in(self):
+        with self.voiceover(
+            "Suppose I can turn flour into bread. I needn't show you any flour, only how it's done. <bookmark "
+            "mark='a'/> And you can turn bread into toast. <bookmark mark='b'/> Put the two together, and we've "
+            "shown something new: if you have flour, you can have toast. <bookmark mark='c'/> Was that cooking, "
+            "or was it an argument? Perhaps it was both."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("sack > loaf"), r"if flour, then bread"),
+                B.Panel(B.row(D.loaf(2.2), B.arrow(), B.say_(r'toast', '#FFD166', 120), buff=0.6), r"if bread, then toast"),
+                B.Panel(B.row(D.sack(2.0), B.arrow(3.0), B.say_(r'toast', '#4CD98A', 120), buff=0.6), r"so: if flour, then toast"),
+                B.Panel(B.row(B.say_(r'recipe', '#FFD166', 110), B.say_(r'$=$', '#FFFFFF', 110), B.say_(r'proof', '#5AC8FA', 110), B.say_(r'?', '#FFFFFF', 130), buff=0.5), r"a recipe, or a proof?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Propositions as types", r"Is a type a theorem?", lit=(1969,), extra=((1969, r"Unix; \ ARPANET; \ Howard's correspondence"),), part=PART, said="Chapter twelve. Propositions as types.")
@@ -105,17 +123,14 @@ class CurryHoward(WatchScene):
         ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
             (
-            "Classical truth and constructive inhabitation differ in the stated logical core. <bookmark "
-            "mark='a'/> Excluded middle, double-negation elimination, Peirce's law and the displayed half of de "
-            "Morgan's law all pass classical truth tables. Here A and B are arbitrary proposition variables. "
-            "<bookmark mark='b'/> Our proof search finds no pure intuitionistic proof terms for them. A failed "
-            "finite search alone would not prove nonexistence. The next panel supplies Kripke countermodels, and "
-            "soundness of the logical rules turns those models into a non-inhabitation argument for this "
-            "calculus. General recursion, control operators or additional axioms change that calculus. <bookmark "
-            "mark='c'/> A constructive proof of A or not A must provide either evidence for A or a refutation, "
-            "together with the selected alternative. There is no uniform term supplying that choice for every "
-            "arbitrary A under these rules. Particular propositions can still have decidable proofs or "
-            "refutations; this claim does not deny ordinary decision algorithms."
+            
+            "Some things are true in ordinary logic, and yet no program proves them. <bookmark mark='a'/> Here "
+            "are four. The first says: A, or not A. Fill in true and false, and every row comes out true. "
+            "<bookmark mark='b'/> But our search finds no program for any of them. That alone proves nothing, "
+            "because we might have missed it. The next picture shows that there's really nothing to find. "
+            "<bookmark mark='c'/> Here's why it's hard. To prove A or not A, a program would have to say which "
+            "one it is, for any A whatever. For some questions, we can find out. Nobody has a method that settles "
+            "every question there is. This kind of logic asks for the evidence, and is called intuitionistic."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
@@ -172,4 +187,3 @@ class CurryHoward(WatchScene):
             self.play(FadeIn(side[4:]))
         self.wait(0.3)
         self.clear_scene()
-

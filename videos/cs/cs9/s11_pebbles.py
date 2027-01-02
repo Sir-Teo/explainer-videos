@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, bar_chart, fmt,
                                   load)
@@ -14,10 +15,26 @@ from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Pebbles(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.game()
         self.play_game()
         self.proof()
         self.against()
+
+    def way_in(self):
+        with self.voiceover(
+            "A farmer has to get a wolf, a goat and a cabbage across a river, one at a time. Left alone, wolf "
+            "eats goat, and goat eats cabbage. <bookmark mark='a'/> However long you think, you'll never do it in "
+            "fewer than seven crossings. <bookmark mark='b'/> That's a strange kind of fact, because it covers "
+            "every plan there could ever be. <bookmark mark='c'/> How few trips to memory can a calculation make?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("sailboat > river"), r"one at a time"),
+                B.Panel(B.row(B.say_(r'7 crossings', '#FFD166', 170)), r"never fewer crossings"),
+                B.Panel(picture("!light_bulb"), r"no plan can beat it"),
+                B.Panel(B.row(D.chip(2.0), B.pic('swap', 1.8), B.pic('slots', 2.2), buff=0.6), r"how few trips to memory?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"The red-blue pebble game", "How much data must this computation move?", lit=(1981,), extra=((1981, r"Hong and Kung"),), part=PART, said="Chapter ten. The red-blue pebble game.")
@@ -135,15 +152,13 @@ class Pebbles(WatchScene):
         tight = note("sharp total-I/O bound: \\ classical, no recomputation, all outputs in slow memory",
                      font_size=20).next_to(bound, DOWN, buff=0.2)
         with self.voiceover(
-            "Consider classical matrix multiplication with its n-cubed scalar products, distinct matrices and the "
-            "stated no-recomputation model. This is not a bound on every possible multiplication algorithm. "
-            "<bookmark mark='a'/> Divide a valid schedule into segments with a limited number of transfers. "
-            "<bookmark mark='b'/> Values already in fast memory and values brought in constrain what one segment can "
-            "use. <bookmark mark='c'/> The Loomis-Whitney argument bounds how many distinct index triples can be "
-            "supported by the available A, B and partial-output values. <bookmark mark='d'/> That yields the leading "
-            "movement scale n cubed over square root M. A sharper argument gives the displayed constant and "
-            "lower-order term when all outputs must end in slow memory. Read-only bounds and total read-plus-write "
-            "bounds have different lower-order terms; the short sketch does not derive the sharp constant by itself."
+            "Take the ordinary way of multiplying matrices, with its n cubed multiplications. Here's why no "
+            "schedule can beat the bound. <bookmark mark='a'/> Cut the run into stretches, each with the same "
+            "small number of trips to memory. <bookmark mark='b'/> In one stretch, you can only use the numbers "
+            "you already held and the ones you fetched. <bookmark mark='c'/> How many multiplications can so few "
+            "numbers feed? A theorem about shapes, by Loomis and Whitney, puts a limit on it, just as the shadows "
+            "of a solid limit its volume. <bookmark mark='d'/> So each stretch does only so much, and you need "
+            "many of them. In all, the data moved grows at least like n cubed over the square root of M."
         ) as vo:
             self.play(FadeIn(head))
             for mk, s in zip("abcd", steps):
@@ -175,16 +190,13 @@ class Pebbles(WatchScene):
         punch = label(rf"best shown tile: \ {min(r['words'] for r in rows[2:]) / d['bound']:.1f} times bound; \ "
                       rf"untiled: \ {rows[0]['words'] / d['bound']:.1f} times", font_size=24, color=YES).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Compare classical sixty-four-by-sixty-four address traces with a total fast-data budget of one thousand "
-            "twenty-four words. Eight slots are reserved for scalar operands and accumulators; the rest form a fully "
-            "associative LRU cache. <bookmark mark='a'/> The displayed lower bound counts both reads and writes and "
-            "requires outputs in slow memory. <bookmark mark='b'/> The untiled bars now count line fills, dirty "
-            "evictions and a final dirty-line drain. Counting fills alone would understate movement. <bookmark "
-            "mark='c'/> The tile sizes give the other bars; their ratios are calculated from these counters. This is "
-            "a specified trace-and-cache experiment, with zero-initialization setup excluded. <bookmark mark='d'/> "
-            "It illustrates how blocking can approach the movement scale. Registers, physical write protocols, "
-            "vectorization, arithmetic throughput and different algorithms require additional analysis before "
-            "predicting actual GPU or CPU runtime."
+            "Now test the bound on real loops: two matrices, sixty-four by sixty-four, with room for one thousand "
+            "and twenty-four numbers. <bookmark mark='a'/> The dashed line is the bound. No schedule of the "
+            "classical method can move less. <bookmark mark='b'/> The two plain loops are far above it. We count "
+            "what they read and what they write back. <bookmark mark='c'/> Cut the work into tiles, and the bars "
+            "drop. <bookmark mark='d'/> The best tile is within sight of the bound. That doesn't make it the "
+            "fastest program on a real chip, where other things count too, but it tells us how little is left to "
+            "save on movement."
         ) as vo:
             self.play(FadeIn(head), FadeIn(yl), FadeIn(ch[0]))
             self.play(Create(bl), FadeIn(blab))

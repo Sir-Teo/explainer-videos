@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import itertools
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, DEMO_POS_SMALL, FUNC, HEAD, NO, PART, YES, cfg_view, grid_table,
                                    load, mono)
@@ -14,9 +16,25 @@ def setstr(xs):
 class Dataflow(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.liveness()
         self.iterate()
         self.lattice()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're tidying up while somebody else cooks. There's a bowl with a little egg in it. Can you wash "
+            "it? <bookmark mark='a'/> You can't tell by looking at the bowl. You have to know what comes next. "
+            "<bookmark mark='b'/> If step nine needs the egg, hands off. If nobody needs it, the bowl is free. "
+            "<bookmark mark='c'/> So you start at the last step of the recipe, and read it backwards."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('teacup', 2.6), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"can I wash this?"),
+                B.Panel(picture("eye > clipboard"), r"what comes next?"),
+                B.Panel(B.row(B.say_(r'needed later', '#FF7A7A', 90), B.say_(r'or', '#FFFFFF', 64), B.say_(r'free', '#4CD98A', 110), buff=0.6), r"still wanted, or free"),
+                B.Panel(B.row(B.say_(r'1', '#5AC8FA', 120), B.say_(r'$\leftarrow$', '#FFFFFF', 130), B.say_(r'2', '#5AC8FA', 120), B.say_(r'$\leftarrow$', '#FFFFFF', 130), B.say_(r'3', '#5AC8FA', 120), buff=0.5), r"read it backwards"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Dataflow analysis and fixed points", r"What is true at each point, on every path?", lit=(1973,), extra=((1973, r"Kildall: \ dataflow on lattices"),), part=PART, said="Chapter six. Dataflow analysis and fixed points.")
@@ -43,7 +61,14 @@ class Dataflow(WatchScene):
             label(r"why: \ a register holding a dead value is free for something else \ (chapter 11)",
                   font_size=21, color=FUNC),
         ).arrange(DOWN, buff=0.2).next_to(eqs, DOWN, buff=0.5)
-        with self.voiceover("The compiler's main tool for reasoning about a whole function is dataflow analysis. The first example is liveness. <bookmark mark='a'/> A variable is live at a point if some path from that point uses it before assigning it again. Its current value might still be needed. <bookmark mark='b'/> Two equations say this for every block. A variable is live at the end of b if it is live at the start of some successor. <bookmark mark='c'/> And it is live at the start of b if b uses it before assigning it, or it is live at the end and b does not assign it. <bookmark mark='d'/> Information flows backward here, from each use to the definitions before it. <bookmark mark='e'/> The answer matters for register allocation: a register holding a value that is no longer live is free for something else.") as vo:
+        with self.voiceover(
+            "One question comes up all the time: does anybody still need this value? <bookmark mark='a'/> If some "
+            "path ahead will read it before it's overwritten, we call it live. <bookmark mark='b'/> Two equations "
+            "say so for every block. A variable is live at the end of a block if it's live at the start of some "
+            "block that comes next. <bookmark mark='c'/> And it's live at the start if this block reads it first, "
+            "or if it's live at the end and this block doesn't overwrite it. <bookmark mark='d'/> So the news "
+            "travels backwards, from each use towards the place where the value was made. <bookmark mark='e'/> "
+            "And it matters. A register holding something nobody needs any more is free.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(defn), run_time=0.6)
             vo.wait_until('a')
@@ -134,7 +159,14 @@ class Dataflow(WatchScene):
             label(r"\texttt{IN(endif6)}: \ $\{\} \to \{i\} \to \{a, i, n, s\}$", font_size=21, color=YES),
             label("at most four strict additions to a variable set", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.3)
-        with self.voiceover("Why does this liveness iteration stop? Kildall's framework makes the reason precise. <bookmark mark='a'/> The possible sets of four live variables form a lattice with sixteen elements, ordered by inclusion. Empty is bottom; all four variables are top. <bookmark mark='b'/> Each transfer function is monotone: enlarging the incoming facts cannot shrink its result. Because we start at bottom and revisit affected equations, induction shows that our successive facts only grow. Monotone does not mean an arbitrary starting value must grow. <bookmark mark='c'/> Endif's set grows from empty, to i alone, to all four variables. <bookmark mark='d'/> There can be at most four strict additions to any set. A fair worklist therefore terminates on this finite-height lattice, and an empty worklist means every equation is satisfied.") as vo:
+        with self.voiceover(
+            "Will this always stop? Yes, and here's why. <bookmark mark='a'/> There are four variables, so a "
+            "block has sixteen possible sets, from none of them to all of them. <bookmark mark='b'/> We start "
+            "with nothing. And if more is needed after a block, never less is needed before it. So our sets can "
+            "only grow. <bookmark mark='c'/> Endif went from nothing, to i, to all four. <bookmark mark='d'/> And "
+            "a set of four can grow four times at most. So sooner or later nothing changes, and then every "
+            "equation holds. Gary Kildall turned this into a general method. Ordered sets like these are called a "
+            "lattice, and many other questions about programs fit the same mould.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(Create(edges), *[FadeIn(n) for n in nodes.values()], FadeIn(side[0]), run_time=0.6)
             vo.wait_until('a')
@@ -154,4 +186,3 @@ class Dataflow(WatchScene):
             narration="Checkpoint. What does SSA give the optimizer? And why does a dataflow iteration always stop?",
             answers_narration="One definition per name, so following a value is following a pointer. And each update only "
                               "moves up a lattice of finite height.")
-

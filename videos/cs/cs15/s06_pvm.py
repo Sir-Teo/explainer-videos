@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.runtime import pvm as PV
 from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table, load,
@@ -17,9 +21,25 @@ def _excerpt():
 class PebbleVM(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.source()
         self.cosim()
         self.dispatch()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a doll, and inside it a smaller doll, and then a smaller one still. <bookmark mark='a'/> Now "
+            "with machines. We built a computer, and on it runs a program. <bookmark mark='b'/> And what that "
+            "program does is behave like another computer, which runs programs of its own. <bookmark mark='c'/> "
+            "Every layer does all the work of the one inside it. So what does it cost to live in the middle?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.9), D.person(2.1), D.person(1.4), buff=0.4), r"a doll in a doll in a doll"),
+                B.Panel(picture("chip > code_page"), r"a machine, and a program on it"),
+                B.Panel(B.row(D.chip(2.3), B.arrow(), pix.box(r'chip', '#FFD166', 62), B.arrow(), B.pic('code_page', 1.9), buff=0.4), r"a program that plays a machine"),
+                B.Panel(picture("scales > ?"), r"what does a layer cost?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"The VM, \ on Pebble", r"Can our machine run our language?", lit=(1957,), extra=((1957, r"FORTRAN"),), part=PART, said="Chapter five. The VM, on Pebble.")
@@ -122,14 +142,13 @@ class PebbleVM(WatchScene):
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Dispatch order changes the work of our Pebble interpreter. <bookmark mark='a'/> With its chain of "
-            "tests, the same passage executes about forty-seven instructions per bytecode when frequent opcodes "
-            "come first, sixty in opcode order, and a hundred in the reversed frequency order. These are "
-            "instruction counts, not measured elapsed-time ratios. <bookmark mark='b'/> Our separate C experiment "
-            "compares a switch with computed-goto threading. Its current timings are displayed; they belong to "
-            "this tiny loop, compiler and host. <bookmark mark='c'/> A per-handler indirect branch can expose "
-            "different prediction history, but modern predictors, compiler transformations and workload structure "
-            "affect the result. Measure the generated implementation before applying an old performance rule."
+            
+            "How you ask makes a difference. <bookmark mark='a'/> Our machine looks at each instruction and asks: "
+            "is it this one? Is it that one? If the common ones come first, it takes about forty-seven steps for "
+            "each instruction. In plain order, sixty. With the rare ones first, a hundred. <bookmark mark='b'/> "
+            "In C you can skip the questions, and jump straight to the right place. There are two ways to write "
+            "that, and here we timed both. <bookmark mark='c'/> An old rule says that one of them is always "
+            "faster. On a modern processor, that depends. So measure it, and don't trust the rule."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.rule), *[FadeIn(c_) for c_ in tab.cells[0]])

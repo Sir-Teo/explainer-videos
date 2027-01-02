@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, mono, region)
 
@@ -7,8 +9,24 @@ from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, 
 class Inline(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.inline()
         self.alias()
+
+    def way_in(self):
+        with self.voiceover(
+            "Every time a customer asks the price of a stamp, the clerk rings head office. <bookmark mark='a'/> "
+            "The answer takes one second. The phone call takes a minute. <bookmark mark='b'/> So somebody writes "
+            "the price on a card and sticks it to the desk. <bookmark mark='c'/> It costs a bit of room. But what "
+            "else might you notice, once the answer is right in front of you?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("desk_phone > office_tower"), r"ring head office, every time"),
+                B.Panel(B.row(B.say_(r'1 second', '#4CD98A', 90), B.say_(r'$<$', '#FFFFFF', 110), B.say_(r'1 minute', '#FF7A7A', 110), buff=0.6), r"short answer, long call"),
+                B.Panel(picture("price_tag + clipboard"), r"stick it on the desk"),
+                B.Panel(picture("eye > bulb"), r"and then you notice more"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Inlining and aliasing", r"What can one function know about another?", lit=(1953,), extra=((1953, r"Rice's theorem"),), part=PART, said="Chapter nine. Inlining and aliasing.")
@@ -42,16 +60,15 @@ class Inline(WatchScene):
                      rf"({100 * (r[8]['list'] - r[7]['list']) / r[7]['list']:+.1f}\%); \ array Job: \ no small "
                      r"function to inline, \ no change", font_size=20, color=YES).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "So far every optimization has worked inside one function. But a call is a wall: the caller cannot "
-            "see what the callee does. <bookmark mark='a'/> In the list Job, lookup calls same for every entry "
-            "of the right length, to compare the letters. <bookmark mark='b'/> Inlining copies same's body into "
-            "lookup, in place of the call, with the arguments substituted for the parameters. <bookmark mark='c'/> "
-            "That saves the call itself: moving the arguments, saving registers, the jump and the return. And "
-            "more importantly, the body now sits inside the caller's loop, where the other passes can see it "
-            "together with everything around it. <bookmark mark='d'/> The price is code size, and a copy for every "
-            "call site. Our compiler inlines only small functions that are not recursive. Clang weighs an "
-            "estimated cost against a threshold for each call site. <bookmark mark='e'/> On the list Job, inlining "
-            "saves four percent. The array Job has no small function in its hot loop, so nothing changes."
+            "So far, every trick has worked inside one function. A call is a wall. You can't see what's behind "
+            "it. <bookmark mark='a'/> In the list version of the Job, a function called lookup calls a small one, "
+            "same, for every entry of the right length, to compare the letters. <bookmark mark='b'/> Inlining "
+            "copies the body of same into lookup, where the call used to be. <bookmark mark='c'/> That saves the "
+            "call itself: moving the arguments, saving registers, jumping there and back. Better still, the body "
+            "now sits inside the loop, where all our other tricks can reach it. <bookmark mark='d'/> The price is "
+            "longer code. So our compiler does this only for small functions that don't call themselves. Clang "
+            "weighs the cost of each call against a limit. <bookmark mark='e'/> On the list version this saves "
+            "four per cent. The array version has no small function in its busy loop, so nothing changes."
         ) as vo:
             self.play(FadeIn(head), FadeIn(caller))
             vo.wait_until("a")
@@ -84,7 +101,14 @@ class Inline(WatchScene):
                   r"\ Steensgaard 1996)", font_size=20, color=GREY_A),
             label("\\textbf{contracts}: C \\texttt{restrict}; Rust reference rules and unsafe obligations", font_size=20, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(ex, DOWN, buff=0.6).to_edge(LEFT, buff=1.0)
-        with self.voiceover("A central memory question is whether two accesses can overlap. <bookmark mark='a'/> Store one through p, then two through q, then load through p. If the addresses overlap, the second store can change the answer. Even different access widths can overlap in byte-addressed memory. <bookmark mark='b'/> Compilers combine several kinds of evidence: object identities, address calculations, points-to sets, language aliasing rules and function summaries. C's character-type access is an important exception to type-based alias assumptions: a byte store can change an integer's representation. Our conservative repaired loop pass does not use width alone as proof of independence. C restrict is a contract the program must honor; Rust's reference rules and unsafe code have their own requirements. A missed optimization is preferable to silently assuming an alias cannot exist.") as vo:
+        with self.voiceover(
+            "There's one question that stops a compiler more often than any other. Could these two names mean the "
+            "same place? <bookmark mark='a'/> Store one through p. Store two through q. Now read through p. Is it "
+            "still one? Only if p and q point to different places. If the compiler can't be sure, it has to read "
+            "again. <bookmark mark='b'/> So it gathers clues. Were the two things created separately? Was this "
+            "address ever given to anybody? In C, you can make a promise with the word restrict, and then you "
+            "have to keep it. Rust's rules for references make such promises all the time. Without good evidence, "
+            "the compiler must do it the slow way. Slow is allowed. Wrong isn't.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(ex), run_time=0.6)
             vo.wait_until('a')
@@ -93,4 +117,3 @@ class Inline(WatchScene):
             self.play(LaggedStart(*[FadeIn(k) for k in kinds], lag_ratio=0.6), run_time=6)
         self.wait(0.3)
         self.clear_scene()
-

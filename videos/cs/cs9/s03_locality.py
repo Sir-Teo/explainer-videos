@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, fmt, load,
                                   size_label)
@@ -10,9 +13,25 @@ from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Locality(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.scatter()
         self.reuse()
         self.curve()
+
+    def way_in(self):
+        with self.voiceover(
+            "Look at somebody's desk in the week before an exam. They may own two hundred books, but the same "
+            "three lie open. <bookmark mark='a'/> And when they finish a page, the page they want is nearly "
+            "always the next one. <bookmark mark='b'/> That is why a small desk is enough. <bookmark mark='c'/> "
+            "Does a program behave like that too?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.bookshelf(2.6), B.arrow(), D.book(1.7), D.book(1.7), D.book(1.7), buff=0.45), r"two hundred books, three in use"),
+                B.Panel(B.row(B.say_(r'41', '#FFD166', 130), B.arrow(), B.say_(r'42', '#4CD98A', 130), B.arrow(), B.say_(r'43', '#4CD98A', 130), buff=0.5), r"after this page, the next"),
+                B.Panel(picture("!bookshelf"), r"no need for the whole shelf"),
+                B.Panel(picture("code_page > ?"), r"do programs work like this?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Locality", r"Why does a small memory help a big program?", lit=(1968,), extra=((1968, r"Denning: \ the working set"),), part=PART, said="Chapter two. Locality.")
@@ -47,15 +66,13 @@ class Locality(WatchScene):
         xl = note(rf"time: \ {d['instructions']:,} instructions \quad (one dot for every {d['accesses'] // len(steps)} accesses)",
                   font_size=18).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "The plot samples the Job's chapter-1 data-access trace. "
-            "Horizontal position is instruction count, and vertical position is byte address. Device reads and "
-            "instruction fetches are excluded. <bookmark mark='a'/> The table scans produce repeated rising strokes "
-            "as entries are visited. <bookmark mark='b'/> The lower region holds letters, revisited during "
-            "comparisons and written when new words are copied. The legend states the sampling stride. <bookmark "
-            "mark='c'/> Spatial locality means nearby addresses are used near each other in time; temporal locality "
-            "means previously accessed data is reused. Denning's working-set model concerns pages used within a "
-            "recent reference window. Working sets can change abruptly, and locality is a workload property to "
-            "measure."
+            "These dots are a sample of the places our word-counting program touched in chapter one. Time runs to "
+            "the right, and the address in memory runs up. <bookmark mark='a'/> See the strokes climbing again "
+            "and again? Each is a walk down the table of words, entry after entry. <bookmark mark='b'/> "
+            "Underneath are the letters, read over and over as words are compared, and written when a new word "
+            "arrives. <bookmark mark='c'/> So two habits show up. The program goes to places near where it has "
+            "just been: that's called spatial locality. And it goes back to the same places: temporal locality. "
+            "Not every program is this well behaved, so you have to measure."
         ) as vo:
             self.play(FadeIn(head), Create(ax_t), Create(ax_p), FadeIn(xl))
             self.play(FadeIn(lt), LaggedStart(*[FadeIn(x) for x in dots_t], lag_ratio=0.0005), run_time=3.0)
@@ -88,13 +105,12 @@ class Locality(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.15).next_to(head, DOWN, buff=0.3)
         with self.voiceover(
-            "For a repeated line, count distinct other cache lines accessed since its previous reference. This is "
-            "reuse distance, also called LRU stack distance. First touches are classified separately. <bookmark "
-            "mark='a'/> The histogram shows the distribution on this chapter's trace, under its stated line size. "
-            "Repeated accesses to the same line have distance zero. <bookmark mark='b'/> Starting empty, a fully "
-            "associative LRU cache holding C lines hits exactly repeated references with distance less than C. This "
-            "property gives miss ratios at many capacities from one distance trace. It does not directly describe "
-            "set mapping, alternative replacement, prefetching or coherence invalidations."
+            "When the program comes back to something, how much else has it touched in between? Count the other "
+            "cache lines, each once. That number is called the reuse distance. <bookmark mark='a'/> Here is the "
+            "whole chapter. A tall bar near zero means most things are wanted again almost at once. <bookmark "
+            "mark='b'/> And there's a lovely rule. Take a cache with room for C lines, where any line can go "
+            "anywhere and the one unused longest is thrown out. A repeat hits exactly when its distance is less "
+            "than C. So this one picture tells you the hit rate of every size of that cache."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(xl))
             self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.02), FadeIn(key[0]))

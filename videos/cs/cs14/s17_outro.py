@@ -25,15 +25,12 @@ class Outro(WatchScene):
         head = label(rf"Part {PART}: \ Lambda and Types", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
-            "We built lambda terms and capture-avoiding substitution, then compared beta reduction with weak "
-            "evaluation. Church encodings supplied data, and fixed points supplied recursion, with delayed "
-            "branches needed for the strict factorial. Confluence made beta normal forms unique up to alpha "
-            "equivalence, while simple types supported progress, preservation and strong normalization in the "
-            "specified recursion-free calculus. Random runs checked implementations, not the general proofs. "
-            "Hindley Milner inferred the Job's types; shared type graphs distinguished representation blowup from "
-            "typability complexity. "
-            "Propositions-as-types connected proof search with programs, with Kripke countermodels certifying the "
-            "displayed intuitionistic non-theorems."
+            
+            "We started with nothing but functions. With one rule, they could count, hold lists and call "
+            "themselves. The order of work could decide whether you ever finish, but never what the answer is. "
+            "Then we gave things types. Programs with types never get stuck, and in the simplest system they "
+            "always stop. The machine worked out the types of the whole Job by itself. And at the end came the "
+            "surprise: a type is a statement, and a program is its proof."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
@@ -44,7 +41,7 @@ class Outro(WatchScene):
                 (deriv_tree(load("stlc")["small_deriv"], font_size=20), r"types and safety", YES),
                 (mono("('a -> 'a) -> 'a -> 'a", 22, YES), r"inference", DATA),
                 (B.row(B.pic("seal", 2.2), pix.math("=", HEAD, 130), B.pic("code_page", 1.9), buff=0.35), r"propositions as types", HEAD),
-            ], cols=3, vo=vo, marks=["We built", "Church encodings", "fixed points", "simple types", "Hindley Milner", "Propositions-as-types connected"])
+            ], cols=3, vo=vo, marks=["We started", "they could count", "call themselves", "Programs with types", "worked out the types", "a program is"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(
@@ -64,11 +61,10 @@ class Outro(WatchScene):
             (r"semantics: \ what programs mean", [58]),
         ], font_size=24)
         with self.voiceover(
-            "Where this comes back. Part 15 turns the lambda core into a real runtime, with environments, closures, "
-            "continuations, a virtual machine and a garbage collector, and runs the Job on it for ledger row six. "
-            "Part 25 proves the diagonal and recursion theorems that this part leaned on. Part 43 puts types on "
-            "the boundaries between services. Part 54 proves programs correct in Lean and Rocq. Part 55 returns to "
-            "Rust, and Part 58, in the research tier, asks what programs mean."
+            "This comes back. The next film turns these functions into something that really runs, with a memory, "
+            "and somebody to clean it up. Later we'll meet the questions no program can answer. And near the end "
+            "of the series, we prove whole programs correct, go back to Rust, and ask what a program really "
+            "means."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -88,13 +84,11 @@ class Outro(WatchScene):
         ], font_size=22)
         with self.voiceover(
             (
-            "The notes contain six worked exercises. Compare reduction orders with exact parentheses; measure a "
-            "stated Church-subtraction strategy; prove the progress cases; and infer a principal type while "
-            "respecting the environment. The build exercise starts with a precisely limited constructor-pattern "
-            "language before extending exhaustiveness checking. The starred investigation reproduces known "
-            "space-efficient gradual coercions, then asks for one explicit extension and cost claim. A research "
-            "prompt begins with definitions and a literature check; the presence of a star does not make an "
-            "already solved subproblem open."
+            
+            "Here are six problems. Pause on any of them. In one you work out the same term in two orders, and "
+            "compare. In another you find a type by hand, as the machine did. The one to build is a checker that "
+            "tells you when you forgot a case. And the starred one rebuilds a known way to make those border "
+            "checks cheap, and then asks you to take it one step further."
         )
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
@@ -103,9 +97,10 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            "Next time. The lambda core gets a runtime: <bookmark mark='a'/> closures and environments instead of substitution, "
-            "<bookmark mark='b'/> continuations that turn the stack into data, <bookmark mark='c'/> a bytecode virtual machine, <bookmark mark='d'/> and a garbage collector kept "
-            "correct by an invariant stated in three colours. Part 15, Runtimes."
+            "Next time. These functions get a machine to live in: <bookmark mark='a'/> closures and environments "
+            "instead of substitution, <bookmark mark='b'/> continuations that turn the stack into data, <bookmark "
+            "mark='c'/> a bytecode virtual machine, <bookmark mark='d'/> and a garbage collector kept correct by "
+            "a rule in three colours. Part 15, Runtimes."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.math(r"\lambda", LAM, 240), B.arrow(), D.laptop(3.0), buff=0.9), r"next: Part 15, Runtimes", HEAD),

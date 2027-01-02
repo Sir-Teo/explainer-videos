@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region)
 
@@ -51,9 +53,25 @@ def fragment(kind):
 class Thompson(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pieces()
         self.build()
         self.linear()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're looking for the way out of a maze. You could try one path at a time. <bookmark mark='a'/> Or "
+            "you could bring friends. At every fork you split up, and you all take a step at the same time. "
+            "<bookmark mark='b'/> When two of you meet in the same spot, one can sit down, since you'd both do "
+            "the same from there. <bookmark mark='c'/> So you never need more people than there are spots."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("maze"), r"one path at a time?"),
+                B.Panel(B.row(B.people(1), B.arrow(), B.people(4, cols=2), buff=0.7), r"or split up at every fork"),
+                B.Panel(B.row(B.people(2), B.arrow(), B.people(1), buff=0.7), r"two meet, one sits down"),
+                B.Panel(B.row(B.people(5, cols=5), B.say_(r'$\le$', '#FFFFFF', 130), B.say_(r'spots', '#FFD166', 100), buff=0.6), r"never more people than spots"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Thompson's construction", r"How do you run a regular expression?", lit=(1968,), extra=((1968, r"Thompson: \ regular expression search"),), part=PART, said="Chapter three. Thompson's construction.")
@@ -145,7 +163,14 @@ class Thompson(WatchScene):
                        font_size=21, colors=[[GREY_A, YES]] * len(rows), mono_cols=()).next_to(pts, DOWN, buff=0.5)
         cap = label(rf"\texttt{{(a+)+b}} as a {b['nfa_states']}-state NFA: \ ten times the input, \ about ten times "
                     r"the time", font_size=21, color=YES).next_to(t, DOWN, buff=0.35)
-        with self.voiceover("The construction gives a useful cost bound. <bookmark mark='a'/> For a Thompson NFA with m states and bounded outgoing degree, visit each active state and each state reached in epsilon closure only a bounded number of times per input character. With n characters, O m n time and O m active storage suffice. This is an upper bound; a particular input may visit fewer states. <bookmark mark='b'/> Thompson used generated IBM 7094 code in the QED editor. Later Unix text tools developed from this line of work; modern engines add their own optimizations and feature choices. <bookmark mark='c'/> The displayed host timings compare our Python simulator with the host backtracking engine on this failing pattern. Inspect their trend and units rather than treating a measured duration as a portable constant. State-work counts and elapsed time answer different questions.") as vo:
+        with self.voiceover(
+            "How much work is that? <bookmark mark='a'/> For each letter of the text, you look at each active "
+            "state once, and there can't be more active states than the machine has. So the time is at most about "
+            "m times n: the size of the pattern times the length of the text. <bookmark mark='b'/> Thompson put "
+            "this into a text editor in the 1960s. The tool called grep grew out of editors like it. <bookmark "
+            "mark='c'/> Here are our own timings, on the very pattern that took Python so long. Ten times the "
+            "input takes about ten times the time. Our program is in plain Python too, so the difference comes "
+            "from the method.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(pts[0]), run_time=0.6)
             vo.wait_until('a')

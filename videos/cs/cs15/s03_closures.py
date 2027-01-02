@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, cell_obj, code,
                                    load, mono, ptr)
@@ -8,9 +11,25 @@ from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Closures(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.scope()
         self.funarg()
         self.conversion()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're going away for a month, and you leave your neighbour a note: water the plants in the blue "
+            "pot. <bookmark mark='a'/> You've gone, and your flat is locked. <bookmark mark='b'/> The neighbour "
+            "stands in the corridor and wonders: which blue pot? <bookmark mark='c'/> When a job is done later, "
+            "by somebody else, what has to go with it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clipboard + leaf"), r"a note for the neighbour"),
+                B.Panel(picture("door > plane"), r"and you're gone"),
+                B.Panel(B.row(D.person(2.3), B.say_(r'?', '#FFFFFF', 160), buff=0.5), r"which blue pot?"),
+                B.Panel(picture("sack > clipboard + leaf"), r"pack what the job needs"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Environments and closures", r"How does a function remember where it was made?", lit=(1964,), extra=((1964, r"Landin: \ closures and the SECD machine"),), part=PART, said="Chapter two. Environments and closures.")
@@ -34,13 +53,14 @@ class Closures(WatchScene):
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "Which binding should a function see? <bookmark mark='a'/> Here x is one when f is defined, but a new "
-            "x with value ten surrounds its call. <bookmark mark='b'/> Lexical scope uses the definition-site "
-            "binding, so f of zero is one. <bookmark mark='c'/> Our contrasting dynamic interpreter uses the "
-            "caller's environment and produces ten. These are actual runs of the two small models. <bookmark "
-            "mark='d'/> Lexical scope lets us resolve a name by the program's structure. Languages may also "
-            "provide dynamic bindings for selected variables; modern Emacs Lisp supports lexical binding as well. "
-            "Historical defaults are not a rule that every language must choose only one mechanism."
+            
+            
+            "Back to the blue pot. <bookmark mark='a'/> Here x is one when f is written. Later f is called, in a "
+            "place where another x is ten. Which one does f see? <bookmark mark='b'/> With lexical scope, it's "
+            "the one where f was written. The answer is one. <bookmark mark='c'/> With dynamic scope, it's the "
+            "one where f is called. The answer is ten. We built both, and these are real runs. <bookmark "
+            "mark='d'/> Most languages choose the first. You can read a function and know what its names mean, "
+            "without asking who might call it. A few offer the second for special cases."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(prog))
@@ -84,14 +104,14 @@ class Closures(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).to_edge(DOWN, buff=0.4).to_edge(LEFT, buff=0.6)
         with self.voiceover(
             (
-            "A returned function can outlive the call that created it. <bookmark mark='a'/> make_adder returns a "
-            "function that still needs n. Keeping only a pointer into the vanished stack frame would be unsafe. "
-            "<bookmark mark='b'/> A closure packages the function's code with its captured values. Our VM puts "
-            "that environment on its heap. Escape analysis and other implementations may choose a different "
-            "representation. <bookmark mark='c'/> The two returned adders retain different values of n, so their "
-            "answers differ even though they share code. <bookmark mark='d'/> Lexical scope says which binding a "
-            "function uses; closure conversion explains how to preserve that binding when functions escape. Scope "
-            "rules and storage placement are separate choices."
+            
+            
+            "Now the awkward part. <bookmark mark='a'/> make_adder gives back a function that still needs n. But "
+            "n lived in the call that has just finished, and that place on the stack is gone. It's the locked "
+            "flat. <bookmark mark='b'/> So we pack what the function needs, and send it along: the code, and the "
+            "value of n, together in one object on the heap. That's a closure. <bookmark mark='c'/> Two adders "
+            "made from the same code carry different numbers, so they give different answers. <bookmark "
+            "mark='d'/> Scope says which n is meant. Closures say where we keep it."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(prog))

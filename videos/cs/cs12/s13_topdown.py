@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, ast_tree, code, grid_table, load,
                                    region, tree)
@@ -8,10 +10,27 @@ from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class TopDown(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.descent()
         self.table()
         self.trace()
         self.pratt()
+
+    def way_in(self):
+        with self.voiceover(
+            "The phone rings, and it's an old friend. Before they say a word, you know roughly what's coming: a "
+            "hello, then some news, then the reason for the call. <bookmark mark='a'/> You hear: listen. One "
+            "word, and you know they've skipped to the reason. <bookmark mark='b'/> You understand people by "
+            "expecting things, and checking. <bookmark mark='c'/> You can build a reader of programs in just that "
+            "way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("phone > speech"), r"hello, news, and the reason"),
+                B.Panel(B.row(B.say_(r'listen...', '#FFD166', 110), B.arrow(), B.say_(r'the reason', '#4CD98A', 90), buff=0.6), r"one word tells you"),
+                B.Panel(picture("crystal > seal"), r"expect, then check"),
+                B.Panel(picture("eye > code_page"), r"read a program like that"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Top-down parsing", r"Can the parser predict which rule comes next?", lit=(1968, 1973), extra=((1968, r"Lewis and Stearns: \ LL($k$)"),

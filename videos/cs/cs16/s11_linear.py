@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono,
                                    value_bars, words)
@@ -8,9 +11,25 @@ from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Linear(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.counting()
         self.radix()
         self.timed()
+
+    def way_in(self):
+        with self.voiceover(
+            "How does a post office sort a million letters? <bookmark mark='a'/> Read the first digit of the "
+            "code, and drop the letter into one of ten boxes. Then the next digit. <bookmark mark='b'/> No letter "
+            "is ever held up against another. <bookmark mark='c'/> We've just proved how fast sorting by "
+            "comparing can be. But who said you have to compare?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope*6"), r"a million letters"),
+                B.Panel(B.row(B.pic('envelope', 2.0), B.arrow(), pix.cells(('0', '1', '2', '3', '4', '5'), side=0.95, size=48, lit=(3,)), buff=0.5), r"read a digit, pick a box"),
+                B.Panel(B.row(B.pic('envelope', 1.9), B.crossed(B.say_(r'$<$', '#FFFFFF', 150)), B.pic('envelope', 1.9), buff=0.7), r"never one against another"),
+                B.Panel(picture("bulb"), r"who said you must compare?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Beating $n \log n$", r"What if we do more than compare?", lit=(1890,), extra=((1890, r"Hollerith: \ punched-card tabulation"),), part=PART, said="Chapter ten. Beating n log n.")
@@ -37,16 +56,16 @@ class Linear(WatchScene):
         ).arrange(DOWN, buff=0.22).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             (
-            "The comparison lower bound restricts which operations reveal information. <bookmark mark='a'/> "
-            "Integer algorithms may inspect digits and index arrays instead. <bookmark mark='b'/> Counting sort "
-            "handles keys from zero through k minus one in O of n plus k time, with O of k counters. <bookmark "
-            "mark='c'/> Least-significant-digit radix sort applies a stable distribution pass to each digit. "
-            "Order from earlier digits survives ties in later passes. <bookmark mark='d'/> For fixed "
-            "thirty-two-bit keys and eight-bit digits, four passes suffice; the bound includes the digit "
-            "counters. <bookmark mark='e'/> Punched-card equipment made digit-by-digit organization a physical "
-            "operation, long before modern computers. <bookmark mark='f'/> For growing word widths, linear time "
-            "is a different question. Historical word-RAM bounds depend on the instruction set, randomization and "
-            "the relation between word width and input size."
+            
+            "The limit we proved is about comparing. So don't compare. <bookmark mark='a'/> If the keys are whole "
+            "numbers, you can read them, and use them as addresses. <bookmark mark='b'/> Say they all lie below "
+            "k. Count how many there are of each, and write them out in order. That takes about n plus k steps. "
+            "<bookmark mark='c'/> If k is huge, go digit by digit, starting with the last one. When two are "
+            "equal, they keep the order they already had. That's the secret. <bookmark mark='d'/> A "
+            "thirty-two-bit number has four digits of eight bits, so four passes are enough, however long the "
+            "list. <bookmark mark='e'/> Machines did this with punched cards, long before there were computers. "
+            "<bookmark mark='f'/> But what if the numbers get longer as the list does? Then it's a much harder "
+            "question, and it comes back at the end."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -126,15 +145,14 @@ class Linear(WatchScene):
         ).arrange(DOWN, buff=0.14).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
             (
-            "These are checked host measurements, not a universal ranking. <bookmark mark='a'/> C qsort, C++ "
-            "std::sort and our radix sort receive the same deterministic thirty-two-bit input. Each result is "
-            "validated outside the timer against a full sorted reference. The separate counting-sort column masks "
-            "that source to sixteen bits, so it solves a smaller-domain problem. <bookmark mark='b'/> Each "
-            "displayed time is the minimum of three runs at that size. Input copies and reference checks are "
-            "excluded; counting-sort counter allocation is included. Read the observed ratios from the table, "
-            "with the compiler versions and protocol below. <bookmark mark='c'/> Key width, extra storage, cache "
-            "state and implementation all affect the result. Comparison sorts remain useful for general ordered "
-            "objects."
+            
+            
+            "Does it pay in real life? <bookmark mark='a'/> We gave the same list of random numbers to C's qsort, "
+            "to C plus plus's sort, and to our own radix sort, and checked every result. The counting sort has "
+            "its own column, because it only got short numbers, and that's an easier job. <bookmark mark='b'/> "
+            "Each time is the best of three. <bookmark mark='c'/> Another computer, or longer keys, could change "
+            "the picture. And for things you can only compare, such as names in some special order, you'll still "
+            "want a comparison sort."
         )
         ) as vo:
             self.play(FadeIn(head))

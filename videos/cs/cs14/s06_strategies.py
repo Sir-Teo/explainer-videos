@@ -3,6 +3,7 @@ from __future__ import annotations
 from explainer.industry import draw as D
 from explainer import storyboard as B
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono, region
 
@@ -10,10 +11,26 @@ from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, Y
 class Strategies(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.kinds()
         self.table()
         self.sharing()
         self.theorem()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have an essay to write, and ten books. You could read all ten first. <bookmark mark='a'/> Or you "
+            "could begin, and open a book only when you need it. <bookmark mark='b'/> Suppose the third book "
+            "never ends. The first plan is now hopeless. <bookmark mark='c'/> With the second, you might finish "
+            "by supper, if the essay never needed that book."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.0), B.say_(r'$\times\; 10$', '#FFD166', 130), B.arrow(), B.pic('quill', 2.0), buff=0.5), r"read everything first?"),
+                B.Panel(B.row(B.pic('quill', 2.2), B.arrow(), D.book(2.0), B.say_(r'?', '#FFFFFF', 150), buff=0.5), r"or only what you need?"),
+                B.Panel(B.row(D.book(2.2), B.say_(r'$\infty$', '#FF7A7A', 190), buff=0.7), r"a book without an end"),
+                B.Panel(picture("seal + clock"), r"done by supper, perhaps"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Evaluation strategies", r"Which redex first?", lit=(1960,), part=PART, said="Chapter five. Evaluation strategies.")
@@ -36,17 +53,15 @@ class Strategies(WatchScene):
         g.arrange(DOWN, buff=0.28, aligned_edge=LEFT).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             (
-            "Reduction strategies choose which work to perform. <bookmark mark='a'/> Full normal order chooses "
-            "the leftmost outermost redex, including redexes under lambdas. <bookmark mark='b'/> Full applicative "
-            "order chooses the leftmost innermost redex, again including lambda bodies. <bookmark mark='c'/> Weak "
-            "evaluation stops beneath an unapplied lambda. Call-by-name passes the argument unevaluated and can "
-            "substitute or revisit it each time it is used. Our comparison uses this pure weak model. <bookmark "
-            "mark='d'/> Call-by-value evaluates an argument to a value before beta application. Many languages "
-            "use a form of this rule; their sequencing and effects add language-specific details. <bookmark "
-            "mark='e'/> Call-by-need adds sharing: a suspended argument is evaluated when demanded and its result "
-            "is reused. This is a model for lazy implementations such as Haskell, with separate costs for "
-            "allocation, forcing and retaining thunks. Weak-head results and full beta normal forms are different "
-            "stopping criteria."
+            
+            "With so many places to work, where do you start? <bookmark mark='a'/> Normal order always takes the "
+            "outermost place, the one furthest to the left. <bookmark mark='b'/> Applicative order takes the "
+            "innermost one first. <bookmark mark='c'/> Real languages don't look inside a function until it's "
+            "called. Within that, call by name hands the argument over as it is, and works it out again each time "
+            "it's used. <bookmark mark='d'/> Call by value works out the argument first, and hands over the "
+            "answer. Most languages do that. <bookmark mark='e'/> Call by need waits, like call by name, but it "
+            "works the thing out only once, and keeps the answer. That's how Haskell does it, and the keeping "
+            "costs a little too. So each one is a different answer to the question of the ten books."
         )
         ) as vo:
             self.play(FadeIn(head))

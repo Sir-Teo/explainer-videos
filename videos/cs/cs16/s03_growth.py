@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -27,9 +28,25 @@ def _sci(n):
 class Growth(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.notation()
         self.ladder()
         self.stirling()
+
+    def way_in(self):
+        with self.voiceover(
+            "You may choose your pocket money for a month. Ten pounds every day. <bookmark mark='a'/> Or one "
+            "penny today, two tomorrow, then four, then eight, always twice as much. <bookmark mark='b'/> After a "
+            "week you have little more than a pound. <bookmark mark='c'/> On day thirty alone, you'd get more "
+            "than five million pounds. How can you see such a thing coming?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'10', '#FFD166', 130), B.say_(r'10', '#FFD166', 130), B.say_(r'10', '#FFD166', 130), buff=0.9), r"ten pounds, every day"),
+                B.Panel(pix.cells(('1', '2', '4', '8', '16'), side=1.3, size=58), r"or a penny, doubling"),
+                B.Panel(B.say_(r'1 + 2 + ... + 64 = 127', '#5AC8FA', 90), r"a week: little more than a pound"),
+                B.Panel(picture("coins_up"), r"day thirty: five million"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Orders of growth", r"What survives when constants are ignored?", lit=(1894,), extra=((1894, r"Bachmann's $O$"),), part=PART, said="Chapter two. Orders of growth.")
@@ -46,12 +63,13 @@ class Growth(WatchScene):
                           MathTex(r"c\,g", font_size=64, color=YES).move_to([7.4, g(6.9), 0]), MathTex("f", font_size=64, color=DATA).move_to([7.4, f(6.9) - 0.15, 0]))
         with self.voiceover(
             (
-            "Asymptotic notation compares eventually nonnegative cost functions. <bookmark mark='a'/> Big O means "
-            "an eventual constant-factor upper bound, with one fixed constant and one threshold. <bookmark "
-            "mark='b'/> Omega gives a lower bound; Theta gives both. Little o says the ratio tends to zero when "
-            "the denominator is positive. <bookmark mark='c'/> Thus three n squared plus a hundred n plus seven "
-            "is Theta of n squared. This suppresses constants and lower-order terms for the chosen algorithm and "
-            "model. Changing the algorithm, representation or model can change the growth itself."
+            
+            
+            "We need a way to say how fast something grows, and leave the small print out. <bookmark mark='a'/> "
+            "Big O is a ceiling: from some size on, the cost stays below this curve times some fixed number. "
+            "<bookmark mark='b'/> Omega is a floor. Theta means both, so the two grow alike. Little o means it "
+            "falls hopelessly behind. <bookmark mark='c'/> So three n squared plus a hundred n plus seven is "
+            "simply Theta of n squared. What's left is the shape of the curve."
         )
         ) as vo:
             B.storyboard(self, vo, "abc", [
@@ -104,7 +122,13 @@ class Growth(WatchScene):
         cap=label(r"$\approx$ marks display rounding; no machine overhead modeled",font_size=17,color=GREY_B)
         right=VGroup(title,tab,cap).arrange(DOWN,buff=0.22).to_edge(RIGHT,buff=0.32).shift(UP*0.2)
         note=label(r"$1000\times$ speed: $n^2$ permits about $32\times$ more items; $2^n$ about 10 more",font_size=21,color=HEAD).to_edge(DOWN,buff=0.35)
-        with self.voiceover("The axes now show base-ten logarithms of input size and step count. Powers become straight lines; the exponential bends upward. <bookmark mark='a'/> For the table, assume exactly one nanosecond per abstract step, with no extra overhead. Solve each displayed cost function against one second's budget. The entries are integer maxima, except where explicitly rounded for display. <bookmark mark='b'/> Even a year only permits fifty-four items when the cost is two to the n. <bookmark mark='c'/> A thousandfold speedup expands a quadratic input limit by about thirty-two, and an exponential limit by about ten items. Changing growth can matter much more than changing a constant.") as vo:
+        with self.voiceover(
+            "Here are the usual suspects. On these axes, both sides grow by tens, so most of them look like "
+            "straight lines. Two to the n bends upwards. <bookmark mark='a'/> Say each step takes a billionth of "
+            "a second. The table shows how much you can do in one second, and then in longer. <bookmark "
+            "mark='b'/> With two to the n, even a whole year gets you only to fifty-four. <bookmark mark='c'/> "
+            "And now buy a machine a thousand times faster. With n squared, you can handle about thirty-two times "
+            "as much. With two to the n, about ten more.") as vo:
             self.play(FadeIn(head),Create(ax),FadeIn(xt),FadeIn(yt),FadeIn(xl),FadeIn(yl))
             self.play(LaggedStart(*[Create(c) for c in curves],lag_ratio=0.08),FadeIn(tags),run_time=1.4)
             vo.wait_until("a")

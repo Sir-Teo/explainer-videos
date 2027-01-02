@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region)
 
@@ -9,9 +11,26 @@ from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.regex()
         self.parsing()
         self.derivatives()
+
+    def way_in(self):
+        with self.voiceover(
+            "For fifty years people have looked for a shorter path over a certain mountain. Nobody has found one. "
+            "<bookmark mark='a'/> Is there none? You can't walk every path there could be. <bookmark mark='b'/> "
+            "But you could show that if this short cut existed, so would another, and that one is so good that "
+            "hardly anybody believes in it. <bookmark mark='c'/> That is how we argue about the best possible "
+            "speed."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("compass"), r"is there a shorter path?"),
+                B.Panel(picture("!random_walk"), r"you can't try them all"),
+                B.Panel(B.row(B.say_(r'this', '#FFD166', 100), B.say_(r'$\Rightarrow$', '#FFFFFF', 130), B.say_(r'that?!', '#FF7A7A', 110), buff=0.6), r"one wonder implies another"),
+                B.Panel(picture("gauge_face"), r"how fast is the fastest?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ how fast can we parse?", r"Is $O(mn)$ the best possible?", lit=(1975, 2016), extra=((1975, r"Valiant: \ parsing as matrix product"),
@@ -41,7 +60,16 @@ class Frontier(WatchScene):
                   font_size=20, color=GREY_B),
             label("Bringmann--Gr\\o nlund--Larsen (2017): bounded-depth homogeneous membership types classified", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.35)
-        with self.voiceover("For ordinary regular expressions, Thompson simulation gives an O m n upper bound, with pattern size m and text length n. <bookmark mark='a'/> This grid sums active-state counts after input steps on one pattern family: a work proxy, rather than a count of every internal operation. Here doubling either dimension roughly doubles the count. <bookmark mark='b'/> Four-Russians and word-parallel algorithms improve logarithmic factors under their computational-model and preprocessing assumptions. The important question is whether a polynomial improvement is possible. <bookmark mark='c'/> Backurs and Indyk proved conditional hardness for specified pattern types and matching problems. In balanced hard instances, a truly subquadratic algorithm would refute the strong exponential time hypothesis. Easy pattern families still have much faster algorithms. <bookmark mark='d'/> SETH says that for every positive epsilon, some fixed clause width k rules out a k-SAT algorithm taking two to the one-minus-epsilon times the variable count, up to polynomial factors. It remains a conjecture. <bookmark mark='e'/> Bringmann, Gronlund and Larsen later completed a classification for bounded-depth homogeneous membership types, including an intermediate Word Break case. Distinguish that precise result from a blanket classification of all practical regex features.") as vo:
+        with self.voiceover(
+            "Can anything beat m times n? <bookmark mark='a'/> Here's our count of the work, for patterns and "
+            "texts of several sizes. Double either one, and the work about doubles. <bookmark mark='b'/> People "
+            "have found ways to shave a little off, by handling many bits at once. What nobody has found is a "
+            "method that's faster in kind. <bookmark mark='c'/> And in 2016 Arturs Backurs and Piotr Indyk "
+            "explained why. If you could match certain hard patterns much faster, you could also solve a famous "
+            "puzzle, called SAT, faster than anybody thinks possible. <bookmark mark='d'/> The belief that you "
+            "can't has a name, the strong exponential time hypothesis. It's a belief, and it hasn't been proved. "
+            "<bookmark mark='e'/> Since then, others have sorted whole families of simple patterns into the easy "
+            "and the hard.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(t), FadeIn(tl), run_time=0.6)
             vo.wait_until('a')
@@ -92,7 +120,17 @@ class Frontier(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.35)
         if pts.width > 13.2:
             pts.scale_to_fit_width(13.2)
-        with self.voiceover("For a fixed grammar, standard CYK has a cubic worst-case upper bound in input length. <bookmark mark='a'/> These are timings from our implementation. The labeled log-log plot describes this finite measurement range; its fitted slope is an observation, not a complexity proof. <bookmark mark='b'/> Valiant related general context-free recognition to Boolean matrix multiplication. For a fixed grammar, the algebraic approach gives an upper bound governed by the matrix multiplication exponent, with the usual exponent convention. <bookmark mark='c'/> Known bounds put that exponent below two point three seven two; that is a convenient loose bound, not a claim to today's exact record. Asymptotic improvement also need not make an implementation practical. <bookmark mark='d'/> Lee's converse reduction includes grammar size and a retrieval-efficient parsing model. A suitable O g times n to the three-minus-epsilon parser would yield a subcubic Boolean matrix multiplication algorithm; it is not an unrestricted equivalence of every parsing task. <bookmark mark='e'/> Abboud, Backurs and Williams give further conditional evidence, even for constant-size grammars, by reductions from clique problems. Combinatorial is a model distinction here, not a synonym for simple. <bookmark mark='f'/> These results explain tradeoffs and conditional barriers. They do not prove that every grammar needs cubic time, or rule out useful algorithms for restricted grammars.") as vo:
+        with self.voiceover(
+            "And parsing? CYK takes about n cubed steps. Can we do better? <bookmark mark='a'/> Here are our own "
+            "timings. On these axes, the slope of the line is the power. <bookmark mark='b'/> In 1975 Leslie "
+            "Valiant found a surprising link. Parsing can be turned into multiplying tables of zeros and ones. So "
+            "any faster way to multiply matrices gives a faster way to parse. <bookmark mark='c'/> The best "
+            "methods known bring the power down below two point three seven two. They're so complicated that "
+            "nobody uses them in practice. <bookmark mark='d'/> Lillian Lee showed that the link runs the other "
+            "way as well, if you count the size of the grammar. Parse much faster, and you'd have a new way to "
+            "multiply. <bookmark mark='e'/> Later work gives more evidence of the same kind, even for one small "
+            "fixed grammar. <bookmark mark='f'/> None of this stops us in daily life, because the grammars people "
+            "really use are easy ones.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(Create(ax), Create(line), FadeIn(dots), FadeIn(lab), FadeIn(al), run_time=0.6)
             vo.wait_until('a')
@@ -122,7 +160,15 @@ class Frontier(WatchScene):
                   r"(2011): \ \textit{parsing} with derivatives", font_size=19, color=GREY_A),
             label(".NET NonBacktracking: linear input time for supported fixed patterns; excludes backreferences and lookarounds", font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).to_edge(DOWN, buff=0.3)
-        with self.voiceover("A derivative asks what can follow a character already read. <bookmark mark='a'/> Brzozowski defined this operation in 1964. For the expression any string of a's and b's followed by a b b, deriving by a leaves two possibilities: that a belonged to the arbitrary prefix, or it began the final a b b. The displayed union captures both. <bookmark mark='b'/> A regular language has finitely many distinct left quotients. These residual languages form its minimal DFA. Raw expression syntax can produce redundant forms, so a derivative implementation needs normalization or equivalence reasoning. Our examples agree with independently minimized machines. <bookmark mark='c'/> Derivative-based lexers and parsers renewed the idea's practical use. Microsoft's nonbacktracking engine uses this family of methods and guarantees linear processing in input length for a supported fixed pattern. It excludes features such as backreferences and lookarounds; the pattern and initialization costs still matter.") as vo:
+        with self.voiceover(
+            "Last, an old idea that came back. <bookmark mark='a'/> Read one letter, and ask: what am I still "
+            "looking for? Brzozowski called that the derivative, in 1964. Say we want any a's and b's, ending in "
+            "a b b. We read an a. Either it was just filler, and we still want the whole thing, or it was the "
+            "start of the ending, and we only need b b. <bookmark mark='b'/> Keep asking, and sooner or later you "
+            "get only questions you've seen before. Each different question is one state, and together they make "
+            "the smallest machine. <bookmark mark='c'/> The idea slept for decades. Now it drives the safe regex "
+            "engine in Microsoft's .NET, whose time grows in step with the text. Like RE2, it does without "
+            "back-references.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(defn[0]), FadeIn(defn[1]), run_time=0.6)
             vo.wait_until('a')

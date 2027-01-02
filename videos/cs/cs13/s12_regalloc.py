@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PALETTE, PART, YES, bar_chart, code, graph,
                                    grid_table, load, mono)
@@ -20,11 +21,27 @@ def demo_graph(colors=None, radius=2.55, at=LEFT * 3.0):
 class RegAlloc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.interference()
         self.colouring()
         self.chaitin()
         self.chordal()
         self.sweep()
+
+    def way_in(self):
+        with self.voiceover(
+            "A small office has three desks and nine people. <bookmark mark='a'/> But they don't all come in at "
+            "once. Two people can share a desk, as long as their hours never overlap. <bookmark mark='b'/> So you "
+            "draw a line between any two who are ever in together. <bookmark mark='c'/> Now hand out the desks, "
+            "so that no line joins two people at the same one. Can it be done?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.cells(('', '', ''), side=1.2, lit=(0, 1, 2)), B.say_(r'$<$', '#FFFFFF', 110), B.people(9, cols=3), buff=0.4), r"three desks, nine people"),
+                B.Panel(B.row(B.people(1, color='#5AC8FA'), B.pic('clock', 1.8), B.people(1, color='#4CD98A'), buff=0.6), r"different hours, same desk"),
+                B.Panel(pix.ring(6, chords=[(0, 2), (1, 4)]), r"a line: in at the same time"),
+                B.Panel(B.row(pix.cells(('A', 'B', 'C'), side=1.5, size=66), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"who sits where?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Register allocation", r"Thirteen registers: \ which value goes where?", lit=(1981,), extra=((1981, r"Chaitin: \ allocation by colouring"),), part=PART, said="Chapter eleven. Register allocation.")
@@ -104,7 +121,18 @@ class RegAlloc(WatchScene):
         self.clear_scene()
 
     def chaitin(self):
-        with self.voiceover("Gregory Chaitin and his colleagues at IBM built the first allocator of this kind in 1981. <bookmark mark='a'/> Simplify: suppose a node has fewer neighbours than there are registers. However its neighbours are coloured, one colour is left for it. So remove it, push it on a stack, and repeat on the smaller graph. Kempe used the same trick in 1879, in a flawed proof of the four colour theorem. <bookmark mark='b'/> If every remaining node has too many neighbours, pick one to spill: it lives in memory, stored after each definition and loaded before each use. Choose the cheapest, a value used rarely, with many neighbours, outside any loop. <bookmark mark='c'/> Select: pop the nodes back off the stack and give each a colour its neighbours do not have. <bookmark mark='d'/> Two refinements matter a great deal. Coalescing merges the two ends of a copy into one node, so the copy disappears; this is how the copies left by phis vanish. Briggs and George gave tests for when merging is safe. <bookmark mark='e'/> And rematerialization: a value that is a constant or an address need not be stored at all, only recomputed where it is needed.") as vo:
+        with self.voiceover(
+            "The first allocator of this kind was built at IBM in 1981, by Gregory Chaitin and his colleagues. "
+            "<bookmark mark='a'/> Start with the easy ones. If a value has fewer neighbours than there are "
+            "registers, there will always be a colour left for it. So set it aside, on a pile, and look at the "
+            "smaller graph. Kempe used that trick in 1879, in a proof of the four colour theorem that turned out "
+            "to be wrong. <bookmark mark='b'/> If everybody left has too many neighbours, somebody must spill: "
+            "live in memory, and be fetched when it's wanted. Pick one that's rarely used and always in the way. "
+            "<bookmark mark='c'/> Then take them off the pile, one by one, and give each a colour its neighbours "
+            "don't have. <bookmark mark='d'/> Two refinements help a great deal. If one value is only a copy of "
+            "another, try to give both the same register, and the copy disappears. Briggs and George worked out "
+            "when that's safe. <bookmark mark='e'/> And if a value is just a constant, don't store it at all. "
+            "Make it again when you need it.") as vo:
             B.storyboard(self, vo, ["a", "Kempe used", "b", "c", "Two refinements", "e"], [
                 B.Panel(pix.ring(5, chords=[(0, 2), (1, 3)]), r"a map to colour"),
                 B.Panel(B.then(B.pair(pix.graph({"a": (0, 0), "b": (2, 0.9), "c": (2, -0.9)}, ["ab", "ac"], lit=("a",))), B.pair(pix.over(*[pix.box(" ", "#5BA8FF", 20, 2.2, 0.55) for _ in range(4)], buff=0.12))), r"few neighbours: set it aside"),
@@ -137,7 +165,16 @@ class RegAlloc(WatchScene):
                          mono_cols=(0,)).next_to(defs, DOWN, buff=0.45).set_x(0)
         cap = label(r"every function of the list Job, \ checked by our compiler", font_size=19,
                     color=GREY_B).next_to(tab, DOWN, buff=0.15)
-        with self.voiceover("Strict SSA reveals a useful special case. <bookmark mark='a'/> A graph is chordal when every cycle of at least four vertices has a chord between nonconsecutive vertices. <bookmark mark='b'/> The SSA allocation results of Hack and colleagues, and related independent work, show chordality for the interference model with each definition dominating its uses and phi operands treated on incoming edges. <bookmark mark='c'/> A value's live region can then be represented as a subtree of the suitably detailed dominator tree. Intersecting such subtrees produces a chordal graph. <bookmark mark='d'/> A perfect elimination order followed by greedy coloring in reverse uses exactly the clique number. Suitable algorithms run in the explicit graph's vertices plus edges. This assumes interchangeable registers and excludes extra physical-register constraints, spilling and coalescing costs. <bookmark mark='e'/> The recorded tables compare our SSA graphs with the graphs after phi copies are inserted. Leaving SSA can destroy chordality, even though the program still computes the same result.") as vo:
+        with self.voiceover(
+            "Colouring is hard in general. But on programs in SSA form, it turns out to be easy. <bookmark "
+            "mark='a'/> Call a graph chordal if every ring of four or more has a short cut across it. <bookmark "
+            "mark='b'/> Sebastian Hack and his colleagues, and others at about the same time, proved that the "
+            "graphs of SSA programs are always like that. <bookmark mark='c'/> The reason is that each value is "
+            "alive on one connected piece of the dominator tree. And pieces of a tree can only overlap in this "
+            "tidy way. <bookmark mark='d'/> On such a graph you can colour greedily, in the right order, and you "
+            "never use more colours than you must. It takes very little time. This leaves out some real troubles: "
+            "registers with special jobs, and what to do when there are too few. <bookmark mark='e'/> The table "
+            "checks it on every function of the Job. Once the phis become copies, the nice property can be lost.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(defs[0]), run_time=0.6)
             vo.wait_until('a')
@@ -175,7 +212,15 @@ class RegAlloc(WatchScene):
         if side.width > 6.0:
             side.scale_to_fit_width(6.0)
         side.to_edge(RIGHT, buff=0.35).shift(UP * 0.2)
-        with self.voiceover("The register sweep recompiles the same list Job with different register budgets. <bookmark mark='a'/> Read executed instructions and spill counts separately. Fewer registers can leave more copies, require more saves around calls, or force loads and stores. The plotted totals belong to this first-chapter input. <bookmark mark='b'/> The heuristic's choices are not monotone: a spill can disappear when a smaller budget changes ordering and coalescing decisions. That observation is about this allocator, not an optimality theorem. <bookmark mark='c'/> Linear scan, associated with Poletto and Sarkar's 1999 work, trades different analysis and allocation costs by processing live intervals. It is widely used in just-in-time settings, with many refinements. Relative compile time and generated-code quality depend on the algorithms and workload; one is not uniformly faster or worse than every graph-coloring allocator.") as vo:
+        with self.voiceover(
+            "What if the machine had fewer registers? <bookmark mark='a'/> We compiled the list version again and "
+            "again, with less and less room. The count of instructions goes up. There are more copies, more "
+            "values to save around calls, and in the end values that have to live in memory. <bookmark mark='b'/> "
+            "It isn't perfectly smooth. One value spills with thirteen registers, and not with six. Our method "
+            "makes good guesses, and sometimes a guess turns out badly. <bookmark mark='c'/> There's another way, "
+            "called linear scan, from 1999. It treats each value as a stretch of time, and goes through the "
+            "program once. Compilers that work while your program is already running often like it, because it's "
+            "quick. How good the code is depends on the details.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(ch), FadeIn(yl), FadeIn(sp), FadeIn(side[:2]), run_time=0.6)
             vo.wait_until('a')

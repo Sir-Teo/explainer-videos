@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, bar_chart, fmt,
                                   load, mono)
@@ -14,24 +15,38 @@ from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Prefetch(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.measured()
         self.software()
+
+    def way_in(self):
+        with self.voiceover(
+            "Watch a good nurse in an operating theatre. The surgeon puts out a hand, and the right instrument is "
+            "already there. <bookmark mark='a'/> Nobody asked. The nurse has seen what usually comes next. "
+            "<bookmark mark='b'/> Guess right, and the surgeon never waits. <bookmark mark='c'/> Guess wrong, and "
+            "the tray fills up with clutter. Could memory hand over data before it's asked for?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hospital > hand"), r"already there"),
+                B.Panel(picture("brain > crystal"), r"what usually comes next?"),
+                B.Panel(picture("!hourglass"), r"guess right: no waiting"),
+                B.Panel(picture("pile"), r"guess wrong: clutter"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Prefetching", r"Can the cache fetch a line before it is asked?", lit=(1995,), extra=((1995, r"stride prefetchers"),), part=PART, said="Chapter twelve. Prefetching.")
 
     def idea(self):
         with self.voiceover(
-            "Prefetching tries to request useful data before a demand needs it. It can help when there is enough "
-            "prediction lead time and transfer capacity. <bookmark mark='a'/> A next-line rule considers the "
-            "following line; our simulator triggers it on every demand access, not only a miss. <bookmark mark='b'/> "
-            "Its stride rule tracks line differences within each four-kibibyte page and immediately inserts "
-            "predicted lines. That simplified model charges neither prefetch latency nor bandwidth. <bookmark "
-            "mark='c'/> Software can also issue hints for addresses it can compute early. <bookmark mark='d'/> Real "
-            "designs must manage accuracy, coverage, timeliness, pollution and metadata cost. The 2026 Streamline "
-            "study, for example, organizes temporal-prefetch correlations as streams to use metadata storage more "
-            "effectively. Our stride experiment does not reproduce that design or its evaluation."
+            "The idea is to fetch data before anyone asks. Guess early enough, and the wait disappears. <bookmark "
+            "mark='a'/> The simplest guess is the neighbour: after this line, get the next one. <bookmark "
+            "mark='b'/> A better one watches for a pattern. If you've been stepping by three lines, it fetches "
+            "three further on. In our simulator those guesses arrive at once and for free, which is kinder than "
+            "real life. <bookmark mark='c'/> A program that knows where it's going can also drop a hint. "
+            "<bookmark mark='d'/> And a wrong guess does harm. It wastes a trip, and it can push out something "
+            "you needed. So designers of real prefetchers worry about being right, and being on time."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.cells(("", "", "", "", ""), color=GREY_B, lit=(1,), side=1.0), pix.math("?", HEAD, 150), buff=0.6), r"guess the next address, fetch it early", HEAD),
@@ -55,14 +70,12 @@ class Prefetch(WatchScene):
         cold = label(rf"the first, \ cold pass: \ {r['hierarchy']['cold_pass']:.2f} \ with prefetching, \ "
                      rf"{r['no prefetch']['cold_pass']:.2f} \ without", font_size=22, color=GREY_A).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Replay a synthetic scan on the functional core, with a table larger than its assigned L2 but still "
-            "within the assigned third-level capacity. <bookmark mark='a'/> The ideal-memory bar is the core's default load model. "
-            "<bookmark mark='b'/> The next bar adds immediate, uncharged stride-prefetch fills. A similar result "
-            "therefore shows what these assumptions can hide, not what a finite hardware prefetch engine will always "
-            "hide. <bookmark mark='c'/> The third bar disables that prefetch rule. The warm estimate subtracts a "
-            "one-pass execution from a three-pass execution and divides by two passes. The cold-pass labels include "
-            "initialization and startup effects; not every miss necessarily reaches DRAM. Queuing, bandwidth and "
-            "prefetch traffic remain outside this model."
+            "Does it help our kind of program? Here is a scan over a table too big for the middle cache. "
+            "<bookmark mark='a'/> The first bar pretends memory is perfect. <bookmark mark='b'/> The second uses "
+            "real-sized caches, with the stride guesses switched on. It's almost the same. But remember that in "
+            "our simulator guesses are free and instant, so this is the best case. <bookmark mark='c'/> The third "
+            "switches the guesses off, and now you see the waiting. The labels compare a scan that starts from "
+            "nothing with one that finds the table already in the cache."
         ) as vo:
             self.play(FadeIn(head), FadeIn(yl), FadeIn(ch[0]))
             for mk, k in zip("abc", range(3)):
@@ -93,15 +106,12 @@ class Prefetch(WatchScene):
                   font_size=24, color=HEAD),
         ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "This host benchmark sums randomly indexed elements of a two-hundred-fifty-six-mebibyte array. The index "
-            "array is available in advance, so the guarded hint can request sixteen iterations ahead without reading "
-            "past its end. <bookmark mark='a'/> The displayed values are the best of three trials for each variant. "
-            "Whether the hinted version is faster or slower depends on the actual run; the narration does not assume "
-            "an old result. <bookmark mark='b'/> Independent accesses may already overlap, but these timings do not "
-            "count outstanding misses or isolate the cause of a difference. Instruction overhead, pollution, cache "
-            "state and hint timing can matter. <bookmark mark='c'/> A single dependent pointer chain usually cannot "
-            "know a distant future address. Useful software lookahead needs available address information, "
-            "independent work or a different algorithm; test it under representative conditions."
+            "We tried a hint ourselves. The program adds up numbers scattered at random over a big array, and it "
+            "has the list of where to go, so it can ask for a number sixteen steps ahead. <bookmark mark='a'/> "
+            "Here are the times, the best of three runs each. <bookmark mark='b'/> A hint can only save what's "
+            "left to save: the processor may already overlap these reads by itself, and each hint costs an "
+            "instruction. <bookmark mark='c'/> And if each address is only found inside the last item, there's "
+            "nothing to hint at. You can't ask for a place you don't know yet. So try it, and time it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code))
             for mk, r in zip("abc", res):

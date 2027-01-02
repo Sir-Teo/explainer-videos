@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.lam import parse
 from videos.cs.cs14.common import APP, CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, lam_tree, load, mono
@@ -8,9 +11,25 @@ from videos.cs.cs14.common import APP, CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PA
 class Terms(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.grammar()
         self.free()
         self.capture()
+
+    def way_in(self):
+        with self.voiceover(
+            "A class writes a story with a gap in it. Somebody went to the cinema with Sam. <bookmark mark='a'/> "
+            "You put your own name in the gap, and everybody laughs. It works for anyone. <bookmark mark='b'/> "
+            "Then it's Sam's turn. Sam went to the cinema with Sam. <bookmark mark='c'/> Now it means something "
+            "else, unless you rename the other Sam first. Filling a gap is simple, until two names collide."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.cells(('?',), side=1.5, size=72, lit=(0,)), B.say_(r'+', '#FFFFFF', 110), B.say_(r'Sam', '#5AC8FA', 120), buff=0.6), r"a story with a gap"),
+                B.Panel(B.row(B.say_(r'you', '#FFD166', 120), B.say_(r'+', '#FFFFFF', 110), B.say_(r'Sam', '#5AC8FA', 120), buff=0.6), r"it works for anyone"),
+                B.Panel(B.row(B.say_(r'Sam', '#FF7A7A', 120), B.say_(r'+', '#FFFFFF', 110), B.say_(r'Sam', '#FF7A7A', 120), B.say_(r'?', '#FFFFFF', 130), buff=0.6), r"except for Sam"),
+                B.Panel(B.row(B.say_(r'Sam', '#FFD166', 110), B.say_(r'+', '#FFFFFF', 110), B.say_(r'Sam two', '#5AC8FA', 110), buff=0.6), r"rename the other one first"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Terms, variables and substitution", r"What is a function, written down?", lit=(1936,), part=PART, said="Chapter one. Terms, variables and substitution.")
@@ -37,14 +56,14 @@ class Terms(WatchScene):
                      font_size=20, color=GREY_A).to_edge(DOWN, buff=0.4).to_edge(LEFT, buff=0.6)
         with self.voiceover(
             (
-            "The untyped lambda calculus has three term constructors. <bookmark mark='a'/> A variable; an "
-            "abstraction, lambda x dot t, binding x in its body; and an application, one term applied to another. "
-            "<bookmark mark='b'/> Read the example's parentheses carefully. The left function is lambda x, x x. "
-            "Its single argument is the whole application of lambda y, y to z. The syntax tree makes that "
-            "grouping explicit, with at signs for applications. <bookmark mark='c'/> Application normally "
-            "associates to the left: f a b means the result of f a applied to b. A lambda body extends rightward "
-            "until a closing delimiter. Parentheses override those conventions. The tree, rather than an "
-            "ambiguous spoken string, determines what substitution will copy."
+            
+            "The whole language has three things in it. <bookmark mark='a'/> A name, called a variable. A "
+            "function, written with a Greek lambda: lambda x, and then what to do with x. And an application: one "
+            "thing handed to another. <bookmark mark='b'/> Look at this example. The function is lambda x, x x. "
+            "What it's handed is everything in the second pair of brackets, not just the first bit. The tree on "
+            "the right makes that plain, with an at sign for every handing over. <bookmark mark='c'/> When you "
+            "see f a b, give a to f first, and then give b to the result. And a lambda reaches as far to the "
+            "right as it can. When in doubt, trust the tree."
         )
         ) as vo:
             self.play(FadeIn(head), Write(g))
@@ -120,7 +139,15 @@ class Terms(WatchScene):
                     r"\mathrm{FV}(s)", font_size=30),
             label(r"otherwise rename $y$ to something fresh first", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
-        with self.voiceover("Computation in the lambda calculus is substitution: to apply a function, replace its parameter by the argument. That is subtler than it looks. <bookmark mark='a'/> Take lambda x, lambda y, x: a function that takes two arguments and returns the first. Apply it to a free variable y. <bookmark mark='b'/> Replacing x by y naively gives lambda y, y: the identity function. The free y has been captured by the inner lambda, and the meaning has changed. <bookmark mark='c'/> The correct answer renames the bound y first, to y prime, and gives lambda y prime, y: still a function that ignores its argument and returns y. <bookmark mark='d'/> Capture-avoiding substitution is defined by these rules, and the last one carries the condition. Getting this right is the first bug every implementer of a programming language meets, and the reason closures exist, as Part 15 will show.") as vo:
+        with self.voiceover(
+            "To run a function, put the argument wherever the parameter stands. It's trickier than it sounds. "
+            "<bookmark mark='a'/> Take a function that gets two things and returns the first. Hand it y, where y "
+            "is some name from outside. <bookmark mark='b'/> Do it without thinking and you get lambda y, y. That "
+            "just gives back whatever comes next. Our y has been mixed up with the y inside, as Sam was with Sam. "
+            "It's been captured, and the meaning has changed. <bookmark mark='c'/> So rename the inner one first. "
+            "Now it's lambda y prime, y, which still ignores what comes next, as it should. <bookmark mark='d'/> "
+            "These are the exact rules, and the last one carries the warning. Nearly everybody who writes a "
+            "programming language gets this wrong the first time.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(q), FadeIn(ql), run_time=0.6)
             vo.wait_until('a')

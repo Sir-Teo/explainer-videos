@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, bar_chart, box, fmt,
                                   load)
@@ -17,9 +18,25 @@ class Frontier(WatchScene):
 
     def construct(self):
         self.card()
+        self.way_in()
         self.insertion()
         self.learned()
         self.now()
+
+    def way_in(self):
+        with self.voiceover(
+            "On the way home from a holiday, everyone knows exactly what they should have packed. <bookmark "
+            "mark='a'/> By then it's too late for this trip. <bookmark mark='b'/> But it isn't useless. Remember "
+            "it, and you'll pack better next time. <bookmark mark='c'/> A cache also finds out, too late, what it "
+            "should have kept. Could it learn from that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("plane > light_bulb"), r"now you know what to pack"),
+                B.Panel(picture("!handbag"), r"too late for this trip"),
+                B.Panel(picture("clipboard > handbag"), r"better next time"),
+                B.Panel(B.row(D.chip(2.4), B.arrow(), B.pic('brain', 2.4), buff=0.7), r"can a cache learn from hindsight?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ learning to replace", r"How close can a cache come to the crystal ball?", lit=(2007, 2016, 2019), extra=((2007, r"adaptive insertion"), (2016, r"Hawkeye"),
@@ -80,15 +97,13 @@ class Frontier(WatchScene):
                          for a, b in zip(flow, flow[1:])])
         scope = note(r"different mechanisms; \ no complete hardware evaluation reproduced here", font_size=19).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Learning-based replacement policies make different predictions. <bookmark mark='a'/> Hawkeye uses "
-            "OPTgen to reconstruct cache-friendly behavior from sampled historical accesses, then trains a "
-            "program-counter predictor. Historical feedback is not knowledge of the future. <bookmark mark='b'/> "
-            "Glider analyzes an offline attention-based LSTM and uses the insights to design a much cheaper online "
-            "predictor with an unordered history of load-instruction identities. It does not simply copy a few "
-            "hundred trained LSTM weights into hardware. <bookmark mark='c'/> Mockingjay's 2022 study instead "
-            "predicts reuse-distance classes and orders candidates by predicted reuse time. Its empirical gains "
-            "depend on the evaluated platform, workloads and prefetch conditions. These primary studies motivate "
-            "mechanisms; our chapter's small BIP experiment reproduces none of their complete hardware evaluations."
+            "Three designs learn from hindsight. <bookmark mark='a'/> Hawkeye looks back at some past accesses "
+            "and works out what the perfect rule would have kept. Then it learns which instructions bring in "
+            "lines worth keeping. <bookmark mark='b'/> Glider, three years later, first trained a large neural "
+            "network away from the chip, saw what mattered to it, and built something far cheaper that looks at "
+            "the same clues. <bookmark mark='c'/> Mockingjay, in 2022, predicts when each line will be wanted "
+            "again, and throws out the one that seems furthest away. They did well in their own tests, which we "
+            "haven't repeated here."
         ) as vo:
             self.play(FadeIn(head))
             for mk, it in zip("abc", items):
@@ -103,16 +118,13 @@ class Frontier(WatchScene):
 
     def now(self):
         with self.voiceover(
-            "Define the model before asking how close an online policy can get to MIN. <bookmark mark='a'/> Paging "
-            "has established competitive bounds under explicit cache-size and adversary assumptions. Predicting "
-            "which learned policy wins on a particular changing workload remains an empirical and theoretical "
-            "question. <bookmark mark='b'/> Communication bounds exist for many computation graphs; tightness "
-            "depends on graph structure, allowed algorithms, sparsity and recomputation rules. It is too broad to "
-            "say that bounds beyond matrix multiplication are simply unknown. <bookmark mark='c'/> CXL-attached and "
-            "pooled memory introduce topology, protocol, locality and scheduling tradeoffs, with no single universal "
-            "extra latency. <bookmark mark='d'/> Processing near or inside memory changes where operations and data "
-            "move, but adds its own precision, capacity, programming and transfer constraints. The research exercise "
-            "asks for a reproducible, model-matched policy comparison."
+            "Some things are still open. <bookmark mark='a'/> How close can a cache that must guess get to one "
+            "that sees the future? For simple rules there are proofs. For the learned ones, we mostly find out by "
+            "trying. <bookmark mark='b'/> The pebble game has good answers for some calculations, and for others "
+            "the best possible is still unknown. <bookmark mark='c'/> Machines in a data centre can now share "
+            "memory over a link called CXL. How slow that is depends on how they're wired. <bookmark mark='d'/> "
+            "And perhaps we've been moving the wrong thing. Some chips do their sums inside the memory, so the "
+            "data hardly has to travel. They bring limits of their own."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open questions", HEAD),

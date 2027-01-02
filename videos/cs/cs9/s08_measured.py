@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, LEVEL_COLOR, NO, PART, YES, fmt,
                                   load, mono, plot_range, size_label, staircase_axes)
@@ -12,10 +15,26 @@ CHASE_C = ["for (i = 0; i < steps; i++)", "    p = *p;      /* the next address 
 class Measured(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.method()
         self.stairs()
         self.huge()
         self.bandwidth()
+
+    def way_in(self):
+        with self.voiceover(
+            "Stand facing a cliff, and clap. <bookmark mark='a'/> A moment later the echo comes back. Time it, "
+            "and you know how far away the cliff is, without taking a step. <bookmark mark='b'/> A chip's makers "
+            "don't always tell you everything about its memory, and you can't look inside. <bookmark mark='c'/> "
+            "But you can ask it for something, and time the answer."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hand > wave"), r"clap, and listen"),
+                B.Panel(picture("wave > clock"), r"time the echo"),
+                B.Panel(B.row(B.pic('eye_crossed', 2.4), D.chip(2.4), buff=0.9), r"you can't see inside"),
+                B.Panel(B.row(D.chip(2.2), B.arrow(), B.pic('clock', 2.3), buff=0.7), r"but you can time the answer"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"This machine's staircase", r"How far away is each level, \ really?", lit=(2007,), extra=((2007, r"Drepper: \ What every programmer should know"),), part=PART, said="Chapter seven. This machine's staircase.")
@@ -38,14 +57,12 @@ class Measured(WatchScene):
         rule = label("serial dependent loads: \\ effective access time includes system effects", font_size=26,
                      color=HEAD).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "Measure a dependent random walk through a chosen working-set size. <bookmark mark='a'/> Place one "
-            "pointer in each sixty-four-byte line and link the lines into a randomly permuted cycle. Each next "
-            "address comes from the previous load. The benchmark warms the cycle, repeats twenty million steps and "
-            "reports the best of three timed trials. <bookmark mark='b'/> This serial dependency suppresses overlap "
-            "between the measured loads, and the irregular order reduces ordinary stride-prefetch opportunities. It "
-            "does not defeat every possible temporal prefetcher. Loop overhead, address translation, cache "
-            "placement, virtualized scheduling and interference can still affect the result. The time per step is an "
-            "effective dependent-access measurement, not an isolated component delay."
+            "Here's the trick for timing memory: a treasure hunt. <bookmark mark='a'/> In each sixty-four-byte "
+            "line we put one thing, the address of the next line to visit, in a random order, until they all form "
+            "a ring. Then we walk round it twenty million steps, and keep the best of three runs. <bookmark "
+            "mark='b'/> The processor can't start the next step before this one has answered, so it can't hide "
+            "the wait by overlapping. And the random order makes the next address hard to guess. What we get is "
+            "the time per step that a program really feels, with everything else on the machine mixed in."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(code), FadeIn(ring))
@@ -91,15 +108,13 @@ class Measured(WatchScene):
         vm = label("reported totals and timing transitions do not prove private available capacity", font_size=22,
                    color=GREY_A).to_edge(DOWN, buff=0.2)
         with self.voiceover(
-            "Read the host identity and the measured points together. The current data come from the processor named "
-            "above the plot. <bookmark mark='a'/> Small working sets "
-            "have the lowest measured delay. <bookmark mark='b'/> Increasing the footprint exposes further plateaus "
-            "and transitions. <bookmark mark='c'/> A selected point is a sample at that footprint, not proof of one "
-            "exact cache-level boundary. <bookmark mark='d'/> The largest walks can combine last-level misses, "
-            "translation effects, system placement and interference. Timing alone does not identify their individual "
-            "contributions. <bookmark mark='e'/> The lscpu strings describe reported cache totals and instances, not "
-            "guaranteed private capacity available to this process. Use controlled experiments and performance "
-            "events to investigate a transition's cause."
+            "Here is the result, on the computer named above the plot. <bookmark mark='a'/> A small ring fits in "
+            "the nearest cache, and each step is quick. <bookmark mark='b'/> Make it bigger, and the time climbs "
+            "to a new landing. <bookmark mark='c'/> Bigger again, and it climbs again. A dot is one measurement, "
+            "so don't read the exact edge of a cache from it. <bookmark mark='d'/> The largest rings go all the "
+            "way to main memory, and other delays pile on top, such as looking up where each page lives. "
+            "<bookmark mark='e'/> The sizes printed above are what the machine reports. We may be sharing those "
+            "caches with others, so they needn't match the steps."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sub), Create(ax), FadeIn(ticks), FadeIn(yl))
             self.play(Create(line), LaggedStart(*[FadeIn(d) for d in dots], lag_ratio=0.05), run_time=2.5)
@@ -137,14 +152,12 @@ class Measured(WatchScene):
                   font_size=24, color=HEAD),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "Address translation can affect a large dependent walk, so compare two allocation treatments. The first "
-            "uses the default allocation; the second requests transparent huge pages with madvise. <bookmark "
-            "mark='a'/> A translation-cache miss can require a page-table walk, but its entries may hit other "
-            "caches; not every access necessarily walks all the way to memory. <bookmark mark='b'/> A two-mebibyte "
-            "page covers five hundred twelve times the address range of a four-kibibyte page. That can increase "
-            "translation reach. Our benchmark records timings and the kernel's advice mode, but does not verify "
-            "actual backing-page sizes. The displayed difference therefore compares default and advised allocations, "
-            "not proven small-page and huge-page populations or an isolated translation cost."
+            "Part of that last climb isn't memory at all. Every address a program uses has to be translated into "
+            "a real one, and the chip remembers only its recent translations. <bookmark mark='a'/> When it has "
+            "forgotten, it must look the page up in a table, and those look-ups take time too. <bookmark "
+            "mark='b'/> So ask the system for huge pages, two mebibytes each instead of four kibibytes, and one "
+            "translation covers five hundred and twelve times as much. Here are both runs. We asked for huge "
+            "pages, but didn't check that we got them everywhere, so read the gap as the value of asking."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(ticks), FadeIn(yl), FadeIn(facts[0]))
             self.play(Create(small), FadeIn(ls), run_time=1.5)
@@ -177,14 +190,12 @@ class Measured(WatchScene):
         punch = label("logical read throughput; \\ separate pointer-chase timing does not count in-flight requests",
                       font_size=24, color=HEAD).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "Sequential throughput measures a different workload from the dependent random walk. This C loop sums a "
-            "repeatedly reused array, with several independent accumulators, and reports the best of five trials. "
-            "<bookmark mark='a'/> The bars show bytes read per second at each array footprint on this host. "
-            " <bookmark mark='b'/> Multiplying a compatible throughput by a compatible "
-            "latency estimates required average concurrency by Little's law. These separate workloads do not "
-            "directly count outstanding hardware requests or prove that a particular prefetcher caused the "
-            "throughput. Latency, available parallelism and sustainable bandwidth all constrain performance; measure "
-            "the workload you intend to optimize."
+            "Now read in order instead of hopping about. This loop adds up an array again and again, and we keep "
+            "the best of five runs. <bookmark mark='a'/> The bars show how many bytes arrive each second, for "
+            "each size of array. <bookmark mark='b'/> There's a neat rule here, called Little's law. Multiply how "
+            "long one request takes by how many bytes arrive per second, and you get how many bytes must be on "
+            "their way at once. So memory isn't only slow to answer. It can also answer many questions at the "
+            "same time."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(ticks), FadeIn(yl))
             self.play(LaggedStart(*[GrowFromEdge(x, DOWN) for x in bars], lag_ratio=0.1), FadeIn(vals))

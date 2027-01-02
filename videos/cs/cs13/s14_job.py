@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bar_chart, code, grid_table,
                                    load, mono)
@@ -8,9 +11,25 @@ from videos.cs.cs13.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART,
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.passes()
         self.core()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two friends set off for the same train. One takes a short cut and saves three hundred steps. The "
+            "other goes the long way. <bookmark mark='a'/> The train leaves with both of them. <bookmark "
+            "mark='b'/> The short cut was real. It just didn't get anybody there sooner, because they both waited "
+            "for the same thing. <bookmark mark='c'/> We've saved a lot of instructions. Have we saved any time?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.pic('two_paths', 2.9), r"300 steps fewer"),
+                B.Panel(B.row(B.people(2), D.locomotive(2.6), buff=0.8), r"on the same train"),
+                B.Panel(picture("hourglass"), r"both had to wait"),
+                B.Panel(B.row(B.say_(r'fewer steps', '#4CD98A', 90), B.say_(r'$=$', '#FFFFFF', 110), B.say_(r'less time ?', '#FFD166', 90), buff=0.5), r"does it save time?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"The Job, compiled", r"Did the program write it better than we did?", lit=(1957,), part=PART, said="Chapter thirteen. The Job, compiled.")
@@ -97,7 +116,15 @@ class Job(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).next_to(tab, DOWN, buff=0.4)
         with self.voiceover(
             (
-            "Instruction count is not elapsed time. This table uses Part 8's simulated out-of-order core and six text passages. <bookmark mark='a'/> The table records both instruction totals and cycles for each implementation; compare their actual differences on every passage. Compare each row and the aggregate ratio rather than assuming one fixed percentage for every input. <bookmark mark='b'/> Overlap and dependency chains help explain why eliminating instructions may save few cycles. The observations are consistent with important load dependencies; these totals alone are not a full causal performance-counter study. <bookmark mark='c'/> The unoptimized comparison has a much larger aggregate cycle cost. Optimization matters on this workload, but neither the last few percent nor the same bottleneck must generalize to another program, machine or input distribution."
+            
+            "Now for time. This table comes from our model of a modern processor, running six passages of text. "
+            "<bookmark mark='a'/> For each version, it gives the instructions and the cycles. Look at how the gap "
+            "between compiled and hand-written changes from one column to the other. <bookmark mark='b'/> A "
+            "modern processor does many things at once. So taking away some instructions may save hardly any "
+            "time, if everybody is waiting for the same thing from memory. Our numbers fit that story. They don't "
+            "prove it. <bookmark mark='c'/> The version without any optimization is much slower, and that does "
+            "matter. So the big improvements pay, and the last few per cent may not. Another program could tell "
+            "another tale."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))
@@ -133,4 +160,3 @@ class Job(WatchScene):
             self.play(Indicate(tab.rows[5], color=COST))
         self.wait(0.3)
         self.clear_scene()
-

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, region)
 
@@ -9,9 +11,25 @@ from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Pumping(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lemma()
         self.anbn()
         self.consequence()
+
+    def way_in(self):
+        with self.voiceover(
+            "You walk for an hour through a wood with only ten clearings, and you pass through eleven. <bookmark "
+            "mark='a'/> Then you've been in one of them twice. So part of your walk was a circle. <bookmark "
+            "mark='b'/> You could have gone round it a hundred times, and come out at the very same place. "
+            "<bookmark mark='c'/> That small thought shows what some machines can never do."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("leaf*6"), r"ten clearings, eleven visits"),
+                B.Panel(B.row(B.say_(r'$11 > 10$', '#FFD166', 150)), r"one of them twice"),
+                B.Panel(picture("repeat"), r"round again, same way out"),
+                B.Panel(picture("!gear"), r"what some machines can't do"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"What regular languages cannot do", r"Can a finite machine count?", lit=(1961,), extra=((1961, r"Bar-Hillel, \ Perles, \ Shamir"),), part=PART, said="Chapter six. What regular languages cannot do.")

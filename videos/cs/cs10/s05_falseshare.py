@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, PART, YES, load, mono)
 from videos.cs.cs9.common import plot_range
@@ -10,8 +13,24 @@ from videos.cs.cs9.common import plot_range
 class FalseShare(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.layout()
         self.measure()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people are keeping diaries, and somebody has given them one notebook. She writes on the left "
+            "page, he writes on the right. <bookmark mark='a'/> They never read each other's words. <bookmark "
+            "mark='b'/> But only one of them can hold the book. So it goes back and forth across the table, all "
+            "day long. <bookmark mark='c'/> The cure is obvious. The trouble is noticing."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(1), D.book(2.4), B.people(1, color='#FFD166'), buff=0.7), r"two diaries, one notebook"),
+                B.Panel(picture("eye_crossed"), r"nothing is really shared"),
+                B.Panel(picture("swap"), r"back and forth all day"),
+                B.Panel(B.row(D.book(2.4), D.book(2.4), buff=1.4), r"the cure: a book each"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"False sharing", r"Can two cores slow each other down without sharing anything?", part=PART, said="Chapter four. False sharing.")
@@ -110,4 +129,3 @@ class FalseShare(WatchScene):
             narration="Checkpoint. Why did clock speeds stop rising? And what is false sharing?",
             answers_narration="Voltage stopped falling, so every extra hertz cost power. And false sharing is different "
                               "variables on one cache line, bouncing between cores.")
-

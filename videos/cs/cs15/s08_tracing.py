@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -31,9 +35,25 @@ def len_words():
 class Tracing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.marksweep()
         self.compact()
         self.compare()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody is clearing out an old theatre. The store is full, and nobody knows what is still in use. "
+            "<bookmark mark='a'/> So they begin with this week's play, and hang a ribbon on everything it needs, "
+            "and on everything those things need. <bookmark mark='b'/> Then they walk through the store once. No "
+            "ribbon? Out it goes. <bookmark mark='c'/> You find the rubbish without ever looking for it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("parcel*6"), r"which of these are in use?"),
+                B.Panel(B.row(D.stage(2.6), B.arrow(), B.pic('pin', 2.0), buff=0.6), r"begin with what's on tonight"),
+                B.Panel(B.row(pix.cells(('', '', '', '', ''), side=1.1, lit=(0, 3)), B.arrow(), pix.cells(('', ''), side=1.1, lit=(0, 1)), buff=0.6), r"no ribbon, out it goes"),
+                B.Panel(B.row(D.magnifier(2.2), B.say_(r'$=$', '#FFFFFF', 110), B.say_(r'what we keep', '#4CD98A', 90), buff=0.5), r"look for what you keep"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Tracing: \ mark--sweep and mark--compact", r"Can we find the live objects instead?", lit=(1960,), extra=((1960, r"McCarthy: \ mark and sweep"),), part=PART, said="Chapter seven. Tracing: mark–sweep and mark–compact.")
@@ -181,13 +201,12 @@ class Tracing(WatchScene):
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "Run the same Job under four collectors with equal reserved heap capacity. <bookmark mark='a'/> The "
-            "table counts words of marking, scanning or copying using each toy collector's stated work model. "
-            " <bookmark mark='b'/> Mark-sweep leaves "
-            "objects in place and can fragment free space. Compacting and copying move reachable objects and must "
-            "update references. <bookmark mark='c'/> The generational layout reserves its nursery plus two old "
-            "semispaces; Cheney reserves two equal semispaces. This comparison explains mechanisms on one workload, rather than "
-            "crowning a universally best collector."
+            
+            "The same Job, the same memory, and four ways of cleaning. <bookmark mark='a'/> The table counts the "
+            "words each one had to look at, or move. <bookmark mark='b'/> Mark and sweep leaves things where they "
+            "are, and that leaves holes. The others move things, so every pointer has to be put right afterwards. "
+            "<bookmark mark='c'/> One of them keeps a small corner for new things, and we'll come to that. This "
+            "is one program, so it doesn't crown a winner."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(cap))

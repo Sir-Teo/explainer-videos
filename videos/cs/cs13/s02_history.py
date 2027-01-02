@@ -19,7 +19,19 @@ class History(WatchScene):
         self.chapter(1, r"FORTRAN, and the shape of a compiler", r"Can a program write code as good as ours?", lit=(1952, 1957), part=PART, said="Chapter one. FORTRAN, and the shape of a compiler.")
 
     def fortran(self):
-        with self.voiceover("In the early nineteen fifties, programs were written in machine code, by hand. <bookmark mark='a'/> In 1952 Grace Hopper's A-0 system stitched together subroutines from a library by number, and she called it a compiler: it compiled a program out of pieces. <bookmark mark='b'/> But most programmers were sure that anything automatic would produce code far too slow to use. Machine time cost more than programmer time, and the experts wrote tight code. <bookmark mark='c'/> John Backus's team at IBM set out to prove them wrong. Their FORTRAN compiler for the IBM 704 was delivered in April 1957, after about eighteen person-years of work, and most of that work went into optimization. It even simulated the flow of the program to estimate which loops ran most often, and gave those loops the machine's three index registers. <bookmark mark='d'/> Backus explained why, twenty years later: if FORTRAN produced programs only half as fast as hand-coded ones, nobody would have used it. The language was the easy part. The hard part was the promise that the code would be nearly as good as an expert's. That promise is the subject of this part.") as vo:
+        with self.voiceover(
+            "At first, programs were written by hand, in the machine's own code. <bookmark mark='a'/> In 1952 "
+            "Grace Hopper had a system called A-0. You gave it a list of numbers, and it stitched together "
+            "ready-made routines from a library. She called it a compiler, because it compiled a program out of "
+            "pieces. <bookmark mark='b'/> Most programmers were sure that automatic code would be far too slow. "
+            "Computer time cost more than people's time, and the experts were very good. <bookmark mark='c'/> "
+            "John Backus's team at IBM set out to prove them wrong. Their FORTRAN compiler arrived in April 1957, "
+            "after about eighteen person-years of work, and most of that work went into speed. It even simulated "
+            "a run of the program, to guess which loops would be busiest, and gave those the machine's three "
+            "index registers. <bookmark mark='d'/> Twenty years later, Backus explained why. If FORTRAN's "
+            "programs had been only half as fast as hand-written ones, nobody would have used it. The language "
+            "was the easy part. The hard part was the promise: nearly as good as an expert. That promise is our "
+            "subject.") as vo:
             B.storyboard(self, vo, ["a", "b", "John Backus's", "It even simulated", "d", "The language was"], [
                 B.Panel(B.pair(pix.bits("01101001"), B.pic("hand"), h=2.6, w=3.6, buff=0.7), r"programs, by hand"),
                 B.Panel(B.then(B.pair(D.book(1.8)), B.pair(B.pic("two_docs"))), r"1952: Hopper stitches a library together"),
@@ -62,7 +74,15 @@ class History(WatchScene):
                                                                                                buff=0.35)
         foot = label(r"each stage is a function from one representation of the program to another", font_size=22,
                      color=HEAD).to_edge(DOWN, buff=0.5)
-        with self.voiceover("A common compiler architecture has three broad parts. <bookmark mark='a'/> The front end understands the source language. It lexes and parses, checks names and types, and translates the tree into an intermediate representation, or IR. <bookmark mark='b'/> The middle end analyzes and transforms that representation. Shared optimizations can serve several languages and machines, although some still depend on source semantics or target costs. <bookmark mark='c'/> The back end chooses target instructions, assigns registers, schedules work and emits assembly or machine code. Real compilers may interleave these stages or use several IRs. <bookmark mark='d'/> The organizing principle is a sequence of representations with precise meanings. Each translation must preserve the behaviors required by the source and target semantics.") as vo:
+        with self.voiceover(
+            "Most compilers have three parts. <bookmark mark='a'/> The front end understands your language. It "
+            "reads the text, checks the names and types, and translates it into simple steps called an "
+            "intermediate representation, or IR. <bookmark mark='b'/> The middle end improves those steps. The "
+            "same improvements can often serve many languages and many machines. <bookmark mark='c'/> The back "
+            "end knows one machine. It picks the instructions, decides which values live in registers, chooses an "
+            "order, and writes the result. Real compilers sometimes mix these stages, or use several kinds of IR. "
+            "<bookmark mark='d'/> So a compiler is a chain of translations. Each one has to keep the meaning of "
+            "the one before.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(src), FadeIn(cols[0]), run_time=0.6)
             vo.wait_until('a')

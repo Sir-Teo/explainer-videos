@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, cell_obj, load,
                                    mono, words)
@@ -12,8 +14,25 @@ def _fields(f):
 class Copying(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cheney()
         self.cost()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your room is a hopeless mess. You could pick up every scrap of paper and decide. <bookmark "
+            "mark='a'/> Or you could carry the things you love into the empty room next door, shut the first "
+            "door, and never look back. <bookmark mark='b'/> If you love twelve things, that's twelve trips, "
+            "however deep the mess is. <bookmark mark='c'/> You need a whole spare room, of course. But next "
+            "time, you simply come back."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("shuffle"), r"a hopeless mess"),
+                B.Panel(B.row(B.pic('heart', 2.2), B.arrow(), B.door(), buff=0.6), r"carry out what you love"),
+                B.Panel(B.row(B.say_(r'12 trips', '#4CD98A', 120), buff=0.6), r"however deep the mess"),
+                B.Panel(B.row(B.door(), B.say_(r'$\leftrightarrow$', '#FFFFFF', 150), B.door(), buff=0.5), r"and next time, back again"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Cheney's copying collector, \ and what it costs", r"Can we touch only the living?", lit=(1970,), extra=((1970, r"Cheney's copying collector"),), part=PART, said="Chapter eight. Cheney's copying collector, and what it costs.")
@@ -169,15 +188,16 @@ class Copying(WatchScene):
             side.scale_to_fit_width(5.4)
         with self.voiceover(
             (
-            "Count the words copied. <bookmark mark='a'/> A collection copies L live words and leaves S minus L "
-            "words for new allocation in a semispace of size S. With a roughly stable live set, the copying work "
-            "per allocated word is approximately L over S minus L. <bookmark mark='b'/> The solid curve measures "
-            "the Job with different semispace sizes. Near the live set, collections are frequent. With more "
-            "space, the finite run collects less often. <bookmark mark='c'/> The dashed estimate uses each run's "
-            "mean sampled live set. Startup, end effects and changing liveness explain why it need not match "
-            "exactly. <bookmark mark='d'/> This model counts copying, not root scans, allocation bookkeeping, or "
-            "wall time. It explains a memory-versus-work trade within those assumptions; it is not a complete "
-            "runtime cost theorem."
+            
+            
+            "So how much does it cost to move house? <bookmark mark='a'/> Say L words are alive, and a room holds "
+            "S. A collection copies L, and leaves S minus L words for new things. So the copying work, for each "
+            "new word, is L divided by S minus L. If the room is nearly full of things you love, you move all day "
+            "long. <bookmark mark='b'/> Here's the Job, measured with rooms of different sizes. Close to the live "
+            "size, it's hopeless. With more space, the cost falls away. <bookmark mark='c'/> The dashed line is "
+            "the formula. They aren't quite the same, because what's alive changes as the program runs. <bookmark "
+            "mark='d'/> And this only counts copying. But the lesson holds: with enough memory, tidying up costs "
+            "almost nothing."
         )
         ) as vo:
             # one semispace, what is copied and what that buys, until the measurements are drawn

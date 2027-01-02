@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, fmt, load, mono,
                                   size_label)
@@ -14,24 +15,37 @@ from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Oblivious(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.transpose()
         self.veb()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're packing for a room you've never seen, and nobody can tell you how big the cupboards are. "
+            "<bookmark mark='a'/> So you put small boxes inside medium boxes, and medium boxes inside large ones. "
+            "<bookmark mark='b'/> Whatever the cupboard turns out to be, some size of box will fit it well. You "
+            "never had to ask."
+        ) as vo:
+            B.storyboard(self, vo, "ab", [
+                B.Panel(picture("parcel > ?"), r"how big is the cupboard?"),
+                B.Panel(pix.nested(['#5AC8FA', '#4CD98A', '#FFD166'], 3.0, 4.2), r"boxes inside boxes"),
+                B.Panel(B.row(pix.nested(['#5AC8FA', '#4CD98A', '#FFD166'], 2.4, 3.4), B.arrow(), D.slab(1) if 0 else pix.box(r'any cupboard', '#4CD98A', 56), buff=0.6), r"some size always fits"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Cache-oblivious algorithms", r"Can code be fast for every cache at once?", lit=(1999,), extra=((1999, r"Frigo, \ Leiserson, \ Prokop, \ Ramachandran"),), part=PART, said="Chapter nine. Cache-oblivious algorithms.")
 
     def model(self):
         with self.voiceover(
-            "Cache-oblivious algorithms avoid explicit cache parameters in their code. <bookmark mark='a'/> The "
-            "ideal-cache model specifies a fully associative fast memory of M words, B-word transfers and optimal "
-            "replacement. <bookmark mark='b'/> Analysis counts transfers under that model and stated initial/output "
-            "conditions. <bookmark mark='c'/> A recursive algorithm can discover useful subproblem sizes without "
-            "testing M or B directly. <bookmark mark='d'/> "
-            "Bounds for specific algorithms may require a tall-cache assumption and regularity conditions. They can "
-            "extend across suitably modeled memory levels, and LRU can have related guarantees with appropriate "
-            "resource comparisons. None of this promises the exact fewest misses at every real cache level, where "
-            "mapping, prefetching and instruction overhead matter."
+            "Can code use the cache well without knowing how big it is? Such code is called cache-oblivious. "
+            "<bookmark mark='a'/> To study it, we imagine an ideal cache: M words of room, B words to a line, any "
+            "line anywhere, and always the best choice of what to throw out. <bookmark mark='b'/> Then we count "
+            "the lines that move. <bookmark mark='c'/> The trick is to cut the problem in half, and in half "
+            "again. Sooner or later the pieces fit, whatever M is, and the code never had to ask. <bookmark "
+            "mark='d'/> The proofs come with conditions, and they don't promise the fewest misses on every real "
+            "chip. But one program can suit several levels of cache at once."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("eye_crossed", 2.6), pix.math(r"M,\ B", HEAD, 170), buff=1.1), r"code that never asks how big the cache is", HEAD),

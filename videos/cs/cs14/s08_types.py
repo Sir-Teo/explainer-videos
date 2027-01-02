@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import (CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, deriv_tree, grid_table, load,
                                    mono, term_tex)
@@ -12,11 +13,27 @@ from videos.cs.cs14.common import (CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, 
 class Types(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.why()
         self.syntax()
         self.rules()
         self.derivation()
         self.evaluation()
+
+    def way_in(self):
+        with self.voiceover(
+            "Nobody has ever pushed a garden hose into the electric socket. It simply doesn't fit. <bookmark "
+            "mark='a'/> The holes are the wrong shape, so the accident can't even begin. <bookmark mark='b'/> In "
+            "a program, everything is noughts and ones. A name and a price look alike, and anything can be "
+            "plugged into anything. <bookmark mark='c'/> Could we give them shapes?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.tap(2.2), B.arrow(), B.pic('plug', 2.2), B.say_(r'?', '#FFFFFF', 150), buff=0.5), r"a hose in the socket?"),
+                B.Panel(B.row(B.say_(r'$\bigcirc$', '#5AC8FA', 170), B.say_(r'$\neq$', '#FF7A7A', 130), B.say_(r'$\square$', '#FFD166', 170), buff=0.7), r"it simply doesn't fit"),
+                B.Panel(B.row(pix.bits('01001010'), pix.bits('01001010'), buff=0.9), r"a name? a price? a picture?"),
+                B.Panel(picture("puzzle"), r"what if they had shapes?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Simple types", r"Which programs make sense?", lit=(1940,), extra=((1940, r"Church: \ the simple theory of types"),), part=PART, said="Chapter seven. Simple types.")

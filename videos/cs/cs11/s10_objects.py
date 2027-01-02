@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load)
 
@@ -14,10 +15,26 @@ KEEP = (".text", ".text.startup", ".data", ".bss", ".rodata.str1.1", ".data.rel.
 class Objects(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sources()
         self.sections()
         self.symbols()
         self.rules()
+
+    def way_in(self):
+        with self.voiceover(
+            "You open a flat-pack bookcase. Inside there are shelves, and a sheet of paper. <bookmark mark='a'/> "
+            "The sheet has two lists. In the box: six shelves, twelve screws. Not included: one screwdriver. "
+            "<bookmark mark='b'/> Somebody, somewhere, has to put the two halves together. <bookmark mark='c'/> "
+            "When one file of a program is compiled, it comes out with a sheet just like that."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("parcel > bookshelf"), r"a bookcase in a box"),
+                B.Panel(B.row(B.named(B.pic('clipboard', 2.3), r'in the box', '#4CD98A', 50), B.named(D.wrench(2.2), r'not included', '#FF7A7A', 50), buff=1.3), r"what it has, what it needs"),
+                B.Panel(picture("puzzle"), r"somebody has to match them"),
+                B.Panel(picture("code_page > clipboard"), r"every compiled file has one"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Object files", r"What does the assembler leave for the linker?", lit=(1988,), extra=((1988, r"System V: \ ELF"),), part=PART, said="Chapter nine. Object files.")
@@ -61,13 +78,12 @@ class Objects(WatchScene):
         elf = note(r"the format: \ ELF, \ the Executable and Linkable Format \ (System V, \ 1988): \ Linux, \ BSD, \ "
                    r"consoles, \ Pebble's own is a toy of it", font_size=17).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "An object file is a set of named sections. <bookmark mark='a'/> Here are main dot o's. The machine "
-            "code is in one section, the string constants in a read-only one. The pointer greeting gets a section "
-            "of its own, because its value, the address of the string, is not known yet. The private counter goes "
-            "in bss: a section that records only its size, since it starts as zeros and needs no space in the file. "
-            "Then two sections of relocations, the holes and what fills them, and the symbol table with its names. "
-            "<bookmark mark='b'/> The format is ELF, from AT and T's System V in 1988, used today by Linux, the "
-            "BSDs and most game consoles. Pebble's object files are a toy version of it."
+            "The object file is divided into sections. <bookmark mark='a'/> The code goes in one, and the strings "
+            "in another that may only be read. The pointer called greeting gets its own, because nobody knows yet "
+            "what address it will hold. The private counter starts at zero, so the file only notes how much room "
+            "it needs. Then come the relocations, the list of holes, and the symbol table, the list of names. "
+            "<bookmark mark='b'/> This format is called ELF. It dates from 1988, and Linux still uses it today. "
+            "Pebble's object files are a toy version."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*t.cells[0])), FadeIn(t.rule))
             vo.wait_until("a")
@@ -114,7 +130,14 @@ class Objects(WatchScene):
         self.clear_scene()
 
     def rules(self):
-        with self.voiceover("For this static-link example, distinguish definitions from references and binding strength. <bookmark mark='a'/> An ordinary referenced strong symbol must resolve to a definition in the final link. Unresolved weak references have special platform rules and can resolve to zero. <bookmark mark='b'/> Multiple ordinary strong definitions are an error in this example. <bookmark mark='c'/> A selected strong definition takes precedence over weak definitions. <bookmark mark='d'/> If only weak definitions exist, the linker selects one under its rules; source code should not depend on an unspecified choice among differing implementations. <bookmark mark='e'/> Leaving out lib produces undefined references; including it twice produces duplicate strong definitions. Weak defaults are one override mechanism. Dynamic symbol interposition and library-specific hooks have related but different resolution rules.") as vo:
+        with self.voiceover(
+            "What if two files both offer the same name? There are rules. <bookmark mark='a'/> A name you use "
+            "must be defined somewhere, or the link fails. <bookmark mark='b'/> Defined twice, and it fails as "
+            "well: the linker won't guess which one you meant. <bookmark mark='c'/> Unless one of them is marked "
+            "as weak. That means: use me only if nobody offers better. An ordinary definition, called strong, "
+            "always wins. <bookmark mark='d'/> And if there are only weak ones, the linker just picks one, so "
+            "don't rely on which. <bookmark mark='e'/> So leave lib out, and you get undefined references. Put it "
+            "in twice, and you get duplicates. Two of the most common messages a programmer ever sees.") as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(pix.box(r"uses $f$", GREY_A, 60), B.arrow(), pix.math("?", HEAD, 180), buff=0.8), r"which definition does the linker choose?", HEAD),
                 B.Panel(B.row(pix.box(r"uses $f$", GREY_A, 60), B.arrow(), pix.box(r"defines $f$", YES, 60), pix.tick(1.0), buff=0.6), r"every strong use needs a definition", GREY_A),

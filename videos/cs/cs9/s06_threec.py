@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, fmt, grid_table,
                                   load)
@@ -14,8 +15,24 @@ from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class ThreeC(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.kinds()
         self.table()
+
+    def way_in(self):
+        with self.voiceover(
+            "You open the fridge, and there's no milk. <bookmark mark='a'/> Perhaps you never bought any. "
+            "<bookmark mark='b'/> Perhaps the fridge was full, and the milk had to go. <bookmark mark='c'/> Or "
+            "perhaps there was plenty of room, but only one shelf fits a tall bottle, and the juice was standing "
+            "on it. Each of those needs a different cure."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("!bottle"), r"where is the milk?"),
+                B.Panel(picture("!trolley"), r"never bought"),
+                B.Panel(B.row(B.many(lambda k: D.can(1.2), 6, 3), B.arrow(), B.crossed(D.bottle(2.4)), buff=0.7), r"everything is full"),
+                B.Panel(B.row(D.bottle(2.6), B.say_(r'vs', '#FFFFFF', 90), D.bottle(2.6), buff=0.8), r"two bottles, one tall shelf"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Three kinds of miss", r"Why did that access miss?", lit=(1987,), extra=((1987, r"Hill's three Cs"),), part=PART, said="Chapter five. Three kinds of miss.")
@@ -26,15 +43,13 @@ class ThreeC(WatchScene):
                  say="Keep the size, but let any line go anywhere, and a miss disappears. What kind of miss was it?",
                  reveal="A conflict miss: the line was evicted by another that mapped to the same set.")
         with self.voiceover(
-            "Miss categories depend on a reference model. <bookmark mark='a'/> A first reference to a line is "
-            "compulsory for an initially empty demand-only cache with this line size; prior prefetching or a "
-            "different line size changes the comparison. <bookmark mark='b'/> A fully associative LRU reference of "
-            "the same capacity supplies a capacity-miss baseline after first touches. Capacity is one possible "
-            "remedy; locality transformations and replacement changes can also help. <bookmark mark='c'/> For an "
-            "individual target-cache miss, a hit in that reference suggests a placement conflict. <bookmark "
-            "mark='d'/> The numerical table uses a signed aggregate difference instead. That accounting can be "
-            "negative, so it must not be presented as a partition of individual misses into three nonnegative "
-            "groups."
+            "Misses come in three kinds. <bookmark mark='a'/> The first is compulsory. You've never touched this "
+            "line before, so of course it isn't there. <bookmark mark='b'/> The second is capacity. There's "
+            "simply too much to hold. You find these by replaying the program on an ideal cache of the same size, "
+            "where any line can go anywhere. <bookmark mark='c'/> The third is conflict. The ideal cache would "
+            "have kept it, but here two lines wanted the same place. <bookmark mark='d'/> One warning. When we "
+            "subtract the totals, the conflict number can come out negative, because the ideal cache isn't always "
+            "the better one. So it's book-keeping, not a count of real misses."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.named(B.pair(B.say_(r"3", "#5AC8FA"), h=2.9, w=5.0), r"kinds of miss", size=40), r"why did it miss?"),

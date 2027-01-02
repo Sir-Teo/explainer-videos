@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, ir_block, load, mono, region)
 
@@ -16,9 +19,25 @@ def pct(rows, a, b, key="array"):
 class Loops(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.natural()
         self.licm()
         self.ivsr()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have two hundred tomato plants and one watering can. For every plant, you walk to the tap and "
+            "back. <bookmark mark='a'/> So you run a hose to the field. You do it once, and save the walk two "
+            "hundred times. <bookmark mark='b'/> Saving a minute on the way home saves you a minute. <bookmark "
+            "mark='c'/> Saving ten seconds at every plant saves you half an hour. So where do you look first?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("leaf*6"), r"two hundred plants, one can"),
+                B.Panel(B.row(D.tap(2.4), B.arrow(), B.pic('leaf', 2.2), buff=0.6), r"fetch the water once"),
+                B.Panel(B.row(B.say_(r'$1 \times 1$', '#5AC8FA', 120), B.pic('clock', 2.0), buff=0.8), r"one minute, once"),
+                B.Panel(B.row(B.say_(r'$200 \times 10$', '#4CD98A', 120), B.pic('clock', 2.0), buff=0.8), r"ten seconds, two hundred times"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Loops", r"Where does the time go?", lit=(1971,), extra=((1971, r"Allen--Cocke: \ a catalogue of optimizations"),), part=PART, said="Chapter eight. Loops.")
@@ -47,7 +66,15 @@ class Loops(WatchScene):
         nest = VGroup(content, obox, ol).next_to(defs, DOWN, buff=0.5)
         cap = label(r"the array Job's \texttt{word}: \ two loops, \ one inside the other", font_size=20,
                     color=HEAD).to_edge(DOWN, buff=0.35)
-        with self.voiceover("Profiling often identifies loops as important costs. Dominance helps locate one useful class of loops. <bookmark mark='a'/> A back edge n to h has a target h that dominates its source n. <bookmark mark='b'/> Its natural loop contains h and the blocks that can reach n without passing through h; include n itself. <bookmark mark='c'/> The header h is the single entry from outside that natural loop. Irreducible control flow can have multiple-entry cycles that this representation does not capture as one natural loop. <bookmark mark='d'/> In the recorded array Job's word function, the highlighted outer loop scans table entries. <bookmark mark='e'/> Its inner loop compares letters. The displayed block sets come from the actual control-flow graph. Nested loops often multiply execution counts, but early exits, input sizes and paths determine which blocks really run most.") as vo:
+        with self.voiceover(
+            "First we have to find the loops. <bookmark mark='a'/> Look for an arrow that goes back to a block "
+            "which dominates the one it came from. That's a back edge. <bookmark mark='b'/> The loop is the block "
+            "it goes back to, and everything that can reach the arrow without passing through that block again. "
+            "<bookmark mark='c'/> That block is the header, the only way in. Very tangled programs can have "
+            "circles with two ways in, and this method leaves those alone. <bookmark mark='d'/> Here is the "
+            "function called word, from the Job. The outer loop goes through the table. <bookmark mark='e'/> The "
+            "inner loop compares letters. And one loop inside another multiplies: ten times round, with ten "
+            "inside, makes a hundred.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(defs[0]), run_time=0.6)
             vo.wait_until('a')
@@ -159,4 +186,3 @@ class Loops(WatchScene):
             self.play(FadeOut(rule), FadeIn(meas))
         self.wait(0.3)
         self.clear_scene()
-

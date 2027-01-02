@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region)
 
@@ -11,11 +12,27 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Undefined(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.what()
         self.overflow()
         self.nullcheck()
         self.sanitizers()
         self.shadow()
+
+    def way_in(self):
+        with self.voiceover(
+            "You ask a friend to look after your flat. Don't worry, you say, nobody else has a key. <bookmark "
+            "mark='a'/> That night your friend hears footsteps in the kitchen, and goes back to sleep. It can't "
+            "be anybody. You said so. <bookmark mark='b'/> Your friend took you at your word. <bookmark "
+            "mark='c'/> A compiler takes you at your word too, even when you didn't know you'd given it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house + key"), r"nobody else has a key"),
+                B.Panel(picture("bed + ear"), r"so it can't be anybody"),
+                B.Panel(picture("seal"), r"a promise, taken seriously"),
+                B.Panel(picture("code_page > gear"), r"compilers do this too"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Undefined behaviour", r"What may a compiler assume about your program?", part=PART, said="Chapter thirteen. Undefined behaviour.")
@@ -65,16 +82,15 @@ class Undefined(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Signed overflow separates C semantics from a particular instruction's arithmetic. <bookmark "
-            "mark='a'/> At INT_MAX, evaluating signed x plus one is undefined in ordinary C. <bookmark mark='b'/> "
-            "The host instruction set has wrapping addition, but this expression is not required to compile into "
-            "that instruction. gcc can return one for x plus one greater than x because every defined signed "
-            "addition satisfies the comparison. <bookmark mark='c'/> The table records the loop-trip counts "
-            "produced by these exact builds. Once the loop overflows, ordinary C imposes no portable trip count; "
-            "optimization-level differences are observations, not language guarantees. <bookmark mark='d'/> gcc's "
-            "fwrapv option supplies wrapping semantics for the relevant signed arithmetic in these examples. That "
-            "implementation option changes the assumptions; it does not make unrelated bounds or lifetime "
-            "violations defined."
+            
+            "First, a number that gets too big. <bookmark mark='a'/> The largest int, plus one. In C, that's "
+            "undefined. <bookmark mark='b'/> The chip itself would simply wrap round to a negative number. But "
+            "the compiler needn't use the chip that way. Ask gcc whether x plus one is greater than x, and it can "
+            "answer yes without adding anything: if overflow never happens, it's always true. <bookmark "
+            "mark='c'/> The same goes for loops. This one runs a different number of times at different "
+            "optimization levels. Neither is wrong, because the language makes no promise here. <bookmark "
+            "mark='d'/> There's a switch called fwrapv that tells gcc to let numbers wrap. It settles this one "
+            "question. It doesn't make the other mistakes safe."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(src))
@@ -113,7 +129,15 @@ class Undefined(WatchScene):
                   r"exploitable", font_size=21, color=NO),
             label(r"Linux now builds with \texttt{-fno-delete-null-pointer-checks}", font_size=21, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.4)
-        with self.voiceover("Second, a null check. <bookmark mark='a'/> This function reads through a pointer, and only then checks whether the pointer was null. <bookmark mark='b'/> Without optimization, gcc compiles both: the load, the comparison, the early return. <bookmark mark='c'/> With optimization, the whole function is one load and a return. The reasoning: the program already dereferenced p, and dereferencing null is undefined, so p cannot be null, so the check can never fire. <bookmark mark='d'/> This is not hypothetical. In 2009 exactly this pattern in the Linux kernel's network tunnel driver let the compiler delete a null check, and the result was exploitable. Linux has been built ever since with a flag that forbids this particular optimization. The lesson of the chapter: in C, the program you meant and the program you wrote can differ, and the optimizer will take the one you wrote at its word.") as vo:
+        with self.voiceover(
+            "Second, a check that disappears. <bookmark mark='a'/> This function reads through a pointer, and "
+            "only afterwards asks whether the pointer was null. <bookmark mark='b'/> Without optimization, gcc "
+            "keeps everything: the read, the question, the early exit. <bookmark mark='c'/> With it, the question "
+            "is gone. The compiler reasons like this: you've already read through p, and reading through null is "
+            "never allowed, so p can't be null. <bookmark mark='d'/> This really happened. In 2009 it removed a "
+            "check in the Linux kernel, and attackers could use the gap. Linux has been built with a flag against "
+            "it ever since. What you meant and what you wrote can differ, and the compiler goes by what you "
+            "wrote.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(src), run_time=0.6)
             vo.wait_until('a')

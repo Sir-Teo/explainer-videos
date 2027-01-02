@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, code,
                                    grid_table, load, mono, words)
@@ -8,10 +12,26 @@ from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Bytecode(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.isa()
         self.bump()
         self.mix()
         self.registers()
+
+    def way_in(self):
+        with self.voiceover(
+            "A flat-pack shelf can come with four pages of text, or with a strip of small pictures. <bookmark "
+            "mark='a'/> The text is pleasant to read, once. If you build forty shelves, you want the strip. "
+            "<bookmark mark='b'/> One picture, one move. Nothing to think about. <bookmark mark='c'/> Somebody "
+            "had to draw those pictures, but only once. Could a program be boiled down like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('two_docs', 2.3), B.say_(r'or', '#FFFFFF', 70), pix.cells(('1', '2', '3', '4'), side=1.0, size=50), buff=0.6), r"pages, or a strip of pictures"),
+                B.Panel(B.row(D.shelf(2.3), B.say_(r'$\times\; 40$', '#FFD166', 130), buff=0.6), r"forty shelves to build"),
+                B.Panel(B.row(pix.cells(('1',), side=1.5, size=70, lit=(0,)), B.arrow(), B.pic('hand', 2.2), buff=0.6), r"one picture, one move"),
+                B.Panel(picture("code_page > ?"), r"could a program be a strip?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"A bytecode virtual machine", r"Why not run the tree?", lit=(1973,), extra=((1973, r"Pascal's P-code"),), part=PART, said="Chapter four. A bytecode virtual machine.")
@@ -43,7 +63,13 @@ class Bytecode(WatchScene):
             label(r"so the collector can tell every pointer from every number, \ without types", font_size=21,
                   color=YES),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.45)
-        with self.voiceover("A bytecode VM replaces repeated syntax-tree dispatch with a compact instruction stream. <bookmark mark='a'/> Our instructions load locals, call functions, construct heap values and branch. The displayed list is this VM's instruction set, not a universal bytecode standard. <bookmark mark='b'/> Pebble stores a value in a thirty-two-bit word. One tag bit distinguishes integers from aligned heap pointers, leaving a signed thirty-one-bit integer payload. <bookmark mark='c'/> The Python reference VM uses unbounded Python integers, so its large factorial experiment is a logical-slot model. Agreement with the physical Pebble VM is checked on the tested in-range programs, not asserted for arbitrary-precision arithmetic.") as vo:
+        with self.voiceover(
+            "Here's the strip of pictures. <bookmark mark='a'/> Our machine has this small set of instructions: "
+            "fetch a local, call, make a pair, jump. <bookmark mark='b'/> Every value is one thirty-two-bit word. "
+            "One bit of it says: I'm a number, or: I'm a pointer. That leaves thirty-one bits for a number. "
+            "Later, the cleaner will need to know which is which. <bookmark mark='c'/> We also have a second copy "
+            "of this machine, written in Python, where numbers can be as big as you like. So the two are only "
+            "compared on programs whose numbers fit.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.1) for r in rows], lag_ratio=0.3), run_time=0.6)
             vo.wait_until('a')

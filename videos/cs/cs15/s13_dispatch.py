@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table,
                                    load, mono, words)
@@ -17,9 +18,25 @@ def box_(text, color, w=2.2, h=0.55, fs=17):
 class Dispatch(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.vtables()
         self.beyond()
         self.exceptions()
+
+    def way_in(self):
+        with self.voiceover(
+            "The doctor says: everybody, breathe out. A swimmer does it one way, a baby another, and a trumpet "
+            "player a third. <bookmark mark='a'/> The words are the same. What happens depends on who hears them. "
+            "<bookmark mark='b'/> The doctor needn't know how. <bookmark mark='c'/> When a program says one word "
+            "to many kinds of things, somebody has to find the right way, every time. How long does that take?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("speech > family"), r"one word, for everybody"),
+                B.Panel(B.row(B.say_(r'who?', '#FFD166', 130), B.arrow(), B.say_(r'how', '#4CD98A', 130), buff=0.6), r"it depends on who hears it"),
+                B.Panel(picture("stethoscope"), r"the doctor needn't know how"),
+                B.Panel(B.row(pix.mono('x.area()', '#5AC8FA', 76), B.arrow(), B.pic('clock', 2.1), buff=0.6), r"finding the right one takes time"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Dynamic dispatch and exceptions", r"Which code runs, \ and how does it get out?", lit=(1967,), extra=((1967, r"Simula 67: \ virtual procedures"),), part=PART, said="Chapter twelve. Dynamic dispatch and exceptions.")
@@ -55,15 +72,14 @@ class Dispatch(WatchScene):
         protocol=label('devirtualization disabled; best of three; checked uint64 arithmetic',font_size=17,color=GREY_B).next_to(tab,DOWN,buff=.16)
         with self.voiceover(
             (
-            "When s points to a shape, which area function runs? <bookmark mark='a'/> A common C++ ABI gives a "
-            "polymorphic object a vptr leading to a table of method addresses. This diagram shows that "
-            "implementation, rather than a language-mandated object layout. <bookmark mark='b'/> The virtual call "
-            "reads the method address and calls through it. Compilers can remove this dispatch when they can "
-            "prove the target. <bookmark mark='c'/> Our repaired benchmark deliberately disables "
-            "devirtualization, uses opaque call boundaries and defined unsigned arithmetic, checks every "
-            "checksum, and verifies an indirect call in the virtual loop's assembly. The table shows the best of "
-            "three runs on this host. Loop overhead and branch prediction remain part of the measurement; the "
-            "ordering is not a universal law."
+            
+            "So how does a program find the right way? <bookmark mark='a'/> In C plus plus, each object usually "
+            "carries a hidden pointer to a table, and the table says where its own version of each function is. "
+            "So the circle's table has the circle's area. <bookmark mark='b'/> A call reads the table and goes "
+            "where it points. If the compiler can work out the kind beforehand, it skips all that. <bookmark "
+            "mark='c'/> We timed it, and made sure that the compiler couldn't cheat. The table has the best of "
+            "three runs. The differences are small, and they depend a good deal on how well the processor can "
+            "guess where you're going."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(src))
@@ -79,15 +95,14 @@ class Dispatch(WatchScene):
     def beyond(self):
         with self.voiceover(
             (
-            "A dispatch mechanism chooses code from runtime type information. <bookmark mark='a'/> Single "
-            "dispatch uses the receiver's type. <bookmark mark='b'/> An interface may be implemented by unrelated "
-            "concrete types, so a runtime needs an appropriate method mapping rather than assuming one universal "
-            "class-table slot. <bookmark mark='c'/> JVM implementations use interface lookup and caching; Go "
-            "interface values carry type-and-method information. These details are implementation choices. "
-            "<bookmark mark='d'/> Multiple dispatch, as in Julia or CLOS, chooses using several argument types. "
-            "<bookmark mark='e'/> Rust can monomorphize generic trait calls, but dyn trait objects dispatch "
-            "dynamically. Haskell type-class dictionaries can also survive at runtime unless specialization "
-            "removes them. Static types alone do not imply that every call has zero dispatch cost."
+            
+            "There's more than one way to choose. <bookmark mark='a'/> Most languages look at one thing: whose "
+            "function is it? <bookmark mark='b'/> With interfaces, a file, a socket and a buffer may all know how "
+            "to read, though they have nothing else in common. <bookmark mark='c'/> Java looks up the right one "
+            "and remembers it. Go carries the answer around with the value. <bookmark mark='d'/> In Julia the "
+            "choice can depend on every argument. <bookmark mark='e'/> And sometimes the compiler knows "
+            "everything beforehand, and then there's nothing to look up. Rust lets you choose: a copy for every "
+            "type, or one that decides while it runs."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [
@@ -123,15 +138,14 @@ class Dispatch(WatchScene):
         ratio = d["throw_ns"] / d["plain_ns"]
         with self.voiceover(
             (
-            "Exception implementations move costs to different paths. <bookmark mark='a'/> The table compares a "
-            "plain call and a call that may throw, inside a handler, using our checked benchmark. Their measured "
-            "times need not be identical. <bookmark mark='b'/> This platform uses table-driven unwinding: "
-            "entering a try region does not register a handler dynamically. A throw searches metadata and unwinds "
-            "frames. Zero-cost names this fast-path strategy, not zero code-size, optimization or cache cost. "
-            "<bookmark mark='c'/> setjmp instead saves state on entry. This test measures that registration path; "
-            "it does not time a longjmp. <bookmark mark='d'/> Throwing and constructing the exception has the "
-            "displayed cost in this shallow example. The number depends on the exception, stack depth, ABI and "
-            "machine, so use it as a measured case rather than a fixed ratio for all programs."
+            
+            "What does it cost to be ready for trouble? <bookmark mark='a'/> The table compares a plain call with "
+            "one that could throw an exception. <bookmark mark='b'/> On this machine, getting ready costs next to "
+            "nothing. The compiler has written a table of what to do, and put it aside. Only when something is "
+            "thrown does anybody open it. People call these zero-cost exceptions, though the table takes up room. "
+            "<bookmark mark='c'/> The old way, setjmp, writes down where you are every time you go in. So you pay "
+            "even on a good day. <bookmark mark='d'/> And a real throw is expensive, as you can see here. So use "
+            "it for real trouble, and not for everyday choices."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.rule), *[FadeIn(c) for c in tab.cells[0]],

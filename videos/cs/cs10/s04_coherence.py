@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, PART, STATE_COLOR, STATE_NAME, YES,
                                    CacheLine, core_box, load)
@@ -14,9 +15,25 @@ from videos.cs.cs10.common import (BG, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, 
 class Coherence(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.rules()
         self.diagram()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two flatmates each take a photo of the shopping list on the fridge. <bookmark mark='a'/> One of them "
+            "buys the milk, and crosses it off on her own phone. <bookmark mark='b'/> The other looks at his "
+            "photo. It still says milk. <bookmark mark='c'/> So they come home with two bottles. Nobody made a "
+            "mistake. There were simply two copies, and only one of them changed."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clipboard > phone + phone"), r"one list, two copies"),
+                B.Panel(picture("!bottle"), r"crossed off on one phone"),
+                B.Panel(picture("phone > bottle"), r"the other still says milk"),
+                B.Panel(picture("bottle + bottle"), r"two copies, two bottles"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Cache coherence", r"What if two caches disagree about one address?", lit=(1984,), extra=((1984, r"Papamarcos and Patel: \ MESI"),), part=PART, said="Chapter three. Cache coherence.")
@@ -137,17 +154,16 @@ class Coherence(WatchScene):
         also = note(r"also: \ E $\to$ S when another core reads; \\ M or E $\to$ I when another core writes",
                     font_size=16).next_to(leg, UP, buff=0.15)
         with self.voiceover(
-            "The protocol inside most multicore chips descends from MESI, published by Mark Papamarcos and Janak "
-            "Patel in 1984. Each line in each cache is in one of four states. <bookmark mark='a'/> Modified: this "
-            "cache has the only copy, and it is newer than memory. Exclusive: the only copy, but clean. Shared: "
-            "clean, and other caches may have it too. Invalid: not here at all. <bookmark mark='b'/> Now the "
-            "transitions for this core's own accesses. A read miss asks the bus: if no one else has the line, it "
-            "arrives Exclusive; if others do, Shared. A write needs the only copy: from Invalid, a read for ownership; "
-            "from Shared, an invalidation of every other copy; and from Exclusive, nothing at all. That silent "
-            "upgrade is why E exists: most data is private, and a private line can be written without asking anyone. "
-            "<bookmark mark='c'/> And the transitions forced by other cores. When another core reads a line this "
-            "cache holds Modified, this cache supplies the data and both end Shared. When another core writes, every "
-            "other copy becomes Invalid."
+            "Most multicore chips use some version of a protocol from 1984, called MESI. Each cache marks each "
+            "line with one of four letters. <bookmark mark='a'/> M, for Modified: mine is the only copy, and it's "
+            "newer than memory. E, for Exclusive: the only copy, and unchanged. S, for Shared: unchanged, and "
+            "others may have it too. I, for Invalid: I haven't got it. <bookmark mark='b'/> Now the grey arrows, "
+            "for what this core does. If it reads a line nobody else has, the line arrives Exclusive. If others "
+            "have it, Shared. To write, it must be the only owner, so every other copy is thrown out first. But "
+            "if the line was already Exclusive, it can just write, without asking anyone. Most data is used by "
+            "one core only, so that saves a lot of talk. <bookmark mark='c'/> The green arrows are for what other "
+            "cores do. If one of them reads my Modified line, I hand over the data, and we both end up Shared. If "
+            "one of them writes, my copy is Invalid."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sd.nodes))
             vo.wait_until("a")
@@ -159,5 +175,3 @@ class Coherence(WatchScene):
                       FadeIn(also), run_time=3)
         self.wait(0.3)
         self.clear_scene()
-
-

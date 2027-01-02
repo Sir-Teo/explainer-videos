@@ -32,16 +32,14 @@ class Outro(WatchScene):
         head = label(rf"Part {PART}: \ The Compiler", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
-            "We built a path from parsed source to Pebble machine code. A checker resolves names, scopes, types "
-            "and layouts. Intermediate instructions and control-flow graphs make dependencies explicit. "
-            "Dominators and frontiers support static single assignment, while dataflow equations compute "
-            "conservative facts. We measured constant propagation, value numbering, dead-code elimination, loop "
-            "transformations and inlining on a specified Job workload. Instruction selection chooses tiles; "
-            "allocation maps live values to constrained storage; scheduling trades dependencies against machine "
-            "resources. Strict SSA gives a particularly tractable graph-coloring model, not a complete solution "
-            "to every allocation cost. Differential tests, semantic regression cases and encoded solver proofs "
-            "supply different kinds of evidence. Candidate search then explores some transformations our "
-            "hand-written rules miss."
+            
+            "We began with a tree, and ended with machine code. First we settled what every name means. Then we "
+            "broke the program into tiny steps and drew it as a graph. Dominators told us what must come before "
+            "what, and with that we gave every value a name of its own. After that the tricks came easily: work "
+            "out the constants, never compute a thing twice, move work out of the loops, copy small functions in. "
+            "Then we chose instructions, shared out the registers by colouring a graph, and put everything in a "
+            "good order. We also tested it, with random programs and with proofs, and found mistakes of our own. "
+            "And at the very end, a search turned up short cuts that none of our rules knew."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
@@ -52,7 +50,7 @@ class Outro(WatchScene):
                 (B.pic("repeat"), r"dataflow as fixed points", YES),
                 (bars, r"the Job, pass by pass", COST),
                 (g, r"allocation by colouring", FUNC),
-            ], cols=3, vo=vo, marks=["We built", "control-flow graphs", "static single", "dataflow equations", "We measured", "allocation maps"])
+            ], cols=3, vo=vo, marks=["We began", "drew it as", "a name of its own", "After that", "copy small functions", "colouring a graph"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(
@@ -74,12 +72,11 @@ class Outro(WatchScene):
             (r"compilers for accelerators", [60]),
         ], font_size=24)
         with self.voiceover(
-            "Where this comes back. Part 14 proves what the type checker's promises are worth, and Part 15 builds "
-            "the runtimes where just-in-time compilers and garbage collectors live. Parts 16 and 17 replace the "
-            "Job's algorithm, and the compiler carries the gain to the machine. Graph colouring and dynamic "
-            "programming return in Parts 18 and 19, and Rice's theorem and NP-hardness are proved in Parts 25 and "
-            "26. Part 41 builds the system that runs the compiler, CompCert's proof is Part 54, Ken Thompson's "
-            "self-reproducing compiler is the finale, and Part 60 compiles for accelerators."
+            "This comes back. The next film shows what a type checker's promises are really worth, and the one "
+            "after that builds compilers that work while your program is running. Then better algorithms make the "
+            "Job faster by far more than any compiler could, and the compiler passes the gain on. Colouring "
+            "graphs, and the problems no program can solve, each get a film as well. And at the very end of the "
+            "series, there's a compiler that hides a secret in every copy of itself."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -103,13 +100,12 @@ class Outro(WatchScene):
         ], font_size=22)
         with self.voiceover(
             (
-            "The notes contain six problems with worked guidance. Pause on any one. The fifth is a build problem: "
-            "merge repeated loads only when the address and intervening memory effects justify it. Include "
-            "overlapping byte and word accesses, guarded loads and negative cases, then compare outputs before "
-            "measuring gains. The starred problem distinguishes a known fixed-register spill-everywhere algorithm "
-            "from a research extension. First reproduce the restricted result. Then define the cost, register "
-            "model and desired guarantee before investigating the literature. The exercise does not label that "
-            "already-solved special case an open problem."
+            
+            "Here are six problems. Pause on any of them. The fifth is one to build: when the program reads the "
+            "same place in memory twice, read it once. But only when you're sure that nothing changed in between. "
+            "Try it on cases where it mustn't happen, too. The starred one starts with a result about registers "
+            "that is already known. Rebuild it first, and then go looking for the place where the known part "
+            "ends."
         )
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
@@ -118,9 +114,10 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            "Next time. A whole programming language made of nothing but functions, Church's lambda calculus. "
-            "<bookmark mark='a'/> Types that tame it, <bookmark mark='b'/> a proof that well-typed programs cannot go wrong, <bookmark mark='c'/> and types inferred without "
-            "being written. Part 14, Lambda and Types."
+            "Next time. A whole programming language made of nothing but functions: Church's lambda calculus. "
+            "<bookmark mark='a'/> Types that tame it, <bookmark mark='b'/> a proof that well-typed programs can't "
+            "go wrong, <bookmark mark='c'/> and types worked out without anybody writing them. Part 14, Lambda "
+            "and Types."
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(pix.math(r"(\lambda x.\, x\,x)\,(\lambda x.\, x\,x)", HEAD, 170), r"a language made of functions alone", HEAD),

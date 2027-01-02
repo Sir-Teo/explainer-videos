@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, region, tree)
 
@@ -11,9 +12,25 @@ from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Languages(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sets()
         self.recognize()
         self.memory()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody knocks on your door, over and over. Was the number of knocks even? <bookmark mark='a'/> You "
+            "can tell with a single light switch. Flip it at every knock. <bookmark mark='b'/> Now there are long "
+            "knocks and short ones. Were there as many of each? <bookmark mark='c'/> One switch won't do any "
+            "more. So how much do you have to remember, to answer a yes-or-no question?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hand > door"), r"an even number of knocks?"),
+                B.Panel(B.row(pix.switch(0, 1.3), B.arrow(), pix.switch(1, 1.3), B.arrow(), pix.switch(0, 1.3), buff=0.6), r"one switch is enough"),
+                B.Panel(B.row(B.say_(r'long', '#5AC8FA', 110), B.say_(r'='), B.say_(r'short', '#FFD166', 80), B.say_(r'?', '#FFFFFF', 130), buff=0.5), r"as many of each?"),
+                B.Panel(picture("brain > ?"), r"how much must you remember?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Languages as sets of strings", r"What does it mean to recognize a language?", lit=(1956,), extra=((1956, r"Chomsky: \ three models of language"),), part=PART, said="Chapter one. Languages as sets of strings.")
@@ -79,7 +96,14 @@ class Languages(WatchScene):
         g.arrange(UP, buff=0.12).next_to(head, DOWN, buff=0.55)
         theme = label(r"the theme of this part: \ \textit{what a machine can recognize depends on what it can "
                       r"remember}", font_size=22, color=HEAD).to_edge(DOWN, buff=0.5)
-        with self.voiceover("What must a recognizer remember? <bookmark mark='a'/> Divisibility by three needs only the current remainder: finitely many states suffice for inputs of any length. <bookmark mark='b'/> Arbitrarily nested parentheses require an unbounded count of opens. A stack is sufficient. <bookmark mark='c'/> Linear-bounded machines have workspace proportional to input length. A Turing machine has no fixed finite workspace bound, although any finite computation visits only finitely many cells. <bookmark mark='d'/> The Chomsky hierarchy connects language classes to these machine models. More permitted memory changes what can be recognized; it does not mean every computation finishes.") as vo:
+        with self.voiceover(
+            "So how much must each machine remember? <bookmark mark='a'/> For multiples of three, just the "
+            "remainder so far. That's one of three things, however long the number gets. <bookmark mark='b'/> For "
+            "brackets inside brackets, it has to keep count of how many are open, and there's no limit to that. A "
+            "pile, called a stack, is enough. <bookmark mark='c'/> Some questions need scratch paper as long as "
+            "the input. And a Turing machine may use as much paper as it likes. <bookmark mark='d'/> Each kind of "
+            "memory goes with a kind of language. Noam Chomsky's hierarchy lines them up. More memory lets you "
+            "recognize more, though with the most powerful one you may wait for ever.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             for mk, r in zip('abc', g):
                 if mk != 'a':

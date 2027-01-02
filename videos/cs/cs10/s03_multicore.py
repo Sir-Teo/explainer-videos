@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bar_chart, core_box,
                                    fmt, load)
@@ -10,9 +12,25 @@ from videos.cs.cs10.common import (BG, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, 
 class Multicore(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shared()
         self.split()
         self.merges()
+
+    def way_in(self):
+        with self.voiceover(
+            "Four friends sort a huge jar of foreign coins into kinds. Each takes a quarter of the jar. <bookmark "
+            "mark='a'/> It goes beautifully, and they finish in no time. <bookmark mark='b'/> But now there are "
+            "four sets of little piles on the table, and somebody has to push them together. <bookmark mark='c'/> "
+            "One friend does that, pile by pile, while three sit and watch."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("coin > p4"), r"a quarter each"),
+                B.Panel(picture("seal"), r"done in no time"),
+                B.Panel(picture("coins_up*4"), r"four sets of piles"),
+                B.Panel(picture("p4/1"), r"one works, three watch"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Four cores, \ one Job", r"How do you split a program across cores?", part=PART, said="Chapter two. Four cores, one Job.")
@@ -81,16 +99,14 @@ class Multicore(WatchScene):
                     ).next_to(comb, UP, buff=0.25)
         with self.voiceover(
             (
-            "Here is the plan. <bookmark mark='a'/> Cut the text into four pieces of equal size, at word "
-            "boundaries. <bookmark mark='b'/> Each core counts the words of its piece, using Part 6's linear-scan "
-            "counting algorithm in an abstract feature model, in a table of its own. While they count, no core "
-            "ever writes anything another core reads, which removes conflicting table updates. Shared input, "
-            "allocation, boundaries and the final synchronization still need care. <bookmark mark='c'/> Then the "
-            "four tables must be combined into one, before selecting the top twenty. The estimate prices counting "
-            "and selected merge insertions on four of Part 8's cores at Pebble's clock, with the same model of "
-            "the core that gave the ledger its fifty-seven seconds. It omits routing and hashing scans, "
-            "communication, coherence, bandwidth contention, barriers and final output; it is a conditional "
-            "compute-cost projection, not a full multicore execution."
+            
+            "Here is the plan. <bookmark mark='a'/> Cut the text into four equal pieces, taking care not to cut a "
+            "word in half. <bookmark mark='b'/> Each core counts its own piece, in a table of its own, in the "
+            "same plain way as before: look down the list for every word. While they count, no core writes "
+            "anything another one reads, so they can't get in each other's way. <bookmark mark='c'/> Then the "
+            "four tables must become one, and we pick the top twenty. The time we'll give is an estimate, using "
+            "the same model core that took fifty-seven seconds alone. It leaves out the cost of cores talking to "
+            "each other and queuing for memory, so a real chip would be a little slower."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(text), FadeIn(tl))
@@ -163,4 +179,3 @@ class Multicore(WatchScene):
             self.play(FadeIn(why))
         self.wait(0.3)
         self.clear_scene()
-

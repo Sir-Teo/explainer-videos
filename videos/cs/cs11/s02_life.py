@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble.isa import Instr, encode
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FILE_COLORS, FUNC, HEAD, NO, PART, YES, code, load,
@@ -9,8 +11,24 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FILE_COLORS, FUNC, HEAD
 class Life(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tower()
         self.journey()
+
+    def way_in(self):
+        with self.voiceover(
+            "A play begins as a page of words. <bookmark mark='a'/> Somebody has to cast it, build the scenery "
+            "and hang the lights. Somebody has to unlock the theatre. <bookmark mark='b'/> Only when the curtain "
+            "goes up is there anything to watch. <bookmark mark='c'/> A program begins as a page of words as "
+            "well. Quite a lot happens backstage between typing it and seeing it run."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('quill', 2.5), B.arrow(), B.pic('exam', 2.2), buff=0.7), r"a page of words"),
+                B.Panel(picture("p4 + light_bulb + key"), r"the work backstage"),
+                B.Panel(picture("stage"), r"the curtain goes up"),
+                B.Panel(picture("code_page > rocket"), r"from typed to running"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"A program's life", r"What happens between writing a program and running it?", part=PART, said="Chapter one. A program's life.")
@@ -35,16 +53,15 @@ class Life(WatchScene):
         rows.arrange(DOWN, buff=0.28, aligned_edge=LEFT).move_to(DOWN * 0.15 + LEFT * 0.3)
         with self.voiceover(
             (
-            "Follow the build pipeline from text to a process. <bookmark mark='a'/> Source code describes the "
-            "program in a language. <bookmark mark='b'/> A compiler can translate it into assembly; Part 13 "
-            "builds that stage. Real toolchains may combine stages or use an intermediate representation. "
-            "<bookmark mark='c'/> The assembler encodes instructions and records unresolved symbols as "
-            "relocations in an object file. <bookmark mark='d'/> The linker combines objects and libraries, lays "
-            "out sections and resolves references that can be fixed at link time. Dynamic references can remain "
-            "for later. <bookmark mark='e'/> On Linux, the loader maps the executable's segments, arranges "
-            "zero-filled memory and an initial stack, and transfers control to the entry point or dynamic linker. "
-            "Runtime startup eventually calls main. Mapping need not read every file page immediately; demand "
-            "paging comes in Part 32."
+            
+            "Four tools turn your text into something that runs. <bookmark mark='a'/> You start with source code, "
+            "in a language people can read. <bookmark mark='b'/> The compiler turns it into assembly, which is "
+            "one line for each instruction. We'll build one soon. <bookmark mark='c'/> The assembler turns those "
+            "lines into the numbers a machine understands. Where it doesn't know an address yet, it leaves a hole "
+            "and a note. Those notes are called relocations. <bookmark mark='d'/> The linker joins the pieces, "
+            "decides where each one goes, and fills the holes. A few can be left until later. <bookmark "
+            "mark='e'/> The loader puts the result into memory, sets up an empty stack, and jumps to the first "
+            "instruction. Now it isn't a file any more. It's running, and we call it a process."
         )
         ) as vo:
             self.play(FadeIn(head))

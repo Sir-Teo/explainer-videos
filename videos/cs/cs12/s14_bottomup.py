@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region)
 
@@ -17,10 +20,26 @@ def act(a):
 class BottomUp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shift_reduce()
         self.items()
         self.family()
         self.tools()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're emptying a box of parts, and there's no picture on the lid. <bookmark mark='a'/> You lay them "
+            "out one by one. Four legs and a board: that's a table, and from now on it's one thing. <bookmark "
+            "mark='b'/> Then four more parts turn out to be a chair. <bookmark mark='c'/> A table and four "
+            "chairs: it's a dining set. You never guessed. You waited until you could see it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("parcel > ?"), r"no picture on the lid"),
+                B.Panel(B.row(pix.cells([''] * 5, side=0.9), B.arrow(), B.say_(r'table', '#4CD98A', 110), buff=0.6), r"five parts become one thing"),
+                B.Panel(B.row(pix.cells([''] * 4, side=0.9), B.arrow(), B.say_(r'chair', '#5AC8FA', 110), buff=0.6), r"then a chair"),
+                B.Panel(B.row(B.say_(r'table', '#4CD98A', 80), B.say_(r'+'), B.say_(r'4 chairs', '#5AC8FA', 80), B.arrow(), B.say_(r'dining set', '#FFD166', 90), buff=0.4), r"no guessing, just waiting"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Bottom-up parsing", r"Can a parser decide \textit{after} seeing the whole phrase?", lit=(1965, 1975), extra=((1965, r"Knuth: \ LR($k$)"), (1975, r"Johnson: \ yacc")), part=PART, said="Chapter thirteen. Bottom-up parsing.")
@@ -105,7 +124,13 @@ class BottomUp(WatchScene):
         # The hidden glow starts at the origin; use only visible nodes/edges for layout.
         path_layout = VGroup(path.edges, path.nodes)
         path.shift(UP * (boxes.get_bottom()[1] - 0.18 - path_layout.get_top()[1]))
-        with self.voiceover("LR items make the shift-or-reduce decision mechanical. <bookmark mark='a'/> An item is a production with a dot marking progress. Each state collects items that can be active together; this grammar has twelve such states. <bookmark mark='b'/> Read a viable stack prefix through the automaton. The connected example follows T, then star, then F; the state numbers under the item boxes are the corresponding stack path. The current state summarizes what prefixes can follow. <bookmark mark='c'/> In the two red states, a completed E-to-T item requests reduction, while another item permits shifting star. LR zero supplies no lookahead to distinguish those actions, so the table has conflicts.") as vo:
+        with self.voiceover(
+            "The notes with dots come back here, to settle when to shift and when to reduce. <bookmark mark='a'/> "
+            "Each box is a state: all the rules we might be in the middle of. For this grammar there are twelve. "
+            "<bookmark mark='b'/> As symbols go onto the stack, we walk from box to box. Here we've followed T, "
+            "then star, then F. So the box we're in sums up everything on the stack. <bookmark mark='c'/> Look at "
+            "the two red boxes. In each, one rule is finished and says: reduce. Another says: wait, there may be "
+            "a star coming. Without looking ahead, the machine can't choose. That's called a conflict.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(boxes[0]), FadeIn(pts[0]), run_time=0.6)
             vo.wait_until('a')
@@ -138,17 +163,15 @@ class BottomUp(WatchScene):
                    font_size=21, color=YES).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "Lookahead can resolve these conflicts. <bookmark mark='a'/> SLR allows a reduction only when the "
-            "next token belongs to FOLLOW of the rule's left side. In this expression grammar, that removes the "
-            "LR zero conflicts. <bookmark mark='b'/> Canonical LR one attaches lookahead to items. This example "
-            "grows from twelve states to twenty-two. With standard end-marker conventions, LR grammars "
-            "characterize deterministic context-free languages, but not every grammar describing such a language "
-            "is already LR one. <bookmark mark='c'/> LALR merges canonical states with the same LR zero core and "
-            "combines lookaheads. It returns this example to twelve states, and handles the assignment grammar "
-            "that defeats SLR. Merging can introduce conflicts in other grammars that canonical LR one handles. "
-            "<bookmark mark='d'/> Yacc popularized LALR. Bison supports LALR and other construction modes; the "
-            "comparison here uses the selected LALR configuration rather than a claim about every Bison "
-            "invocation."
+            
+            "So let it look one token ahead. There are several ways. <bookmark mark='a'/> The simplest, called "
+            "SLR, reduces only if the next token can follow that kind of phrase somewhere in the language. For "
+            "our grammar, that's enough. <bookmark mark='b'/> The strongest is LR one. Each note carries its own "
+            "list of what may come next. But the machine grows, here from twelve boxes to twenty-two. <bookmark "
+            "mark='c'/> LALR is the compromise. Merge the boxes that differ only in those lists, and we're back "
+            "to twelve. It still handles a grammar that SLR can't. Now and then, merging brings a conflict back. "
+            "<bookmark mark='d'/> That bargain was a good one. The famous tool yacc used LALR, and so does bison, "
+            "unless you ask for something else."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*t.cells[0])), FadeIn(t.rule), FadeIn(VGroup(*t.cells[1])))

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, load, mono
 
@@ -11,10 +12,26 @@ from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, Y
 class Data(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.adts()
         self.subtyping()
         self.unsound()
         self.gradual()
+
+    def way_in(self):
+        with self.voiceover(
+            "A form asks: are you married? Yes, or no. And on the next line: name of your husband or wife. "
+            "<bookmark mark='a'/> Somebody ticks no, and writes a name. <bookmark mark='b'/> Now a person in an "
+            "office has to work out what that means. <bookmark mark='c'/> The form let somebody say a thing that "
+            "can't be true. A better form would have left no room for it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clipboard > ?"), r"married? and to whom?"),
+                B.Panel(B.row(B.say_(r'no', '#FF7A7A', 120), B.say_(r'+', '#FFFFFF', 110), B.say_(r'a name', '#5AC8FA', 110), B.say_(r'?!', '#FFD166', 130), buff=0.5), r"ticked no, and wrote a name"),
+                B.Panel(B.row(D.person(2.4), B.say_(r'?', '#FFFFFF', 150), buff=0.5), r"what does it mean?"),
+                B.Panel(picture("blueprint > seal"), r"a form that can't say it"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Data, subtyping and gradual types", r"How do real languages bend the rules?", lit=(2006,), extra=((2006, r"EC2 and S3; \ gradual typing"),), part=PART, said="Chapter fourteen. Data, subtyping and gradual types.")
@@ -36,16 +53,15 @@ class Data(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(src, RIGHT, buff=0.8)
         with self.voiceover(
             (
-            "Algebraic data types describe alternatives and their fields. <bookmark mark='a'/> A shape can be a "
-            "circle with a radius or a rectangle with width and height: a sum of products. <bookmark mark='b'/> "
-            "The propositions-as-types dictionary interprets these constructors as choices and pairs, with the "
-            "logical assumptions stated earlier. <bookmark mark='c'/> Pattern matching inspects the constructor. "
-            "Exhaustiveness checking can report missing cases, but language settings, wildcards and guards affect "
-            "the guarantee. Adding a triangle does not force every match to change if a wildcard already handles "
-            "it. Nested patterns need more analysis than counting constructor names. <bookmark mark='d'/> An "
-            "option type makes absence an explicit alternative. It can rule out an unhandled null dereference "
-            "when programs respect its interface; extracting a value can still require handling the empty case. "
-            "<bookmark mark='e'/> Make illegal states unrepresentable is a useful design goal."
+            
+            "So let's build better forms. <bookmark mark='a'/> A shape is a circle with a radius, or it's a "
+            "rectangle with a width and a height. It's one or the other, each with its own parts. Nothing in "
+            "between can be written. <bookmark mark='b'/> In the dictionary of proofs, that's or, and and. "
+            "<bookmark mark='c'/> To use a shape, you say what to do in each case, and the compiler can warn you "
+            "if you forgot one. Add a triangle, and it can show you where you still have to think, unless you "
+            "wrote: and anything else, do this. <bookmark mark='d'/> And what if there's nothing there? An option "
+            "says so openly: either something, or nothing. Tony Hoare, who invented the null reference, called it "
+            "his billion-dollar mistake. <bookmark mark='e'/> The motto is: make illegal states unrepresentable."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(src[:3]))
@@ -97,7 +113,15 @@ class Data(WatchScene):
             label(r"a type system can be useful without being sound: \ but then it promises less", font_size=22,
                   color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
-        with self.voiceover("This recorded TypeScript example shows an intentional soundness tradeoff. <bookmark mark='a'/> The Dog array is assigned to an Animal-array variable. A Cat is pushed through that alias, and the original Dog-array expression later calls bark on the new element. <bookmark mark='b'/> The recorded compiler accepts it with exactly the displayed strict flag. Strict is a bundle of checks, not every possible checking option; additional indexed-access checks can report other concerns. <bookmark mark='c'/> Running the emitted JavaScript with the recorded Node version raises a TypeError because bark is not a function. The types were erased and supplied no runtime store barrier. <bookmark mark='d'/> Java's covariant reference arrays use a different contract: a runtime component-type check can reject an incompatible store. Compare the static rules and runtime checks together. Useful typing tools can deliberately offer less than the no-stuck-state theorem of a sound calculus.") as vo:
+        with self.voiceover(
+            "Now watch a real language break that rule, on purpose. <bookmark mark='a'/> Here's a list of dogs. "
+            "We give it a second name, as a list of animals, and through that name we add a cat. Then we ask "
+            "every dog in the list to bark. <bookmark mark='b'/> TypeScript's strict checking sees nothing wrong. "
+            "<bookmark mark='c'/> When it runs, it crashes, because cats don't bark. The types were taken out "
+            "before the program started, so nobody was there to object. <bookmark mark='d'/> Java lets you do the "
+            "same, but it checks every time something is put into such an array, and stops the cat at the door. "
+            "TypeScript's designers knew what they were doing. They chose convenience. A type system can be very "
+            "useful without being watertight. It just promises less.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(src), run_time=0.6)
             vo.wait_until('a')
@@ -131,17 +155,14 @@ class Data(WatchScene):
         ).arrange(DOWN, buff=0.2).next_to(out, DOWN, buff=0.5)
         with self.voiceover(
             (
-            "Gradual typing studies how precise and imprecise type information can coexist. <bookmark mark='a'/> "
-            "A gradual unknown type is related to other types by a consistency relation, with checks determined "
-            "by the chosen semantics. TypeScript's any, its unknown type and Python's optional type hints make "
-            "different choices; these mechanisms should not all be treated as one sound cast calculus. <bookmark "
-            "mark='b'/> In the displayed TypeScript program, any allows forty-two to pass to a string-typed "
-            "parameter. Erasure leaves ordinary JavaScript execution, and the result printed here is NaN. No "
-            "runtime string contract was inserted. <bookmark mark='c'/> Sound gradual systems can insert boundary "
-            "checks and higher-order wrappers. A 2016 Typed Racket study measured very large slowdowns for some "
-            "partially typed configurations. That is a historical workload result, not a bound for every current "
-            "implementation. Coercion composition and other techniques improve particular costs. The research "
-            "exercise asks for a stated semantics and baseline before discussing guarantees."
+            
+            "Can you have some types and leave the rest out? That's called gradual typing. <bookmark mark='a'/> "
+            "TypeScript and Python let you add types a bit at a time. Where there isn't one, they mostly look the "
+            "other way. <bookmark mark='b'/> In this program, any lets the number forty-two into a function that "
+            "wants text. Nobody checks, and out comes NaN: not a number. <bookmark mark='c'/> A stricter way is "
+            "to check at every border between typed and untyped code. That's honest, and it can be slow. A study "
+            "of Typed Racket in 2016 found some mixtures that ran more than a hundred times slower. Since then "
+            "people have found better ways. How to have both, the promise and the speed, is the starred problem."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(src))

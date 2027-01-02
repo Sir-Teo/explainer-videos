@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region,
                                    tree)
@@ -16,10 +17,26 @@ RIGHT_TREE = ("E", [("E", ["id"]), "+", ("E", [("E", ["id"]), "*", ("E", ["id"])
 class Grammars(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rules()
         self.derive()
         self.ambiguity()
         self.dangling()
+
+    def way_in(self):
+        with self.voiceover(
+            "I saw the astronomer with the telescope. <bookmark mark='a'/> Did I use a telescope to see the "
+            "astronomer? <bookmark mark='b'/> Or was the astronomer carrying one? <bookmark mark='c'/> Every word "
+            "is the same, in the same order. What's different is which words belong together. If a sentence can "
+            "mean two things, a person can ask. A computer needs the grouping settled."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.say_(r'I saw the astronomer with the telescope', '#FFD166', 62), r"one sentence"),
+                B.Panel(B.row(B.people(1), B.pic('eye', 1.8), B.arrow(), B.pic('star', 1.8), B.people(1), buff=0.45), r"I had the telescope?"),
+                B.Panel(B.row(B.people(1), B.arrow(), B.people(1, color='#FFD166'), D.magnifier(1.8), buff=0.5), r"or did the astronomer?"),
+                B.Panel(B.row(pix.tree(('', ('', 'A', 'B'), 'C')), B.say_(r'or', '#FFFFFF', 70), pix.tree(('', 'A', ('', 'B', 'C'))), buff=0.9), r"which words belong together?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Context-free grammars", r"How do you describe a language with nesting?", lit=(1956, 1960), extra=((1956, r"Chomsky: \ phrase-structure grammars"),
@@ -126,7 +143,14 @@ class Grammars(WatchScene):
             label(r"and in general? \ ``Is this grammar ambiguous?'' \ is \textit{undecidable} \ (1962; \ Part 25)",
                   font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.4)
-        with self.voiceover("The dangling else illustrates a grammar choice. <bookmark mark='a'/> In if c then if c then x else x, the else could attach to the inner or outer if. <bookmark mark='b'/> This ambiguous grammar permits both trees; the finite enumeration displays the two choices. <bookmark mark='c'/> Many language specifications choose the nearest unmatched if. That convention can be expressed by a suitable grammar or by parser resolution rules; it is not supplied by this ambiguous grammar alone. <bookmark mark='d'/> Pebble avoids the choice by requiring braces around each branch. <bookmark mark='e'/> Finding two trees proves a particular grammar ambiguous. Deciding whether an arbitrary context-free grammar is ambiguous is undecidable. Failure to find a counterexample by finite testing would not prove unambiguity.") as vo:
+        with self.voiceover(
+            "Here's a famous trap. <bookmark mark='a'/> If it rains, then if it's cold, stay in, else go out. "
+            "Which if does the else belong to? <bookmark mark='b'/> This grammar allows both, and here are the "
+            "two trees. <bookmark mark='c'/> Most languages say: the nearest one. That's an extra rule, because "
+            "the grammar alone doesn't decide. <bookmark mark='d'/> Pebble makes you put braces round every "
+            "branch, so the question never comes up. <bookmark mark='e'/> Can a program find out, for any grammar "
+            "you give it, whether it's ambiguous? No. It has been proved that nothing can always tell. If you've "
+            "looked and found no double meaning, that only means you haven't found one yet.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(src), run_time=0.6)
             vo.wait_until('a')

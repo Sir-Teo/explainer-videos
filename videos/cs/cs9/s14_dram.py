@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, bar_chart, box,
                                   fmt, load)
@@ -14,9 +15,25 @@ from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Dram(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.inside()
         self.rowbuffer()
         self.beyond()
+
+    def way_in(self):
+        with self.voiceover(
+            "Some old filing cabinets let you open only one drawer at a time, so that they don't tip over. "
+            "<bookmark mark='a'/> Three letters from the same drawer, and you're done in a moment. <bookmark "
+            "mark='b'/> Three letters from three drawers means open, close, open, close, open. <bookmark "
+            "mark='c'/> The main memory in your computer works rather like that cabinet."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("folder"), r"one drawer at a time"),
+                B.Panel(picture("folder > envelope*3"), r"same drawer: quick"),
+                B.Panel(B.row(D.folder(1.7), B.arrow(), D.folder(1.7), B.arrow(), D.folder(1.7), buff=0.4), r"three drawers: open, close, open"),
+                B.Panel(B.pic('slots', 2.8), r"main memory is like this"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Inside DRAM", r"Why is main memory slow, \ and when is it fast?", lit=(1966,), extra=((1966, r"Dennard's one-transistor cell"),), part=PART, said="Chapter thirteen. Inside DRAM.")
@@ -37,15 +54,13 @@ class Dram(WatchScene):
             flush("refresh interval depends on \\\\ device, temperature and mode", font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(RIGHT, buff=0.35).shift(UP * 0.3)
         with self.voiceover(
-            "A DRAM bank contains arrays of cells and sense amplifiers that hold an open row. This diagram uses an "
-            " eight-kibibyte row and assigned timing values. <bookmark mark='a'/> Activation senses a "
-            "row's small charge differences and restores the cells while holding their values in the sense "
-            "amplifiers. <bookmark mark='b'/> A read command selects columns for transfer, subject to the device and "
-            "interface timings. <bookmark mark='c'/> To switch rows, the controller observes minimum active-time and "
-            "other constraints, closes the row and precharges the bitlines before a new activation. Precharge itself "
-            "is not simply a delayed cache-style write-back. <bookmark mark='d'/> Refresh restores charge "
-            "periodically, with intervals depending on device, temperature and mode. The fourteen-nanosecond numbers "
-            "and sixty-four-millisecond example are teaching choices, not universal end-to-end memory timings."
+            "Inside a memory chip, each bit is a tiny charge, and the bits sit in rows. Only one row can be open "
+            "at a time. <bookmark mark='a'/> To open a row, the chip senses all its little charges at once, holds "
+            "their values in a buffer, and tops the charges up again. <bookmark mark='b'/> Then it can hand over "
+            "any columns you ask for from that row. <bookmark mark='c'/> If you want a different row, it must "
+            "close this one and get the wires ready before it opens the next. <bookmark mark='d'/> And the "
+            "charges leak, so every row has to be topped up again and again, often every sixty-four milliseconds. "
+            "That's called refresh. The times on screen are typical teaching numbers, and real chips vary."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rows), FadeIn(buf), FadeIn(bl))
             vo.wait_until("a")

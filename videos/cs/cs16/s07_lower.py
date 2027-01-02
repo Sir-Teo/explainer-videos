@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import itertools
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -43,10 +44,26 @@ def insertion_tree():
 class Lower(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tree()
         self.bound()
         self.small()
         self.adversary()
+
+    def way_in(self):
+        with self.voiceover(
+            "Think of an animal. I may ask you questions, and you'll only say yes or no. <bookmark mark='a'/> "
+            "With one question I can tell two animals apart. With two questions, four. With three, eight. "
+            "<bookmark mark='b'/> So for a thousand animals, nine questions can't be enough, however clever I am. "
+            "<bookmark mark='c'/> Could we say something like that about sorting?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('elephant', 2.2), B.pic('owl', 2.0), B.pic('crab', 2.0), B.say_(r'?', '#FFFFFF', 150), buff=0.5), r"yes or no, nothing more"),
+                B.Panel(B.say_(r'2, \; 4, \; 8, \; ...', '#5AC8FA', 140), r"each question doubles it"),
+                B.Panel(B.row(B.say_(r'$2^9 = 512$', '#FF7A7A', 120), B.say_(r'$<$', '#FFFFFF', 120), B.say_(r'1000', '#FFD166', 120), buff=0.5), r"nine can't be enough"),
+                B.Panel(picture("heights > ?"), r"is sorting like that?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"The comparison lower bound", r"Can any sort beat $n \log n$?", lit=(1959,), extra=((1959, r"Ford and Johnson: \ merge insertion"),), part=PART, said="Chapter six. The comparison lower bound.")
@@ -151,16 +168,17 @@ class Lower(WatchScene):
     def adversary(self):
         with self.voiceover(
             (
-            "An adversary can also prove a lower bound. <bookmark mark='a'/> To find the maximum among distinct "
-            "items, every other item must lose a comparison: n minus one are necessary and sufficient. <bookmark "
-            "mark='b'/> Separate scans for minimum and maximum cost nearly twice n. <bookmark mark='c'/> Pair the "
-            "items first. Search the winners for the maximum and the losers for the minimum; an unpaired item "
-            "participates in both searches. <bookmark mark='d'/> The count is floor of n over two plus twice "
-            "ceiling of n over two minus one: ceiling of three n over two minus two, valid for odd and even n. "
-            "<bookmark mark='e'/> For the lower bound, all but the maximum must lose, and all but the minimum "
-            "must win. Only comparisons between two untouched items need provide two new facts; the adversary can "
-            "limit the others to one. At most floor of n over two comparisons join untouched pairs. <bookmark "
-            "mark='f'/> Counting those facts yields the same bound. Problem three completes the proof."
+            
+            "Here's another way to prove a limit: play against an enemy. <bookmark mark='a'/> To find the tallest "
+            "of n people, every other one must lose at least once. So you need n minus one questions, and that's "
+            "enough. <bookmark mark='b'/> Tallest and shortest, one after the other, take nearly twice as many. "
+            "<bookmark mark='c'/> But try this. Pair everybody up first. The tallest must be among the winners, "
+            "and the shortest among the losers. If someone's left over, they join both groups. <bookmark "
+            "mark='d'/> That takes about three questions for every two people, instead of four. <bookmark "
+            "mark='e'/> Can you do better? The enemy answers as unhelpfully as they can. Only a question about "
+            "two people who've never been asked before can teach you two things. Any other teaches you one. And "
+            "there are only so many fresh pairs. <bookmark mark='f'/> Count the things you have to learn, and out "
+            "comes the same number. Problem three has the details."
         )
         ) as vo:
             B.storyboard(self, vo, "abcdef", [

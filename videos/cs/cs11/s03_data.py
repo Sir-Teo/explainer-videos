@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, region)
 
@@ -20,9 +23,25 @@ def byte_row(vals, colors, w=0.75, h=0.55, font_size=20, labels=None):
 class Data(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.endian()
         self.padding()
         self.arrays()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two friends agree to meet on four slash five. <bookmark mark='a'/> One is from New York, and turns "
+            "up on the fifth of April. The other is from London, and arrives on the fourth of May. <bookmark "
+            "mark='b'/> They had exactly the same digits. They had never agreed which one comes first. <bookmark "
+            "mark='c'/> Computers have the very same quarrel, about every number they store."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('calendar', 2.5), B.say_(r'4/5', '#FFD166', 170), buff=0.8), r"let's meet then"),
+                B.Panel(B.row(B.say_(r'5 April', '#5AC8FA', 110), B.say_(r'4 May', '#FF7A7A', 110), buff=1.2), r"New York, London"),
+                B.Panel(B.row(B.say_(r'4/5', '#FFD166', 130), B.say_(r'='), B.say_(r'4/5', '#FFD166', 130), buff=0.6), r"the same digits"),
+                B.Panel(B.row(pix.cells(('0A', '0B', '0C', '0D'), side=1.2, size=46), B.pic('swap', 1.8), buff=0.7), r"which end goes first?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Data in memory", r"How does a program's data become bytes?", lit=(1980,), extra=((1980, r"Cohen: \ ``On holy wars''"),), part=PART, said="Chapter two. Data in memory.")
@@ -45,7 +64,14 @@ class Data(WatchScene):
                     ).next_to(g2, DOWN, buff=0.25)
         cohen = label(r"the names: \ Danny Cohen \ (1980), \ after the egg-breaking wars of \textit{Gulliver's "
                       r"Travels}", font_size=20, color=HEAD).to_edge(DOWN, buff=0.35)
-        with self.voiceover("Memory has byte addresses, while many values span several bytes. <bookmark mark='a'/> A 32-bit word occupies four bytes; endianness specifies their order. <bookmark mark='b'/> Big-endian puts the most significant byte at the lowest address. Many network protocols use this network byte order; each protocol defines its own encoding. <bookmark mark='c'/> Little-endian puts the least significant byte first. x86, the usual Arm configuration and our Pebble use it. The compiled host probe displays zero D, zero C, zero B, zero A for hexadecimal zero A zero B zero C zero D. <bookmark mark='d'/> Danny Cohen's 1980 essay borrowed the names from Gulliver's Travels. Neither order changes the value when decoded consistently; a format mismatch changes what the same bytes mean.") as vo:
+        with self.voiceover(
+            "Memory is numbered byte by byte, but most numbers need several bytes. <bookmark mark='a'/> A 32-bit "
+            "word takes four. In what order? <bookmark mark='b'/> Big-endian puts the biggest part first, the way "
+            "we write numbers. Many network protocols do it. <bookmark mark='c'/> Little-endian puts the smallest "
+            "part first. Most laptops and phones do that, and so does Pebble. Here is this computer's answer: "
+            "zero D, zero C, zero B, zero A. <bookmark mark='d'/> The names come from Gulliver's Travels, where "
+            "people fight over which end of an egg to crack. Either way works, as long as both sides agree. If "
+            "they don't, the same four bytes mean a different number.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(Write(val), run_time=0.6)
             vo.wait_until('a')
@@ -137,7 +163,15 @@ class Data(WatchScene):
             label(r"\texttt{a[i]} is \texttt{*(a + i)}: \ indexing is pointer arithmetic", font_size=21, color=DATA),
             label("basic Pebble does not check logical array bounds: chapter 14", font_size=21, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.5)
-        with self.voiceover("An array gives indexing a regular address calculation. <bookmark mark='a'/> Take a C array with three rows and four columns of four-byte integers. <bookmark mark='b'/> Its rows are consecutive: row-major order. Fortran normally uses column-major order; other languages may instead store references to separate row objects. <bookmark mark='c'/> Within this C array, element i, j starts at base plus four times the quantity four i plus j. <bookmark mark='d'/> In C, adding one to a typed pointer advances by the size of its element, and a of i is defined through pointer addition and dereference. These operations have object-bound and lifetime rules: a pointer is more than an unrestricted permission to access any numeric address. Our basic Pebble hardware does not check an array's logical bounds; the Frontier adds a toy capability check.") as vo:
+        with self.voiceover(
+            "An array makes finding things easy, because everything sits at regular steps. <bookmark mark='a'/> "
+            "Take three rows of four integers, four bytes each. <bookmark mark='b'/> C puts them in memory row "
+            "after row. Fortran goes column after column, and some languages keep each row somewhere else. "
+            "<bookmark mark='c'/> So the item in row i, column j, is at the start, plus four times the quantity "
+            "four i plus j. One sum, and you're there. <bookmark mark='d'/> C does this sum for you. Add one to a "
+            "pointer, and it moves on by one whole item, and a of i is just short for that. But nothing in C, or "
+            "in our Pebble, checks that i is inside the array. Remember that, because it's how the attack gets "
+            "in.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(grid), FadeIn(gl), run_time=0.6)
             vo.wait_until('a')

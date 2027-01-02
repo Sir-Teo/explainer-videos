@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, load, mono, region
 
@@ -11,10 +12,26 @@ from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, Y
 class Normalization(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.omega()
         self.theorem()
         self.measured()
         self.price()
+
+    def way_in(self):
+        with self.voiceover(
+            "Here's a game with coins. Hand in any coin, and you get back as many smaller ones as you like. "
+            "<bookmark mark='a'/> Ask for a thousand pennies, if you want. Pennies can't be changed, so those you "
+            "throw away. <bookmark mark='b'/> The heap can grow enormous. <bookmark mark='c'/> And yet the game "
+            "always ends. How can something keep growing, and still be sure to stop?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.coin(1.1), B.arrow(), B.many(lambda k: D.coin(0.36), 10, 5), buff=0.6), r"one coin for many smaller ones"),
+                B.Panel(B.row(D.coin(1.2), B.arrow(), B.say_(r'$1000$', '#5AC8FA', 150), buff=0.5), r"as many as you like"),
+                B.Panel(picture("coins_up"), r"the heap can grow huge"),
+                B.Panel(B.row(B.pic('coins_up', 2.4), B.arrow(), B.pic('stop_sign', 2.2), buff=0.5), r"and it always ends"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, "Why the typed core terminates", r"What do types cost?", lit=(1967,), extra=((1967, r"Tait: \ strong normalization"),), part=PART, said="Chapter nine. Why the typed core terminates.")
@@ -35,15 +52,14 @@ class Normalization(WatchScene):
         ).arrange(DOWN, buff=0.25).next_to(t, DOWN, buff=0.5)
         with self.voiceover(
             (
-            "Try typing lambda x, x x with finite simple types. <bookmark mark='a'/> In its function position, x "
-            "must have some arrow type A to B. <bookmark mark='b'/> The same x is also its own argument, which "
-            "must have type A. Simple typing gives that binder one monomorphic type. <bookmark mark='c'/> "
-            "Unification therefore demands A equals A to B, with A occurring inside its own proposed definition. "
-            "<bookmark mark='d'/> No finite simple type solves this equation. Recursive-type systems or richer "
-            "polymorphic rules are different systems and require their own reasoning. <bookmark mark='e'/> Our "
-            "Hindley Milner engine rejects this application with its occurs check. Omega and Y are untypable in "
-            "the recursion-free simply typed calculus. Their rejection is a fact about this typing discipline; it "
-            "is not a claim that every language with static types rejects all self-application or recursion."
+            
+            "Omega ran for ever because it was handed itself. Can we give a type to lambda x, x x? <bookmark "
+            "mark='a'/> x is used as a function. So its type must be an arrow, from some A to some B. <bookmark "
+            "mark='b'/> But x is also what gets handed over. So its type must be A. <bookmark mark='c'/> Then A "
+            "equals A to B. And that A is again A to B, and so on, inside itself for ever. <bookmark mark='d'/> "
+            "No finite type can do that. Here, every type is finite. <bookmark mark='e'/> So our type checker "
+            "says no. Omega can't be written, and neither can Y, the trick for recursion. Other, richer type "
+            "systems do find ways to allow them. This one doesn't."
         )
         ) as vo:
             self.play(FadeIn(head), Write(t))
@@ -81,7 +97,12 @@ class Normalization(WatchScene):
             label(r"no finite test proves termination; \ for the typed ones, \ the theorem does", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.5).shift(UP * 0.2)
-        with self.voiceover("The experiment compares two generated populations. <bookmark mark='a'/> Of two thousand random closed untyped terms, one hundred and thirty-six do not finish within four hundred normal-order steps. That means the budget was exhausted; it does not independently prove that each of those terms diverges. The sampling grammar and seed define this population. <bookmark mark='b'/> All five thousand terms in the separate well-typed sample finish within the evaluator's limits. No finite experiment establishes universal termination. For the recursion-free simply typed calculus, strong normalization supplies the general theorem. The bar chart reports the samples; the proof explains the model's guarantee.") as vo:
+        with self.voiceover(
+            "Let's watch it happen. <bookmark mark='a'/> We made two thousand random terms without types. After "
+            "four hundred steps, one hundred and thirty-six of them were still going. Some of those may stop "
+            "later. We simply ran out of patience. <bookmark mark='b'/> Then the five thousand terms with types. "
+            "Every one of them finished. Counting could never prove that it's always so, because there are "
+            "endless terms we didn't try. The theorem can.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(bars.bars[0]), FadeIn(bars.vals[0]), FadeIn(bars.names[0]), FadeIn(yl), FadeIn(side[0]), run_time=0.6)
             vo.wait_until('a')
@@ -108,7 +129,14 @@ class Normalization(WatchScene):
                    label("total logical core; partial, unsafe and noncomputable facilities have separate rules", font_size=19,
                          color=GREY_A)).arrange(DOWN, buff=0.12),
         ).arrange(RIGHT, buff=0.8).next_to(fix, DOWN, buff=0.5)
-        with self.voiceover("Strong normalization has a precise boundary. <bookmark mark='a'/> The simply typed calculus without general recursion cannot express a divergent computation, so it is not Turing complete. Diagonal arguments also restrict universal evaluation with a common type of program codes. Encoding assumptions matter: differently typed notions of self-interpretation need separate treatment. <bookmark mark='b'/> A general fixed-point operator changes the calculus. Given a function from T to T, fix produces a T, and its unfolding can continue forever. Safety can survive this extension even though termination does not. <bookmark mark='c'/> ML, Haskell and OCaml support general recursion. Proof assistants keep their trusted logical core consistent by restricting recursive definitions or requiring termination arguments. Their executable facilities can also include partial, unsafe or noncomputable features with carefully separated trust rules. The theorem concerns the specified core, not every command a proof-assistant installation can execute.") as vo:
+        with self.voiceover(
+            "That safety has a price. <bookmark mark='a'/> If every program stops, then some programs can't be "
+            "written at all. In particular, this language can't express everything a computer can do. <bookmark "
+            "mark='b'/> So real languages put recursion back, as a special extra called fix. Now programs may run "
+            "for ever again. But they still never get stuck: that half of the promise survives. <bookmark "
+            "mark='c'/> ML, Haskell and OCaml all made that choice. Proof assistants choose the other way. At "
+            "their core, every definition has to stop, because there a program that never ends could prove "
+            "anything at all. Around the core they allow more, and keep it carefully apart.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(pts[:2]), run_time=0.6)
             vo.wait_until('a')

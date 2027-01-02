@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, mono, region)
 
@@ -11,10 +12,27 @@ from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, 
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.employment()
         self.superopt()
         self.egraph()
         self.open()
+
+    def way_in(self):
+        with self.voiceover(
+            "Take a scrambled Rubik's cube. How few turns will solve it? <bookmark mark='a'/> People kept finding "
+            "shorter ways. In 2010, with a great deal of computer time, it was settled: twenty turns are always "
+            "enough, and sometimes needed. <bookmark mark='b'/> So for the cube, we know the best there is. "
+            "<bookmark mark='c'/> Could we ever say that about a program? That nothing shorter, or faster, can "
+            "exist?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.grid(('rgb', 'yor', 'bwg'), side=0.95, colors=dict(r='#F25F5C', g='#4CD98A', b='#5BA8FF', y='#FFD166', o='#FF9F43', w='#FFFFFF')), B.say_(r'?', '#FFFFFF', 150), buff=0.7), r"how few turns?"),
+                B.Panel(B.say_(r'20', '#FFD166', 220), r"always enough, sometimes needed"),
+                B.Panel(picture("trophy"), r"the best there is"),
+                B.Panel(picture("code_page > ?"), r"is this the best program?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ searching for the best program", r"Can a machine find the optimal "
@@ -28,7 +46,16 @@ class Frontier(WatchScene):
                         right_narration="It doesn't, and in general it can't: finding the best equivalent program is undecidable. "
                                         "It applies rules that usually help.")
         self.clear_scene()
-        with self.voiceover("An optimizing compiler usually improves a program according to selected costs; it does not promise the best equivalent program. <bookmark mark='a'/> Even deciding whether a particular replacement is legal can be impossible in a general language with unbounded computation. <bookmark mark='b'/> Consider a program that simulates an arbitrary machine M and prints a character if M halts. A silent infinite loop has the same observable behavior precisely when M never halts. <bookmark mark='c'/> An always-correct decision procedure for that equivalence would decide halting. This argument needs the unbounded semantic model; a fixed finite-memory Pebble machine has a finite state space, even if exhaustive analysis is impractical. It also does not assume an optimizer chooses one canonical spelling among equally short programs. <bookmark mark='d'/> Appel's full-employment theme is that compiler improvement keeps confronting such limits. For small restricted instruction fragments, however, candidate search and proof can still be useful.") as vo:
+        with self.voiceover(
+            "An optimizing compiler makes programs better. It never promises the best. <bookmark mark='a'/> Even "
+            "asking whether two programs do the same thing can be impossible to answer. <bookmark mark='b'/> "
+            "Picture a program that runs some machine M, and prints a letter if M ever stops. Could we replace it "
+            "with a program that does nothing at all, for ever? Only if M never stops. <bookmark mark='c'/> So a "
+            "compiler that could always tell would also solve the halting problem, and nobody can. That needs "
+            "memory without limit. A real machine has a limit, but checking everything it could do would take far "
+            "too long. <bookmark mark='d'/> Appel's name for this is full employment for compiler writers: there "
+            "will always be something left to improve. For small restricted pieces of code, though, we can search "
+            "for the best, and that's what comes next.") as vo:
             B.storyboard(self, vo, ["a", "b", "c", "Appel's", "For small restricted"], [
                 B.Panel(B.then(B.pair(B.pic("code_page")), B.pair(B.pic("code_page"))), r"better, not best"),
                 B.Panel(B.pair(B.pic("code_page"), B.say_(r"$=$", "#FF7A7A"), B.say_(r"?", "#FF7A7A"), h=2.2, w=3.0, buff=0.6), r"even “the same?” can be impossible"),
@@ -63,7 +90,16 @@ class Frontier(WatchScene):
                          mono_cols=(0, 2)).next_to(steps, DOWN, buff=0.35).set_x(0)
         absrow = [k for k, t in enumerate(so["targets"]) if t["name"] == "|x|"][0]
         explain = label("$|x|$: \\ $(x+(x\\gg31))\\oplus(x\\gg31)$; \\ wraps at $x=-2^{31}$", font_size=19, color=HEAD).to_edge(DOWN, buff=0.3)
-        with self.voiceover("Massalin's 1987 superoptimizer searched small instruction sequences. Our demonstration borrows that idea, with an important limit. <bookmark mark='a'/> It searches increasing candidate lengths over selected register operations, immediate forms and available values. Finite test inputs reject many candidates quickly. <bookmark mark='b'/> A separate z3 check asks whether each survivor equals its specification for every encoded thirty-two-bit input. That proof concerns the arithmetic fragment and specified output, not memory, calling conventions or an entire compiler. <bookmark mark='c'/> The table shows short sequences whose equivalence checks succeeded. Our pruning merges prefixes that agree only on finite tests, so the search can miss useful alternatives. The first found length is not a certificate of global shortestness, even though an accepted equivalence proof is meaningful. <bookmark mark='d'/> The absolute-value sequence uses arithmetic sign shift, addition and exclusive-or. At the most negative signed word, the mathematical positive answer is unrepresentable; the specification returns the wrapped word. Signed division by two instead needs rounding toward zero. The min sequence is checked against signed comparison, including extreme inputs.") as vo:
+        with self.voiceover(
+            "In 1987 a researcher named Massalin had a bold idea: for a very short piece of code, just try everything. We "
+            "built a small version. <bookmark mark='a'/> Try every program of one instruction, then two, then "
+            "three. A few test numbers throw most of them out at once. <bookmark mark='b'/> For those that "
+            "survive, a prover called z3 checks every possible input, more than four billion of them, by logic. "
+            "That covers sums like these, and leaves out memory and calls. <bookmark mark='c'/> Here are some we "
+            "found. They're proved correct. They aren't proved to be the shortest, because our search takes some "
+            "short cuts of its own. <bookmark mark='d'/> The absolute value needs no branch at all: shift, add, "
+            "exclusive-or. Even the edges are right. The most negative number has no positive partner in "
+            "thirty-two bits, and it wraps round to itself, just as the rules say.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(steps[:2]), run_time=0.6)
             vo.wait_until('a')
@@ -130,19 +166,16 @@ class Frontier(WatchScene):
                 n.width = 6.0
         with self.voiceover(
             (
-            "Equality saturation keeps alternatives instead of committing to the first rewrite. <bookmark "
-            "mark='a'/> In this example, a times two times two uses rules valid for our wrapping thirty-two-bit "
-            "words. Other integer and floating-point semantics require their own rules. <bookmark mark='b'/> A "
-            "one-way pass might turn the inner multiply into a shift before a multiplication-combining rule sees "
-            "it. That illustrates a phase-ordering choice. <bookmark mark='c'/> An e-graph stores equivalence "
-            "classes and shared expression structure. It can retain a times two and a shifted left by one as "
-            "alternatives in one class. <bookmark mark='d'/> Rewriting expands and merges these classes. Our "
-            "small example reaches the displayed alternatives, but general saturation need not terminate or stay "
-            "small. Practical systems stop at time, size or iteration limits. <bookmark mark='e'/> Extraction "
-            "chooses a represented expression under a specified cost model; here a single shift by two wins. "
-            "Optimal tree-cost extraction is different from optimizing shared programs or proving global "
-            "machine-code optimality. Tate and colleagues introduced equality saturation, and egg made it "
-            "practical for many applications with domain-specific rewrite rules."
+            
+            "The order of the tricks matters. Do one too early, and you may block a better one. What if you never "
+            "had to choose? <bookmark mark='a'/> Take a times two times two. Several rules apply, and all of them "
+            "are true for our thirty-two-bit numbers. <bookmark mark='b'/> If you turn the first multiplication "
+            "into a shift straight away, the rule that joins two multiplications doesn't fit any more. <bookmark "
+            "mark='c'/> So keep both. An e-graph is a structure that holds all the ways we know of writing the "
+            "same thing, side by side. <bookmark mark='d'/> Each rule adds more ways, until nothing new comes, or "
+            "until you run out of patience, because these can grow very large. <bookmark mark='e'/> Only then do "
+            "you choose the cheapest. Here it's one shift by two. Ross Tate and his colleagues introduced this, "
+            "and a library called egg has made it practical for all sorts of jobs."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(start))
@@ -161,7 +194,16 @@ class Frontier(WatchScene):
 
 
     def open(self):
-        with self.voiceover("These directions require carefully stated problems. <bookmark mark='a'/> Strict SSA makes uniform-register graph coloring tractable. Spill selection and copy coalescing add different optimization problems. For spill-everywhere without holes, a fixed number of registers already has known polynomial algorithms; allowing that number as input can make the chordal-graph problem hard. The notes separate these cases. <bookmark mark='b'/> E-graph extraction depends on whether costs count expression occurrences or shared computations. Some formulations admit simple dynamic programming; sharing and extra constraints can create harder problems. <bookmark mark='c'/> Verified optimization also faces an engineering frontier: supported language features, target coverage, proof effort, compilation time and generated-code performance. CompCert's published speed comparisons name particular targets and compiler versions. They are not a universal ranking against current optimization levels. <bookmark mark='d'/> Extending synthesis and validation to loops adds state, memory, invariants and termination questions. No five-instruction cutoff defines that entire field. <bookmark mark='e'/> Our starred exercise starts by reproducing a known restricted spilling result, then asks for a precisely scoped research investigation.") as vo:
+        with self.voiceover(
+            "What don't we know yet? <bookmark mark='a'/> In SSA form, sharing out registers is easy, as long as "
+            "there are enough. If there aren't, which values should go to memory? For some simple versions we "
+            "have fast methods. For others, it's been proved hard. The notes say which is which. <bookmark "
+            "mark='b'/> With e-graphs, picking the cheapest is easy if you count every piece each time it "
+            "appears. If shared pieces count only once, it can be very hard. <bookmark mark='c'/> Can a proved "
+            "compiler be as fast as the usual ones, and cover as much? People are working on that now. <bookmark "
+            "mark='d'/> And can we search for the best program when there's a loop in it? Then memory and "
+            "stopping come into the question. <bookmark mark='e'/> The starred problem starts from one of the "
+            "easy versions, which is solved, and asks you to find where the unsolved part begins.") as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"open questions", HEAD),
                 B.Panel(B.row(pix.cells(("a", "b", "c"), color=FUNC, side=1.2, size=62), B.named(pix.cells(("d",), color=NO, side=1.2, size=62), r"to memory", NO, 50), pix.math("?", HEAD, 170), buff=0.8), r"too few registers: which values must leave?", GREY_A),

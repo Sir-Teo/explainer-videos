@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, load, mono
 
@@ -11,10 +12,26 @@ from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, Y
 class Safety(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.statement()
         self.progress()
         self.preservation()
         self.checked()
+
+    def way_in(self):
+        with self.voiceover(
+            "Put a bishop on a white square of a chessboard, and go and make some tea. <bookmark mark='a'/> You "
+            "haven't seen a single move. <bookmark mark='b'/> But you know this: the bishop is on a white square. "
+            "It started on one, and every move it may make ends on another. <bookmark mark='c'/> So you can be "
+            "sure of something for ever, after checking just two things."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.grid(('0101', '1010', '0101', '1010'), on='#3A465E', off='#E8ECF2', side=0.72, buff=0.0), B.pic('teacup', 2.0), buff=0.9), r"a bishop on white"),
+                B.Panel(B.pic('eye_crossed', 2.8), r"you haven't seen a move"),
+                B.Panel(B.row(B.say_(r'white', '#FFFFFF', 110), B.arrow(), B.say_(r'white', '#FFFFFF', 110), B.arrow(), B.say_(r'white', '#FFFFFF', 110), buff=0.5), r"every move ends on white"),
+                B.Panel(B.row(B.say_(r'start', '#5AC8FA', 110), B.say_(r'+', '#FFFFFF', 110), B.say_(r'step', '#FFD166', 110), B.say_(r'$=$', '#FFFFFF', 110), B.say_(r'always', '#4CD98A', 110), buff=0.45), r"two checks, and it's certain"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Well-typed programs cannot go wrong", r"What exactly does a type promise?", lit=(1978,), extra=((1978, r"Lamport's clocks; \ Milner's slogan"),), part=PART, said="Chapter eight. Well-typed programs cannot go wrong.")
@@ -103,7 +120,13 @@ class Safety(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.5).shift(UP * 0.3)
         note = label("finite regression samples support an implementation check; the theorem needs a proof", font_size=19,
                      color=GREY_B).to_edge(DOWN, buff=0.35)
-        with self.voiceover("Finite checks exercise the implementation of the safety rules. <bookmark mark='a'/> The generator constructs five thousand closed, well-typed terms from its stated grammar and seed. <bookmark mark='b'/> In the recorded run, all finish after fifty thousand five hundred and sixteen small steps in total, with typing checked after every step. <bookmark mark='c'/> No sampled state is stuck and no step changes its type. <bookmark mark='d'/> The longest sampled run takes forty-seven steps. That bound belongs only to these generated terms. The next chapter's normalization theorem explains why every term in the recursion-free typed calculus terminates, without giving this particular sample bound to all programs.") as vo:
+        with self.voiceover(
+            "The proof is about the rules. Did we program them correctly? <bookmark mark='a'/> We made five "
+            "thousand terms at random, every one of them with a proper type. <bookmark mark='b'/> They all "
+            "finished, after fifty thousand five hundred and sixteen steps altogether, and we checked the type "
+            "after each single step. <bookmark mark='c'/> Nothing got stuck, and no type ever changed. <bookmark "
+            "mark='d'/> The longest took forty-seven steps. Another sample might take longer. But would some term "
+            "go on for ever? That's the next chapter.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(side[0]), run_time=0.6)
             vo.wait_until('a')
@@ -115,4 +138,3 @@ class Safety(WatchScene):
             self.play(FadeIn(side[3]), FadeIn(note))
         self.wait(0.3)
         self.clear_scene()
-

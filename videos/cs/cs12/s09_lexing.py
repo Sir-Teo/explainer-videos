@@ -2,6 +2,9 @@ from __future__ import annotations
 
 from videos.cs.cs12.common import literal_text
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, KIND_COLORS, NO, PART, YES, chips, code,
                                    grid_table, load, region)
@@ -10,10 +13,26 @@ from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, KIND_COLORS
 class Lexing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rules()
         self.munch()
         self.job()
         self.indent()
+
+    def way_in(self):
+        with self.voiceover(
+            "Read these seven letters: N, O, W, H, E, R, E. <bookmark mark='a'/> Is it nowhere? Or is it now, "
+            "here? <bookmark mark='b'/> On the page, spaces tell you where each word stops. But people often "
+            "leave them out of programs. <bookmark mark='c'/> So it needs a rule, and everybody has to know what "
+            "the rule is."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.cells(tuple('NOWHERE'), side=1.2, size=62), r"seven letters"),
+                B.Panel(B.row(B.say_(r'nowhere', '#FF7A7A', 110), B.say_(r'or', '#FFFFFF', 70), B.say_(r'now here', '#4CD98A', 110), buff=0.6), r"which one is it?"),
+                B.Panel(B.row(pix.code('x=a*b+1', size=64), B.pic('snip', 2.2), buff=0.8), r"where do you cut?"),
+                B.Panel(picture("ruler"), r"there has to be a rule"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Lexing the Pebble language", r"How do characters become words?", lit=(1975,), extra=((1975, r"Lesk: \ \texttt{lex}"),), part=PART, said="Chapter eight. Lexing the Pebble language.")

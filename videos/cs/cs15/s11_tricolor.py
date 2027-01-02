@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, BLACK_OBJ, CODE, COST, CTRL, DATA, FUNC, GRAY_OBJ, HEAD, LAM, NO, PART,
                                    WHITE_OBJ, YES, grid_table, load, mono, words)
@@ -19,10 +22,26 @@ def obj(name, color):
 class Concurrent(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.colors()
         self.loss()
         self.barriers()
         self.pauses()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're counting the people in a house while a party is going on. You've done the kitchen. <bookmark "
+            "mark='a'/> Somebody slips from the garden into the kitchen behind your back. <bookmark mark='b'/> "
+            "You count the garden, and the number is wrong. <bookmark mark='c'/> You could tell everybody to "
+            "stand still. But it's a party. How do you count a crowd that won't stop moving?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(5, cols=5, lit=(0, 1)), buff=0.5), r"counting a party"),
+                B.Panel(B.row(D.person(2.0), B.arrow(), B.door(), buff=0.6), r"one slips past behind you"),
+                B.Panel(B.row(B.say_(r'12', '#5AC8FA', 150), B.say_(r'$\neq$', '#FF7A7A', 130), B.say_(r'13', '#4CD98A', 150), buff=0.7), r"and the count is wrong"),
+                B.Panel(B.row(B.crossed(B.pic('stop_sign', 2.3)), B.say_(r'?', '#FFFFFF', 150), buff=0.7), r"without stopping the party?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Collecting while the program runs", r"Can the collector and the program share the "
@@ -121,16 +140,15 @@ class Concurrent(WatchScene):
         note=label('finite checks support this model; they are not a concurrency proof',font_size=20,color=HEAD).to_edge(DOWN,buff=.4)
         with self.voiceover(
             (
-            "The loss needs two changes: a black object gains a white target, and the last gray-to-white path is "
-            "cut. <bookmark mark='a'/> The strong invariant forbids black-to-white edges. The weak invariant "
-            "permits them only when the white target is protected by a path of white objects from a gray object. "
-            "<bookmark mark='b'/> In our insertion barrier, a black-source store shades a white target. Our "
-            "deletion barrier shades the old white target before overwriting it. The three timelines apply these "
-            "rules to the same pointer moves. <bookmark mark='c'/> The table summarizes two thousand randomized "
-            "cycles, not a general concurrency proof. Our model also specifies root handling and allocates new "
-            "objects black with a barrier; insertion mode rescans registers before finishing. <bookmark "
-            "mark='d'/> Barriers add work and can retain floating garbage. The complete invariant includes these "
-            "root and allocation rules, not just the field-store instruction."
+            
+            "Something gets lost only if two things happen: a black object gets a pointer to a white one, and the "
+            "last grey path to it is cut. <bookmark mark='a'/> The strong rule says: black never points at white. "
+            "The weak rule allows it, as long as some grey object can still lead us there. <bookmark mark='b'/> "
+            "So there are two kinds of barrier. One acts when a pointer is stored in a black object: it turns the "
+            "target grey. The other acts when a pointer is overwritten: it turns the old target grey first. "
+            "<bookmark mark='c'/> We ran two thousand random cycles. With a barrier, nothing alive was ever lost. "
+            "That's evidence, and not a proof. <bookmark mark='d'/> The price is a little extra work on every "
+            "store, and some rubbish that stays until next time."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(inv[0]))
@@ -172,16 +190,14 @@ class Concurrent(WatchScene):
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Real runtimes expose different throughput and latency choices. Our allocation-heavy program uses "
-            "sixty million allocations and two hundred thousand list heads. These are single runs on this host. "
-            "<bookmark mark='a'/> The JVM runs use a fixed one-gibibyte heap. Serial and Parallel collect during "
-            "pauses; G1 combines concurrent marking with stop-the-world phases. Read the measured pause counts "
-            "and maxima here. <bookmark mark='b'/> ZGC performs much of its marking and relocation concurrently. "
-            "Go marks concurrently but does not move objects, and its collector is non-generational. Go uses a "
-            "growth target and a soft memory limit, so its heap policy differs from the JVM's. <bookmark "
-            "mark='c'/> Short recorded pauses do not include all barrier, concurrent-worker or allocation-assist "
-            "costs. The whole-run time is a second observation, not a universal ranking or a worst-case latency "
-            "guarantee."
+            
+            "How long do real programs stop? We wrote one that asks for memory sixty million times, and ran it "
+            "once under each of these collectors. <bookmark mark='a'/> First, Java's. Serial and Parallel stop "
+            "the program while they clean. G1 does part of the work while the program runs. Look at how many "
+            "stops there were, and how long the longest one was. <bookmark mark='b'/> ZGC does nearly everything "
+            "while the program runs, moving things included. Go cleans alongside too, but it never moves "
+            "anything. <bookmark mark='c'/> A short stop isn't free. The work still has to be done, so look at "
+            "the total time as well. These are single runs on one machine, so they don't rank anybody."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(cap))

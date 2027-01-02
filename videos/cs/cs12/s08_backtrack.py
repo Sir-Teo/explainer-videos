@@ -3,6 +3,8 @@ from __future__ import annotations
 import itertools
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region)
 
@@ -23,10 +25,27 @@ def compositions(n):
 class Backtrack(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.how()
         self.measured()
         self.outages()
         self.backrefs()
+
+    def way_in(self):
+        with self.voiceover(
+            "A tourist is lost in an old town. At every dead end, they walk back to the last corner and try "
+            "another street. That's sensible. <bookmark mark='a'/> But twelve different streets lead to the same "
+            "little square, and there's no way out of it. <bookmark mark='b'/> The tourist walks into it twelve "
+            "times. <bookmark mark='c'/> Nothing was wrong with the method. They just never wrote down where "
+            "they'd been."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("maze > stop_sign"), r"a dead end: go back"),
+                B.Panel(B.row(B.say_(r'12 streets', '#5AC8FA', 110), B.arrow(), B.say_(r'1 square', '#FF7A7A', 110), buff=0.6), r"all lead to one dead end"),
+                B.Panel(picture("random_walk"), r"in and out, twelve times"),
+                B.Panel(picture("!clipboard"), r"nobody wrote it down"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Backtracking engines", r"Why is \texttt{(a+)+b} slow in Python and instant in grep?", lit=(2007, 2019), extra=((2007, r"Cox: \ ``simple and fast''"),
@@ -123,15 +142,14 @@ class Backtrack(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).next_to(ax, RIGHT, buff=0.6).shift(UP * 0.4)
         with self.voiceover(
             (
-            "The counters and timings show different aspects of the same failing pattern. <bookmark mark='a'/> "
-            "Our deliberately naive backtracker counts more than twenty-nine million steps at length twenty-two, "
-            "while the NFA active-set counter grows linearly. That counter is a work proxy, not an instruction "
-            "count. <bookmark mark='b'/> The displayed Python measurements also show rapid growth; their seconds "
-            "belong to this host and engine version. <bookmark mark='c'/> Perl is fast on this case because its "
-            "optimizations avoid much of the naive search. This observation gives no linear guarantee for every "
-            "Perl pattern. <bookmark mark='d'/> GNU grep handles the million-character input efficiently here. "
-            "Its baseline-subtracted estimate is noisy, especially near zero. Compare the trend and the execution "
-            "strategy, rather than treating any one duration as a universal constant."
+            
+            "Now measure it, on that same little pattern. <bookmark mark='a'/> Our simple backtracker needs more "
+            "than twenty-nine million steps for twenty-two a's. The line along the bottom is the other method, "
+            "and it hardly rises. <bookmark mark='b'/> Python is real, widely used software, and its time climbs "
+            "just as steeply. <bookmark mark='c'/> Perl gets away with it here, because it has a trick for "
+            "patterns like this one. That doesn't mean it has one for every pattern. <bookmark mark='d'/> And "
+            "grep reads a million characters in almost no time. The exact seconds belong to this computer. The "
+            "shapes of the curves don't."
         )
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(yl), FadeIn(xt), FadeIn(xl))
@@ -166,7 +184,15 @@ class Backtrack(WatchScene):
                   r"of them \ (quadratic)", font_size=19, color=GREY_A),
             label("Cox (2007), RE2: automata and linear input time for fixed supported patterns", font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
-        with self.voiceover("Polynomial search can also exhaust a service. <bookmark mark='a'/> Our simplified pattern is dot-star, dot-star, equals, dot-star, searched without anchoring in text lacking equals. A naive search explores starting positions and overlapping splits, giving cubic growth for this experiment. This is an illustration of the outage mechanism, not a claim that every engine executes the original rule identically. <bookmark mark='b'/> Read the measured Python durations and any timeout limits in the table. The GNU grep column is a noisy baseline-subtracted comparison. <bookmark mark='c'/> Stack Overflow's 2016 whitespace-regex outage supplies another example of a small rule interacting badly with long input. <bookmark mark='d'/> Automata engines such as RE2 offer linear input-time guarantees for fixed supported patterns. Pattern size, compilation, memory limits and supported features still matter; backreferences are outside RE2's supported language.") as vo:
+        with self.voiceover(
+            "It doesn't have to be exponential to bring down a service. <bookmark mark='a'/> Here is the heart of "
+            "the rule from the opening, made simpler. Anything, then anything, then an equals sign, then "
+            "anything. On a line with no equals sign, a simple engine tries every starting place and every way to "
+            "split the line. Make the line twice as long, and it takes about eight times longer. <bookmark "
+            "mark='b'/> You can see it in the table. <bookmark mark='c'/> In 2016 Stack Overflow went down "
+            "because of a pattern that trimmed spaces. One post had twenty thousand of them. <bookmark mark='d'/> "
+            "Engines like RE2 are built so that this can't happen. Their time grows in step with the text. The "
+            "price is that they leave some features out.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(pat), FadeIn(why), run_time=0.6)
             vo.wait_until('a')
@@ -202,7 +228,16 @@ class Backtrack(WatchScene):
             label("choose features, semantics and resource bounds; backtracking is one execution strategy", font_size=21,
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(DOWN, buff=0.35)
-        with self.voiceover("Why retain backtracking engines? Their features and matching semantics can be useful, but some features go beyond regular languages. <bookmark mark='a'/> This whole-string matcher captures at least two ones and then repeats exactly that captured group. <bookmark mark='b'/> For unary strings of length k at least two, it matches precisely the composite lengths: k has at least two equal groups, each of size at least two. Handle zero and one separately before calling its negation a primality test. <bookmark mark='c'/> A backreference can require an arbitrarily long earlier substring to recur. General backreference patterns can therefore describe nonregular languages. <bookmark mark='d'/> With both the pattern and text supplied as inputs, matching standard backreference expressions is NP-complete. This combined-complexity statement is not a lower bound for every fixed pattern. <bookmark mark='e'/> Choose an engine by its supported features, semantics and resource guarantees. Backtracking is one implementation choice, not the definition of every extended regex language.") as vo:
+        with self.voiceover(
+            "Then why does anybody still use backtracking? Because it can do things the fast engines can't. "
+            "<bookmark mark='a'/> This pattern remembers what it has just matched, and asks for the same thing "
+            "again. Here it grabs at least two ones, then wants that same group repeated. <bookmark mark='b'/> "
+            "Give it a row of two or more ones. It matches exactly when the length can be split into equal groups: when it "
+            "isn't a prime. A regular expression that tests for primes. <bookmark mark='c'/> No finite machine "
+            "can do that, because what it has to remember has no limit. <bookmark mark='d'/> And it costs. If you "
+            "may choose both the pattern and the text, matching with these back-references is NP-complete, among "
+            "the hardest puzzles we know how to check. <bookmark mark='e'/> So pick an engine for what you need, "
+            "and know what it can promise.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(pat), run_time=0.6)
             vo.wait_until('a')

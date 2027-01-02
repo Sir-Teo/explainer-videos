@@ -55,14 +55,12 @@ class Outro(WatchScene):
         head = label(rf"Part {PART}: \ Runtimes", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
-            "We built an environment-based interpreter, closures and closure conversion. Continuations make "
-            "pending work explicit; proper tail calls reuse frames in a tail-call chain, while other recursion "
-            "may still grow the stack. We implemented bytecode on Pebble and cross-checked tested in-range "
-            "executions. We ran tracing collectors on the Job and instrumented reference-count traffic. We "
-            "distinguished collection-sampled ages from object death, then examined generations, tri-color "
-            "invariants and barriers. Finally, measurements from this host illustrated JIT tiers, inline caches, "
-            "deoptimization, dispatch, exceptions and WebAssembly. Each model explains a mechanism; each "
-            "measurement keeps its own scope."
+            
+            "We began with an interpreter: read a line, do a line. We packed functions up with what they need, "
+            "and turned waiting work into something you can hold. We boiled the program down to a strip of small "
+            "instructions, and ran it on our own machine. Then we cleaned up after it: by counting, by following, "
+            "by moving house, by looking at the new things first, and even while the program was running. At the "
+            "end, the machine learned to guess."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
@@ -73,7 +71,7 @@ class Outro(WatchScene):
                 (code(["LOCAL 3", "FST", "LOCAL 0", "EQ", "JF 184"], size=18, color=CODE), r"bytecode, \ on Pebble", FUNC),
                 (_cheney(), r"copying and generations", YES),
                 (_tricolor(), r"three colours, \ two barriers", HEAD),
-            ], cols=3, vo=vo, marks=["We built", "closures and", "Continuations make", "We implemented", "We ran", "tri-color invariants"])
+            ], cols=3, vo=vo, marks=["We began", "We packed", "turned waiting", "We boiled", "by moving house", "while the program"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(
@@ -95,12 +93,10 @@ class Outro(WatchScene):
             (r"semantics: \ what programs mean", [58]),
         ], font_size=24)
         with self.voiceover(
-            "Where this comes back. Part 16 opens Act Four by changing the Job's algorithm, for ledger row seven. "
-            "Part 31's kernel gives every thread its own stack, and Part 32's virtual memory sits under every heap. "
-            "Part 33 returns to atomic operations and memory barriers, the hardware relatives of the write "
-            "barriers here. Part 42 opens the browser, where V8 and WebAssembly live. Part 50 brings Erlang's "
-            "supervisors to whole services. Parts 54 and 55 prove compilers and runtimes correct, and Part 58 asks "
-            "what a program means."
+            "This comes back. In the next film we leave the machine alone and change the way the Job is done. "
+            "Later, an operating system gives every thread its own stack, and lays a second kind of memory under "
+            "every heap. We'll open up a browser. And much later, whole services will be restarted the way Erlang "
+            "restarts a process that has crashed."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -118,12 +114,11 @@ class Outro(WatchScene):
         ])
         with self.voiceover(
             (
-            "In practice, profile the runtime and workload you actually use. Heap size, collector policy and "
-            "pause targets express different tradeoffs. Allocation profiles reveal unnecessary objects; stable "
-            "object layouts can help some JavaScript hot paths, but measure rather than assume. Lua and "
-            "JavaScript are embedded in larger applications, while WebAssembly supports isolated plug-ins and "
-            "services when the runtime checks and host capabilities are configured appropriately. The models in "
-            "this part give you questions to ask and measurements to interpret."
+            
+            "In practice, find out where your own program spends its time. If it spends a lot on cleaning, first "
+            "ask whether it needs to make so many things. Then try giving it more memory. In JavaScript, build "
+            "your objects the same way every time, and measure whether it helps. If you want to run code from "
+            "strangers, WebAssembly is a good place for it, as long as you watch what you hand it."
         )
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
@@ -147,12 +142,11 @@ class Outro(WatchScene):
         ], font_size=22)
         with self.voiceover(
             (
-            "The notes contain six exercises with worked solutions or starting points. Convert a closure, compare "
-            "direct, CPS and accumulator sums, trace Cheney by hand, and derive two explicit collection cost "
-            "models. The build exercise adds a nursery and measures its benefit under a stated instruction model. "
-            "The research exercise starts from a known real-time collector bound: define the assumptions and "
-            "propose one precise extension, rather than treating an underspecified three-way goal as an unsolved "
-            "theorem."
+            
+            "Here are six problems. Pause on any of them. You'll pack up a closure by hand, move a small heap "
+            "from one room to the other with pencil and paper, and work out what cleaning costs. In the one to "
+            "build, you add a nursery to our machine, and see whether it pays. And the starred one begins with a "
+            "promise about waiting that has been proved, and asks how you would make it better."
         )
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
@@ -161,10 +155,11 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            "Next time, Act Four begins. Seven rows of the ledger have made the machine faster, and the runtime "
-            "more comfortable. <bookmark mark='a'/> The Job is still quadratic. <bookmark mark='b'/> Part 16 counts steps: merge sort and the master "
-            "theorem, <bookmark mark='c'/> a lower bound on sorting that comes from information, <bookmark mark='d'/> and quicksort's average case, which "
-            "is a small piece of calculus. Part 16, Counting Steps."
+            "Next time, Act Four begins. Seven rows of the ledger have made the machine faster, and then more "
+            "comfortable. <bookmark mark='a'/> But the Job is still quadratic. <bookmark mark='b'/> Part 16 "
+            "counts steps: merge sort and the master theorem, <bookmark mark='c'/> a lower bound on sorting that "
+            "comes from information, <bookmark mark='d'/> and quicksort's average case, which is a small piece of "
+            "calculus. Part 16, Counting Steps."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(*[pix.box(str(k), COST, 56, w=1.1, h=1.1) for k in range(1, 8)], D.chip(1.6), buff=0.2), r"seven rows: a faster and faster machine", COST),

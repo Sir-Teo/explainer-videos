@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import math
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono, words)
 
@@ -13,9 +14,25 @@ from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Concentration(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.recurrence()
         self.histogram()
         self.tails()
+
+    def way_in(self):
+        with self.voiceover(
+            "The bus takes twenty minutes on average. Your exam starts in twenty-five. Do you get on? <bookmark "
+            "mark='a'/> You can't say. Perhaps it's always between nineteen and twenty-one. <bookmark mark='b'/> "
+            "Or perhaps it's usually ten, and now and then an hour. The average is the same. <bookmark mark='c'/> "
+            "So when a method relies on luck, the average isn't enough. How bad can an ordinary day get?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('bus', 2.5), B.say_(r'20?', '#FFD166', 140), buff=0.7), r"twenty minutes, on average"),
+                B.Panel(B.row(B.say_(r'19, 20, 21', '#4CD98A', 130)), r"always about the same?"),
+                B.Panel(B.row(B.say_(r'10, 10, 10, 60', '#FF7A7A', 120)), r"or now and then, an hour?"),
+                B.Panel(picture("dice > ?"), r"how bad can luck get?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"How lucky can quicksort get?", r"Is the average what you will see?", lit=(1952,), extra=((1952, r"Chernoff's bound"),), part=PART, said="Chapter nine. How lucky can quicksort get?")
@@ -74,14 +91,13 @@ class Concentration(WatchScene):
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             (
-            "A mean does not describe every run. <bookmark mark='a'/> Here we sort the same thousand distinct "
-            "keys ten thousand times, using a separate deterministic seed for each sequence of uniform pivots. "
-            "The histogram counts runs in each comparison interval. <bookmark mark='b'/> The sample mean is close "
-            "to the exact expectation. <bookmark mark='c'/> The sample standard deviation is about zero point six "
-            "four n. The displayed theoretical coefficient is the large-n limit, not an exact finite-n standard "
-            "deviation. Relative to a mean growing like n log n, this spread eventually shrinks. <bookmark "
-            "mark='d'/> The largest observed count is far below the possible quadratic worst case. A finite "
-            "sample illustrates that difference; it cannot eliminate rare outcomes."
+            
+            "So how bad can an ordinary day get? <bookmark mark='a'/> We sorted the same thousand numbers ten "
+            "thousand times, with new random pivots every time. Here's how many comparisons each run took. "
+            "<bookmark mark='b'/> The average is where we said it would be. <bookmark mark='c'/> The spread is "
+            "narrow, about zero point six four times n. The average itself grows faster than that, so for longer "
+            "lists the spread matters less and less. <bookmark mark='d'/> Even the unluckiest of ten thousand "
+            "runs is nowhere near the worst that could happen. It could happen, though. We just didn't see it."
         )
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(ticks), FadeIn(yt), FadeIn(yl), FadeIn(xl))
@@ -101,13 +117,13 @@ class Concentration(WatchScene):
         t = d["tails"]
         with self.voiceover(
             (
-            "Read the measured tail frequencies directly from the table. <bookmark mark='a'/> These are fractions "
-            "of ten thousand runs above the sample mean plus one, two, three or four sample standard deviations. "
-            "The four-deviation frequency in this sample is two in a thousand. <bookmark mark='b'/> For fixed "
-            "positive relative deviations, classical quicksort tail bounds decay faster than any inverse fixed "
-            "power of n, asymptotically. That theorem assumes the classical distinct-key model and uniform random "
-            "pivots. <bookmark mark='c'/> It gives a probabilistic guarantee, not impossibility of a slow finite "
-            "run. Part 20 develops the probability tools behind such claims."
+            
+            "How often are you unlucky? <bookmark mark='a'/> Here's the share of runs that were well above the "
+            "average: by one step of the usual spread, by two, by three, by four. Beyond four, it's two runs in a "
+            "thousand. <bookmark mark='b'/> And theory says that it gets better with size. For long lists, the "
+            "chance of being, say, twice as slow as usual dies away faster than one over any power of n. "
+            "<bookmark mark='c'/> So this is a method that relies on luck, and that you can rely on. How to prove "
+            "such things is for a later film."
         )
         ) as vo:
             B.storyboard(self, vo, "abc", [

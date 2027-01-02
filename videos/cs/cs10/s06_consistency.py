@@ -4,6 +4,9 @@ import itertools
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bar_chart,
                                    grid_table, load, mono, timeline)
@@ -12,10 +15,26 @@ from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD
 class Consistency(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sc()
         self.interleavings()
         self.buffer()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two friends are deciding whether to go to a party. At the same moment, each of them sends a message: "
+            "I'm going. <bookmark mark='a'/> Then each one looks at the phone. Nothing from the other. <bookmark "
+            "mark='b'/> Both messages are still on their way. <bookmark mark='c'/> So each of them is sure of "
+            "having written first. Inside a computer, this happens all the time."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.phone(2.6), B.say_(r"I'm going", '#4CD98A', 90), D.phone(2.6), buff=0.7), r"both send at once"),
+                B.Panel(picture("phone > ?"), r"nothing has arrived"),
+                B.Panel(picture("envelope <> envelope"), r"still on their way"),
+                B.Panel(picture("trophy or trophy"), r"who wrote first?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Memory consistency", r"In what order do other cores see my writes?", lit=(1979,), extra=((1979, r"Lamport: \ sequential consistency"),), part=PART, said="Chapter five. Memory consistency.")
@@ -206,4 +225,3 @@ class Consistency(WatchScene):
                       FadeIn(c2.vals))
         self.wait(0.3)
         self.clear_scene()
-

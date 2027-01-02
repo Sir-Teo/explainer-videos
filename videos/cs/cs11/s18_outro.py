@@ -36,13 +36,12 @@ class Outro(WatchScene):
         head = label(rf"Part {PART}: \ The Running Program", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
-            "We followed a program from source to a process. The diagrams connected byte layout and pointer "
-            "arithmetic to branches, frames and calling conventions. Five simulated allocators replayed one "
-            "recorded Perl trace. Knuth's balance argument matched that workload approximately, while an "
-            "adversarial trace illustrated the worst-case question without proving a general theorem. Pebble "
-            "gained a linker and loader; compiled host examples exposed object sections, dynamic references and "
-            "virtual mappings. Finally, a toy stack overwrite showed how distinct defenses interrupt different "
-            "parts of an attack."
+            
+            "We followed a program from text to a running process. We saw how its data is laid out in bytes, how "
+            "every if becomes a jump, and how each call leaves a frame on the stack. Five allocators played back "
+            "the same recording, and a simple count told us how many holes to expect. Pebble got a linker and a "
+            "loader. We looked inside real files on a real machine. And we watched one unchecked copy take over a "
+            "program, and four ways to stop it."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
@@ -53,7 +52,7 @@ class Outro(WatchScene):
                 (objs, r"object files, \ linked", FUNC),
                 (smash, r"the stack smash", NO),
                 (asl, r"randomized layout", HEAD),
-            ], cols=3, vo=vo, marks=["We followed", "branches frames", "Five simulated", "Pebble gained", "a toy stack", "distinct defenses"])
+            ], cols=3, vo=vo, marks=["We followed", "leaves a frame", "Five allocators", "Pebble got", "one unchecked copy", "four ways"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(
@@ -74,11 +73,12 @@ class Outro(WatchScene):
         ], font_size=25)
         with self.voiceover(
             (
-            "These mechanisms return throughout the course. Part 13 builds a compiler that emits structured calls "
-            "and references. Part 15 builds runtime reclamation, including moving collectors whose assumptions "
-            "differ from nonmoving allocation. Part 31 adds exceptional control flow, signals and system calls, "
-            "and Part 32 connects virtual addresses to pages. Part 54 studies program and compiler correctness "
-            "under explicit semantics. Part 55 studies code-reuse attacks and the trust placed in our tools."
+            
+            "All of this comes back. Next we design a language, and then build a compiler that writes these calls "
+            "and frames for us. Later there's memory that frees itself, and even moves. An operating system gives "
+            "each program its own addresses, so that none can touch another's. And near the end of the series, "
+            "the attackers and the defenders return, and so does the question of how you'd ever prove a program "
+            "right."
         )
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
@@ -96,13 +96,12 @@ class Outro(WatchScene):
         ])
         with self.voiceover(
             (
-            "In practice, inspect a backtrace with the build's symbols and unwinding information. Use sanitizers "
-            "and memory-checking tools to find exercised classes of errors, while recognizing their "
-            "instrumentation and coverage limits. Read linker diagnostics separately from compiler diagnostics: "
-            "undefined references, duplicate symbols and archive ordering are concrete clues. Benchmark allocator "
-            "choices on representative workloads before claiming a speedup. Check which stack, page, "
-            "randomization and control-flow defenses your platform and build actually enable; defaults and "
-            "coverage vary."
+            
+            "In practice, this is how you find out what went wrong. When a program crashes, read the backtrace: "
+            "it's the chain of calls, read off the stack. Build your tests with the sanitizers switched on, and "
+            "let them catch the writes you didn't mean. When the linker complains, read which name it can't find, "
+            "and check the order of your libraries. Before you swap the allocator, time it on your own program. "
+            "And look up which of these defences your system really has switched on."
         )
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
@@ -126,11 +125,11 @@ class Outro(WatchScene):
         ], font_size=22)
         with self.voiceover(
             (
-            "The notes give six exercises and worked guidance. The fifth implements an allocator in Pebble "
-            "assembly and compares a trace replay under identical header, alignment and splitting rules. The "
-            "research exercise asks you to state a precise nonmoving-allocation model, locate the relevant upper "
-            "and lower bounds, and explore small adversarial cases. A simulation can reveal a counterexample or "
-            "motivate a conjecture; it cannot establish a universal worst-case theorem by itself."
+            
+            "There are six exercises in the notes, with worked guidance. In the fifth, you write an allocator in "
+            "Pebble assembly and race it against ours on the same recording. The last one is research: say "
+            "exactly what an allocator is allowed to do, and hunt for small sequences of requests that hurt it. A "
+            "run can show you a bad case. Only a proof can tell you there's none worse."
         )
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)

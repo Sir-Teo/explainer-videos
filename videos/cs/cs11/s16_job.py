@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, COST, CTRL, DATA, FILE_COLORS, FUNC, HEAD, NO, PART, YES, code,
                                    grid_table, load, region)
@@ -8,8 +10,25 @@ from videos.cs.cs11.common import (BG, CODE, COST, CTRL, DATA, FILE_COLORS, FUNC
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.design()
         self.compare()
+
+    def way_in(self):
+        with self.voiceover(
+            "A carpenter working alone leaves the tools wherever they drop, and always knows where they are. "
+            "<bookmark mark='a'/> Then three others join the workshop, and there have to be rules. Put the chisel "
+            "back. Write down what you took. <bookmark mark='b'/> Each rule costs a few seconds. <bookmark "
+            "mark='c'/> Our program used to be that one carpenter. Now it has four files, and rules. How much "
+            "slower is it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > wrench"), r"alone, no rules needed"),
+                B.Panel(picture("p4 > clipboard"), r"four people, and rules"),
+                B.Panel(picture("clock"), r"every rule takes a moment"),
+                B.Panel(picture("code_page*4"), r"four files: how much slower?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"The Job, \ linked", r"What does writing it properly cost?", part=PART, said="Chapter fifteen. The Job, linked.")

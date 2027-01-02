@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, fmt, load)
 
@@ -9,8 +12,23 @@ from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Amat(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.formula()
         self.levels()
+
+    def way_in(self):
+        with self.voiceover(
+            "Nineteen mornings out of twenty, your keys are on the hook, and leaving the house takes a minute. "
+            "<bookmark mark='a'/> On the twentieth, they aren't, and you hunt for an extra hour. <bookmark "
+            "mark='b'/> Average it out, and every morning costs four minutes. One bad morning in twenty has made "
+            "the usual one four times as long."
+        ) as vo:
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.row(D.house_key(2.4), B.arrow(), B.say_(r'1 min', '#4CD98A', 120), buff=0.7), r"nineteen mornings in twenty"),
+                B.Panel(B.row(D.magnifier(2.4), B.arrow(), B.say_(r'$+60$ min', '#FF7A7A', 120), buff=0.7), r"the twentieth"),
+                B.Panel(B.row(B.say_(r'$1 + 60/20 = 4$ min', '#FFD166', 120)), r"the average morning"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Average memory access time", r"What does a hierarchy cost, on average?", part=PART, said="Chapter six. Average memory access time.")
@@ -31,14 +49,12 @@ class Amat(WatchScene):
         keys = label("serial lookup + additional miss penalty; \\ execution overlap is separate",
                      font_size=26, color=HEAD).to_edge(DOWN, buff=0.7)
         with self.voiceover(
-            "Define hit time and miss penalty before calculating an average. <bookmark mark='a'/> In this serial "
-            "one-level model every demand access pays the hit lookup time, and a fraction m also pays an additional "
-            "miss penalty. <bookmark mark='b'/> Four cycles plus five percent of an additional two hundred cycles "
-            "gives fourteen cycles. The miss-penalty contribution is ten cycles per access, compared with four "
-            "cycles of lookup cost on every access. If two hundred already included the lookup, the arithmetic would "
-            "need a different definition. <bookmark mark='c'/> Capacity, associativity and organization can trade "
-            "miss ratio, latency, area and energy. AMAT summarizes this access model; it does not by itself predict "
-            "execution time when misses overlap or bandwidth becomes limiting."
+            "Here is that sum as a formula. Every access pays the time to look. A fraction m of them miss, and "
+            "pay a penalty on top. <bookmark mark='a'/> So the average is the hit time, plus m times the penalty. "
+            "<bookmark mark='b'/> Say a look takes four cycles, and five percent of accesses miss and wait two "
+            "hundred more. That's four plus ten: fourteen cycles. The rare misses cost more than all the hits. "
+            "<bookmark mark='c'/> It's a handy sum, but it assumes the waits come one after another. Real "
+            "processors overlap them, so it can't tell you the running time by itself."
         ) as vo:
             self.play(FadeIn(head))
             self.play(Write(f))
@@ -70,14 +86,12 @@ class Amat(WatchScene):
             label("a serial access expectation, \\ without overlap or bandwidth costs", font_size=24, color=HEAD),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "The serial formula nests across levels when lower-level miss ratios are conditional on reaching that "
-            "level. <bookmark mark='a'/> The displayed timing illustration starts from cumulative pointer-chase "
-            "samples, then takes nonnegative increments between them. Adding each cumulative latency again would "
-            "double-count earlier lookup time. We choose the miss ratios for illustration; they are not measured "
-            "typical rates for this host. <bookmark mark='b'/> The resulting weighted average can be much smaller "
-            "than the largest delay when few requests reach that delay. The sample points do not isolate hardware "
-            "cache levels, and this simple expectation omits overlap, queuing, prefetch costs and write traffic. Use "
-            "it to reason about assumptions, then test actual workloads."
+            "With several levels, the penalty of one level is just the average time of the next one down, so the "
+            "formula nests. <bookmark mark='a'/> We fill in waits measured on this machine, counting only the "
+            "extra time each level adds. The miss rates are our own choice, for illustration. <bookmark "
+            "mark='b'/> Look how small the answer is beside the longest wait. Very few requests go all the way "
+            "down. Like the last sum, it leaves out overlap and queues, so use it to think with, and then test a "
+            "real program."
         ) as vo:
             self.play(FadeIn(head), Write(f))
             self.play(Write(ex), FadeIn(cap))

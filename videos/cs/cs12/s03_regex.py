@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, region)
 
@@ -18,9 +19,25 @@ def mod3_diagram():
 class Regex(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.operations()
         self.dfa()
         self.plan()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a phone number somewhere in this pile of old letters. You don't know the number. <bookmark "
+            "mark='a'/> But you'd know it if you saw it: some digits, perhaps a dash, and more digits. <bookmark "
+            "mark='b'/> You aren't looking for a word. You're looking for a shape. <bookmark mark='c'/> How do "
+            "you describe a shape of text to a machine?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope*6"), r"a number, somewhere in here"),
+                B.Panel(B.say_(r'555 -- 0142', '#FFD166', 140), r"you'd know it if you saw it"),
+                B.Panel(pix.cells(('9', '9', '9', '-', '9', '9', '9', '9'), lit=(3,), side=1.0, size=52), r"a shape, and not a word"),
+                B.Panel(B.row(B.pic('speech', 2.2), B.arrow(), B.pic('robot_head', 2.4), buff=0.6), r"how do you say that?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Regular expressions and automata", r"Which patterns can a finite machine match?", lit=(1951, 1959), extra=((1951, r"Kleene: \ regular events"),

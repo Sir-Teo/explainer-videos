@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, region)
 
@@ -7,9 +10,25 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Smash(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.frame()
         self.attack()
         self.defences()
+
+    def way_in(self):
+        with self.voiceover(
+            "A paper form has a small box for your name. Just below it is a line that the office fills in: pay "
+            "this money to. <bookmark mark='a'/> Somebody with a very long name keeps writing, over the edge and "
+            "across that line. <bookmark mark='b'/> The clerk reads what is there now, and pays. <bookmark "
+            "mark='c'/> All it took was a box with no edge."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("invoice"), r"a small box for a name"),
+                B.Panel(B.row(B.pic('quill', 2.2), pix.cells(('n', 'a', 'm', 'e', '!', '!'), lit=(4, 5), hue='#F25F5C', side=1.0, size=50), buff=0.6), r"out of the box"),
+                B.Panel(B.row(B.people(1), B.arrow(), B.pic('wallet', 2.4), buff=0.7), r"the clerk does what it says"),
+                B.Panel(picture("!barrier"), r"a box with no edge"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Smashing the stack", r"How does an input become code?", lit=(1988, 1996), extra=((1988, r"the Morris worm"), (1996, r"Aleph One: \ ``Smashing the stack''")), part=PART, said="Chapter fourteen. Smashing the stack.")
@@ -132,17 +151,16 @@ class Smash(WatchScene):
                     r"(Part 55)", font_size=20, color=NO).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             (
-            "Modern toolchains offer several defenses, with coverage determined by the build and platform. Our "
-            "Pebble variants illustrate their mechanisms. <bookmark mark='a'/> A canary checked before return can "
-            "detect this contiguous overwrite, provided the attacker cannot reproduce the expected value. It does "
-            "not protect every memory access. <bookmark mark='b'/> A non-executable stack stops this attempt to "
-            "execute injected stack bytes. It does not stop the overwrite itself. <bookmark mark='c'/> ASLR makes "
-            "the injected destination harder to predict; it needs sufficient entropy and resistance to leaks. "
-            "<bookmark mark='d'/> A bounds-carrying pointer can reject the first write outside this buffer; the "
-            "Frontier adds a miniature check. <bookmark mark='e'/> These defenses address different failure "
-            "modes. Code-reuse attacks can use executable fragments already present, including return-oriented "
-            "programming. Layered mitigation complements bounds and lifetime safety; no universal claim that "
-            "every binary enables all of these is warranted."
+            
+            "How do you stop it? We gave Pebble four defences, and ran the same attack against each. <bookmark "
+            "mark='a'/> One: put a secret number just below the return address, and check it before returning. If "
+            "it has changed, stop. It's called a canary. <bookmark mark='b'/> Two: mark the stack as not for "
+            "running. The bytes still land there, but the processor refuses to run them. <bookmark mark='c'/> "
+            "Three: move the stack every time, so the attacker doesn't know where to jump. <bookmark mark='d'/> "
+            "Four: give the pointer itself a fence, so the very first byte outside the buffer is refused. We'll "
+            "see that one soon. <bookmark mark='e'/> None of them settles the matter. Attackers learned to do "
+            "without code of their own, and to string together scraps of code that are already there. So real "
+            "systems use several defences at once."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(hdr))

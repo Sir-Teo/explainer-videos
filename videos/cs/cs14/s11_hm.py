@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -15,11 +16,27 @@ def tick(s: str) -> str:
 class Inference(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.unify()
         self.trace()
         self.letpoly()
         self.job()
+
+    def way_in(self):
+        with self.voiceover(
+            "Look at a sudoku. Most of the squares are empty. <bookmark mark='a'/> But this row already has a "
+            "seven. So this square can't be one. <bookmark mark='b'/> One small fact leads to the next, until "
+            "every square is filled. <bookmark mark='c'/> Nobody wrote the answers down. They were in there from "
+            "the beginning. Could a compiler do that with a program?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(*[pix.cells(r, side=0.9, size=46) for r in (('7', '', '2'), ('', '', '9'), ('1', '', ''))]).arrange(DOWN, buff=0.06), r"mostly empty"),
+                B.Panel(B.row(pix.cells(('7', '', '?'), side=1.4, size=64, lit=(2,)), B.say_(r'$\neq 7$', '#FF7A7A', 130), buff=0.7), r"not a seven, then"),
+                B.Panel(picture("dominoes"), r"one fact leads to the next"),
+                B.Panel(B.row(pix.code('fn x -> x + 1', size=56), B.arrow(), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"a compiler, too?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Hindley--Milner inference", r"Can the machine find the types itself?", lit=(1978,), extra=((1978, r"Milner: \ algorithm W"),), part=PART, said="Chapter ten. Hindley Milner inference.")
@@ -121,17 +138,17 @@ class Inference(WatchScene):
         ).arrange(DOWN, buff=0.25).next_to(tab, DOWN, buff=0.5)
         with self.voiceover(
             (
-            "Let-polymorphism adds a controlled form of reuse. <bookmark mark='a'/> Bind the identity with let "
-            "and use it at int and bool: the pair has type int times bool. A lambda parameter, used at both types "
-            "in ordinary Hindley Milner, is instead rejected. <bookmark mark='b'/> Generalization quantifies the "
-            "inferred type variables that are not free in the surrounding type environment. Variables tied to an "
-            "outer parameter must stay shared. Each use then instantiates the quantified variables freshly. "
-            "<bookmark mark='c'/> A lambda-bound parameter is monomorphic within its scope. This distinction is "
-            "enough for principal types and decidable inference in the pure Hindley Milner system; mutation "
-            "requires further restrictions such as ML's value restriction. <bookmark mark='d'/> Full implicit "
-            "System F typability is undecidable. More expressive annotated or restricted systems can still have "
-            "decidable checking or inference, so there is no single boundary saying that all richer polymorphism "
-            "is impossible."
+            
+            "Now here's something cunning. <bookmark mark='a'/> Name the identity function with let, and you can "
+            "use it on a number and then on a boolean. But if the same function comes in as a parameter, and you "
+            "use it on both, it's refused. <bookmark mark='b'/> The difference is this. After a let, the compiler "
+            "has seen the whole definition. It knows that the type was never pinned down, so it makes a fresh "
+            "copy of the type for every use. It must leave alone anything that's tied to the world outside. "
+            "<bookmark mark='c'/> With a parameter, nobody knows yet what will come in, so it gets a single type. "
+            "Thanks to that rule, the compiler can always find the most general type. Languages where memory "
+            "changes need one rule more. <bookmark mark='d'/> Ask for the fullest freedom, with nothing written "
+            "down, and no program can always work the types out. Languages that go further ask you for a few "
+            "hints."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.rule), *[FadeIn(c) for c in tab.cells[0]])
@@ -156,7 +173,13 @@ class Inference(WatchScene):
         cap = label(rf"{len(rows)} definitions, \ {h['job']['unify_calls']} unifications, \ no annotations; \ "
                     r"type variables mark what each function does not care about", font_size=20, color=HEAD).to_edge(
             DOWN, buff=0.35)
-        with self.voiceover("Here is the whole Job, as the hook promised. <bookmark mark='a'/> Eleven definitions, a few hundred unifications, and not one annotation. Reverse works on lists of anything. Lower and is letter work on character codes. Bump and count work for any type of word that supports equality, and insert and sort for any pair whose second part is a count. <bookmark mark='b'/> The type variables are a precise statement of what each function does not care about, discovered rather than declared.") as vo:
+        with self.voiceover(
+            "Here's the whole Job, as promised at the start. <bookmark mark='a'/> Eleven definitions, a few "
+            "hundred little equations, and nobody wrote a single type. Reverse works on a list of anything. Lower "
+            "and is letter work on letters. Bump and count work for any kind of word, as long as you can tell "
+            "whether two are equal. Insert and sort work on any pair that has a count in it. <bookmark mark='b'/> "
+            "Look at the tick a. It tells you exactly what a function doesn't care about. And the machine found "
+            "that out by itself.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(tab.rule), *[FadeIn(c) for c in tab.cells[0]], LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:]], lag_ratio=0.2), run_time=0.6)
             vo.wait_until('a')
@@ -170,4 +193,3 @@ class Inference(WatchScene):
             narration="Checkpoint. What are progress and preservation? And what does unification do?",
             answers_narration="A well-typed term is a value or can step, and every step keeps its type. And unification "
                               "solves equations between types, by substitution.")
-

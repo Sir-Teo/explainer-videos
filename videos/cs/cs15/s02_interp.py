@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table, load,
                                    mono, words)
@@ -10,9 +13,25 @@ from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Interpreters(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.evalapply()
         self.metacircular()
         self.ladder()
+
+    def way_in(self):
+        with self.voiceover(
+            "A tourist has a menu in a language they can't read, and a friend beside them who can. <bookmark "
+            "mark='a'/> The friend reads one line, says it aloud, and waits. Then the next line. <bookmark "
+            "mark='b'/> It works at once, with any menu. <bookmark mark='c'/> But on the second day it's the same "
+            "menu, and the friend translates the same line all over again. Could we do better?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clipboard > ?"), r"a menu you can't read"),
+                B.Panel(B.row(D.person(2.2), B.pic('speech', 2.0), D.person(2.2), buff=0.5), r"one line at a time"),
+                B.Panel(picture("seal"), r"it works at once"),
+                B.Panel(picture("repeat > clock"), r"the same line, every day"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Interpreters: \ eval and apply", r"What does it take to run a program?", lit=(1960,), extra=((1960, r"McCarthy's LISP: \ \texttt{eval}"),), part=PART, said="Chapter one. Interpreters: eval and apply.")
@@ -50,15 +69,15 @@ class Interpreters(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).to_edge(DOWN, buff=0.4).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             (
-            "An interpreter is a program that takes steps for another program. <bookmark mark='a'/> Our "
-            "tree-walking interpreter evaluates syntax in an environment: a map from variable names to values. A "
-            "variable reads that map; arithmetic evaluates its operands and combines their values. <bookmark "
-            "mark='b'/> A function evaluates to a closure containing its code and the environment it captures. "
-            "Applying the closure extends that saved environment with the argument and evaluates the body. "
-            "<bookmark mark='c'/> Eval and apply call each other. This is one implementation model, not a "
-            "description of every interpreter. <bookmark mark='d'/> Repeated tree visits, name lookup and "
-            "environment allocation can be expensive. The table measures this particular implementation; bytecode "
-            "and compilation change where that work happens."
+            
+            
+            "An interpreter is a program that takes steps for another program. <bookmark mark='a'/> Ours walks "
+            "over the syntax tree. It carries an environment, a list of names and their values, and looks things "
+            "up in it. <bookmark mark='b'/> When it meets a function, it makes a closure: the code, together with "
+            "the names that code could see. To call it, add the argument to those names, and work out the body. "
+            "<bookmark mark='c'/> So there are two procedures, eval and apply, and each keeps calling the other. "
+            "<bookmark mark='d'/> It's simple, and it's slow. The same bits of tree are visited again and again, "
+            "and every name is looked up afresh each time."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(ev), FadeIn(e_in))
@@ -93,14 +112,15 @@ class Interpreters(WatchScene):
         cost = label(r"every step pays for the interpretation: \ look up, \ copy the environment, \ dispatch on "
                      r"the kind of node", font_size=21, color=NO).to_edge(DOWN, buff=0.35)
         with self.voiceover((
-            "A language can be explained by an interpreter. <bookmark mark='a'/> McCarthy's 1960 Lisp evaluator "
-            "and Steve Russell's implementation made that idea concrete. <bookmark mark='b'/> An interpreter "
-            "written in the language it interprets is called metacircular; SICP develops one in its fourth "
-            "chapter. <bookmark mark='c'/> Our tree evaluator counts the displayed applications and allocated "
-            "values while running the Job. Its environment-copying strategy is an implementation choice. "
-            "<bookmark mark='d'/> Repeated syntax inspection and name lookup explain overhead here. Bytecode and "
-            "compilation can remove or reorganize some of that work; the numbers do not establish a universal "
-            "cost for every interpreter."
+            
+            
+            "An interpreter can also be an explanation. <bookmark mark='a'/> In 1960 John McCarthy wrote one for "
+            "Lisp, to show exactly what the language means. Steve Russell saw that it could simply be run, and "
+            "coded it for a real machine. <bookmark mark='b'/> An interpreter written in its own language is "
+            "called metacircular. A famous textbook, SICP, builds one in chapter four. <bookmark mark='c'/> "
+            "Here's what ours does on the Job: this many calls, and this many values made along the way. "
+            "<bookmark mark='d'/> Every one of those steps pays a toll: look at the tree, look up the name, copy "
+            "the environment."
         )) as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(pts[0]), FadeIn(pts[1]), run_time=0.6)
@@ -150,15 +170,14 @@ class Interpreters(WatchScene):
         slow = max(r["seconds"] for r in rows if r["kind"] == "interp")
         with self.voiceover(
             (
-            "We can compare implementations, provided we name the experiment. <bookmark mark='a'/> The table "
-            "times recursive Fibonacci of thirty-two inside each process, taking the best of three fresh runs. It "
-            "does not include process startup. <bookmark mark='b'/> The same source-level computation meets "
-            "different code generators, optimizers and runtime policies. Interpreter-only switches help expose "
-            "some of those choices. <bookmark mark='c'/> These are single-host measurements with the displayed "
-            "versions, not a ranking of languages. A compiler can transform this particular recursion, and "
-            "another workload may behave differently. <bookmark mark='d'/> For the Job, our tree walker and "
-            "bytecode VM also report their own operation counts. Keep those logical operations separate from "
-            "native nanoseconds and the Pebble instruction counts to come."
+            
+            "How much does it matter how a program is run? <bookmark mark='a'/> We gave the same little function, "
+            "Fibonacci of thirty-two, to everything installed on this machine, and kept the best of three tries. "
+            "Starting up isn't counted. <bookmark mark='b'/> It's the same sum and the same seven million calls. "
+            "What differs is who takes the steps. <bookmark mark='c'/> This is one small test on one computer, so "
+            "please don't use it to choose a language. Another program could change the order. <bookmark "
+            "mark='d'/> Later we'll count the steps of our own two machines as well, which is a different thing "
+            "from seconds."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(note))

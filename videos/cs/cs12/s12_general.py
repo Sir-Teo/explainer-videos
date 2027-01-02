@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region)
 
@@ -15,9 +18,25 @@ def item_text(prod, dot, origin):
 class General(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cyk()
         self.earley()
         self.cost()
+
+    def way_in(self):
+        with self.voiceover(
+            "A letter has been torn into scraps, and you want to put it back together. <bookmark mark='a'/> You "
+            "begin with pairs. These two could go together, and so could those. <bookmark mark='b'/> Then you "
+            "join those into bigger pieces, writing down everything that could fit. <bookmark mark='c'/> It's "
+            "slow. But if there's any way at all to make a whole letter, you'll have found it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("puzzle"), r"a letter in scraps"),
+                B.Panel(B.row(pix.cells(('', ''), side=1.0, lit=(0, 1)), pix.cells(('', ''), side=1.0, lit=(0, 1), hue='#5AC8FA'), buff=1.2), r"start with pairs"),
+                B.Panel(B.row(pix.cells([''] * 2, side=0.8), B.arrow(), pix.cells([''] * 3, side=0.8), B.arrow(), pix.cells([''] * 5, side=0.8), buff=0.4), r"then bigger and bigger"),
+                B.Panel(picture("envelope"), r"slow, but it can't miss"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Parsing any grammar: \ CYK and Earley", r"Can every context-free grammar be "
@@ -62,7 +81,14 @@ class General(WatchScene):
                   color=GREY_A),
             label(r"the start symbol in the top cell: \ the sentence is in the language", font_size=19, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.1).to_corner(UL, buff=0.35).shift(DOWN * 1.15)
-        with self.voiceover("General context-free recognition can be organized as dynamic programming. <bookmark mark='a'/> Convert the grammar to Chomsky normal form: rules producing two nonterminals or one terminal, with the empty-string case handled separately. Grammar conversion can change size and derivation multiplicities even while preserving the language. <bookmark mark='b'/> In the CYK table, a cell records which nonterminals derive a particular input span. Single-token spans supply the first row. <bookmark mark='c'/> For each larger span, try its split points and rules of the form A to B C. Combine the corresponding smaller cells. <bookmark mark='d'/> The start symbol in the full-span cell means acceptance. For a fixed grammar this gives an O n cubed worst-case upper bound; grammar size contributes when the grammar is also part of the input. The table can retain parse information, but enumerating every tree of an ambiguous grammar can cost much more.") as vo:
+        with self.voiceover(
+            "Here is a method that works for any grammar. It's called CYK. <bookmark mark='a'/> First rewrite the "
+            "rules so that each one makes either two pieces or a single token. Any grammar can be put in that "
+            "form. <bookmark mark='b'/> Then fill in a table. Each box stands for a stretch of the sentence, and "
+            "holds everything that stretch could be. The bottom row is single tokens. <bookmark mark='c'/> For a "
+            "longer stretch, try every place to cut it in two. If a rule joins what's on the left with what's on "
+            "the right, write it down. <bookmark mark='d'/> At the top is the whole sentence. If it can be the "
+            "start symbol, the answer is yes. All those stretches and cuts cost about n cubed steps.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(cnf), run_time=0.6)
             vo.wait_until('a')
@@ -109,7 +135,15 @@ class General(WatchScene):
                   color=DATA),
             label("any CFG, including left recursion: cubic worst-case bound for fixed grammar; faster on suitable classes", font_size=20, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).to_edge(DOWN, buff=0.3)
-        with self.voiceover("Earley's method works directly with context-free grammar rules, including left recursion and ambiguity. <bookmark mark='a'/> At each input position it stores items: a rule, a dot marking progress, and the position where that rule began. <bookmark mark='b'/> Prediction adds rules for an expected nonterminal. Scanning advances a dot across a matching input token. <bookmark mark='c'/> Completion advances items waiting for a nonterminal that has just finished. Duplicate items must be merged, and nullable rules need careful handling. <bookmark mark='d'/> A completed start item spanning the entire input means acceptance. For fixed grammars, the standard worst-case bound is cubic, improving to quadratic for unambiguous grammars; suitable specialized implementations achieve linear bounds on important deterministic families. Those time bounds concern the complete algorithm, not just the number of stored items.") as vo:
+        with self.voiceover(
+            "Jay Earley's method takes a grammar as it is, and reads from left to right. <bookmark mark='a'/> At "
+            "each place in the sentence it keeps notes. A note is a rule with a dot in it. Everything before the "
+            "dot has been seen, and the note also says where the rule began. <bookmark mark='b'/> There are three "
+            "moves. Predict: if the dot stands before a phrase, add the rules for that phrase. Scan: if the next "
+            "token is what we wanted, move the dot past it. <bookmark mark='c'/> Complete: when a phrase is "
+            "finished, go back to whoever was waiting for it, and move their dot. <bookmark mark='d'/> If a note "
+            "for the whole sentence is finished at the end, it's a yes. In the worst case that's n cubed again, "
+            "but on easy grammars it's much quicker.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(cols[0]), FadeIn(ops[0]), run_time=0.6)
             vo.wait_until('a')

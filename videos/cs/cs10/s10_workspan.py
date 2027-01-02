@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, PART, YES, load, mono)
 
@@ -29,10 +32,26 @@ def dag_mob(preds, r=0.26):
 class WorkSpan(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.dag()
         self.greedy()
         self.brent()
         self.stealing()
+
+    def way_in(self):
+        with self.voiceover(
+            "Ten friends come round to help you cook. The chopping is done in a tenth of the time. <bookmark "
+            "mark='a'/> Then the potatoes go in the pot, and they take twenty minutes. <bookmark mark='b'/> Put a "
+            "thousand cooks round that pot, and it's still twenty minutes. <bookmark mark='c'/> So before you ask "
+            "for more hands, ask which parts can be shared, and which have to wait."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p10 > snip"), r"chopping: ten times faster"),
+                B.Panel(B.row(D.flame(2.2), B.pic('hourglass', 2.4), B.say_(r'20 min', '#FFD166', 100), buff=0.6), r"the potatoes take their time"),
+                B.Panel(B.row(B.people(50, cols=10), B.say_(r'20 min', '#FF7A7A', 100), buff=0.8), r"more cooks don't help"),
+                B.Panel(picture("puzzle > ?"), r"what can be shared?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Work, \ span and Brent's theorem", r"How fast can a computation go on $p$ processors?", lit=(1974, 1999), extra=((1974, r"Brent"), (1999, r"Blumofe and Leiserson: \ work "
@@ -59,17 +78,16 @@ class WorkSpan(WatchScene):
                   font_size=17).next_to(laws, DOWN, buff=0.15)
         with self.voiceover(
             (
-            "To reason about parallel programs without fixing a machine, draw the computation as a graph. "
-            "<bookmark mark='a'/> Each node is a unit of work. Each arrow says one node must finish before "
-            "another starts. On the left, four numbers summed as a tree; on the right, a chain of steps, each "
-            "needing the one before. <bookmark mark='b'/> Two numbers describe it. The work, T one, is the total "
-            "number of nodes: the time on one processor, here fourteen. <bookmark mark='c'/> The span, T "
-            "infinity, is the longest path: the time on infinitely many processors, here seven, along the chain. "
-            "<bookmark mark='d'/> Their ratio, the parallelism, is average available parallelism along an ideal "
-            "span-length execution, here two. Some steps can have more ready work; the ratio is not a maximum "
-            "instantaneous width. <bookmark mark='e'/> And they give two lower bounds for any machine with p "
-            "processors. It can do at most p nodes a step, so it needs at least T one over p steps. And the nodes "
-            "of a path must run one after another, so it needs at least T infinity."
+            
+            "To think about shared work without naming a machine, draw it. <bookmark mark='a'/> Each dot is one "
+            "unit of work. An arrow says this one must finish before that one can start. On the left, four "
+            "numbers are added up as a tree. On the right is a chain, each step waiting for the last. <bookmark "
+            "mark='b'/> Two numbers tell you most of what you need. The first is the work: count all the dots. "
+            "Here, fourteen. That's the time for one processor. <bookmark mark='c'/> The second is the span: the "
+            "longest path. Here, seven, along the chain. That's the time even if you had endless processors. "
+            "<bookmark mark='d'/> Divide them, and you get two: on average, two things could be going on at once. "
+            "<bookmark mark='e'/> So any machine is held back in two ways. With p processors it can do at most p "
+            "dots a step, so it needs at least the work divided by p. And it can never beat the span."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*nodes.values())), Create(edges))

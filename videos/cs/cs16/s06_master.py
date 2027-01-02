@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono)
 
@@ -24,10 +25,26 @@ def level_bars(levels, color, W=3.2, H=0.24, gap=0.06, maxv=None):
 class Master(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.theorem()
         self.geometry()
         self.proof()
         self.examples()
+
+    def way_in(self):
+        with self.voiceover(
+            "A boss gets a big job, and hands parts of it to helpers. They have helpers of their own, and so on "
+            "down. <bookmark mark='a'/> Everyone also works a little, splitting and joining. <bookmark mark='b'/> "
+            "So who works hardest? The boss at the top? The crowd at the bottom? <bookmark mark='c'/> Or does "
+            "every floor of the building do the same?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.tree(('', ('', '', ''), ('', '', '')), dx=1.4, dy=1.3, r=0.38), r"the work goes down"),
+                B.Panel(picture("puzzle"), r"split it up, put it together"),
+                B.Panel(B.row(B.people(1), B.say_(r'or', '#FFFFFF', 70), B.people(12, cols=6), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"the top, or the bottom?"),
+                B.Panel(picture("office_tower"), r"or every floor the same?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"The master theorem", r"Can one rule solve every divide-and-conquer?", lit=(1980,), extra=((1980, r"Bentley, Haken and Saxe"),), part=PART, said="Chapter five. The master theorem.")
@@ -118,14 +135,14 @@ class Master(WatchScene):
             return VGroup(*[Rectangle(width=3.2 * x / max(v), height=0.38, stroke_width=0, fill_color=color, fill_opacity=0.9) for x in v]).arrange(DOWN, buff=0.14)
         with self.voiceover(
             (
-            "The geometry comes from a geometric series. <bookmark mark='a'/> Let n equal b to the h and retain "
-            "the leaf term explicitly. Internal level j costs a to the j times f of n over b to the j; the leaves "
-            "cost a to the h times the base cost. <bookmark mark='b'/> If f is n to the c, consecutive internal "
-            "levels have ratio a over b to the c. <bookmark mark='c'/> A ratio above one favors the bottom, one "
-            "gives equal levels, and a ratio below one favors the root. With positive constant base cost, the "
-            "leaves have the same asymptotic scale as the bottom. <bookmark mark='d'/> The ratio exceeds one "
-            "exactly when c is less than log base b of a. The theorem formalizes this picture, with its stated "
-            "regularity conditions."
+            
+            "Why just those three? <bookmark mark='a'/> Look at level j of the tree. There are a to the j pieces, "
+            "and each costs f of n over b to the j. <bookmark mark='b'/> If f is a power, n to the c, then each "
+            "level costs a fixed number times the level above. That number is a over b to the c. <bookmark "
+            "mark='c'/> If it's more than one, the work grows on the way down, and the bottom wins. If it's "
+            "exactly one, all levels are equal. If it's less than one, the work shrinks, and the top wins. "
+            "<bookmark mark='d'/> And it's more than one just when c is less than log base b of a. That's the "
+            "whole theorem, in one number."
         )
         ) as vo:
             B.storyboard(self, vo, "abcd", [
@@ -155,13 +172,13 @@ class Master(WatchScene):
         ).arrange(DOWN, buff=0.15).next_to(exponents, DOWN, buff=0.35)
         with self.voiceover(
             (
-            "The table shows the standard three cases. <bookmark mark='a'/> Binary search and merge sort have "
-            "matching per-level work. Karatsuba and Strassen are leaf dominated; a quadratic combine with two "
-            "half-size calls is root dominated. <bookmark mark='b'/> For unequal splits, Akra and Bazzi provide a "
-            "broader method. Our numeric illustration now has explicit integer semantics: for n at most two, T "
-            "equals n; otherwise split into floor of n over three and the complementary size, and add n. These "
-            "actual subproblem sizes are memoized separately. The displayed ratio to n log n is a finite "
-            "numerical check of this example, alongside the asymptotic theorem."
+            
+            "Here it is at work. <bookmark mark='a'/> Binary search and merge sort are the even kind. Karatsuba's "
+            "and Strassen's multiplications do most of their work at the bottom. The last one does it at the top. "
+            "<bookmark mark='b'/> And what if the pieces aren't the same size, a third and two thirds, say? The "
+            "theorem doesn't cover that, but a later one by Mohamad Akra and Louay Bazzi does. We worked this one "
+            "out number by number, and compared it with n log n. The ratio settles down, just as their theorem "
+            "says it should."
         )
         ) as vo:
             self.play(FadeIn(head))

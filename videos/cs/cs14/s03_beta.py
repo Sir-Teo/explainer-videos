@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.lam import beta, find_redex, parse
 from videos.cs.cs14.common import APP, CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, lam_tree, load, mono
@@ -31,10 +34,26 @@ def marked(tex: str, font_size=30, color=HEAD):
 class Beta(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rule()
         self.trees()
         self.plus()
         self.omega()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a row of cards on the table. The first one says: take the card after me, and put down two of "
+            "it. <bookmark mark='a'/> You do that, throw the first card away, and read whatever is in front now. "
+            "<bookmark mark='b'/> Some rows get shorter and shorter, and stop. <bookmark mark='c'/> And some "
+            "never do. That's the whole game. How much could you do with it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.cells((r'$\times 2$', 'A'), side=1.6, size=60, lit=(0,), buff=0.3)), r"the first card gives the orders"),
+                B.Panel(B.row(pix.cells((r'$\times 2$', 'A'), side=1.3, size=52, lit=(0,), buff=0.2), B.arrow(), pix.cells(('A', 'A'), side=1.3, size=56, buff=0.2), buff=0.5), r"do it, and throw it away"),
+                B.Panel(B.row(pix.cells([''] * 5, side=0.9), B.arrow(), pix.cells([''], side=0.9), B.arrow(), B.pic('stop_sign', 1.8), buff=0.4), r"some rows stop"),
+                B.Panel(picture("repeat > ?"), r"and some never do"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Reduction and normal forms", r"How does a function compute?", lit=(1936,), part=PART, said="Chapter two. Reduction and normal forms.")

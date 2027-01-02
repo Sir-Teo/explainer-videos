@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono,
                                    words)
@@ -8,8 +12,24 @@ from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Generating(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.fibonacci()
         self.catalan()
+
+    def way_in(self):
+        with self.voiceover(
+            "Take a calculator, and divide one by nine thousand eight hundred and ninety-nine. <bookmark "
+            "mark='a'/> Now read the digits in pairs. One, one, two, three, five, eight, thirteen, twenty-one, "
+            "thirty-four, fifty-five. <bookmark mark='b'/> Each one is the sum of the two before it. <bookmark "
+            "mark='c'/> A plain fraction has a famous list inside it. Could you hide other lists in the same way?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.calculator(2.6), pix.math(r'\frac{1}{9899}', '#FFD166', 150), buff=0.9), r"an ordinary fraction"),
+                B.Panel(B.say_(r'0.00 01 01 02 03 05 08 13 21 34 55', '#5AC8FA', 64), r"read it in pairs"),
+                B.Panel(B.say_(r'$5 + 8 = 13$', '#4CD98A', 150), r"each is the sum of two"),
+                B.Panel(picture("gift > ?"), r"hide another list this way?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Generating functions", r"Can a sequence be a single function?", lit=(1730,), extra=((1730, r"de Moivre's generating functions"),), part=PART, said="Chapter twelve. Generating functions.")
@@ -71,15 +91,15 @@ class Generating(WatchScene):
             note.scale_to_fit_width(8.0)
         with self.voiceover(
             (
-            "Now count ordered binary trees with empty subtrees allowed. <bookmark mark='a'/> With n nonempty "
-            "nodes, their counts begin one, one, two, five, fourteen, forty-two. <bookmark mark='b'/> A tree is "
-            "empty, or a root with an ordered left and right subtree. Thus C equals one plus z C squared. Choose "
-            "the solution with C of zero equal to one, and its coefficients give the Catalan formula. <bookmark "
-            "mark='c'/> The nearest singularity is at one quarter. Its location gives the exponential base four; "
-            "its square-root form supplies the n to the minus three halves factor. Location alone would not "
-            "determine that power. <bookmark mark='d'/> Together they give four to the n over square root of pi "
-            "times n to the three halves. The displayed finite ratios approach one, illustrating the asymptotic "
-            "result."
+            
+            
+            "Now count something harder: trees. <bookmark mark='a'/> With no nodes there's one. With one node, "
+            "one. Then two, five, fourteen, forty-two. <bookmark mark='b'/> A tree is either nothing, or a top "
+            "with a tree on the left and a tree on the right. Written as an equation, that's C equals one plus z "
+            "C squared. It's a quadratic, as at school. <bookmark mark='c'/> The answer stops making sense when z "
+            "passes one quarter. And that edge tells you how fast the numbers grow: about four times bigger each "
+            "time, held back a little by the kind of edge it is. <bookmark mark='d'/> The exact rule is on the "
+            "screen, and the ratios creep up to one."
         )
         ) as vo:
             self.play(FadeIn(head))

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, grid_table, load)
 
@@ -7,9 +10,25 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Theory(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.fifty()
         self.checked()
         self.robson()
+
+    def way_in(self):
+        with self.voiceover(
+            "Cars of every length park along a street with no marked spaces. All day long they come and go. "
+            "<bookmark mark='a'/> Here's a bet. I won't measure anything. I'll count the cars, halve that, and "
+            "tell you roughly how many gaps there are between them. <bookmark mark='b'/> It sounds like a trick. "
+            "<bookmark mark='c'/> In 1968 Donald Knuth showed why it very nearly works."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.car(1.7), D.truck(2.2), D.car(1.7), D.van(1.9), buff=0.55), r"all sizes, coming and going"),
+                B.Panel(B.row(B.say_(r'cars $\div$ 2 $\approx$ gaps', '#FFD166', 110)), r"a bet about the gaps"),
+                B.Panel(picture("dice > ?"), r"is it a trick?"),
+                B.Panel(picture("light_bulb"), r"Knuth, 1968: here is why"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Knuth's rule \ and Robson's bound", r"How badly can a heap fragment?", lit=(1968, 1971), extra=((1968, r"Knuth: \ the fifty-percent rule"),
@@ -53,7 +72,17 @@ class Theory(WatchScene):
             kinds.add(label(rf"\textit{{{kk}}}", font_size=24, color=cols[kk]).move_to(strip[k]))
         count = label(r"here: \ $M = 3$, \ $B = 4$, \ $C = 1$: \ $2 \cdot 3 = 4 + 2 \cdot 1$", font_size=20,
                       color=DATA).next_to(strip, DOWN, buff=0.2)
-        with self.voiceover("Knuth's fifty-percent rule is a statistical balance argument under specific assumptions. <bookmark mark='a'/> Consider a roughly stationary, coalescing heap with N live blocks and uniformly selected frees. Let p be the probability that allocation splits an existing free hole. Ignore boundary and heap-growth corrections in this simplified derivation. <bookmark mark='b'/> Classify live blocks as A, B or C when zero, one or two neighbors are free. <bookmark mark='c'/> For interior holes, counting neighboring live blocks gives twice M equals B plus two C. <bookmark mark='d'/> A uniformly selected free creates a hole with probability A over N and removes one with probability C over N. Freeing B changes neither count. <bookmark mark='e'/> If allocation consumes an entire existing hole with probability one minus p, it removes that hole. <bookmark mark='f'/> Stationary expected gains and losses therefore give A minus C approximately equal to one minus p times N, and M approximately one half p N. This counts holes, not their total bytes, and is not a worst-case guarantee for arbitrary workloads.") as vo:
+        with self.voiceover(
+            "Here's the argument. <bookmark mark='a'/> The heap has N blocks in use, and it has settled down: "
+            "blocks come and go, at random, at the same rate. And p is the chance that a request takes only part "
+            "of a hole, leaving the rest. <bookmark mark='b'/> Give each block a letter. A if neither neighbour "
+            "is free, B if one is, C if both are. <bookmark mark='c'/> Now count hole by hole. Each hole has two "
+            "blocks beside it. So twice the number of holes is B plus twice C. <bookmark mark='d'/> Free an A, "
+            "and you've made a new hole. Free a C, and two holes melt into one. Free a B, and the count stays the "
+            "same. <bookmark mark='e'/> A request removes a hole only if it fills it exactly. <bookmark "
+            "mark='f'/> In a settled heap, gains and losses must cancel. Work it through, and the number of holes "
+            "is about half of p times N. Usually p is close to one, so that's half as many holes as blocks. It's "
+            "an average, and it doesn't say how big the holes are.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(thm), FadeIn(sub), FadeIn(strip), run_time=0.6)
             vo.wait_until('a')
@@ -82,13 +111,12 @@ class Theory(WatchScene):
                       color=YES).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             (
-            "The simulation tests whether this approximation is useful for a specified workload. <bookmark "
-            "mark='a'/> We hold 200, 1,000 or 3,000 live blocks, repeatedly free one uniformly at random and "
-            "allocate a uniformly chosen size from sixteen through two thousand bytes. Hole counts are averaged "
-            "after warm-up; the recorded p includes the full run. <bookmark mark='b'/> The displayed "
-            "holes-per-block ratios are close to p over two, with small differences from finite sampling, "
-            "boundaries and heap growth. Agreement on this workload supports this approximation here. It neither "
-            "validates arbitrary lifetime correlations nor predicts how many bytes those holes occupy."
+            
+            "Does it work? We kept a heap busy with two hundred blocks, then a thousand, then three thousand. "
+            "Again and again we freed one at random, and asked for a new one of a random size. <bookmark "
+            "mark='a'/> Then we counted the holes. <bookmark mark='b'/> Here's the number of holes for each "
+            "block, next to what the rule predicts. They're close. That's good news for the rule, on requests "
+            "like these. Real programs don't behave quite so randomly."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*t.cells[0])), FadeIn(t.rule), FadeIn(cap))
@@ -124,7 +152,16 @@ class Theory(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(ax, RIGHT, buff=0.7)
         punch = label("$n =$ largest / smallest block; \\\\ this replay is not a proof against all allocators",
                       font_size=21, color=YES).to_edge(DOWN, buff=0.3)
-        with self.voiceover("Average-case balance does not prevent bad allocation sequences. <bookmark mark='a'/> Robson's classical lower bounds concern online, nonmoving allocation with a bound M on simultaneously live storage and a largest-to-smallest block-size ratio n. The leading growth is proportional to M log n; exact constants and finite corrections depend on the theorem's model. The plotted one plus half log base two n is our reference curve. <bookmark mark='b'/> Our constructed trace fills with small blocks, frees selected blocks while keeping holes too small for the next size, then doubles that size. <bookmark mark='c'/> On the implemented first-fit and best-fit policies, the measured heap follows this curve: from M to four and a half M as total block size grows from 32 to 4,096 bytes, so n is 128. <bookmark mark='d'/> The general impossibility result needs a strategy-dependent adversary and its proof. Moving objects, restricting lifetimes or changing the allocation model changes the assumptions. A compacting collector must also find or redirect references safely.") as vo:
+        with self.voiceover(
+            "But averages can't protect you from an enemy. <bookmark mark='a'/> In the 1970s John Robson asked "
+            "how bad it can get, if somebody picks the requests to hurt you. The more the sizes vary, the worse "
+            "it is: the heap needed grows with the logarithm of largest over smallest. That's the curve. "
+            "<bookmark mark='b'/> Here's how the enemy works. Fill the heap with small blocks. Free half of them, "
+            "chosen so that no hole is quite big enough for the next size. Double the size, and do it again. "
+            "<bookmark mark='c'/> We tried it on first fit and best fit. By the time blocks reach four thousand "
+            "and ninety-six bytes, they need four and a half times the memory that's really in use. <bookmark "
+            "mark='d'/> Robson proved that no allocator that leaves blocks where they are can escape this "
+            "entirely. Our run only shows it happening to two.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), Create(bound), FadeIn(bl), run_time=0.6)
             vo.wait_until('a')

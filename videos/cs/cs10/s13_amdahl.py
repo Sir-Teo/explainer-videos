@@ -3,6 +3,9 @@ from __future__ import annotations
 import numpy as np
 
 from explainer.ai.viz import grow_type
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CTRL, DATA, FUNC, HEAD, NO, PART, YES, load)
 
@@ -23,9 +26,26 @@ def log_axes(xmax_pow=10, ymax_pow=10, x_length=7.0, y_length=4.2, ylabel=r"spee
 class Amdahl(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.amdahl()
         self.gustafson()
         self.job()
+
+    def way_in(self):
+        with self.voiceover(
+            "A trip takes two hours getting to and from airports, and seven hours in the air. <bookmark "
+            "mark='a'/> Somebody builds a plane that's seven times faster, so the flight takes one hour. "
+            "<bookmark mark='b'/> The whole trip goes from nine hours to three. That's three times faster. "
+            "<bookmark mark='c'/> And if the flight took no time at all, you'd still spend two hours on the "
+            "ground."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('taxi', 2.2), B.say_(r'2 h', '#FFD166', 100), D.plane(2.8), B.say_(r'7 h', '#5AC8FA', 100), buff=0.5), r"two on the ground, seven in the air"),
+                B.Panel(B.row(D.plane(2.8), B.say_(r'7 h', '#6B7688', 100), B.arrow(), B.say_(r'1 h', '#4CD98A', 130), buff=0.5), r"a plane seven times faster"),
+                B.Panel(B.row(B.say_(r'9 h', '#FF7A7A', 130), B.arrow(), B.say_(r'3 h', '#4CD98A', 130), buff=0.7), r"the trip: three times faster"),
+                B.Panel(B.row(B.pic('taxi', 2.8), B.say_(r'2 h', '#FFD166', 130), buff=0.8), r"the part that never shrinks"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Amdahl and Gustafson", r"How much can more processors help?", lit=(1967, 1988), extra=((1967, r"Amdahl"), (1988, r"Gustafson")), part=PART, said="Chapter twelve. Amdahl and Gustafson.")
@@ -105,18 +125,15 @@ class Amdahl(WatchScene):
         par = label(r"parallel part", font_size=17, color=YES).next_to(bars[0][1], LEFT, buff=0.15)
         with self.voiceover(
             (
-            "Twenty years later John Gustafson, at Sandia National Laboratories, pointed out what Amdahl had "
-            "assumed: that the problem stays the same size. <bookmark mark='a'/> People who buy a thousand "
-            "processors do not run yesterday's problem faster. They run a bigger problem in the same time: a "
-            "finer weather grid, a larger simulation. The idealized assumption is that serial time stays roughly "
-            "fixed while useful parallel work grows; real input and communication costs may also grow. <bookmark "
-            "mark='b'/> Measured that way, s is now the serial fraction of the measured parallel runtime, not the "
-            "same numerical fraction as in the fixed one-core problem. The scaled speedup is s plus p times one "
-            "minus s under those assumptions. <bookmark mark='c'/> Both are right; they answer different "
-            "questions. Amdahl's is called strong scaling: the same problem, solved faster. Gustafson motivates "
-            "scaled-size reasoning. Weak scaling conventionally holds work per processor fixed and measures how "
-            "runtime changes; constant runtime is its ideal outcome, not its definition. Supercomputers live by "
-            "weak scaling."
+            
+            "Twenty years later, John Gustafson noticed what Amdahl had taken for granted: that the problem stays "
+            "the same size. <bookmark mark='a'/> Nobody buys a thousand processors to run yesterday's problem. "
+            "They use them for a bigger one, like a finer map of the weather. The serial part often stays about "
+            "the same, while the part that can be shared grows. <bookmark mark='b'/> So measure s on the big "
+            "parallel run instead. Then the speedup is s, plus p times one minus s, and it keeps on growing. "
+            "<bookmark mark='c'/> They're both right. They answer different questions. Same problem, done sooner: "
+            "that's called strong scaling. A bigger problem in the same time: that's weak scaling, and it's what "
+            "most supercomputers are for."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.5)

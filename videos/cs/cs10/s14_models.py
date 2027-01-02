@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble import parallel as Pa
 from videos.cs.cs10.common import (BG, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, PART, YES, grid_table, load)
@@ -28,9 +30,25 @@ def draw_graph(g, pos, n_proc, color=DATA, r=0.09, scale=1.0, wrap=False):
 class Models(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pram()
         self.bsp()
         self.networks()
+
+    def way_in(self):
+        with self.voiceover(
+            "Four people write a report together. In one room they just talk, and every question is answered at "
+            "once. <bookmark mark='a'/> Now put them in four cities, with nothing but the post. <bookmark "
+            "mark='b'/> Each would do as much as possible alone, then send one fat letter. <bookmark mark='c'/> "
+            "So to plan shared work, it isn't enough to count the work. You have to count the letters."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("round_table"), r"one room: just ask"),
+                B.Panel(picture("envelope*4"), r"four cities: only letters"),
+                B.Panel(picture("hourglass > envelope"), r"work alone, then send"),
+                B.Panel(picture("scales"), r"count the work and the letters"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Models and networks", r"What is a parallel computer, \ abstractly?", lit=(1978, 1990, 1993), extra=((1978, r"the PRAM"), (1990, r"Valiant: \ BSP"),
@@ -55,15 +73,15 @@ class Models(WatchScene):
                    r"$\Theta(\log n)$ on a CREW one", font_size=21, color=HEAD).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             (
-            "Parallel-algorithm models make their assumptions explicit. <bookmark mark='a'/> A classical PRAM has "
-            "p synchronous processors and ideal unit-time access to shared cells, without charging for caches or "
-            "a network. Fortune and Wyllie's 1978 work is one early reference. <bookmark mark='b'/> EREW forbids "
-            "concurrent reads and writes to one cell; CREW permits shared reads; CRCW also permits shared writes "
-            "under a specified conflict rule. <bookmark mark='c'/> With n processors and common-value concurrent "
-            "writes, initialize an answer to zero and let every one-bit write one: OR takes constant time. In the "
-            "standard bounded-fan-in exclusive-write setting it requires logarithmic time. Processor count, word "
-            "operations and write-conflict rules matter. PRAM is a useful abstraction, while real communication "
-            "still has a cost."
+            
+            "The simplest model pretends that talking is free. <bookmark mark='a'/> It's called the PRAM: p "
+            "processors march in step, and any of them can reach any place in memory in one tick. No caches, no "
+            "network, no queues. <bookmark mark='b'/> The only question is what happens when two of them want the "
+            "same place. The strict version forbids it. A looser one lets them read together, and the loosest "
+            "lets them write together too, with a rule for who wins. <bookmark mark='c'/> That rule matters. Give "
+            "every one of n bits its own processor. If writing together is allowed, they can find out in a "
+            "constant number of steps whether any bit is one: everybody who holds a one shouts. In the strict "
+            "version, it takes about log n steps."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.5)
@@ -106,17 +124,15 @@ class Models(WatchScene):
                     font_size=20, color=YES).next_to(logp, DOWN, buff=0.25)
         with self.voiceover(
             (
-            "In 1990 Leslie Valiant proposed a model that charges for communication, bulk-synchronous "
-            "parallelism. <bookmark mark='a'/> A computation is a series of supersteps. In each, every processor "
-            "computes on its own data, then sends messages, and then all wait at a barrier until every message "
-            "has arrived. <bookmark mark='b'/> A superstep costs the largest local work, plus g times the largest "
-            "number of words any processor sends or receives, plus the cost of the barrier. Two numbers, g and l, "
-            "summarize the whole network. <bookmark mark='c'/> LogP, from David Culler and colleagues in 1993, "
-            "prices each message individually: its latency, the processor's overhead to send it, and the gap "
-            "between messages. <bookmark mark='d'/> Many clusters use MPI. Broadcast, reduce and all-reduce can "
-            "implement bulk-synchronous phases, but MPI also supports point-to-point and asynchronous "
-            "communication; it is not identical to BSP. The all-reduce is how AI, Built's Part 18 trains one "
-            "model on many GPUs."
+            
+            "In 1990 Leslie Valiant proposed a model that puts a price on talking. <bookmark mark='a'/> Work goes "
+            "in rounds. In each round, everyone computes alone, then everyone sends messages, and then everyone "
+            "waits until all the messages have arrived. <bookmark mark='b'/> So a round costs the longest piece "
+            "of work, plus the most anyone has to send or receive, plus the wait at the end. Two numbers, g and "
+            "l, describe the whole network. <bookmark mark='c'/> A later model, called LogP, prices each single "
+            "message. <bookmark mark='d'/> Much of this shows up in MPI, the library most big clusters use. Its "
+            "best-known move is the all-reduce: everybody contributes a number, and everybody gets the total. "
+            "That's also how one neural network gets trained on many GPUs."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.5)
@@ -171,12 +187,12 @@ class Models(WatchScene):
         fat = note(r"a \textit{fat tree} \ (Leiserson, \ 1985) \ makes the links thicker toward the root, \ so the top "
                    r"is no bottleneck: \ today's data-centre networks", font_size=17).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Real machines connect their processors with a network, and its shape matters. <bookmark mark='a'/> A "
-            "ring is cheap but slow to cross. A two-dimensional mesh, the shape of many on-chip networks, connects "
-            "each node to its neighbours. A torus wraps the mesh's edges around. A hypercube connects each of two to "
-            "the d nodes to the d nodes that differ from it in one bit. A tree is cheap, but everything between its "
-            "halves passes through the root. <bookmark mark='b'/> Charles Leiserson's fat tree fixes that by making "
-            "the links thicker toward the root, and today's data-centre networks are built that way."
+            "How should you wire the processors together? <bookmark mark='a'/> A ring is cheap, but it's a long "
+            "way round. A mesh joins each one to its neighbours on a grid, and many chips are built like that. "
+            "Wrap the edges of the mesh around, and you get a torus. A hypercube joins every pair whose numbers "
+            "differ in one bit. A tree is cheap too, but anything going from one half to the other has to squeeze "
+            "through the root. <bookmark mark='b'/> So Charles Leiserson made the links thicker towards the root. "
+            "He called it a fat tree, and many data centres are wired that way today."
         ) as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(LaggedStart(*[FadeIn(f) for f in figs], lag_ratio=0.4), run_time=0.6)
@@ -185,5 +201,3 @@ class Models(WatchScene):
             self.play(FadeIn(fat))
         self.wait(0.3)
         self.clear_scene()
-
-

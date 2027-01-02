@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -8,9 +11,25 @@ from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.measure()
         self.ledger()
         self.where()
+
+    def way_in(self):
+        with self.voiceover(
+            "You pay somebody to move your furniture, and the day after there's a bill. Ten hours. <bookmark "
+            "mark='a'/> How much was driving, and how much was carrying? <bookmark mark='b'/> Until you know, "
+            "every idea for next time is a guess. A faster van is no use if they spent nine hours on the stairs. "
+            "<bookmark mark='c'/> So let's open the bill, line by line."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("van > invoice"), r"ten hours on the bill"),
+                B.Panel(picture("pie"), r"driving, or carrying?"),
+                B.Panel(B.row(D.van(2.4), B.say_(r'vs', '#FFFFFF', 80), B.pic('steps', 2.3), buff=0.6), r"a fast van won't fix the stairs"),
+                B.Panel(B.row(D.magnifier(2.3), B.arrow(), D.invoice(2.4), buff=0.6), r"line by line"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"The Job, \ collected", r"What does a runtime cost?", lit=(1995,), extra=((1995, r"Java: \ bytecode and a collector for everyone"),), part=PART, said="Chapter fourteen. The Job, collected.")
@@ -33,14 +52,13 @@ class Job(WatchScene):
         ).arrange(DOWN, buff=0.13).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Now price the complete Job on the Pebble VM. <bookmark mark='a'/> Each row is an actual passage "
-            "executed by the emulator, with output checked against the reference. Instructions, allocations and "
-            "copied words are exact for these executions. <bookmark mark='b'/> The no-collection comparison uses "
-            "a large enough heap for the same passage. Subtracting instruction counts estimates collector "
-            "instruction overhead, not the same fraction of elapsed time or out-of-order cycles. <bookmark "
-            "mark='c'/> Cycles for larger projections use IPC from a smaller core sample. Keep measured emulator "
-            "counts, sampled IPC and projected whole-corpus time distinct; none is a direct timing of thirty "
-            "complete novels."
+            
+            "Now for the bill. <bookmark mark='a'/> We ran the whole thing on Pebble: the Job, on a virtual "
+            "machine, on our own computer. It read six passages, and every output was checked. The instructions, "
+            "and the words copied, are counted exactly. <bookmark mark='b'/> To see what the cleaning costs, we "
+            "ran it again with so much memory that it never had to clean, and took the difference. <bookmark "
+            "mark='c'/> For whole novels, we have to estimate. We take the counts from here, and the speed from a "
+            "smaller sample. So these are projections."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.rule), *[FadeIn(c) for c in tab.cells[0]], FadeIn(pts[0]))
@@ -74,11 +92,12 @@ class Job(WatchScene):
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Row six adds a collected language runtime to our ledger. <bookmark mark='a'/> The hours and ratios "
-            "are projections from the sampled passages and the stated core-pricing method. They are not a "
-            "stopwatch measurement of the full corpus. <bookmark mark='b'/> The gap combines interpreter "
-            "dispatch, data representation, algorithm choice and collection. It is a useful explanation target, "
-            "but it cannot be attributed entirely to one mechanism or promised away by a JIT."
+            
+            "So here's row six. <bookmark mark='a'/> The comfortable language, with its own cleaner, is projected "
+            "to take very much longer than the compiled program. <bookmark mark='b'/> Why so much? Some of it is "
+            "asking, for each instruction, which one it is. Some is that every letter and every pair lives "
+            "somewhere on the heap. Some is the cleaning. And some is the way the Job itself goes about its work. "
+            "No single trick will win it all back."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.axis), LaggedStart(*[FadeIn(r) for r in tab.rows], lag_ratio=0.1))
@@ -114,13 +133,12 @@ class Job(WatchScene):
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Where does the VM's extra work go? <bookmark mark='a'/> Dispatch interprets each bytecode using "
-            "several Pebble instructions, and tagged heap structures add representation work. <bookmark "
-            "mark='b'/> The underlying word-counting algorithm still scans an association list; the runtime has "
-            "not removed its quadratic growth. <bookmark mark='c'/> The collector's displayed share is an "
-            "instruction-count difference against a no-collection run. <bookmark mark='d'/> A faster collector can save only the work attributable "
-            "to collection under that model. Part sixteen changes the algorithm itself, a different source of "
-            "improvement."
+            
+            "Line by line, then. <bookmark mark='a'/> Each little picture on the strip takes about forty-eight of "
+            "Pebble's own instructions. <bookmark mark='b'/> Underneath, the Job still looks through a list of "
+            "words from the start, for every word it reads. Twice the book, and it's nearer four times the work. "
+            "<bookmark mark='c'/> And this is the cleaner's share. <bookmark mark='d'/> So even a perfect cleaner "
+            "could save only that much. The big win lies somewhere else: in a better way to do the Job."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))

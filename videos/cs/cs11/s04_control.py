@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load)
 
@@ -7,8 +10,23 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Control(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.branches()
         self.switch()
+
+    def way_in(self):
+        with self.voiceover(
+            "There are children's books where you choose what happens. If you open the door, turn to page forty. "
+            "If you run away, turn to page twelve. <bookmark mark='a'/> Look inside, and there are only numbered "
+            "pages, and orders to go to one of them. <bookmark mark='b'/> Machine code is that kind of book. "
+            "Every if and every loop becomes a page to turn to."
+        ) as vo:
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.row(B.door(), B.arrow(), B.say_(r'page 40', '#FFD166', 110), buff=0.7), r"open the door?"),
+                B.Panel(B.row(B.say_(r'1', '#5AC8FA', 90), B.say_(r'2', '#5AC8FA', 90), B.say_(r'3', '#5AC8FA', 90), B.arrow(), B.say_(r'40', '#FFD166', 130), buff=0.7), r"only pages, and jumps"),
+                B.Panel(B.row(pix.code('if (c == 0)', 'while (n)', size=46), B.arrow(), pix.code('branch', 'jump', size=46), buff=0.6), r"every if, every loop"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Control flow in machine code", r"What do if, while and switch become?", part=PART, said="Chapter three. Control flow in machine code.")
@@ -68,7 +86,15 @@ class Control(WatchScene):
             label(r"each case ends in \texttt{jmp}, \ not \texttt{call}: \ a tail call \ (chapter 5)", font_size=19,
                   color=FUNC),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(src, DOWN, buff=0.5).align_to(src, LEFT)
-        with self.voiceover("Dense switch cases can use a jump table. <bookmark mark='a'/> This is the actual gcc output for eight cases on our x86-64 host. Different targets, options and case patterns can produce a different lowering. <bookmark mark='b'/> One unsigned bounds comparison rejects values outside zero through seven. <bookmark mark='c'/> The code loads a signed relative offset from the table, then adds the table's base address. Computing an address with lea is not a second data-memory load. <bookmark mark='d'/> An indirect jump transfers control to the selected case. The instruction count alone does not determine latency: prediction and memory matter too. <bookmark mark='e'/> Each case ends with a jump to its function because that call is in tail position. Its result goes straight back to our caller; chapter five explains when this transformation is valid.") as vo:
+        with self.voiceover(
+            "When a choice has many neat cases, the compiler builds a table of jumps. <bookmark mark='a'/> This "
+            "is what gcc really wrote for eight cases on this machine. <bookmark mark='b'/> One comparison throws "
+            "out anything that isn't from zero to seven. <bookmark mark='c'/> Then it looks up the case in a "
+            "table. Each entry says how far away the code for that case is. Add that to the table's own address. "
+            "<bookmark mark='d'/> Jump there. Eight cases or eighty, it's the same few instructions. <bookmark "
+            "mark='e'/> One more thing. Each case ends by jumping to its function, and not calling it. The "
+            "function can then return straight to whoever called us. That's a tail call, and we'll come back to "
+            "it.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(src), FadeIn(asm), run_time=0.6)
             vo.wait_until('a')

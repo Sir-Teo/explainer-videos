@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region)
 
@@ -20,10 +21,26 @@ def stack_mob(st, w=0.9, h=0.45):
 class Hierarchy(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pda()
         self.guess()
         self.ladder()
         self.edges()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a shepherd who can't count. <bookmark mark='a'/> In the morning, for every sheep that goes "
+            "out, one pebble goes into a bag. <bookmark mark='b'/> In the evening, for every sheep that comes "
+            "home, one pebble comes out. <bookmark mark='c'/> When the bag is empty, everyone is back, be it ten "
+            "sheep or a thousand. All it takes is a pile you can add to and take from."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > ?"), r"a shepherd who can't count"),
+                B.Panel(B.row(pix.cells([''] * 2, side=0.9, lit=(0, 1)), B.arrow(), pix.cells([''] * 6, side=0.9, lit=range(6)), buff=0.6), r"one out, one pebble in"),
+                B.Panel(B.row(pix.cells([''] * 6, side=0.9, lit=range(6)), B.arrow(), pix.cells([''] * 2, side=0.9, lit=(0, 1)), buff=0.6), r"one home, one pebble out"),
+                B.Panel(picture("sack > seal"), r"bag empty, all home"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Stacks and the Chomsky hierarchy", r"What does one stack add?", lit=(1956,), extra=((1956, r"Chomsky: \ the hierarchy"),), part=PART, said="Chapter ten. Stacks, and the Chomsky hierarchy.")
@@ -84,17 +101,14 @@ class Hierarchy(WatchScene):
     def guess(self):
         with self.voiceover(
             (
-            "Nondeterminism does not enlarge the regular languages, but it does enlarge what a single-stack "
-            "automaton can recognize. <bookmark mark='a'/> Consider unmarked palindromes over a and b. A stack "
-            "can store a first half and compare it with the reverse of the second, but the midpoint is not "
-            "announced. <bookmark mark='b'/> A nondeterministic pushdown automaton can guess that midpoint; our "
-            "simulator explores guesses and accepts when one succeeds. This unmarked two-symbol palindrome "
-            "language is not deterministic context-free. A visible middle separator, or a unary alphabet, changes "
-            "that claim. <bookmark mark='c'/> Nondeterministic pushdown automata recognize exactly the "
-            "context-free languages. <bookmark mark='d'/> Deterministic pushdown automata recognize a proper "
-            "subclass. With the usual end-marker conventions, LR methods characterize deterministic context-free "
-            "languages, while a particular grammar may still have conflicts. Programming-language syntax often "
-            "aims for a deterministic core."
+            
+            "For finite machines, guessing didn't add any power. With a stack, it does. <bookmark mark='a'/> Take "
+            "words that read the same backwards. Push the first half, then check it off against the second. But "
+            "nobody tells you where the middle is. <bookmark mark='b'/> A machine that may guess just tries every "
+            "middle, and says yes if one works. A machine that can't guess is stuck. Mark the middle with a sign, "
+            "and it manages. <bookmark mark='c'/> Machines with a stack that may guess recognize exactly the "
+            "context-free languages, the ones grammars describe. <bookmark mark='d'/> Those that can't guess "
+            "recognize fewer. Happily, that smaller family is enough for the core of most programming languages."
         )
         ) as vo:
             B.storyboard(self, vo, "abcd", [
@@ -131,7 +145,14 @@ class Hierarchy(WatchScene):
                 x.align_to([pos, 0, 0], LEFT)
         pump = label("$\\{a^n b^n c^n:n\\ge0\\}$ is not context-free, by the CFL pumping lemma", font_size=20, color=GREY_A).to_edge(DOWN, buff=0.9)
         prog = label("compiler stages: tokens, syntax, then names and types (compiler Part 13; type theory Part 14)", font_size=20, color=HEAD).to_edge(DOWN, buff=0.35)
-        with self.voiceover("The hierarchy relates grammar restrictions to machine resources. <bookmark mark='a'/> Regular languages correspond to finite automata. They describe the token forms used here. <bookmark mark='b'/> Context-free languages correspond to nondeterministic pushdown automata, including unbounded nested syntax. <bookmark mark='c'/> Context-sensitive languages correspond to linear-bounded machines, under the usual empty-word conventions. Equal runs of a's, b's and c's give a standard language in this class that is not context-free; the context-free pumping lemma supplies a proof. <bookmark mark='d'/> Recursively enumerable languages are recognized by Turing machines. Recognition may run forever on strings outside the language. No finite workspace limit is fixed in advance. <bookmark mark='e'/> Compiler design separates these responsibilities: tokenization, syntax, then name and type checks. Part thirteen implements a small compiler checker; Part fourteen studies types more deeply. The hierarchy guides this separation without assigning every production-language feature a simple grammar class.") as vo:
+        with self.voiceover(
+            "Here's the whole ladder. <bookmark mark='a'/> At the bottom, regular languages and finite machines. "
+            "They're enough for the words of a program. <bookmark mark='b'/> Next, context-free languages, and "
+            "machines with a stack. They handle brackets inside brackets, to any depth. <bookmark mark='c'/> "
+            "Above them, machines with scratch paper as long as the input. They can check for equal runs of a's, "
+            "b's and c's, which one stack can't. <bookmark mark='d'/> At the top, Turing machines. They recognize "
+            "the most, but on some inputs they may never stop. <bookmark mark='e'/> A compiler climbs this ladder "
+            "in order. First words, then structure, then questions like whether this name was ever declared.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             for mk, r in zip('abcd', g):
                 if mk != 'a':
@@ -167,7 +188,14 @@ class Hierarchy(WatchScene):
         g.arrange(DOWN, aligned_edge=LEFT, buff=0.4).next_to(head, DOWN, buff=0.4).to_edge(LEFT, buff=0.6)
         lesson = label(r"the hierarchy is a design tool: \ the Pebble language stays inside the context-free, \ "
                        r"LALR(1) world on purpose", font_size=21, color=YES).to_edge(DOWN, buff=0.4)
-        with self.voiceover("Production languages often need information beyond a context-free syntax table. <bookmark mark='a'/> In C, a star b semicolon can declare a pointer when a is a typedef name, or form an expression otherwise. Parsers commonly consult a symbol table; one implementation technique is called the lexer hack. <bookmark mark='b'/> In C plus plus, template-dependent names can affect disambiguation. Unrestricted template computation makes some semantic decisions undecidable in an idealized unbounded model; this is more specific than saying every syntactic parsing task is undecidable. Real implementations impose resource limits. <bookmark mark='c'/> Perl can execute code during compilation, and declarations can change how later text is interpreted. Its unrestricted compilation model has analogous limits, beyond recognizing strings with a fixed grammar. <bookmark mark='d'/> The hierarchy remains useful for separating responsibilities. Pebble uses a deliberately simple context-free syntax, with a conflict-free LALR grammar; later passes check names, types and other semantic conditions.") as vo:
+        with self.voiceover(
+            "Real languages don't always stay neatly on one rung. <bookmark mark='a'/> In C, a star b can be a "
+            "multiplication, or it can declare a pointer. It depends on whether a is the name of a type. So the "
+            "parser has to ask a table of names while it reads. <bookmark mark='b'/> In C plus plus, whether a "
+            "line makes sense can depend on running a computation inside the compiler, and in theory that might "
+            "never end. <bookmark mark='c'/> Perl can run code while it's still reading the program, and that "
+            "code can change what the rest of it means. <bookmark mark='d'/> So the ladder is a guide for "
+            "designers. We keep Pebble on the simple rung on purpose, and leave names and types for later.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             for mk, r in zip('abc', g):
                 if mk != 'a':

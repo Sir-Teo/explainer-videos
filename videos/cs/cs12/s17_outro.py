@@ -27,13 +27,12 @@ class Outro(WatchScene):
         lx = load("lexer")
         head = label(rf"Part {PART}: \ Languages and Automata", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Languages as sets of strings, and the machines that recognize them. "
-            "Regular expressions and finite automata, joined by Thompson's construction, the subset construction "
-            "and state elimination, with minimization and its two-to-the-n price. The pumping lemma, and why "
-            "backtracking engines can take exponential time where an automaton takes linear. A lexer for the "
-            "Pebble language. Context-free grammars, ambiguity and pushdown automata; CYK and Earley; LL one and "
-            "Pratt from the top down, and LR, SLR and LALR from the bottom up, checked against bison. And the "
-            "Pebble language's own grammar and parser, run on the Job."
+            "That's how a machine reads. Patterns of text turn into small machines, and back again. Some machines "
+            "may guess, and taking the guessing away can cost two to the n states. Nothing finite can count "
+            "brackets without limit, so we gave the machine a stack. Backtracking can take for ever where a "
+            "little bookkeeping takes no time. Grammars turn a flat row of words into a tree, and we built "
+            "parsers that start from the top, from the bottom, and from every middle. And now Pebble has a "
+            "language of its own, and a parser that has read the Job."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -43,7 +42,7 @@ class Outro(WatchScene):
                 (chips(lx["sample_tokens"][:8], font_size=16, max_width=4), r"tokens", CTRL),
                 (tree(("E", [("E", [("T", [("F", ["id"])])]), "+", ("T", [("T", [("F", ["id"])]), "*", ("F", ["id"])])]), dx=0.5, dy=0.45, font_size=15), r"grammars and parse trees", YES),
                 (code(lr_actions(), size=18), r"LR parsing", FUNC),
-            ], cols=3, vo=vo, marks=["the machines that", "Regular expressions", "The pumping", "A lexer", "Context-free grammars", "and LR"])
+            ], cols=3, vo=vo, marks=["small machines", "back again", "Nothing finite", "a flat row", "into a tree", "from the bottom"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(
@@ -64,11 +63,10 @@ class Outro(WatchScene):
             (r"tokenizing the web", [47]),
         ], font_size=24)
         with self.voiceover(
-            "Where this comes back. Part 13 compiles the tree that the parser builds. Part 14 handles what a "
-            "grammar cannot, such as types and declarations. CYK returns in Part 19 as dynamic programming, and "
-            "finite automata in Part 21's string algorithms. Part 25 proves that ambiguity is undecidable, and "
-            "Part 26 explains the NP-completeness of back-references and the hypothesis behind the frontier "
-            "chapter. And every search engine of Part 47 begins by tokenizing."
+            "This comes back. Next, a compiler walks the tree that our parser builds. Then types take over where "
+            "grammars stop. The table in CYK is an early taste of a method called dynamic programming, which gets "
+            "its own film. And the puzzle behind the frontier chapter, and the class of hard problems it belongs "
+            "to, are waiting further on."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -85,14 +83,13 @@ class Outro(WatchScene):
         ])
         with self.voiceover(
             (
-            "In practice, choose an engine by its supported features, complexity guarantees and resource limits. "
-            "Automata engines such as RE2 provide linear input-time behavior for fixed supported patterns. "
-            "Backtracking engines include optimizations, but some patterns still create very large searches; use "
-            "input limits and effective cancellation or time limits when accepting untrusted patterns. Parser "
-            "generators and handwritten parsers make different tradeoffs. Bison, ANTLR and tree-sitter serve "
-            "different parsing and editing needs. Production front ends often combine recursive descent with "
-            "semantic disambiguation. Parsers for data and protocols also need careful validation: a successful "
-            "syntax parse is only one stage."
+            
+            "In practice, be careful with patterns. If strangers can send you text, use an engine whose time "
+            "can't explode, or set a limit on how long it may run. If strangers can send you the pattern as well, "
+            "be twice as careful. For reading a language, some people write a parser by hand, and others let a "
+            "tool like bison or ANTLR build one. Your editor probably uses one called tree-sitter to colour your "
+            "code as you type. And when the data comes from outside, remember that text which parses can still be "
+            "nonsense."
         )
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
@@ -115,11 +112,11 @@ class Outro(WatchScene):
         ], font_size=22)
         with self.voiceover(
             (
-            "Six problems connect the constructions to practice. Pause on any one. The fifth extends Pebble with "
-            "for loops and two operators, carrying the change through lexing, grammar and parsing. The starred "
-            "investigation reproduces a regular-expression complexity result and checks its assumptions. The "
-            "notes distinguish the completed bounded-depth classification from further questions, and separate "
-            "measured simulator work from a mathematical lower bound."
+            
+            "Here are six problems. Pause on any of them. In the fifth, you add for loops and two new operators "
+            "to Pebble, and follow the change through the lexer, the grammar and the parser. The starred one goes "
+            "to the edge of what's known about how fast patterns can be matched, and asks you to check what each "
+            "result takes for granted."
         )
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)

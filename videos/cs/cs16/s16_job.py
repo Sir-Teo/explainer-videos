@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, big, code, grid_table,
                                    load, mono, words)
@@ -8,10 +11,26 @@ from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.program()
         self.model()
         self.breakdown()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "Ten thousand voting papers are in a heap, with two hundred different names. Somebody takes one, "
+            "looks for that name on a list, and makes a mark. <bookmark mark='a'/> They read that list ten "
+            "thousand times. <bookmark mark='b'/> Next door, they first put equal papers together. Then they just "
+            "count each pile. <bookmark mark='c'/> What happens if we count words in that way?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("ballot > clipboard"), r"look for the name, every time"),
+                B.Panel(B.row(B.pic('clipboard', 2.3), B.say_(r'$\times\; 10\,000$', '#FF7A7A', 120), buff=0.6), r"the list, ten thousand times"),
+                B.Panel(B.row(B.pic('bars_two', 2.5), B.say_(r'1, 2, 3...', '#4CD98A', 100), buff=0.7), r"make piles, then count"),
+                B.Panel(B.row(pix.cells(('the', 'the', 'the', 'we', 'we'), side=1.3, size=44, lit=(0, 1, 2))), r"and with words?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"The Job, \ sorted", r"How much is one idea worth?", lit=(1957,), extra=((1957, r"FORTRAN"),), part=PART, said="Chapter fifteen. The Job, sorted.")
@@ -41,14 +60,14 @@ class Job(WatchScene):
                      font_size=19, color=GREY_B).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Version one sorts occurrences, then counts equal runs. <bookmark mark='a'/> Each occurrence records "
-            "its letters' start and length. <bookmark mark='b'/> A stable bottom-up merge sort orders them by "
-            "letters. <bookmark mark='c'/> Equal words become neighbors; stability preserves the first occurrence "
-            "needed for tie breaking. <bookmark mark='d'/> Selecting the twenty largest counts therefore "
-            "reproduces version zero's output. For the corpus projection, we enlarge the arrays explicitly and "
-            "use that same compiled image for calibration passages and core samples. Their outputs are checked "
-            "against the reference. The whole corpus is counted by the native event model; it is not fully "
-            "executed on the emulator."
+            
+            "So here's the new Job: piles first, then count. <bookmark mark='a'/> Go through the text once, and "
+            "for every word, note where it starts and how long it is. <bookmark mark='b'/> Sort those notes by "
+            "their letters, with merge sort. <bookmark mark='c'/> Now equal words stand side by side, and the "
+            "sort has kept them in the order they came in, which we need for settling ties. <bookmark mark='d'/> "
+            "One walk along the line counts each pile, and we pick the twenty largest. The answer is exactly the "
+            "same as before. We ran it on a number of passages on our own machine, and checked. The full thirty "
+            "novels we counted with a faster program that makes the same moves."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(snippet))
@@ -89,15 +108,13 @@ class Job(WatchScene):
         capacity=label(rf"arrays: {words(d['capacities']['word_capacity'])} occurrences; {words(d['capacities']['letter_capacity'])} letters; {d['memory_bytes']//(1<<20)} MiB modeled RAM",font_size=17,color=GREY_B).to_edge(DOWN,buff=0.3)
         with self.voiceover(
             (
-            "Separate exact event counts from projected runtime. <bookmark mark='a'/> The native model follows "
-            "the sort-and-count control flow on the full corpus and checks the final word-count output. In "
-            "version zero, the corrected letter-comparison count includes matched prefixes and the first "
-            "mismatch; a same-length table entry is not itself one letter comparison. <bookmark mark='b'/> We fit "
-            "instruction counts from thirty actual emulator passages and test ten held-out passages. The "
-            "displayed maximum error applies only to those tests, not every possible text. <bookmark mark='c'/> "
-            "Applying the fit to corpus events estimates instructions. Dividing by IPC measured on three core "
-            "passages estimates cycles, then time at the stated clock. Neither corpus instructions nor its IPC "
-            "has been measured by a full-corpus core run."
+            
+            "How long would all thirty novels take? We can't run them on our simulated machine, so we work it "
+            "out. <bookmark mark='a'/> First we count, exactly, every comparison and every letter for the whole "
+            "collection, both for the old way and for the new. <bookmark mark='b'/> Then we learn from thirty "
+            "short runs how many instructions each of those costs, and test the rule on ten others. The largest "
+            "error is on the screen. <bookmark mark='c'/> Multiply, and divide by the speed we measured on three "
+            "passages. So the counts are exact, and the time is an estimate."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -155,13 +172,14 @@ class Job(WatchScene):
         rank=label(rf"design rank {m['rank']}/{m['columns']}; correlated coefficients do not identify unique causal shares",font_size=18,color=GREY_B).next_to(head,DOWN,buff=0.25)
         with self.voiceover(
             (
-            "A fitted decomposition suggests where to investigate. <bookmark mark='a'/> These bars group "
-            "coefficient times corpus event count, not traced instruction categories. Correlated features can "
-            "admit different coefficient allocations with similar total predictions. <bookmark mark='b'/> The "
-            "copy-back term motivates a concrete experiment: alternate the two arrays instead of copying a full "
-            "pass back. That needs a changed program, checked output and a new measurement. "
-            "<bookmark mark='c'/> Use the model to propose and test an optimization, while keeping attribution "
-            "uncertainty visible."
+            
+            
+            "Where does the new version spend its effort? <bookmark mark='a'/> These bars split the estimate into "
+            "its parts. Read them as hints. Some of these things always happen together, so nobody can say for "
+            "sure which one to blame. <bookmark mark='b'/> One hint: after every pass, we copy the whole list "
+            "back to where it came from. We could go to and fro between two lists, and never copy back at all. "
+            "<bookmark mark='c'/> That's how to use such a picture: it tells you what to try next, and then you "
+            "measure."
         )
         ) as vo:
             self.play(FadeIn(head),FadeIn(rank), *[FadeIn(r[0]) for r in rows])
@@ -190,13 +208,12 @@ class Job(WatchScene):
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "The ledger gains an explicitly projected row. <bookmark mark='a'/> It combines full-corpus event "
-            "counts, the held-out instruction fit and passage-sampled IPC on one modeled core. Its arrays and "
-            "emulated memory are sized for the corpus, while the full corpus remains unexecuted on that core. "
-            "<bookmark mark='b'/> Read the estimated time and speedups on screen. They compare the stated models "
-            "and assumptions; they are not elapsed timings of full-corpus runs. The important algorithmic change "
-            "is replacing repeated vocabulary scans with sorting. Part 17 asks whether hashing can remove that "
-            "sorting step too."
+            
+            
+            "Here's the new row. <bookmark mark='a'/> It's an estimate for one modelled core, and the whole "
+            "collection of thirty novels. <bookmark mark='b'/> Look at how many times faster it is. For nine "
+            "films we made the machine better. This time we left the machine alone, and only changed our minds "
+            "about how to do the job. Can we do without the sorting too? That's the next film."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.axis), LaggedStart(*[FadeIn(r) for r in tab.rows], lag_ratio=0.1))

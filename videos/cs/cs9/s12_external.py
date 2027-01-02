@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, box, fmt, load)
 
@@ -13,9 +14,25 @@ from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class External(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.merge()
         self.btree()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have to put thousands of exam papers in order, and all you have is a small desk. <bookmark "
+            "mark='a'/> So you take a deskful, sort it, and put the pile on the floor. Then another deskful. "
+            "<bookmark mark='b'/> Then you look only at the top sheet of each pile, and keep taking the one that "
+            "comes first. <bookmark mark='c'/> The desk never got any bigger."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("exam*6 > ?"), r"thousands of papers, a small desk"),
+                B.Panel(picture("clipboard*3"), r"sort one deskful at a time"),
+                B.Panel(B.row(B.many(lambda k: B.pic('exam', 1.3), 3, 3), B.arrow(), B.pic('exam', 2.4), buff=0.7), r"take the first of the tops"),
+                B.Panel(picture("trophy"), r"sorted, on a small desk"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"External memory and B-trees", r"What if the data is on a disk?", lit=(1972, 1988), extra=((1972, r"Bayer and McCreight: \ B-trees"), (1988, r"Aggarwal and Vitter")), part=PART, said="Chapter eleven. External memory and B-trees.")
@@ -57,14 +74,12 @@ class External(WatchScene):
         tot = label(r"$R\ge1$, $f\ge2$: \ passes $=1+\lceil\log_f R\rceil$; \ read + write each pass",
                     font_size=24, color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "External merge sort separates run generation from merging. <bookmark mark='a'/> Read an in-memory "
-            "batch, sort it and write a run. Ceilings and workspace determine the actual number of initial runs. "
-            "<bookmark mark='b'/> During merging, reserve input blocks and an output buffer. A simple fan-in is "
-            "floor M over B minus one, with more room potentially needed for metadata and computation. Refill an "
-            "input block when consumed and flush output blocks when full. <bookmark mark='c'/> Count one "
-            "run-generation pass plus enough merge rounds for the number of runs and chosen fan-in. Each complete "
-            "pass reads and writes the data. Whether two passes suffice depends on these quantities, not simply on "
-            "memory being large in absolute terms."
+            "So sorting more than fits takes two stages. <bookmark mark='a'/> First, read as much as memory "
+            "holds, sort it, and write it out. Each sorted piece is called a run. <bookmark mark='b'/> Then "
+            "merge. Keep one block from each run in memory, and one block for the output, and always take the "
+            "smallest item at the front. When a block empties, fetch the next from that run. When the output is "
+            "full, write it away. <bookmark mark='c'/> If there are too many runs for one merge, do another "
+            "round. Each pass reads and writes everything once, and very often two passes are enough."
         ) as vo:
             self.play(FadeIn(head), FadeIn(blocks), FadeIn(lab0))
             vo.wait_until("a")

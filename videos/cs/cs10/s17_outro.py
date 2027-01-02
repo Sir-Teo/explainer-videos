@@ -41,14 +41,13 @@ class Outro(WatchScene):
         head = label(rf"Part {PART}: \ Parallel Machines", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
-            "We connected three levels of parallel-machine reasoning. At the physical level, voltage and power "
-            "budgets constrain frequency scaling. At the shared-memory level, MESI tracks permissions, "
-            "false-sharing measurements show the cost of poor placement, and defined atomic litmus tests separate "
-            "coherence from ordering. At the algorithm level, work and span give bounds, scans turn dependencies "
-            "into parallel structure, and the zero-one principle verifies our small sorting networks. The "
-            "four-core Job estimate improves partly through parallel execution and partly through less dictionary "
-            "work, with several machine costs still omitted. Host C timings are separate measurements. Knowing "
-            "which kind of evidence supports each number is part of understanding the machine."
+            
+            "That's parallel machines. The clock stopped because the voltage did, so chips got more cores. "
+            "Private caches need a protocol, or their copies drift apart. Two counters in one cache line can slow "
+            "each other down without ever meeting. Cores can see each other's writes late, and adding one safely "
+            "takes a special instruction. Work and span tell you how much sharing can help. Running totals can be "
+            "shared out, and a sorting network can be checked with zeros and ones. And four cores made our Job "
+            "faster, partly by sharing it and partly by shortening its tables."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
@@ -59,7 +58,7 @@ class Outro(WatchScene):
                 (brent, r"Brent's theorem", HEAD),
                 (net, r"sorting networks", YES),
                 (led, r"the Job: \ ledger row 4", COST),
-            ], cols=3, vo=vo, marks=["voltage and", "MESI tracks", "false-sharing measurements", "work and span", "the zero-one", "The four-core"])
+            ], cols=3, vo=vo, marks=["The clock stopped", "Private caches", "Two counters", "Work and span", "a sorting network", "four cores"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(
@@ -80,12 +79,11 @@ class Outro(WatchScene):
             (r"accelerators: \ the end of general-purpose speedups", [60]),
         ], font_size=25)
         with self.voiceover(
-            "Where this comes back. Locks, lock-free data structures and the memory model in depth are Part 33. The "
-            "Job's real fix, a better algorithm, is Parts 16 and 17, and a vectorized tokenizer gives ledger row ten "
-            "in Part 24. Threads and their scheduling inside an operating system are Part 31. Consensus between "
-            "machines that can crash, Herlihy's question at the scale of a data centre, is Parts 38 and 59. The "
-            "partitioned merge grows into MapReduce and the shuffle in Parts 39 and 46. And specialized hardware, "
-            "the answer to dark silicon, is Part 60."
+            "This comes back. Locks, and the clever structures that manage without them, get a film of their own. "
+            "So does the operating system, which decides whose turn it is on each core. When the machines are in "
+            "different buildings, and some of them crash, agreeing gets much harder. Merging word by word grows "
+            "into the method that big data centres use to count the whole web. And the fix the Job really needs, "
+            "a better algorithm, is close now."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -103,14 +101,14 @@ class Outro(WatchScene):
         ])
         with self.voiceover(
             (
-            "In practice. Servers give each core its own thread pool and its own counters, and keep hot data out "
-            "of shared lines. Parallel libraries offer several scheduling policies. oneTBB, Rayon and Java "
-            "fork-join use forms of work stealing; OpenMP scheduling depends on the runtime and chosen construct. "
-            "SIMD code is written with intrinsics or portable vector types, and compilers report which loops they "
-            "vectorized. GPU kernels are written to keep loads coalesced and warps undivided. Supercomputer codes "
-            "live by MPI collectives and weak scaling. And the tools of the trade are ThreadSanitizer, which can "
-            "detect many data races, and perf c2c, which helps investigate cache-line contention when the host "
-            "and permissions support its counters. Neither is a complete proof of correctness or performance."
+            
+            "In practice, servers give each thread its own counters, and keep them out of each other's cache "
+            "lines. Most languages have a library that shares out tasks for you, often by stealing. Compilers "
+            "will tell you which loops they turned into vector code, and which they couldn't. On a GPU, people "
+            "arrange their data so that neighbouring threads read neighbouring places and take the same branch. "
+            "And when something goes wrong, there are tools. ThreadSanitizer finds many races. Another, called "
+            "perf c2c, points at the cache lines that cores are fighting over. Neither can promise that your "
+            "program is right."
         )
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],

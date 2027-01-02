@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, PART, YES, load, mono,
                                    timeline)
@@ -14,8 +15,24 @@ from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.thin_air()
         self.open()
+
+    def way_in(self):
+        with self.voiceover(
+            "Why is the school closed tomorrow? Anna says so because Ben told her. And Ben? He says so because "
+            "Anna told him. <bookmark mark='a'/> Nobody saw a notice. Nobody rang the school. <bookmark "
+            "mark='b'/> The story holds itself up, going round and round. <bookmark mark='c'/> People who write "
+            "the rules for computer memory worry about numbers that appear in just that way."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 <> p1"), r"she heard it from him"),
+                B.Panel(picture("!megaphone"), r"nobody checked"),
+                B.Panel(picture("cycle3"), r"a story holding itself up"),
+                B.Panel(B.row(D.chip(2.2), B.arrow(), B.say_(r'42 ?', '#FFD166', 150), buff=0.7), r"a number from nowhere?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ thin air, \ stealing, \ dark silicon", r"What is still unknown about parallel machines?", lit=(2011, 2017), extra=((2011, r"C/C++11 formalised"), (2017, r"promising semantics")), part=PART, said="Chapter fifteen. The frontier.")
@@ -86,18 +103,17 @@ class Frontier(WatchScene):
     def open(self):
         with self.voiceover(
             (
-            "Energy is another frontier with several different scales. <bookmark mark='a'/> Near-threshold "
-            "operation can reduce energy per operation for some circuits and workloads, trading away speed and "
-            "noise margin; the saving is not a universal factor of ten. <bookmark mark='b'/> Specialization can "
-            "avoid the overhead of a general-purpose processor, as Part 60 explores. <bookmark mark='c'/> "
-            "Three-dimensional integration can shorten connections, especially between memory and logic, while "
-            "raising thermal and manufacturing challenges. <bookmark mark='d'/> At the thermodynamic scale, "
-            "resetting one unknown unbiased bit in a reservoir at temperature T has a minimum average heat cost "
-            "of k T times natural log two in the ideal erasure setting, about three times ten to the minus "
-            "twenty-one joules at room temperature. That is not a lower bound on every transistor transition. "
-            "<bookmark mark='e'/> Reversible and adiabatic designs aim to reduce information loss and "
-            "dissipation. They do not violate Landauer's erasure bound; initialization, error correction and "
-            "eventual reset still require accounting. Practical energy efficiency remains a system problem."
+            
+            "How little energy could a computation use? <bookmark mark='a'/> One way down is to run circuits "
+            "close to the voltage where they barely switch. They use less, but they're slow, and easily upset by "
+            "noise. <bookmark mark='b'/> Another is to build a circuit for one task only, and skip everything a "
+            "general processor carries along. <bookmark mark='c'/> A third is to stack memory on top of logic, so "
+            "the signals have less far to go. Getting the heat out is then harder. <bookmark mark='d'/> And "
+            "there's a floor. Wiping one unknown bit must give off a little heat, at least three times ten to the "
+            "minus twenty-one joules at room temperature. That's called Landauer's bound. <bookmark mark='e'/> "
+            "Could you compute without wiping anything? In principle, yes. People study circuits that can run "
+            "backwards. They don't break the bound. They avoid the erasing, and sooner or later something has to "
+            "be wiped."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [

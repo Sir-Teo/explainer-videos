@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, DEMO_POS, DEMO_POS_SMALL, FUNC, HEAD, NO, PART, YES, cfg_view,
                                    code, load, mono)
@@ -8,11 +11,27 @@ from videos.cs.cs13.common import (CODE, CTRL, DATA, DEMO_POS, DEMO_POS_SMALL, F
 class SSA(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.phi()
         self.placement()
         self.rename()
         self.payoff()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a whiteboard at a football match, and on it one word: score. Somebody keeps wiping the "
+            "number and writing a new one. <bookmark mark='a'/> Later you say: when I looked, the score was two. "
+            "<bookmark mark='b'/> Which two? There were several. <bookmark mark='c'/> Better if nobody ever wiped "
+            "anything: first score, second score, third score, each written once and left alone."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("scoreboard"), r"one word, many numbers"),
+                B.Panel(B.row(B.pic('eye', 2.2), B.arrow(), B.say_(r'score = 2', '#FFD166', 110), buff=0.5), r"it was two when I looked"),
+                B.Panel(B.row(B.crossed(B.say_(r'1', '#5AC8FA', 130)), B.crossed(B.say_(r'2', '#5AC8FA', 130)), B.say_(r'2', '#FFD166', 130), B.say_(r'?', '#FFFFFF', 130), buff=0.8), r"which one do you mean?"),
+                B.Panel(B.row(pix.mono('score1', '#5AC8FA', 66), pix.mono('score2', '#FFD166', 66), pix.mono('score3', '#4CD98A', 66), buff=0.7), r"write each one once"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Static single assignment", r"What if every name were assigned exactly once?", lit=(1991,), extra=((1991, r"SSA form; \ the Web; \ Linux"),), part=PART, said="Chapter five. Static single assignment.")
@@ -72,15 +91,15 @@ class SSA(WatchScene):
                             if "φ" in txt])
         with self.voiceover(
             (
-            "SSA represents a control-flow join with a phi function. <bookmark mark='a'/> In total, the join's s "
-            "dot five selects s dot four from then or s dot three from else. <bookmark mark='b'/> The operand is "
-            "selected by the incoming edge. A phi does not evaluate both alternatives as an ordinary function "
-            "call would, and all phis at a block entry take their incoming values simultaneously. They are "
-            "bookkeeping for values, rather than a Pebble machine instruction. <bookmark mark='c'/> The loop "
-            "header has the same issue: i dot two takes i dot one from entry on the first visit and i dot three "
-            "from the back edge on later visits. The running sum needs another phi. <bookmark mark='d'/> This "
-            "example has three phis for two source variables. When leaving SSA, the compiler must implement edge "
-            "copies safely, including critical edges and simultaneous-copy cycles."
+            
+            "The answer is a small note, called a phi function. <bookmark mark='a'/> Where the two branches meet, "
+            "it says: s five is s four if you came from then, and s three if you came from else. <bookmark "
+            "mark='b'/> It isn't a real instruction, and nothing is computed. It only says which value to take, "
+            "depending on the arrow you came in by. If a block has several, they all happen at once. <bookmark "
+            "mark='c'/> The loop has the same problem. The first time round, i is the one from the entry. Every "
+            "later time, it's the one from the end of the loop. The running sum needs a phi too. <bookmark "
+            "mark='d'/> That makes three here, for two variables. Later the compiler has to turn them back into "
+            "ordinary copies, and that takes some care."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(cfg))
@@ -127,16 +146,16 @@ class SSA(WatchScene):
             t = MathTex(txt, font_size=26, color=c).next_to(B[b].box, RIGHT if b != "then5" else LEFT, buff=0.1)
             return t
         with self.voiceover(
-            "Where must the phis go? Not at every join: that would be correct but wasteful. <bookmark mark='a'/> "
-            "The answer uses the previous chapter. s is assigned in the entry, in then and in else. <bookmark "
-            "mark='b'/> The frontier of then is endif, and so is the frontier of else. A definition from then meets "
-            "a definition from elsewhere exactly there, so endif gets a phi for s. <bookmark mark='c'/> But that "
-            "phi is itself a new assignment of s, so its own frontier needs one too: the loop header, while one. "
-            "<bookmark mark='d'/> i is assigned in the entry and in endif, whose frontier is while one again. "
-            "<bookmark mark='e'/> Repeat until no new phi appears: the iterated dominance frontier. <bookmark "
-            "mark='f'/> And keep only the phis whose variable is still live there, which is called pruned SSA. "
-            "This is the algorithm of Cytron, Ferrante, Rosen, Wegman and Zadeck at IBM, published in 1991, and "
-            "almost every optimizing compiler since has used it or a descendant of it."
+            "Where do we need these notes? Putting one at every meeting point would work, but most would be "
+            "useless. <bookmark mark='a'/> s is assigned in three places: the entry, then, and else. <bookmark "
+            "mark='b'/> The frontier of then is endif, and so is the frontier of else. That's where two different "
+            "values of s first meet. So endif gets a phi. <bookmark mark='c'/> But that phi gives s yet another "
+            "value. So its frontier needs one as well: the loop test. <bookmark mark='d'/> And i is assigned in "
+            "the entry and in endif, which also leads to the loop test. <bookmark mark='e'/> Keep going until "
+            "nothing new appears. That's the iterated dominance frontier. <bookmark mark='f'/> Then keep only the "
+            "phis that somebody will really use. This is the method of Cytron, Ferrante, Rosen, Wegman and Zadeck "
+            "at IBM, published in 1991. Almost every optimizing compiler since then has used it, or something "
+            "grown from it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cfg))
             vo.wait_until("a")
@@ -195,7 +214,16 @@ class SSA(WatchScene):
         origin_tags = VGroup(*[mono(value, 13, YES).next_to(tree_nodes[name],
                               UP if name == "then5" else RIGHT, buff=0.12)
                               for name, value in origins.items()])
-        with self.voiceover("Renaming follows the dominator tree with a stack for each source variable. <bookmark mark='a'/> On entering a block, push a fresh SSA name for each definition. A use reads the current top, respecting instruction order inside the block. <bookmark mark='b'/> Fill this block's incoming operands in successor phis, visit dominator-tree children, then pop the names introduced here when returning. A phi use belongs to its incoming edge. <bookmark mark='c'/> Follow the highlighted path from entry through while one and body two to then five. The stack for s contains s dot one from entry, s dot two from the header phi, and s dot four from the current branch. On return, the branch's name is popped before a sibling is visited. <bookmark mark='d'/> Dominance ensures that a reused definition is available on every path to its use, with instruction and phi-edge positions handled correctly. The tree supplies the nested traversal structure; it does not turn arbitrary memory or side effects into immutable values.") as vo:
+        with self.voiceover(
+            "Now give everything its new name. We walk down the dominator tree, and keep a pile of names for each "
+            "variable. <bookmark mark='a'/> Each new value gets a fresh name, which goes on top of the pile. "
+            "Whoever uses the variable takes the name on top. <bookmark mark='b'/> Before leaving a block, fill "
+            "in the notes of the blocks that follow. Then visit the children in the tree, and on the way back "
+            "take your own names off again. <bookmark mark='c'/> Follow the highlighted path down to then five. "
+            "On the pile for s there's s one from the entry, s two from the loop, and s four from this branch. "
+            "When we turn back, s four comes off, so the other branch never sees it. <bookmark mark='d'/> Because "
+            "we only go down the tree, every name we find was surely set before we got here. This works for "
+            "simple variables. Memory is another story.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(LaggedStart(*[FadeIn(r) for r in steps[:3]], lag_ratio=0.4), run_time=0.6)
             vo.wait_until('a')

@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import textwrap
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table,
                                    load, mono, words)
@@ -14,10 +15,26 @@ from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class Machines(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.wasm()
         self.validate()
         self.prolog()
         self.others()
+
+    def way_in(self):
+        with self.voiceover(
+            "A courier rings with a parcel from somebody you've never met. Do you let it in? <bookmark mark='a'/> "
+            "There's a name on it, but anybody can write a name. <bookmark mark='b'/> You could put it through a "
+            "scanner, and open it in a room where nothing can be broken. <bookmark mark='c'/> Every web page you "
+            "visit sends you a program from a stranger. What would make it safe to run?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("door > parcel"), r"a parcel from a stranger"),
+                B.Panel(B.row(D.parcel(2.2), B.crossed(B.say_(r'from: Anna', '#FFD166', 80)), buff=0.7), r"a name proves nothing"),
+                B.Panel(B.row(D.magnifier(2.3), B.arrow(), B.pic('shield_check', 2.2), buff=0.6), r"check it, and lock the room"),
+                B.Panel(picture("web_page > code_page"), r"every page sends you a program"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"WebAssembly, \ and other machines", r"What else can a runtime be?", lit=(2017,), extra=((2017, r"WebAssembly"),), part=PART, said="Chapter thirteen. WebAssembly, and other machines.")
@@ -51,14 +68,14 @@ class Machines(WatchScene):
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             (
-            "WebAssembly is a typed virtual instruction set supported by major browsers. <bookmark mark='a'/> Our "
-            "factorial uses a value stack: local.get pushes an argument and i64.mul consumes two integers. "
-            "<bookmark mark='b'/> We assembled this module by hand and ran it in Node; the table shows the exact "
-            "factorial-of-twenty result. Arithmetic uses WebAssembly's specified fixed-width rules. <bookmark "
-            "mark='c'/> Control transfers target enclosing labels. For a block, branching exits at its end; for a "
-            "loop, branching returns to its beginning. The two arrows show that essential difference. Structured "
-            "control and declared types support validation, but a sandbox also relies on runtime bounds checks "
-            "and the capabilities supplied through host imports."
+            
+            "Every browser today has a second machine inside, called WebAssembly. <bookmark mark='a'/> It's a "
+            "stack machine, much like ours. This is a factorial: push the argument, and multiply the top two. "
+            "<bookmark mark='b'/> We put the whole module together by hand, byte by byte, and ran it. Factorial "
+            "of twenty comes out right. <bookmark mark='c'/> It has an odd rule about jumps. You can't jump just "
+            "anywhere. You can only leave a block, or go back to the start of a loop. That makes the code easy to "
+            "check before it runs. When it does run, every access to memory is checked too, and it can only use "
+            "what the page hands it."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(wat))
@@ -104,7 +121,13 @@ class Machines(WatchScene):
                   color=YES),
             label('Watt (2018): mechanized specification/checker/interpreter; not all browser engines', font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.13).to_edge(DOWN, buff=0.35)
-        with self.voiceover("Validation rejects malformed typed code before execution. <bookmark mark='a'/> The broken factorial reaches i64.mul with only one operand. <bookmark mark='b'/> Node's validator rejects it; the diagnostic shown here is the actual output of this installed version. <bookmark mark='c'/> The validator tracks operand types and control contexts, checking branch signatures and each instruction's stack effect. Structured code supports a linear pass under the validation model. <bookmark mark='d'/> Conrad Watt's 2018 work mechanized a specification, checker and interpreter in Isabelle, finding and correcting specification issues. Validation, runtime memory checks and host policy each contribute to isolation.") as vo:
+        with self.voiceover(
+            "This is the scanner at the door. <bookmark mark='a'/> We broke the factorial on purpose. When it "
+            "gets to the multiplication, there's only one number on the stack. <bookmark mark='b'/> The browser's "
+            "engine refuses to run it at all. This is its real message. <bookmark mark='c'/> It goes through the "
+            "code once, and instead of numbers it keeps track of types. That's type checking, for machine code. "
+            "<bookmark mark='d'/> In 2018 Conrad Watt wrote out the official rules in a proof assistant. He found "
+            "mistakes in them, and they were mended.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(bad), run_time=0.6)
             vo.wait_until('a')
@@ -135,14 +158,13 @@ class Machines(WatchScene):
         ).arrange(DOWN, buff=0.13).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "A runtime can search rather than just execute a function. <bookmark mark='a'/> These Prolog rules "
-            "define append through the relationship among two input lists and their concatenation. <bookmark "
-            "mark='b'/> Ask which X and Y concatenate to one, two, three. Our small engine searches and finds all "
-            "four displayed splits. <bookmark mark='c'/> Resolution and backtracking explore alternatives, while "
-            "unification matches terms and propagates variable bindings. Type inference also uses unification, "
-            "but concrete algorithms differ: occurs checks, cyclic terms and type constructors need their own "
-            "rules. The common idea connects logic programming with the type checker without making the two "
-            "implementations identical."
+            
+            "Some machines don't follow instructions. They look for answers. <bookmark mark='a'/> These two lines "
+            "of Prolog don't say how to join lists. They say what it means for one list to be two others joined "
+            "together. <bookmark mark='b'/> So you can ask the question backwards: which two lists, joined "
+            "together, make one, two, three? Our tiny engine finds all four answers. <bookmark mark='c'/> It "
+            "tries a rule, and if that leads nowhere, it goes back and tries another. To fit a rule to a question "
+            "it uses unification, the same idea that worked out the types in the last film."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(prog))

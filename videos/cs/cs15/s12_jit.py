@@ -4,6 +4,9 @@ import re
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table,
                                    load, mono, words)
@@ -12,10 +15,27 @@ from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, 
 class JIT(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tiers()
         self.caches()
         self.shapes()
         self.deopt()
+
+    def way_in(self):
+        with self.voiceover(
+            "A new barista reads the recipe card for every drink. By the tenth flat white, the card stays in the "
+            "drawer. <bookmark mark='a'/> After a week there's a regular at eight, and the cup is ready before a "
+            "word is said. <bookmark mark='b'/> One morning the regular asks for tea. <bookmark mark='c'/> Into "
+            "the sink it goes, and out comes the card. But guessing was worth it. Could a machine guess like "
+            "that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("clipboard > teacup"), r"first, by the card"),
+                B.Panel(picture("clock > teacup"), r"then, before you ask"),
+                B.Panel(B.row(B.say_(r'tea ?!', '#FF7A7A', 150)), r"one morning, a surprise"),
+                B.Panel(B.row(D.chip(2.3), B.arrow(), B.pic('crystal', 2.3), buff=0.6), r"can a machine guess?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Just-in-time compilers", r"Can a program be compiled while it runs?", lit=(1991,), extra=((1991, r"Self: \ polymorphic inline caches"),), part=PART, said="Chapter eleven. Just-in-time compilers.")
@@ -52,14 +72,14 @@ class JIT(WatchScene):
                     font_size=21, color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "A JIT can use information gathered while a program runs. <bookmark mark='a'/> This installed V8 "
-            "exposes Ignition, Sparkplug, Maglev and TurboFan configurations. Interpretation starts execution; "
-            "later tiers trade compilation effort for more specialized code. Tier availability and policy vary "
-            "with version and platform. <bookmark mark='b'/> The bars show Fibonacci of thirty-two with the "
-            "stated tiers enabled, using the best of three runs. Enabling an extra tier need not make this short "
-            "benchmark faster. <bookmark mark='c'/> The trace shows what this V8 actually compiled during a "
-            "separate diagnostic run. <bookmark mark='d'/> Hotness predicts where compilation may pay off, but "
-            "compilation, warmup, scheduling and speculation also cost time."
+            
+            "A just-in-time compiler is that barista. It starts by reading the card, and it learns. <bookmark "
+            "mark='a'/> Chrome's JavaScript engine, V8, has four levels. An interpreter starts at once. The next "
+            "three take longer and longer to prepare, and give faster and faster code. <bookmark mark='b'/> "
+            "Here's Fibonacci of thirty-two, with more levels switched on each time. On a short test like this, "
+            "an extra level doesn't always pay. <bookmark mark='c'/> And here's a real log of what V8 decided to "
+            "compile. <bookmark mark='d'/> The bet is this: whatever has been called a lot will be called a lot "
+            "more. If the program ends first, the work was wasted."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(cap))
@@ -111,14 +131,13 @@ class JIT(WatchScene):
         side.next_to(ax, RIGHT, buff=0.5)
         with self.voiceover(
             (
-            "Property access can exploit repeated object structure. <bookmark mark='a'/> For getX, the runtime "
-            "needs the location of x in the current object. <bookmark mark='b'/> An inline cache records a shape "
-            "and an access strategy, guarding the fast path with a shape check. <bookmark mark='c'/> Polymorphic "
-            "caches remember several cases. Megamorphic strategies handle more varied sites; their thresholds and "
-            "lookup mechanisms depend on the engine. <bookmark mark='d'/> Our curve times twenty million four "
-            "hundred and eighty thousand getX calls with one through thirty-two constructed shapes. The "
-            "horizontal positions use a base-two logarithmic scale. The measured ratio is shown beside the graph. "
-            ""
+            
+            "Here's one clever guess. <bookmark mark='a'/> The program says: o dot x. Where in memory is x? In "
+            "JavaScript, that depends on what kind of object o is. <bookmark mark='b'/> So that very line of the "
+            "program remembers: last time it was this kind, and x was here. Same kind again? Go straight there. "
+            "That's an inline cache. <bookmark mark='c'/> It can remember a few kinds. Give it too many, and it "
+            "gives up, and looks things up the slow way. <bookmark mark='d'/> We called the same line twenty "
+            "million times, with one kind of object, and then with more and more. Look what happens to the time."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(src))
@@ -201,15 +220,14 @@ class JIT(WatchScene):
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Optimized code can depend on assumptions learned from earlier calls. <bookmark mark='a'/> Our add "
-            "function first sees numbers and later receives strings. A type guard can fail, forcing the runtime "
-            "to leave code that relied on the old assumption. <bookmark mark='b'/> The displayed trace comes from "
-            "the installed Node and V8 version. Its actual bailout reasons and tier names are evidence for this "
-            "run, not promises about every V8 release. <bookmark mark='c'/> Deoptimization reconstructs a state "
-            "that less specialized code can continue from. The string call still returns a followed by b; "
-            "correctness must survive a failed guess. <bookmark mark='d'/> The destination can be another tier, "
-            "and further calls may be optimized again. Speculation trades guards, compilation and reconstruction "
-            "work for faster common cases."
+            
+            "And when the guess is wrong? <bookmark mark='a'/> Our add function has only ever seen numbers. So V8 "
+            "made a very fast version, for numbers only, with a guard at the door. Then along come two strings. "
+            "<bookmark mark='b'/> Here's what V8 really printed: the guard failed, and this is why. <bookmark "
+            "mark='c'/> Now it must go back, in the middle of the work, and carry on in the slow version as if "
+            "nothing had happened. The answer still has to be right, and it is: a and b, joined together. This is "
+            "called deoptimization. <bookmark mark='d'/> Later it may try again, with a better guess. Being "
+            "allowed to be wrong is what lets it be so fast."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(src[:2]))

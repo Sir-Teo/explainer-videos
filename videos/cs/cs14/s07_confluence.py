@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -9,8 +13,24 @@ from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, Y
 class Confluence(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.graph_small()
         self.diamond()
+
+    def way_in(self):
+        with self.voiceover(
+            "Put on your shoes, and then your socks. Order matters. <bookmark mark='a'/> Now add up a long bill. "
+            "I start at the top, and you start at the bottom. <bookmark mark='b'/> We do different sums all the "
+            "way, and get the same total. <bookmark mark='c'/> When a program is worked out step by step, and "
+            "there are many steps to choose from, which kind of job is it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(D.sneaker(3.0), r"shoes first, then socks?"),
+                B.Panel(B.row(B.people(1, color='#5AC8FA'), pix.over(*[pix.cells(('',), side=0.6) for _ in range(4)]), B.people(1, color='#FFD166'), buff=0.9), r"one from the top, one from below"),
+                B.Panel(B.row(B.say_(r'38', '#5AC8FA', 150), B.say_(r'='), B.say_(r'38', '#FFD166', 150), buff=0.6), r"the same total"),
+                B.Panel(picture("two_paths > ?"), r"does the order matter here?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Church--Rosser, \ and de Bruijn", r"Can two orders give two answers?", lit=(1936,), extra=((1936, r"Church and Rosser; \ Turing"),), part=PART, said="Chapter six. Church Rosser, and de Bruijn.")
@@ -33,14 +53,12 @@ class Confluence(WatchScene):
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
             (
-            "Compare all reductions of this precisely parenthesized term. <bookmark mark='a'/> Lambda x, x x is "
-            "applied to the whole argument consisting of the identity applied to z. There are two redexes "
-            "initially. Reducing the outer one copies the argument; reducing the inner one first avoids that "
-            "duplication. The computed graph identifies terms up to renaming bound variables. <bookmark "
-            "mark='b'/> It has six nodes and seven reduction edges. This finite graph is fully explored, and "
-            "every maximal reduction path reaches z z. That exact example illustrates confluence. The general "
-            "theorem also covers terms with infinite paths; it does not say that every path in every lambda term "
-            "terminates."
+            
+            "Here's one small term, and every way there is to work it out. <bookmark mark='a'/> A doubling "
+            "function is handed the identity applied to z. You can start outside or inside. Start outside, and "
+            "you copy the unfinished work, so you have to do it twice. Start inside, and you do it once. "
+            "<bookmark mark='b'/> Six terms, seven steps between them, and every road ends in the same place: z "
+            "z. That's only one example, of course. And some terms have roads that never end."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(nodes[0]))
@@ -87,14 +105,14 @@ class Confluence(WatchScene):
         diamond = VGroup(M, A, B, P, arr, da, stars).shift(LEFT * 3.2)
         with self.voiceover(
             (
-            "Church and Rosser's theorem concerns beta reduction in the pure calculus. <bookmark mark='a'/> If M "
-            "reduces by zero or more steps to N one and N two, some P is reachable from both. The four sides of "
-            "this diamond are reduction sequences, not necessarily single steps. <bookmark mark='b'/> Thus a beta "
-            "normal form, if one exists, is unique up to renaming bound variables. Effects or additional rewrite rules need their own confluence argument. <bookmark "
-            "mark='c'/> Ordinary one-step beta reduction lacks the diamond property because a contracted redex "
-            "can copy another redex. The formal parallel-reduction relation permits coordinated contraction with "
-            "substitution; it has the joining property used to establish confluence. It is a proof device, not a "
-            "claim that arbitrary overlapping edits can be performed independently."
+            
+            "In 1936 Alonzo Church and Barkley Rosser proved that this always works. <bookmark mark='a'/> Suppose "
+            "you went one way and I went another. However far we've gone, there's a place we can both still get "
+            "to. That's the diamond. Each side of it may be many steps long. <bookmark mark='b'/> So if there is "
+            "a final answer, there's only one, apart from the names inside. A language with printing, or with "
+            "memory that changes, can't promise that. <bookmark mark='c'/> Proving it is harder than it looks, "
+            "because one step can copy work, and then the other side needs two steps to catch up. The trick is to "
+            "let several steps happen at once, and count that as one."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(thm))
@@ -107,5 +125,3 @@ class Confluence(WatchScene):
             self.play(FadeIn(side[2:]))
         self.wait(0.3)
         self.clear_scene()
-
-

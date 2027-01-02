@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import (CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, bar_chart, grid_table, load,
                                    mono)
@@ -8,9 +12,26 @@ from videos.cs.cs14.common import (CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, 
 class Recursion(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.ycomb()
         self.factorial()
+
+    def way_in(self):
+        with self.voiceover(
+            "A letter comes through the door. It says: copy this letter out, and send the copy to somebody else. "
+            "<bookmark mark='a'/> They get it, and it tells them to do the same. So on it goes, from house to "
+            "house. <bookmark mark='b'/> The letter has no name, and nobody keeps a list. All it needs to carry "
+            "on is written inside it. <bookmark mark='c'/> Could a function do that, and call itself without "
+            "having a name?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("door > envelope"), r"copy this, and send it on"),
+                B.Panel(B.row(D.house(1.9), B.arrow(), D.house(1.9), B.arrow(), D.house(1.9), buff=0.35), r"from house to house"),
+                B.Panel(picture("envelope + repeat"), r"all it needs is inside"),
+                B.Panel(B.row(pix.math('f', '#FFD166', 170), B.arrow(), pix.math('f', '#FFD166', 170), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"can it call itself?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Recursion without names", r"How can a nameless function call itself?", lit=(1941,), extra=((1941, r"Church: \ \textit{The Calculi of Lambda-Conversion}"),), part=PART, said="Chapter four. Recursion without names.")
@@ -102,4 +123,3 @@ class Recursion(WatchScene):
             self.play(FadeIn(ch), FadeIn(notes[1]))
         self.wait(0.3)
         self.clear_scene()
-

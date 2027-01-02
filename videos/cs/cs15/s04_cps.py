@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table, load,
                                    mono, words)
@@ -8,9 +11,25 @@ from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Continuations(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cps()
         self.tail()
         self.callcc()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're reading, and the phone rings. So you put in a bookmark. <bookmark mark='a'/> Somebody asks "
+            "you for an address, and you go and look for it. <bookmark mark='b'/> You're carrying a little list "
+            "in your head: back to the phone, and then to the book. <bookmark mark='c'/> What if you could write "
+            "that list down, hand it to somebody, or throw it away?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.3), B.arrow(), D.phone(2.3), buff=0.6), r"a bookmark, and the phone"),
+                B.Panel(B.row(D.book(1.9), B.arrow(), D.phone(1.9), B.arrow(), D.magnifier(1.9), buff=0.4), r"two things to come back to"),
+                B.Panel(picture("brain > clipboard"), r"a list of what comes next"),
+                B.Panel(B.row(B.pic('clipboard', 2.2), B.arrow(), D.person(2.2), B.say_(r'?', '#FFFFFF', 150), buff=0.5), r"could you hand it over?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Continuations and tail calls", r"Can ``what happens next'' be a value?", lit=(1975,), extra=((1975, r"Scheme: \ Sussman and Steele"),), part=PART, said="Chapter three. Continuations and tail calls.")
@@ -44,7 +63,14 @@ class Continuations(WatchScene):
             label('CPS is one compiler representation (Steele, 1978; Appel, 1992)', font_size=20,
                   color=GREY_B),
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3)
-        with self.voiceover("A call computes a value and remembers the pending work. <bookmark mark='a'/> In direct factorial, multiplication waits for the recursive result, so our VM keeps frames. <bookmark mark='b'/> In continuation-passing style, k represents what to do next. A new closure remembers multiplication by n and the previous continuation. <bookmark mark='c'/> For factorial of a thousand, the table counts logical stack and heap slots in our Python reference VM. Its arbitrary-precision arithmetic is not Pebble's fixed-width arithmetic; these counts exclude the host's big-integer storage and computation. <bookmark mark='d'/> Pending work moves into closures and becomes explicit data. CPS is a useful compiler representation, including in influential ML and Scheme compilers.") as vo:
+        with self.voiceover(
+            "Every call leaves something waiting. <bookmark mark='a'/> To get the factorial of five, you need the "
+            "factorial of four, and then you still have to multiply. <bookmark mark='b'/> There's another way to "
+            "write it. Hand every function an extra argument, k, which says what to do with the answer. Then "
+            "nothing waits. The bookmarks are in k. <bookmark mark='c'/> For factorial of a thousand, the table "
+            "counts where the waiting work lives: on the stack one way, on the heap the other. The huge numbers "
+            "themselves aren't counted. <bookmark mark='d'/> It's become an object that you can hold and pass "
+            "around: the continuation. Some famous compilers write the whole program in this style.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(dl), FadeIn(direct), run_time=0.6)
             vo.wait_until('a')
@@ -100,15 +126,14 @@ class Continuations(WatchScene):
         vcap=label('TCO on; bump still has pending CONS work',font_size=17,color=HEAD).next_to(vtab,DOWN,buff=.2)
         with self.voiceover(
             (
-            "When no work waits after a call, the caller's frame can be reused. <bookmark mark='a'/> The Job's "
-            "character loop calls words in tail position. Our compiler marks that position and the VM turns the "
-            "call into a jump with arguments. <bookmark mark='b'/> On the measured chapter, disabling this "
-            "optimization greatly increases the deepest stack. <bookmark mark='c'/> Reusing tail-call frames does "
-            "not bound the entire Job independently of its input. The table-update function bump still has "
-            "non-tail recursive work. Our separate tests with twenty, eighty and two hundred distinct words show "
-            "its stack growing with vocabulary. <bookmark mark='d'/> Proper tail calls bound the active tail-call "
-            "chain. Scheme requires them; other implementations differ. Always identify which recursion is tail "
-            "recursive before making a space claim."
+            
+            "Sometimes a call is the very last thing a function does. Then there's nothing to come back for. "
+            "<bookmark mark='a'/> The Job's loop over the letters is like that. So our compiler doesn't make a "
+            "call at all. It jumps, and uses the same space again. <bookmark mark='b'/> Switch that off, and the "
+            "stack grows enormously deeper. You can see both here. <bookmark mark='c'/> It doesn't save us "
+            "everywhere. The part that updates the table still has something to do after its call, so it still "
+            "needs space for every word it walks past. <bookmark mark='d'/> The language Scheme promises this "
+            "saving. Many others don't. So before you rely on it, look for the last thing each function does."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(src))
@@ -144,15 +169,13 @@ class Continuations(WatchScene):
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             (
-            "A program can capture its continuation. <bookmark mark='a'/> call/cc passes a representation of the "
-            "current continuation to a function. In product_exit, invoking it with zero abandons the "
-            "multiplications waiting between the capture and the invocation. <bookmark mark='b'/> Our CEK machine "
-            "makes this concrete with control, environment and linked continuation frames. <bookmark mark='c'/> "
-            "The measured list produces zero multiplications in the escaping version, while ordinary product "
-            "performs the displayed work. <bookmark mark='d'/> Continuations can express exceptions and, with "
-            "suitable protocols, coroutines. Control transfer does not undo arbitrary effects. The classical type "
-            "of call/cc connects this jump to Peirce's law, beyond the pure intuitionistic core studied in Part "
-            "fourteen."
+            
+            "Now grab that list, and do something wild with it. <bookmark mark='a'/> call/cc hands you your own "
+            "continuation. This program multiplies a list. If it meets a zero, it calls k with zero, and throws "
+            "away all the multiplying still to come. <bookmark mark='b'/> The waiting work is a chain of frames, "
+            "and k points at one of them. <bookmark mark='c'/> On this list the escaping version does no "
+            "multiplications at all. <bookmark mark='d'/> Exceptions can be made this way. But what's been "
+            "printed stays printed. And its type is Peirce's law, which had no program in the last film."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(src))

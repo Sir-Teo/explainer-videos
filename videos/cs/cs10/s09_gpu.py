@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, PART, YES, load, mono)
 
@@ -13,9 +14,25 @@ from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD
 class Gpu(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shape()
         self.simt()
         self.job()
+
+    def way_in(self):
+        with self.voiceover(
+            "You have to be at the stadium in ten minutes. You want a fast car. <bookmark mark='a'/> Now it's the "
+            "day of the final, and fifty thousand people want to be there. <bookmark mark='b'/> Now you want long "
+            "trains, and nobody minds if each one is a little slow. <bookmark mark='c'/> There are chips built "
+            "like the car, and chips built like the trains."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("race_car > stadium"), r"one person, in a hurry"),
+                B.Panel(picture("crowd_dots > stadium"), r"fifty thousand people"),
+                B.Panel(B.row(D.locomotive(2.6), D.railcar(2.2), D.railcar(2.2), buff=0.12), r"now you want trains"),
+                B.Panel(picture("race_car vs locomotive"), r"two ways to build a chip"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"GPUs in one chapter", r"What if you had ten thousand simple cores?", lit=(1999, 2006), extra=((1999, r"GeForce 256"), (2006, r"CUDA")), part=PART, said="Chapter eight. GPUs in one chapter.")
@@ -47,16 +64,14 @@ class Gpu(WatchScene):
                     r"(\textit{AI, Built} 17)", font_size=17).to_edge(DOWN, buff=0.2)
         with self.voiceover(
             (
-            "A graphics processor makes the opposite bargain from a CPU. <bookmark mark='a'/> A CPU spends its "
-            "transistors on making a few threads as fast as possible: out-of-order execution, branch prediction, "
-            "deep caches, everything in Parts 7, 8 and 9. <bookmark mark='b'/> A GPU spends them on arithmetic. "
-            "It has thousands of simple lanes, grouped into streaming multiprocessors, using throughput-oriented "
-            "warp scheduling rather than the large speculative out-of-order machinery of a CPU. Modern GPUs still "
-            "have substantial caches and sophisticated scheduling. But there are tens of thousands of threads, "
-            "and when one waits for memory, the hardware simply runs another, the multithreading of Part 8 taken "
-            "to the extreme. <bookmark mark='c'/> As a dated hardware example, the 2022 Nvidia H100 SXM has a "
-            "hundred and thirty-two multiprocessors and nearly seventeen thousand lanes, fed by stacked memory at "
-            "over three terabytes a second."
+            
+            "A graphics processor makes the opposite bargain. <bookmark mark='a'/> An ordinary processor spends "
+            "its transistors on making a few threads as fast as they can be: guessing ahead, reordering, and big "
+            "caches. <bookmark mark='b'/> A GPU spends them on arithmetic. It has thousands of simple lanes, in "
+            "groups called streaming multiprocessors. It doesn't try very hard to avoid waiting. It keeps tens of "
+            "thousands of threads ready, and when one has to wait for memory, it runs another. <bookmark "
+            "mark='c'/> One example, from 2022: Nvidia's H100 has a hundred and thirty-two of those groups, and "
+            "nearly seventeen thousand lanes. Its memory delivers over three terabytes a second."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.5)

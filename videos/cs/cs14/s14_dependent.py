@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table, load, mono
 
@@ -11,10 +12,26 @@ from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, Y
 class Dependent(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.vectors()
         self.pisigma()
         self.linear()
         self.rust()
+
+    def way_in(self):
+        with self.voiceover(
+            "A box in the attic has one word on it: shoes. So you have to open it and look. <bookmark mark='a'/> "
+            "Another says: shoes, one left and one right, size thirty-nine. That box you can leave closed. "
+            "<bookmark mark='b'/> The more a label says, the less can surprise you. <bookmark mark='c'/> If "
+            "somebody checks that it's true. How much can you write on the label of a piece of data?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.named(D.shoebox(2.9), r'shoes', '#FFFFFF', 62), r"you'd have to look"),
+                B.Panel(B.named(D.shoebox(2.6), r'left + right, 39', '#4CD98A', 62), r"no need to open it"),
+                B.Panel(B.row(B.say_(r'label', '#FFD166', 130), B.pic('shield_check', 2.2), buff=0.8), r"more words, fewer surprises"),
+                B.Panel(B.row(pix.cells(('a', 'b', 'c'), side=1.3, size=60), B.say_(r': 3', '#FFD166', 130), B.say_(r'?', '#FFFFFF', 150), buff=0.5), r"what can a label say?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Dependent and linear types", r"Can a type say more?", lit=(1984,), extra=((1984, r"Trusting Trust; \ Martin-L\"of's type theory"),), part=PART, said="Chapter thirteen. Dependent and linear types.")
@@ -54,7 +71,15 @@ class Dependent(WatchScene):
         self.clear_scene()
 
     def pisigma(self):
-        with self.voiceover("Dependent function and pair types express two forms of evidence. <bookmark mark='a'/> Pi is a function type whose result can depend on its argument, such as a function taking n and returning a vector of length n. It corresponds to universal quantification under the propositions-as-types interpretation. <bookmark mark='b'/> Sigma pairs a witness with evidence depending on that witness: a length together with a vector of that length. It corresponds to an existential statement with explicit data. <bookmark mark='c'/> Martin-Lof's type theories and the calculus of constructions helped build constructive foundations and proof assistants. Rocq, Agda and Lean provide different systems; their kernels and computational features should not be identified with one tiny calculus. <bookmark mark='d'/> When types contain programs, definitional equality may require computation. The trusted logical core needs controlled reduction and recursion to preserve its metatheory. Executable partial or unsafe facilities can exist outside that core, with explicit restrictions on their use in proofs.") as vo:
+        with self.voiceover(
+            "Two new types make this work. <bookmark mark='a'/> The first is called Pi. It's a function where the "
+            "type of the answer depends on the value you put in. Give it three, and you get a list of length "
+            "three. As a statement, it says: for every n. <bookmark mark='b'/> The second is Sigma. It's a pair, "
+            "where the first part says what to expect from the second: a length, and then a list of exactly that "
+            "length. As a statement, it says: there is one, and here it is. <bookmark mark='c'/> Per Martin-Löf "
+            "built a whole foundation for mathematics this way, and proof assistants like Rocq, Agda and Lean "
+            "grew out of work like his. <bookmark mark='d'/> There's a catch. If types contain sums, then "
+            "checking a type means doing the sums. So at the core, those programs must be sure to stop.") as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.math(r"\Pi", YES, 300), pix.math(r"\Sigma", DATA, 300), buff=2.0), r"for all, and there exists", HEAD),
                 B.Panel(B.row(pix.box(r"$n = 3$", DATA, 64), B.arrow(), pix.cells(("a", "b", "c"), color=YES, side=1.3, size=60), buff=0.7), r"$\Pi$: the input decides the result's type", YES),
@@ -126,7 +151,15 @@ class Dependent(WatchScene):
                   font_size=22, color=YES),
             mono(r.get("version", "").split(" (")[0], 14, GREY_B),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
-        with self.voiceover("Rust makes ownership and borrowing concrete. <bookmark mark='a'/> The displayed String is not a Copy value. Assigning it to kept transfers ownership, so using the moved word is rejected with E zero three eight two. This is an affine discipline: a resource can be dropped as well as consumed once. Copy types follow different rules. <bookmark mark='b'/> The second example keeps a shared reference into a vector live while requesting a mutation that could reallocate its storage. The borrow checker rejects the conflict. Shared and exclusive access rules, lifetimes and library contracts work together; the slogan many readers or one writer is an introduction, not the entire aliasing model. <bookmark mark='c'/> These mechanisms support memory and data-race safety for safe code when unsafe dependencies uphold their obligations. They do not exclude memory leaks, deadlocks, logic errors or all thread races. The recorded compiler messages demonstrate these two examples on this Rust version.") as vo:
+        with self.voiceover(
+            "Rust uses this idea every day. <bookmark mark='a'/> This string has one owner. When it's given to "
+            "kept, the old name may not be used any more, and the compiler says so, with error E zero three eight "
+            "two. You may throw a thing like this away, but you can't use it twice. Simple things such as numbers "
+            "are just copied. <bookmark mark='b'/> In the second program, somebody is looking at the first entry "
+            "of a list, while somebody else wants to add to it. Adding may move the whole list to another place, "
+            "and then the one who was looking would see rubbish. So it's refused. Many may look, or one may "
+            "change. <bookmark mark='c'/> That rules out a large class of nasty bugs in memory, before the "
+            "program ever runs. It doesn't rule out every bug. These two messages are from a real compiler.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(mv), run_time=0.6)
             vo.wait_until('a')

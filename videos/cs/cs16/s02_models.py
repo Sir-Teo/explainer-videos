@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, load, mono, words)
 
@@ -13,9 +14,25 @@ from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Models(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ram()
         self.pitfall()
         self.others()
+
+    def way_in(self):
+        with self.voiceover(
+            "How long is the trip to your aunt's? One friend says two hours. Another says thirty pounds. "
+            "<bookmark mark='a'/> A third says four changes of train. <bookmark mark='b'/> They're all right, but "
+            "they aren't counting the same thing. <bookmark mark='c'/> To say that one method is quicker than "
+            "another, we must agree on what to count. So what is one step?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('clock', 2.3), B.say_(r'or', '#FFFFFF', 70), B.pic('wallet', 2.3), buff=0.8), r"two hours, or thirty pounds"),
+                B.Panel(B.row(D.locomotive(2.4), B.say_(r'$\times\; 4$', '#FFD166', 140), buff=0.6), r"or four changes"),
+                B.Panel(B.row(B.say_(r'2', '#5AC8FA', 140), B.say_(r'30', '#FFD166', 140), B.say_(r'4', '#4CD98A', 140), buff=1.0), r"three right answers"),
+                B.Panel(picture("steps > ?"), r"what is one step?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"What counts as a step", r"How do we measure an algorithm, not a machine?", lit=(1963,), extra=((1963, r"Shepherdson and Sturgis: \ register machines"),), part=PART, said="Chapter one. What counts as a step.")
@@ -46,13 +63,14 @@ class Models(WatchScene):
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "An algorithm needs a declared cost model. <bookmark mark='a'/> A RAM gives memory cells addresses "
-            "and charges for a specified set of instructions: reads, writes, arithmetic, comparisons and jumps. "
-            "<bookmark mark='b'/> A word-RAM holds w bits per cell. Its word must address the input, so w is at "
-            "least logarithmic in n; its allowed operations and their word widths are part of the definition. "
-            "<bookmark mark='c'/> Pebble is a concrete thirty-two-bit example within its address and arithmetic "
-            "limits. <bookmark mark='d'/> Counting those steps lets us compare algorithms in that model. Seconds "
-            "still depend on the implementation, memory hierarchy and machine."
+            
+            
+            "So let's agree on what a step is. <bookmark mark='a'/> Here's our counting machine, called a RAM. It "
+            "has numbered boxes for memory, and a short list of things it can do: read, write, add, compare, "
+            "jump. Each costs one step. <bookmark mark='b'/> One more rule: a box holds only so many bits, called "
+            "w. That has to be enough to write down where things are, so it grows a little as the input grows. "
+            "<bookmark mark='c'/> Pebble is a machine like that, with thirty-two bits in a box. <bookmark "
+            "mark='d'/> Now we can count, and compare two methods fairly. Seconds are another matter."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells), FadeIn(addr), FadeIn(cpu), GrowArrow(ar))
@@ -104,14 +122,12 @@ class Models(WatchScene):
             pts2.scale_to_fit_width(5.4)
         with self.voiceover(
             (
-            "Why bound the word size? <bookmark mark='a'/> Starting from three, square the result n times. The "
-            "answer is three raised to two to the n, with about one point six times two to the n bits. Calling "
-            "every multiplication one step hides an exponentially growing operand. <bookmark mark='b'/> Here are "
-            "host Python measurements: the minimum of three same-operand squarings at each step, with the result "
-            "checked outside the timer. Small values are dominated by timing and interpreter overhead; large "
-            "values require real multiword arithmetic. No fixed threefold timing ratio is promised. <bookmark "
-            "mark='c'/> A word-RAM operation handles a bounded number of words. An arbitrary-precision "
-            "multiplication needs its own cost analysis."
+            
+            "Why that rule about the boxes? <bookmark mark='a'/> Start with three and square it, again and again. "
+            "After n squarings, the number has about one point six times two to the n bits. Call each squaring "
+            "one step, and you've hidden something enormous. <bookmark mark='b'/> Here are real timings in "
+            "Python. At first they hardly change, because the numbers are small. Then they take off. <bookmark "
+            "mark='c'/> So one step may only touch a few boxes. Multiplying huge numbers has to pay its own way."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(src))
@@ -128,14 +144,14 @@ class Models(WatchScene):
     def others(self):
         with self.voiceover(
             (
-            "Different questions charge for different resources. <bookmark mark='a'/> A standard logarithmic-word "
-            "RAM with an effectively simulable instruction set can be simulated by a Turing machine with "
-            "polynomial overhead. That statement needs bounded operands; it does not grant free arithmetic on "
-            "arbitrary integers. <bookmark mark='b'/> The comparison model counts comparisons between keys. Its "
-            "lower bound will assume distinct keys. <bookmark mark='c'/> The cell-probe model charges for memory "
-            "accesses while allowing free computation between probes, which makes some lower bounds especially "
-            "strong. <bookmark mark='d'/> The external-memory model counts block transfers between memory levels. "
-            "<bookmark mark='e'/> Declare the resource before quoting the bound."
+            
+            "You can choose to count other things. <bookmark mark='a'/> A Turing machine has only a tape. It's "
+            "slower than our RAM, but not hopelessly: what's practical for one is practical for the other, as "
+            "long as the boxes stay small. <bookmark mark='b'/> We can count only comparisons: how often do we "
+            "ask which of two is bigger? We'll need that soon. <bookmark mark='c'/> We can count only looks at "
+            "memory, and let all the thinking be free. <bookmark mark='d'/> Or, for files on a disk, count only "
+            "the blocks we fetch. <bookmark mark='e'/> So whenever somebody says an algorithm is fast, ask what "
+            "they're charging for."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [

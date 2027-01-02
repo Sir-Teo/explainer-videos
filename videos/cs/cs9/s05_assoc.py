@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, Shelves,
                                   bar_chart, box, fmt, load, mono)
@@ -14,11 +15,26 @@ from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Assoc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ways()
         self.replace()
         self.plru()
         self.measured()
         self.writes()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two neighbours are given the same parking space, number four. They fight over it every evening, "
+            "while the rest of the car park stands empty. <bookmark mark='a'/> Give each of them two spaces to "
+            "choose from, and most fights stop. <bookmark mark='b'/> Let everyone park anywhere, and the fights "
+            "are over. But now you have to walk past every car to find your own."
+        ) as vo:
+            B.storyboard(self, vo, "ab", [
+                B.Panel(B.row(D.car(2.8), B.say_(r'4', '#FFD166', 170), D.car(2.8, '#FF7A7A'), buff=0.6), r"two cars, one space"),
+                B.Panel(B.row(D.car(2.8), B.arrow(), B.say_(r'4 \ or \ 5', '#4CD98A', 130), buff=0.6), r"a choice of two"),
+                B.Panel(B.row(D.magnifier(2.4), B.many(lambda k: D.car(1.5), 6, 3), buff=0.8), r"park anywhere, then search"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Associativity and replacement", r"When a line must go, which one?", lit=(1966,), extra=((1966, r"Belady: \ the optimal policy"),), part=PART, said="Chapter four. Associativity and replacement.")
@@ -38,13 +54,12 @@ class Assoc(WatchScene):
         cost = label("more eligible ways; \\ mapping, replacement, latency and energy still matter", font_size=24,
                      color=HEAD).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "Set associativity gives a line several eligible locations. <bookmark mark='a'/> One way per set is "
-            "direct mapping. <bookmark mark='b'/> Two ways allow two lines with the same set index to coexist. "
-            "<bookmark mark='c'/> Put every line in one set and the cache is fully associative. <bookmark mark='d'/> "
-            "More ways require additional tag checks or other lookup machinery, with design-dependent latency and "
-            "energy costs. At fixed total capacity the index changes as the number of sets falls. Actual "
-            "associativities vary by core and cache level, and more ways do not guarantee fewer misses under every "
-            "replacement policy and mapping."
+            "The cure is to give each line a choice of places. Here are the same eight lines, arranged three "
+            "ways. <bookmark mark='a'/> One place each: that's direct mapping. <bookmark mark='b'/> Pair them up, "
+            "and two lines that used to fight can sit side by side. That's called two-way. <bookmark mark='c'/> "
+            "Put all eight in one group, and any line can go anywhere: fully associative. <bookmark mark='d'/> "
+            "But every extra place is one more tag to check, which costs time and energy. And more ways usually "
+            "mean fewer misses, though nobody guarantees it."
         ) as vo:
             self.play(FadeIn(head))
             for mk, g in zip("abc", (ga, gb, gc)):
@@ -65,14 +80,13 @@ class Assoc(WatchScene):
                  say="If you knew every future access, which line should you evict?",
                  reveal="The one needed farthest in the future. That's Belady's optimum, and real policies guess at it.")
         with self.voiceover(
-            "A miss to a full set requires a victim. <bookmark mark='a'/> LRU evicts the least recently referenced "
-            "resident line, using past recency as a heuristic. <bookmark mark='b'/> Tree pseudo-LRU maintains a "
-            "small direction tree; it approximates recency but does not reproduce exact LRU. Hardware also uses "
-            "other policies. <bookmark mark='c'/> FIFO tracks insertion order; random replacement chooses a resident "
-            "victim according to its random generator. <bookmark mark='d'/> Belady's MIN evicts the resident line "
-            "whose next reference is farthest away. Its optimality assumes a fixed trace, capacity, initially "
-            "specified state, uniform miss cost and the same forced-insertion rules. A fully associative MIN result "
-            "is not a like-for-like replacement-only comparison with a set-associative cache."
+            "The set is full, and a new line has arrived. Someone has to go. <bookmark mark='a'/> The classic "
+            "rule is LRU: throw out the line that has gone unused for longest. <bookmark mark='b'/> Keeping the "
+            "exact order is expensive, so many chips keep a tiny tree of bits that nearly remembers it. <bookmark "
+            "mark='c'/> Simpler still, throw out whichever came in first, or roll a dice. <bookmark mark='d'/> "
+            "The best you could do was worked out by László Belady: throw out the line that will be wanted "
+            "furthest in the future. That takes a crystal ball, so no real cache can do it. But it tells us how "
+            "good the others are."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(pix.cells("ABCD", side=1.2, size=56), B.say_(r"E?", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"the set is full: who leaves?"),
@@ -144,14 +158,13 @@ class Assoc(WatchScene):
         punch = label(r"random beats LRU here: \ a scan longer than the cache is LRU's worst case", font_size=26,
                       color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Replay the same chapter-1 data references from an empty four-kibibyte cache. <bookmark mark='a'/> The "
-            "LRU, pseudo-LRU and FIFO bars use eight-way sets. <bookmark mark='b'/> The seeded random policy has "
-            "fewer misses on this trace. A single seed is not a distribution-wide performance guarantee. <bookmark "
-            "mark='c'/> The MIN bar has the same capacity but is fully associative, so it also removes set-placement "
-            "restrictions. <bookmark mark='d'/> Repeated scans slightly longer than a cache can punish LRU: each "
-            "next reference finds its line just evicted. Random replacement sometimes preserves useful lines. "
-            "Performance still depends on scan lengths, intervening accesses, mapping and policy; measured miss "
-            "ratios do not directly give execution-time speedups."
+            "Which rule wins on our word counter? We replay chapter one through a small cache of four kibibytes. "
+            "<bookmark mark='a'/> Here are the count of misses for LRU, for the little tree, and for first in, "
+            "first out. <bookmark mark='b'/> And here is rolling a dice. It beats them, at least in this one run. "
+            "<bookmark mark='c'/> The last bar is Belady's crystal ball, with the extra freedom to put any line "
+            "anywhere. <bookmark mark='d'/> Why would dice beat a sensible rule? Our program scans a table "
+            "slightly too long for the cache. By the time it comes round again, LRU has just thrown out the very "
+            "line it needs. Dice sometimes spare it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(yl), FadeIn(ch[0]))
             for mk, ks in (("a", [0, 1, 2]), ("b", [3]), ("c", [4])):
@@ -169,15 +182,13 @@ class Assoc(WatchScene):
     # ------------------------------------------------------------------
     def writes(self):
         with self.voiceover(
-            "Stores add propagation and allocation choices. <bookmark mark='a'/> Write-through sends a store toward "
-            "the next level, often through a buffer. It does not by itself make every copy or DRAM instantly "
-            "current. <bookmark mark='b'/> Write-back marks a line dirty and propagates it on eviction or another "
-            "required action, such as a flush or coherence request. Repeated updates can be combined while the line "
-            "remains resident. <bookmark mark='c'/> Write-allocate brings a missed store's line into the cache; "
-            "no-write-allocate can send the store onward instead. Partial stores and coherence ownership complicate "
-            "real traffic. <bookmark mark='d'/> Our single-cache simulator counts dirty evictions and write-through "
-            "events. The hierarchy's demand-latency model does not price complete write-back, coherence or bandwidth "
-            "traffic."
+            "What about writing? <bookmark mark='a'/> One way is to pass every write straight on to the next "
+            "level down. That's called write-through, and it's simple but busy. <bookmark mark='b'/> The other is "
+            "to change only the copy here, and mark the line as dirty. It gets written back when it has to leave. "
+            "Write to it a hundred times while it stays, and that's one trip. This is write-back. <bookmark "
+            "mark='c'/> And if the line you're writing isn't here? You can fetch it first, which is "
+            "write-allocate, or just send the write on down. <bookmark mark='d'/> Our simulator counts the dirty "
+            "lines that leave. It doesn't put a price on all the traffic that writing causes."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(D.chip(1.9), B.arrow(), pix.box("8", YES, 90, w=1.7, h=1.7), pix.math("?", HEAD, 150), buff=0.7), r"and when the processor writes?", HEAD),

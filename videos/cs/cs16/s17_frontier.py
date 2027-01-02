@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono,
                                    words)
@@ -14,10 +15,26 @@ from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.smoothed()
         self.integers()
         self.finegrained()
         self.open()
+
+    def way_in(self):
+        with self.voiceover(
+            "In 1954 Roger Bannister ran a mile in under four minutes. People had wondered whether anybody ever "
+            "could. <bookmark mark='a'/> Since then the record has fallen again and again. <bookmark mark='b'/> "
+            "There must be a limit, but no one can say where. <bookmark mark='c'/> For sorting, we found one. "
+            "Where else can we do that, and where are we still guessing?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.sneaker(2.6), B.say_(r'$< 4$ min', '#FFD166', 110), buff=0.7), r"1954: under four minutes"),
+                B.Panel(picture("trophy*3"), r"the record keeps falling"),
+                B.Panel(B.row(B.pic('floor_line', 2.6), B.say_(r'?', '#FFFFFF', 150), buff=0.6), r"there is a limit, but where?"),
+                B.Panel(B.row(B.say_(r'$n \log n$', '#4CD98A', 130), B.pic('seal', 2.0), buff=0.7), r"sorting: limit found"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ beyond the worst case", r"What does an algorithm really cost?", lit=(2001,), extra=((2001, r"Spielman and Teng: \ smoothed analysis"),), part=PART, said="Chapter sixteen. Frontier: beyond the worst case.")
@@ -70,14 +87,15 @@ class Frontier(WatchScene):
         side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
             (
-            "Worst-case and average-case analysis ask different questions. <bookmark mark='a'/> This experiment "
-            "starts with one sorted input of two thousand keys, adds independent Gaussian noise with the shown "
-            "standard deviation, and averages ten seeded trials per noise level. <bookmark mark='b'/> For this "
-            "input family, the observed first-pivot comparison count falls toward the random-order benchmark. It "
-            "does not show that every real input is harmless, or that every noisy trial improves. <bookmark "
-            "mark='c'/> Formal smoothed analysis takes a worst case over the permitted initial inputs, then an "
-            "expectation over the specified perturbation. Spielman and Teng developed the framework for simplex. "
-            "Our single-family plot illustrates the idea; it does not compute that worst-case smoothed bound."
+            
+            "The worst case can be awful, and yet we hardly ever meet it. Why? <bookmark mark='a'/> Take the "
+            "worst list for a simple quicksort, which is a sorted one. Now jog every number a little, at random. "
+            "<bookmark mark='b'/> With very little shaking, it's still bad. With a bit more, the trouble melts "
+            "away, down to what a shuffled list would cost. That's for this one kind of list. <bookmark "
+            "mark='c'/> Daniel Spielman and Shang-Hua Teng turned the idea into a theory. They let an enemy "
+            "choose the input, and then shake it. If the average is good whatever the enemy chose, the bad cases "
+            "are needles, and real life seldom hits them. They first used it to explain why a famous method "
+            "called simplex is so quick."
         )
         ) as vo:
             self.play(FadeIn(head), Create(ax),Create(left_axis),FadeIn(yt), FadeIn(xt), FadeIn(xl), FadeIn(yl))
@@ -105,7 +123,12 @@ class Frontier(WatchScene):
         tab=grid_table([r"result",r"time",r"conditions matter"],rows,widths=[4.3,3.5,5.3],row_h=0.49,font_size=18,mono_cols=(),colors=[[WHITE,WHITE,GREY_B]]*7+[[HEAD,HEAD,HEAD]]).next_to(head,DOWN,buff=0.45)
         note=VGroup(label(r"selected historical bounds; consult each paper's precise instruction and space model",font_size=18,color=GREY_B),
                     label(r"fixed 32-bit radix sorting does not settle every growing-word-width model",font_size=19,color=HEAD)).arrange(DOWN,buff=0.15).to_edge(DOWN,buff=0.35)
-        with self.voiceover("Integer sorting depends on the precise machine model. <bookmark mark='a'/> The table collects historical word-RAM upper bounds, with their randomization and word-width conditions. Reading digits escapes the comparison lower bound, but fixed thirty-two-bit radix sort does not settle the asymptotic question for every growing word width. <bookmark mark='b'/> The author abstracts for the listed linear-time results require sufficiently large words; some results are expected-time randomized bounds. Our research question asks how such restrictions can be relaxed in an explicitly specified instruction model. These selected historical sources are not a complete survey of every recent result.") as vo:
+        with self.voiceover(
+            "Back to the question we left open: how fast can you sort whole numbers, if they may get longer as "
+            "the list does? <bookmark mark='a'/> The table has some milestones. Each one has small print: how "
+            "long the numbers are, and whether the method uses luck. Our four-pass sort only works for numbers of "
+            "a fixed length. <bookmark mark='b'/> Some of these methods are truly linear, but only when the "
+            "numbers are long enough. Is there one that's always linear? These results don't say.") as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
             self.play(FadeIn(tab.rule),*[FadeIn(c) for c in tab.cells[0]],LaggedStart(*[FadeIn(VGroup(*r)) for r in tab.cells[1:-1]],lag_ratio=0.12),run_time=1.8)
@@ -129,15 +152,14 @@ class Frontier(WatchScene):
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             (
-            "Some frontiers concern the exponent itself. <bookmark mark='a'/> Fine-grained complexity studies "
-            "conditional statements under precisely stated conjectures: satisfiability, three-sum, and weighted "
-            "all-pairs shortest paths, in their respective models. The forbidden improvements are by a fixed "
-            "power, not necessarily by logarithmic factors. <bookmark mark='b'/> Backurs and Indyk's "
-            "edit-distance reduction says that a truly subquadratic algorithm would refute the relevant strong "
-            "exponential-time hypothesis. This is conditional evidence, not an unconditional quadratic lower "
-            "bound or a proof that every conjecture is equivalent. <bookmark mark='c'/> Reductions connect "
-            "specific versions of problems. Their alphabet, weights, randomization and computational model "
-            "matter."
+            
+            
+            "For many problems the best known method takes about n squared steps. Could it be far fewer? "
+            "<bookmark mark='a'/> Nobody can prove that it can't. But people have found links: if this one could "
+            "be done faster, so could a famous one that hardly anybody expects to. <bookmark mark='b'/> In 2015 "
+            "Arturs Backurs and Piotr Indyk did it for comparing two texts letter by letter, the edit distance. A "
+            "much faster way would break a well-known belief about SAT puzzles. It's strong evidence, and still "
+            "not a proof. <bookmark mark='c'/> This is called fine-grained complexity."
         )
         ) as vo:
             self.play(FadeIn(head))
@@ -153,14 +175,13 @@ class Frontier(WatchScene):
     def open(self):
         with self.voiceover(
             (
-            "Here are research directions, each needing a precise statement. <bookmark mark='a'/> Can "
-            "integer-sorting bounds be improved across word widths, with a fixed permitted instruction set and a "
-            "stated randomness guarantee? <bookmark mark='b'/> What are the exact optimal comparison counts "
-            "beyond the small cases we checked? <bookmark mark='c'/> Which specific fine-grained conjectures "
-            "admit reductions to each other? <bookmark mark='d'/> And which beyond-worst-case input models "
-            "predict a chosen real workload well enough to test? <bookmark mark='e'/> The starred exercise starts "
-            "by fixing a word-RAM model and checking the restrictions of known results, then proposing an "
-            "extension or a reproducible finite experiment."
+            
+            "So what's still open? <bookmark mark='a'/> Sorting whole numbers, for every length. Is linear always "
+            "possible? <bookmark mark='b'/> The exact fewest comparisons. We know it for small lists, and beyond "
+            "that only roughly. <bookmark mark='c'/> Which of those beliefs about hard problems follow from "
+            "which? <bookmark mark='d'/> And a theory that could look at your real data, and tell you beforehand "
+            "how long it will take. <bookmark mark='e'/> The starred problem takes the first one. Fix the rules "
+            "of the machine, see what's already known under those rules, and go one step beyond."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [

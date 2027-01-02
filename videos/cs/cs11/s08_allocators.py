@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bar_chart, grid_table, load)
 
@@ -13,10 +16,26 @@ POL = {"first fit": (DATA, r"the lowest-addressed free block that fits"),
 class Allocators(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.policies()
         self.results()
         self.buddy()
         self.real()
+
+    def way_in(self):
+        with self.voiceover(
+            "A hotel clerk gives out rooms along one corridor. Groups come and go all day, and every group wants "
+            "its rooms side by side. <bookmark mark='a'/> By evening there are ten rooms free. <bookmark "
+            "mark='b'/> A party of four arrives, and is turned away. The free rooms are dotted about, one here, "
+            "two there. <bookmark mark='c'/> Could the clerk have filled the corridor more wisely?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hotel + key"), r"rooms side by side, please"),
+                B.Panel(B.row(B.say_(r'10 rooms free', '#4CD98A', 130)), r"by evening"),
+                B.Panel(pix.cells([''] * 14, lit=(1, 4, 5, 8, 10, 11, 13), hue='#4CD98A', side=0.75), r"free, but not together"),
+                B.Panel(picture("p1 > puzzle"), r"is there a wiser way?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Five allocators, \ one real trace", r"Which free block should a request get?", part=PART, said="Chapter seven. Five allocators, one real trace.")
@@ -101,7 +120,15 @@ class Allocators(WatchScene):
         punch = label(rf"peak live {best['peak_live'] / 1e6:.2f} MB: \ first fit needs "
                       rf"{best['peak_heap'] / 1e6:.2f} MB, \ the buddy system {rows[-1]['peak_heap'] / 1e6:.2f} MB",
                       font_size=21, color=HEAD).to_edge(DOWN, buff=0.3)
-        with self.voiceover("These results describe one recorded trace and our simulator's rules. <bookmark mark='a'/> The ratio is peak heap size divided by peak requested live bytes. These peaks need not occur at the same instant. The ratio includes metadata, alignment, rounding and unused holes; it is not external fragmentation alone. <bookmark mark='b'/> First fit, best fit and segregated fits are near 1.13 here. Next fit is slightly larger, and buddy is about 1.82, or 82 percent above peak requested live bytes. A universal quarter-waste rule would require a request-size distribution. <bookmark mark='c'/> The other panel counts blocks examined per allocation. Next fit examines about eighteen, and segregated fits fewer than one on average because some requests extend the heap without a search. These are operation counts, not measured execution times. <bookmark mark='d'/> Size classes can reduce searching, but real performance also depends on synchronization, locality, metadata and workload. One trace does not rank every allocator for every program.") as vo:
+        with self.voiceover(
+            "Here's how they did, on this one recording. <bookmark mark='a'/> The bars show how big the heap had "
+            "to get, compared with the most the program ever asked for at once. One would be perfect. <bookmark "
+            "mark='b'/> First fit, best fit and segregated fits all need about thirteen percent extra. Next fit "
+            "needs slightly more. The buddy system needs eighty-two percent more, because it rounds everything up "
+            "to a power of two. <bookmark mark='c'/> The other list shows how many blocks each one had to look at "
+            "per request. Next fit looks at about eighteen. Segregated fits looks at less than one on average. "
+            "<bookmark mark='d'/> So keeping a separate list for each size saves a lot of searching, at almost no "
+            "cost in space. At least for this program. Another one could rank them differently.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(ch[0]), FadeIn(ch.names), FadeIn(cl), Create(one), FadeIn(ol), *[GrowFromEdge(b, DOWN) for b in ch.bars], FadeIn(ch.vals), run_time=0.6)
             vo.wait_until('a')
@@ -149,16 +176,15 @@ class Allocators(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "A binary buddy allocator splits power-of-two blocks. <bookmark mark='a'/> In our simulator a "
-            "sixteen-byte payload needs an eight-byte header and alignment, so it occupies a thirty-two-byte "
-            "block. Split 256 into 128, 64 and 32, leaving the other half free at each level. <bookmark "
-            "mark='b'/> With addresses measured relative to an aligned arena, a block's buddy is its address "
-            "exclusive-or its block size. This identifies its partner, not an arbitrary adjacent free block. "
-            "<bookmark mark='c'/> Merge only when that partner is free and has the same size; repeat at the next "
-            "level. <bookmark mark='d'/> The arithmetic is simple, but splitting, lookup and merging still have "
-            "costs. A twenty-five-byte payload plus the header crosses the thirty-two-byte class and needs "
-            "sixty-four bytes here. Waste within an allocated block is internal fragmentation; separated free "
-            "holes contribute external fragmentation."
+            
+            "The buddy system is worth a closer look. <bookmark mark='a'/> A request for sixteen bytes, plus "
+            "eight for the note, goes into a block of thirty-two. To get one, split two hundred and fifty-six in "
+            "half, and in half again, and once more. The other halves stay free. <bookmark mark='b'/> Each block "
+            "has exactly one buddy, the other half it was cut from, and you can find its address by flipping a "
+            "single bit. <bookmark mark='c'/> When both are free, join them again, and then try the next size up. "
+            "<bookmark mark='d'/> The price is waste. Ask for twenty-five bytes, and with the note you've just "
+            "missed thirty-two, so you get sixty-four. Room wasted inside a block is called internal "
+            "fragmentation."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(r0), FadeIn(t0))
@@ -208,17 +234,15 @@ class Allocators(WatchScene):
                                max_tip_length_to_length_ratio=0.1) for k, c in enumerate(caches)])
         with self.voiceover(
             (
-            "Production allocators combine policies with concurrency and locality mechanisms. <bookmark "
-            "mark='a'/> glibc's ptmalloc uses size-organized bins, coalescing and boundary metadata, with caches "
-            "and multiple arenas. Details vary by release. <bookmark mark='b'/> jemalloc, tcmalloc and mimalloc "
-            "use size classes and local fast paths. Their ownership differs: some configurations use thread "
-            "caches, others CPU-local or page-local structures. They are not identical designs. <bookmark "
-            "mark='c'/> Large requests may use separate operating-system mappings rather than extending a "
-            "contiguous brk heap, depending on policy and thresholds. <bookmark mark='d'/> Local caches can "
-            "reduce shared-list contention, at a cost in retained memory and cross-thread transfer complexity. "
-            "Part 10's coherence lessons explain one part of that tradeoff. <bookmark mark='e'/> "
-            "Garbage-collected runtimes decide when unreachable objects can be reclaimed, while still relying on "
-            "allocation machinery. Part 15 builds those mechanisms."
+            
+            "What do real ones do? <bookmark mark='a'/> The one in most Linux programs keeps lists by size, and "
+            "merges free neighbours, just as you've seen. <bookmark mark='b'/> The big companies wrote their own, "
+            "with names like jemalloc and tcmalloc. They cut whole pages into pieces of one size. <bookmark "
+            "mark='c'/> A very large request may skip all this, and get its own pages straight from the operating "
+            "system. <bookmark mark='d'/> And each thread keeps a small private supply, so that threads don't all "
+            "queue for the same list. The price is memory sitting about unused. <bookmark mark='e'/> In many "
+            "languages you never call free at all. Something works out for you what's no longer needed. That's "
+            "garbage collection, and it gets its own film."
         )
         ) as vo:
             self.play(FadeIn(head))

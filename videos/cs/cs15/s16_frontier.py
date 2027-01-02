@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, load, mono, words)
 
@@ -11,11 +12,27 @@ from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.memory()
         self.realtime()
         self.futamura()
         self.warmup()
         self.open()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two kitchens do the same cooking. One washes up every ten minutes. The other has so many plates that "
+            "nobody washes up until midnight. <bookmark mark='a'/> The second cook is faster, and needs a much "
+            "bigger cupboard. <bookmark mark='b'/> How many plates buy how much time? <bookmark mark='c'/> And "
+            "could you ever promise a guest that the cook will not be at the sink when they ask for something?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.tap(2.2), B.pic('clock', 2.1), B.say_(r'vs', '#FFFFFF', 80), B.pic('disc', 2.1), buff=0.5), r"wash often, or own more plates"),
+                B.Panel(picture("shelf > clock"), r"more room, less washing"),
+                B.Panel(picture("scales"), r"how much room for how much time?"),
+                B.Panel(picture("seal + ?"), r"can you promise no delay?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ the limits of runtimes", r"What can a runtime not yet promise?", lit=(2005,), extra=((2005, r"Hertz and Berger: \ the price of collection"),), part=PART, said="Chapter fifteen. Frontier: the limits of runtimes.")
@@ -52,15 +69,14 @@ class Frontier(WatchScene):
             side.scale_to_fit_width(5.8)
         with self.voiceover(
             (
-            "Memory can buy less collection work, but state the cost model. <bookmark mark='a'/> Our curve shows "
-            "copied words per allocated word against reserved memory divided by a collection-sampled live-set "
-            "estimate. It does not plot measured wall time. <bookmark mark='b'/> Hertz and Berger's 2005 study "
-            "compared selected Java workloads with an oracle that freed objects just before they became "
-            "unreachable, not at their semantic last access. For their historical Appel collector, five times the "
-            "memory matched explicit management, three times was seventeen percent slower, and twice was about "
-            "seventy percent slower. <bookmark mark='c'/> Those are scoped empirical results. A modern "
-            "collector's memory-time bounds depend on its machine, root and object model, movement policy, and "
-            "workload. Define those assumptions before comparing measurements or claiming a lower bound."
+            
+            "More plates, less washing up. How much less? <bookmark mark='a'/> Here's our own curve. Along the "
+            "bottom is how much memory we give the Job, compared with what it really needs. Up the side is how "
+            "much has to be copied. <bookmark mark='b'/> In 2005 Matthew Hertz and Emery Berger tried this on "
+            "Java programs. They compared with an ideal cleaner that frees each thing the moment it's out of "
+            "reach. With five times the memory, the collector was just as fast. With three times, it was "
+            "seventeen per cent slower. With twice, about seventy per cent. <bookmark mark='c'/> Today's "
+            "collectors and programs are different, but the trade is still there."
         )
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
@@ -85,16 +101,14 @@ class Frontier(WatchScene):
             return g
         with self.voiceover(
             (
-            "A measured maximum pause is not a real-time guarantee. <bookmark mark='a'/> Many short pauses close "
-            "together can still prevent useful progress. <bookmark mark='b'/> Minimum mutator utilization asks "
-            "how much program time is guaranteed in every window of a specified length. <bookmark mark='c'/> "
-            "Metronome schedules collection to obtain utilization guarantees under its allocation and live-data "
-            "assumptions. <bookmark mark='d'/> Earlier work by Blelloch and Cheng already gives explicit "
-            "real-time copying bounds, including terms for reachable space, object count, processors and object "
-            "depth. A vague three-way goal is therefore not one unsolved theorem. <bookmark mark='e'/> Meaningful "
-            "research starts from an established bound and specifies what should improve: constants, root "
-            "handling, object-size limits, scheduling, or a different machine model. Then prove or measure that "
-            "particular extension."
+            
+            "Can you promise that the program will never be kept waiting? <bookmark mark='a'/> Short stops aren't "
+            "enough. Ten short stops in a row are as bad as one long one. <bookmark mark='b'/> So ask a better "
+            "question. Pick any stretch of time, a hundredth of a second, say. How much of it does the program "
+            "get, at the very worst? <bookmark mark='c'/> A collector called Metronome plans its stops like a "
+            "clock, and can promise you a figure, if you tell it how much memory the program will ask for. "
+            "<bookmark mark='d'/> Guy Blelloch and Perry Cheng had already proved limits of this kind. <bookmark "
+            "mark='e'/> What's open is how good those promises can be."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [
@@ -135,7 +149,14 @@ class Frontier(WatchScene):
                   r"JavaScript, \ Ruby, \ Python, \ R", font_size=21, color=YES),
             label('specialization may remove dispatch; the ledger also includes other costs', font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.18).next_to(eqs, DOWN, buff=0.5)
-        with self.voiceover("Can we derive compiled code from an interpreter? <bookmark mark='a'/> Fix the source program and specialize an interpreter with respect to it. A suitable partial evaluator leaves a residual program that still accepts the runtime input. The diagram separates that fixed program from the input that remains unknown. Specializing the specializer with respect to the interpreter yields a compiler: the second Futamura projection. <bookmark mark='b'/> PyPy's meta-tracing takes a different route, tracing interpreter execution along hot paths. <bookmark mark='c'/> Truffle and Graal use interpreter partial evaluation with supporting annotations and runtime machinery. <bookmark mark='d'/> These methods can remove dispatch and expose optimization opportunities. They do not guarantee removal of all interpretation cost or recovery of our ledger's entire gap; representation and algorithms still matter.") as vo:
+        with self.voiceover(
+            "Could you get a compiler for free? <bookmark mark='a'/> Take an interpreter, and a program it always "
+            "runs. Work out now everything that depends only on the program. What's left is just the program, "
+            "with the interpreter dissolved away. It's been compiled. Yoshihiko Futamura saw this in 1971. And do "
+            "the trick on the trick itself, and out comes a compiler. <bookmark mark='b'/> PyPy does something "
+            "similar: it watches the interpreter at work, and compiles the paths it takes most. <bookmark "
+            "mark='c'/> Truffle and Graal follow Futamura's idea quite closely, with some hints from the author. "
+            "<bookmark mark='d'/> It really works. But a slow way of doing the Job is still slow.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(eqs), FadeIn(pts[0]), run_time=0.6)
             vo.wait_until('a')
@@ -153,15 +174,15 @@ class Frontier(WatchScene):
             return VGroup(Line(ORIGIN, RIGHT * 5, stroke_width=4, color=GREY_B), Line(ORIGIN, UP * 2.6, stroke_width=4, color=GREY_B), FunctionGraph(f, x_range=[0.1, 4.8], stroke_width=8, color=color))
         with self.voiceover(
             (
-            "Measurement needs more than one appealing run. <bookmark mark='a'/> The usual JIT story predicts a "
-            "slow start followed by a stable compiled peak. <bookmark mark='b'/> Barrett and colleagues tested "
-            "that story in 2017 with many iterations across seven virtual machines. <bookmark mark='c'/> Their "
-            "benchmarks did not all reach a stable peak; some slowed down. Our best-of-three tables are small "
-            "illustrations, not that kind of steady-state study. <bookmark mark='d'/> Correctness has strong "
-            "starting points too: mechanized WebAssembly semantics and verified compiler and collector components "
-            "in projects such as CakeML. <bookmark mark='e'/> Integrating those guarantees with a specified "
-            "production JIT, concurrency model and native interface is a more precise research goal than claiming "
-            "that no runtime has ever been verified."
+            
+            "One more warning about timing. <bookmark mark='a'/> The usual story is that a program starts slowly, "
+            "warms up, and then runs at full speed. <bookmark mark='b'/> In 2017 Edd Barrett and his colleagues "
+            "checked. They took seven virtual machines, and ran each program thousands of times. <bookmark "
+            "mark='c'/> Quite often, the story was false. Some never settled down. Some got slower. Our own "
+            "tables show the best of three, so they can't tell you that. <bookmark mark='d'/> What about being "
+            "right? There, a lot has been proved already, for WebAssembly, and for a whole compiler with its "
+            "collector, called CakeML. <bookmark mark='e'/> Doing it for a full-size engine, like the one in your "
+            "browser, is work for the future."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [
@@ -175,7 +196,14 @@ class Frontier(WatchScene):
         self.clear_scene()
 
     def open(self):
-        with self.voiceover("Here are useful research directions with explicit scope. <bookmark mark='a'/> Start from a known real-time collector bound. State the machine, allocation rate, roots, object sizes and liveness limits, then seek a precise improvement or matching lower bound. <bookmark mark='b'/> Can interpreter-derived compilers provide useful performance guarantees for a defined class of programs? <bookmark mark='c'/> Can JIT performance be predicted across changing phases rather than summarized by a best run? <bookmark mark='d'/> How far can verified compilation and collection be integrated with production concurrency, native interfaces and optimizing JITs? Existing verified components provide starting points. <bookmark mark='e'/> This part's research exercise chooses the first direction and asks for a model, a baseline theorem and a testable extension.") as vo:
+        with self.voiceover(
+            "So what's left to find out? <bookmark mark='a'/> Start from a promise about waiting that has been "
+            "proved, and make it better, or show that it can't be. <bookmark mark='b'/> Get a compiler out of an "
+            "interpreter, and be able to say beforehand how fast it will be. <bookmark mark='c'/> Predict what a "
+            "JIT will do, when all we can manage today is to measure it afterwards. <bookmark mark='d'/> And "
+            "prove a whole real engine correct, with its threads, its guesses and its cleaner. <bookmark "
+            "mark='e'/> The starred problem takes the first of these. Choose one proved promise, understand it, "
+            "and try to improve it.") as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"research directions", HEAD),
                 B.Panel(B.row(B.pic("seal", 2.2), B.arrow(), pix.math(r"\text{tighter}", YES, 100), buff=0.8), r"improve one known collector bound", GREY_A),

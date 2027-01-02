@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table,
                                    load, mono, words)
@@ -17,10 +20,26 @@ def edge(a, b, color=GREY_B):
 class Counting(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.reach()
         self.counts()
         self.cycles()
         self.traffic()
+
+    def way_in(self):
+        with self.voiceover(
+            "At a library, every book has a slip that says how many people have it on loan or on order. <bookmark "
+            "mark='a'/> When the number drops to zero, the book can go. <bookmark mark='b'/> But two forgotten "
+            "books each say: see also the other. <bookmark mark='c'/> Nobody has asked for either in years, and "
+            "neither number will ever reach zero. What went wrong?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.5), B.say_(r'3', '#FFD166', 170), buff=0.7), r"how many still want it?"),
+                B.Panel(B.row(B.say_(r'0', '#FF7A7A', 170), B.arrow(), B.crossed(D.book(2.3)), buff=0.7), r"at zero, it can go"),
+                B.Panel(B.row(D.book(2.1), B.say_(r'$\leftrightarrow$', '#FFFFFF', 150), D.book(2.1), buff=0.5), r"each one points at the other"),
+                B.Panel(B.row(B.say_(r'1', '#FFD166', 160), B.say_(r'1', '#FFD166', 160), B.say_(r'$\neq 0$', '#FF7A7A', 130), buff=0.8), r"never zero, never wanted"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Why collect, \ and counting references", r"Who frees the memory?", lit=(1960,), extra=((1960, r"McCarthy: \ garbage collection; \ Collins: \ reference counts"),), part=PART, said="Chapter six. Why collect, and counting references.")
@@ -58,14 +77,14 @@ class Counting(WatchScene):
         ).arrange(DOWN, buff=0.12).to_edge(DOWN, buff=0.3)
         with self.voiceover(
             (
-            "An allocator finds space; a collector decides which space can safely be reused. <bookmark mark='a'/> "
-            "The roots are the references held by active program state, including the stack and globals in our "
-            "VM. <bookmark mark='b'/> Follow their pointers through the heap. An unreachable object cannot be "
-            "accessed again through these references, under this model's rules. <bookmark mark='c'/> Reachability "
-            "is conservative: an object can remain reachable even if the program will never use it again. It is "
-            "not the same as semantic last use. <bookmark mark='d'/> Our core omits weak references and "
-            "finalizers. Real runtimes need additional rules for them, but the root-to-object graph is the "
-            "starting point for tracing collection."
+            
+            "Who decides what may be thrown away? <bookmark mark='a'/> Begin with what the program is holding "
+            "right now: what's on the stack, and the global names. Those are the roots. <bookmark mark='b'/> "
+            "Follow every pointer from there, and every pointer from those. Whatever you can't reach, the program "
+            "can't reach either. So it's safe to take it. <bookmark mark='c'/> That's careful, perhaps too "
+            "careful. Something may be within reach and never be used again. Nobody can know that, so we keep it. "
+            "<bookmark mark='d'/> Real systems have a few special cases on top of this, but it always starts "
+            "here: with the roots, and a walk."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(roots), *[FadeIn(n) for n in ns.values()], Create(ev))
@@ -99,12 +118,12 @@ class Counting(WatchScene):
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "Reference counting attaches a count to each object. <bookmark mark='a'/> In this simple model the "
-            "count records incoming owned references, including roots. <bookmark mark='b'/> Creating or copying a "
-            "reference increments the count; overwriting or dropping one decrements it. <bookmark mark='c'/> When "
-            "the root is removed, a reaches zero and is reclaimed. Releasing its outgoing reference can make b "
-            "reach zero, and then c. Watch that cascade through the graph. <bookmark mark='d'/> This is prompt "
-            "reclamation, but a large graph can cause a large synchronous cascade."
+            
+            "The first way is the slip in the library book. <bookmark mark='a'/> Every object keeps a number: how "
+            "many pointers lead to it. <bookmark mark='b'/> Make another pointer, add one. Drop a pointer, take "
+            "one off. <bookmark mark='c'/> Let go of the root, and a drops to zero. But a was pointing at b, so "
+            "now b drops to zero, and then c. <bookmark mark='d'/> Memory comes back the moment it isn't needed. "
+            "But one small let-go can bring down a whole mountain, and you have to wait."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(root), *[FadeIn(n) for n in ns], Create(e0), Create(e1), Create(e2))
@@ -214,13 +233,13 @@ class Counting(WatchScene):
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.45)
         with self.voiceover(
             (
-            "Reference counting makes pointer updates part of memory management. <bookmark mark='a'/> Our "
-            "instrumentation counts increments and decrements for the Job. <bookmark mark='b'/> A count reaching "
-            "zero can trigger a cascade through a large object graph. Prompt reclamation therefore does not imply "
-            "a small worst-case pause. <bookmark mark='c'/> Rust's Rc uses non-atomic counts; Arc supports "
-            "sharing with atomic operations. Other runtimes have their own thread and ownership optimizations. "
-            "Tracing trades per-update counting for graph walks and can reclaim cycles. Which trade wins depends "
-            "on the workload, implementation and latency requirements; this one traffic count cannot settle it."
+            
+            "And what does all that counting cost? <bookmark mark='a'/> We counted every plus one and minus one "
+            "that the Job would need. <bookmark mark='b'/> And as we saw, freeing things at once doesn't mean "
+            "freeing them quickly. <bookmark mark='c'/> When two threads share something, even the counting needs "
+            "special care, so that no count gets lost. Rust has two kinds: a cheap one, Rc, for one thread, and a "
+            "dearer one, Arc, for sharing. The other way of cleaning doesn't count at all. Which is better "
+            "depends on the program."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.rule), *[FadeIn(c) for c in tab.cells[0]])

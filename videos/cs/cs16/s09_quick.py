@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, grid_table, load,
                                    mono, value_bars, words)
@@ -10,11 +12,27 @@ from videos.cs.cs16.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 class Quick(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.partition()
         self.hoare()
         self.analysis()
         self.measured()
         self.pivots()
+
+    def way_in(self):
+        with self.voiceover(
+            "Thirty children have to line up by height, and nobody has a tape measure. Pick one child, anyone you "
+            "like. <bookmark mark='a'/> Everybody shorter goes to the left. Everybody taller goes to the right. "
+            "<bookmark mark='b'/> That one child is now in exactly the right place, for good. <bookmark "
+            "mark='c'/> Then each side does the same. But what if you had picked the very smallest?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.people(18, cols=9, lit=(13,)), r"pick anyone"),
+                B.Panel(B.row(B.people(4, cols=4, color='#5AC8FA'), B.people(1, color='#FFD166'), B.people(4, cols=4, color='#4CD98A'), buff=0.7), r"shorter left, taller right"),
+                B.Panel(picture("pin"), r"one is in place for good"),
+                B.Panel(B.row(B.people(1, color='#FF7A7A'), B.people(8, cols=8), B.say_(r'?', '#FFFFFF', 130), buff=0.6), r"and with an unlucky pick?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Quicksort, \ and $2n \ln n$", r"How can a random choice give a sure answer?", lit=(1961,), extra=((1961, r"Hoare: \ Quicksort"),), part=PART, said="Chapter eight. Quicksort, and two n natural log n.")
@@ -180,12 +198,13 @@ class Quick(WatchScene):
                      font_size=20, color=GREY_B).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Our measurement uses a declared partition model: one logical comparison with the pivot for every "
-            "nonpivot key. It does not count individual Python less-than and greater-than instructions. <bookmark "
-            "mark='a'/> The inputs have distinct keys and pivots are uniform. Each mean averages fifteen or sixty "
-            "runs, so finite sampling error remains; the displayed exact formula describes the expectation. The "
-            "leading term is two n natural log n. Its asymptotic ratio to n log base two n is about one point "
-            "three nine, though lower-order terms matter at these sizes."
+            
+            
+            "Does it come out like that? <bookmark mark='a'/> We sorted shuffled lists of different sizes, many "
+            "times over, and counted how often a key was compared with a pivot. Beside it is the exact formula. "
+            "They agree closely, though each of our numbers is only an average over fifteen or sixty runs. "
+            "Against the smallest number possible, quicksort is headed for about thirty-nine per cent more. At "
+            "these sizes it isn't quite there yet."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab), FadeIn(note))
@@ -218,15 +237,14 @@ class Quick(WatchScene):
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Pivot choice changes the risk. <bookmark mark='a'/> On sorted distinct keys, always taking the first "
-            "key creates sizes zero and n minus one, costing n times n minus one over two partition comparisons. "
-            "<bookmark mark='b'/> Median of the first, middle and last fixes this particular input. Its "
-            "pivot-selection comparisons are now counted by the actual three-key sorting routine, not a fixed "
-            "assigned charge. It still has adversarial inputs. <bookmark mark='c'/> For any fixed distinct-key "
-            "input, independent uniform random pivots give the same expected count. This assumes the input does "
-            "not adapt to revealed random choices. <bookmark mark='d'/> Production sorts add cutoffs, duplicate "
-            "handling and fallback rules. Java's primitive sorts have used dual-pivot quicksort, with details "
-            "depending on version and type."
+            
+            "So which child do you pick? <bookmark mark='a'/> Always take the first, and a list that's already "
+            "sorted is a disaster. One side is empty every time, and you compare every pair. And sorted lists are "
+            "common. <bookmark mark='b'/> Take the middle one of first, middle and last, and that case is cured. "
+            "But somebody who knows your rule can still build a bad list. <bookmark mark='c'/> Pick at random, "
+            "and no list is bad any more. Only your luck can be, and nobody can plan for that, unless they can "
+            "see your dice. <bookmark mark='d'/> Real libraries mix several such tricks. Java's sort for plain "
+            "numbers uses two pivots at once."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab))

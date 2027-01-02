@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bar_chart, load,
                                    mono)
@@ -10,9 +12,25 @@ from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD
 class Simd(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.flynn()
         self.lanes()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "A sports teacher wants thirty children to raise their arms. <bookmark mark='a'/> You could go to "
+            "each child in turn and ask. <bookmark mark='b'/> Or you could say it once, out loud, and thirty "
+            "pairs of arms go up. <bookmark mark='c'/> It costs the teacher one sentence either way. But it only "
+            "works when everybody has to do the same thing."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.people(30, cols=10), r"thirty children"),
+                B.Panel(picture("p1 > p1 > p1"), r"ask them one by one"),
+                B.Panel(B.row(B.pic('megaphone', 2.4), B.arrow(), B.people(30, cols=10, color='#FFD166', lit=range(30)), buff=0.6), r"or say it once"),
+                B.Panel(B.many(lambda k: B.pic('hand', 1.2), 10, 5), r"everyone, the same thing"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"SIMD and vectors", r"Can one instruction do thirty-two things at once?", lit=(1966, 1976), extra=((1966, r"Flynn's taxonomy"), (1976, r"the Cray-1")), part=PART, said="Chapter seven. SIMD and vectors.")

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load, mono
 
@@ -11,15 +12,39 @@ from videos.cs.cs14.common import CODE, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, Y
 class SystemF(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.system()
         self.church()
         self.parametric()
+
+    def way_in(self):
+        with self.voiceover(
+            "You hand sealed boxes to a removal firm, and they promise never to open one. <bookmark mark='a'/> "
+            "They might bring them back in another order. They might lose some. <bookmark mark='b'/> But one "
+            "thing is certain. They haven't painted your red mug blue. They never looked inside. <bookmark "
+            "mark='c'/> How much can you know about somebody's work, just from what they weren't allowed to see?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("parcel*6"), r"sealed boxes, never opened"),
+                B.Panel(B.row(pix.cells(('1', '2', '3'), side=1.2, size=60), B.arrow(), pix.cells(('3', '1'), side=1.2, size=60), buff=0.6), r"another order, or one lost"),
+                B.Panel(B.row(B.pic('teacup', 2.2), B.say_(r'='), B.pic('teacup', 2.2), buff=0.6), r"but the mug is the same"),
+                B.Panel(picture("eye_crossed > bulb"), r"they didn't look, so you know"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Polymorphism and free theorems", r"What can a type tell you about a program?", lit=(1972,), extra=((1972, r"Karp's 21; \ Girard's System F"),), part=PART, said="Chapter eleven. Polymorphism and free theorems.")
 
     def system(self):
-        with self.voiceover("System F makes polymorphism explicit and allows quantifiers inside function types. <bookmark mark='a'/> Types gain for all alpha. Terms gain type abstraction, capital lambda alpha, and explicit type application. Girard introduced the system in 1972 and Reynolds independently in 1974. <bookmark mark='b'/> The identity first receives a type and then a value of that type. <bookmark mark='c'/> A function can now receive a polymorphic identity and instantiate it at both int and bool. The displayed pair uses the corresponding product extension. Ordinary Hindley Milner does not allow this higher-rank parameter without an extension. <bookmark mark='d'/> Distinguish two tasks. Checking fully annotated Church-style System F is decidable. Finding omitted type abstractions and applications in the unrestricted Curry-style typability problem is undecidable. Annotations or restricted inference systems make useful intermediate choices.") as vo:
+        with self.voiceover(
+            "What if for all could appear anywhere, even in the middle of a type? <bookmark mark='a'/> Then "
+            "functions can take types, as well as values. Jean-Yves Girard found this system in 1972, and John "
+            "Reynolds found it again in 1974, on his own. It's called System F. <bookmark mark='b'/> The identity "
+            "first takes a type, and then a value of that type. <bookmark mark='c'/> And now a function can "
+            "receive the identity as a parameter, and use it at int and at bool. In the last chapter that was "
+            "refused. <bookmark mark='d'/> The price comes when you leave things out. If all the types are "
+            "written, checking them is routine. Finding the missing ones can't always be done by any program. So "
+            "real languages meet somewhere in the middle.") as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(pix.math(r"\forall \alpha.\; \alpha \to \alpha", YES, 170), r"for all, allowed anywhere", HEAD),
                 B.Panel(pix.lines((r"\Lambda \alpha.\; t", HEAD), (r"t\,[T]", DATA), size=140, buff=0.6, align=ORIGIN), r"functions that take types (1972, 1974)", HEAD),
@@ -30,7 +55,13 @@ class SystemF(WatchScene):
         self.clear_scene()
 
     def church(self):
-        with self.voiceover("Church encodings receive explicit polymorphic types here. <bookmark mark='a'/> A boolean chooses between two arguments of one arbitrary type. A numeral iterates a function, and a list provides a fold over its element type. The quantifiers let callers choose the result type. <bookmark mark='b'/> For closed terms in the pure total system, normalization and parametricity give these encodings their expected behavior. System F is strongly normalizing, yet represents a large class of total numerical functions related to second-order arithmetic's provably total functions. That is a precise proof-theoretic connection, not a claim that every mathematical function is computable or expressible. General recursion, effects and additional primitives require a fresh analysis of these properties.") as vo:
+        with self.voiceover(
+            "Our old friends get proper types here. <bookmark mark='a'/> A boolean picks one of two things, "
+            "whatever kind they are. A number repeats a function on things of any kind. A list can be folded into "
+            "anything you like. <bookmark mark='b'/> Every program in System F stops. And still it can express a "
+            "huge number of functions, far more than you'd expect of a language where nothing runs for ever. "
+            "There's an exact answer to how many, and it comes from logic: it has to do with what can be proved "
+            "about the whole numbers. Add recursion, and you gain the rest, and lose the promise.") as vo:
             B.storyboard(self, vo, "ab", [
                 B.Panel(B.row(pix.math(r"\lambda", LAM, 260), B.arrow(), pix.math(r"\forall \alpha.\,\cdots", HEAD, 160), buff=0.8), r"Church's encodings, now with types", HEAD),
                 B.Panel(pix.lines((r"\mathsf{Bool} = \forall \alpha.\; \alpha \to \alpha \to \alpha", CTRL), (r"\mathsf{Nat} = \forall \alpha.\; (\alpha \to \alpha) \to \alpha \to \alpha", DATA), (r"\mathsf{List}\,\tau = \forall \alpha.\; (\tau \to \alpha \to \alpha) \to \alpha \to \alpha", YES), size=66, buff=0.5), r"choose one, repeat, or fold", DATA),
@@ -60,7 +91,16 @@ class SystemF(WatchScene):
             rows, DOWN, buff=0.6)
         fl = label("for total maps in the pure parametric model (Reynolds; Wadler)",
                    font_size=22, color=HEAD).next_to(free, DOWN, buff=0.25)
-        with self.voiceover("A type can imply an equation when the language supplies parametricity. Work first in a pure, total setting. <bookmark mark='a'/> A closed function of type for all alpha, alpha to alpha must return its argument: it has no other alpha to manufacture. <bookmark mark='b'/> At for all alpha, alpha to alpha to alpha, it must consistently choose one of its two arguments, giving a Church boolean. <bookmark mark='c'/> For a function from lists of alpha to lists of alpha, behavior can depend on list shape while elements can only be rearranged, dropped or copied. It cannot inspect an arbitrary alpha. <bookmark mark='d'/> The square commutes: map f after g equals g after map f, for total f and finite lists. Reynolds's parametricity supports the proof; Wadler popularized such free theorems. With divergence, effects, runtime type inspection or primitives such as Haskell's seq, the assumptions and resulting theorem need adjustment.") as vo:
+        with self.voiceover(
+            "Now think of the removal firm. A function that works for every type is never allowed to look inside. "
+            "<bookmark mark='a'/> Give it one thing of a type it knows nothing about, and it must give one back. "
+            "All it can return is what you gave it. So the type alone tells you that it's the identity. <bookmark "
+            "mark='b'/> Give it two, and it can only pick the first or the second. And that is just what a "
+            "boolean is. <bookmark mark='c'/> Give it a list, and it may shuffle, drop or copy. It can't change "
+            "what's in there, or choose by what's in there. <bookmark mark='d'/> So it makes no difference "
+            "whether you paint everything first and then shuffle, or shuffle first and then paint. John Reynolds "
+            "proved this, and Philip Wadler called such results theorems for free. They hold when every function "
+            "gives an answer. A program that may crash or run for ever needs more care.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             for mk, r in zip('abc', rows):
                 if mk != 'a':
@@ -72,4 +112,3 @@ class SystemF(WatchScene):
             self.play(Write(free), FadeIn(fl))
         self.wait(0.3)
         self.clear_scene()
-

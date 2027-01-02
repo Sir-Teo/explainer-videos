@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, grid_table, load, region)
 
@@ -7,9 +9,25 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Recursion(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ackermann()
         self.tail()
         self.limits()
+
+    def way_in(self):
+        with self.voiceover(
+            "It's dark in the cinema, and you want to know which row you're in. So you ask the person in front. "
+            "<bookmark mark='a'/> They don't know either, so they ask the next one, all the way to the front. "
+            "<bookmark mark='b'/> The front row says: one. Then the answers come back, each person adding one. "
+            "<bookmark mark='c'/> But everybody had to sit and remember that somebody behind them was waiting."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p1 > ?"), r"which row is this?"),
+                B.Panel(picture("p1 > p1 > p1 > p1"), r"ask the one in front"),
+                B.Panel(B.row(B.say_(r'1', '#4CD98A', 120), B.arrow(), B.say_(r'2', '#4CD98A', 120), B.arrow(), B.say_(r'3', '#4CD98A', 120), B.arrow(), B.say_(r'4', '#4CD98A', 120), buff=0.5), r"the answers come back"),
+                B.Panel(picture("p10 + hourglass"), r"everyone remembers, and waits"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Recursion, \ depth and tail calls", r"How deep can the stack go?", lit=(1928,), extra=((1928, r"Ackermann's function"),), part=PART, said="Chapter five. Recursion, depth, and tail calls.")
@@ -27,7 +45,13 @@ class Recursion(WatchScene):
                        row_h=0.42, font_size=21, colors=colors, mono_cols=()).next_to(defn, DOWN, buff=0.4)
         cap = label(r"$A(4, 2)$ has 19,729 digits: \ no computer will ever finish it this way", font_size=21,
                     color=NO).to_edge(DOWN, buff=0.35)
-        with self.voiceover("A small recursive definition can demand a large call tree. <bookmark mark='a'/> This two-argument Ackermann variant has three rules. As a function of both arguments it is computable but not primitive recursive: no fixed nesting of bounded loops computes all its values. That is a computability classification, not a ban on while-loop implementations. <bookmark mark='b'/> Our Pebble run for A of three, six returns 509 after 172,233 calls, with 511 frames at maximum depth. Work counts every call; depth counts only the longest active chain. <bookmark mark='c'/> A of four, two equals two to the 65,536 minus three, a value with 19,729 decimal digits. The experiment demonstrates both enormous work and stack demand; it does not compute that larger case by naive recursion.") as vo:
+        with self.voiceover(
+            "Recursion can also get wildly out of hand. <bookmark mark='a'/> These three short rules define a "
+            "version of Ackermann's function. No fixed number of nested counting loops can compute it. <bookmark "
+            "mark='b'/> Our Pebble worked out A of three, six. The answer is 509, and it took 172,233 calls, with "
+            "511 of them open at once at the deepest point. <bookmark mark='c'/> And A of four, two? It's a "
+            "number with 19,729 digits. We know it only because there's a formula. Nobody will get there by "
+            "following the rules one call at a time.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(Write(defn), run_time=0.6)
             vo.wait_until('a')
@@ -109,15 +133,14 @@ class Recursion(WatchScene):
         boom = label(r"\texttt{SIGSEGV}", font_size=22, color=NO).next_to(guard, LEFT, buff=0.15)
         with self.voiceover(
             (
-            "Stack limits depend on the process, thread and runtime. <bookmark mark='a'/> Eight megabytes is a "
-            "common Linux soft limit for the main thread's stack, and one megabyte a common Windows executable "
-            "default; neither is a universal constant, and thread stacks can be configured. <bookmark mark='b'/> "
-            "Guard pages can make an access beyond a stack boundary fault. Large unchecked jumps can skip a "
-            "guard, so stack probing and stack-clash protections matter too. <bookmark mark='c'/> CPython has a "
-            "configurable recursion limit, commonly around a thousand. Java can report StackOverflowError; the "
-            "available depth depends on stack size and frame sizes. <bookmark mark='d'/> Mutual recursion "
-            "consumes frames just as direct recursion does. <bookmark mark='e'/> An explicit heap worklist or an "
-            "iterative algorithm can control call-stack growth, but it still needs memory for pending work."
+            
+            "So how deep can you go? <bookmark mark='a'/> On Linux the main stack is often eight megabytes, on "
+            "Windows often one. Both can be changed. <bookmark mark='b'/> Just past the end there's usually a "
+            "page nobody may touch, so a program that runs off the stack is stopped. <bookmark mark='c'/> Python "
+            "gives up on its own first, commonly at about a thousand calls. Java reports a stack overflow. "
+            "<bookmark mark='d'/> It doesn't matter whether a function calls itself, or two functions call each "
+            "other. Every unfinished call takes up room. <bookmark mark='e'/> If you need to go deeper, keep your "
+            "own list of what's left to do, on the heap. It still takes memory, but you're in charge of it."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(col))

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CORE_COLORS, COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bar_chart,
                                    grid_table, load)
@@ -12,9 +14,25 @@ MHZ = 884.9557522123894e6
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pebble()
         self.native()
         self.ledger()
+
+    def way_in(self):
+        with self.voiceover(
+            "Four friends help somebody move house, and each takes a quarter of the rooms. <bookmark mark='a'/> "
+            "Three of them are soon sitting on the front step. <bookmark mark='b'/> The fourth got the room with "
+            "the piano. <bookmark mark='c'/> They still finish far sooner than one person would. But not quite as "
+            "soon as you'd hoped, and now you can see why."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house > p4"), r"a quarter of the house each"),
+                B.Panel(picture("p4/3"), r"three are done"),
+                B.Panel(picture("weights"), r"one got the piano"),
+                B.Panel(picture("clock"), r"the slowest sets the time"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"The Job on four cores", r"What do four cores buy the Job?", part=PART, said="Chapter fourteen. The Job on four cores.")
@@ -129,14 +147,14 @@ class Job(WatchScene):
             DOWN, buff=0.35)
         with self.voiceover(
             (
-            "So the ledger gets its fifth row. Thirty novels: four and a half minutes on Part 6's single-cycle "
-            "Pebble, two and a half with a pipeline, under a minute out of order, a conditional memory-cost "
-            "estimate in Part 9, and now twelve seconds on four cores. <bookmark mark='a'/> But be honest about "
-            "where this one came from. It remains a feature-model projection with routing, communication and "
-            "shared-resource costs omitted. Part of the modeled gain is parallelism. Part is that splitting the "
-            "text shortened the tables, which means the Job's real problem is still its algorithm: every word "
-            "pays for a scan of the vocabulary. That ends this act. Act Three teaches the machine to understand a "
-            "language, and in Act Four, Parts 16 and 17 replace the scan itself."
+            
+            "So the ledger gets its fifth row. Thirty novels took four and a half minutes on our first Pebble. A "
+            "pipeline brought that to two and a half, and running out of order to under a minute. Now it's about "
+            "twelve seconds on four cores. <bookmark mark='a'/> But let's be honest about where that came from. "
+            "It's an estimate, and it leaves out the cost of the cores talking to each other. Some of the gain is "
+            "from sharing the work. The rest is because cutting up the text made the tables shorter. And that "
+            "gives the game away. What's slow is the method: every single word means a walk down a long list. "
+            "Replacing that walk is still to come."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.axis), LaggedStart(*[FadeIn(r) for r in tab.rows], lag_ratio=0.1))

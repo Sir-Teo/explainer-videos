@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble.asm import _li_parts
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FILE_COLORS, FUNC, HEAD, NO, PART, YES, code, grid_table,
@@ -9,10 +12,26 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FILE_COLORS, FUNC, HEAD
 class Linking(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.resolve()
         self.layout()
         self.patch()
         self.archive()
+
+    def way_in(self):
+        with self.voiceover(
+            "Four people write a guidebook together, a chapter each. One of them wants to say: see the map on "
+            "page... but nobody knows the page yet. So they leave a blank. <bookmark mark='a'/> When all four "
+            "chapters are in, somebody lays them end to end and numbers the pages. <bookmark mark='b'/> Then they "
+            "go back and fill in every blank. <bookmark mark='c'/> That patient person is called a linker."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('quill', 2.2), B.say_(r'see page \underline{\quad}', '#FFD166', 100), buff=0.7), r"nobody knows the page yet"),
+                B.Panel(B.row(D.book(1.6), D.book(1.6), D.book(1.6), D.book(1.6), B.arrow(), D.book(2.6), buff=0.35), r"four chapters, end to end"),
+                B.Panel(B.say_(r'see page 112', '#4CD98A', 130), r"now fill in the blanks"),
+                B.Panel(picture("links"), r"the linker"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Linking, \ step by step", r"How do four files become one program?", part=PART, said="Chapter ten. Linking, step by step.")

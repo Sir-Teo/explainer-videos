@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, region)
 from videos.cs.cs12.s03_regex import mod3_diagram
@@ -31,8 +34,24 @@ def edges_of(d):
 class Kleene(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.eliminate()
         self.closure()
+
+    def way_in(self):
+        with self.voiceover(
+            "A railway closes its small stations, one at a time. <bookmark mark='a'/> Each time, the signs at the "
+            "others are rewritten: through the tunnel, round the loop as often as you like, and out by the "
+            "bridge. <bookmark mark='b'/> When only the two ends are left, one long sign describes every journey "
+            "there ever was. <bookmark mark='c'/> Could you do that to a machine?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("locomotive > !house"), r"a small station closes"),
+                B.Panel(B.row(pix.orbit(2.2), B.arrow(), B.pic('quill', 2.3), buff=0.7), r"rewrite the signs"),
+                B.Panel(B.row(pix.cells(('A',), side=1.3, size=56), B.arrow(3.2), pix.cells(('B',), side=1.3, size=56), buff=0.4), r"one sign says it all"),
+                B.Panel(picture("gear > ?"), r"and a machine?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Kleene's theorem", r"Can every automaton be written as a regular expression?", lit=(1956,), extra=((1956, r"Kleene: \ the theorem published"),), part=PART, said="Chapter five. Kleene's theorem.")
@@ -95,7 +114,14 @@ class Kleene(WatchScene):
         cap = label(r"not divisible by 3: \ accept in 1 or 2", font_size=19, color=DATA).next_to(sd, UP, buff=0.15)
         use = label(r"and every question about them can be answered by machine: \ is the language empty? \ "
                     r"are two expressions equal?", font_size=20, color=HEAD).to_edge(DOWN, buff=0.25)
-        with self.voiceover("Automata make closure properties constructive. <bookmark mark='a'/> Union, concatenation and star preserve regularity. <bookmark mark='b'/> For complement, first use a complete deterministic machine over the chosen alphabet, including a rejecting sink when necessary, then exchange accepting and rejecting states. <bookmark mark='c'/> For intersection, track a pair of machine states over a common alphabet and accept only when both components accept. <bookmark mark='d'/> The corresponding expression can be awkward to write by hand, even though the automaton construction is straightforward. <bookmark mark='e'/> Equivalence is decidable too: compare acceptance throughout the reachable product, or minimize complete DFAs and compare them up to renaming. A finite set of test strings alone would not decide equivalence.") as vo:
+        with self.voiceover(
+            "Machines make some hard things easy. <bookmark mark='a'/> Join two patterns, or repeat one, and you "
+            "still have a regular language. <bookmark mark='b'/> What about everything that doesn't match? Take "
+            "the machine, make sure it has a move for every letter, and swap yes and no. <bookmark mark='c'/> "
+            "What about text that matches two patterns at once? Run both machines side by side, and say yes only "
+            "when both do. <bookmark mark='d'/> Try writing those as expressions, and you'll be at it all day. "
+            "<bookmark mark='e'/> You can even find out whether two patterns mean exactly the same: run them "
+            "together, and see if they ever disagree. Trying a few examples could never settle that.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(items[0]), run_time=0.6)
             vo.wait_until('a')

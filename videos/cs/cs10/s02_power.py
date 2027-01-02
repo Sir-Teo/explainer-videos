@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bar_chart, grid_table, load)
 
@@ -13,10 +14,26 @@ from videos.cs.cs10.common import (BG, CTRL, DATA, FUNC, HEAD, NO, PART, YES, ba
 class Power(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.formula()
         self.dennard()
         self.end()
         self.cores()
+
+    def way_in(self):
+        with self.voiceover(
+            "Ride a bicycle fast, and nearly all your effort goes into pushing air aside. To go twice as fast, "
+            "you need about eight times the power. <bookmark mark='a'/> One rider going flat out is soon "
+            "finished. <bookmark mark='b'/> Two riders, each at four fifths of that speed, each work about half "
+            "as hard. <bookmark mark='c'/> A chip has a power budget too, and nearly the same sum."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'$2\times$ speed', '#4CD98A', 90), B.arrow(), B.say_(r'$8\times$ power', '#FF7A7A', 90), buff=0.6), r"pushing the air aside"),
+                B.Panel(picture("p1 > battery"), r"flat out, soon finished"),
+                B.Panel(picture("p2"), r"two, a little slower"),
+                B.Panel(B.row(D.chip(2.4), B.pic('power_cut', 2.2), buff=0.9), r"a chip has a budget too"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The power wall", r"Why did the clock stop getting faster?", lit=(1974, 2005), extra=((1974, r"Dennard scaling"), (2005, r"the first dual cores")), part=PART, said="Chapter one. The power wall.")
@@ -116,18 +133,17 @@ class Power(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(ax, RIGHT, buff=0.8).shift(UP * 0.3)
         with self.voiceover(
             (
-            "Why did it end? Because the voltage stopped falling. <bookmark mark='a'/> A transistor switches fast "
-            "only if the supply voltage is well above its threshold voltage, the point where it turns on. So to "
-            "lower V, you must lower the threshold too. <bookmark mark='b'/> But below its threshold a transistor "
-            "is not quite off: the current through it falls only tenfold for every sixty to a hundred millivolts, "
-            "the familiar thermal subthreshold slope for conventional field-effect transistors at room "
-            "temperature. Lower the threshold, and leakage grows exponentially. <bookmark mark='c'/> By about "
-            "2005 supply voltages had settled near one volt, and further reductions became much harder; operating "
-            "voltages still vary by process and operating point. <bookmark mark='d'/> With the voltage fixed, the "
-            "formula turns against you: each generation packs twice the transistors into the same area, and if "
-            "the clock still rose, the power per area would grow. <bookmark mark='e'/> A hundred watts is a "
-            "useful historical desktop scale, not a universal limit: modern servers and accelerators can consume "
-            "much more. Cooling and energy budgets helped end rapid clock scaling."
+            
+            "Why did it end? Because the voltage stopped falling. <bookmark mark='a'/> A transistor turns on at a "
+            "certain voltage, called its threshold. To switch fast, the supply has to be well above it. So to "
+            "lower one, you must lower the other. <bookmark mark='b'/> But a transistor below its threshold isn't "
+            "quite off. At room temperature, every sixty to a hundred millivolts you go below it cuts the leak "
+            "only tenfold. So lower the threshold a little, and the leak grows enormously. <bookmark mark='c'/> "
+            "By about 2005, supplies had settled near one volt, and going lower got very hard. <bookmark "
+            "mark='d'/> Now the formula turns against you. Each generation packs twice the transistors into the "
+            "same space, and if the clock still rose, so would the heat. <bookmark mark='e'/> A desktop could get "
+            "rid of about a hundred watts. Big servers burn far more today, but the easy ride for clocks was "
+            "over."
         )
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl))
@@ -176,4 +192,3 @@ class Power(WatchScene):
             self.play(FadeIn(punch))
         self.wait(0.3)
         self.clear_scene()
-

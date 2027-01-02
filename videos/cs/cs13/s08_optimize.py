@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import (CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, cfg_edge, code, ir_block, load,
                                    mono, region)
@@ -21,9 +23,25 @@ def measured(rows, a, b, key="array"):
 class Optimize(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lattice()
         self.sccp()
         self.gvn()
+
+    def way_in(self):
+        with self.voiceover(
+            "Here's a sheet of sums, and you'd like to be outside. <bookmark mark='a'/> The first one is "
+            "thirty-seven times twenty-four. You work it out. The fifth is the same again, so you copy the "
+            "answer. <bookmark mark='b'/> The eighth is long and horrible, and at the end it says: times zero. "
+            "<bookmark mark='c'/> Could a machine be lazy like that, and never get one wrong?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("exam > sun"), r"sums, or sunshine?"),
+                B.Panel(B.row(B.say_(r'$37 \times 24$', '#FFD166', 110), B.say_(r'='), B.say_(r'$37 \times 24$', '#4CD98A', 110), buff=0.5), r"the same sum: copy it"),
+                B.Panel(B.row(B.say_(r'$(\ldots)$', '#FF7A7A', 130), B.say_(r'$\times\; 0$', '#FFD166', 130), buff=0.5), r"long, and not worth doing"),
+                B.Panel(picture("robot_head > seal"), r"lazy, and always right"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Optimizations on SSA", r"Which work can be proved unnecessary?", lit=(1991,), extra=((1991, r"Wegman--Zadeck: \ SCCP"),), part=PART, said="Chapter seven. Optimizations on SSA.")
@@ -43,7 +61,14 @@ class Optimize(WatchScene):
             label(r"$\phi(3, 3) = 3$, \ \ $\phi(3, 4) = \bot$, \ \ $\phi(3, \top) = 3$: \ the meet", font_size=21,
                   color=GREY_A),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.6)
-        with self.voiceover("Constant propagation uses another finite-height lattice. <bookmark mark='a'/> This diagram chooses the dual ordering to the earlier growing liveness sets. Top means that no executable evidence has arrived yet. A particular constant is in the middle; bottom means conflicting values or a value that varies. <bookmark mark='b'/> The analysis moves downward: an SSA name changes at most from unseen to a constant to varying. That bounds value changes, while a worklist also tracks executable edges. Reversing the order would describe the same information process as an ascent from bottom. <bookmark mark='c'/> Merge three with three and obtain three. Merge three with four and obtain varying. Merge three with an input whose edge is not yet known executable, and provisionally retain three. If more executable evidence arrives, the value must be revised. This optimism belongs to the analysis, not permission to assume a runtime value without proof.") as vo:
+        with self.voiceover(
+            "Is this value always the same number? If so, we can work it out now. <bookmark mark='a'/> For each "
+            "name there are three things we can think. At the top: I've seen nothing yet. In the middle: it's "
+            "always this number. At the bottom: it varies. <bookmark mark='b'/> And we only ever move down. From "
+            "nothing, to a number, to varying, so each name changes at most twice. <bookmark mark='c'/> What "
+            "about a phi? Three and three is three. Three and four: it varies. Three, and something from a path "
+            "we don't yet think can run: call it three for now. That's hopeful, and we must take it back if the "
+            "path turns out to be possible.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(top), run_time=0.6)
             vo.wait_until('a')
@@ -140,16 +165,14 @@ class Optimize(WatchScene):
                                                                                                     buff=0.35)
         with self.voiceover(
             (
-            "Value numbering reuses an already available computation. This example forms i times four repeatedly. "
-            "<bookmark mark='a'/> A key records a supported operation and its operand values. For selected "
-            "commutative operations, canonical operand order exposes another equality. <bookmark mark='b'/> When "
-            "the key matches an available earlier instruction, replace the later uses with that earlier result. "
-            "<bookmark mark='c'/> Our global pass scopes the table while walking the dominator tree, so the "
-            "reused definition is available on every path to its new use. SSA keeps operand identities stable, "
-            "but does not make memory immutable. This pass does not merge loads; calls, traps and memory effects "
-            "require their own legality arguments. <bookmark mark='d'/> On this recorded array Job, eliminating "
-            "repeated table-address arithmetic reduces the instruction count by the amount shown. The percentage "
-            "measures this workload and pass ordering, rather than all programs or elapsed time."
+            
+            "Here's the trick of the repeated sum. This code works out i times four again and again. <bookmark "
+            "mark='a'/> Give each calculation a label: what is done, and to which values. A times B and B times A "
+            "get the same label. <bookmark mark='b'/> If the label has been seen before, don't work it out. Use "
+            "the earlier answer. <bookmark mark='c'/> But the earlier answer must really be there. So we walk "
+            "down the dominator tree, where anything above us has surely been done already. Our compiler doesn't "
+            "do this with things read from memory, because memory may have changed in between. <bookmark "
+            "mark='d'/> On the array version of the Job, this alone brings the count down by the amount you see."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(src))
@@ -164,5 +187,3 @@ class Optimize(WatchScene):
             self.play(FadeOut(how), FadeIn(meas))
         self.wait(0.3)
         self.clear_scene()
-
-

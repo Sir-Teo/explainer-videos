@@ -45,15 +45,11 @@ class Outro(WatchScene):
         led = ledger_table(load("job")["ledger"], font_size=18, row_h=0.4, label_width=1.8, bar_width=3.0)
         head = label(rf"Part {PART}: \ The Memory Hierarchy", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "We built cache lookup and replacement models, examined signed miss-accounting comparisons, and measured "
-            "this host's dependent-access times and sequential throughput. Loop ordering and tiling changed data "
-            "reuse, while recursive layouts illustrated cache-oblivious ideas under explicit assumptions. The "
-            "red-blue pebble example now checks its fast-memory occupancy, and the classical multiplication "
-            "comparison counts fills and dirty write-backs. The Job's ledger combines a relocated abstract event "
-            "model with short core benchmarks. Its small projected overhead belongs to those "
-            "assumptions; the billions of table-line visits are not billions of physical DRAM misses. These "
-            "distinctions let us connect a visualization to a calculation without claiming more than either "
-            "establishes."
+            "That's the memory hierarchy. We built a cache and watched it choose what to throw out. We sorted the "
+            "misses into kinds, and timed the staircase on a real machine. Changing the order of a loop, or "
+            "cutting the work into tiles, moved far less data for the same answer. The pebble game showed how "
+            "little movement is possible at all. And our word counter loses very little to memory in our model, "
+            "because it reads in order. What it loses is time spent reading a table far too often."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -63,7 +59,7 @@ class Outro(WatchScene):
                 (mm, r"programming for caches", YES),
                 (bound, r"the red-blue pebble game", HEAD),
                 (led, r"the Job: \ ledger row 3", COST),
-            ], cols=3, vo=vo, marks=["We built", "replacement models", "measured this", "Loop ordering", "The red-blue", "The Job's"])
+            ], cols=3, vo=vo, marks=["We built", "We sorted the", "timed the staircase", "Changing the order", "The pebble game", "our word counter"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(
@@ -83,14 +79,11 @@ class Outro(WatchScene):
             (r"memory traffic on accelerators", [60]),
         ], font_size=25)
         with self.voiceover(
-            "These ideas return in several layers of the course. Coherence in Part 10 controls how cached copies "
-            "interact across cores; it is separate from the memory-ordering model. Part 32 develops virtual "
-            "addressing and translation caches. B-trees, external sorting and column-oriented layouts reappear with "
-            "their own storage and update assumptions. Later Job algorithms reduce the amount of searching rather "
-            "than only its per-access cost. Distributed caching adds network latency, consistency and eviction "
-            "choices across machines. Accelerator design adds arithmetic intensity, local storage and transfer "
-            "scheduling. At every layer, specify the event being counted, the resource limit and the observations "
-            "needed to test the model."
+            "You'll meet these ideas again. Next, several cores each keep their own copies, and the copies have "
+            "to agree. Later come the page tables behind address translation, and databases built around blocks "
+            "on a disk. Better algorithms will cut the searching itself, and not only the cost of each look. Then "
+            "whole caches are spread across the internet, and across the chips that train neural networks. The "
+            "question is always the same: what has to move, and how far?"
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -107,14 +100,11 @@ class Outro(WatchScene):
                                r"continent"),
         ])
         with self.voiceover(
-            "Practical optimization starts with a representative workload and a controlled measurement. Compare "
-            "useful layout variants, inspect compiler and library settings, and check correctness before attributing "
-            "a speedup. Distinguish dependent latency from throughput and logical bytes processed from actual memory "
-            "traffic. Roofline reasoning needs the relevant memory boundary and arithmetic intensity. Huge-page "
-            "advice, NUMA placement and prefetch hints require verification under the operating system and hardware "
-            "in use. Cache simulators can isolate mechanisms under chosen rules; hardware counters and repeated "
-            "benchmarks help test whether those mechanisms explain a real application. Record uncertainty and setup "
-            "so someone else can reproduce the result."
+            "People use this every day. Game engines store the same field of many objects side by side. Databases "
+            "size their trees to fit a page. Maths libraries tile their loops. If you want to speed up a program "
+            "of your own, start by timing it on the kind of work it really does. Change one thing, check the "
+            "answer is still right, and time it again. And write down the machine and the settings, so that "
+            "somebody else can try it."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -137,14 +127,11 @@ class Outro(WatchScene):
             r"transient slot. Bound or compute MIN under the same rules, then evaluate a past-only policy on heldout scans.",
         ], font_size=22)
         with self.voiceover(
-            "The exercises distinguish address arithmetic, serial access expectations, replacement policies and "
-            "movement bounds. State the cache's initial state and insertion rules before comparing a cyclic scan "
-            "with MIN. Keep read-only counts separate from total read-plus-write transfers, and include "
-            "output-buffer space in external-memory examples. The build problem asks you to implement and evaluate "
-            "insertion variants with explicit seeds and event definitions. For the research problem, use a feasible "
-            "same-capacity comparator, separate training from heldout evaluation, and never encode future trace "
-            "outcomes in an online predictor. A proof for a structured trace and an empirical result on a sampled "
-            "workload are different deliverables."
+            "Now some problems for you. Cut an address into its three fields. Work out an average access time. "
+            "Follow a cache through a loop that is one line too long for it, and see who does best. Count what a "
+            "tiled multiplication really moves, the writes as well as the reads. Then build a smarter way to "
+            "insert lines, and test it on our scans. The starred one is research: how close can a rule that sees "
+            "only the past come to one that sees the future? Keep the two apart, or you'll fool yourself."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -158,11 +145,10 @@ class Outro(WatchScene):
         lines = VGroup(*[Line(c.get_bottom(), shared.get_top(), color=GREY_C) for c in cores])
         q = label("power and scaling constraints: \\ parallelism brings new trade-offs", font_size=30, color=HEAD).to_edge(DOWN, buff=0.8)
         with self.voiceover(
-            "Next, parallel machines. Power and scaling constraints slowed the earlier pace of clock-frequency "
-            "growth, while multicore designs and vector units became increasingly important. Part 10 studies SIMD, "
-            "shared-memory execution, coherence and GPU organization, and evaluates parallel versions of the Job "
-            "under stated workloads and resource limits. The memory models from this part give us a starting point "
-            "for measuring those tradeoffs."
+            "Next, parallel machines. Clock speeds stopped racing ahead, so chips got more cores and wider units "
+            "instead. We'll see how several cores agree on what's in memory, how one instruction can work on many "
+            "numbers, and how a graphics chip is put together. And we'll see how much faster the Job can go when "
+            "it's shared out."
         ):
             self.play(FadeIn(nxt), LaggedStart(*[FadeIn(c) for c in cores], lag_ratio=0.2), FadeIn(shared),
                       Create(lines))

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs13.common import CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, mono, region
 
@@ -7,8 +9,25 @@ from videos.cs.cs13.common import CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, 
 class Semantic(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.scopes()
         self.types()
+
+    def way_in(self):
+        with self.voiceover(
+            "At home, somebody shouts: give it to Sam. You know at once who they mean. <bookmark mark='a'/> In "
+            "school there's another Sam, and there the same words mean somebody else. <bookmark mark='b'/> Now "
+            "try this one: add three apples to Tuesday. The grammar is fine. The sentence is nonsense. <bookmark "
+            "mark='c'/> So before you can obey, you have two things to settle. Who is meant, and does it make "
+            "sense?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house > person"), r"at home: one Sam"),
+                B.Panel(picture("schoolhouse > person"), r"at school: another"),
+                B.Panel(B.row(B.pic('calendar', 2.4), B.say_(r'$+\;3$', '#FFD166', 130), B.say_(r'apples ?', '#FF7A7A', 90), buff=0.6), r"good grammar, no sense"),
+                B.Panel(B.row(B.say_(r'who?', '#5AC8FA', 120), B.say_(r'sense?', '#4CD98A', 120), buff=1.4), r"two things to settle"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Names, scopes and types", r"What does each name mean, and how big is each thing?", lit=(1960,), part=PART, said="Chapter two. Names, scopes and types.")
@@ -102,7 +121,16 @@ class Semantic(WatchScene):
             rows, UP, buff=0.12).align_to(rows, LEFT)
         nxt = label(r"what types can promise, \ and inferring them unwritten: \ Part 14", font_size=20,
                     color=HEAD).to_edge(DOWN, buff=0.35)
-        with self.voiceover("The checker assigns types according to the language's rules. <bookmark mark='a'/> Above each line are premises; below it is the conclusion. Two integer operands produce an integer sum. Indexing a pointer to T by an integer produces an element of type T. Selecting a declared struct field uses that field's type. <bookmark mark='b'/> Gamma records the typing environment, including the current names and their types. Our checker applies these rules while traversing the syntax tree. <bookmark mark='c'/> These four rejected fragments initialize an integer with null, use an undeclared name, select a nonexistent field, or pass the wrong argument count. The messages are our checker's actual output. Without the required checks, an implementation might reject them elsewhere, crash or compute a wrong result; a runtime crash is not guaranteed. <bookmark mark='d'/> Part 14 studies the guarantees of particular type systems and how some types can be inferred.") as vo:
+        with self.voiceover(
+            "Next, the types. <bookmark mark='a'/> Each rule here has a line in it. If what's above the line is "
+            "true, so is what's below. Add two integers and you get an integer. Take entry i of an array of T's "
+            "and you get a T. Ask a struct for a field and you get that field's type. <bookmark mark='b'/> The "
+            "Greek letter gamma stands for what we know so far: which names exist, and their types. The checker "
+            "walks the tree and applies these rules. <bookmark mark='c'/> Here are four broken programs: an "
+            "integer set to null, a name nobody declared, a field that isn't there, and a call with the wrong "
+            "number of arguments. These are our checker's real messages. Without the check, such a program might "
+            "crash, or it might quietly give a wrong answer. <bookmark mark='d'/> How much types can promise, and "
+            "how a compiler can work them out for you, is the next film.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(LaggedStart(*[FadeIn(r) for r in rules], lag_ratio=0.5), run_time=0.6)
             vo.wait_until('a')
@@ -115,5 +143,3 @@ class Semantic(WatchScene):
             self.play(FadeIn(nxt))
         self.wait(0.3)
         self.clear_scene()
-
-

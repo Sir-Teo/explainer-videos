@@ -25,13 +25,14 @@ class Outro(WatchScene):
         head = label(rf"Part {PART}: \ Counting Steps", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
             (
-            "We built a toolkit for counting the resource that matters. Invariants establish sorted output. "
-            "Recursion trees turn repeated work into a sum, with base costs retained. Comparison trees bound "
-            "sorting distinct keys; random pivots produce an analyzable distribution. Reading digits changes the "
-            "model, selection avoids sorting all ranks, generating functions expose coefficients, and amortized "
-            "analysis bounds whole sequences. The revised Job replaces repeated scans with a stable sort. Its "
-            "ledger improvement is a checked projection, with corpus counts, fitted instructions and sampled IPC "
-            "kept separate."
+            
+            
+            
+            "So this is how you count. Say what a step is. Watch how it grows. Count what's out of order. Cut a "
+            "problem in pieces, and add up the levels. We proved that no sort by comparing can beat n log n, and "
+            "then got round it by not comparing. We trusted luck, and measured how far it can be trusted. We "
+            "found the middle of a crowd without lining it up. And the Job, which nine films of better machines "
+            "had sped up, got faster again on the same machine, because of a better idea."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
@@ -42,7 +43,7 @@ class Outro(WatchScene):
                 (pix.tree(("?", ("?", "1", "2"), ("?", "3", "4")), lit=(0, 1, 3)), r"the lower bound", HEAD),
                 (pix.cells(("2", "1", "3", "9", "7", "8"), lit=(2,)), r"quicksort's $2n \ln n$", CTRL),
                 (pix.tape(("", "", "?", "", ""), head=2), r"linear selection", FUNC),
-            ], cols=3, vo=vo, marks=["We built", "Invariants establish", "Recursion trees", "Comparison trees", "random pivots", "selection avoids"])
+            ], cols=3, vo=vo, marks=["Watch how", "out of order", "Cut a problem", "We proved", "We trusted", "We found"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(
@@ -64,11 +65,10 @@ class Outro(WatchScene):
             (r"MapReduce's shuffle: \ a distributed sort", [39]),
         ], font_size=24)
         with self.voiceover(
-            "Where this comes back. Part 17 replaces the sort with a hash table, for ledger row eight. Part 18's "
-            "graph algorithms run on heaps. Part 19 generalizes divide and conquer, and adds dynamic programming. "
-            "Part 20 builds the probability tools that chapter nine only previewed. Part 21 sorts all the suffixes "
-            "of a text to search it. Part 26 asks which lower bounds can be proved at all. Part 35's database "
-            "sorts and joins tables larger than memory, and Part 39's MapReduce is, at heart, a distributed sort."
+            "This comes back. In the next film we get rid of the sort as well. Heaps will find the shortest way "
+            "across a map. Cutting problems into pieces gets a film of its own, and so does luck. And when a "
+            "table is too big for one computer's memory, or for one computer, it's sorting again that saves the "
+            "day."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -85,11 +85,11 @@ class Outro(WatchScene):
         ])
         with self.voiceover(
             (
-            "In practice, know your library sort's stability, key interface and worst-case contract. When "
-            "reviewing nested loops, sum their actual iteration counts: nested syntax alone does not imply "
-            "quadratic work. Two-pointer scans or shrinking bounds can change the total. Database sorting may use "
-            "in-memory or external algorithms depending on the plan and data size. Measure representative inputs, "
-            "check the output, record the protocol, and distinguish an asymptotic bound from a finite timing."
+            
+            "In practice, don't write your own sort. Use the one in your library, and know two things about it: "
+            "what it does with equal items, and how bad it can get. When you see one loop inside another, don't "
+            "say n squared at once. Count how often the inner one really runs. And when you time something, use "
+            "data like your own, and check that the answer is right. A fast wrong answer is worth nothing."
         )
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
@@ -113,11 +113,11 @@ class Outro(WatchScene):
         ], font_size=22)
         with self.voiceover(
             (
-            "The notes contain four worked analysis problems, a radix-sort build plan, and a research starting "
-            "point. The counting exercises state their distinct-key and random-pivot assumptions. The build "
-            "problem requires an implemented program, correct output and measured instruction counts. The starred "
-            "direction first fixes word width, instructions and randomness, then checks what the cited results "
-            "already establish before proposing an extension. It is not presented as a solved exercise."
+            
+            "Here are six problems. Pause on any of them. Four are about counting, with a hint for each. In the "
+            "fifth you build a radix sort for our own machine, make sure it's right, and count its instructions. "
+            "And the starred one goes to the edge of what's known about sorting whole numbers. Nobody can give "
+            "you the answer to that one."
         )
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
@@ -126,7 +126,11 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            "Next time: dictionaries. Insert a word, look it up, add one. <bookmark mark='a'/> Hashing gives expected constant probes under its hash and load assumptions; reading and hashing a string still costs its letters. <bookmark mark='b'/> Balanced search trees bound the number of comparisons logarithmically. <bookmark mark='c'/> With union by rank and path compression, union-find has an inverse-Ackermann amortized bound over operation sequences. <bookmark mark='d'/> Part 17, Data Structures, develops those guarantees and their conditions."
+            "Next time: dictionaries. Insert a word, look it up, add one. <bookmark mark='a'/> With hashing you "
+            "go almost straight to the right place, as long as the table isn't too full and the words spread out "
+            "well. You still have to read the word. <bookmark mark='b'/> With a balanced tree, you find it in "
+            "about log n questions. <bookmark mark='c'/> And there's a structure for joining groups whose cost "
+            "per step is almost constant, for ever. <bookmark mark='d'/> That's Part 17, Data Structures."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(D.book(1.9, HEAD), pix.over(*[label(t, font_size=60, color=HEAD) for t in (r"insert", r"look up", r"add one")], buff=0.3, align=LEFT), buff=1.0), r"next time: dictionaries", HEAD),

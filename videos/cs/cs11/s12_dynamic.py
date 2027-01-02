@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bar_chart, code, load, region)
 
@@ -7,9 +10,25 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Dynamic(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.compare()
         self.plt()
         self.interpose()
+
+    def way_in(self):
+        with self.voiceover(
+            "Every flat in a building could own a drill. <bookmark mark='a'/> Or there could be one good drill in "
+            "the cellar, for everybody. Mend it once, and it's mended for all. <bookmark mark='b'/> The price is "
+            "that you have to go and find it each time. <bookmark mark='c'/> And if somebody swaps it for another "
+            "one, everybody gets the other one, and may not notice."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.office_tower(2.8), B.many(lambda k: D.wrench(1.0), 6, 3), buff=0.9), r"a tool in every flat"),
+                B.Panel(B.row(D.wrench(2.6), B.arrow(), D.office_tower(2.8), buff=0.8), r"or one for everybody"),
+                B.Panel(picture("door > magnifier"), r"you have to go and find it"),
+                B.Panel(picture("mask"), r"and somebody could swap it"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Dynamic linking", r"Why isn't every program a copy of the C library?", lit=(1987,), extra=((1987, r"SunOS 4: \ shared libraries"),), part=PART, said="Chapter eleven. Dynamic linking.")
@@ -68,14 +87,14 @@ class Dynamic(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Position-independent code can run at different load addresses. <bookmark mark='a'/> On this x86-64 "
-            "example, many local references use instruction-pointer-relative addressing. References requiring "
-            "dynamic resolution can use the global offset table, filled or relocated by the loader. Not every "
-            "address lives in that table. <bookmark mark='b'/> A traditional external function call can pass "
-            "through a procedure linkage table stub and a GOT slot. <bookmark mark='c'/> With lazy binding "
-            "enabled, the first call invokes the dynamic resolver, which looks up the symbol and updates the "
-            "slot. <bookmark mark='d'/> Later calls use the resolved destination. Eager binding resolves such "
-            "slots at startup, and options such as no-PLT generate other call sequences."
+            
+            "A shared library can land at a different address in every program. So how do you call it? <bookmark "
+            "mark='a'/> You keep a small table of addresses, called the GOT. The code always knows where the "
+            "table is, and the table knows where everything else is. <bookmark mark='b'/> A call to puts goes to "
+            "a tiny stub, and the stub jumps to wherever the table says. <bookmark mark='c'/> The first time, the "
+            "table doesn't know yet. So it sends you to the dynamic linker, which looks the name up and writes "
+            "down the answer. <bookmark mark='d'/> After that, every call goes straight through. Many systems now "
+            "look up all the names at the start instead. It's a little slower to begin, and safer."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(pts[0]))

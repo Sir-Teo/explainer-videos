@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from explainer import storyboard as B
 from explainer.cs import pics as pix
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -29,9 +31,25 @@ def heap_tree(vals, dy=0.85, dx0=3.2, font_size=18, color=DATA):
 class Heap(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.shape()
         self.heapify()
         self.sort()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a hospital waiting room, the most urgent goes first. <bookmark mark='a'/> New people keep "
+            "arriving, and some can't wait. <bookmark mark='b'/> The staff don't need a perfect list, from the "
+            "worst case to the mildest. They only need to know who's next. <bookmark mark='c'/> Can you keep that "
+            "one answer ready, for less than the price of a full list?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hospital"), r"the most urgent goes first"),
+                B.Panel(picture("ambulance"), r"and more keep coming"),
+                B.Panel(B.row(B.people(5, cols=5, lit=(2,)), B.arrow(), D.stethoscope(2.0), buff=0.6), r"only one question: who's next?"),
+                B.Panel(picture("scales > ?"), r"cheaper than a full list?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Heapsort", r"Can a tree live in an array?", lit=(1964,), extra=((1964, r"Williams: \ heapsort; \ Floyd: \ heapify"),), part=PART, said="Chapter seven. Heapsort.")
@@ -59,12 +77,13 @@ class Heap(WatchScene):
             pts.scale_to_fit_width(5.8)
         with self.voiceover(
             (
-            "A binary heap is a complete binary tree represented by an array. <bookmark mark='a'/> With "
-            "zero-based indexing, position i has children two i plus one and two i plus two when those positions "
-            "exist. <bookmark mark='b'/> In this max heap, every parent is at least as large as each child. Check "
-            "every edge in the displayed example, including the lowest row. <bookmark mark='c'/> The maximum is "
-            "at the root. For a nonempty heap the height is floor of log base two n; the complete shape supplies "
-            "that bound."
+            
+            "A heap is a family tree with one rule: no child may be bigger than its parent. <bookmark mark='a'/> "
+            "You don't need any pointers. Put it in an array, row by row. The children of place i are at two i "
+            "plus one, and two i plus two. <bookmark mark='b'/> Check the rule along every line of this tree. "
+            "Brothers and sisters can be in any order. That's what makes it cheap. <bookmark mark='c'/> So the "
+            "biggest is always at the top, ready to be called. And since each row holds twice as many as the one "
+            "above, a million items need only twenty rows."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(t), FadeIn(arr), FadeIn(idx))
@@ -120,14 +139,14 @@ class Heap(WatchScene):
         r = d["rows"][-1]
         with self.voiceover(
             (
-            "Once the heap is built, repeat extraction. <bookmark mark='a'/> Swap the maximum at the root to the "
-            "end, shrink the active heap, then sift the new root down. <bookmark mark='b'/> There are n minus one "
-            "rounds, each using at most a logarithmic number of comparisons, so the worst-case count is O of n "
-            "log n. <bookmark mark='c'/> The table gives our implementation's finite random-input count, "
-            "including heap construction; its observed constant is not universal. <bookmark mark='d'/> Iterative "
-            "heapsort needs constant auxiliary storage and is not stable. Its irregular parent-child accesses can "
-            "hurt locality. <bookmark mark='e'/> Introsort uses heapsort as a worst-case fallback when "
-            "quicksort's recursion becomes too deep."
+            
+            "Now it's easy to sort. <bookmark mark='a'/> The biggest is at the top. Swap it to the end, where it "
+            "belongs. What's now on top is probably wrong, so let it sink to its place. <bookmark mark='b'/> Do "
+            "that n times. Each sinking takes at most about two log n comparisons, so it's n log n at worst. "
+            "<bookmark mark='c'/> The table shows what we measured on shuffled input. <bookmark mark='d'/> It "
+            "needs no extra room. But it jumps about in memory, and caches don't like that. And equal items may "
+            "change places. <bookmark mark='e'/> So many libraries keep it in reserve: they begin with quicksort, "
+            "and turn to this one if things go badly."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [

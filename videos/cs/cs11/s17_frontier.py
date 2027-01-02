@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, code, load, region)
 
@@ -11,9 +12,25 @@ from videos.cs.cs11.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.capabilities()
         self.semantics()
         self.allocation()
+
+    def way_in(self):
+        with self.voiceover(
+            "An old metal key is just a shape. Anybody can copy it, or file it to fit the door next door. "
+            "<bookmark mark='a'/> A concert ticket is different. It says which seat and which night, and it has a "
+            "stamp you can't make at home. <bookmark mark='b'/> Change twelve to thirteen, and the stamp is no "
+            "good. <bookmark mark='c'/> What if every address in a program were a ticket, and not a key?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("key > key"), r"a key can be copied"),
+                B.Panel(picture("ticket + seal"), r"one seat, one night, one stamp"),
+                B.Panel(B.row(B.crossed(B.say_(r'12', '#FFD166', 140)), B.arrow(), B.say_(r'13', '#FF7A7A', 140), buff=0.8), r"change it, and it's void"),
+                B.Panel(B.row(pix.mono('p', '#FFD166', 130), B.say_(r'='), D.ticket(2.6), buff=0.7), r"an address like a ticket"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(16, r"Frontier: \ bounds, \ semantics, \ capabilities", r"Can memory safety be built into the machine?", lit=(2015, 2022), extra=((2015, r"CHERI"), (2022, r"Arm Morello")), part=PART, said="Chapter sixteen. The frontier.")
@@ -43,7 +60,15 @@ class Frontier(WatchScene):
                      label(r"the 65th byte, \ before the return address is touched; \ \texttt{Ada} is greeted as "
                            r"before", font_size=19, color=YES)).arrange(DOWN, aligned_edge=LEFT, buff=0.12).to_edge(
             DOWN, buff=0.35)
-        with self.voiceover("Ordinary address arithmetic does not automatically enforce object bounds. <bookmark mark='a'/> CHERI associates capabilities with address, bounds, permissions and a protected validity tag. This diagram is conceptual; encodings vary. Morello uses 128-bit capabilities plus a tag, with compressed bounds rather than these literal separate fields. <bookmark mark='b'/> Capability-based accesses check authority. Derivation cannot increase authority beyond what is held, although the cursor can move within the rules; bounds need not become strictly smaller on every operation. Hybrid systems can also retain ordinary pointers. Arm's Morello prototype arrived in 2022. <bookmark mark='c'/> Pebble's miniature model attaches exact sixty-four-byte bounds to greet's buffer pointer. <bookmark mark='d'/> It traps this attack at the sixty-fifth byte and still greets Ada. Spatial bounds alone do not generally solve use-after-free: temporal safety needs additional mechanisms.") as vo:
+        with self.voiceover(
+            "This is how it works in a design called CHERI. <bookmark mark='a'/> A pointer carries more than an "
+            "address. It also carries where its piece of memory starts, how long it is, what you may do there, "
+            "and a tag that only the hardware can set. <bookmark mark='b'/> Every use is checked. You can make a "
+            "narrower pointer out of a wider one, but never a wider out of a narrower. Arm built a real test chip "
+            "around this in 2022, called Morello. <bookmark mark='c'/> We gave Pebble a tiny version. The pointer "
+            "to the name buffer now says: sixty-four bytes, and no further. <bookmark mark='d'/> The attack is "
+            "stopped at byte sixty-five, and Ada still gets her greeting. It doesn't solve everything. A pointer "
+            "to something already freed can have perfectly good bounds.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(ptr), FadeIn(pl), run_time=0.6)
             vo.wait_until('a')
@@ -59,15 +84,15 @@ class Frontier(WatchScene):
     def semantics(self):
         with self.voiceover(
             (
-            "Compiler correctness requires an explicit source semantics and a stated proof boundary. <bookmark "
-            "mark='a'/> The theorem connects behaviors in source and target languages, including how undefined "
-            "source behavior limits the guarantee. <bookmark mark='b'/> CompCert proves semantic preservation for "
-            "its verified compilation passes and supported C subset. <bookmark mark='c'/> Cerberus explores executable models of C, including the difficult "
-            "interactions of pointers, objects and real implementation practice. <bookmark mark='d'/> Pointer "
-            "provenance asks which storage instance a pointer may access, even when numeric addresses coincide. "
-            " <bookmark mark='e'/> Research compares formal guarantees, "
-            "compatibility with existing code and optimizer behavior. We should name the particular semantics and "
-            "version before claiming that all three agree."
+            
+            "What does a C program mean, exactly? It sounds like a silly question, until you try to prove a "
+            "compiler right. <bookmark mark='a'/> To say that the machine code does what the source said, you "
+            "need to know precisely what each of them says. <bookmark mark='b'/> CompCert is a compiler with such "
+            "a proof, for most of its steps and a large part of C. <bookmark mark='c'/> A project called Cerberus "
+            "writes down what C means, the way people really use it, in a form you can run. <bookmark mark='d'/> "
+            "One puzzle it deals with: two pointers hold the same address, but came from different objects. May "
+            "both be used? <bookmark mark='e'/> The standard, the compilers and the code already out there don't "
+            "fully agree, and people are still working on it."
         )
         ) as vo:
             B.storyboard(self, vo, "abcde", [
@@ -83,17 +108,15 @@ class Frontier(WatchScene):
     def allocation(self):
         with self.voiceover(
             (
-            "Allocator research depends strongly on the model and workload. <bookmark mark='a'/> Robson's lower "
-            "bounds and policy-specific upper and lower bounds require their own hypotheses; our eight-phase "
-            "trace establishes only the displayed measurements for our implementations. <bookmark mark='b'/> "
-            "Johnstone and Wilson's 1998 study found low fragmentation for selected policies and measured "
-            "programs. Our Perl replay is one additional workload, and its peak ratio includes headers and "
-            "alignment. Neither establishes that all programs stay near the average. <bookmark mark='c'/> "
-            "Lifetime correlations, size distributions, locality and concurrency help explain behavior; finding "
-            "useful predictive models remains a research question, rather than a claim that no model exists. "
-            "<bookmark mark='d'/> Temporal safety is another challenge. Quarantines delay reuse, type segregation "
-            "limits some reuse patterns, and checked smart-pointer schemes protect selected references. Each has "
-            "coverage and overhead limits; a spatial capability by itself does not revoke every stale reference."
+            
+            "And the heap still has open questions. <bookmark mark='a'/> The worst case is understood, for blocks "
+            "that never move. Real programs are another matter, and our measurements are only ours. <bookmark "
+            "mark='b'/> In 1998 Johnstone and Wilson studied real programs, and found that good allocators wasted "
+            "very little. Our Perl run agrees, but that's one program more. <bookmark mark='c'/> Why are real "
+            "programs so kind? It has to do with how long things live and how big they are, and nobody has a "
+            "model that predicts it well. <bookmark mark='d'/> And how do you make a stale pointer harmless? You "
+            "can wait before reusing memory, or reuse it only for the same kind of thing. Each way costs "
+            "something, and none catches every case."
         )
         ) as vo:
             B.storyboard(self, vo, "abcd", [

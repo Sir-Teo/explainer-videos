@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs9.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, fmt, grid_table,
                                   load, mono, plot_range)
@@ -13,10 +15,25 @@ IKJ = ["for i: for k: for j:", "    C[i][j] += A[i][k] * B[k][j]   # every array
 class Programming(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.order()
         self.measured()
         self.tiles()
         self.layout()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people go shopping with the same list. One walks along the shelves, picking things up. <bookmark "
+            "mark='a'/> The other follows the list: milk, soap, cheese, soap powder, butter. Back and forth "
+            "across the shop. <bookmark mark='b'/> They come home with the same bags. Only one of them is worn "
+            "out. A program can be either shopper, and its author decides which."
+        ) as vo:
+            B.storyboard(self, vo, "ab", [
+                B.Panel(picture("cart > shelf"), r"along the shelves, once"),
+                B.Panel(picture("random_walk"), r"down the list, across the shop"),
+                B.Panel(picture("sack = sack"), r"same bags, different walk"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Programming for caches", "How does address order change data reuse?", part=PART, said="Chapter eight. Programming for caches.")
@@ -105,14 +122,12 @@ class Programming(WatchScene):
             label("timing alone does not isolate cache, vector or thread effects", font_size=20, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).to_edge(RIGHT, buff=0.4).shift(UP * 1.6)
         with self.voiceover(
-            "These are host-dependent timings of the shown C kernels, compiled with optimization and native "
-            "instruction selection. The work estimate uses two n-cubed floating-point operations. <bookmark "
-            "mark='a'/> The i-j-k kernel is measured only through size one thousand twenty-four; there is no "
-            "measured point at two thousand forty-eight for that curve. <bookmark mark='b'/> The interchanged loop "
-            "and <bookmark mark='c'/> the fixed-tile kernel have their own curves. Their rankings and slopes are "
-            "observations from these runs, not universal size trends. Each C variant is timed once, and zero "
-            "initialization is included in some variants. <bookmark mark='d'/> NumPy's BLAS result uses a separate "
-            "library implementation and timing path."
+            "Does it matter in real life? Here are the same loops in C, timed on this machine. <bookmark "
+            "mark='a'/> The first is the textbook order. We stopped it at one thousand and twenty-four, so it has "
+            "no point at the largest size. <bookmark mark='b'/> The second only swaps two loops. <bookmark "
+            "mark='c'/> The third works in tiles. All three do the same arithmetic. Each was timed once, so read "
+            "the big gaps and not the small wiggles. <bookmark mark='d'/> And the last is NumPy, which hands the "
+            "job to a library that experts have tuned for years."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt))
             for mk, k in zip("abc", range(3)):
@@ -149,15 +164,12 @@ class Programming(WatchScene):
         expl = label(r"$C_{IJ} \mathrel{+}= A_{IK} B_{KJ}$: \ three $T \times T$ blocks, \ $3T^2 \le$ the cache",
                      font_size=28, color=HEAD).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "Tiling tries to reuse a small set of matrix values before moving on. Three square tiles give a useful "
-            "first capacity estimate, with T squared values per tile. <bookmark mark='a'/> A C tile accumulates "
-            "products from matching A and B tiles. The actual loop nesting determines which tile stays resident "
-            "across the reduction loop; not every tile is necessarily retained or reused T times in the same way. "
-            "<bookmark mark='b'/> Three T-squared values fitting is a sufficient storage sketch for a simple blocked "
-            "scheme, not a complete performance condition. Associativity, line layout, registers, vector "
-            "instructions, write traffic and other data also consume resources. Under the classical multiplication "
-            "model, suitable blocking reduces the leading movement scale to n cubed over T, with constants depending "
-            "on the schedule."
+            "Here's the clever version. Don't multiply whole rows. Cut the matrices into small square tiles, and "
+            "finish with one set of tiles before you fetch the next. <bookmark mark='a'/> A tile of C collects "
+            "its sums from matching tiles of A and B. While those three sit in the cache, their numbers get used "
+            "again and again. <bookmark mark='b'/> So choose a tile size T small enough for three tiles to fit: "
+            "three T squared numbers. Then the data you must move falls to about n cubed over T. Real caches have "
+            "quirks, so in practice people try a few sizes and keep the best."
         ) as vo:
             self.play(FadeIn(head), FadeIn(eq))
             vo.wait_until("a")
@@ -191,13 +203,12 @@ class Programming(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "Layout determines which fields share a line. <bookmark mark='a'/> An array of structures groups one "
-            "object's fields; a structure of arrays groups corresponding fields from many objects. Neither is "
-            "universally better. <bookmark mark='b'/> This loop reads only the x field. The structure has sixty-four "
-            "bytes per object, while the compact float array stores x values consecutively, reducing the address "
-            "footprint and unused fields brought in. The displayed best-of-five times come from the same specified "
-            "summation and compiler options. Workloads that use several fields together may "
-            "favor a different layout or a blocked hybrid."
+            "One last trick: where you put things. Say each object in a game has sixteen numbers. <bookmark "
+            "mark='a'/> You can keep each object's numbers together, called an array of structures. Or you can "
+            "keep all the x's together, then all the y's: a structure of arrays. <bookmark mark='b'/> This loop "
+            "wants only the x's. In the first layout, every sixty-four bytes it fetches hold one x and fifteen "
+            "numbers it doesn't need. In the second, all sixteen are x's. Those are the best of five runs. If "
+            "your loop uses all the fields at once, the first layout may well be the better one."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(g))

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from videos.cs.cs12.common import literal_text
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, ast_tree, code, grid_table, load,
                                    region, tree)
@@ -10,10 +12,26 @@ from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Pebble(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.design()
         self.grammar()
         self.tree_()
         self.errors()
+
+    def way_in(self):
+        with self.voiceover(
+            "Every old town has one terrible crossing, with seven roads and eleven signs to explain it. <bookmark "
+            "mark='a'/> You can add a twelfth sign. <bookmark mark='b'/> But if you were laying out a new town, "
+            "you wouldn't build that crossing at all. <bookmark mark='c'/> We're about to design a language of "
+            "our own. We know by now which crossings cause accidents, so let's leave them out."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("stop_sign*6"), r"one crossing, eleven signs"),
+                B.Panel(B.row(B.pic('stop_sign', 2.4), B.say_(r'$+1$', '#FF7A7A', 150), buff=0.7), r"add another sign?"),
+                B.Panel(picture("blueprint"), r"or plan it better"),
+                B.Panel(picture("code_page"), r"a language with no bad crossings"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"The Pebble language, \ parsed", r"What does the Job look like to a compiler?", part=PART, said="Chapter fourteen. The Pebble language, parsed.")
@@ -136,7 +154,14 @@ class Pebble(WatchScene):
             label(r"saying \textit{why}, \ and recovering to find the next error, \ is an art: \ Part 13 and the "
                   r"notes", font_size=20, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).to_edge(DOWN, buff=0.4)
-        with self.voiceover("A parser must also handle invalid input. <bookmark mark='a'/> These four fragments omit an expression, semicolon, name or colon, and our parser reports a token position and an expectation. <bookmark mark='b'/> A conflict-free predictive or LR parser can detect when the input prefix can no longer extend to a sentence of its grammar, under its parsing conventions. That detection point need not be where the programmer made the original mistake. <bookmark mark='c'/> Good diagnostics explain likely causes. Recovery must then choose how to continue without flooding the user with errors caused by the first one. Our small parser demonstrates detection; production-quality recovery requires additional design.") as vo:
+        with self.voiceover(
+            "Most of the time, the program you give a compiler is wrong. What should it say? <bookmark mark='a'/> "
+            "Each of these four lines has something missing: an expression, a semicolon, a name, a colon. Our "
+            "parser says where it got stuck, and what it was hoping for. <bookmark mark='b'/> Parsers like these "
+            "notice as soon as no correct program could begin this way. But your real mistake may have been a few "
+            "lines earlier. <bookmark mark='c'/> Saying what you probably did wrong is much harder. So is "
+            "carrying on to find the next mistake, without reporting twenty that all come from the first. Ours "
+            "doesn't try. Good compilers put years into it.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(LaggedStart(*[FadeIn(r) for r in rows], lag_ratio=0.4), run_time=0.6)
             vo.wait_until('a')

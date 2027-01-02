@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs10.common import (BG, CODE, CORE_COLORS, CTRL, DATA, FUNC, HEAD, NO, PART, YES, grid_table, load,
                                    mono)
@@ -19,11 +21,27 @@ def cells(vals, color=GREY_C, w=0.8, h=0.5, font_size=20, fill=None):
 class Scan(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.define()
         self.adder()
         self.hillis()
         self.blelloch()
         self.uses()
+
+    def way_in(self):
+        with self.voiceover(
+            "A million people stand in a line, each with some coins. Everyone wants the total up to and including "
+            "themselves. <bookmark mark='a'/> The first tells the second, the second adds and tells the third. "
+            "That's a million steps, one after another. <bookmark mark='b'/> Each answer needs the one before, so "
+            "it seems nobody can hurry it. <bookmark mark='c'/> And yet it can be done in twenty steps."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.people(20, cols=10), r"a million people with coins"),
+                B.Panel(picture("coin > coin > coin"), r"pass the total along"),
+                B.Panel(picture("dominoes"), r"each waits for the last"),
+                B.Panel(B.row(B.say_(r'20 steps', '#4CD98A', 150)), r"how?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Parallel prefix", r"How do you keep every running total, \ in parallel?", lit=(1980, 1990), extra=((1980, r"Ladner and Fischer"), (1990, r"Blelloch: \ scans as "

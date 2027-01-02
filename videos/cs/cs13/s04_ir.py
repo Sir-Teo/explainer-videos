@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import tree
 from videos.cs.cs13.common import (CODE, CTRL, DATA, DEMO_POS, FUNC, HEAD, NO, PART, YES, cfg_view, code, load,
@@ -18,9 +20,26 @@ def demo_source(size=15):
 class IR(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.three()
         self.control()
         self.blocks()
+
+    def way_in(self):
+        with self.voiceover(
+            "You ask your grandmother for her soup recipe. She says: make the stock, and do the vegetables the "
+            "usual way. <bookmark mark='a'/> She knows what that means. Somebody who has never cooked doesn't. "
+            "<bookmark mark='b'/> For them you'd write: fill a pot. Light the stove. Wait until it boils. One "
+            "small thing on each line. <bookmark mark='c'/> And now and then: if it's too thick, go back to step "
+            "four."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("speech > ?"), r"do it the usual way"),
+                B.Panel(B.row(B.people(1, color='#4CD98A'), B.pic('bulb', 1.8), B.people(1), B.say_(r'?', '#FFFFFF', 130), buff=0.5), r"clear to one, not to the other"),
+                B.Panel(picture("clipboard"), r"one small thing on each line"),
+                B.Panel(B.row(B.say_(r'too thick?', '#FFD166', 90), B.arrow(), B.say_(r'back to 4', '#5AC8FA', 90), buff=0.5), r"and sometimes, go back"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Three-address code and the control-flow graph", r"What does the middle of a "
@@ -45,16 +64,14 @@ class IR(WatchScene):
                      font_size=20, color=GREY_A).next_to(cap, DOWN, buff=0.2)
         with self.voiceover(
             (
-            "Our middle end uses simple instructions grouped into basic blocks. Other compilers may use different "
-            "tree or graph representations. <bookmark mark='a'/> Take s equals s plus a of i. Its syntax tree "
-            "contains an assignment, an addition and an array index. <bookmark mark='b'/> Lowering gives the "
-            "intermediate results names: scale i by four for an integer element, add the array address, load, add "
-            "to s, and assign the result. <bookmark mark='c'/> The arithmetic has the familiar three-address "
-            "shape: a destination and up to two inputs. Calls, branches, stores and later phi functions have "
-            "their own operand conventions; the name is not a universal arity rule for every IR instruction. "
-            "<bookmark mark='d'/> The percent names denote values or virtual registers. We can introduce as many "
-            "as the translation needs, leaving the problem of fitting live values into physical registers to the "
-            "back end."
+            
+            "The IR is made of very small steps. <bookmark mark='a'/> Take s equals s plus a of i. As a tree, it "
+            "has an assignment, an addition and a look into an array. <bookmark mark='b'/> Flattened, every step "
+            "gets its own line, and every result its own name. Multiply i by four. Add the address of the array. "
+            "Load. Add to s. Store the result as s. <bookmark mark='c'/> Most steps look alike: one result, and "
+            "up to two inputs. That's called three-address code. Calls, branches and stores have shapes of their "
+            "own. <bookmark mark='d'/> The names with a percent sign are make-believe registers. We can have as "
+            "many as we like. Fitting them into the machine's real ones is a job for later."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(expr))
@@ -134,16 +151,14 @@ class IR(WatchScene):
         back = cfg.edges[("endif6", "while1")]
         with self.voiceover(
             (
-            "The graph's straight-line pieces are basic blocks. <bookmark mark='a'/> Under normal control flow, "
-            "entry is at the first instruction and transfer is at the terminator. A trap, exception or "
-            "nonreturning call can prevent later instructions from running, so entering a block does not "
-            "unconditionally guarantee that every instruction finishes. Leaders include the first instruction, "
-            "branch targets and instructions after transfers; richer exception models add their own boundaries. "
-            "<bookmark mark='b'/> A control-flow graph has blocks as nodes and possible transfers as edges. "
-            "Frances Allen's work helped establish compiler control-flow analysis. <bookmark mark='c'/> The "
-            "displayed whole-Job counts come from our actual lowered representation. <bookmark mark='d'/> Cycles "
-            "identify repeated control paths. Dominance later isolates natural loops; profiling and input "
-            "behavior determine which cycles dominate the execution cost."
+            
+            "A straight run of steps is called a basic block. <bookmark mark='a'/> You come in at the top and "
+            "leave at the bottom, unless a crash or a call that never returns stops you on the way. A new block "
+            "starts at the first instruction, at every place a jump can land, and after every jump. <bookmark "
+            "mark='b'/> Draw the blocks as boxes and the jumps as arrows, and you have the control-flow graph. "
+            "Frances Allen helped to found the study of these graphs. <bookmark mark='c'/> Here are the numbers "
+            "for the whole Job, from our own compiler. <bookmark mark='d'/> And a loop is simply a circle in the "
+            "graph. That's where most programs spend their time, so that's where we'll look hardest."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(cfg))
@@ -160,4 +175,3 @@ class IR(WatchScene):
                         if k in ("while1", "body2", "then5", "else7", "endif6")])
         self.wait(0.3)
         self.clear_scene()
-
