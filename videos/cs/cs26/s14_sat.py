@@ -133,13 +133,13 @@ class Sat(WatchScene):
             "found its exact place when the rules are long enough. For three variables a rule, new papers from "
             "2026 report that the place exists, can be computed, and is at most four point two six eight."
         ) as vo:
-            self.play(FadeIn(head), Create(ax), Create(ax2), FadeIn(xl), FadeIn(yl1), FadeIn(yl2), FadeIn(t1),
-                      FadeIn(t2), FadeIn(x1), FadeIn(x2), FadeIn(leg))
-            vo.wait_until("a")
-            self.play(Create(c1), run_time=2.0)
+            B.meanwhile(self, vo, "a", picture("dice > clipboard"),
+                        r"rules written by chance", also=(FadeIn(head),))
+            self.play(Create(ax), FadeIn(yl1), FadeIn(t1), FadeIn(x1), FadeIn(leg), FadeIn(xl[0]), Create(c1), run_time=2.0)
             self.play(FadeIn(notes[0]))
             vo.wait_until("b")
-            self.play(Create(c2), Create(thr), FadeIn(notes[1]), run_time=2.0)
+            self.play(Create(ax2), FadeIn(yl2), FadeIn(t2), FadeIn(x2), FadeIn(xl[1]), Create(c2), Create(thr),
+                      FadeIn(notes[1]), run_time=2.0)
             vo.wait_until("c")
             self.play(FadeIn(notes[2]))
         self.wait(0.3)

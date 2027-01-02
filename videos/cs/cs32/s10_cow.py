@@ -66,7 +66,7 @@ class Cow(WatchScene):
         newb[1].move_to(newb[0])
         wl = label(r"the child writes page 1: \ a fault; \ the kernel copies B to B$'$, \ maps it writable",
                    font_size=22, color=HEAD).next_to(newb, DOWN, buff=0.25)
-        nl = Line(chi[1][1].get_center(), newb.get_center(), color=HEAD, stroke_width=2).set_z_index(-1)
+        nl = Line(chi[1][1].get_left(), newb.get_top(), color=HEAD, stroke_width=2).set_z_index(-1)
         lines = VGroup(
             label(r"fork copies the \textbf{tables}, \ marks every page read-only in both, \ and shares the frames",
                   font_size=21, color=WHITE),
