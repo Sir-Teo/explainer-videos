@@ -63,7 +63,7 @@ class DiscreteLogs(WatchScene):
         hl = label(r"$h g^{-3m} = g^{j}$ \ $\Rightarrow$ \ $x = 3m + j$", font_size=22, color=YES).next_to(gl, DOWN,
                                                                                                       buff=0.3)
         rows = d["rows"]
-        ax = Axes(x_range=[22, 42, 4], y_range=[0, 4, 1], x_length=4.4, y_length=2.8,
+        ax = Axes(x_range=[22, 42, 4], y_range=[0, 5, 1], x_length=4.4, y_length=2.8,
                   axis_config={"color": GREY_D, "include_numbers": False}).to_edge(RIGHT, buff=0.8).shift(UP * 0.4)
         lg = lambda s: math.log10(s) + 4     # noqa: E731
         line = VMobject(color=HEAD, stroke_width=3).set_points_as_corners([ax.c2p(r["bits"], lg(r["seconds"]))
@@ -72,7 +72,7 @@ class DiscreteLogs(WatchScene):
         xt = VGroup(*[label(str(x), font_size=14, color=GREY_A).next_to(ax.c2p(x, 0), DOWN, buff=0.08)
                       for x in (24, 32, 40)])
         yt = VGroup(*[label(t, font_size=14, color=GREY_A).next_to(ax.c2p(22, y), LEFT, buff=0.08)
-                      for y, t in ((1, "1 ms"), (3, "0.1 s"))])
+                      for y, t in ((1, "1 ms"), (3, "0.1 s"), (4, "1 s"))])
         axl = label(r"bits of $p$; \ time \ (ours)", font_size=16, color=GREY_A).next_to(ax, DOWN, buff=0.4)
         note = label(r"$m = \lceil\sqrt{n}\rceil$: \ about $2\sqrt{n}$ work and $\sqrt{n}$ memory: \ every 2 bits of $p$ "
                      r"double the time", font_size=21, color=WHITE).to_edge(DOWN, buff=0.4)

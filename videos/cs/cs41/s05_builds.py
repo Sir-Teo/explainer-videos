@@ -188,6 +188,15 @@ class Builds(WatchScene):
             wrapped_label(r"Brent's bound \ (Part 10): \ past 32 workers the link and the tests, \ which cannot be "
                           r"split, \ are all that is left", 5.0, font_size=19, color=WHITE),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to([4.1, -0.2, 0])
+        # what there is to do, before how long it takes: every compile a tile, then the two jobs that must wait for them all
+        jobs = VGroup(*[Square(0.2, stroke_width=0, fill_color=DATA, fill_opacity=0.9) for _ in range(200)])
+        jobs.arrange_in_grid(20, 10, buff=0.06).move_to([-5.1, -0.35, 0])
+        jn = label(r"200 compiles, \ side by side", font_size=28, color=DATA).next_to(jobs, RIGHT, buff=0.3).shift(UP * 1.9)
+        lk, ts = pix.box(r"link \ 8 s", HEAD, 34), pix.box(r"tests \ 20 s", NO, 34)
+        lk.next_to(jobs, RIGHT, buff=0.75).shift(DOWN * 0.3)
+        ts.next_to(lk, DOWN, buff=0.7)
+        after = VGroup(jn, Arrow([jobs.get_right()[0], lk.get_y(), 0], lk.get_left(), buff=0.08, color=GREY_B), lk,
+                       Arrow(lk.get_bottom(), ts.get_top(), buff=0.06, color=GREY_B), ts)
         with self.voiceover(
             "Independent tasks can be built at the same time. <bookmark mark='a'/> A clean build of our project "
             "has two hundred compiles of about a second each, then an eight-second link and twenty seconds of "
@@ -198,13 +207,14 @@ class Builds(WatchScene):
             "link and the tests cannot be split. Speeding up builds past that point means making the critical "
             "path itself shorter."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(g), FadeIn(notes[0]))
+            self.play(FadeIn(head), LaggedStart(*[FadeIn(j, scale=0.5) for j in jobs], lag_ratio=0.01), run_time=2.0)
             vo.wait_until("a")
-            self.play(Create(span), FadeIn(sl))
+            self.play(FadeIn(after, lag_ratio=0.5), FadeIn(notes[0]), run_time=2.0)
             vo.wait_until("b")
             self.play(FadeIn(notes[1]))
             vo.wait_until("c")
-            self.play(Create(meas), FadeIn(notes[2]), run_time=2)
+            self.play(FadeOut(jobs), FadeOut(after), run_time=0.5)
+            self.play(FadeIn(g), Create(span), FadeIn(sl), Create(meas), FadeIn(notes[2]), run_time=2)
         self.wait(0.4)
         self.clear_scene()
 

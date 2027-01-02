@@ -123,7 +123,7 @@ class Vigenere(WatchScene):
         rnd = DashedLine(ax.c2p(0, v["ioc_random"]), ax.c2p(21, v["ioc_random"]), color=NO, stroke_width=1.5)
         el = label(rf"English: \ {v['ioc_plain']:.3f}", font_size=16, color=YES).next_to(eng, UP, buff=0.05).align_to(
             ax, RIGHT)
-        rl = label(r"random: \ $1/26 = 0.038$", font_size=16, color=NO).next_to(rnd, UP, buff=0.05).align_to(ax, RIGHT)
+        rl = label(r"random: \ $1/26 = 0.038$", font_size=16, color=NO).next_to(rnd, RIGHT, buff=0.12)
         for t_ in (el, rl):
             t_.add_background_rectangle(color=BG, opacity=0.85, buff=0.04)
         notes = VGroup(
