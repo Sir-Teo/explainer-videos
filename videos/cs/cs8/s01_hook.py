@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, OooChart, bar_chart,
                                   fmt, load, phase_legend)
@@ -22,9 +24,27 @@ def big_chart(d):
 
 class Hook(WatchScene):
     def construct(self):
+        self.in_line()
         self.waiting()
         self.overtake()
         self.title(PART)
+
+    def in_line(self):
+        with self.voiceover(
+            "You're in the queue at a supermarket with one bottle of milk. <bookmark mark='a'/> The person at the "
+            "front needs a price check, and someone has walked off to find it. Nobody moves. You have your money "
+            "ready, and you wait. <bookmark mark='b'/> A processor stands in that queue all day long. One "
+            "instruction needs a number from far away in memory. The ones behind it have everything they need, "
+            "and they wait too. <bookmark mark='c'/> So a modern chip does what no shop would dare to do. It lets "
+            "the ready ones go first, and then makes it look as if nobody ever jumped the queue."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bottle > p5/1"), r"one bottle of milk, and a long wait"),
+                B.Panel(picture("p1 > magnifier > price_tag"), r"one person holds up everybody"),
+                B.Panel(picture("chip > hourglass"), r"a chip waits in line too"),
+                B.Panel(picture("shuffle > chip"), r"let the ready ones go first"),
+            ])
+        self.clear_scene()
 
     # ------------------------------------------------------------------
     def waiting(self):
@@ -77,14 +97,13 @@ class Hook(WatchScene):
         for m in keys:
             m.to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Now use the normal issue queue and ready-instruction selection on the same functional core. <bookmark "
-            "mark='a'/> An instruction can start when its operands, execution resources and ordering rules allow. "
-            "The load still misses, and its dependent add still waits. Later independent work can overlap the miss, "
-            "while dependencies among those later instructions remain. <bookmark mark='b'/> Completed results wait "
-            "for in-order architectural retirement, shown in blue. When the load finishes, the waiting add executes "
-            "and the core retires the completed work in order. <bookmark mark='c'/> This run takes seventy cycles "
-            "instead of eighty-one. The comparison changes queue capacity and scheduling freedom; it does not make "
-            "every later instruction immediately ready or reproduce every feature of a physical processor."
+            
+            "Now let the ready ones go. <bookmark mark='a'/> The load still misses, and the add that needs it "
+            "still waits. But the instructions behind them start as soon as their own inputs arrive, while the "
+            "miss is still going on. <bookmark mark='b'/> Finished results wait their turn, and are handed over "
+            "in the original order, shown in blue, so the program can never tell. <bookmark mark='c'/> Seventy "
+            "cycles instead of eighty-one, for the same sixteen instructions. All that changed is who may go "
+            "first, and how many can stand waiting."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(ch.heads), LaggedStart(*[FadeIn(r) for r in ch.rows], lag_ratio=0.04))
@@ -97,7 +116,3 @@ class Hook(WatchScene):
             self.play(FadeOut(keys[1]), FadeIn(total))
         self.wait(0.3)
         self.clear_scene()
-
-
-
-

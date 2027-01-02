@@ -25,7 +25,6 @@ class Hook(WatchScene):
         self.race()
         self.why()
         self.title(PART)
-        self.route()
 
     # ------------------------------------------------------------------
     def race(self):
@@ -143,24 +142,4 @@ class Hook(WatchScene):
             "get there, we turn Part 6's computer into an assembly line."
         ):
             self.play(Indicate(meters[0], color=NO), run_time=1.2)
-        self.clear_scene()
-
-    # ------------------------------------------------------------------
-    def route(self):
-        d = load("charts")["ideal"]
-        flow = PipelineFlow(d).scale(0.95).move_to(DOWN * 0.2)
-        steps = VGroup(*[chip(t, c, font_size=20, height=0.46) for t, c in (
-            ("the iron law", COST), ("the assembly line", DATA), ("hazards", NO), ("guesses", HEAD),
-            ("the Job", CODE))]).arrange(RIGHT, buff=0.3).to_edge(DOWN, buff=0.5)
-        with self.voiceover(
-            "Part 6's Pebble works on one instruction at a time. <bookmark mark='a'/> Today it works on five at once. "
-            "<bookmark mark='b'/> We'll define speed, build the assembly line, break it with hazards, repair it with "
-            "guesses, and run the Job on it."
-        ) as vo:
-            self.play(FadeIn(flow.boxes), FadeIn(flow.regs), FadeIn(flow.readouts))
-            vo.wait_until("a")
-            flow.run(self, 0, 7, per_cycle=0.45, flash=False)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(c, shift=UP * 0.15) for c in steps], lag_ratio=0.25), run_time=1.6)
-        flow.run(self, 7, len(flow.chart), per_cycle=0.4, flash=False)
         self.clear_scene()

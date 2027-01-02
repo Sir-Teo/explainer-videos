@@ -17,6 +17,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "You change your profile picture. A friend on the other side of the world opens your page, and sees the old one. You look again, and see the new one.":
+        "你换了头像。世界另一头的朋友打开你的主页，看到的还是旧的。你再看一眼，是新的。<bookmark mark='a'/>你们俩谁看的是真正的页面？<bookmark mark='b'/>都是。它有很多副本，分布在很多国家，消息在它们之间传开需要时间。<bookmark mark='c'/>你可以让所有人都等到每个副本一致为止。可是只要断一根电缆，谁也什么都看不到。<bookmark mark='d'/>你在网上用的每样东西，都不得不在这两者之间选择。",
     # ------------------------------------------------------------------ s01_hook
     "The thirty novels, cut into forty-eight pieces and spread":
         "三十部小说被切成四十八块，分散到十六台 Pebble 上。每台 Pebble 统计自己那几块里的词，计数经过洗牌（shuffle），让每个词都汇集到同一个地方，再由十六次合并得出答案："

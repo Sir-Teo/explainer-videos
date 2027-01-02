@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs19.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -19,10 +20,28 @@ def dur(s):
 
 class Hook(WatchScene):
     def construct(self):
+        self.school()
         self.million()
-        self.multiply()
-        self.ideas()
         self.title(PART)
+
+    def school(self):
+        with self.voiceover(
+            "Multiply two numbers, each a million digits long. <bookmark mark='a'/> The way you learned at "
+            "school, that takes a million million small multiplications. At one a second, you would need more "
+            "than thirty thousand years. <bookmark mark='b'/> For as long as people had been multiplying, nobody "
+            "had found a way that was really better. In 1960 Andrey Kolmogorov, one of the greatest "
+            "mathematicians alive, told his seminar that there wasn't one. <bookmark mark='c'/> Within a week, a "
+            "student of twenty-three had found it. <bookmark mark='d'/> What did he see that everyone else had "
+            "missed?"
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.say_(r'7294\ldots', '#5AC8FA', 100), B.say_(r'$\times$'), B.say_(r'5813\ldots', '#FFD166', 100), buff=0.6), r"a million digits each"),
+                B.Panel(picture("hourglass > calendar*6"), r"by hand: thirty thousand years"),
+                B.Panel(picture("p1 > megaphone > p10"), r"``there is no better way''"),
+                B.Panel(picture("calendar > light_bulb"), r"one week later"),
+                B.Panel(picture("multiply_tree > ?"), r"what had everyone missed?"),
+            ])
+        self.clear_scene()
 
     def million(self):
         d = load("pi")
@@ -41,12 +60,13 @@ class Hook(WatchScene):
             label("series bound + integer square-root bound + guard digits",font_size=19,color=GREY_A),
         ).arrange(DOWN,buff=.12).to_edge(DOWN,buff=.22)
         with self.voiceover(
-            "Here are leading digits of pi, and the final ten after one million decimal places. <bookmark mark='a'/> "
-            "The Chudnovsky brothers' series adds roughly fourteen digits per term. Our binary splitting sums "
-            "rational terms with exact integers. <bookmark mark='b'/> A finite sum and an integer square root still "
-            'need error bounds. We bracket the infinite series between adjacent alternating partial sums, bracket the'
-            ' square root, and keep guard digits until both bounds give the same truncated integer. The displayed '
-            'time covers that certified calculation; decimal conversion is separate.'
+            
+            "Here is what ideas like his can do. These are the first digits of pi, and the last ten of a million, "
+            "worked out on the machine that made this film. <bookmark mark='a'/> Two brothers, David and Gregory "
+            "Chudnovsky, found a formula that gives about fourteen more digits with every term. <bookmark "
+            "mark='b'/> Adding up that many terms means multiplying enormous numbers, again and again. Done the "
+            "school way, it would be hopeless. Done cleverly, it takes the time you see on the screen, with every "
+            "digit guaranteed."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines), FadeIn(dots), FadeIn(tail))
             vo.wait_until("a")
@@ -55,65 +75,3 @@ class Hook(WatchScene):
             self.play(FadeIn(t),FadeIn(certificate))
         self.wait(0.3)
         self.clear_scene()
-
-    def multiply(self):
-        d = load("pi")
-        c = load("fftcore")
-        head = label(r"Two million-digit numbers, \ multiplied", font_size=36).to_edge(UP, buff=0.35)
-        last = d["rows"][-1]
-        core = next(r for r in c["rows"] if r["digits"] == 1_000_000)
-        rows = [
-            [r"grade school, \ digit by digit", r"$n^2$", rf"about {d['school_1m_s'] / 3600:.0f} hours \ (projected)"],
-            [r"Python's integers: \ Karatsuba", r"$n^{1.58}$", dur(last["python_int_s"])],
-            [r"Python's \texttt{decimal}: \ a number-theoretic transform", r"$n \log n$", dur(last["decimal_s"])],
-            [r"floating FFT: conversion, round, carry", r"$n \log n$ arithmetic", dur(last["fft_s"])],
-        ]
-        tab = grid_table([r"method", r"grows like", r"time"], rows, widths=[6.4, 2.0, 3.6], row_h=0.62, font_size=22,
-                         mono_cols=(), colors=[[NO, NO, NO], [DATA, DATA, DATA], [LAM, LAM, LAM], [YES, YES, YES]])
-        tab.next_to(head, DOWN, buff=0.6)
-        note_ = label('complete products above; school row is an unexecuted model projection', font_size=22,
-                      color=HEAD).next_to(tab, DOWN, buff=0.5)
-        core_panel = VGroup(
-            label("separate FFT core",font_size=22,color=YES),
-            mono(dur(core["fft_core_s"]),22,YES),
-            label("different arrays; conversion and carry excluded",font_size=21,color=GREY_A),
-        ).arrange(DOWN,buff=.12).next_to(note_,DOWN,buff=.35)
-        core_frame = SurroundingRectangle(core_panel,buff=.18,color=YES,stroke_width=1.2)
-        with self.voiceover(
-            "Compare the work carefully. <bookmark mark='a'/> Grade-school digit convolution has quadratic growth; "
-            "this million-digit time is an unexecuted projection from smaller tests. <bookmark mark='b'/> Python's "
-            'integer row is a complete multiplication of two fixed million-digit operands, already converted to '
-            "integers. <bookmark mark='c'/> The decimal row uses the same values with preconverted decimal operands; "
-            "every product is checked exactly outside the timer. <bookmark mark='d'/> The separate FFT-core row times"
-            ' convolution and rounding on different digit arrays. It excludes conversion and carry, so it is not an '
-            "end-to-end speed comparison. <bookmark mark='e'/> Algorithm, representation and timing boundary all "
-            'matter. Chapters three and seven separate them.'
-        ) as vo:
-            self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
-            for mk, r in zip("abcd", tab.cells[1:]):
-                vo.wait_until(mk)
-                self.play(FadeIn(VGroup(*r), shift=RIGHT * 0.1))
-                if mk == "d": self.play(FadeIn(core_panel),Create(core_frame))
-            vo.wait_until("e")
-            self.play(FadeIn(note_))
-        self.wait(0.3)
-        self.clear_scene()
-
-    def ideas(self):
-        with self.voiceover(
-            "Several ideas organize this part. <bookmark mark='a'/> Greedy chooses the best-looking next step; an "
-            "exchange proof tells us when that choice is safe. <bookmark mark='b'/> Divide and conquer splits a "
-            'problem, solves smaller pieces and combines their answers. The right decomposition gives Karatsuba, '
-            "Strassen and the FFT. <bookmark mark='c'/> Dynamic programming reuses subproblem answers in a valid "
-            "dependency order. <bookmark mark='d'/> Search explores choices and restores state when it backtracks. We"
-            ' will compare their mathematics, actual work and measured implementations.'
-        ) as vo:
-            B.storyboard(self, vo, "abcd", [
-                B.Panel(B.row(*[pix.box(t, c, 52) for t, c in ((r"greedy", DATA), (r"divide", LAM), (r"remember", YES), (r"search", CTRL))], buff=0.4), r"a handful of ideas", HEAD),
-                B.Panel(B.row(pix.cells(("9", "7", "4", "2"), color=DATA, lit=(0,), side=1.2, size=60), B.arrow(), pix.math("9", HEAD, 170), buff=0.8), r"greedy: take what looks best. When is that safe?", DATA),
-                B.Panel(pix.tree(("", ("", "", ""), ("", "", "")), dx=1.4, dy=1.3, color=LAM, r=0.36), r"divide and conquer: split, solve, combine", LAM),
-                B.Panel(B.row(pix.grid([[1, 1, 1, 1, 1], [1, 1, 1, 0, 0], [0, 0, 0, 0, 0]], on=YES, side=0.7), B.pic("clipboard", 2.0), buff=1.0), r"dynamic programming: write the answers down", YES),
-                B.Panel(B.row(B.pic("maze", 2.8), B.pic("repeat", 1.9), buff=1.0), r"search: try, and step back", CTRL),
-            ])
-        self.clear_scene()
-

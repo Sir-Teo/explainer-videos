@@ -23,6 +23,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Ten million people want to use your website every day. How many computers do you need?":
+        "每天有一千万人想用你的网站。你需要多少台计算机？<bookmark mark='a'/>一台？<bookmark mark='b'/>一百台？<bookmark mark='c'/>一整栋楼？<bookmark mark='d'/>多数人连哪个更接近都说不上来。但只要五分钟，一支笔，一张餐巾纸的背面，你就能算出来。",
     # ------------------------------------------------------------------ s01_hook
     "Every design begins on a napkin. <bookmark mark='a'/>":
         "每个设计都从一张餐巾纸开始。<bookmark mark='a'/>假设每天有1000万人使用一项服务，每人20次：就是2亿个请求。<bookmark mark='b'/>一天有86400秒，"

@@ -1,14 +1,35 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.cs import pics as pix
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs56.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
 
 class Hook(WatchScene):
     def construct(self):
+        self.rumour()
         self.drawings()
-        self.three()
         self.title(PART)
+
+    def rumour(self):
+        with self.voiceover(
+            "Start a rumour in two towns of the same size. <bookmark mark='a'/> In the first, people only talk to "
+            "the neighbours next door. The rumour creeps from house to house, and takes weeks to get across. "
+            "<bookmark mark='b'/> In the second, everyone also has one friend somewhere else in town. In a few "
+            "steps, everybody knows. <bookmark mark='c'/> On a map you could hardly tell the two towns apart. "
+            "<bookmark mark='d'/> But there is one number that tells you which is which, and you can work it out "
+            "without starting any rumour at all."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("megaphone > p10"), r"start a rumour in two towns"),
+                B.Panel(picture("house > house > house"), r"only neighbours talk: weeks"),
+                B.Panel(B.row(pix.ring(14, r=1.7, chords=((0, 5), (2, 9), (4, 12), (7, 1), (10, 3), (6, 13))), buff=0.5), r"one far friend each: a few steps"),
+                B.Panel(picture("house*6 = house*6"), r"on a map, they look the same"),
+                B.Panel(B.row(B.say_(r'$\lambda_2$', '#FFD166', 200)), r"one number tells them apart"),
+            ])
+        self.clear_scene()
 
     def drawings(self):
         head = label(r"Two graphs, \ one number apart", font_size=36).to_edge(UP, buff=0.3)
@@ -64,41 +85,5 @@ class Hook(WatchScene):
             self.play(FadeIn(g1), FadeIn(g2))
         self.wait(0.4)
         self.clear_scene()
-
-    def three(self):
-        s = load("series")
-        head = label(r"The series' own graphs", font_size=36).to_edge(UP, buff=0.3)
-        rows = []
-        for name, r in s.items():
-            rows.append([name, rf"{r['n']:,}", rf"{r['edges']:,}", rf"{r['lambda2']:.3f}", rf"{r['sweep_phi']:.3f}"])
-        tab = grid_table([r"graph", r"vertices", r"edges", r"$\lambda_2$", r"best sweep cut"], rows,
-                         widths=[4.4, 1.8, 1.6, 1.6, 2.6], row_h=0.6, font_size=20, mono_cols=())
-        tab.next_to(head, DOWN, buff=0.6)
-        notes = VGroup(
-            label(r"the city is long and thin to a walker: \ cut it across the middle", font_size=20, color=NO),
-            label(r"the internet and the words are far better connected", font_size=20, color=YES),
-        ).arrange(DOWN, buff=0.2).next_to(tab, DOWN, buff=0.5)
-        city = s["city grid (Part 18)"]
-        with self.voiceover(
-            "The same number, computed for three graphs this series has already built. <bookmark mark='a'/> Part 18's "
-            f"city grid has {city['n']} intersections, and its second eigenvalue is tiny: about "
-            f"{city['lambda2']:.3f}. A grid is easy to cut through the middle, and the cut the eigenvector finds "
-            "crosses only a few roads. <bookmark mark='b'/> Part 36's internet of providers and customers, and a graph "
-            "of words that occur near each other in one of our novels, are far better connected. "
-            "<bookmark mark='c'/> By the end of this part we will know why this one eigenvalue bounds how hard a graph "
-            "is to cut, how fast it mixes, and how it carries electric current, and how those facts led, in 2022, to "
-            "the fastest known algorithm for maximum flow."
-        ) as vo:
-            self.play(FadeIn(head), FadeIn(tab.rule), FadeIn(VGroup(*tab.cells[0])))
-            vo.wait_until("a")
-            self.play(FadeIn(VGroup(*tab.cells[1])), FadeIn(notes[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(VGroup(*tab.cells[2])), FadeIn(VGroup(*tab.cells[3])), FadeIn(notes[1]))
-            vo.wait_until("c")
-            self.play(Indicate(VGroup(*[c[3] for c in tab.cells[1:]]), color=HEAD))
-        self.wait(0.4)
-        self.clear_scene()
-
-
 
 _ = (BG, DATA, KERN, LAM, NO, YES)

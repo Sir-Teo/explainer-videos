@@ -2,45 +2,35 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, WIRE, YES, gate, load, nand_latch, wave)
 
 
 class Hook(WatchScene):
     def construct(self):
-        self.forgets()
+        self.press()
         self.loop()
         self.balance()
         self.title(PART)
 
-    # ------------------------------------------------------------------
-    def forgets(self):
-        head = label(r"Everything so far forgets", font_size=40).to_edge(UP, buff=0.4)
-        g = gate("AND", size=1.2).move_to(LEFT * 1.5 + UP * 0.6)
-        a = Line(g.inp[0]() + LEFT * 1.4, g.inp[0](), color=WIRE, stroke_width=3)
-        b = Line(g.inp[1]() + LEFT * 1.4, g.inp[1](), color=WIRE, stroke_width=3)
-        o = Line(g.out(), g.out() + RIGHT * 1.6, color=WIRE, stroke_width=3)
-        la = MathTex("a", font_size=34, color=DATA).next_to(a, LEFT, buff=0.1)
-        lb = MathTex("b", font_size=34, color=DATA).next_to(b, LEFT, buff=0.1)
-        lo = MathTex("y", font_size=34, color=YES).next_to(o, RIGHT, buff=0.1)
-        circ = VGroup(g, a, b, o, la, lb, lo)
-        wa = wave([0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0], x0=-3.0, y=-1.4, dx=0.45, color=DATA, name="a")
-        wb = wave([1] * 14, x0=-3.0, y=-2.1, dx=0.45, color=DATA, name="b")
-        wy = wave([0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0], x0=-3.0, y=-2.8, dx=0.45, color=YES, name="y")
-        txt = label(r"the output depends only on the inputs \textit{now}", font_size=28, color=HEAD).to_edge(DOWN, buff=0.3)
+    def press(self):
         with self.voiceover(
-            "Every circuit in Parts 3 and 4 had the same limitation. <bookmark mark='a'/> Its output depends only on "
-            "its inputs right now. Change an input, and a few gate delays later the old answer is gone without a "
-            "trace. An adder cannot remember the last sum, and a circuit like that cannot count, wait, or follow the "
-            "steps of a program. <bookmark mark='b'/> A computer must remember: the program, the data, where it is in "
-            "the program. This part is about how a circuit made of the same gates can hold on to a bit, and about "
-            "what remembering costs."
+            "Press a doorbell and it rings. Let go and it stops. <bookmark mark='a'/> Now press the power button "
+            "on a laptop. It comes on. <bookmark mark='b'/> Press the same button again, and it goes off. The "
+            "same finger, the same button, and a different answer. <bookmark mark='c'/> The bell only knows what "
+            "is happening now. The laptop has to remember what it did last. <bookmark mark='d'/> But a computer "
+            "is built from switches, and a switch forgets the moment you let go. So how do you build a memory out "
+            "of parts that have none?"
         ) as vo:
-            self.play(FadeIn(head), FadeIn(circ))
-            vo.wait_until("a")
-            self.play(Create(wa), Create(wb), Create(wy), run_time=2.5)
-            self.play(FadeIn(txt))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("hand > bell_ring"), r"press: it rings. Let go: it stops"),
+                B.Panel(picture("hand > laptop"), r"press: on"),
+                B.Panel(picture("hand > !laptop"), r"press again: off"),
+                B.Panel(picture("bell_ring vs brain"), r"one forgets, one remembers"),
+                B.Panel(picture("gate + gate > ?"), r"how do forgetful parts remember?"),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------
@@ -103,4 +93,3 @@ class Hook(WatchScene):
             self.play(FadeIn(foot))
         self.wait(0.3)
         self.clear_scene()
-

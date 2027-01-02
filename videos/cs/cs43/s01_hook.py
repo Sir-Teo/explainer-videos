@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs43.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 from explainer.industry import draw as D
@@ -12,10 +13,27 @@ FALLACIES = [r"the network is reliable", r"latency is zero", r"bandwidth is infi
 
 class Hook(WatchScene):
     def construct(self):
+        self.seconds()
         self.fallacies()
-        self.outages()
         self.job()
         self.title(PART)
+
+    def seconds(self):
+        with self.voiceover(
+            "In October 2018, GitHub's computers on the two coasts of America lost touch with each other. It "
+            "lasted forty-three seconds. <bookmark mark='a'/> Putting things right took more than twenty-four "
+            "hours. <bookmark mark='b'/> In that short silence each side carried on as if the other had gone, and "
+            "both sides wrote things down. When the line came back, there were two versions of the truth. "
+            "<bookmark mark='c'/> Programmers like to pretend that asking a computer far away is the same as "
+            "asking the one in front of them. How can less than a minute of silence cost a whole day?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("server_rack > cable_cut > server_rack"), r"43 seconds of silence"),
+                B.Panel(picture("calendar"), r"more than a day to repair"),
+                B.Panel(picture("two_docs"), r"two versions of the truth"),
+                B.Panel(picture("laptop vs world"), r"near and far are not the same"),
+            ])
+        self.clear_scene()
 
     def fallacies(self):
         head = label(r"Eight things that are not true", font_size=36).to_edge(UP, buff=0.3)
@@ -43,47 +61,6 @@ class Hook(WatchScene):
             self.play(FadeIn(who))
             vo.wait_until("c")
             self.play(LaggedStart(*[Create(s) for s in strikes], lag_ratio=0.15), run_time=2)
-        self.wait(0.4)
-        self.clear_scene()
-
-    def outages(self):
-        head = label(r"Three outages", font_size=36).to_edge(UP, buff=0.3)
-        cards = [
-            (r"GitHub, \ October 2018", r"a 43-second loss of connectivity between data centres; \ databases "
-             r"failed over across the country, \ and the site ran degraded for about a day", r"1. \ reliable", NO),
-            (r"Dyn, \ October 2016", r"a botnet of hacked cameras and routers \ (Mirai) \ flooded a DNS provider; "
-             r"\ many large sites were unreachable for hours", r"4. \ secure", KERN),
-            (r"Facebook, \ October 2021", r"a routine command withdrew the backbone's routes; \ its DNS servers "
-             r"took themselves offline, \ and the tools to fix it were behind the same network", r"5. \ topology",
-             LAM),
-        ]
-        tiles = VGroup()
-        for title, body, fal, col in cards:
-            frame = RoundedRectangle(width=4.2, height=3.6, corner_radius=0.15, stroke_color=col, stroke_width=2,
-                                     fill_color=BG, fill_opacity=1)
-            t = label(title, font_size=22, color=col)
-            b = wrapped_label(body, 3.8, font_size=18, color=GREY_A)
-            f = label(rf"fallacy {fal}", font_size=18, color=HEAD)
-            VGroup(t, b, f).arrange(DOWN, buff=0.25).move_to(frame)
-            tiles.add(VGroup(frame, t, b, f))
-        tiles.arrange(RIGHT, buff=0.3).next_to(head, DOWN, buff=0.5)
-        foot = wrapped_label(r"post-incident reports: \ GitHub \ (2018), \ Dyn \ (2016), \ Facebook engineering "
-                             r"\ (2021)", 12.4, font_size=17, color=GREY_B).to_edge(DOWN, buff=0.35)
-        with self.voiceover(
-            "Three examples. <bookmark mark='a'/> In October 2018, GitHub lost connectivity between two data "
-            "centres for forty-three seconds. Its databases failed over across the country, writes landed on both "
-            "sides, and the site ran degraded for about a day while engineers reconciled them. The network is not "
-            "reliable. <bookmark mark='b'/> In October 2016, a botnet of hacked cameras and home routers, called "
-            "Mirai, flooded the DNS provider Dyn, and many of the largest sites on the web were unreachable for "
-            "hours. The network is not secure. <bookmark mark='c'/> And in October 2021, a routine command "
-            "withdrew the routes of Facebook's backbone. Its DNS servers, seeing no backbone, took themselves "
-            "offline, and the tools engineers needed to fix it were behind the same network. Topology changes, "
-            "sometimes all at once."
-        ) as vo:
-            self.play(FadeIn(head), FadeIn(foot))
-            for mk, t in zip("abc", tiles):
-                vo.wait_until(mk)
-                self.play(FadeIn(t, shift=UP * 0.15))
         self.wait(0.4)
         self.clear_scene()
 

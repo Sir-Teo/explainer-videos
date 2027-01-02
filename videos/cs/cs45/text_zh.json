@@ -67,6 +67,11 @@
   "Why spread replicas across zones?": "为什么把副本分散到各个可用区？",
   "Failures come together within a domain": "故障在一个故障域内一起发生",
   "servers now": "当前服务器数",
-  "what it acts on: \\ 3 steps old": "它依据的数：3 步之前"
+  "what it acts on: \\ 3 steps old": "它依据的数：3 步之前",
+  "where are your photos?": "你的照片在哪儿？",
+  "in a building, somewhere": "在某处的一栋楼里",
+  "in one cabinet of thousands": "在几千个柜子中的一个",
+  "and you're renting it": "而你只是租客",
+  "millions of strangers, one machine": "几百万陌生人，一台机器"
  }
 }

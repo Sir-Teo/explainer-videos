@@ -87,6 +87,11 @@
   "Bytes bypass app servers, with a scoped capability": "字节绕过应用服务器，凭一个限定范围的能力",
   "$\\sigma$ tokens at most": "最多 $\\sigma$ 个令牌",
   "and $\\rho s$ more": "再加 $\\rho s$ 个",
-  "one for each request": "每个请求花掉一个"
+  "one for each request": "每个请求花掉一个",
+  "ten million people a day": "每天一千万人",
+  "one computer?": "一台？",
+  "a hundred?": "一百台？",
+  "a building full of them?": "一整栋楼？",
+  "a pen, a napkin, five minutes": "一支笔，一张餐巾纸，五分钟"
  }
 }

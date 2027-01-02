@@ -17,3 +17,6 @@ stats41 | The Data You Never Get to See | THE MISSING / PLANES | bomber
 stats41 | Armour the Planes Where They Weren't Hit | NO HOLES / HERE | bomber
 econ45 | You Are Paying Not to Go to the Gym | $17 / A VISIT | dumbbell
 econ45 | The Person You Plan to Be Never Shows Up | TOMORROW, / I PROMISE | calendar
+cs10 | The Day Intel's Boss Got Down on His Knees | SORRY | chip
+cs15 | Why a Rover on Mars Kept Restarting | MARS: / OUT OF / MEMORY | repeat
+cs41 | The Tool Linus Torvalds Built in Days | APRIL / 2005 | penguin

@@ -202,6 +202,10 @@
   "What limits any schedule of a program?": "是什么限制了程序的任何调度？",
   "The longest dependency chain, and the width": "最长的依赖链，以及宽度",
   "VLIW or out-of-order: who schedules?": "VLIW 还是乱序：谁来调度？",
-  "The compiler, or the hardware at run time": "编译器，或运行时的硬件"
+  "The compiler, or the hardware at run time": "编译器，或运行时的硬件",
+  "one bottle of milk, and a long wait": "一瓶牛奶，长长的队",
+  "one person holds up everybody": "一个人耽误了所有人",
+  "a chip waits in line too": "芯片也在排队",
+  "let the ready ones go first": "让准备好的先走"
  }
 }

@@ -153,6 +153,11 @@
   "How does a stack smash take control?": "栈溢出攻击怎样夺取控制？",
   "It overwrites the saved return address": "它覆盖保存的返回地址",
   "Name two defences.": "说出两种防御。",
-  "Stack canaries, non-executable stacks, address randomization": "栈金丝雀、不可执行栈、地址随机化"
+  "Stack canaries, non-executable stacks, address randomization": "栈金丝雀、不可执行栈、地址随机化",
+  "2 November 1988": "1988年11月2日",
+  "a program that copies itself": "一个会复制自己的程序",
+  "nobody checked the length": "没有人检查长度",
+  "the question was too long": "问题太长了",
+  "and the machine obeyed": "而机器照做了"
  }
 }

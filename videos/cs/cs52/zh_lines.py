@@ -23,6 +23,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "In January 1982 the stock exchange in Vancouver started a new index, at one thousand.":
+        "1982年1月，温哥华证券交易所推出了一个新指数，起点是一千。<bookmark mark='a'/>将近两年后，它停在大约五百二十。可那些股票本身表现得不错。<bookmark mark='b'/>没有人偷走什么。每做成一笔交易，计算机就重算一遍指数，并把小数点后第三位以后的全部扔掉。每次损失不到千分之一点。<bookmark mark='c'/>它一天要这样做几千次。<bookmark mark='d'/>某个周末他们把它改正，星期一指数就成了将近一千一百。计算机给你的数字，哪些可以相信？",
     # ------------------------------------------------------------------ s01_hook
     "In the year 2000 a journal asked two numerical analysts to":
         "2000年，一家期刊请两位数值分析学家，评选出二十世纪对科学和工程影响最大的十个算法。<bookmark mark='a'/>他们的名单从1946年诞生于洛斯阿拉莫斯的蒙特卡洛方法开始，"

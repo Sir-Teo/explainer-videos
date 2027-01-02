@@ -1,13 +1,34 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs39.common import (DATA, HEAD, KERN, LAM, NO, PART, YES, gantt, load)
 
 
 class Hook(WatchScene):
     def construct(self):
+        self.photo()
         self.job()
         self.title(PART)
+
+    def photo(self):
+        with self.voiceover(
+            "You change your profile picture. A friend on the other side of the world opens your page, and sees "
+            "the old one. You look again, and see the new one. <bookmark mark='a'/> Which of you is looking at "
+            "the real page? <bookmark mark='b'/> Both of you are. There are many copies, in many countries, and "
+            "the news takes time to travel between them. <bookmark mark='c'/> You could make everybody wait until "
+            "every copy agrees. But cut one cable, and then nobody sees anything at all. <bookmark mark='d'/> "
+            "Everything you use online has had to choose between those two."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("photo > world > face"), r"you see the new one, a friend the old one"),
+                B.Panel(picture("phone or phone"), r"which page is the real one?"),
+                B.Panel(picture("server_rack > world > server_rack"), r"many copies, and news that travels"),
+                B.Panel(picture("cable_cut > hourglass"), r"wait for everyone, and one cut stops you"),
+                B.Panel(picture("scales"), r"everything online has to choose"),
+            ])
+        self.clear_scene()
 
     def job(self):
         j = load("job")

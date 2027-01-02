@@ -35,6 +35,11 @@
   "Why do schema changes need two releases?": "模式变更为什么需要两次发布？",
   "Old and new code share the database during rollout": "推出期间新旧代码共用数据库",
   "Why progressive rollout?": "为什么要渐进式推出？",
-  "Small exposure first; rare bugs need traffic": "先小范围暴露；罕见的错误需要流量"
+  "Small exposure first; rare bugs need traffic": "先小范围暴露；罕见的错误需要流量",
+  "April 2005: Linux loses its tool": "2005年4月：Linux 失去了工具",
+  "one program, thousands of hands": "一个程序，千百双手",
+  "Torvalds starts to write his own": "托瓦兹开始自己写",
+  "ready in days": "几天就能用",
+  "how does it hold the world's code?": "它怎样装下全世界的代码？"
  }
 }

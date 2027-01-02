@@ -87,13 +87,13 @@ class Hook(WatchScene):
             side.width = 5.2
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "Here they are, timed on this shared machine. <bookmark mark='a'/> The first marked point is a "
-            "thousand elements. Read its measured ratio beside the plot. <bookmark mark='b'/> The second is "
-            "sixty-five thousand elements. <bookmark mark='c'/> The last is sixteen million. All five native "
-            'trials, the compiler flags and the complete sum checks are retained. The plotted minima describe '
-            "this workload on this host, and can change on another run. <bookmark mark='d'/> Big O still "
-            'describes growth; the measurements add information about these implementations. This part builds '
-            'everyday algorithmic tools, then asks what their concrete costs are.'
+            
+            "Here are the times. <bookmark mark='a'/> At a thousand numbers, the two are already apart. <bookmark "
+            "mark='b'/> At sixty-five thousand, the gap has grown. <bookmark mark='c'/> At sixteen million, it is "
+            "enormous. Your computer would give other numbers, but it would not close the gap. <bookmark "
+            "mark='d'/> On paper these two programs are equally good. So when two ideas look the same on paper, "
+            "how do you choose? This part builds the tools programmers use every day, and asks what each of them "
+            "really costs."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ax), FadeIn(side[4]))
             vo.wait_until("a")

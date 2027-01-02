@@ -84,6 +84,11 @@
   "How do table formats get atomic commits?": "表格式怎样得到原子提交？",
   "A new snapshot file, swapped in one pointer": "一个新的快照文件，靠换一个指针生效",
   "Why does skew slow a shuffle?": "倾斜为什么拖慢洗牌？",
-  "A hot key sends its rows to one worker": "一个热键把它的行都发给一个工作节点"
+  "A hot key sends its rows to one worker": "一个热键把它的行都发给一个工作节点",
+  "how many are watching now?": "现在有多少人在看？",
+  "the answer changes as you count": "一边数，答案一边变",
+  "some news arrives late": "有些消息来得晚",
+  "there is no last message": "没有最后一条消息",
+  "late, out of order, and twice": "迟到、乱序，还重复"
  }
 }

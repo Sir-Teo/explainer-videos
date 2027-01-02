@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, chips, code, load, region)
 
@@ -11,15 +12,32 @@ from videos.cs.cs12.common import (BG, CODE, CTRL, DATA, FUNC, HEAD, NO, PART, Y
 class Hook(WatchScene):
     def construct(self):
         self.outage()
+        self.small()
         self.reading()
-        self.preview()
         self.title(PART)
 
-    # ------------------------------------------------------------------
     def outage(self):
+        with self.voiceover(
+            "On the second of July 2019, websites all over the world stopped answering. For twenty-seven minutes, "
+            "visitors saw an error page. <bookmark mark='a'/> Nobody had attacked anything. <bookmark mark='b'/> "
+            "An engineer at Cloudflare, a company that stands in front of millions of websites, had added one new "
+            "rule for spotting attacks. Inside the rule was a short search pattern. <bookmark mark='c'/> Checking "
+            "that pattern took so many steps that processors all over the network had no time for anything else. "
+            "<bookmark mark='d'/> How can a few characters of text bring down that many computers?"
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("outage"), r"27 minutes of error pages"),
+                B.Panel(picture("!bug"), r"it was not an attack"),
+                B.Panel(B.row(B.pic('shield_check', 2.6), pix.mono('.*(?:.*=.*)', HEAD, 90), buff=0.8), r"one new rule, one short pattern"),
+                B.Panel(picture("chip > explosion"), r"too many steps, no time left"),
+                B.Panel(picture("code_page > server_rack*4"), r"how can so little stop so much?"),
+            ])
+        self.clear_scene()
+
+    # ------------------------------------------------------------------
+    def small(self):
         b = load("blowup")
-        cf = load("cloudflare")
-        head = label(r"Six characters that stop a computer", font_size=36).to_edge(UP, buff=0.35)
+        head = label(r"Six characters are enough", font_size=36).to_edge(UP, buff=0.35)
         pat = Text("(a+)+b", font="DejaVu Sans Mono", font_size=40, color=HEAD).next_to(head, DOWN, buff=0.4)
         sub = label(r"matched against \texttt{aaa\dots a}, \ with no \texttt{b}: \ the answer is ``no''", font_size=22,
                     color=GREY_A).next_to(pat, DOWN, buff=0.2)
@@ -46,23 +64,15 @@ class Hook(WatchScene):
         if censored:
             result_text += rf"; {censored[0]['n']}: timeout at 30 s"
         big = label(result_text, font_size=19, color=NO).next_to(gl, DOWN, buff=.35).align_to(gl, LEFT)
-        cfl = VGroup(label(r"2 July 2019: \ Cloudflare", font_size=22, color=HEAD),
-                     label(r"one new firewall rule containing \texttt{.*(?:.*=.*)}", font_size=18, color=GREY_A),
-                     flush(r"every CPU serving its web traffic, \ worldwide, \\ at 100\% \ for 27 minutes",
-                           font_size=18, color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.1).next_to(big, DOWN, buff=0.45)
-        cfl.align_to(gl, LEFT)
         with self.voiceover(
             (
-            "Six characters expose an expensive way to say no. The pattern means one or more a's, repeated, "
-            "followed by b. <bookmark mark='a'/> Match it against a string containing only a's. No match exists. "
-            "<bookmark mark='b'/> On this failing family, the recorded Python timings grow roughly fourfold for "
-            "every two added a's. Read the measured values on the graph; a timeout records a limit, not a "
-            "completed duration. <bookmark mark='c'/> GNU grep handles a much longer input efficiently here. Its "
-            "displayed estimate subtracts a separately measured process baseline and clamps negative differences "
-            "to zero; it is a noisy timing proxy, not an exact engine-only cost. <bookmark mark='d'/> In July "
-            "2019, a new Cloudflare firewall rule with overlapping repetitions exhausted CPU across its network. "
-            "The outage lasted twenty-seven minutes. We will separate that incident from our simplified "
-            "experiment and explain how the search space grows."
+            
+            "Six characters are enough to see it. This pattern means one or more a's, repeated, followed by b. "
+            "<bookmark mark='a'/> Give it a line of nothing but a's. There is no b, so the answer is no. "
+            "<bookmark mark='b'/> But watch how long Python takes to say so. Every two letters we add make it "
+            "about four times slower. <bookmark mark='c'/> Another program, grep, looks for the very same pattern "
+            "in a line far longer, and hardly notices. One of them is trying every possible way to cut the line "
+            "into groups. The other never tries the same thing twice."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(pat))
@@ -73,8 +83,6 @@ class Hook(WatchScene):
             self.play(FadeIn(pyl), FadeIn(big))
             vo.wait_until("c")
             self.play(FadeIn(gl))
-            vo.wait_until("d")
-            self.play(FadeIn(cfl, shift=UP * 0.1))
         self.wait(0.3)
         self.clear_scene()
 
@@ -105,33 +113,3 @@ class Hook(WatchScene):
             self.play(FadeIn(trl))
         self.wait(0.3)
         self.clear_scene()
-
-    # ------------------------------------------------------------------
-    def preview(self):
-        def machine():
-            # the machine for (0|1)*1: stay, or guess that this 1 is the last
-            a, b = np.array([-1.6, 0, 0]), np.array([1.6, 0, 0])
-            loop = CurvedArrow(a + [-0.3, 0.55, 0], a + [0.3, 0.55, 0], angle=-4.2, stroke_width=6, color=GREY_B, tip_length=0.25)
-            g = VGroup(loop, Arrow(a, b, buff=0.68, stroke_width=6, color=GREY_B), Circle(radius=0.6, stroke_width=6, color=DATA).move_to(a), Circle(radius=0.6, stroke_width=6, color=YES).move_to(b), Circle(radius=0.48, stroke_width=5, color=YES).move_to(b))
-            return g.add(MathTex("0,1", font_size=60, color=DATA).next_to(loop, UP, buff=0.12), MathTex("1", font_size=60, color=DATA).move_to([0, 0.45, 0]))
-        with self.voiceover(
-            (
-            "We will connect five views of reading a program. <bookmark mark='a'/> Regular expressions and finite "
-            "automata describe the same languages, with explicit constructions between them. <bookmark mark='b'/> "
-            "Engine strategy explains why this failing pattern is fast in grep and expensive in the measured "
-            "Python engine. <bookmark mark='c'/> A proof shows why finite memory cannot handle arbitrary nesting; "
-            "a stack supplies the missing memory. <bookmark mark='d'/> Grammars then turn tokens into trees, "
-            "using several top-down and bottom-up parsing methods. <bookmark mark='e'/> Finally, the Pebble lexer "
-            "and parser read the Job, ready for the compiler in the next part."
-        )
-        ) as vo:
-            B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(B.pic("code_page", 2.4), B.arrow(), pix.tree(("", ("", "", ""), ("", "", "")), dx=1.0, dy=1.0, color=YES, r=0.28), buff=0.8), r"how is a program read?", HEAD),
-                B.Panel(B.row(pix.mono("(0|1)*1", CODE, 80), pix.math(r"\Longleftrightarrow", WHITE, 90), machine(), buff=0.5), r"patterns and machines: the same languages", DATA),
-                B.Panel(B.row(B.named(B.pic("clock", 1.9), r"grep", YES, 56), B.named(B.pic("hourglass", 1.9), r"Python", NO, 56), buff=1.8), r"one pattern, two engines", NO),
-                B.Panel(B.row(pix.mono("((((...))))", CTRL, 80), pix.over(*[pix.box("(", CTRL, 48, w=1.6, h=0.6) for _ in range(4)], buff=0.06), buff=1.0), r"nesting needs a memory: a stack", CTRL),
-                B.Panel(B.row(pix.mono("id + id * id", CODE, 72), B.arrow(), pix.tree(("+", "id", ("$*$", "id", "id")), dx=1.4, dy=1.0, color=YES, r=0.42, size=42), buff=0.7), r"grammars turn tokens into trees", YES),
-                B.Panel(B.row(D.bookshelf(2.4), B.arrow(), pix.box(r"lexer", FUNC, 60), B.arrow(), pix.box(r"parser", FUNC, 60), buff=0.5), r"and Pebble's own, reading the Job", FUNC),
-            ])
-        self.clear_scene()
-

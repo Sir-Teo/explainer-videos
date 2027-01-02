@@ -127,6 +127,10 @@
   "How does Pebble print without I/O instructions?": "没有 I/O 指令，Pebble 怎么打印？",
   "Memory-mapped I/O: stores to a device's address": "存储器映射 I/O：往设备的地址存数",
   "What must the hardware do when an interrupt arrives?": "中断到来时，硬件必须做什么？",
-  "Finish the instruction, save the pc, jump to a handler": "做完这条指令，保存 pc，跳到处理程序"
+  "Finish the instruction, save the pc, jump to a handler": "做完这条指令，保存 pc，跳到处理程序",
+  "ENIAC: one machine, one room": "ENIAC：一台机器，一个房间",
+  "a new problem: days of moving cables": "换一个问题：搬几天电缆",
+  "a new program: one tap": "换一个程序：点一下",
+  "one idea turns gates into a computer": "一个想法，把门变成计算机"
  }
 }

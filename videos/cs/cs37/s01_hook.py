@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.industry import draw as D
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs37.common import (ACKC, CCC, CCN, DATA, HEAD, LOSS, NO, PART, SEG, YES, load, window_axes)
 
@@ -25,9 +28,29 @@ def hbars(rows, width=7.0, h=0.5, gap=0.32, vmax=None, font=20, unit=" s"):
 
 class Hook(WatchScene):
     def construct(self):
+        self.berkeley()
         self.fetch()
         self.windows()
         self.title(PART)
+
+    def berkeley(self):
+        with self.voiceover(
+            "In October 1986 two buildings in Berkeley, a few hundred yards apart, could hardly talk to each "
+            "other. Their link usually carried thirty-two thousand bits a second. Now it carried forty. A page of "
+            "text would have taken minutes. <bookmark mark='a'/> The line wasn't broken. It was completely busy. "
+            "<bookmark mark='b'/> It was full of copies of messages that had already arrived. Each computer heard "
+            "nothing back, so it sent everything again, and made the jam worse. <bookmark mark='c'/> The young "
+            "internet was choking on its own impatience. <bookmark mark='d'/> It was saved by a rule that every "
+            "computer follows by itself, with nobody in charge. Your phone is following it now."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(D.office_tower(1.3), B.say_(r'40 bits/s', '#FF7A7A', 100), D.office_tower(1.3), buff=0.8), r"Berkeley, October 1986"),
+                B.Panel(picture("!cable_cut"), r"the line was not broken"),
+                B.Panel(picture("envelope*9"), r"copies of copies of copies"),
+                B.Panel(picture("truck*9"), r"a traffic jam, made by impatience"),
+                B.Panel(picture("phone = phone"), r"one rule, and nobody in charge"),
+            ])
+        self.clear_scene()
 
     def fetch(self):
         j = load("job")

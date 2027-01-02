@@ -24,6 +24,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "In October 1986 two buildings in Berkeley, a few hundred yards apart, could hardly talk to each other. Their link usually carried thirty-two thousand bits a second. Now it carried forty. A page of text would have taken minutes.":
+        "1986年10月，伯克利的两栋楼相距几百码，却几乎没法互相通话。它们之间的链路平常每秒传三万二千比特，现在只有四十。一页文字要传好几分钟。<bookmark mark='a'/>线路没有断。它忙得满满当当。<bookmark mark='b'/>里面塞满了早已送达的消息的副本。每台计算机听不到回音，就把所有东西再发一遍，把堵塞弄得更糟。<bookmark mark='c'/>年轻的互联网被自己的急躁噎住了。<bookmark mark='d'/>救了它的是一条规则，每台计算机各自遵守，没有人指挥。你的手机此刻就在遵守它。",
     # ------------------------------------------------------------------ s01_hook
     "The thirty novels we have been counting all series live,":
         "我们整个系列都在统计的那三十部小说，这一次存放在法兰克福的一台服务器上。旧金山的 Pebble 1 去取它们：二十五兆字节，一万七千个分组，路径的往返时间是一百零八毫秒，还有每秒一百兆比特的余量可用。"
@@ -149,8 +152,8 @@ ZH = {
     # ------------------------------------------------------------------ s07_collapse
     "Chapter six. Congestion collapse.":
         "第六章。拥塞崩溃。",
-    "In October 1986, the link between the Lawrence Berkeley":
-        "1986 年 10 月，劳伦斯伯克利实验室和加州大学伯克利分校之间的那条链路，两地相距四百码，中间隔着三台路由器，平时每秒能传三"
+    "Back to Berkeley. In October 1986, the link between the Lawrence Berkeley":
+        "回到伯克利。1986 年 10 月，劳伦斯伯克利实验室和加州大学伯克利分校之间的那条链路，两地相距四百码，中间隔着三台路由器，平时每秒能传三"
         "十二千比特。<bookmark mark='a'/>后来，一连好几天，它每秒只传四十比特。下降了一千倍，而链路并没有闲着：它们忙"
         "得满满当当。<bookmark mark='b'/>当时的每一个 TCP，都以接收方允许的最快速度发出整个窗口，完全不考虑中间的"
         "网络。路由器里的队列溢出，丢弃分组。重传定时器没有把分组在队列里等待的时间算进去，于是对那些只是被耽搁了的分组也触发了超时。链路"

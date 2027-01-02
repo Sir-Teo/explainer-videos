@@ -11,7 +11,6 @@ from videos.cs.cs20.common import (COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, b
 class Hook(WatchScene):
     def construct(self):
         self.kilobytes()
-        self.coins()
         self.title(PART)
 
     def kilobytes(self):
@@ -52,28 +51,3 @@ class Hook(WatchScene):
             self.play(FadeIn(how))
         self.wait(0.3)
         self.clear_scene()
-
-    def coins(self):
-        def cut():
-            at = {"a": (0, 0.9), "b": (0, -0.9), "c": (1.5, 0), "d": (4.3, 0), "e": (5.8, 0.9), "f": (5.8, -0.9)}
-            return pix.graph(at, ["ab", "ac", "bc", "cd", "de", "df", "ef"], names={k: "" for k in at}, hot=["cd"], hue=NO, colors={"d": YES, "e": YES, "f": YES}, r=0.34)
-        with self.voiceover(
-            (
-            "That is the theme of this part: a coin flip can stand in for cleverness. <bookmark mark='a'/> With "
-            'exact arithmetic we can check a claimed matrix product with a quadratic number of arithmetic '
-            "operations. <bookmark mark='b'/> We can find a network's minimum cut by contracting random edges. "
-            "<bookmark mark='c'/> We can rapidly reject composite three-hundred-digit numbers and generate probable "
-            "primes, useful for the RSA construction in Part 30. <bookmark mark='d'/> And we can estimate stream "
-            'statistics using much less storage. The mathematical guarantees depend on the stated randomness model; '
-            'the fixed hash implementations also need empirical checks.'
-        )
-        ) as vo:
-            B.storyboard(self, vo, "abcd", [
-                B.Panel(B.row(D.coin(1.5), label("=", font_size=130), B.pic("light_bulb", 2.8), buff=0.9), r"a coin flip can stand in for cleverness", HEAD),
-                B.Panel(B.row(pix.math(r"A \cdot B \stackrel{?}{=} C", DATA, 170), pix.math(r"n^2", YES, 150), buff=1.2), r"check a product without redoing it", DATA),
-                B.Panel(cut(), r"find a network's weakest point", LAM),
-                B.Panel(B.row(pix.mono("29384...70237", CTRL, 70), B.arrow(), pix.box(r"prime?", YES, 64), buff=0.6), r"primes with three hundred digits", YES),
-                B.Panel(B.row(B.pic("stream", 2.6), B.arrow(), pix.cells([""] * 4, color=HEAD, side=0.9), buff=0.8), r"a whole stream, in a few counters", HEAD),
-            ])
-        self.clear_scene()
-

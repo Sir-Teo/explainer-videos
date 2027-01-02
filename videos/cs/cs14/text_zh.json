@@ -95,6 +95,12 @@
   "Propositions as types: a proof is a...?": "命题即类型：证明是一个……？",
   "Program of that type": "具有那个类型的程序",
   "What does linearity restrict?": "线性限制了什么？",
-  "How many times a value is used: exactly once": "一个值被使用的次数：恰好一次"
+  "How many times a value is used: exactly once": "一个值被使用的次数：恰好一次",
+  "no numbers, no plus, no true": "没有数字，没有加号，没有真",
+  "functions in, functions out": "函数进，函数出",
+  "what is left?": "还剩下什么？",
+  "everything a computer can do": "计算机能做的一切",
+  "Two plus three, \\ with no numbers": "二加三，没有数字",
+  "A word counter, \\ with no types written down": "一个数单词的程序，没写任何类型"
  }
 }

@@ -38,5 +38,6 @@
  "Take a worst-case input and add a little random noise. Does it stay a worst case?": "拿一个最坏情况的输入，加一点随机噪声。它还是最坏情况吗？",
  "Usually not. That's smoothed analysis, and it explains why some exponential-worst-case algorithms work in practice.": "通常不是。这就是平滑分析，它解释了为什么一些最坏情况是指数的算法在实践中很好用。",
  "Last checkpoint. Amortized cost is an average over what? And what does the master theorem compare?": "最后一个检查点。均摊代价是在什么上面的平均？主定理比较的是什么？",
- "Over any sequence of operations, with no randomness. And the work at the root against the number of leaves.": "在任意一串操作上的平均，不涉及随机性。而主定理比较的是根部的工作量和叶子的数目。"
+ "Over any sequence of operations, with no randomness. And the work at the root against the number of leaves.": "在任意一串操作上的平均，不涉及随机性。而主定理比较的是根部的工作量和叶子的数目。",
+ "Look for one name in a phone book with a million names. <bookmark mark='a'/> Start on page one and read every name. On average you will read half a million of them. <bookmark mark='b'/> Or open the book in the middle, see which half the name must be in, and throw the other half away. Do that again, and again. Twenty looks, and you have it. <bookmark mark='c'/> Now give the first reader a brain a thousand times faster. Five hundred thousand names feel like five hundred. Twenty looks still wins. <bookmark mark='d'/> A better idea can beat a better machine. How far does that go?": "在一本有一百万个名字的电话簿里找一个名字。<bookmark mark='a'/>从第一页开始，一个一个读。平均要读五十万个。<bookmark mark='b'/>或者从中间翻开，看这个名字该在哪一半，把另一半扔掉。再来一次，再来一次。看二十次，就找到了。<bookmark mark='c'/>现在给第一个人一颗快一千倍的大脑。五十万个名字就像五百个。看二十次的人还是赢。<bookmark mark='d'/>更好的想法能胜过更好的机器。这能走多远？"
 }

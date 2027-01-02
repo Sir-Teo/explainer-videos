@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs59.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -8,9 +10,28 @@ PALETTE = [YES, DATA, HEAD, NO, LAM, KERN]
 
 class Hook(WatchScene):
     def construct(self):
+        self.liar()
         self.ring()
-        self.questions()
         self.title(PART)
+
+    def liar(self):
+        with self.voiceover(
+            "Three friends are deciding by text message whether to meet tonight. <bookmark mark='a'/> Two of them "
+            "are honest. One is a liar, and you don't know which. <bookmark mark='b'/> The liar tells you yes, "
+            "and tells your other friend no. So you compare notes, and your stories don't match. <bookmark "
+            "mark='c'/> Is the liar the one who told you yes? Or is it the friend who says they heard no? From "
+            "where you sit, both look exactly the same. <bookmark mark='d'/> With three people, no plan can save "
+            "you. With four, one can. Computers have this problem too, whenever one of them breaks in the worst "
+            "possible way."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("phone*3"), r"three friends, one decision"),
+                B.Panel(picture("p3/1"), r"one of them is lying"),
+                B.Panel(B.row(B.say_(r'yes', '#4CD98A', 130), B.pic('envelope', 2.2), B.say_(r'no', '#FF7A7A', 130), buff=0.9), r"a different story for each"),
+                B.Panel(picture("mask or mask"), r"who is the liar?"),
+                B.Panel(picture("p4/1"), r"three can't win. Four can"),
+            ])
+        self.clear_scene()
 
     def ring(self):
         c = load("cv")
@@ -69,43 +90,5 @@ class Hook(WatchScene):
             self.play(Indicate(counter, color=YES))
         self.wait(0.4)
         self.clear_scene()
-
-    def questions(self):
-        head = label(r"Locality, \ faults and impossibility", font_size=36).to_edge(UP, buff=0.3)
-        tiles = VGroup()
-        for t, d, c in ((r"what can be computed locally?", r"in $t$ rounds a process sees only its $t$-hop "
-                         r"neighbourhood; \ Linial \ (1992): \ three-colouring a ring needs $\Omega(\log^* n)$", HEAD),
-                        (r"what can be agreed?", r"three processes cannot survive one liar; \ $f$ crashes need $f + 1$ "
-                         r"rounds; \ asynchrony makes it impossible \ (FLP, \ Part 38)", NO),
-                        (r"what can be computed at all?", r"$k$-set agreement is impossible, \ and the proof is "
-                         r"Sperner's lemma from topology \ (1993)", LAM)):
-            r = RoundedRectangle(width=4.1, height=2.8, corner_radius=0.15, stroke_color=c, stroke_width=2,
-                                 fill_color=BG, fill_opacity=1)
-            g = VGroup(label(t, font_size=21, color=c), wrapped_label(d, 3.7, font_size=18, color=GREY_A)).arrange(
-                DOWN, buff=0.25).move_to(r)
-            tiles.add(VGroup(r, g))
-        tiles.arrange(RIGHT, buff=0.3).next_to(head, DOWN, buff=0.6)
-        foot = wrapped_label(r"Part 38 built Raft; \ this part is the theory underneath", 12.4, font_size=21,
-                             color=WHITE).to_edge(DOWN, buff=0.6)
-        with self.voiceover(
-            "This part asks three questions. <bookmark mark='a'/> What can be computed locally, when each process "
-            "sees only a few hops? Nathan Linial proved in 1992 that our seven rounds are essentially the best "
-            "possible: no algorithm can three-colour a ring in fewer than about log star of n rounds. "
-            "<bookmark mark='b'/> What can be agreed when processes fail? Three processes cannot reach agreement if "
-            "one of them lies; f crashes need f plus one rounds; and with no clocks at all, Part 38's FLP theorem "
-            "rules agreement out. <bookmark mark='c'/> And what can be computed at all? Some tasks are impossible "
-            "for reasons that turned out to be topological. <bookmark mark='d'/> Part 38 built Raft. This part is the "
-            "theory underneath it."
-        ) as vo:
-            self.play(FadeIn(head))
-            for mk, t in zip("abc", tiles):
-                vo.wait_until(mk)
-                self.play(FadeIn(t, shift=UP * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
-        self.wait(0.4)
-        self.clear_scene()
-
-
 
 _ = (BG, DATA, KERN, LAM, NO, YES)

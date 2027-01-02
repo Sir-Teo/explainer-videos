@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs11.common import (BG, CODE, COST, CTRL, DATA, FILE_COLORS, FUNC, HEAD, NO, PART, YES, code, load,
                                    region)
@@ -11,40 +12,27 @@ from videos.cs.cs11.common import (BG, CODE, COST, CTRL, DATA, FILE_COLORS, FUNC
 
 class Hook(WatchScene):
     def construct(self):
-        self.files()
+        self.worm()
         self.attack()
-        self.preview()
         self.title(PART)
 
-    # ------------------------------------------------------------------
-    def files(self):
-        pl = load("pebblelink")
-        job = load("job")["rows"][1]
-        head = label(r"The Job, \ as four files", font_size=36).to_edge(UP, buff=0.35)
-        tiles = VGroup()
-        for k, o in enumerate(pl["objects"]):
-            c = FILE_COLORS[k]
-            t = VGroup(region(2.6, 1.3, o["name"].replace(".o", ".s"), c, font_size=24),
-                       label(rf"{o['text']} bytes of code \\ {len(o['relocs'])} holes to fill", font_size=17,
-                             color=GREY_A))
-            t[1].next_to(t[0], DOWN, buff=0.12)
-            tiles.add(t)
-        tiles.arrange(RIGHT, buff=0.45).shift(UP * 0.8)
-        arrow = Arrow(UP * -0.5, DOWN * 1.3, color=HEAD, stroke_width=4)
-        linked = region(8.0, 0.7, rf"one program: \ {pl['image']} bytes, \ entry at address 0", HEAD, font_size=22)
-        linked.next_to(arrow, DOWN, buff=0.15)
-        res = label(rf"chapter 1: \ the same top twenty as Part 6's program, \ "
-                    rf"{job['v1']:,} instructions against {job['v0']:,}", font_size=22, color=YES).to_edge(DOWN,
-                                                                                                    buff=0.35)
-        with self.voiceover("Until now every Pebble program has been one file of assembly, written by hand, that the machine runs from address zero. Real programs are not like that. <bookmark mark='a'/> Here is the Job again, written the way a compiler would write it: four separate files. The main loop; the word table, now a linked list of nodes on a heap; a memory allocator; and the input and output routines. Each is assembled on its own, and each has holes in it: places where it uses a name, like lookup or alloc, whose address it cannot know. <bookmark mark='b'/> A linker fills the holes and joins the four into one program. <bookmark mark='c'/> It prints exactly the same twenty words as Part 6's program, and on the first chapter it is even a little faster.") as vo:
-            self.play(FadeIn(head), run_time=0.5)
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.2) for t in tiles], lag_ratio=0.25), run_time=0.6)
-            vo.wait_until('a')
-            vo.wait_until('b')
-            self.play(GrowArrow(arrow), FadeIn(linked))
-            vo.wait_until('c')
-            self.play(FadeIn(res))
-        self.wait(0.3)
+    def worm(self):
+        with self.voiceover(
+            "On the second of November 1988, computers all over the young internet slowed to a crawl. <bookmark "
+            "mark='a'/> A graduate student had let loose a program that copied itself from one machine to the "
+            "next. <bookmark mark='b'/> One of its ways in was a small service that answered a simple question: "
+            "who is this user? It had put aside room for five hundred and twelve characters, and it never checked "
+            "how long the question was. <bookmark mark='c'/> The program sent a longer one. What didn't fit "
+            "landed on top of the service's own notes about what to do next. <bookmark mark='d'/> And the machine "
+            "did what the new notes said."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("laptop > hourglass"), r"2 November 1988"),
+                B.Panel(picture("laptop > bug > laptop"), r"a program that copies itself"),
+                B.Panel(B.row(B.pic('envelope', 2.2), B.arrow(), B.named(pix.cells(['']*8, color=DATA, side=0.8), r'room for 512', size=40), buff=0.6), r"nobody checked the length"),
+                B.Panel(picture("stack_smash"), r"the question was too long"),
+                B.Panel(picture("trojan > laptop"), r"and the machine obeyed"),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------
@@ -73,19 +61,3 @@ class Hook(WatchScene):
             self.play(FadeIn(why))
         self.wait(0.3)
         self.clear_scene()
-
-    # ------------------------------------------------------------------
-    def preview(self):
-        with self.voiceover(
-            "The route through this part connects representation to behavior. <bookmark mark='a'/> Bytes, alignment, arrays and typed pointers explain where data goes. <bookmark mark='b'/> Calling conventions and frames explain how separately compiled functions cooperate. <bookmark mark='c'/> A recorded allocation trace lets us compare five simulated policies under explicit accounting rules. <bookmark mark='d'/> Object files, linking and loading connect Pebble's small implementation to compiled host examples. <bookmark mark='e'/> Finally, undefined behavior and a toy stack overwrite show why bounds, lifetime rules and defense coverage matter. Each measurement belongs to its stated program, model and build."
-        ) as vo:
-            B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(B.pic("code_page", 2.2), B.arrow(), pix.over(*[pix.box("", c, 30, w=2.6, h=0.6) for c in (CTRL, GREY_D, YES, DATA)], buff=0.05), buff=0.9), r"where do a program's things live?", HEAD),
-                B.Panel(B.row(pix.cells(("4D", "61", "72", "00"), color=DATA, side=1.2, size=52), B.arrow(1.2, HEAD).rotate(PI), pix.box(r"pointer", HEAD, 60), buff=0.5), r"bytes, arrays and pointers", DATA),
-                B.Panel(B.row(pix.over(*[pix.box(t, CTRL, 48, w=3.2, h=0.8) for t in (r"main", r"count", r"find")], buff=0.06), B.arrow(), pix.mono("ret", CTRL, 90), buff=0.8), r"calls: a stack of frames", CTRL),
-                B.Panel(pix.cells([""] * 12, color=YES, lit=(0, 1, 4, 5, 6, 9), side=0.95), r"the heap: five ways to hand out memory", YES),
-                B.Panel(B.row(*[pix.box(t, FUNC, 52) for t in (r"job.o", r"lib.o")], B.arrow(), pix.box(r"program", YES, 60), buff=0.5), r"linking pieces into one", FUNC),
-                B.Panel(B.row(B.pic("stack_smash", 2.6), B.pic("shield_check", 2.4), buff=1.0), r"an attack, and the defences", NO),
-            ])
-        self.clear_scene()
-

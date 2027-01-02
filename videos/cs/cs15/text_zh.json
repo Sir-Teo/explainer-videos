@@ -202,6 +202,11 @@
   "The live data, not the heap": "存活数据，而不是堆",
   "$L$: \\ copied": "$L$：复制",
   "$S - L$: \\ room for new words": "$S - L$：新字的空间",
-  "a semispace of size $S$": "大小为 $S$ 的半空间"
+  "a semispace of size $S$": "大小为 $S$ 的半空间",
+  "Mars, January 2004": "火星，2004年1月",
+  "too many files, too little memory": "文件太多，内存太少",
+  "run out, restart, run out again": "用光，重启，再用光",
+  "throw away what nobody needs": "扔掉没人需要的",
+  "who gives the memory back?": "谁来把内存还回去？"
  }
 }

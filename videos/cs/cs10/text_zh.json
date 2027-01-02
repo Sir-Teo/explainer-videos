@@ -107,6 +107,10 @@
   "Amdahl or Gustafson: which assumes a fixed problem?": "阿姆达尔还是古斯塔夫森：哪个假定问题固定？",
   "Amdahl": "阿姆达尔",
   "Why does the 0--1 principle make checking networks easy?": "为什么零一原理让检查网络变得容易？",
-  "Zeros and ones suffice: $2^n$ inputs, not $n!$": "零和一就够：$2^n$ 个输入，而不是 $n!$ 个"
+  "Zeros and ones suffice: $2^n$ inputs, not $n!$": "零和一就够：$2^n$ 个输入，而不是 $n!$ 个",
+  "Intel's chief, on his knees": "英特尔的掌门人，跪了下来",
+  "promised, then cancelled": "承诺过，又取消了",
+  "wait a year, and it runs faster": "等一年，就更快",
+  "then the clock stopped": "后来时钟停住了"
  }
 }

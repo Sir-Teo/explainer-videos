@@ -11,7 +11,6 @@ from videos.cs.cs21.common import (COST, CTRL, DATA, HEAD, LAM, NO, PART, YES, b
 class Hook(WatchScene):
     def construct(self):
         self.search()
-        self.more()
         self.title(PART)
 
     def search(self):
@@ -41,17 +40,3 @@ class Hook(WatchScene):
             self.play(FadeIn(res))
         self.wait(0.3)
         self.clear_scene()
-
-    def more(self):
-        with self.voiceover(
-            "Text is the oldest kind of data, and this part is about four things we do to it. <bookmark mark='a'/> We search it, with automata built from patterns and with indexes of every suffix. <bookmark mark='b'/> We compress it. zlib squeezes the novels to about a third, and sorting followed by coding can compress it further. <bookmark mark='c'/> We compare it: an exact shortest diff is a shortest path on a grid, and we will run one on the history of this course's own syllabus. <bookmark mark='d'/> And we synchronize it, sending only what changed, found with the rolling hashes of Part 20."
-        ) as vo:
-            B.storyboard(self, vo, "abcd", [
-                B.Panel(B.row(B.pic("quill", 2.4), D.book(2.1), B.arrow(), pix.bits("0110100001101001", size=52), buff=0.6), r"text is the oldest data", HEAD),
-                B.Panel(B.row(pix.cells(tuple("the king"), color=GREY_B, lit=(4, 5, 6, 7), side=0.95, size=52), D.magnifier(0.85), buff=0.6), r"search it", DATA),
-                B.Panel(B.row(D.bookshelf(3.0), B.arrow(), D.bookshelf(1.2), buff=0.9), r"squeeze it to a third", YES),
-                B.Panel(B.row(B.pic("two_docs", 2.8), pix.math(r"\neq", LAM, 150), buff=0.9), r"compare it", LAM),
-                B.Panel(B.row(D.laptop(2.4), B.arrow(), pix.cells((r"", r"new", r""), colors=[GREY_D, HEAD, GREY_D], side=1.2, size=44), B.arrow(), D.laptop(2.4), buff=0.4), r"and send only what changed", HEAD),
-            ])
-        self.clear_scene()
-

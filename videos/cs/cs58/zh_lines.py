@@ -19,6 +19,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "You tidy up a piece of code. You rename things, you move things, you make it half as long.":
+        "你整理一段代码。改名字，挪位置，把它缩短一半。<bookmark mark='a'/>你跑了测试，全通过了。<bookmark mark='b'/>它还是同一个程序吗？<bookmark mark='c'/>测试只试了几百个输入。可能的输入比宇宙里的原子还多，没有人试过那些。<bookmark mark='d'/>要说两个程序相同，先得说清一个程序是什么意思。而这竟有三种不同的答案。",
     # ------------------------------------------------------------------ s01_hook
     'f"What does a program mean? Here is factorial,':
         "一个程序意味着什么？这里是阶乘，以及三种不同的回答。<bookmark mark='a'/>第一种，作为步骤：含义就是机器拿它做了什么。我们的解释器把 fact 3 改写了"

@@ -42,6 +42,11 @@
   "return and bind": "return 和 bind",
   "What is a proposition under Curry--Howard?": "在柯里--霍华德之下，命题是什么？",
   "A type; its proofs are programs": "一个类型；它的证明就是程序",
-  "one program, three answers": "一个程序，三种回答"
+  "one program, three answers": "一个程序，三种回答",
+  "tidy it, shorten it": "整理它，缩短它",
+  "the tests pass": "测试通过",
+  "is it still the same program?": "还是同一个程序吗？",
+  "nobody tried the rest": "其余的没有人试过",
+  "what does a program mean?": "一个程序是什么意思？"
  }
 }

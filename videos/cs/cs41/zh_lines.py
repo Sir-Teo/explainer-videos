@@ -16,6 +16,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "In April 2005 the people who write Linux lost the tool that held their work together.":
+        "2005年4月，编写 Linux 的人失去了把他们的工作拢在一起的工具。<bookmark mark='a'/>世界各地的程序员都在改同样的几百万行代码，一家公司曾让他们免费使用它的程序来记录这一切。后来它收回了许可。<bookmark mark='b'/>Linux 的创始人林纳斯·托瓦兹停下手头的工作，开始写一个替代品。<bookmark mark='c'/>几天之内，这个新工具就管起了自己的代码。几周之内，它管起了 Linux。<bookmark mark='d'/>他叫它 git。如今你用的大多数软件都存在里面。这么快造出来的东西，怎么能装下全世界的工作，又几乎从不丢失？",
     # ------------------------------------------------------------------ s01_hook
     "Version control is older than most of computing's habits.":
         "版本控制比计算领域的大多数习惯都要古老。<bookmark mark='a'/>在70年代和80年代，SCCS 和 RCS 一次只跟踪一个文件，要修改一个文件，就得先把它锁住。"

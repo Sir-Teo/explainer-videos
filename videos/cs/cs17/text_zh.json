@@ -225,6 +225,14 @@
   "What does union-find cost per operation?": "并查集每个操作的代价是多少？",
   "Inverse Ackermann: at most about 4": "反阿克曼函数：最多约 4",
   "Hash table or search tree: which keeps order?": "哈希表还是搜索树：哪个保持有序？",
-  "The search tree": "搜索树"
+  "The search tree": "搜索树",
+  "leave a coat, get a number": "寄存外套，拿个号码",
+  "nobody had to search": "没有人需要找",
+  "the number says which hook": "号码说明是哪个挂钩",
+  "from a word to a place": "从单词到位置",
+  "how can more take no longer?": "更多，为什么不更久？",
+  "one message, nearly five hours": "一条消息，将近五小时",
+  "every word, the same number": "每个单词，同一个数",
+  "every coat on one hook": "所有外套，一个挂钩"
  }
 }

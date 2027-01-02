@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, code, load, mono,
                                    sawtooth, words)
@@ -11,10 +12,29 @@ from videos.cs.cs15.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, 
 
 class Hook(WatchScene):
     def construct(self):
+        self.rover()
         self.question()
         self.heap()
-        self.preview()
         self.title(PART)
+
+    def rover(self):
+        with self.voiceover(
+            "In January 2004 a robot on Mars stopped making sense. The rover Spirit had landed eighteen days "
+            "before. Now it kept restarting, about once an hour, and hardly answered anyone. <bookmark mark='a'/> "
+            "Nothing on it was broken. It had saved thousands of files, and keeping track of them all took more "
+            "memory than it had. <bookmark mark='b'/> So it ran out, restarted, read the files again, and ran out "
+            "again. <bookmark mark='c'/> The cure was to throw away what nobody needed. <bookmark mark='d'/> "
+            "Every program you run has the same problem. It keeps asking for memory, and somebody has to give it "
+            "back."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("satellite > !robot_head"), r"Mars, January 2004"),
+                B.Panel(picture("folder*6 > !chip"), r"too many files, too little memory"),
+                B.Panel(picture("repeat"), r"run out, restart, run out again"),
+                B.Panel(picture("folder > wheelie_bin"), r"throw away what nobody needs"),
+                B.Panel(picture("browser > chip > ?"), r"who gives the memory back?"),
+            ])
+        self.clear_scene()
 
     def question(self):
         h = load("hook")
@@ -93,32 +113,3 @@ class Hook(WatchScene):
             self.play(FadeIn(cap))
         self.wait(0.3)
         self.clear_scene()
-
-    def preview(self):
-        def heap(black=(), grey=(), dead=()):
-            # objects and pointers, coloured as a collector sees them
-            at = {"a": (-2.4, 0.9), "b": (-0.8, 0.9), "c": (-0.8, -0.9), "d": (0.8, 0.9), "e": (0.8, -0.9), "f": (2.4, 0.9), "g": (2.4, -0.9)}
-            g = VGroup(*[Line([*at[u], 0], [*at[v], 0], stroke_width=5, color=GREY_B) for u, v in ("ab", "ac", "bd", "fg")])
-            for k, (x, y) in at.items():
-                fill = "#0b0f14" if k in black else GREY_C if k in grey else "#7A2F3A" if k in dead else WHITE
-                g.add(Circle(radius=0.38, stroke_width=5, color=YES if k in black else HEAD if k in grey else GREY_B, fill_color=fill, fill_opacity=1).move_to([x, y, 0]))
-            return g
-        with self.voiceover(
-            "Here is where we are going. <bookmark mark='a'/> Closures: how a function remembers the place where "
-            "it was made, long after that place is gone. <bookmark mark='b'/> Continuations: the call stack, "
-            "turned into a value you can hold. <bookmark mark='c'/> A bytecode virtual machine for the lambda "
-            "core, written in the Pebble language and running on Pebble itself. <bookmark mark='d'/> Four garbage "
-            "collectors, and the three-colour invariant that lets a collector run while the program is still "
-            "changing the heap. <bookmark mark='e'/> And just-in-time compilers, which make dynamic languages fast, "
-            "measured on real runtimes on this machine."
-        ) as vo:
-            B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(B.pic("code_page", 2.4), B.arrow(), D.gear(1.1), buff=0.9), r"what runs under your program", HEAD),
-                B.Panel(B.row(pix.math(r"\lambda x.\, x + n", LAM, 130), VGroup(b := pix.box("", HEAD, 40, w=2.6, h=1.5), MathTex("n = 5", font_size=70, color=HEAD).move_to(b)), buff=0.8), r"closures: a function with a memory", LAM),
-                B.Panel(B.row(pix.over(*[pix.box("", CTRL, 30, w=2.6, h=0.55) for _ in range(4)], buff=0.08), B.arrow(), pix.math("k", CTRL, 200), buff=0.9), r"continuations: the call stack, in your hand", CTRL),
-                B.Panel(B.row(pix.cells((r"push", r"push", r"add"), color=DATA, side=1.7, size=48), B.arrow(), D.chip(2.0), buff=0.8), r"a bytecode machine, on Pebble", DATA),
-                B.Panel(B.row(heap("ab", "cd", "fg"), D.wheelie_bin(2.0), buff=1.0), r"four garbage collectors", YES),
-                B.Panel(B.row(B.pic("code_page", 2.0), B.arrow(), D.chip(1.8, YES), B.pic("clock", 1.9), buff=0.6), r"and JITs: slow languages, made fast", HEAD),
-            ])
-        self.clear_scene()
-

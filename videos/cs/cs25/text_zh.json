@@ -163,6 +163,11 @@
   "Is halting recognizable?": "停机问题可识别吗？",
   "Yes; its complement isn't": "可以；它的补不可以",
   "What is $\\Omega$?": "$\\Omega$ 是什么？",
-  "The halting probability of a universal prefix machine": "一台通用前缀机器的停机概率"
+  "The halting probability of a universal prefix machine": "一台通用前缀机器的停机概率",
+  "the colours must match": "颜色必须相同",
+  "a floor that never ends": "没有尽头的地面",
+  "let a computer try": "让计算机来试",
+  "a year of success proves nothing": "成功一年，什么也没证明",
+  "no program can ever answer this": "没有程序能回答它"
  }
 }

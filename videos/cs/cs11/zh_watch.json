@@ -40,5 +40,6 @@
  "If every pointer carried its own bounds, checked by the hardware, could the stack smash still work?": "如果每个指针都带着自己的边界，由硬件检查，栈溢出攻击还能得手吗？",
  "No. The copy stops at the end of the buffer's capability.": "不能。复制在缓冲区能力的边界处就停下了。",
  "Last checkpoint. How does a stack smash take control? And name two defences.": "最后一个检查点。栈溢出攻击是怎样夺取控制的？说出两种防御。",
- "By overwriting the saved return address. And canaries, non-executable stacks, and address randomization, among others.": "通过覆盖保存的返回地址。防御有金丝雀值、不可执行的栈和地址随机化，等等。"
+ "By overwriting the saved return address. And canaries, non-executable stacks, and address randomization, among others.": "通过覆盖保存的返回地址。防御有金丝雀值、不可执行的栈和地址随机化，等等。",
+ "On the second of November 1988, computers all over the young internet slowed to a crawl. <bookmark mark='a'/> A graduate student had let loose a program that copied itself from one machine to the next. <bookmark mark='b'/> One of its ways in was a small service that answered a simple question: who is this user? It had put aside room for five hundred and twelve characters, and it never checked how long the question was. <bookmark mark='c'/> The program sent a longer one. What didn't fit landed on top of the service's own notes about what to do next. <bookmark mark='d'/> And the machine did what the new notes said.": "1988年11月2日，年轻的互联网上，到处的计算机都慢得像在爬。<bookmark mark='a'/>一名研究生放出了一个程序，它会把自己从一台机器复制到下一台。<bookmark mark='b'/>它的入口之一，是一个回答简单问题的小服务：这个用户是谁？服务留出了五百一十二个字符的位置，却从不检查问题有多长。<bookmark mark='c'/>那个程序发去了一个更长的问题。装不下的部分，盖在了服务自己记着下一步该做什么的笔记上。<bookmark mark='d'/>于是机器就照着新的笔记做了。"
 }

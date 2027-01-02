@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs48.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -13,10 +15,26 @@ def si(x: float) -> str:
 
 class Hook(WatchScene):
     def construct(self):
+        self.howmany()
         self.napkin()
         self.numbers()
-        self.blocks()
         self.title(PART)
+
+    def howmany(self):
+        with self.voiceover(
+            "Ten million people want to use your website every day. How many computers do you need? <bookmark "
+            "mark='a'/> One? <bookmark mark='b'/> A hundred? <bookmark mark='c'/> A building full of them? "
+            "<bookmark mark='d'/> Most people have no idea, even which of those is closest. But you can find out "
+            "in five minutes, with a pen and the back of a napkin."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("p10 > browser > ?"), r"ten million people a day"),
+                B.Panel(picture("laptop"), r"one computer?"),
+                B.Panel(picture("server_rack*6"), r"a hundred?"),
+                B.Panel(picture("warehouse"), r"a building full of them?"),
+                B.Panel(picture("napkin"), r"a pen, a napkin, five minutes"),
+            ])
+        self.clear_scene()
 
     def napkin(self):
         n = load("napkin")
@@ -94,38 +112,5 @@ class Hook(WatchScene):
             self.play(LaggedStart(*[FadeIn(s) for s in side], lag_ratio=0.3), FadeIn(foot))
         self.wait(0.4)
         self.clear_scene()
-
-    def blocks(self):
-        head = label(r"A small set of blocks", font_size=36).to_edge(UP, buff=0.3)
-        names = [(r"load balancer", HEAD), (r"cache", YES), (r"rate limiter", NO), (r"queue", LAM),
-                 (r"shards", DATA), (r"replicas", DATA), (r"IDs", KERN), (r"blob store and CDN", GREY_A),
-                 (r"geospatial index", KERN)]
-        tiles = VGroup()
-        for t, c in names:
-            r = RoundedRectangle(width=3.6, height=0.85, corner_radius=0.12, stroke_color=c, stroke_width=2,
-                                 fill_color=BG, fill_opacity=1)
-            tiles.add(VGroup(r, label(t, font_size=21, color=c).move_to(r)))
-        tiles.arrange_in_grid(rows=3, cols=3, buff=(0.35, 0.35)).next_to(head, DOWN, buff=0.5)
-        maths = wrapped_label(r"and each block has mathematics of its own: \ hashing that rebalances gracefully, \ "
-                              r"caches that survive stampedes, \ limiters that are token buckets, \ IDs that sort by "
-                              r"time without coordination, \ curves that turn maps into keys", 12.4, font_size=21,
-                              color=WHITE).to_edge(DOWN, buff=0.5)
-        with self.voiceover(
-            "A large system is assembled from a small set of blocks. <bookmark mark='a'/> Load balancers, caches, "
-            "rate limiters and queues; shards and replicas; identifiers, blob stores and content delivery, and "
-            "indexes for maps. <bookmark mark='b'/> Each block has mathematics of its own, much of it from earlier "
-            "parts: hashing that rebalances gracefully, caches that survive a stampede, rate limiters that are token "
-            "buckets in disguise, identifiers that sort by time without any coordination, and curves that turn a "
-            "map into a list of keys."
-        ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.1) for t in tiles], lag_ratio=0.2), run_time=3)
-            vo.wait_until("b")
-            self.play(FadeIn(maths))
-        self.wait(0.4)
-        self.clear_scene()
-
-
 
 _ = (KERN, LAM, NO, YES, si)

@@ -24,6 +24,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Suppose you want the twenty commonest words in thirty novels. You could write a program: cut the text into words, count them in a table, sort the table, and print the top twenty.":
+        "假设你想知道三十部小说里最常见的二十个单词。你可以写一个程序：把文本切成单词，用一张表计数，给表排序，打印前二十个。<bookmark mark='a'/>其中每一步都得你自己来选。<bookmark mark='b'/>或者，你可以写下这一行。它说的是你要什么：每个单词出现了几次，最常见的二十个。它完全没说怎么做。<bookmark mark='c'/>把它交给一个存着四百六十万个单词的数据库，得到的二十个答案一模一样，<bookmark mark='d'/>在这台机器上大约两秒，而且没有任何关于表或排序的指示。",
     # ------------------------------------------------------------------ Hook
     "For thirty parts the Job has been a program":
         "三十个部分以来，任务一直是一个程序：把小说切成词，用哈希表计数，排序，打印前二十名。<bookmark mark='a'/>每一步都是手工选定的，"

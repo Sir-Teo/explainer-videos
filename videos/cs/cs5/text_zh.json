@@ -107,6 +107,11 @@
   "SRAM or DRAM: which needs refreshing, and why?": "SRAM 还是 DRAM：哪个需要刷新，为什么？",
   "DRAM: its bit is charge on a capacitor, and it leaks": "DRAM：它的位是电容上的电荷，会漏掉",
   "Why do synchronizers use two flip-flops?": "同步器为什么用两个触发器？",
-  "The second gives the first a whole cycle to resolve": "第二个给了第一个整整一个周期来做决定"
+  "The second gives the first a whole cycle to resolve": "第二个给了第一个整整一个周期来做决定",
+  "press: it rings. Let go: it stops": "按下就响，松手就停",
+  "press: on": "按一下：开机",
+  "press again: off": "再按一下：关机",
+  "one forgets, one remembers": "一个会忘，一个会记",
+  "how do forgetful parts remember?": "健忘的零件怎样才能记住？"
  }
 }

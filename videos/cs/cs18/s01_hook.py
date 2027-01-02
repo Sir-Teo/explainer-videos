@@ -15,7 +15,6 @@ class Hook(WatchScene):
     def construct(self):
         self.bridges()
         self.everywhere()
-        self.preview()
         self.title(PART)
 
     def bridges(self):
@@ -98,31 +97,3 @@ class Hook(WatchScene):
             self.play(Indicate(VGroup(*[r[3] for r in tab.cells[1:]]), color=YES))
         self.wait(0.3)
         self.clear_scene()
-
-    def preview(self):
-        AT = {"a": (-2.6, 0), "b": (-0.9, 1.1), "c": (-0.9, -1.1), "d": (0.9, 1.1), "e": (0.9, -1.1), "f": (2.6, 0)}
-        ED = ["ab", "ac", "bc", "bd", "ce", "de", "df", "ef"]
-        
-        
-        def net(lit=(), hot=(), hue=None, names=None, directed=False):
-            return pix.graph(AT, ED, lit=lit, hot=hot, hue=hue or YES, directed=directed, r=0.36, names=names or {k: "" for k in AT})
-        with self.voiceover(
-            "Here is where we are going. <bookmark mark='a'/> Breadth-first and depth-first exploration, "
-            "and the different structure each reveals. <bookmark mark='b'/> Dijkstra's shortest-path "
-            "invariant, then exact route searches that expand fewer intersections after preprocessing. "
-            "<bookmark mark='c'/> Spanning trees, flows and cuts, with a proof that maximum flow equals "
-            "minimum cut. <bookmark mark='d'/> Stable matching, PageRank, and the difference between "
-            "visiting every edge and visiting every vertex. <bookmark mark='e'/> Finally, two distinct "
-            "research tasks: sorting vertices by distance, and computing distances without sorting them. "
-            "Their bounds need not be the same."
-        ) as vo:
-            B.storyboard(self, vo, "abcde", [
-                B.Panel(net(), r"dots and lines: a great many questions", HEAD),
-                B.Panel(B.row(net(lit=("a", "b", "c"), hot=("ab", "ac")), net(lit=("a", "b", "d", "f"), hot=("ab", "bd", "df")), buff=1.0), r"go wide, or go deep", DATA),
-                B.Panel(net(lit=("a", "f"), hot=("ac", "ce", "ef"), hue=LAM), r"Dijkstra, and faster routes", LAM),
-                B.Panel(B.row(net(hot=("ab", "ac", "bd", "de", "df"), hue=YES), pix.math(r"\text{flow} = \text{cut}", YES, 100), buff=0.9), r"spanning trees, flows and cuts", YES),
-                B.Panel(B.row(B.pic("matching", 2.4), B.pic("hubs", 2.4), buff=1.1), r"matching, ranking and touring", CTRL),
-                B.Panel(B.row(pix.cells(("1", "2", "4", "7"), color=HEAD, side=1.2, size=64), pix.math(r"\text{or}", GREY_B, 80), pix.cells(("2", "7", "1", "4"), color=DATA, side=1.2, size=64), buff=0.7), r"distances sorted, or distances alone", HEAD),
-            ])
-        self.clear_scene()
-

@@ -23,6 +23,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "In 1946 the fastest calculating machine in the world filled a room. It could add five thousand numbers in a second.":
+        "1946年，世界上最快的计算机器占满一个房间。它一秒能做五千次加法。<bookmark mark='a'/>可是要让它解一个新问题，人们得沿着面板来回走，把电缆拔下来，再插到别处。这要花上好几天。<bookmark mark='b'/>今天你点一下图标，刚才还是相机的手机就变成了地图。没有人碰过一根线。<bookmark mark='c'/>差别只在一个想法，正是它把一堆逻辑门变成了计算机。",
     # ------------------------------------------------------------------ Hook
     "For five parts we have been collecting pieces.":
         "五个部分以来，我们一直在收集零件。<bookmark mark='a'/>门，在第3部分用开关搭成。算术在第4部分：加法器、乘法器，以及一个能做"

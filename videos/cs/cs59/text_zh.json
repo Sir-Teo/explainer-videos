@@ -40,6 +40,11 @@
   "What does a failure detector add?": "失效检测器增加了什么？",
   "Just enough synchrony to solve consensus": "恰好足以解决共识的同步性",
   "What can population protocols compute?": "群体协议能计算什么？",
-  "Exactly the semilinear predicates": "恰好是半线性谓词"
+  "Exactly the semilinear predicates": "恰好是半线性谓词",
+  "three friends, one decision": "三个朋友，一个决定",
+  "one of them is lying": "其中一个在撒谎",
+  "a different story for each": "对每个人说不同的话",
+  "who is the liar?": "谁是骗子？",
+  "three can't win. Four can": "三个人赢不了，四个人可以"
  }
 }

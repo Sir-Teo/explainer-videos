@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs58.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
 from explainer.industry import draw as D
@@ -8,9 +9,26 @@ from explainer import storyboard as B
 
 class Hook(WatchScene):
     def construct(self):
+        self.tidy()
         self.three()
-        self.why()
         self.title(PART)
+
+    def tidy(self):
+        with self.voiceover(
+            "You tidy up a piece of code. You rename things, you move things, you make it half as long. <bookmark "
+            "mark='a'/> You run the tests, and they pass. <bookmark mark='b'/> Is it still the same program? "
+            "<bookmark mark='c'/> The tests tried a few hundred inputs. There are more inputs than atoms in the "
+            "universe, and nobody has tried those. <bookmark mark='d'/> To say that two programs are the same, "
+            "you first have to say what a program means. That turns out to have three different answers."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("code_page > snip"), r"tidy it, shorten it"),
+                B.Panel(picture("code_page > clipboard"), r"the tests pass"),
+                B.Panel(picture("two_docs > ?"), r"is it still the same program?"),
+                B.Panel(picture("dice > star*9"), r"nobody tried the rest"),
+                B.Panel(picture("code_page > speech"), r"what does a program mean?"),
+            ])
+        self.clear_scene()
 
     def three(self):
         f = load("fact")
@@ -59,42 +77,5 @@ class Hook(WatchScene):
             self.play(FadeIn(foot))
         self.wait(0.4)
         self.clear_scene()
-
-    def why(self):
-        a = load("agree")
-        head = label(r"Why bother with meaning?", font_size=36).to_edge(UP, buff=0.3)
-        tiles = VGroup()
-        for t, d, c in ((r"compilers", r"a compiler is correct if the meaning of its output equals the meaning of "
-                         r"its input \ (CompCert, \ Part 54)", HEAD),
-                        (r"refactoring", r"two programs are interchangeable if no context can tell them apart", YES),
-                        (r"language design", r"WebAssembly was specified formally from its first version \ (2017)", DATA)):
-            r = RoundedRectangle(width=4.0, height=2.4, corner_radius=0.15, stroke_color=c, stroke_width=2,
-                                 fill_color=BG, fill_opacity=1)
-            g = VGroup(label(t, font_size=24, color=c), wrapped_label(d, 3.6, font_size=18, color=GREY_A)).arrange(
-                DOWN, buff=0.2).move_to(r)
-            tiles.add(VGroup(r, g))
-        tiles.arrange(RIGHT, buff=0.3).next_to(head, DOWN, buff=0.6)
-        foot = wrapped_label(rf"our three interpreters \ --- \ small-step, \ big-step and the CEK machine of Part 15 \ "
-                             rf"--- \ agree on {a['agree']} of {a['n']} random programs", 12.4, font_size=21,
-                             color=WHITE).to_edge(DOWN, buff=0.6)
-        with self.voiceover(
-            "Why does this matter outside a classroom? <bookmark mark='a'/> A compiler is correct exactly when the "
-            "meaning of what it emits equals the meaning of what it was given, which is how CompCert was proved. "
-            "<bookmark mark='b'/> A refactoring is safe when no surrounding program can tell the old code from the "
-            "new. <bookmark mark='c'/> And languages can be designed with their meaning written down first: "
-            "WebAssembly's specification was formal before the language shipped. <bookmark mark='d'/> In this part "
-            f"we build three interpreters for one small language and check that they agree, on {a['agree']} of {a['n']} random "
-            "programs we tried; then we prove why."
-        ) as vo:
-            self.play(FadeIn(head))
-            for mk, t in zip("abc", tiles):
-                vo.wait_until(mk)
-                self.play(FadeIn(t, shift=UP * 0.15))
-            vo.wait_until("d")
-            self.play(FadeIn(foot))
-        self.wait(0.4)
-        self.clear_scene()
-
-
 
 _ = (BG, DATA, KERN, LAM, NO, YES)

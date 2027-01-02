@@ -48,6 +48,11 @@
   "What does BBR measure?": "BBR 测量的是什么？",
   "Bottleneck bandwidth and minimum round trip": "瓶颈带宽和最小往返时间",
   "Why build QUIC on UDP?": "为什么把 QUIC 建在 UDP 上？",
-  "Middleboxes break new TCP; streams don't block each other": "中间盒会弄坏新的 TCP；而流之间互不阻塞"
+  "Middleboxes break new TCP; streams don't block each other": "中间盒会弄坏新的 TCP；而流之间互不阻塞",
+  "Berkeley, October 1986": "伯克利，1986年10月",
+  "the line was not broken": "线路没有断",
+  "copies of copies of copies": "副本的副本的副本",
+  "a traffic jam, made by impatience": "急躁造成的大堵车",
+  "one rule, and nobody in charge": "一条规则，没有人指挥"
  }
 }

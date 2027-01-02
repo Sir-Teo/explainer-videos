@@ -41,7 +41,7 @@ class Collapse(WatchScene):
                            for k in range(18)])
         first, rest = packets[::3], VGroup(*[p for k, p in enumerate(packets) if k % 3])
         with self.voiceover(
-            "In October 1986, the link between the Lawrence Berkeley Laboratory and the University of California "
+            "Back to Berkeley. In October 1986, the link between the Lawrence Berkeley Laboratory and the University of California "
             "at Berkeley, four hundred yards and three routers apart, normally carried thirty-two kilobits a "
             "second. <bookmark mark='a'/> Then, for days, it carried forty bits a second. A thousandfold drop, and "
             "the links were not idle: they were completely busy. <bookmark mark='b'/> Every TCP of the time sent a "

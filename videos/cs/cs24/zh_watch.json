@@ -36,5 +36,6 @@
  "Replace a search tree with a learned model that predicts where each key sits. Can it win?": "用一个学习来的模型代替搜索树，让它预测每个键在哪里。它能赢吗？",
  "Sometimes: on smooth distributions it's smaller and faster; on adversarial ones it isn't.": "有时能：在平滑的分布上它更小也更快；在对抗性的分布上就不行。",
  "Last checkpoint. Why can a benchmark mislead? And what did the engineered Job keep the same?": "最后一个检查点。为什么基准测试会误导人？精心实现的任务保持了什么不变？",
- "Layout, alignment and noise can move timings more than the change you're measuring. And its big-O: everything else changed.": "布局、对齐和噪声对计时的影响，可能比你要测量的改动还大。而保持不变的是大O：其他一切都变了。"
+ "Layout, alignment and noise can move timings more than the change you're measuring. And its big-O: everything else changed.": "布局、对齐和噪声对计时的影响，可能比你要测量的改动还大。而保持不变的是大O：其他一切都变了。",
+ "Here are the times. <bookmark mark='a'/> At a thousand numbers, the two are already apart. <bookmark mark='b'/> At sixty-five thousand, the gap has grown. <bookmark mark='c'/> At sixteen million, it is enormous. Your computer would give other numbers, but it would not close the gap. <bookmark mark='d'/> On paper these two programs are equally good. So when two ideas look the same on paper, how do you choose? This part builds the tools programmers use every day, and asks what each of them really costs.": "这是测得的时间。<bookmark mark='a'/>一千个数时，两者已经拉开。<bookmark mark='b'/>到六万五千个，差距更大了。<bookmark mark='c'/>到一千六百万个，差距巨大。你的计算机会给出别的数字，但不会抹平这个差距。<bookmark mark='d'/>在纸上，这两个程序一样好。那么，当两个想法在纸上看起来一样时，该怎么选？这一部分搭建程序员每天用的工具，并追问每一件到底要花多少代价。"
 }

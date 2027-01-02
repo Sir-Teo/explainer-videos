@@ -290,6 +290,10 @@
   "Why does LRU fail on a big cyclic scan?": "LRU 为什么在大的循环扫描上失败？",
   "It evicts exactly the line needed next": "它恰好逐出接下来要用的那一行",
   "What did Hong and Kung prove?": "洪加威和孔祥重证明了什么？",
-  "A lower bound on data movement for matrix multiply": "矩阵乘法数据搬运量的一个下界"
+  "A lower bound on data movement for matrix multiply": "矩阵乘法数据搬运量的一个下界",
+  "far away, and yet it feels fast": "明明很远，却感觉很快",
+  "a small memory, close at hand": "手边的一块小存储器",
+  "the bet: you'll want it again": "赌你还会再要它",
+  "most programs win, some lose badly": "多数程序赢，有些输得很惨"
  }
 }

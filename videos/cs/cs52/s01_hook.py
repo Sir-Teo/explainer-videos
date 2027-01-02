@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs52.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -16,27 +17,26 @@ TOP10 = [(r"1946", r"the Monte Carlo method", True), (r"1947", r"the simplex met
 
 class Hook(WatchScene):
     def construct(self):
-        self.ten()
+        self.index()
         self.trust()
         self.title(PART)
 
-    def ten(self):
+    def index(self):
         with self.voiceover(
-            "In the year 2000 a journal asked two numerical analysts to name the ten algorithms that had done most "
-            "to shape science and engineering in the twentieth century. <bookmark mark='a'/> Their list runs from "
-            "the Monte Carlo method, born at Los Alamos in 1946, through the simplex method, "
-            "Krylov iterations, matrix decompositions, the first optimizing compiler, the QR algorithm, Quicksort, "
-            "the fast Fourier transform, integer relation detection and the fast multipole method. "
-            "<bookmark mark='b'/> Eight of the ten compute with real numbers. This part is about them, and about the "
-            "question that hangs over every one: when every operation rounds, which answers can we trust?"
+            "In January 1982 the stock exchange in Vancouver started a new index, at one thousand. <bookmark "
+            "mark='a'/> Nearly two years later it stood at about five hundred and twenty. Yet the shares "
+            "themselves were doing well. <bookmark mark='b'/> Nobody had stolen anything. After every trade, the "
+            "computer worked out the index again and threw away everything after the third decimal place. Each "
+            "time, it lost less than a thousandth of a point. <bookmark mark='c'/> It did that thousands of times "
+            "a day. <bookmark mark='d'/> One weekend they put it right, and on Monday the index was nearly eleven "
+            "hundred. Which of the numbers a computer gives you can you believe?"
         ) as vo:
-            B.storyboard(self, vo, ["Their list runs", "Krylov iterations", "Quicksort, the fast", "b", "when every operation"], [
-                B.Panel(B.row(B.named(B.pair(B.say_(r"10", "#5AC8FA")), r"algorithms", size=40), B.say_(r"2000", "#5AC8FA"), buff=0.9), r"the best of a century"),
-                B.Panel(B.pair(B.pic("dice"), B.pic("polytope"), h=2.6, w=3.6, buff=0.7), r"Monte Carlo, simplex"),
-                B.Panel(B.pair(B.pic("matrix"), B.pic("code_page"), h=2.6, w=3.6, buff=0.7), r"matrices, and the first good compiler"),
-                B.Panel(B.pair(B.pic("shuffle"), B.pic("waves_match"), h=2.6, w=3.6, buff=0.7), r"sorting, and hearing the notes in a sound"),
-                B.Panel(B.row(B.named(B.pair(B.say_(r"8", "#FF9F43")), r"of ten", size=40), pix.math(r"\mathbb{R}"), buff=0.9), r"eight compute with real numbers"),
-                B.Panel(B.pair(pix.mono("3.14159", "#5AC8FA", 72), B.say_(r"?", "#48D6C8"), h=2.6, w=3.6, buff=0.7), r"when every step rounds, what can we trust?"),
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(B.row(B.pic('growth_line', 2.6), B.say_(r'1000', '#FFD166', 150), buff=0.9), r"Vancouver, January 1982"),
+                B.Panel(B.row(B.say_(r'1000', '#FFD166', 130), B.arrow(), B.say_(r'524', '#FF7A7A', 150), buff=0.7), r"falling, while the shares did well"),
+                B.Panel(B.row(B.say_(r'540.832', '#FFFFFF', 130), B.crossed(B.say_(r'71', '#FF7A7A', 130)), buff=0.15), r"a thousandth of a point, thrown away"),
+                B.Panel(picture("drop*9"), r"thousands of times a day"),
+                B.Panel(B.row(B.say_(r'524', '#FF7A7A', 130), B.arrow(), B.say_(r'1098', '#4CD98A', 160), buff=0.7), r"put right in one weekend"),
             ])
         self.clear_scene()
 

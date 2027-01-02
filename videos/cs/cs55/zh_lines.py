@@ -22,6 +22,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "In March 2024 a programmer called Andres Freund noticed that logging in to his test machine was slow. It took about half a second longer than it should.":
+        "2024年3月，程序员安德烈斯·弗罗因德注意到，登录自己的测试机变慢了，比正常多花了大约半秒。<bookmark mark='a'/>多数人会耸耸肩。他却去查了。<bookmark mark='b'/>他发现了一扇暗门，藏在一个又小又无聊的软件里，而全世界的计算机都依赖它。<bookmark mark='c'/>安下暗门的人花了两年时间热心帮忙，直到维护项目的那位疲惫的志愿者把项目托付给了他。<bookmark mark='d'/>它正要进入全世界很大一部分服务器。读源代码的人会错过它，因为入口藏在代码之外。",
     # ------------------------------------------------------------------ s01_hook
     "This series built a tower, from gates to a cluster, and":
         "这个系列搭了一座塔，从门电路一直搭到集群，并且在每一层都宣称：上面的一层不必关心下面的一层是怎么工作的。<bookmark mark='a'/>安全，正是这个说法失效的地方。反复敲打内存的一行，它邻居里的比特就会翻转。"

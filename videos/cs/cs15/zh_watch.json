@@ -38,5 +38,6 @@
  "Take an interpreter, and specialize it to one fixed program. What comes out?": "拿一个解释器，把它针对一个固定的程序做特化。得到的是什么？",
  "A compiled version of that program: Futamura's first projection.": "那个程序的编译版本：二村的第一投影。",
  "Last checkpoint. Why does a JIT need to deoptimize? And what does copying collection's cost grow with?": "最后一个检查点。即时编译器为什么需要去优化？复制式回收的代价随什么增长？",
- "Because the assumptions it optimized for can stop holding. And with the live data, not the size of the heap.": "因为它据以优化的那些假设可能不再成立。而代价随存活数据增长，而不是随堆的大小。"
+ "Because the assumptions it optimized for can stop holding. And with the live data, not the size of the heap.": "因为它据以优化的那些假设可能不再成立。而代价随存活数据增长，而不是随堆的大小。",
+ "In January 2004 a robot on Mars stopped making sense. The rover Spirit had landed eighteen days before. Now it kept restarting, about once an hour, and hardly answered anyone. <bookmark mark='a'/> Nothing on it was broken. It had saved thousands of files, and keeping track of them all took more memory than it had. <bookmark mark='b'/> So it ran out, restarted, read the files again, and ran out again. <bookmark mark='c'/> The cure was to throw away what nobody needed. <bookmark mark='d'/> Every program you run has the same problem. It keeps asking for memory, and somebody has to give it back.": "2004年1月，火星上的一台机器人开始不对劲了。勇气号十八天前刚刚着陆。现在它大约每小时重启一次，几乎不再回应任何人。<bookmark mark='a'/>它什么都没坏。它存了几千个文件，要把它们都管起来，需要的内存比它有的还多。<bookmark mark='b'/>于是内存用光，重启，再读一遍文件，又用光。<bookmark mark='c'/>解决办法是扔掉没人需要的东西。<bookmark mark='d'/>你运行的每个程序都有同样的问题。它不断索要内存，总得有人还回去。"
 }

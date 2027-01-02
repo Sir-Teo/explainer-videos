@@ -42,13 +42,15 @@ class Hook(WatchScene):
                   font_size=21, color=HEAD),
         ).arrange(DOWN, buff=0.14).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "For thirty parts the Job has been a program: tokenize the novels, count the words in a hash table, "
-            "sort, print the top twenty. <bookmark mark='a'/> Every step of it chosen by hand, with the data "
-            "structure, the hashing and the sort each a part of this course. <bookmark mark='b'/> Here is the same "
-            "job as one line of SQL. It says what we want: for each word, how many times it occurs, the twenty most "
-            "common. It says nothing about how. <bookmark mark='c'/> Loaded into a database as four point six "
-            "million rows, one per word, it gives exactly the same twenty answers, <bookmark mark='d'/> and sqlite, "
-            "on this machine, answers in about two seconds, with no instructions at all about hash tables or sorts."
+            
+            "Suppose you want the twenty commonest words in thirty novels. You could write a program: cut the "
+            "text into words, count them in a table, sort the table, and print the top twenty. <bookmark "
+            "mark='a'/> You would have to choose every one of those steps yourself. <bookmark mark='b'/> Or you "
+            "could write this one line. It says what you want: for each word, how many times it occurs, the "
+            "twenty most common. It says nothing about how. <bookmark mark='c'/> Give it to a database holding "
+            "four point six million words, and it comes back with exactly the same twenty answers, <bookmark "
+            "mark='d'/> in about two seconds on this machine, with no instructions at all about tables or "
+            "sorting."
         ) as vo:
             B.meanwhile(self, vo, "a", B.pair(D.book(), B.arrow(), B.pic("hash"), B.arrow(), B.pic("clipboard"), h=2.7, w=2.0),
                         r"count the words, sort, print the top twenty", HEAD, also=(FadeIn(head),))

@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.gates import WIRE
 from explainer.cs.pebble import isa as I
@@ -15,54 +16,25 @@ from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PA
 
 class Hook(WatchScene):
     def construct(self):
-        self.pieces()
+        self.cables()
         self.stored()
-        self.preview()
         self.title(PART)
 
-    # ------------------------------------------------------------------
-    def pieces(self):
-        head = label(r"Five parts of pieces", font_size=40).to_edge(UP, buff=0.4)
-        tw = tower(lit=(0, 1, 2), height=4.6).to_edge(LEFT, buff=0.5)
-        parts = VGroup(
-            VGroup(gate("NAND", size=0.7), label(r"gates \ (Part 3)", font_size=22, color=GREY_A)),
-            VGroup(box(1.4, 0.9, r"\text{ALU}", FUNC, 26), label(r"arithmetic \ (Part 4)", font_size=22,
-                                                                   color=GREY_A)),
-            VGroup(box(1.4, 0.9, r"r_0\ \ldots\ r_{15}", YES, 24), label(r"registers \ (Part 5)", font_size=22,
-                                                                         color=GREY_A)),
-            VGroup(box(1.4, 0.9, r"\text{memory}", DATA, 24), label(r"memory \ (Part 5)", font_size=22,
-                                                                     color=GREY_A)),
-        )
-        for p in parts:
-            p[1].next_to(p[0], DOWN, buff=0.2)
-        parts.arrange(RIGHT, buff=0.7).move_to(RIGHT * 1.6 + UP * 0.8)
-        cpu = RoundedRectangle(width=8.4, height=2.6, corner_radius=0.2, stroke_color=HEAD, stroke_width=3,
-                               fill_color=HEAD, fill_opacity=0.05).move_to(RIGHT * 1.6 + DOWN * 1.35)
-        cpu_l = label(r"Pebble-32: \ a computer", font_size=32, color=HEAD).next_to(cpu.get_top(), DOWN, buff=0.2)
-        q = label(r"what turns a pile of parts into a machine that runs programs?", font_size=28,
-                  color=HEAD).to_edge(DOWN, buff=0.35)
+    def cables(self):
         with self.voiceover(
-            "For five parts we have been collecting pieces. <bookmark mark='a'/> Gates, built from switches in Part 3. "
-            "Arithmetic in Part 4: adders, multipliers, and an ALU that does ten operations. Registers and memory in "
-            "Part 5, the circuits that remember. <bookmark mark='b'/> Each piece works, and each was checked against "
-            "a model. But none of them, on its own, computes anything you would call a program. Today they become one "
-            "machine: Pebble, a thirty-two-bit processor, built entirely from the gates we already have. "
-            "<bookmark mark='c'/> The question for this part is what turns a pile of parts into a machine that runs "
-            "programs."
+            "In 1946 the fastest calculating machine in the world filled a room. It could add five thousand "
+            "numbers in a second. <bookmark mark='a'/> But to give it a new problem, people walked along its "
+            "panels, pulling out cables and plugging them in somewhere else. That took days. <bookmark mark='b'/> "
+            "Today you tap an icon, and the phone that was a camera becomes a map. Nobody touches a wire. "
+            "<bookmark mark='c'/> The difference is one idea, and it is what turns a pile of logic gates into a "
+            "computer."
         ) as vo:
-            self.play(FadeIn(head), FadeIn(tw),
-                      LaggedStart(*[FadeIn(p, shift=UP * 0.2) for p in parts], lag_ratio=0.35), run_time=2.4)
-            vo.wait_until("a")
-            vo.wait_until("b")
-            self.play(FadeIn(cpu), FadeIn(cpu_l))
-            self.play(*[p.animate.scale(0.8).move_to(cpu.get_center() + DOWN * 0.3 + RIGHT * (k - 1.5) * 1.95)
-                        for k, p in enumerate(parts)], run_time=1.6)
-            wires = VGroup(*[Line(parts[k][0].get_right(), parts[k + 1][0].get_left(), color=WIRE, stroke_width=2.5)
-                             for k in range(3)])
-            self.play(Create(wires), Indicate(tw, color=HEAD, scale_factor=1.03))
-            vo.wait_until("c")
-            self.play(FadeIn(q))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[D.server_rack(3.0) for _ in range(6)], buff=0.15), r"ENIAC: one machine, one room"),
+                B.Panel(picture("plug > plug"), r"a new problem: days of moving cables"),
+                B.Panel(picture("phone > photo or compass"), r"a new program: one tap"),
+                B.Panel(picture("gate*4 > chip"), r"one idea turns gates into a computer"),
+            ])
         self.clear_scene()
 
     # ------------------------------------------------------------------
@@ -115,23 +87,3 @@ class Hook(WatchScene):
             self.play(FadeIn(notes[0]))
         self.wait(0.3)
         self.clear_scene()
-
-    # ------------------------------------------------------------------
-    def preview(self):
-        with self.voiceover(
-            "Here is where we are going. <bookmark mark='a'/> A thirty-two-bit processor of about eight thousand gates"
-            " and five hundred flip-flops, with its own instruction set, an assembler, and programs written for it. "
-            "<bookmark mark='b'/> Here is one important check: the gate-level machine and a fast emulator run three "
-            "hundred random programs and end with every register and every byte of memory equal. <bookmark mark='c'/> "
-            "It will simulate a Turing-machine example within its finite memory, returning to Part 1, and it will run "
-            "the Job, the word count over thirty novels that the series carries from part to part. Version zero is "
-            "honest and naive, and it costs a hundred and seven billion cycles."
-        ) as vo:
-            B.storyboard(self, vo, ["A thirty-two-bit", "b", "c", "Version zero"], [
-                B.Panel(B.row(pix.box("gates", "#5BA8FF", 60, 3, 2), B.named(B.pair(B.say_(r"8{,}000", "#5AC8FA")), r"gates", size=40), B.named(B.pair(B.say_(r"500", "#5AC8FA")), r"flip-flops", size=40), buff=0.9), r"a processor, from gates"),
-                B.Panel(B.pair(pix.box("gates", "#5BA8FF", 48, 2.6, 1.6), B.say_(r"$=$", "#FF7A7A"), pix.box("emulator", "#5BC98C", 48, 2.6, 1.6), h=2.2, w=3.0, buff=0.6), r"300 random programs, not one bit apart"),
-                B.Panel(B.then(B.pair(pix.tape(["0","1","1","0"])), B.pair(D.bookshelf(3.0))), r"a Turing machine, then thirty novels"),
-                B.Panel(B.row(B.pic("hourglass"), B.named(B.pair(B.say_(r"107", "#B79CFF")), r"billion cycles", size=40), buff=0.9), r"honest, naive and slow"),
-            ])
-        self.clear_scene()
-

@@ -7,7 +7,6 @@ from videos.cs.cs61.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 class Hook(WatchScene):
     def construct(self):
         self.same_program()
-        self.where()
         self.title(PART)
 
     def same_program(self):
@@ -51,43 +50,5 @@ class Hook(WatchScene):
             self.play(Indicate(spread, color=HEAD))
         self.wait(0.4)
         self.clear_scene()
-
-    def where(self):
-        head = label(r"Where do results come from?", font_size=36).to_edge(UP, buff=0.3)
-        steps = VGroup()
-        for t, d, c in ((r"a question", r"sharp enough that an answer could be wrong", HEAD),
-                        (r"a method", r"a proof, \ a measurement, \ a construction", DATA),
-                        (r"evidence", r"that would convince a sceptic who wants you to be wrong", YES),
-                        (r"a paper", r"the argument, \ written so that others can check it", LAM)):
-            r = RoundedRectangle(width=2.9, height=2.0, corner_radius=0.15, stroke_color=c, stroke_width=2,
-                                 fill_color=BG, fill_opacity=1)
-            g = VGroup(label(t, font_size=24, color=c), wrapped_label(d, 2.6, font_size=17, color=GREY_A)).arrange(
-                DOWN, buff=0.2).move_to(r)
-            steps.add(VGroup(r, g))
-        steps.arrange(RIGHT, buff=0.45).move_to(UP * 0.4)
-        arrows = VGroup(*[Arrow(steps[i].get_right(), steps[i + 1].get_left(), buff=0.05, color=GREY_C,
-                                stroke_width=2) for i in range(3)])
-        foot = wrapped_label(r"this series has quoted a thousand results; \ each one went through these four steps, "
-                             r"\ and most of them could have gone wrong at any of them", 12.4, font_size=21,
-                             color=WHITE).to_edge(DOWN, buff=0.6)
-        with self.voiceover(
-            "This series has quoted perhaps a thousand results. Where do they come from? <bookmark mark='a'/> Every "
-            "one began as a question sharp enough that an answer could be wrong. <bookmark mark='b'/> Then a method: "
-            "a proof, a measurement, or something built. <bookmark mark='c'/> Then evidence good enough to convince "
-            "a sceptic who wants you to be wrong. <bookmark mark='d'/> And a paper, written so that others can check "
-            "it. This last part is about doing that yourself."
-        ) as vo:
-            self.play(FadeIn(head))
-            for mk, i in zip("abcd", range(4)):
-                vo.wait_until(mk)
-                anims = [FadeIn(steps[i], shift=UP * 0.15)]
-                if i:
-                    anims.append(GrowArrow(arrows[i - 1]))
-                self.play(*anims)
-            self.play(FadeIn(foot))
-        self.wait(0.4)
-        self.clear_scene()
-
-
 
 _ = (BG, DATA, KERN, LAM, NO, YES)

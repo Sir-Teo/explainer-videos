@@ -41,5 +41,6 @@
  "With relaxed atomics, could a program read a value that nothing ever wrote?": "用宽松的原子操作，一个程序能读到一个从没有任何东西写过的值吗？",
  "Every real processor would refuse, but nobody has yet written a rule that forbids it without forbidding useful optimizations too.": "每一个真实的处理器都不会这样做，但至今没有人写出一条规则，能禁止它而不同时禁止有用的优化。",
  "Last checkpoint. Which law assumes the problem stays the same size? And why is checking a sorting network easy?": "最后一个检查点。哪条定律假定问题的规模不变？为什么检查一个排序网络很容易？",
- "Amdahl's. And by the zero-one principle, two to the n inputs of zeros and ones are enough.": "阿姆达尔定律。而由零一原理，2的n次方个由零和一组成的输入就够了。"
+ "Amdahl's. And by the zero-one principle, two to the n inputs of zeros and ones are enough.": "阿姆达尔定律。而由零一原理，2的n次方个由零和一组成的输入就够了。",
+ "In October 2004, in front of thousands of people from the computer business, the head of Intel got down on his knees. He was joking, more or less. <bookmark mark='a'/> He was asking to be forgiven. Intel had promised a chip that ran at four gigahertz, and it had just cancelled it. <bookmark mark='b'/> For thirty years the cure for a slow program had been to wait for next year's chip. <bookmark mark='c'/> Then the clock stopped climbing. What had gone wrong, and how have computers kept getting better since?": "2004年10月，当着计算机行业几千人的面，英特尔的掌门人跪了下来。他多半是在开玩笑。<bookmark mark='a'/>他在请求原谅。英特尔曾承诺推出四吉赫兹的芯片，却刚刚把它取消了。<bookmark mark='b'/>三十年来，治慢程序的办法就是等明年的芯片。<bookmark mark='c'/>后来时钟不再往上爬了。到底出了什么问题？此后的计算机又是怎样继续变好的？"
 }

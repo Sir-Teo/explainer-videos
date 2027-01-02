@@ -11,7 +11,6 @@ from videos.cs.cs13.common import CODE, CTRL, DATA, FUNC, HEAD, NO, PART, YES, c
 class Hook(WatchScene):
     def construct(self):
         self.race()
-        self.preview()
         self.title(PART)
 
     def race(self):
@@ -74,28 +73,3 @@ class Hook(WatchScene):
                 self.play(FadeIn(r[0]), GrowFromEdge(r[1], LEFT), FadeIn(r[2]), run_time=0.9)
         self.wait(0.3)
         self.clear_scene()
-
-    def preview(self):
-        def cfg(lit=(), hot=()):
-            # a control-flow graph with a loop
-            at = {"a": (0, 1.5), "b": (0, 0.4), "c": (-1.4, -0.8), "d": (1.4, -0.8)}
-            return pix.graph(at, ["ab", "bc", "bd", "cb"], directed=True, lit=lit, hot=hot, hue=CTRL, names={k: "" for k in at}, r=0.34)
-        with self.voiceover(
-            "Here is where we are going. <bookmark mark='a'/> A whole compiler, from the tree Part 12's parser "
-            "builds down to Pebble machine code. <bookmark mark='b'/> The program as a graph, with dominators, the "
-            "static single assignment form, and dataflow analysis as the search for a fixed point. <bookmark "
-            "mark='c'/> A sequence of optimizations, each switched on in turn and measured on the Job. <bookmark "
-            "mark='d'/> Register allocation as graph colouring, a hard problem in general, and the theorem that "
-            "makes it easy on SSA programs. <bookmark mark='e'/> And the questions at the edge: how do we know a "
-            "compiler is right, and can a machine search for the best possible program?"
-        ) as vo:
-            B.storyboard(self, vo, "abcde", [
-                B.Panel(B.row(B.pic("code_page", 2.4), B.arrow(), D.chip(2.2), buff=0.9), r"from what you write to what runs", HEAD),
-                B.Panel(B.row(pix.tree(("$+$", "x", ("$*$", "2", "y")), dx=1.4, dy=1.1, color=DATA, r=0.42, size=46), B.arrow(), pix.code("slli t0, a1, 1", "add  a0, a0, t0", color=CODE, size=56), buff=0.7), r"a whole compiler: tree in, machine code out", DATA),
-                B.Panel(B.row(cfg(lit=("b",), hot=("bc", "cb")), pix.math(r"x_1,\ x_2,\ x_3", CTRL, 110), buff=1.0), r"the program as a graph", CTRL),
-                B.Panel(B.row(*[D.gear(0.75, color=YES) for _ in range(5)], D.bookshelf(2.2), B.pic("clock", 1.9), buff=0.4), r"one optimization at a time, timed on the Job", YES),
-                B.Panel(pix.graph({"a": (-1.8, 0.9), "b": (0, 1.4), "c": (1.8, 0.9), "d": (-1.0, -1.1), "e": (1.0, -1.1)}, ["ab", "bc", "ad", "bd", "be", "ce"], names={k: "" for k in "abcde"}, colors={"a": YES, "b": DATA, "c": CTRL, "d": CTRL, "e": YES}, lit=(), r=0.42), r"registers, by colouring a graph", FUNC),
-                B.Panel(B.row(B.pic("shield_check", 2.4), D.magnifier(1.1), pix.math("?", HEAD, 180), buff=0.8), r"is it right? Is there a better one?", HEAD),
-            ])
-        self.clear_scene()
-

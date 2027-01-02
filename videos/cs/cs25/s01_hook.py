@@ -1,13 +1,35 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs25.common import (CTRL, DATA, HEAD, LAM, NO, PART, YES, load, mono, wang, wang_grid, words)
 
 
 class Hook(WatchScene):
     def construct(self):
+        self.floor()
         self.three()
         self.title(PART)
+
+    def floor(self):
+        with self.voiceover(
+            "You have a box of square tiles with coloured edges, and a rule: where two tiles touch, the colours "
+            "must match. You may use each kind as often as you like. <bookmark mark='a'/> Could you cover a floor "
+            "that goes on for ever? <bookmark mark='b'/> It sounds like a job for a computer. Let it try every "
+            "arrangement. <bookmark mark='c'/> But if it has been tiling happily for a year, it still can't tell "
+            "you about tomorrow. <bookmark mark='d'/> Some questions are slow to answer. This one is different. "
+            "No program, on any computer that will ever be built, can answer it for every box of tiles. And we "
+            "can prove that."
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("tiles"), r"the colours must match"),
+                B.Panel(picture("tiles > world"), r"a floor that never ends"),
+                B.Panel(picture("tiles > laptop"), r"let a computer try"),
+                B.Panel(picture("calendar > ?"), r"a year of success proves nothing"),
+                B.Panel(picture("!laptop"), r"no program can ever answer this"),
+            ])
+        self.clear_scene()
 
     def three(self):
         t = load("tiles")
@@ -56,4 +78,3 @@ class Hook(WatchScene):
             self.play(FadeIn(moral))
         self.wait(0.3)
         self.clear_scene()
-

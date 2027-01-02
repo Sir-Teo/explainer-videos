@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs46.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES
 
@@ -12,10 +14,28 @@ def box(name, color, w=2.3, h=0.7, size=19):
 
 class Hook(WatchScene):
     def construct(self):
+        self.watching()
         self.everywhere()
         self.pipes()
-        self.two_places()
         self.title(PART)
+
+    def watching(self):
+        with self.voiceover(
+            "How many people are watching this video right now? <bookmark mark='a'/> By the time you have counted "
+            "them, the answer is wrong. Someone new has come. Someone has gone to bed. <bookmark mark='b'/> And a "
+            "phone that went into a tunnel ten minutes ago has just come out, and is only now reporting what its "
+            "owner saw. <bookmark mark='c'/> You can't wait for the last message, because there isn't one. "
+            "<bookmark mark='d'/> So how do you count something that never stops arriving, and arrives late, in "
+            "the wrong order, and sometimes twice?"
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("browser > eye > ?"), r"how many are watching now?"),
+                B.Panel(picture("crowd_dots"), r"the answer changes as you count"),
+                B.Panel(picture("phone > hourglass > envelope"), r"some news arrives late"),
+                B.Panel(picture("stream"), r"there is no last message"),
+                B.Panel(picture("shuffle > ?"), r"late, out of order, and twice"),
+            ])
+        self.clear_scene()
 
     def everywhere(self):
         head = label(r"The same structure, \ again and again", font_size=36).to_edge(UP, buff=0.3)
@@ -35,13 +55,14 @@ class Hook(WatchScene):
                               r"data's unifying abstraction'' \ (LinkedIn, \ 2013)", 12.0, font_size=19,
                               color=GREY_B).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "A log, in the sense of this part, is the simplest data structure that remembers time: records "
-            "appended one after another, each with a number, its offset, and never changed. <bookmark mark='a'/> "
-            "We have met it again and again. A database writes every change to a log before it touches the data. "
-            "Raft agrees on a log, and every replica applies it in order. Git's history is a log of snapshots. "
-            "The outbox of Part 43 is a log of events. <bookmark mark='b'/> In 2013 Jay Kreps, who had built "
-            "LinkedIn's data infrastructure, argued that the log is the unifying abstraction of real-time data: "
-            "the right way to move data between all of a company's systems."
+            
+            "It starts with the simplest data structure that remembers time. It is called a log: records written "
+            "down one after another, each with its number, and never changed. <bookmark mark='a'/> You have used "
+            "hundreds of them today without knowing. A database writes every change to a log before it touches "
+            "the data. A group of servers agrees on a log, and every one of them follows it in order. Git's "
+            "history is a log of snapshots. <bookmark mark='b'/> In 2013 Jay Kreps, who had built LinkedIn's data "
+            "infrastructure, argued that the log is the right way to move data between all of a company's "
+            "systems."
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c) for c in cells], lag_ratio=0.08), FadeIn(nums))
             self.play(GrowArrow(arrow), FadeIn(al))
@@ -89,39 +110,5 @@ class Hook(WatchScene):
             self.play(FadeIn(foot))
         self.wait(0.4)
         self.clear_scene()
-
-    def two_places(self):
-        head = label(r"Two places for every company's data", font_size=36).to_edge(UP, buff=0.3)
-        logb = box(r"an append-only log", HEAD, w=4.0, h=0.9, size=22).move_to([-4.0, 0.8, 0])
-        whb = box(r"a column-oriented warehouse", DATA, w=4.4, h=0.9, size=22).move_to([3.8, 0.8, 0])
-        mid = box(r"stream processors", YES, w=3.0, h=0.8, size=20).move_to([0, 0.8, 0])
-        arr = VGroup(Arrow(logb.get_right(), mid.get_left(), buff=0.05, color=GREY_B),
-                     Arrow(mid.get_right(), whb.get_left(), buff=0.05, color=GREY_B))
-        notes = VGroup(label(r"everything, \ as it happens", font_size=18, color=HEAD).next_to(logb, DOWN, buff=0.2),
-                       label(r"answers, \ continuously", font_size=18, color=YES).next_to(mid, DOWN, buff=0.2),
-                       label(r"questions about all of it", font_size=18, color=DATA).next_to(whb, DOWN, buff=0.2))
-        hard = wrapped_label(r"the hard part is time: \ events arrive late, \ out of order, \ and more than once", 12.4,
-                             font_size=24, color=NO).move_to(DOWN * 1.6)
-        with self.voiceover(
-            "So every company's data ends up in two places. <bookmark mark='a'/> An append-only log, recording "
-            "everything as it happens. <bookmark mark='b'/> A column-oriented warehouse, laid out to answer "
-            "questions about all of it at once. <bookmark mark='c'/> And between them, stream processors that "
-            "compute answers continuously, as the data flows. <bookmark mark='d'/> The hard part, we will see, is "
-            "time: events arrive late, out of order, and more than once, and a correct answer has to survive all "
-            "three."
-        ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(FadeIn(logb), FadeIn(notes[0]))
-            vo.wait_until("b")
-            self.play(FadeIn(whb), FadeIn(notes[2]))
-            vo.wait_until("c")
-            self.play(FadeIn(mid), GrowArrow(arr[0]), GrowArrow(arr[1]), FadeIn(notes[1]))
-            vo.wait_until("d")
-            self.play(FadeIn(hard))
-        self.wait(0.4)
-        self.clear_scene()
-
-
 
 _ = (KERN, LAM, NO, YES)

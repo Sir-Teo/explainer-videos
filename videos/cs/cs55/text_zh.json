@@ -74,6 +74,11 @@
   "How does Thompson's trojan survive clean source?": "汤普森的木马怎样在干净的源代码下存活？",
   "It reinserts itself when compiling a compiler": "编译编译器时把自己重新插入",
   "How does diverse double-compiling catch it?": "多样化双重编译怎样抓住它？",
-  "An independent compiler and a bit-for-bit comparison": "一个独立的编译器加逐位比较"
+  "An independent compiler and a bit-for-bit comparison": "一个独立的编译器加逐位比较",
+  "half a second too slow": "慢了半秒",
+  "he went looking": "他去查了",
+  "a secret door, in boring software": "无聊软件里的一扇暗门",
+  "two years of being helpful": "两年的热心帮忙",
+  "on its way to everywhere": "正要走向各处"
  }
 }

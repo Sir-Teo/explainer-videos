@@ -43,6 +43,11 @@
   "How is commute time related to resistance?": "往返时间和电阻有什么关系？",
   "Commute time $= 2m \\cdot R_{\\text{eff}}$": "往返时间 $= 2m \\cdot R_{\\text{eff}}$",
   "How do spectral sparsifiers sample edges?": "谱稀疏化器怎样采样边？",
-  "By effective resistance": "按有效电阻"
+  "By effective resistance": "按有效电阻",
+  "start a rumour in two towns": "在两座镇子里放出谣言",
+  "only neighbours talk: weeks": "只有邻居说话：要几周",
+  "one far friend each: a few steps": "各有一个远方朋友：几步就够",
+  "on a map, they look the same": "在地图上，看起来一样",
+  "one number tells them apart": "一个数就能分清"
  }
 }

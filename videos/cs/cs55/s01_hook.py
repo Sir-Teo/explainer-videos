@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs55.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono
 
@@ -15,51 +17,27 @@ LAYERS = [(r"gates and memory", r"Rowhammer: \ hammering one DRAM row flips bits
 
 class Hook(WatchScene):
     def construct(self):
-        self.tower()
+        self.halfsecond()
         self.thompson()
         self.title(PART)
 
-    def tower(self):
-        head = label(r"Every layer leaks", font_size=36).to_edge(UP, buff=0.3)
-        rows = VGroup()
-        for i, (name, leak, part) in enumerate(LAYERS):
-            box = Rectangle(width=3.4, height=0.55, stroke_color=GREY_B, stroke_width=1.5, fill_color=BG,
-                            fill_opacity=1)
-            t = label(name, font_size=19, color=WHITE).move_to(box)
-            lk = label(leak, font_size=17, color=NO)
-            pt = label(part, font_size=15, color=GREY_B)
-            rows.add(VGroup(VGroup(box, t), lk, pt))
-        VGroup(*[r[0] for r in rows]).arrange(UP, buff=0.06).next_to(head, DOWN, buff=0.4).to_edge(
-            LEFT, buff=0.8)
-        for r in rows:
-            r[1].next_to(r[0], RIGHT, buff=0.4)
-            r[2].next_to(r[1], RIGHT, buff=0.25)
-            if r[1].width + r[2].width > 8.8:
-                r[1].width = 8.8 - r[2].width
-                r[1].next_to(r[0], RIGHT, buff=0.4)
-                r[2].next_to(r[1], RIGHT, buff=0.25)
-        foot = wrapped_label(r"security is a property of the whole tower: \ an attacker needs one weak layer, \ a "
-                             r"defender must hold them all", 12.4, font_size=21, color=WHITE).to_edge(DOWN, buff=0.4)
+    def halfsecond(self):
         with self.voiceover(
-            "This series built a tower, from gates to a cluster, and claimed at every level that the layer above "
-            "need not care how the layer below works. <bookmark mark='a'/> Security is where that claim fails. "
-            "Hammer one row of memory and bits flip in its neighbours. Speculate past a branch and a secret leaves "
-            "a trace in the cache. Overflow a buffer and a function returns into the attacker's input. "
-            "<bookmark mark='b'/> A kernel bug crosses a sandbox's wall; a compiler can insert a backdoor that no "
-            "source shows; one BGP announcement steals a block of the internet; a string typed into a web form "
-            "becomes code; and in 2024 a maintainer of a compression library hid a backdoor in it for two years. "
-            "<bookmark mark='c'/> An attacker needs one weak layer. A defender must hold them all."
+            "In March 2024 a programmer called Andres Freund noticed that logging in to his test machine was "
+            "slow. It took about half a second longer than it should. <bookmark mark='a'/> Most people would have "
+            "shrugged. He went looking. <bookmark mark='b'/> He found a secret door, hidden in a small, boring "
+            "piece of software that computers all over the world rely on. <bookmark mark='c'/> The person who put "
+            "it there had spent two years being helpful, until the tired volunteer who ran the project trusted "
+            "them with it. <bookmark mark='d'/> It was on its way into a large part of the world's servers. "
+            "Anyone reading the source code would have missed it, because the way in was hidden outside the code."
         ) as vo:
-            self.play(FadeIn(head), LaggedStart(*[FadeIn(r[0]) for r in rows], lag_ratio=0.1))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(VGroup(r[1], r[2]), shift=RIGHT * 0.1) for r in rows[:3]],
-                                  lag_ratio=0.5), run_time=3)
-            vo.wait_until("b")
-            self.play(LaggedStart(*[FadeIn(VGroup(r[1], r[2]), shift=RIGHT * 0.1) for r in rows[3:]],
-                                  lag_ratio=0.5), run_time=4)
-            vo.wait_until("c")
-            self.play(FadeIn(foot), *[r[0][0].animate.set_stroke(NO) for r in rows])
-        self.wait(0.4)
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("laptop > clock"), r"half a second too slow"),
+                B.Panel(picture("p1 > magnifier"), r"he went looking"),
+                B.Panel(picture("trojan"), r"a secret door, in boring software"),
+                B.Panel(picture("calendar > deal"), r"two years of being helpful"),
+                B.Panel(picture("world > lock"), r"on its way to everywhere"),
+            ])
         self.clear_scene()
 
     def thompson(self):

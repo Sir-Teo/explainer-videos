@@ -22,6 +22,12 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "It starts with the simplest data structure that remembers time. It is called a log: records written down one after another, each with its number, and never changed.":
+        "它从能记住时间的最简单的数据结构开始。它叫日志：一条接一条写下的记录，各有编号，从不更改。<bookmark mark='a'/>你今天已经不知不觉用过几百个了。数据库在改动数据之前，先把每个改动写进日志。一组服务器就一份日志达成一致，再各自按顺序执行。Git 的历史是快照的日志。<bookmark mark='b'/>2013年，搭建了 LinkedIn 数据基础设施的杰伊·克雷普斯提出，日志是在公司所有系统之间搬运数据的正确方式。",
+    # ------------------------------------------------------------------ the opening
+    "How many people are watching this video right now?":
+        "此刻有多少人在看这段视频？<bookmark mark='a'/>等你数完，答案已经错了。有人刚来。有人去睡了。<bookmark mark='b'/>还有一部手机，十分钟前进了隧道，刚刚出来，现在才汇报它的主人看了什么。<bookmark mark='c'/>你没法等最后一条消息，因为根本没有最后一条。<bookmark mark='d'/>那么，对于永远在到来、来得晚、顺序乱、有时还来两次的东西，要怎么数？",
     # ------------------------------------------------------------------ s01_hook
     "A log, in the sense of this part, is the simplest data":
         "本部分所说的日志，是能记住时间的最简单的数据结构：记录一条接一条地追加，每条带一个编号，即它的偏移量（offset），而且永不改动。"

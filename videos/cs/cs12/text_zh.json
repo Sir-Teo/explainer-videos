@@ -127,6 +127,12 @@
   "LL or LR: which decides after seeing the whole phrase?": "LL 还是 LR：哪个看完整个短语才做决定？",
   "LR, bottom-up": "LR，自底向上",
   "Why did the outage regex take so long?": "那次宕机的正则为什么花了那么久？",
-  "Backtracking tried exponentially many splits": "回溯试了指数多种切分"
+  "Backtracking tried exponentially many splits": "回溯试了指数多种切分",
+  "27 minutes of error pages": "二十七分钟的错误页",
+  "it was not an attack": "这不是攻击",
+  "one new rule, one short pattern": "一条新规则，一个短模式",
+  "too many steps, no time left": "步骤太多，再无余力",
+  "how can so little stop so much?": "这么少，怎么拖垮那么多？",
+  "Six characters are enough": "六个字符就够了"
  }
 }

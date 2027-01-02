@@ -183,6 +183,11 @@
   "Amortized cost: average over what?": "均摊代价：在什么上平均？",
   "Any sequence of operations, not random inputs": "任意一串操作，而不是随机输入",
   "What does the master theorem compare?": "主定理比较的是什么？",
-  "The work at the root against the number of leaves": "根部的工作量和叶子的数目"
+  "The work at the root against the number of leaves": "根部的工作量和叶子的数目",
+  "one name among a million": "一百万个名字里找一个",
+  "read from page one": "从第一页读起",
+  "halve it, and halve it again": "对半分，再对半分",
+  "even at a thousand times the speed": "哪怕速度快一千倍",
+  "a better idea, or a better machine?": "更好的想法，还是更好的机器？"
  }
 }

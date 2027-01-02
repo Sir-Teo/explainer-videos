@@ -21,6 +21,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Your photos are in the cloud. So where are they?":
+        "你的照片在云端。那它们到底在哪儿？<bookmark mark='a'/>在一栋楼里。它有好几个足球场那么大，几乎没有窗户，用电量抵得上一座小镇。<bookmark mark='b'/>它们在里面几千个铁柜子中的一个，某台机器，某块硬盘上，别处还有副本，以防那块硬盘今晚坏掉。<bookmark mark='c'/>那栋楼是别人的，你只租了薄薄的一片。<bookmark mark='d'/>怎样把这样一栋楼分给几百万个陌生人，让每个人都觉得只有自己？",
     # ------------------------------------------------------------------ s01_hook
     "In 1961, at a celebration of MIT's centennial, John McCarthy":
         "1961年，在麻省理工学院百年校庆的一次活动上，约翰·麦卡锡（John McCarthy）预言，计算也许有一天会像电话系统一样，被组织成一种公用事业。<bookmark mark='a'/>先到来的是分时："

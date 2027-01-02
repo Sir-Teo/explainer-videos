@@ -2,15 +2,37 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs60.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, SystolicView, load
 
 
 class Hook(WatchScene):
     def construct(self):
+        self.voice()
         self.energy()
         self.wave()
         self.title(PART)
+
+    def voice(self):
+        with self.voiceover(
+            "In 2013 some engineers at Google did a small sum, and it frightened them. <bookmark mark='a'/> "
+            "Suppose everyone who used Google talked to their phone for three minutes a day. <bookmark mark='b'/> "
+            "To understand all that speech, the company would have to double the number of computers it owned. "
+            "Every building, all over again. <bookmark mark='c'/> So they did something else. They built a chip "
+            "that is bad at nearly everything. It can't run your browser or your games. <bookmark mark='d'/> It "
+            "does one kind of sum, over and over, and it was ready in fifteen months. Why should a chip that can "
+            "do less be so much faster?"
+        ) as vo:
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("p10 > phone"), r"three minutes of talking a day"),
+                B.Panel(picture("speech > chip"), r"every word has to be understood"),
+                B.Panel(picture("warehouse + warehouse"), r"twice as many computers"),
+                B.Panel(picture("!browser"), r"a chip that is bad at most things"),
+                B.Panel(picture("wafer"), r"one kind of sum, over and over"),
+            ])
+        self.clear_scene()
 
     def energy(self):
         e = load("energy")

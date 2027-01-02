@@ -61,7 +61,7 @@ cs60 | How a Chip Multiplies Like a Beating Heart | LIKE A / HEARTBEAT | Hook Sy
 cs61 | Can a Variable Nobody Reads Change a Program's Speed? | NOBODY / READS IT | Hook Bias
 cs6 | What Turns a Pile of Gates Into a Computer? | GATES / + ? | Hook Idea
 cs8 | How a Chip Works Ahead While It Waits | 70 NOT / 81 CYCLES | Hook Tomasulo
-cs11 | How Four Files Become One Program | 4 FILES / 1 PROGRAM | Hook Linking
+cs11 | How a Name Typed Into a Box Became a Program | 64 WERE / ENOUGH | Hook Smash
 cs14 | How to Count With Nothing but Functions | 3 = / f(f(f(x))) | Hook Church
 cs18 | Can You Cross Every Bridge Exactly Once? | EACH ONE / ONCE | Hook Euler
 cs20 | How to Count Words You've Already Forgotten | COUNT / FORGET | Hook Stream

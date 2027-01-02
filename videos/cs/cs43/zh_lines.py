@@ -22,6 +22,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "In October 2018, GitHub's computers on the two coasts of America lost touch with each other. It lasted forty-three seconds.":
+        "2018年10月，GitHub 在美国东西两岸的计算机彼此失去了联系。只有四十三秒。<bookmark mark='a'/>把一切恢复正常，却花了二十四个多小时。<bookmark mark='b'/>在那短短的沉默里，双方都当对方已经不在，各自继续，也各自写下了东西。线路恢复时，真相有了两个版本。<bookmark mark='c'/>程序员喜欢假装，问一台远方的计算机和问面前这台没什么两样。不到一分钟的沉默，怎么会赔上整整一天？",
     # ------------------------------------------------------------------ s01_hook
     "In the nineties, engineers at Sun Microsystems wrote down":
         "20世纪90年代，Sun Microsystems 的工程师们写下了一组假设：刚接触网络的程序员往往会这样假设，而它们都是错的。<bookmark mark='a'/>网络是可靠的。"

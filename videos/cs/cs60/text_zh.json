@@ -56,6 +56,11 @@
   "What does 2:4 sparsity require?": "2:4 稀疏要求什么？",
   "Two zeros in every four weights": "每四个权重中有两个零",
   "Why compute near memory?": "为什么要在内存附近计算？",
-  "Moving data costs more than computing on it": "搬运数据比计算它更费能量"
+  "Moving data costs more than computing on it": "搬运数据比计算它更费能量",
+  "three minutes of talking a day": "每天说三分钟",
+  "every word has to be understood": "每个字都要听懂",
+  "twice as many computers": "计算机要翻一倍",
+  "a chip that is bad at most things": "一块大多不擅长的芯片",
+  "one kind of sum, over and over": "一种运算，一遍又一遍"
  }
 }

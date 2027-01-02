@@ -19,6 +19,9 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "Start a rumour in two towns of the same size.":
+        "在两座一样大的镇子里各放出一个谣言。<bookmark mark='a'/>第一座镇子里，人们只跟隔壁邻居说话。谣言挨家挨户地爬，要好几周才传遍。<bookmark mark='b'/>第二座镇子里，每个人在镇上别处还有一个朋友。几步之后，人人都知道了。<bookmark mark='c'/>在地图上，你几乎分不出这两座镇子。<bookmark mark='d'/>但有一个数能告诉你哪座是哪座，而且不用真的放出谣言就能算出来。",
     # ------------------------------------------------------------------ s01_hook
     "Here are two graphs. <bookmark mark='a'/> Each has sixteen":
         "这里有两张图。<bookmark mark='a'/>每张都有16个顶点排成一个环，外加一些额外的边。左边的额外边是近邻之间的短弦；右边的则是随机连的。<bookmark mark='b'/>画出来，它们看上去"

@@ -37,5 +37,6 @@
  "Hilbert's tenth problem asks about integer solutions. Over the rationals, is it decidable?": "希尔伯特第十问题问的是整数解。换到有理数上，它是可判定的吗？",
  "Nobody knows. It's one of the great open problems at the border of logic and number theory.": "没人知道。这是逻辑和数论交界处的重大公开问题之一。",
  "Last checkpoint. Is halting recognizable? And what is Omega?": "最后一个检查点。停机问题是可识别的吗？欧米伽是什么？",
- "Yes, though its complement is not. And Omega is the probability that a universal prefix-free machine halts on random input.": "是的，尽管它的补不是。而欧米伽是一台通用的无前缀机器在随机输入上停机的概率。"
+ "Yes, though its complement is not. And Omega is the probability that a universal prefix-free machine halts on random input.": "是的，尽管它的补不是。而欧米伽是一台通用的无前缀机器在随机输入上停机的概率。",
+ "You have a box of square tiles with coloured edges, and a rule: where two tiles touch, the colours must match. You may use each kind as often as you like. <bookmark mark='a'/> Could you cover a floor that goes on for ever? <bookmark mark='b'/> It sounds like a job for a computer. Let it try every arrangement. <bookmark mark='c'/> But if it has been tiling happily for a year, it still can't tell you about tomorrow. <bookmark mark='d'/> Some questions are slow to answer. This one is different. No program, on any computer that will ever be built, can answer it for every box of tiles. And we can prove that.": "你有一盒正方形瓷砖，边上涂着颜色，规则是：两块相接处颜色必须相同。每一种都可以随便用多少次。<bookmark mark='a'/>你能铺满一块永远没有尽头的地面吗？<bookmark mark='b'/>这听起来像是计算机的活儿。让它把每种排法都试一遍。<bookmark mark='c'/>可是就算它顺利地铺了一年，也没法告诉你明天会怎样。<bookmark mark='d'/>有些问题只是回答得慢。这一个不同。在任何将来能造出的计算机上，都没有一个程序能对每一盒瓷砖回答它。而且我们能证明这一点。"
 }

@@ -66,6 +66,10 @@
   "Lost events between two writes": "两次写之间丢失的事件",
   "What does a saga give up?": "saga 放弃了什么？",
   "Isolation: steps commit one by one": "隔离：各步骤逐一提交",
-  "easy to assume, and false": "想当然，却不成立"
+  "easy to assume, and false": "想当然，却不成立",
+  "43 seconds of silence": "四十三秒的沉默",
+  "more than a day to repair": "修了一天多",
+  "two versions of the truth": "真相有了两个版本",
+  "near and far are not the same": "近处和远处并不一样"
  }
 }
