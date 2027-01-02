@@ -72,10 +72,11 @@ class ChiSq(StatsScene):
         ed, xs = np.asarray(d["edges"]), np.asarray(d["xs"])
         panels = VGroup()
         for k, (n, df) in enumerate((("4", "3"), ("10", "9"))):
-            A = axes([0, 30], [0, 0.3], x_length=5.6, y_length=3.4, xlabel=rf"$(n - 1)s^2/\sigma^2$, \ $n = {n}$", xticks=[0, 10, 20, 30],
-                     yticks=[0, 0.1, 0.2], center=[-3.4 + 6.8 * k, -0.4, 0])
+            top, ticks = ((0.3, [0, 0.1, 0.2]), (0.15, [0, 0.05, 0.1]))[k]      # the curve with nine is half as tall
+            A = axes([0, 30], [0, top], x_length=5.6, y_length=3.4, xlabel=rf"$(n - 1)s^2/\sigma^2$, \ $n = {n}$", xticks=[0, 10, 20, 30],
+                     yticks=ticks, center=[-3.4 + 6.8 * k, -0.4, 0])
             h = hist_bars(A.ax, ed, np.asarray(d[n]["hist"]), color=SIM, opacity=0.65)
-            cv = pdf_curve(A.ax, xs, np.asarray(d["pdf"][df]), EXACT, 3, ymax=0.3)
+            cv = pdf_curve(A.ax, xs, np.asarray(d["pdf"][df]), EXACT, 3, ymax=top)
             info = MathTex(rf"\text{{mean }} {d[n]['mean']:.2f}\ (\text{{exact }} {df}),\ \ \text{{var }} {d[n]['var']:.1f}\ (\text{{normal theory }} "
                            rf"{2 * int(df)})", font_size=22, color=GREY_A).next_to(A, DOWN, buff=0.15)
             panels.add(VGroup(A, h, cv, info))

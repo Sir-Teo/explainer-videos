@@ -128,10 +128,10 @@ class Lindeberg(StatsScene):
     def counter(self):
         d = load("lindeberg")
         mid = np.asarray(d["mid"])
-        A = axes([-4, 4], [0, 0.9], x_length=5.4, y_length=3.4, xlabel=r"$S_n / s_n$", ylabel=r"density", xticks=[-4, -2, 0, 2, 4],
-                 yticks=[0, 0.4, 0.8], center=[-3.5, 0.8, 0])
-        B = axes([-4, 4], [0, 0.9], x_length=5.4, y_length=3.4, xlabel=r"$S_n / s_n$", ylabel=r"density", xticks=[-4, -2, 0, 2, 4],
-                 yticks=[0, 0.4, 0.8], center=[3.3, 0.8, 0])
+        A = axes([-4, 4], [0, 0.45], x_length=5.4, y_length=3.4, xlabel=r"$S_n / s_n$", ylabel=r"density", xticks=[-4, -2, 0, 2, 4],
+                 yticks=[0, 0.2, 0.4], center=[-3.5, 0.8, 0])
+        B = axes([-4, 4], [0, 0.45], x_length=5.4, y_length=3.4, xlabel=r"$S_n / s_n$", ylabel=r"density", xticks=[-4, -2, 0, 2, 4],
+                 yticks=[0, 0.2, 0.4], center=[3.3, 0.8, 0])
         w = mid[1] - mid[0]
         ha = bars_at(A.ax, mid, d["equal"]["hist"], w, LAWC, opacity=0.75)
         hb = bars_at(B.ax, mid, d["dominant"]["hist"], w, BADC, opacity=0.75)

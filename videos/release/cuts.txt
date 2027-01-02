@@ -10,10 +10,10 @@ stats41 | Where Would You Put the Armour? | ARMOUR / WHERE? | Hook Mechanisms
 econ45 | Why Your Plans and Your Choices Disagree | $100 NOW / OR $110? | Hook Present Commitment
 cs30 | How to Agree on a Secret While Everyone Listens | A SECRET / IN PUBLIC | Hook Groups DiffieHellman
 psych24 | Four Cards, One Rule: Which Do You Turn? | E K 4 7 / WHICH? | Hook Content
-stats18 | How a Huge Poll Can Be Worth Six People | WORTH / SIX | Hook WhatWentWrong Meng
+stats18 | How a Huge Poll Can Be Worth Six People | WORTH / SIX | Hook Meng
 econ68 | What New York's Toll Changed, and What It Didn't | $9 / LATER | Hook Design Estimates
-# The rest of Computer Science, where the opening sets up the question a single chapter answers (fourteen films open on
-# another story, and have no cut).  None goes up before its film does (PLAN.md).
+# The rest of Computer Science: the opening, and the chapter that answers what it asks.  None goes up before its film
+# does (PLAN.md).
 cs1 | How to Prove a Program Can't Be Written | NO SUCH / PROGRAM | Hook Diagonal Halting
 cs2 | The Sliding Puzzle That Can't Be Solved, and the Proof | SWAP / 14 AND 15 | Hook Invariants
 cs3 | The Student Who Turned Logic Into Wiring | LOGIC / = WIRES | Hook Boole Relays
@@ -59,3 +59,108 @@ cs58 | When Are Two Programs Really the Same? | x + x / = 2x? | Hook Equivalence
 cs59 | How Many Rounds Does It Take to Agree? | f + 1 / ROUNDS | Hook Sync
 cs60 | How a Chip Multiplies Like a Beating Heart | LIKE A / HEARTBEAT | Hook Systolic
 cs61 | Can a Variable Nobody Reads Change a Program's Speed? | NOBODY / READS IT | Hook Bias
+cs6 | What Turns a Pile of Gates Into a Computer? | GATES / + ? | Hook Idea
+cs8 | How a Chip Works Ahead While It Waits | 70 NOT / 81 CYCLES | Hook Tomasulo
+cs11 | How Four Files Become One Program | 4 FILES / 1 PROGRAM | Hook Linking
+cs14 | How to Count With Nothing but Functions | 3 = / f(f(f(x))) | Hook Church
+cs18 | Can You Cross Every Bridge Exactly Once? | EACH ONE / ONCE | Hook Euler
+cs20 | How to Count Words You've Already Forgotten | COUNT / FORGET | Hook Stream
+cs22 | Why a Computer Can't Always Tell Left From Right | SPECKLED / ANSWERS | Hook Orient
+cs23 | The Cheapest Diet of 1945, and How to Find a Better One | $39.93 / A YEAR | Hook LinearPrograms Simplex
+cs29 | Why You Can Still See the Logo After Encryption | ENCRYPTED? | Hook Modes
+cs40 | How to Cut a Big Program Into Pieces | LATE AND / OVER COST | Hook Parnas
+cs46 | The Simplest Data Structure That Remembers Time | 0 1 2 3 4 | Hook Partitioned
+cs48 | How to Size a Website in Two Minutes | 2,300 / A SECOND | Hook Method
+cs49 | What Happens When You Tap a Short Link | TAP / THE LINK | Hook Shortener
+cs57 | When More Parameters Make Learning Better | WORSE, / THEN / BETTER | Hook Overparam
+# Economics, by the same rule.
+econ2 | How a Classroom Market Found the Price on Its Own | NOBODY SET / THE PRICE | Hook Converge
+econ4 | Why One Demand Curve Sloped the Wrong Way | WRONG / WAY UP | Hook Simultaneity Instrument
+econ5 | What Your Shopping List Says About You | 3 WEEKS / $36 EACH | Hook Revealed
+econ7 | A Coin Game Worth Infinite Money. What Would You Pay? | $1 $2 $4 $8 | Hook Lotteries
+econ11 | When Is It Smart to Cooperate With a Rival? | COOPERATE / OR NOT? | Hook Repeated Axelrod
+econ12 | How a Secret Cartel Holds Together | SAME PRICE / FOR ALL | Hook Collusion
+econ14 | The Secret Contract Eighteen Farmers Signed | SIGNED BY / THUMBPRINT | Hook Teams Land
+econ15 | Who Pays the Beekeeper? | BEES / FOR HIRE | Hook Bees
+econ16 | Why Winning an Auction Can Be Bad News | YOU WON. / OH NO. | Hook Curse
+econ17 | How New Doctors Are Matched With Hospitals | RANK / YOUR LIST | Hook Stable Residents
+econ18 | Why No Voting Rule Can Keep Every Promise | A > B > C > A | Hook Borda ArrowTheorem
+econ19 | Why Almost Everyone Was Poor for Thousands of Years | THE TRAP | Hook Model Plague
+econ20 | Can a Country Save Its Way to Wealth? | SAVE / MORE? | Hook Solow
+econ22 | What People Did With a $300 Surprise | $300 IN / THE MAIL | Hook Rebates
+econ23 | Why Did Stocks Pay So Much More Than Theory Allows? | TOO / GOOD? | Hook Premia Puzzle
+econ25 | Why Giant Stones Could Be Money | STONE / MONEY | Hook Barter
+econ27 | How a Babysitting Club Fell Into a Recession | NOBODY / GOES OUT | Hook Coop
+econ28 | The Bargain With Inflation That Vanished | JOBS FOR / INFLATION? | Hook Natural Great
+econ32 | The Spreadsheet Error in the Debt Debate | ROWS 45-49 / MISSING | Hook Austerity
+econ33 | The Queen's Question: Why Did Nobody See 2008 Coming? | WHY DID / NOBODY / NOTICE? | Hook Pattern GFC
+econ34 | The Day a Currency Broke, in Four Acts | 10% 12% 15% / TOO LATE | Hook MF Crises
+econ35 | The Idea in Economics That Is True but Not Obvious | TRUE, NOT / OBVIOUS | Hook Ricardo
+econ37 | How Mild Preferences Split a Whole Board | A THIRD / IS ENOUGH | Hook PlayIt
+econ38 | 410 Phone Calls About the Minimum Wage | $4.25 / TO $5.05 | Hook Border Monopsony
+econ39 | Same Résumé, Different Name | 1 IN 10 / 1 IN 15 | Hook Theory Measured
+econ40 | If Your Height Were Your Income | ONE HOUR / PARADE | Hook Top
+econ41 | The Tax Curve on a Napkin: Where Is the Top? | WHERE IS / THE TOP? | Hook PlayIt TopRate
+econ42 | What a Lottery Revealed About Health Insurance | INSURED / BY LUCK | Hook Oregon
+econ44 | When Should You Replace the Engine? | RUN IT / OR FIX IT? | Hook RustModel
+econ46 | Should a Life-Saving Net Be Free? | FREE OR / 60 CENTS? | Hook Health
+econ47 | They Dug Up the Roads to Find the Stolen Money | DIG UP / THE ROAD | Hook Audits
+econ48 | The Ten-Year Bet on Running Out of Everything | $576.07 | Hook Bet
+econ49 | Is a Parking Fine Just a Price? | RISK THE / TICKET? | Hook Crime
+# Psychology, by the same rule; none for the films about mental illness and care, whose care is in the whole film.
+psych1 | How Fast Is a Nerve? They Said It Couldn't Be Measured | HOW FAST / IS FEELING? | Hook Helmholtz
+psych4 | How an Ordinary Study "Proved" Precognition | FEELING / THE FUTURE | Hook OnYou
+psych6 | Two Frog Hearts and a Dream | A DREAM / AT 3 A.M. | Hook Synapse
+psych9 | What Twins Raised Apart Can and Can't Tell Us | BOTH / NAMED JIM | Hook Twins
+psych10 | A Month in a Cave to Find the Body's Clock | NO SUN / 28 HOURS | Hook ClockInside
+psych11 | The Morning in Bed That Began the Science of Feeling | HOW MUCH / MORE? | Hook Weber Fechner
+psych12 | Did You See It, or Just Say You Did? | BLIP / OR NOISE? | Hook Outcomes Model
+psych13 | How Little Light Can You See? | A FEW / PHOTONS | Hook Quanta
+psych14 | These Two Squares Are the Same Grey | A = B | Hook Lightness
+psych15 | You Can Hear a Note That Isn't There | MISSING / 200 HZ | Hook Pitch
+psych16 | Why Pavlov's Dogs Never Really Forgot | IT COMES / BACK | Hook Extinction
+psych17 | The Neuron That Fires at Surprise | SURPRISE | Hook TD Dopamine
+psych18 | What You Miss While You're Counting | COUNT THE / PASSES | Hook Blindness
+psych19 | It Was Never Seven: How Much You Can Hold in Mind | NOT 7 | Hook Four
+psych20 | The Man Who Memorized 2,300 Nonsense Syllables | DAX BUP / ZOL | Hook Savings
+psych21 | One Word Changed What They Remembered | SMASHED / OR HIT? | Hook Reconstruction
+psych22 | Is a Penguin a Bird? Why You Hesitated | PENGUIN = / BIRD? | Hook Definitions Prototypes
+psych23 | The Nonsense Sentence Everyone Knows Is Grammatical | COLORLESS / GREEN / IDEAS | Hook Levels
+psych25 | How Your Brain Decides in Half a Second | LEFT OR / RIGHT? | Hook Tradeoff Diffusion
+psych26 | Same 600 Lives, Opposite Choices | 200 SAVED / 400 DIE | Hook Prospect
+psych27 | Can You See Without Knowing It? | SEEN BUT / NOT SEEN | Hook Masking Blindsight
+psych28 | Wanting Is Not the Same as Liking | WANT / ≠ LIKE | Hook Wanting
+psych29 | Do You Run Because You're Afraid? | RUN FIRST, / FEAR LATER | Hook Body TwoFactor
+psych30 | Why Babies Look in the Wrong Place | NOT THAT / ONE | Hook Field
+psych32 | Where the Single Number for Intelligence Came From | ONE / NUMBER | Hook Manifold Factor
+psych33 | How a Dictionary Became a Personality Test | 18,000 / WORDS | Hook Lexicon Factors
+psych34 | How Many People Would Have Pressed the Switch? | 450 VOLTS | Hook Obedience
+psych35 | Why a $1 Lie Beats a $20 Lie | $1 BEATS / $20 | Hook Dissonance
+psych36 | How Little It Takes to Make Us and Them | KLEE OR / KANDINSKY? | Hook Identity
+psych37 | Why People Refuse Free Money in an Unfair Split | TAKE IT OR / LEAVE IT | Hook Preferences Societies
+psych38 | The Illusion That Depends on Where You Grew Up | WHICH IS / LONGER? | Hook Illusion Selves
+psych46 | How Do You Measure How Bad a Crime Is? | WHICH IS / WORSE? | Hook Thurstone Luce
+psych49 | Seventy Teams, One Brain Scan, Different Answers | 70 TEAMS / 1 DATASET | Hook Preprocess Thresholds
+psych50 | The Trials You Never Read About | THE OTHER / PILE | Hook Funnel Correct
+# Statistics, by the same rule; the derivations stay in the films.
+stats3 | Why Deaths by Horse Kick Follow a Formula | HORSE / KICKS | Hook Rare
+stats5 | Why the Tallest Parents Have Less Tall Children | BACK TO / AVERAGE | Hook RegressionToMean
+stats6 | Why 800 Wrong Guesses Were Right on Average | 800 / GUESSES | Hook WeakLaw
+stats7 | Can a Computer Roll a Fair Die? | NOT / RANDOM | Hook Generators
+stats8 | The Brewer Who Fixed Statistics for Small Samples | ONLY 4 / PLOTS | Hook StudentT
+stats10 | What a Cup of Tea Taught Us About p-Values | MILK / FIRST? | Hook PValues
+stats11 | The 95% Interval That Isn't 95% | 95%? | Hook Binomial
+stats12 | How a Lost World Was Found With Least Squares | LOST: / ONE PLANET | Hook Principle
+stats14 | Could Statistics Have Warned Them the Night Before? | 23 FLIGHTS / ONE CURVE | Hook ChallengerFit
+stats16 | How Sure Can You Be With Only Fifteen Schools? | JUST / 15 | Hook Principle
+stats17 | Why Unrelated Things Seem to Move Together | NONSENSE / CORRELATION | Hook Spurious
+stats19 | Who Really Wrote the Federalist Papers? | HAMILTON / OR / MADISON? | Hook Decided
+stats23 | Right Equations, Wrong Answers | HARDLY ONE / DIGIT RIGHT | Hook Numerics
+stats25 | How to Predict a Season From 45 At-Bats | 45 AT / BATS | Hook Stein
+stats28 | How to Find a Pattern in Pure Noise | 100% / NOISE | Hook Selective
+stats29 | Why the Average Eruption Hardly Ever Happens | 3.5 MIN? / HARDLY | Hook Histogram
+stats36 | Can You Get the Right Answer Without an Experiment? | NO / EXPERIMENT | Hook Unconfounded
+stats37 | How Two Water Companies Made a Natural Experiment | TWO PIPES / ONE STREET | Hook DiD
+stats38 | Why the Nile's Dry Years Come in Clumps | 663 YEARS / OF NILE | Hook LongMemory
+stats39 | How to Find Gold Between the Boreholes | DRILL / WHERE? | Hook Kriging
+stats40 | How Do You Count Patients Who Haven't Relapsed? | STILL / COUNTING | Hook KaplanMeier

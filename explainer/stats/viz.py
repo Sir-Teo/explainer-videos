@@ -1725,10 +1725,10 @@ class TauExplorer(VGroup):
         self._tau, self._cm, self._cols = tau, cm, cols
         self.add(self.top, self.bottom, self.curves, self.names, self.area, self.density)
 
-    def line_at(self, t: float) -> VGroup:
+    def line_at(self, t: float, both: bool = True) -> VGroup:      # ``both=False``: the top panel alone is up
         ax, bx = self.top.ax, self.bottom.ax
         top = ax.c2p(t, bounds(ax)[3])
-        bot = bx.c2p(t, 0)
+        bot = bx.c2p(t, 0) if both else ax.c2p(t, bounds(ax)[2])
         return DashedLine(bot, top, color=GREY_A, stroke_width=1.8)
 
     def dots_at(self, t: float) -> VGroup:

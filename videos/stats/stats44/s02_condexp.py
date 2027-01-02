@@ -126,10 +126,10 @@ class ConditionalExpectation(StatsScene):
 
     def borel(self):
         d = load("borel")
-        A = axes([-np.pi / 2, np.pi / 2], [0, 0.8], x_length=5.4, y_length=3.4, xlabel=r"angle $\phi$: longitude wedge", ylabel=r"density",
-                 xticks=[-1.5, 0, 1.5], yticks=[0, 0.4, 0.8], center=[-3.5, 0.9, 0])
-        B = axes([-np.pi / 2, np.pi / 2], [0, 0.8], x_length=5.4, y_length=3.4, xlabel=r"same angle $\phi$: geodesic band", ylabel=r"density",
-                 xticks=[-1.5, 0, 1.5], yticks=[0, 0.4, 0.8], center=[3.3, 0.9, 0])
+        A = axes([-np.pi / 2, np.pi / 2], [0, 0.6], x_length=5.4, y_length=3.4, xlabel=r"angle $\phi$: longitude wedge", ylabel=r"density",
+                 xticks=[-1.5, 0, 1.5], yticks=[0, 0.2, 0.4, 0.6], center=[-3.5, 0.9, 0])
+        B = axes([-np.pi / 2, np.pi / 2], [0, 0.6], x_length=5.4, y_length=3.4, xlabel=r"same angle $\phi$: geodesic band", ylabel=r"density",
+                 xticks=[-1.5, 0, 1.5], yticks=[0, 0.2, 0.4, 0.6], center=[3.3, 0.9, 0])
         em, ee = np.asarray(d["meridian_edges"]), np.asarray(d["equator_edges"])
         bm = bars_at(A.ax, (em[:-1] + em[1:]) / 2, d["meridian_hist"], em[1] - em[0], CHAINC, opacity=0.75)
         be = bars_at(B.ax, (ee[:-1] + ee[1:]) / 2, d["equator_hist"], ee[1] - ee[0], MARTC, opacity=0.75)

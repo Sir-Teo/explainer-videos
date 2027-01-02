@@ -90,7 +90,8 @@ class Hierarchy(StatsScene):
         T = TauExplorer(d["tau"], d["cond_mean"], d["post_tau"], d["labels"], tau_max=30.0, width=7.6, center=[-1.3, -0.2, 0],
                         y_range=(-5, 30), colors=SCHOOL)
         tr = ValueTracker(0.0)
-        cursor = always_redraw(lambda: T.line_at(tr.get_value()))
+        below = []          # the bottom panel comes up when it is spoken of, and the cursor then runs through it
+        cursor = always_redraw(lambda: T.line_at(tr.get_value(), both=bool(below)))
         dots = always_redraw(lambda: T.dots_at(tr.get_value()))
         rows = fit_rows(VGroup(
             label(r"top: \ each school's estimate, \ given $\tau$", font_size=22),
@@ -110,7 +111,7 @@ class Hierarchy(StatsScene):
             "one."
         ) as vo:
             self.add(schools_tag())
-            self.play(FadeIn(T.top), FadeIn(T.bottom))
+            self.play(FadeIn(T.top))
             vo.wait_until("a")
             self.play(LaggedStart(*[Create(c) for c in T.curves], lag_ratio=0.1), FadeIn(T.names), FadeIn(rows[0]), run_time=2.5)
             self.add(cursor, dots)
@@ -119,7 +120,8 @@ class Hierarchy(StatsScene):
             vo.wait_until("c")
             self.play(tr.animate.set_value(28.0), FadeIn(rows[2]), run_time=4.0)
             vo.wait_until("d")
-            self.play(FadeIn(T.area), Create(T.density), FadeIn(rows[3]))
+            below.append(True)
+            self.play(FadeIn(T.bottom), FadeIn(T.area), Create(T.density), FadeIn(rows[3]))
             self.play(tr.animate.set_value(d["tau_med"]), run_time=2.0)
             vo.wait_until("e")
             self.play(FadeIn(rows[4]))
