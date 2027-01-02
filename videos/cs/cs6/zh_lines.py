@@ -24,6 +24,124 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "How good is a proofreader? They hand back your page and say they found nothing.":
+        "一个校对员有多可靠？他把稿子还给你，说什么错也没找到。<bookmark mark='a'/>是稿子没有错，还是他快睡着了？<bookmark mark='b'/>有个办法能弄清楚。你自己在一页里藏十个错，再交给他。他找出九个，你就可以开始信任他。<bookmark mark='c'/>所以，在相信那些说“处理器没问题”的测试之前，我们先藏几个错，看它们抓得住什么。",
+    # ------------------------------------------------------------------ the opening
+    "Take the whole machine apart, and sort the pieces into piles on the floor.":
+        "把整台机器拆开，零件在地上分成几堆。<bookmark mark='a'/>做算术的归一堆。做决定的归一堆。把数字从这里搬到那里的归一堆。<bookmark mark='b'/>它叫计算机，所以你会以为，管计算的那堆最大。<bookmark mark='c'/>差得远呢。数之前先猜猜，最大的是哪一堆？",
+    # ------------------------------------------------------------------ the opening
+    "You're waiting for a parcel. You could walk to the front door every ten seconds and look outside.":
+        "你在等一个包裹。你可以每十秒走到门口往外看一眼。<bookmark mark='a'/>你不会错过它。可别的事你也一件都做不成。<bookmark mark='b'/>或者装个门铃，安心看书。铃一响，你夹好书签，收下包裹，再从同一行接着读。<bookmark mark='c'/>处理器也需要一个门铃，还需要一个非常好的书签。",
+    # ------------------------------------------------------------------ the opening
+    "Here's a strange recipe. Line one: add one spoon of sugar.":
+        "这是一份奇怪的菜谱。第一行：加一勺糖。<bookmark mark='a'/>第二行：拿支笔，回到第一行，把“一”改成“二”。<bookmark mark='b'/>第三行：从头再来。<bookmark mark='c'/>下一轮，它写的是两勺，再下一轮是三勺。厨师一丝不苟地照着做，菜谱却一直在变。在计算机里，这不是玩笑。从前，这就是平常的做法。",
+    # ------------------------------------------------------------------ the opening
+    "A game you loved as a child won't run any more. The console it was made for broke years ago, and nobody makes them now.":
+        "你小时候喜欢的一个游戏玩不了了。它的游戏机多年前就坏了，现在也没人造了。<bookmark mark='a'/>可是你能在手机上玩。<bookmark mark='b'/>手机不是那台游戏机。它在假装，一小步接一小步，装得那么像，连游戏都分不出来。<bookmark mark='c'/>这一招能走多远？有没有哪种机器，是计算机假装不了的？",
+    # ------------------------------------------------------------------ the opening
+    "Take a novel, a pencil and a long sheet of paper, and count how often every word appears.":
+        "拿一本小说、一支铅笔和一张长长的纸，数一数每个词出现几次。<bookmark mark='a'/>每遇到一个词，就用手指从头往下找。有，就画一道。没有，就写在最底下。<bookmark mark='b'/>第一页很快。到了第三百页，单子上已经有几千个词，而你每次都从头找起。<bookmark mark='c'/>现在，做三十本小说。",
+    # ------------------------------------------------------------------ the opening
+    "There's a wall with a hundred lockers. Put something in one, come back later, and there it is.":
+        "墙上有一百个储物柜。放一样东西进去，过会儿再来，它还在。<bookmark mark='a'/>但最后一个不一样。它没有背板。放进去的东西都会掉到街上。<bookmark mark='b'/>用它不需要学什么新本事。打开门，放东西进去。<bookmark mark='c'/>这种柜子很奇怪。而计算机要开口说话，需要的恰恰就是它。",
+    # ------------------------------------------------------------------ the opening
+    "Imagine a lift where every ride takes as long as the ride to the top floor.":
+        "设想一部电梯，不管去几楼，每一趟都和去顶楼一样久。<bookmark mark='a'/>你只想上一层。门关了，你在里面站足一分钟，因为说不定哪天有人要去五十楼。<bookmark mark='b'/>谁也受不了。<bookmark mark='c'/>我们刚造好的机器，正是这样工作的。它浪费了多少时间？",
+    # ------------------------------------------------------------------ the opening
+    "You've spent a month building a clock from a kit. Hundreds of little wheels, and every one of them is in place.":
+        "你花了一个月，用一套零件装一座钟。几百个小齿轮，每一个都装好了。<bookmark mark='a'/>嗯，还剩下一颗螺丝。<bookmark mark='b'/>你爱盯着看多久都行。光看，看不出它走不走。<bookmark mark='c'/>你得上好发条，松开手，听一听。我们的机器有八千个门，还没有人给它上过发条。",
+    # ------------------------------------------------------------------ the opening
+    "Here's how to get to my house: turn left after the eleventh door.":
+        "到我家这样走：过了第十一扇门左转。<bookmark mark='a'/>后来街上盖了一座新房子，所有客人都走错了地方。<bookmark mark='b'/>更好的说法是：在面包店左转。随便你盖什么，照样管用。<bookmark mark='c'/>可机器只会数门。所以每次街道一变，就得有人把“面包店”换成一个数字。",
+    # ------------------------------------------------------------------ the opening
+    "A puppet hangs from twenty strings.":
+        "一个木偶吊在二十根线上。<bookmark mark='a'/>拉对了几根，它就挥手。换一组，它就鞠躬。<bookmark mark='b'/>木偶并不聪明。它不知道自己在挥手。所有的本事，都在于知道哪个动作要拉哪几根线。<bookmark mark='c'/>我们的机器也有大约二十根线。谁来拉，又怎么知道该拉哪几根？",
+    # ------------------------------------------------------------------ the opening
+    "Think of a train set on the bedroom floor. The track never moves.":
+        "想想卧室地板上的一套小火车。铁轨从来不动。<bookmark mark='a'/>但每个岔口都有道岔，拨一下，火车就去了别的地方。<bookmark mark='b'/>这样拨，它经过车站。那样拨，它钻过隧道再回来。<bookmark mark='c'/>铁轨还是那些，每一趟却都不一样。现在，不为火车，而为数字铺轨道。",
+    # ------------------------------------------------------------------ the opening
+    "A shepherd can move three hundred sheep across a hill with one dog and a handful of whistles. Left. Right. Stop. Come on.":
+        "牧羊人靠一条狗和几声口哨，就能让三百只羊翻过山坡。向左。向右。停。过来。<bookmark mark='a'/>没有哪一声口哨的意思是：把黑耳朵的那只带来。<bookmark mark='b'/>一条得学一千种口哨的狗，会很慢，还会弄错。<bookmark mark='c'/>本事在于选出几种，能拼成任何事。如果是给一台机器，你会选哪几种？",
+    # ------------------------------------------------------------------ the opening
+    "Sit somebody in a room with a pile of numbered cards. Each card says one small thing to do. Read it, do it, take the next.":
+        "让一个人坐在房间里，面前放一叠编了号的卡片。每张卡片只写一件小事。读，做，拿下一张。<bookmark mark='a'/>他不需要知道这一切是为了什么。<bookmark mark='b'/>有一张写着：回到第三张。另一张写着：如果黑板上的数是零，就停。<bookmark mark='c'/>就靠这么简单的卡片，这个人能下棋、画地图、写信。处理器从头到尾做的，就只有这件事。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Next time, we make it fast. Right now every instruction waits for the slowest one. Part 7 cuts the machine into five stages, like an assembly line, so that five instructions are on the move at once and the clock can run several times faster. And then we find out what goes wrong, when an instruction needs a number that hasn't been written yet.":
+        "下一次，我们让它快起来。现在，每条指令都在等最慢的那一条。第7部分把机器切成五段，像一条装配线，于是同时有五条指令在往前走，时钟也能快上好几倍。然后我们会发现，当一条指令需要一个还没写好的数时，会出什么乱子。",
+    # ------------------------------------------------------------------ the opening
+    "There are seven problems, with full solutions in the notes. Pause on any of them. In the sixth, you change the Job's program yourself, and measure how much one small idea saves. The last one, with the star, is a research problem about the tests.":
+        "一共七道题，笔记里有完整解答。随时暂停。第六题里，你要亲自改动任务的程序，量一量一个小主意能省下多少。最后一题带星号，是一道关于测试的研究题。",
+    # ------------------------------------------------------------------ the opening
+    "In practice, three families of instructions run most of the world. ARM is in phones and laptops, x86 in PCs and servers, and RISC-V is spreading from tiny controllers to data centres. Programs that pretend to be another machine, like our emulator, are everyday tools, and new processors are tried out that way before they're built. And chip teams check their designs the way we did: with random programs, against a model they trust.":
+        "在实践中，三大家族的指令运行着世界上大部分的计算机。ARM 在手机和笔记本里，x86 在个人电脑和服务器里，RISC-V 正从微小的控制器走向数据中心。像我们的模拟器那样假装成另一台机器的程序，是日常工具，新处理器在造出来之前，也是这样先试的。而芯片团队检查设计的办法和我们一样：用随机程序，对照一个信得过的模型。",
+    # ------------------------------------------------------------------ the opening
+    "From here on, this machine gets faster. Part 7 cuts its long cycle into pieces, and Part 8 lets instructions overtake each other. In Part 13 we write a compiler for it, and in Part 31 it gets an operating system. And every time the Job speeds up, through better hardware or a better idea, we add a row to the ledger.":
+        "从这里开始，这台机器会越来越快。第7部分把它长长的周期切成几段，第8部分让指令互相超车。第13部分我们为它写一个编译器，第31部分它有了操作系统。每当任务变快，不管是靠更好的硬件还是更好的想法，我们就在账本上加一行。",
+    # ------------------------------------------------------------------ the opening
+    "Nobody gives up on random tests, though. They steer them.":
+        "不过，没有人放弃随机测试。大家给它掌舵。<bookmark mark='a'/>模糊测试器编出一个程序，在新设计和可信的模型上各跑一遍，看它走进了控制逻辑的哪些角落。如果一个程序到了新地方，就留下它，再稍微改一改。于是搜索慢慢爬向没人看过的地方。<bookmark mark='b'/>2021年，一个叫 DifuzzRTL 的工具就是这样工作的，它在开放的 RISC-V 处理器里找到了新的错误。<bookmark mark='c'/>2024年的另一个工具 Cascade 走的是另一条路：编写又长又纠缠的程序。它在试过的六款处理器中的五款里，找到了三十七个新错误。<bookmark mark='d'/>这些都不能保证你星期五之前找到下一个错。但掌舵有用，更好的程序也有用。",
+    # ------------------------------------------------------------------ the opening
+    "How many programs would be enough?":
+        "要多少个程序才够？<bookmark mark='a'/>如果每次测试碰上错误的机会都一样小，而且互不影响，这个公式就给出至少碰上一次的机会。我们的测试并不完全是这样，所以把这些曲线当成示意图看。<bookmark mark='b'/>常见的错，几个程序之内就倒下了；害羞的字节加载那个，要几百个。<bookmark mark='c'/>那条淡淡的曲线，是一个四十亿次测试才碰上一次的错。而如果除法的两个数都随机挑，溢出还要更罕见：二的六十四次方分之一的机会。你可以永远测下去。测试能找到错误，却不能证明没有错误。<bookmark mark='d'/>但只要一个测试，由动过脑筋的人挑出来，马上就能找到它。故意放进那对棘手的数，有错的除法就会回答零。四十亿次随机尝试，或者一个好主意。",
+    # ------------------------------------------------------------------ the opening
+    "We trusted random programs to tell us that the gates were right. Was that wise?":
+        "我们相信了随机程序，让它们告诉我们那些门没有错。这样明智吗？<bookmark mark='a'/>往模拟器的一个副本里放一个错。用它跑两千个随机程序，数一数有多少个结果不对。这一次，程序也会乘和除。<bookmark mark='b'/>有些错几乎马上就被抓住。一条会溢到下一个字节的存储指令，毁掉三分之二的程序。<bookmark mark='c'/>另一些藏得很好。忘了符号的字节加载，四百个程序里只有一个会露馅，因为内存里大多是零。<bookmark mark='d'/>还有一个错，一次也没被抓到。用最小的负数除以负一，答案在三十二位里放不下。这是唯一会溢出的除法，而我们的两千个程序没有一个暴露出这个错。这并不说明它究竟有多罕见，只说明我们漏掉了它。而且这一切测的是模拟器，不是用门搭成的除法器。",
+    # ------------------------------------------------------------------ the opening
+    "So what must the hardware do when the bell rings?":
+        "那么铃响的时候，硬件得做什么？<bookmark mark='a'/>把手上的指令做完。记下自己在哪里，以及为什么被打断。然后跳到处理程序。处理程序把要用的寄存器先存好，做完自己的事，再恢复原样。最后有一条特殊的指令，回到记下的地方。<bookmark mark='b'/>Pebble 已经为此留好了操作码，等第31部分来用。<bookmark mark='c'/>难的是断得干净。记下的位置之前，一切都必须彻底完成；之后的，一点痕迹都不能留下。我们的机器一次只做一条指令，所以还算容易。要是同时有五条在进行，或者一百条乱序执行，这就是最难做对的事情之一。",
+    # ------------------------------------------------------------------ the opening
+    "A Turing machine has an endless tape. Pebble's memory runs out. So strictly speaking, Pebble can't be a Turing machine. But let's see how close it gets.":
+        "图灵机有一条无穷无尽的纸带。Pebble 的内存会用完。所以严格说来，Pebble 不可能是图灵机。但我们看看它能有多接近。<bookmark mark='a'/>纸带变成内存里的一排字节。读写头是一个指针，机器的规则是一张小表。<bookmark mark='b'/>程序是一个十五条指令的循环。读符号，查规则，写，往左或往右移，换状态。<bookmark mark='c'/>我们给它第1部分的三状态忙碌海狸。二十一步之后它停下，纸带上有五个一，和应有的一样，在模拟器上和在门上都是如此。四状态的冠军走了一百零七步，留下十三个。这一个我们只在模拟器上运行过。",
+    # ------------------------------------------------------------------ the opening
+    "The slowest instruction is the load.":
+        "最慢的指令是加载。<bookmark mark='a'/>在一个周期里，它得被取出、译码，读一个寄存器，算出地址，读数据，再写回去。<bookmark mark='b'/>逻辑要花多久？我们电路里最长的一串有五十九个门。在四千零九十六组测试输入里，从没见它需要超过五十六个门延迟，虽然这不能证明它永远不会。假设每个延迟十皮秒，寄存器要七十。加起来六百三十皮秒。<bookmark mark='c'/>但它还要去两次内存，每次我们给整整一纳秒。合起来是二点六三纳秒，大约三百八十兆赫。而一条加法，根本不碰数据内存，也得坐在那里从头等到尾。第7部分会把这条路切成几段来解决。",
+    # ------------------------------------------------------------------ the opening
+    "Two programs that work don't prove much. So we test the gates against something simpler.":
+        "两个程序能跑，证明不了多少。所以我们拿这些门和一个更简单的东西对比。<bookmark mark='a'/>模拟器是一个短短的 Python 程序。它写明每条指令应该做什么，里面根本没有电路。<bookmark mark='b'/>另一个程序负责写随机程序：运算、跳转、加载和存储，顺序随意。<bookmark mark='c'/>两台机器跑其中三百个，两种控制单元都试。跑完以后，我们比较每个寄存器、内存的每个字节和步数，全部一致。我们只在每个程序结束时比较，而三百个程序也不是所有程序。<bookmark mark='d'/>为了够快，我们把电路变成 C 代码，每个门一行。即使这样，每秒也只有几千个周期。很慢，但足以运行真正的程序。",
+    # ------------------------------------------------------------------ the opening
+    "There's a third way, and for decades it was the usual one.":
+        "还有第三种办法，几十年里它才是常规做法。<bookmark mark='a'/>1951年，莫里斯·威尔克斯提出，控制单元自己也该运行一个小小的程序。每一行写明要接通哪些线，下一行是哪一行。这叫微码。<bookmark mark='b'/>简单的指令占一行。复杂的，比如乘法，要走好几行，每次滴答一行。<bookmark mark='c'/>1964年，它让 IBM 卖出了一整个家族的机器，从小到大，都懂同样的指令。今天的 x86 处理器仍然用它来处理少见的复杂指令，而且芯片卖出去以后还能打补丁。2018年针对“幽灵”攻击的一些修复，就是这样送来的。Pebble 的指令都很简单，所以它全部的微码就是三十四行，每行二十个比特。",
+    # ------------------------------------------------------------------ the opening
+    "You can build that table in two ways, and we did both.":
+        "这张表有两种造法，我们都造了。<bookmark mark='a'/>朴素的办法给每条指令配一个探测器，也就是一个只对那个操作码亮起的门。然后每根控制线去听该让它打开的那些探测器。大约要三百个门。它好读，也好改。<bookmark mark='b'/>聪明的办法用第3部分的方法把逻辑压缩。有三十个操作码从来不用，电路拿它们怎么办都无所谓，这份自由就省下了门。两百零五个就够，少了三分之一。<bookmark mark='c'/>我们让两个版本跑同样的三百个随机程序。每一次，它们最后的状态都完全一样。",
+    # ------------------------------------------------------------------ the opening
+    "Let's watch a single cycle go by.":
+        "我们来看一个周期是怎么过去的。<bookmark mark='a'/>滴答一响，程序计数器和寄存器装入新值，后面的一切开始变化。<bookmark mark='b'/>先是指令从内存出来。然后寄存器稳定，然后是 ALU，如果是加载指令，再是数据，最后是要写回的值。在稳定之前，导线上可能是胡话。所以谁也不能看得太早。<bookmark mark='c'/>下一次滴答，结果被抓住，一切重新开始。这要行得通，所有东西都得及时稳定，并且在滴答前后保持一会儿不动。到现在为止，有一个方块我们一直当黑盒子用。把它打开吧：控制单元。",
+    # ------------------------------------------------------------------ the opening
+    "Pebble is a close cousin of RISC-V, an open instruction set begun at Berkeley in 2010. They differ on purpose.":
+        "Pebble 是 RISC-V 的近亲，后者是2010年始于伯克利的一套开放指令集。它们的不同是有意的。<bookmark mark='a'/>RISC-V 有三十二个寄存器。Pebble 有十六个，省下的位用来放更长的常数。RISC-V 有几条指令共用一个操作码。Pebble 里每条都有自己的，所以更容易读。<bookmark mark='b'/>RISC-V 还把常数的各个位散放在字的各处。这样能省硬件里的导线，是一笔好买卖。但画起来太可怕了，所以 Pebble 让每个常数保持完整。<bookmark mark='c'/>两者都来自1980年前后的一个想法：少数几条简单指令，跑得快，能胜过许多复杂的指令。IBM、伯克利和斯坦福都押了注。",
+    # ------------------------------------------------------------------ the opening
+    "Start with what a program is allowed to see.":
+        "先看程序能看见什么。<bookmark mark='a'/>Pebble 有十六个三十二位的寄存器。它们是紧挨着运算部分的几个快速存储单元，数量很少，四个比特就能指明任何一个。零号寄存器读出来永远是零。听上去没用，结果却妙极了。手边随时有个零，而不想要的结果，也可以往里一扔。<bookmark mark='b'/>然后是内存：长长的一排字节，从零开始编号。连着四个是一个字，最低的部分存在最前面。<bookmark mark='c'/>还有程序计数器，它说明我们走到了哪里。没有哪条指令能像写普通寄存器那样写它。它自己往前走，或者跳转。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
     "In 1946 the fastest calculating machine in the world filled a room. It could add five thousand numbers in a second.":
         "1946年，世界上最快的计算机器占满一个房间。它一秒能做五千次加法。<bookmark mark='a'/>可是要让它解一个新问题，人们得沿着面板来回走，把电缆拔下来，再插到别处。这要花上好几天。<bookmark mark='b'/>今天你点一下图标，刚才还是相机的手机就变成了地图。没有人碰过一根线。<bookmark mark='c'/>差别只在一个想法，正是它把一堆逻辑门变成了计算机。",
     # ------------------------------------------------------------------ Hook
@@ -231,12 +349,6 @@ ZH = {
         "再乘以一个周期的长度。<bookmark mark='b'/>这三个因子分属不同的人。指令数属于算法和编译器。每条指令的周期数属于处理器的组织方式。周期"
         "长度属于电路。<bookmark mark='c'/>我们的单周期 Pebble 让中间那个因子恰好为一：每条指令一个周期。代价是这个周期必须长到足以容纳最慢的"
         "那条指令。",
-    "The slowest instruction is the load.":
-        "最慢的指令是取数。<bookmark mark='a'/>在一个周期里，它必须从存储器取出自己，被译码，读一个寄存器，在算术逻辑单元里加上偏移，读数据存储"
-        "器，再把结果写回。<bookmark mark='b'/>本系列的库在网表本身中测量了这条路径的逻辑部分。最深的门链有五十九级；用真实的门延迟模拟成千上万条"
-        "随机指令，输出在五十六个门延迟之内稳定。按每个门十皮秒，再加上第5部分讲的触发器开销，周期大约是六百三十皮秒。<bookmark mark='c'/>"
-        "但两次存储器访问也在这个周期里，而真实的存储器大约要一纳秒。所以单周期机器的频率远低于一吉赫，而一条完全不访问存储器的加法，也要和"
-        "取数等得一样久。第7部分把这条路径切成几段来解决这个问题。",
     "Most real work is a loop over data":
         "大多数真正的工作都是对数据的循环，所以值得精确地算一算一个循环的代价。<bookmark mark='a'/>这个循环把存储器里的一百个数加起来。一个指针"
         "寄存器沿着数组一次走一个字，一个计数器倒数。<bookmark mark='b'/>每一趟运行五条指令：一次取数和一次加法做实事，另外三条移动指针、计数器"

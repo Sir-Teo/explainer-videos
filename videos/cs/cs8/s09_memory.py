@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, OooChart, bar_chart,
                                   box, fmt, load, mono, phase_legend)
@@ -14,10 +15,27 @@ from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Memory(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.queues()
         self.violation()
         self.job()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your flatmate rings. They've moved the spare key to... and the line goes dead. <bookmark mark='a'/> "
+            "You're standing by the old hiding place. The key may well still be there. <bookmark mark='b'/> You "
+            "could wait for them to ring back. Or you could look now, and risk picking up the wrong key. "
+            "<bookmark mark='c'/> A program does this to a processor all the time: I'm about to change something, "
+            "and I'll tell you later what it was."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.phone(2.4), pix.cross(1.2), B.pic('key', 1.1), buff=0.8), r"the key is now in..."),
+                B.Panel(B.row(D.person(2.2), pix.box('', '#FFD166', 50, w=2.0, h=1.4), B.pic('key', 0.9), B.say_(r'?', '#FFD166', 130), buff=0.5), r"is it still in the old place?"),
+                B.Panel(B.row(B.pic('hourglass', 2.2), B.say_(r'or', GREY_A, 80), B.pic('hand', 2.2), buff=0.9), r"wait, or take a chance"),
+                B.Panel(B.row(pix.mono('sw', '#FF7A7A', 110), B.arrow(), B.say_(r'?', '#FFD166', 160), D.chip(2.0), buff=0.7), r"where? I'll tell you later"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Loads, \ stores, \ and their order", r"When may a load overtake a store?", lit=(1997, 1998), extra=((1997, r"Moshovos: \ dependence prediction"),
@@ -38,14 +56,13 @@ class Memory(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.25).move_to(DOWN * 0.9)
         with self.voiceover(
-            "Register names are available at decode, but effective memory addresses may depend on unfinished "
-            "arithmetic. <bookmark mark='a'/> Here an older store waits for its address in a3, while a younger load "
-            "already knows s0 plus four. <bookmark mark='b'/> If their byte ranges overlap, the load must observe "
-            "the correct older store's bytes, perhaps through forwarding or after waiting. Equal starting addresses "
-            "are only one overlap case. <bookmark mark='c'/> Disjoint byte ranges remove this particular "
-            "dependency, though resources and other ordering rules still apply. <bookmark mark='d'/> Until the "
-            "store address is known, the core must either wait conservatively or speculate and later check. That is "
-            "the memory-disambiguation problem in this single-core model."
+            
+            "Registers were easy, because the name is written in the instruction. Memory isn't like that. "
+            "<bookmark mark='a'/> The first line stores a number. But where? It's still working out the address. "
+            "The second line wants to load, and it knows exactly where from. <bookmark mark='b'/> If it's the "
+            "same place, the load must get the new number. <bookmark mark='c'/> If it's a different place, the "
+            "load needn't have waited. <bookmark mark='d'/> And until the first address is known, nobody can say "
+            "which. So the machine can wait. Or it can take a chance, and check later."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(code))
@@ -83,16 +100,14 @@ class Memory(WatchScene):
                   font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.16).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The load and store queues retain program-order relationships among memory operations. <bookmark "
-            "mark='a'/> In this simulator, stores compute address and data early but write the byte array only at "
-            "retirement. A squashed store does not commit that write. Real processors can have earlier "
-            "store-related cache or coherence effects, which this rule does not model. <bookmark mark='b'/> A load "
-            "searches for the youngest relevant older store. If that store covers all requested bytes and its data "
-            "is ready, it can forward the value. This implementation waits on partial overlaps rather than merging "
-            "several stores. <bookmark mark='c'/> Conservative disambiguation waits for unknown older store "
-            "addresses. Speculative disambiguation proceeds and checks later. The load-PC wait table conservatively "
-            "retrains previously violating loads; it is a simplified policy inspired by historical load-wait "
-            "predictors, not a complete store-set predictor."
+            
+            "So the core keeps two lists: one of loads, and one of stores, in the order of the program. <bookmark "
+            "mark='a'/> A store works out its address and its number early. But it only touches memory when it "
+            "leaves the ring. If it's thrown out, memory never knew. <bookmark mark='b'/> A load looks up the "
+            "list of stores before it. If one of them has just what it needs, it takes the number straight from "
+            "there. <bookmark mark='c'/> And if an older store doesn't know its address yet? The careful way is "
+            "to wait. The bold way is to go ahead and check later. Our core can also learn: a load that got it "
+            "wrong before is made to wait next time."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(sqg))
@@ -164,13 +179,12 @@ class Memory(WatchScene):
         d = load("memory")
         r = d["rows"]
         with self.voiceover(
-            "The Job's first chapter behaves differently. <bookmark mark='a'/> All three tested disambiguation "
-            "policies give the same four hundred thirty-seven thousand five hundred eighty model cycles. <bookmark "
-            "mark='b'/> Its recorded trace has a hundred fifty-four thousand eight hundred thirty-five loads and "
-            "five thousand two hundred seventy stores. Stores update counts, table metadata and the letter pool. "
-            "These runs show no benefit from changing the tested policy; they do not prove that every load is "
-            "independent or that memory disambiguation never matters. Different workloads expose different "
-            "bottlenecks."
+            
+            "On the Job, it makes no difference at all. <bookmark mark='a'/> Wait, guess, or learn: all three "
+            "take four hundred and thirty-seven thousand five hundred and eighty cycles. <bookmark mark='b'/> "
+            "This chapter does about a hundred and fifty-five thousand loads, and only about five thousand "
+            "stores. There's seldom a store to wait for. Another program could come out quite differently. That's "
+            "why you measure."
         ) as vo:
             B.storyboard(self, vo, "ab", [
                 B.Panel(B.row(D.bookshelf(2.8), D.chip(1.9), buff=1.0), r"and on the Job?", HEAD),

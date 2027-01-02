@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import fsm_block, tick_tokens, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES, gate, load, wave
 
@@ -15,8 +18,25 @@ def box(w, h, text, color=CTRL, font_size=24):
 class Logic(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sync()
         self.celement()
+
+    def way_in(self):
+        with self.voiceover(
+            "An orchestra of a hundred follows one stick. <bookmark mark='a'/> Everybody moves on the beat, and "
+            "nobody has to ask. But the beat can't be faster than the hardest part. <bookmark mark='b'/> Now "
+            "watch four friends carry a bed down the stairs. No stick, no beat. They just say: got it? Got it. "
+            "Go. <bookmark mark='c'/> Nearly every chip is an orchestra. Could you build one that works like "
+            "that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2, '#FFD166'), B.people(15, '#5AC8FA', h=0.8, cols=5), buff=0.9), r"one stick for everybody"),
+                B.Panel(B.row(B.pic('clock', 2.3), B.say_(r'tick, tick', '#FFD166', 100), buff=0.8), r"everyone moves on the beat"),
+                B.Panel(B.row(D.person(2.0, '#5AC8FA'), D.person(2.0, '#5AC8FA'), D.bed(3.0), D.person(2.0, '#4CD98A'), D.person(2.0, '#4CD98A'), buff=0.25), r"ready? ready. go."),
+                B.Panel(B.row(D.chip(2.4), B.crossed(B.pic('clock', 2.2)), B.say_(r'?', '#FFD166', 140), buff=0.8), r"a chip with no clock?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Clocks, \ and memory as logic", r"Must everything march to one clock?", part=PART, said="Chapter thirteen. Clocks, and memory as logic.")
@@ -106,4 +126,3 @@ class Logic(WatchScene):
             self.play(FadeIn(foot))
         self.wait(0.3)
         self.clear_scene()
-

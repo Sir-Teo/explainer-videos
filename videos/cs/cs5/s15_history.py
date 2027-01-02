@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, WIRE, YES, load
 
@@ -21,8 +22,25 @@ MEMS = [
 class History(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.timeline_()
         self.core()
+
+    def way_in(self):
+        with self.voiceover(
+            "Stand in front of a cliff and shout a phone number. A moment later it comes back to you. <bookmark "
+            "mark='a'/> Shout it again as you hear it, and it comes back again. <bookmark mark='b'/> You haven't "
+            "written it down, and you aren't trying to remember it. The number is stored in the air, somewhere "
+            "between you and the rock. <bookmark mark='c'/> One of the first computers kept its numbers like "
+            "that."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2, '#FFD166'), B.pic('megaphone', 1.8), pix.mono('5550142', '#5AC8FA', 80), Polygon([-1.3, -1.4, 0], [-0.9, 0.4, 0], [-0.5, 1.5, 0], [1.4, 1.5, 0], [1.4, -1.4, 0], stroke_width=0, fill_color='#8A7968', fill_opacity=1), buff=0.5), r"shout a number at a cliff"),
+                B.Panel(B.row(D.person(2.2, '#FFD166'), B.pic('repeat', 2.0), Polygon([-1.3, -1.4, 0], [-0.9, 0.4, 0], [-0.5, 1.5, 0], [1.4, 1.5, 0], [1.4, -1.4, 0], stroke_width=0, fill_color='#8A7968', fill_opacity=1), buff=0.8), r"hear it, and shout it again"),
+                B.Panel(B.row(D.person(2.0, '#FFD166'), B.say_(r'5 \ 5 \ 5 \ 0 \ 1 \ 4 \ 2', '#5AC8FA', 90), Polygon([-1.3, -1.4, 0], [-0.9, 0.4, 0], [-0.5, 1.5, 0], [1.4, 1.5, 0], [1.4, -1.4, 0], stroke_width=0, fill_color='#8A7968', fill_opacity=1), buff=0.5), r"the number is in the air"),
+                B.Panel(B.row(pix.mono('5550142', '#5AC8FA', 84), B.arrow(), B.pic('wave', 2.2), buff=0.8), r"an early computer did this"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Remembering, before chips", r"How did the first computers store their bits?", lit=(1947, 1949, 1953, 1970), part=PART, said="Chapter fourteen. Remembering, before chips.")

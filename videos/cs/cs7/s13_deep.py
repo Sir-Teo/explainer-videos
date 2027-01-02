@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import CLOCK, HEAD, NO, PART, YES, chapter, load
 
@@ -14,10 +15,26 @@ class Deep(WatchScene):
     def construct(self):
         chapter(self, 12, r"Deeper, and the end of the race", r"Why did clocks stop getting faster?",
                 lit=(2000, 2004), extra=((2000, r"Pentium 4: 20 stages"), (2004, r"31 stages; Tejas cancelled")))
+        self.way_in()
         self.myth()
         self.depth()
         self.race()
         self.power()
+
+    def way_in(self):
+        with self.voiceover(
+            "Four runners in a relay beat one runner over the same distance. Each goes flat out for a short "
+            "stretch. <bookmark mark='a'/> So why not forty? <bookmark mark='b'/> Because of the baton. Every "
+            "handover costs a moment, and now you have thirty-nine of them. <bookmark mark='c'/> For years, chip "
+            "makers kept adding runners. And for years, it worked."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.people(4, '#5AC8FA', h=1.9), r"four runners beat one"),
+                B.Panel(B.people(40, '#5AC8FA', h=0.62, cols=10), r"so why not forty?"),
+                B.Panel(B.row(D.person(2.2, '#5AC8FA'), Line(LEFT * 0.5, RIGHT * 0.5, stroke_width=16, color='#FFD166'), D.person(2.2, '#4CD98A'), B.say_(r'39', '#FF7A7A', 150), buff=0.5), r"every handover costs a moment"),
+                B.Panel(B.row(D.chip(2.4), B.pic('growth_line', 2.6), buff=0.9), r"for years it worked"),
+            ])
+        self.clear_scene()
 
     # ------------------------------------------------------------------
     def myth(self):

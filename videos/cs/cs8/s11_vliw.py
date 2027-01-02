@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, KIND_COLOR, NO, PART, YES, box,
                                   fmt, load, mono)
@@ -53,9 +54,25 @@ def bundle_grid(starts, ops, width, cycles, cw=2.4, ch=0.55, trips=1, ii=None, f
 class Vliw(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.bundles()
         self.why()
+
+    def way_in(self):
+        with self.voiceover(
+            "There are two ways to run a school trip. You can plan every minute at home, and hand the driver a "
+            "sheet. <bookmark mark='a'/> Or you can send along a clever guide, who decides everything on the "
+            "spot. <bookmark mark='b'/> The sheet costs almost nothing. The guide wants paying all day. <bookmark "
+            "mark='c'/> Then the first bus is twenty minutes late. Which would you rather have?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('clipboard', 2.5), B.arrow(), B.pic('bus', 2.6), buff=0.7), r"plan it all at home"),
+                B.Panel(B.row(D.person(2.4, '#FFD166'), B.pic('compass', 2.1), buff=0.8), r"or decide on the spot"),
+                B.Panel(B.row(B.named(B.pic('clipboard', 2.0), r'cheap', '#4CD98A', 54), B.named(B.row(D.person(2.0, '#FFD166'), D.coin_stack(6, 0.45), buff=0.3), r'paid all day', '#FF7A7A', 54), buff=1.6), r"one is cheap, one isn't"),
+                B.Panel(B.row(B.pic('bus', 2.8), B.pic('clock', 2.1), B.say_(r'+20 min', '#FF7A7A', 100), buff=0.6), r"then the bus is late"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"The compiler's alternative: \ VLIW", r"What if the compiler did the scheduling?", lit=(1981, 2001), extra=((1981, r"Fisher: \ trace scheduling"), (2001, r"Itanium")), part=PART, said="Chapter ten. The compiler's alternative.")
@@ -63,16 +80,14 @@ class Vliw(WatchScene):
     # ------------------------------------------------------------------
     def idea(self):
         with self.voiceover(
-            "Dynamic scheduling spends hardware on dependency checking, wakeup and selection. <bookmark mark='a'/> "
-            "A straightforward W-wide rename stage compares destinations and sources within the incoming group, "
-            "giving a quadratic family of comparisons. Implementations can organize that logic differently. "
-            "<bookmark mark='b'/> Waiting instructions must learn when their operands become available, and ready "
-            "operations must compete for resources. <bookmark mark='c'/> Very Long Instruction Word designs move "
-            "more scheduling decisions into the compiler, which places operations into explicit issue groups. "
-            "<bookmark mark='d'/> The hardware still decodes, executes and handles the ISA's timing, memory and "
-            "exception rules. Some designs retain interlocks, caches and variable-latency operations. Static "
-            "scheduling changes where decisions are made; it does not eliminate every hardware scheduling or "
-            "correctness mechanism."
+            
+            "All this cleverness costs a lot of hardware. <bookmark mark='a'/> Rename four instructions at once, "
+            "and each has to be compared with the others. Double the number, and you have roughly four times the "
+            "comparisons. <bookmark mark='b'/> Every waiting instruction has to listen for its numbers. And if "
+            "several are ready at once, somebody has to choose. <bookmark mark='c'/> So here's another idea. Let "
+            "the compiler do the choosing, once, in advance. It packs instructions that can run together into one "
+            "long word. That's VLIW: very long instruction word. <bookmark mark='d'/> The hardware still has "
+            "plenty to do. But the decisions have moved."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(D.chip(2.2), D.price_tag("$$$", 1.8, NO), buff=1.0), r"scheduling in hardware is expensive", HEAD),
@@ -103,15 +118,15 @@ class Vliw(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "Use the six-operation mismatched-length path as a scheduling illustration with four start slots. This "
-            "is not an executable VLIW translation of the whole search. <bookmark mark='a'/> Under the chart's "
-            "same-bundle read-before-write convention, the load and table-end test read old register versions while "
-            "the increments produce later versions. That convention must be part of a real target's semantics. "
-            "<bookmark mark='b'/> With a two-cycle load and these fixed data dependencies, the comparison cannot "
-            "start in the next cycle, leaving an empty bundle in this candidate schedule. <bookmark mark='c'/> The "
-            "displayed operations occupy three cycles and six of twelve slots. Actual exits, multiple control "
-            "operations in a bundle, safe early loads and side effects need a complete control and guard policy "
-            "before this could replace the original program."
+            
+            
+            "Let's pack our six instructions by hand, up to four in a column. <bookmark mark='a'/> In the first "
+            "column go the load, the test for the end, and the two steps forward. They all read the old values, "
+            "so they don't get in each other's way. A real machine would have to promise that. <bookmark "
+            "mark='b'/> The second column is empty. The load takes two cycles, and there's nothing else to do. "
+            "<bookmark mark='c'/> Then the comparison and the jump. Three columns, and half of the twelve places "
+            "are wasted. This is a sketch, not a finished program. But you can see the trouble: when the compiler "
+            "finds nothing to do, the space stays empty."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g.frame), FadeIn(heads))
             vo.wait_until("a")
@@ -136,17 +151,14 @@ class Vliw(WatchScene):
             n = max(a + b for a, b, _ in rows)
             return VGroup(*[Rectangle(width=w * b, height=h, stroke_width=0, fill_color=c, fill_opacity=0.9).move_to([w * (a + b / 2 - n / 2), -0.58 * k, 0]) for k, (a, b, c) in enumerate(rows)])
         with self.voiceover(
-            "Static and dynamic scheduling make different trade-offs. <bookmark mark='a'/> Cache misses and "
-            "variable execution times can invalidate a compiler's preferred timing. Depending on the ISA, "
-            "interlocks or other mechanisms preserve correctness, sometimes by stalling. <bookmark mark='b'/> "
-            "Data-dependent branches require control flow, predication, speculation or guarded schedules; a "
-            "compiler need not know every runtime outcome in advance. <bookmark mark='c'/> A schedule tuned for one "
-            "implementation can perform poorly on another. <bookmark "
-            "mark='d'/> Itanium's EPIC approach included features such as predication and advanced loads and faced "
-            "several commercial and technical challenges. One simple bundle chart cannot explain its whole history. "
-            "<bookmark mark='e'/> VLIW remains useful in some DSPs and accelerators, where workload knowledge and "
-            "implementation choices can make static scheduling attractive, even when real systems still contain "
-            "caches or variable-latency events."
+            
+            "So which is better: plan ahead, or decide on the day? <bookmark mark='a'/> A plan assumes that the "
+            "load takes two cycles. Sometimes it takes sixty, and then everything waits. <bookmark mark='b'/> "
+            "Many branches depend on the data, and the compiler can't see the data. It needs tricks to get round "
+            "that. <bookmark mark='c'/> A plan made for one chip can be a poor one for the next. <bookmark "
+            "mark='d'/> Itanium was the big attempt, in 2001. It had clever tricks for all of this, and it still "
+            "ran into trouble, technical and commercial. <bookmark mark='e'/> But where the work is regular, as "
+            "in processing sound or in AI chips, planning ahead works very well."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(D.blueprint(2.4), label(r"or", font_size=60, color=GREY_B), D.person(2.2, HEAD), buff=1.0), r"plan ahead, or decide on the day?", HEAD),

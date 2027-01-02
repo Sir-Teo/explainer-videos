@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.turing import CHAMPIONS, TM, run as tm_run
 from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, box, fmt,
@@ -15,8 +19,25 @@ def mono(s, size=19, color=CODE):
 class Universal(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.interp()
         self.emulators()
+
+    def way_in(self):
+        with self.voiceover(
+            "A game you loved as a child won't run any more. The console it was made for broke years ago, and "
+            "nobody makes them now. <bookmark mark='a'/> But you can play it on your phone. <bookmark mark='b'/> "
+            "The phone isn't that console. It's pretending to be one, one tiny step after another, so well that "
+            "the game can't tell. <bookmark mark='c'/> How far does that trick go? Is there any machine that a "
+            "computer can't pretend to be?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.crossed(D.controller(3.2)), r"the console is long gone"),
+                B.Panel(B.row(D.phone(2.8), D.controller(2.6), pix.tick(1.2), buff=0.9), r"but it runs on a phone"),
+                B.Panel(B.row(D.phone(2.8), B.say_(r'$\to$', '#FFD166', 130), B.pic('mask', 2.2), buff=0.8), r"one machine pretending to be another"),
+                B.Panel(B.row(D.chip(2.3), B.say_(r'$=$', WHITE, 120), B.say_(r'any machine?', '#FFD166', 100), buff=0.7), r"how far does it go?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Pebble and the Turing machine", r"Is Pebble more powerful than a Turing machine?", lit=(1936,), part=PART, said="Chapter eleven. Pebble and the Turing machine.")
@@ -59,16 +80,15 @@ class Universal(WatchScene):
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(RIGHT, buff=0.4).shift(DOWN * 1.5)
         with self.voiceover(
-            "Part 1 connected ideal computers with Turing machines. Our fixed thirty-two-bit Pebble has finite memory,"
-            " so it is a finite-state machine, not an unbounded universal computer. Let us demonstrate a bounded "
-            "simulation and then state the idealization needed. <bookmark mark='a'/> First, Pebble can run a Turing "
-            "machine. The tape is a row of bytes in memory, the head is a pointer, and the machine's rules are a table"
-            " of words. <bookmark mark='b'/> The interpreter is a loop of fifteen instructions: load the symbol under "
-            "the head, look up the rule for this state and symbol, write, move the pointer left or right, and change "
-            "state. <bookmark mark='c'/> Fed the three-state busy beaver from Part 1, it stops after twenty-one steps "
-            "with five ones on the tape, exactly as before, on the emulator and on the gates alike. On the emulator, "
-            "the four-state champion takes a hundred and seven steps and leaves thirteen; that larger case is not run "
-            "at gate level here."
+            
+            "A Turing machine has an endless tape. Pebble's memory runs out. So strictly speaking, Pebble can't "
+            "be a Turing machine. But let's see how close it gets. <bookmark mark='a'/> The tape becomes a row of "
+            "bytes in memory. The reading head is a pointer, and the machine's rules are a small table. <bookmark "
+            "mark='b'/> The program is a loop of fifteen instructions. Read the symbol, look up the rule, write, "
+            "move left or right, and change state. <bookmark mark='c'/> We gave it the three-state busy beaver "
+            "from Part 1. It stopped after twenty-one steps with five ones on the tape, just as it should, on the "
+            "emulator and on the gates. The four-state champion took a hundred and seven steps and left thirteen. "
+            "We ran that one on the emulator only."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(cells), FadeIn(syms), FadeIn(hd), FadeIn(st), FadeIn(tl))

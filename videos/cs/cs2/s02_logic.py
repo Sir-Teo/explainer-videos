@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import ADV, CODE, CTRL, DATA, HEAD, NO, PART, YES, truth_table
 
@@ -13,10 +14,27 @@ TF = [(True, True), (True, False), (False, True), (False, False)]
 class Logic(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.connectives()
         self.implication()
         self.quantifiers()
         self.game()
+
+    def way_in(self):
+        with self.voiceover(
+            "A ticket says popcorn or a drink. You ask for both, and the cashier frowns. <bookmark mark='a'/> The "
+            "sign outside says students or pensioners get in free. Along comes a student of seventy. Of course "
+            "she gets in. <bookmark mark='b'/> It's the same little word, and it means two different things. "
+            "People manage somehow. <bookmark mark='c'/> A machine can't shrug and guess. It needs words that "
+            "mean exactly one thing."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.ticket(2.6), B.say_(r'this or that', '#FFD166', 90), buff=0.8), r"only one, please"),
+                B.Panel(B.row(D.person(2.4), picture('door'), B.say_(r'student or pensioner', '#4CD98A', 70), buff=0.6), r"both? come on in"),
+                B.Panel(B.row(B.say_(r'or', '#FF7A7A', 150), B.say_(r'$\neq$', WHITE, 110), B.say_(r'or', '#4CD98A', 150), buff=0.8), r"one word, two meanings"),
+                B.Panel(picture("robot_head > ?"), r"a machine can't guess"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The grammar of truth", r"What exactly does a statement say?", lit=(1854, 1879), part=PART, said="Chapter one. The grammar of truth.")
@@ -148,16 +166,16 @@ class Logic(WatchScene):
         ntag = note(r"not continuous: \ the quantifiers flip, \ the implication becomes ``and not''", font_size=22)
         ntag.next_to(neg, DOWN, buff=0.15)
         with self.voiceover(
-            "There is a way to read long chains of quantifiers without getting lost: play them as a game. "
-            "<bookmark mark='a'/> A skeptic chooses every for-all; a prover chooses every there-exists; the prover wins "
-            "if the final statement holds. The statement is true exactly when the prover has a strategy that always "
-            "wins. <bookmark mark='b'/> For every x there is a bigger y. The skeptic picks three; the prover answers "
-            "four. Seven; eight. Ten; eleven. The strategy, y equals x plus one, always wins, so the statement is true. "
-            "<bookmark mark='c'/> The game handles statements that defeat intuition. Here is continuity, from Analysis, "
-            "Built: for every epsilon, there is a delta, such that for every x. <bookmark mark='d'/> Its negation, "
-            "flipping each quantifier, is a winning strategy for the skeptic. Every specification in this series, from "
-            "a cache that is coherent to a protocol that is safe, is a statement of this shape, and we prove it by "
-            "showing that the prover always has an answer."
+            
+            "There's a way to read long chains of quantifiers without getting lost. Play them as a game. "
+            "<bookmark mark='a'/> One player is a skeptic, who chooses every for-all. The other is a prover, who "
+            "chooses every there-exists. If the prover has a strategy that always wins, the statement is true. "
+            "<bookmark mark='b'/> Take: for every x there is a bigger y. The skeptic picks three, and the prover "
+            "says four. Seven, eight. Ten, eleven. Adding one always wins, so it's true. <bookmark mark='c'/> The "
+            "game works even when intuition gives up. Here is the definition of a continuous curve: for every "
+            "epsilon, there is a delta, such that for every x. <bookmark mark='d'/> Flip each quantifier, and you "
+            "have its negation: a winning strategy for the skeptic. Every promise a system makes, such as nobody "
+            "can lose your money, has this shape. To prove it, you show that the prover always has an answer."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

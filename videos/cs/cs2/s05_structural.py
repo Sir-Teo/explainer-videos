@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, live_int
 
@@ -39,9 +42,26 @@ def tree_mob(t, dx=2.0, dy=0.9, r=0.16) -> VGroup:
 class Structural(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.strings()
         self.proof_strings()
         self.expressions()
+
+    def way_in(self):
+        with self.voiceover(
+            "A family has a secret. The great-grandmother who started the family knew it. <bookmark mark='a'/> "
+            "And there's one rule: anyone who knows the secret tells all their children. <bookmark mark='b'/> Two "
+            "hundred years later the family is enormous, and you've never met any of them. <bookmark mark='c'/> "
+            "How many of them don't know? None. You can say that without drawing the family tree, because you "
+            "know the rule that grows it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.4, '#FFD166'), B.pic('key', 1.6), buff=0.7), r"one person knows the secret"),
+                B.Panel(picture("family"), r"everyone tells their children"),
+                B.Panel(picture("multiply_tree"), r"two hundred years later"),
+                B.Panel(B.row(B.say_(r'0', '#4CD98A', 190), B.people(8, '#FFD166', h=1.0, cols=4), buff=1.1), r"how many don't know?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Induction on structures", r"How do you prove something about every string, every tree?", part=PART, said="Chapter four. Induction on structures.")
@@ -160,14 +180,14 @@ class Structural(WatchScene):
                        note(r"type derivations and type safety: \ Part 14", font_size=24)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.15).next_to(defn, DOWN, buff=0.6).align_to(defn, LEFT)
         with self.voiceover(
-            "The structure that matters most to us is the expression. <bookmark mark='a'/> Two plus three, times seven "
-            "minus one, is a tree: operators at the nodes, numbers at the leaves. <bookmark mark='b'/> Its meaning is "
-            "defined by recursion on the same structure. The value of a number is itself. The value of a sum is the "
-            "sum of the values of its parts, and similarly for a difference and a product. <bookmark mark='c'/> Evaluate bottom up: five, "
-            "six, thirty. <bookmark mark='d'/> Every interpreter is this definition, written as a program, and every "
-            "fact about such programs, that evaluation always finishes, that a well-typed program never goes wrong, is "
-            "proved by structural induction on this tree. Part 12 builds the parser that makes the tree; Part 14 "
-            "proves the type system safe."
+            
+            "For us, the most important tree is an expression. <bookmark mark='a'/> Two plus three, times seven "
+            "minus one. The operations sit at the joints, and the numbers are the leaves. <bookmark mark='b'/> "
+            "What is it worth? A number is worth itself. A sum is worth whatever its two parts are worth, added "
+            "together, and the same goes for a difference and a product. <bookmark mark='c'/> Work from the "
+            "bottom up: five, six, thirty. <bookmark mark='d'/> Every program that runs other programs does this "
+            "at heart. And if you want to prove something about it, for example that it always finishes, you use "
+            "structural induction on this tree."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

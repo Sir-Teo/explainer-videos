@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import ADV, CODE, COST, CTRL, DATA, HEAD, HIST, LIMIT, NO, PART, YES, fmt, load
 
@@ -18,11 +21,27 @@ def entry(v, w=0.95, h=0.5, font_size=22, color=None):
 class Halting(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.question()
         self.table()
         self.proof()
         self.diagonal()
         self.hilbert()
+
+    def way_in(self):
+        with self.voiceover(
+            "The little wheel on your screen is turning. Has the program frozen, or will it be done in a minute? "
+            "<bookmark mark='a'/> You wait, and you wait some more. <bookmark mark='b'/> In the end you switch it "
+            "off, and you'll never know whether it was one second from finishing. <bookmark mark='c'/> Surely "
+            "somebody clever could write a program that looks at yours and simply tells you."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.laptop(2.4), B.pic('repeat', 2.0), buff=0.8), r"frozen, or nearly done?"),
+                B.Panel(picture("hourglass > hourglass > hourglass"), r"you wait"),
+                B.Panel(picture("power_cut"), r"you'll never know"),
+                B.Panel(picture("code_page > magnifier > ?"), r"a program that checks programs"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"The halting problem", r"Can a program tell whether another program will finish?", lit=(1936,), part=PART, said="Chapter eleven. The halting problem.")
@@ -227,12 +246,13 @@ class Halting(WatchScene):
         ans = label(r"The \textit{Entscheidungsproblem}: \ \textbf{no}", font_size=40, color=LIMIT).to_edge(DOWN,
                                                                                                          buff=0.4)
         with self.voiceover(
-            "And this answers Hilbert. <bookmark mark='a'/> Turing showed how to write down, for any machine, a formula "
-            "of logic that is provable exactly when the machine halts. <bookmark mark='b'/> So a procedure that decided "
-            "provability in logic would also decide halting. Halting cannot be decided, so neither can logic. "
-            "<bookmark mark='c'/> The decision problem has no solution. Church reached the same answer with the lambda "
-            "calculus, weeks earlier. No mechanical procedure can settle every mathematical question. The dream of "
-            "Leibniz and Hilbert ends here, and the theory of computation begins."
+            
+            "And this answers Hilbert. <bookmark mark='a'/> Turing showed how to write down, for any machine, a "
+            "formula of logic that is provable exactly when the machine halts. <bookmark mark='b'/> So a "
+            "procedure that decided logic would also decide halting. Nothing can decide halting, so nothing can "
+            "decide logic. <bookmark mark='c'/> The decision problem has no solution. Church had reached the same "
+            "answer weeks earlier, with the lambda calculus. The dream of Leibniz and Hilbert ends here, and the "
+            "theory of computation begins."
         ) as vo:
             self.play(FadeIn(chain[0]))
             vo.wait_until("a")

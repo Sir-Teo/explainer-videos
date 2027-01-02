@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, box, fmt, load,
                                   mono)
@@ -14,9 +15,25 @@ from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Ilp(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.wall()
         self.curves()
         self.verdict()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're lost in a maze, and a hundred friends have come to help. <bookmark mark='a'/> If they had the "
+            "map, each could clear one stretch of the path, and you'd be out in a minute. <bookmark mark='b'/> "
+            "They don't have the map. Nobody knows which way to go until they reach the next fork. <bookmark "
+            "mark='c'/> So a hundred people stand behind you and wait. Would it help to bring a thousand?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('maze', 2.7), B.people(40, '#5AC8FA', h=0.5, cols=8), buff=0.9), r"a maze, and a hundred friends"),
+                B.Panel(B.row(B.pic('maze', 2.6), B.pic('eye', 2.0), pix.tick(1.1), buff=0.8), r"with the map: a minute"),
+                B.Panel(B.row(B.pic('two_paths', 2.6), B.say_(r'?', '#FFD166', 150), buff=0.9), r"without it: fork by fork"),
+                B.Panel(B.row(D.person(2.2, '#FFD166'), B.people(40, '#8E9AAD', h=0.5, cols=10), B.pic('hourglass', 1.9), buff=0.7), r"so everybody waits"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Wider, \ and the ILP wall", r"How much parallelism is in a real program?", lit=(1972, 1991), extra=((1972, r"Riseman and Foster"), (1991, r"Wall's limits of ILP")), part=PART, said="Chapter six. Wider, and the wall.")
@@ -24,10 +41,10 @@ class Ilp(WatchScene):
     # ------------------------------------------------------------------
     def wall(self):
         self.ask(r"Perfect prediction, unlimited hardware. \\ How much parallelism is there in a real program?",
-                 [r"about 2 instructions at a time", r"dozens", r"no limit"], 1,
+                 [r"about 2 instructions at a time", r"dozens", r"thousands"], 2,
                  say="Give a machine perfect prediction and unlimited hardware. How many instructions at a time could a real "
                      "program keep busy?",
-                 reveal="Dozens, for an oracle. Take its knowledge of the future away, and most of it vanishes.")
+                 reveal="Thousands, for an oracle. Take its knowledge of the future away, and most of it vanishes.")
         d = load("limits")
         head = label("Oracle sensitivity: \\ one baseline assumption changed per bar", font_size=32).to_edge(UP, buff=0.3)
         names = [r"the oracle", r"no renaming", r"memory: \\ wait for \\ every store", "branches: \\\\ predictor \\\\ barriers", r"branches: \\ no \\ speculation"]
@@ -53,16 +70,16 @@ class Ilp(WatchScene):
         yl = note(r"instructions per cycle \ (log scale), \ the Job's first chapter", font_size=20).next_to(
             fig, UP, buff=0.15).align_to(fig, LEFT)
         with self.voiceover(
-            "Limit studies inspired by David Wall's 1991 work schedule a recorded execution under progressively "
-            "changed assumptions. Our bars change one assumption at a time from the same baseline; they are not "
-            "cumulative stages. <bookmark mark='a'/> Unlimited start width and lookahead, fixed latencies, perfect "
-            "path and word-address knowledge, register renaming and omitted realistic I/O ordering produce about "
-            "twenty-four hundred instructions per modeled cycle on this trace. <bookmark mark='b'/> Adding "
-            "register-name constraints alone gives about three point seven. <bookmark mark='c'/> Making loads wait "
-            "for earlier store addresses instead gives about sixty-two. <bookmark mark='d'/> Keeping the other "
-            "oracle powers but adding tournament-predicted control barriers gives about three point four. <bookmark "
-            "mark='e'/> Barriers at every branch and jump give under one half. These are sensitivities of a "
-            "particular trace scheduler, not attainable processor specifications or universal program limits."
+            
+            "In 1991 David Wall asked: how many instructions could run at once, if the machine were perfect? We "
+            "tried it on one chapter of the Job. <bookmark mark='a'/> This machine knows the future. It has no "
+            "limits on width, and it even ignores the order of input and output. About twenty-four hundred "
+            "instructions per cycle. <bookmark mark='b'/> Now take away one power at a time, and give it back "
+            "before the next. Without renaming: about three point seven. <bookmark mark='c'/> If loads must wait "
+            "until they know where earlier stores will write: sixty-two. <bookmark mark='d'/> If branches have to "
+            "be guessed, by a good predictor: three point four. <bookmark mark='e'/> And without guessing at all: "
+            "less than one half. These numbers belong to this program and this model. But look at which bar is "
+            "the short one."
         ) as vo:
             self.play(FadeIn(head), FadeIn(axis), FadeIn(yl))
             for mk, b in zip("abcde", bars):
@@ -105,13 +122,13 @@ class Ilp(WatchScene):
             flush(r"with modeled control barriers \\ these curves nearly coincide", font_size=22, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.4).shift(UP * 0.5)
         with self.voiceover(
-            "Now vary start width and the scheduler's window parameter. This parameter constrains an instruction's "
-            "start relative to the start of an earlier trace position. <bookmark mark='a'/> With the "
-            "modeled predictor barriers, curves for the tested window parameters almost overlap and flatten near "
-            "three point four. "
-            "<bookmark mark='b'/> With perfect control, a parameter of one hundred twenty-eight permits "
-            "considerably more overlap. <bookmark mark='c'/> Two thousand forty-eight permits still more. Control "
-            "assumptions interact strongly with start-width and lookahead assumptions here."
+            
+            "Does it help to look further ahead? Each curve is a machine that can look a certain distance down "
+            "the program. <bookmark mark='a'/> When branches have to be guessed, the curves lie on top of each "
+            "other. They all go flat near three point four. Looking further doesn't help. <bookmark mark='b'/> "
+            "Now pretend that we know every branch. Looking a hundred and twenty-eight ahead is suddenly worth a "
+            "lot. <bookmark mark='c'/> Two thousand and forty-eight is worth even more. So on this program, it's "
+            "the branches that stand in the way."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(xl), FadeIn(yl), FadeIn(side[0]))
             vo.wait_until("a")
@@ -132,16 +149,14 @@ class Ilp(WatchScene):
             n = max(a + b for a, b, _ in rows)
             return VGroup(*[Rectangle(width=w * b, height=h, stroke_width=0, fill_color=c, fill_opacity=0.9).move_to([w * (a + b / 2 - n / 2), -0.58 * k, 0]) for k, (a, b, c) in enumerate(rows)])
         with self.voiceover(
-            "This illustrates an instruction-level parallelism trade-off. <bookmark mark='a'/> An offline oracle "
-            "exposes large overlap by supplying knowledge and resources that a real core lacks. Its "
-            "twenty-four-hundred figure is not independently available hardware parallelism. <bookmark mark='b'/> "
-            "Finite lookahead, prediction, memory ordering and front-end bandwidth restrict useful overlap in the "
-            "functional model. Larger windows can still help other workloads, especially when they expose "
-            "independent misses or long-latency work. <bookmark mark='c'/> Increasing width also adds bypass, "
-            "selection, port, wiring and energy costs. Those costs depend on the implementation; not every design "
-            "uses one fully connected broadcast structure. <bookmark mark='d'/> Designers balance wider cores, "
-            "caches, multiple cores and other techniques. Fetch, decode, issue and retirement widths are different "
-            "metrics, and there is no universal four-to-eight-wide stopping point."
+            
+            "So what do we learn from a machine that can't exist? <bookmark mark='a'/> Twenty-four hundred is "
+            "what you get if you know the future. No chip can buy that. <bookmark mark='b'/> A real core has to "
+            "guess its branches, wait for memory, and make do with what it can fetch. Bigger windows still help "
+            "some programs, especially those that wait for memory a lot. <bookmark mark='c'/> And width is "
+            "expensive. Every extra lane needs more wires, more choosing and more energy. <bookmark mark='d'/> So "
+            "designers spread their money: a somewhat wider core, bigger caches, more cores. There's no single "
+            "right width."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(lanes([(k % 2, 2, DATA) for k in range(6)]), buff=0), r"how much can really happen at once?", HEAD),

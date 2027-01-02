@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, box, fmt,
                                   load, mono)
@@ -10,9 +13,25 @@ from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FU
 class Amdahl(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.derive()
         self.curves()
         self.job()
+
+    def way_in(self):
+        with self.voiceover(
+            "It takes six hours to get from your door to your aunt's. Two of them are in the plane. <bookmark "
+            "mark='a'/> Somebody invents a plane that takes no time at all. <bookmark mark='b'/> Now it takes "
+            "four hours. You still have the bus, the queues and the taxi. <bookmark mark='c'/> Before you speed "
+            "something up, it's worth asking how much of the day it takes."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.plane(4.0), B.say_(r'2 of 6 h', '#5AC8FA', 110), buff=0.7), r"two hours of the six"),
+                B.Panel(B.row(D.plane(4.0), B.say_(r'0 h', '#4CD98A', 150), buff=0.7), r"a plane that takes no time"),
+                B.Panel(B.row(B.pic('bus', 2.4), B.people(5, '#8E9AAD', h=1.0), B.pic('taxi', 2.4), B.say_(r'4 h', '#FF7A7A', 130), buff=0.45), r"and still four hours"),
+                B.Panel(B.row(B.pic('clock', 2.3), B.pic('pie', 2.3), buff=1.0), r"how much of the day is it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         chapter(self, 13, r"Amdahl's law", r"How much can speeding up one part help?", lit=(1967,), extra=((1967, r"Amdahl's law"),))
@@ -37,12 +56,14 @@ class Amdahl(WatchScene):
             MathTex(r"\text{speedup} = \frac{1}{(1 - p) + p/n} \ \le \ \frac{1}{1 - p}", font_size=42, color=HEAD),
         ).arrange(DOWN, buff=0.35).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "Amdahl's 1967 argument is a model for fixed work. <bookmark mark='a'/> Let p be the fraction of baseline "
-            "execution time improved by a factor n. Assume the remaining work and its cost stay fixed, with no new "
-            "overhead. <bookmark mark='b'/> The new time, relative to the old, is one minus p plus p over n. <bookmark "
-            "mark='c'/> Speedup is its reciprocal. For p less than one, the limit is one over one minus p. Make ninety "
-            "percent of the original time vanish, and the unchanged ten percent limits speedup to ten. Changing "
-            "problem size or adding costs requires a different accounting."
+            
+            "Gene Amdahl put this into a formula in 1967. <bookmark mark='a'/> Take the time your work needs now, "
+            "and call it one. A fraction p of it can be made n times faster. The rest stays exactly as it was. "
+            "<bookmark mark='b'/> The new time is the part you couldn't touch, plus p shared out over n. "
+            "<bookmark mark='c'/> Turn that upside down, and you have the speedup. Now let n be as big as you "
+            "like. The part you couldn't touch is still there, and it sets the limit. Make ninety percent of the "
+            "work vanish, and you're ten times faster, and never more. This assumes that the job stays the same "
+            "size, and that the new machine adds no costs of its own."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(bar), FadeIn(lab))
@@ -123,13 +144,16 @@ class Amdahl(WatchScene):
             label('pipeline: throughput, not shorter instruction latency; \\\\ algorithm changes require new instruction and time accounting', font_size=24, color=HEAD),
         ).arrange(DOWN, buff=0.35).move_to(DOWN * 0.1)
         with self.voiceover(
-            "Apply the accounting carefully. <bookmark mark='a'/> Pipelining improves throughput; it does not make "
-            "every individual instruction finish sooner. For the same instruction count, total speedup is the "
-            "clock-rate ratio divided by the CPI ratio. <bookmark mark='b'/> Linear search accounts for ninety-nine "
-            "point seven percent of this Job's single-cycle instructions. That is also its time share only in the "
-            "uniform-cost single-cycle model. <bookmark mark='c'/> Eliminating that work with no replacement cost "
-            "would give an ideal ceiling of about three hundred and fifty. <bookmark mark='d'/> On a pipeline, measure the time share and new "
-            "costs again. Hardware schedules the work better; algorithms can change how much work remains."
+            
+            
+            "What does that say about the Job? <bookmark mark='a'/> The pipeline didn't make any single "
+            "instruction quicker. It made more of them finish each second. So the speedup is how much faster the "
+            "clock got, divided by how much worse the cycles per instruction got. <bookmark mark='b'/> Meanwhile, "
+            "ninety-nine point seven percent of the Job's instructions are spent searching a list. <bookmark "
+            "mark='c'/> Get rid of all that searching, for free, and on the simple machine the Job could be about "
+            "three hundred and fifty times faster. <bookmark mark='d'/> On a pipeline you'd have to measure "
+            "again. But the lesson holds. Better hardware does the work faster. A better algorithm has less work "
+            "to do."
         ) as vo:
             self.play(FadeIn(head))
             for mk, r in zip("abcd", rows):

@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, fmt, load, say, sci
 
@@ -15,10 +16,27 @@ QCOL = {-2: "#4C6EF5", -1: "#74C0FC", 0: "#5C677D", 1: "#FFD43B", 2: "#FF922B"}
 class Divide(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.restoring()
         self.srt()
         self.table_plot()
         self.fdiv()
+
+    def way_in(self):
+        with self.voiceover(
+            "Of all the sums you learned at school, division is the odd one out. It's the only one where you have "
+            "to guess. <bookmark mark='a'/> How many thirteens in two hundred? You try a number, you multiply, "
+            "and sometimes you rub it out. <bookmark mark='b'/> A chip can't afford to rub things out. So its "
+            "designers gave it a table of good guesses. <bookmark mark='c'/> One company got a handful of those "
+            "guesses wrong, and paid a fortune for it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'$200 \div 13$', '#FFD166', 150), B.say_(r'?', WHITE, 150), buff=0.6), r"you have to guess"),
+                B.Panel(B.row(B.crossed(B.say_(r'17', '#FF7A7A', 140)), B.crossed(B.say_(r'16', '#FF7A7A', 140)), B.say_(r'15', '#4CD98A', 170), buff=1.0), r"try, multiply, rub out"),
+                B.Panel(B.row(D.chip(2.3), B.arrow(), B.table_(), buff=0.8), r"a table of good guesses"),
+                B.Panel(B.row(B.crossed(B.table_()), B.arrow(), D.sack(2.4), buff=0.8), r"a few wrong guesses, a fortune lost"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Division, \ and a famous bug", r"Why is dividing the hardest of the four?", lit=(1958, 1994), part=PART, said="Chapter seven. Division, and a famous bug.")
@@ -72,16 +90,16 @@ class Divide(WatchScene):
                   color=HEAD),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "In 1958 Dura Sweeney at IBM, James Robertson at Illinois and Keith Tocher in London found that idea, "
-            "independently, and division with it carries their initials: SRT. <bookmark mark='a'/> Work in base four, "
-            "so each step makes two bits of quotient, and allow negative digits: each quotient digit is one of minus "
-            "two, minus one, zero, one or two. The remainder is kept within two thirds of the divisor. "
-            "<bookmark mark='b'/> Here is why that helps. For each digit, draw the range of remainders it can handle "
-            "without the next remainder leaving the band. The ranges overlap. Near a boundary, two digits are both "
-            "right, and either choice is corrected automatically by the digits that follow. <bookmark mark='c'/> So "
-            "the hardware never needs the exact remainder to choose. A handful of its leading bits, and a few leading "
-            "bits of the divisor, are enough to look the digit up in a small table, while the full subtraction "
-            "happens in carry-save form, with no carries to wait for."
+            
+            "In 1958 three people found that idea independently, in New York, Illinois and London: Sweeney, "
+            "Robertson and Tocher. Their initials gave it its name, SRT. <bookmark mark='a'/> Work in base four, "
+            "so that each step gives two bits of the answer. And allow negative digits: minus two, minus one, "
+            "zero, one or two. <bookmark mark='b'/> Here's why that helps. For each digit, draw the range of "
+            "remainders it can cope with. The ranges overlap. So near a boundary two different digits are both "
+            "fine, and if you guess a bit high, the next digits put it right. <bookmark mark='c'/> That means the "
+            "hardware needn't know the exact remainder before it chooses. A few leading bits are enough to look "
+            "up a digit in a small table. Meanwhile the real subtraction goes on in carry-save form, with no "
+            "carries to wait for."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rec))
             vo.wait_until("a")
@@ -177,20 +195,18 @@ class Divide(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.35)
         ours.align_to(story, LEFT)
         with self.voiceover(
-            "In 1994 Thomas Nicely, a mathematician in Virginia, was adding up the reciprocals of twin primes on a "
-            "new Intel Pentium, and the sums came out wrong. <bookmark mark='a'/> The cause was the table. Intel's "
-            "divider used radix-four SRT with a table of one thousand and sixty-six entries, and five of them, on the "
-            "upper edge, held zero where they should have held two: they had been assumed unreachable. "
-            "<bookmark mark='b'/> The most famous example: four million, one hundred and ninety-five thousand, eight "
-            "hundred and thirty-five divided by three million, one hundred and forty-five thousand, seven hundred and "
-            "twenty-seven is one point three three three eight two; the Pentium said one point three three three seven "
-            "three, wrong in the fourth decimal place. <bookmark mark='c'/> We can do the same to our table. Empty the highest "
-            "cell that random divisions ever visit, in five columns, and run two million divisions. Almost one in a "
-            "hundred now comes out wrong, some badly, because a wrong digit throws the remainder out of the band and "
-            "no later digit can bring it back. Intel's cells were reached about once in nine billion random divisions, "
-            "which is why its testing missed them. Intel first said most users would never notice, then replaced the "
-            "chips, for four hundred and seventy-five million dollars. Since then, chip arithmetic has been proved "
-            "correct by machine, as Part 54 will show."
+            
+            "In 1994 a mathematician in Virginia, Thomas Nicely, was adding up a long series on his new Intel "
+            "Pentium, and the sums came out wrong. <bookmark mark='a'/> The cause was the table. It had one "
+            "thousand and sixty-six entries, and five of them, on the upper edge, held zero where they should "
+            "have held two. Somebody had assumed they could never be reached. <bookmark mark='b'/> The most "
+            "famous example should come out as one point three three three eight two. The Pentium said one point "
+            "three three three seven three. It was wrong in the fourth decimal place. <bookmark mark='c'/> We can "
+            "do the same to our table. Empty the highest cell that random divisions ever visit, in five columns, "
+            "and run two million divisions. Almost one in a hundred now comes out wrong, because no later digit "
+            "can undo a mistake that big. Intel's bad cells turned up about once in nine billion random "
+            "divisions, so its tests missed them. Intel first said that most users would never notice. Then it "
+            "replaced the chips, and paid four hundred and seventy-five million dollars."
         ) as vo:
             self.play(FadeIn(head), FadeIn(axes), FadeIn(g), FadeIn(story[0]))
             vo.wait_until("a")
@@ -202,4 +218,3 @@ class Divide(WatchScene):
             self.play(FadeIn(ours, lag_ratio=0.3), FadeIn(story[4]))
         self.wait(0.3)
         self.clear_scene()
-

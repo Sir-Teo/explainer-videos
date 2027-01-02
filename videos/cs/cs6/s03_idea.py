@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble import assemble
 from explainer.cs.pebble import isa as I
@@ -12,10 +16,27 @@ from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Idea(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cycle()
         self.step()
         self.contract()
         self.bottleneck()
+
+    def way_in(self):
+        with self.voiceover(
+            "Sit somebody in a room with a pile of numbered cards. Each card says one small thing to do. Read it, "
+            "do it, take the next. <bookmark mark='a'/> They don't need to know what it's all for. <bookmark "
+            "mark='b'/> One card says: go back to card three. Another says: if the number on the board is zero, "
+            "stop. <bookmark mark='c'/> With cards as simple as that, this person can play chess, draw a map or "
+            "write a letter. That's all a processor ever does."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.4, '#5AC8FA'), *[pix.box(str(k), '#FFD166', 80, w=1.3, h=1.8) for k in (1, 2, 3, 4)], buff=0.35), r"read a card, do it, next"),
+                B.Panel(B.row(D.person(2.4, '#5AC8FA'), B.say_(r'?', '#FFD166', 150), buff=0.9), r"no need to know why"),
+                B.Panel(B.row(pix.box(r'go back to 3', '#FF7A7A', 62, w=4.8, h=1.7), pix.box(r'if 0, stop', '#4CD98A', 62, w=4.0, h=1.7), buff=0.6), r"a few cards can jump or stop"),
+                B.Panel(B.row(B.pic('quill', 2.2), B.pic('compass', 2.3), pix.grid([[(r + c) % 2 for c in range(6)] for r in range(6)], on='#E9EDF3'), buff=0.9), r"and out comes anything at all"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Instructions are data", r"What does a processor do, over and over?", part=PART, said="Chapter two. Instructions are data.")

@@ -4,6 +4,9 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, fmt, load
 
@@ -11,9 +14,25 @@ from videos.cs.cs2.common import COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YE
 class Inclusion(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.venn()
         self.hats()
         self.limit()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a class of thirty, eighteen play football and fifteen play music. <bookmark mark='a'/> Add them "
+            "up and you get thirty-three. That's three more children than the class has. <bookmark mark='b'/> "
+            "Nobody has lied, and nobody has miscounted. Somebody plays both, and you've counted them twice. "
+            "<bookmark mark='c'/> With two lists it's easy to fix. What if there were three, or a hundred?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(D.soccer_ball(1.9), r'18', '#FFD166', 70), B.named(D.headphones(3.4), r'15', '#5AC8FA', 70), buff=1.8), r"a class of thirty"),
+                B.Panel(B.row(B.say_(r'$18 + 15 = 33$', '#FF7A7A', 130)), r"too many children"),
+                B.Panel(B.row(Circle(radius=1.4, color='#FFD166', fill_color='#FFD166', fill_opacity=0.35), Circle(radius=1.4, color='#5AC8FA', fill_color='#5AC8FA', fill_opacity=0.35), buff=-1.0), r"some were counted twice"),
+                B.Panel(picture("venn > ?"), r"and with more lists?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Inclusion and exclusion", r"How do you count a union without counting twice?", part=PART, said="Chapter ten. Inclusion and exclusion.")
@@ -161,4 +180,3 @@ class Inclusion(WatchScene):
             narration="Checkpoint. Why can no compressor shrink every file? And what is the pigeonhole principle?",
             answers_narration="There are fewer shorter strings than strings, so some file must grow. And seven pigeons in "
                               "six holes put two in one hole.")
-

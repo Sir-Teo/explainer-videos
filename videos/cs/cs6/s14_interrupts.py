@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, YES, box, fmt, load)
 
@@ -13,9 +14,26 @@ from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Interrupts(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.interrupt()
         self.saving()
         self.exceptions()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're waiting for a parcel. You could walk to the front door every ten seconds and look outside. "
+            "<bookmark mark='a'/> You wouldn't miss it. You wouldn't get anything else done either. <bookmark "
+            "mark='b'/> Or you could fit a doorbell, and read your book. When it rings, you mark the page, deal "
+            "with the parcel, and carry on from the same line. <bookmark mark='c'/> A processor needs a doorbell "
+            "too, and a very good bookmark."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.3), B.arrow(), picture('door'), buff=0.8), r"is it here yet?"),
+                B.Panel(B.row(B.pic('repeat', 2.2), picture('door'), B.pic('hourglass', 2.0), buff=0.8), r"back and forth all day"),
+                B.Panel(B.row(B.pic('bell_ring', 2.4), B.arrow(), D.parcel(1.8), B.arrow(), D.book(2.2, '#5AC8FA'), buff=0.45), r"it rings, you go, you come back"),
+                B.Panel(B.row(D.chip(2.3), B.pic('bell_ring', 2.2), buff=1.0), r"a doorbell for the processor"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"When the world interrupts", r"How does a processor notice a key press?", lit=(1954,), part=PART, said="Chapter thirteen. When the world interrupts.")
@@ -94,17 +112,15 @@ class Interrupts(WatchScene):
                   font_size=22, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 3.0 + DOWN * 0.2)
         with self.voiceover(
-            "What does the hardware have to do when an interrupt arrives? <bookmark mark='a'/> Finish the instruction "
-            "it is running. Copy the program counter into a special register, the exception program counter, and "
-            "record the cause in another. Load the program counter with the address of the handler. The handler saves "
-            "any registers it is going to use, does its work, restores them, and runs a return-from-exception "
-            "instruction that puts the saved program counter back. <bookmark mark='b'/> Pebble's instruction set "
-            "already reserves the opcodes for this, ready for Part 31. <bookmark mark='c'/> The subtle requirement is "
-            "that the interrupt be precise: every instruction before the saved point has completely finished, and no "
-            "later instruction has made an architectural change visible, so the program can resume as if nothing "
-            "happened. A single-cycle machine makes this boundary simpler, though it still needs interrupt-control "
-            "hardware and correct saved-state handling. On a pipeline with five instructions in flight, or an "
-            "out-of-order core with a hundred, it is one of the hardest things to get right."
+            
+            "So what must the hardware do when the bell rings? <bookmark mark='a'/> Finish the instruction it's "
+            "on. Write down where it was, and why it was interrupted. Then jump to the handler. The handler saves "
+            "any registers it wants to use, does its work, and puts them back. A special instruction at the end "
+            "returns to the saved place. <bookmark mark='b'/> Pebble already has opcodes set aside for this, "
+            "ready for Part 31. <bookmark mark='c'/> The hard part is a clean break. Everything before the saved "
+            "place must be completely finished, and nothing after it may have left a trace. Our machine does one "
+            "instruction at a time, so that's fairly easy. With five instructions on the go, or a hundred out of "
+            "order, it's one of the hardest things to get right."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

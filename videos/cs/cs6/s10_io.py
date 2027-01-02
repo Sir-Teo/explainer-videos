@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble import isa as I
 from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, YES, box, fmt, load)
@@ -14,9 +18,26 @@ def mono(s, size=19, color=CODE):
 class Io(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.map()
         self.hello()
         self.tape()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a wall with a hundred lockers. Put something in one, come back later, and there it is. "
+            "<bookmark mark='a'/> But the last locker is different. It has no back. Whatever you put in falls out "
+            "on the street. <bookmark mark='b'/> You don't have to learn anything new to use it. You open a door "
+            "and you put something in. <bookmark mark='c'/> It's an odd sort of locker. It turns out to be "
+            "exactly what a computer needs to speak."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.grid([[0] * 10 for _ in range(5)], on='#5AC8FA'), r"put it in, and it stays"),
+                B.Panel(B.row(pix.grid([[0] * 8 for _ in range(4)] + [[0] * 7 + [1]], on='#FFD166'), B.arrow(), B.city(2.6), buff=0.5), r"one of them opens on the street"),
+                B.Panel(B.row(B.pic('hand', 2.0), B.arrow(), pix.cells(('',), side=1.8, color='#FFD166', lit=(0,)), buff=0.7), r"use it like any other"),
+                B.Panel(B.row(D.chip(2.3), B.arrow(), B.pic('speech', 2.2), buff=0.8), r"how a computer speaks"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Talking to the world", r"How does a program print a letter?", lit=(1970,), part=PART, said="Chapter nine. Talking to the world.")

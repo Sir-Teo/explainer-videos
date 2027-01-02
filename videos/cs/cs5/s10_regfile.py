@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES, fmt, load, say
 
@@ -15,9 +19,26 @@ def box(w, h, text, color=CTRL, font_size=22):
 class RegFile(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.structure()
         self.bypass()
         self.cost()
+
+    def way_in(self):
+        with self.voiceover(
+            "A carpenter doesn't walk to the shed for every screw. <bookmark mark='a'/> The few things needed "
+            "this minute are in the apron, an arm's reach away. <bookmark mark='b'/> The apron holds sixteen "
+            "things, not sixteen thousand. That's what makes it quick: you never have to search. <bookmark "
+            "mark='c'/> A processor wears an apron too. It reaches into it billions of times a second, for two "
+            "things at once, while putting a third one back."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2), B.arrow(), D.warehouse(3.0), buff=0.7), r"a walk for every screw?"),
+                B.Panel(B.row(D.person(2.2, '#4CD98A'), D.wrench(2.2), B.pic('ruler', 0.9), buff=0.7), r"an arm's reach away"),
+                B.Panel(B.row(pix.over(*[pix.cells([''] * 8, side=0.95, color='#5AC8FA') for _ in range(2)], buff=0.08), B.say_(r'16', '#FFD166', 140), buff=0.8), r"few enough never to search"),
+                B.Panel(B.row(D.chip(2.3), VGroup(Arrow(RIGHT * 2, ORIGIN, stroke_width=9, color='#4CD98A').shift(UP * 0.8), Arrow(RIGHT * 2, ORIGIN, stroke_width=9, color='#4CD98A'), Arrow(ORIGIN, RIGHT * 2, stroke_width=9, color='#FF7A7A').shift(DOWN * 0.8)), pix.over(*[pix.cells([''] * 4, side=0.6, color='#5AC8FA') for _ in range(4)], buff=0.05), buff=0.5), r"two out, and one back in"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Pebble's register file", r"Where does a processor keep its working values?", part=PART, said="Chapter nine. Pebble's register file.")

@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import (COST, CTRL, DATA, HEAD, LIMIT, NO, PART, YES, fmt,
                                   load)
@@ -18,11 +19,28 @@ class Frontier(WatchScene):
 
     def construct(self):
         self.card()
+        self.way_in()
         self.falling()
         self.para()
         self.counting()
         self.attack()
         self.open()
+
+    def way_in(self):
+        with self.voiceover(
+            "Somebody rides the train every day without a ticket. You can't check everyone. <bookmark mark='a'/> "
+            "So toss a coin in your head: look at one traveller in fifty, chosen by chance. <bookmark mark='b'/> "
+            "On any one day they'll almost surely get away with it. Over five hundred rides, they almost surely "
+            "won't. <bookmark mark='c'/> It costs very little and there's nothing to remember. But almost surely "
+            "isn't surely. What if one slip is all it takes?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2, '#FF7A7A'), D.locomotive(3.2), B.crossed(D.ticket(2.0)), buff=0.6), r"no ticket, every day"),
+                B.Panel(B.row(D.coin(0.9), B.people(10, '#5AC8FA', h=0.9, cols=5), D.magnifier(1.0), buff=0.7), r"check one in fifty, by chance"),
+                B.Panel(B.row(B.named(B.say_(r'1 ride', '#FF7A7A', 90), r'gets away', GREY_A, 54), B.named(B.say_(r'500 rides', '#4CD98A', 90), r'caught', GREY_A, 54), buff=1.5), r"almost surely"),
+                B.Panel(B.row(B.pic('shield_check', 2.4), B.say_(r'?', '#FFD166', 150), buff=0.8), r"almost surely isn't surely"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ defending memory", r"How do you protect memory that leaks?", lit=(1982, 2014, 2020, 2024), part=PART, extra=((1982, r"Misra and Gries: frequent items"), (2014, r"Rowhammer"),
@@ -52,17 +70,16 @@ class Frontier(WatchScene):
             flush(r"so an attacker has a hundred times \\ more activations than it needs", font_size=22, color=NO),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "Chapter twelve met Rowhammer: activate one row of memory often enough and bits flip in its "
-            "neighbours. The research since is an arms race. <bookmark mark='a'/> In 2014 it took a hundred and "
-            "thirty-nine thousand activations. By 2020, a study of more than fifteen hundred chips, with "
-            "mitigations disabled, found some newer DDR4 thresholds around ten thousand. The most vulnerable "
-            "tested device flipped after about four thousand eight hundred activations to each of two aggressors, "
-            "nine thousand six hundred total. <bookmark mark='b'/> Smaller cells hold less charge and sit closer "
-            "together, and many tested devices became more vulnerable; this is a measured trend, not a universal "
-            "rule for every generation. <bookmark mark='c'/> And an attacker has plenty to spend: in the "
-            "sixty-four milliseconds between refreshes, the idealized per-bank budget is almost one point four "
-            "million activations, ignoring refresh and mitigation overhead. <bookmark mark='d'/> That is more "
-            "than a hundred times what it needs."
+            
+            "Rowhammer has become an arms race, and the numbers show who's winning. <bookmark mark='a'/> In 2014 "
+            "it took a hundred and thirty-nine thousand activations to flip a bit. By 2020, a study of more than "
+            "fifteen hundred chips, with their defences switched off, found newer ones that gave way at around "
+            "ten thousand. The weakest of them flipped after nine thousand six hundred, shared between the two "
+            "rows on either side. <bookmark mark='b'/> Smaller cells hold less charge, and they sit closer "
+            "together. Many newer chips are weaker, though not every one. <bookmark mark='c'/> And an attacker "
+            "has plenty to spend. Between two refreshes there's time for almost one point four million "
+            "activations, if nothing else gets in the way. <bookmark mark='d'/> That's more than a hundred times "
+            "what it takes."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(yt), FadeIn(yl), FadeIn(dots), FadeIn(tags))
             vo.wait_until("a")
@@ -100,19 +117,18 @@ class Frontier(WatchScene):
         foot = label('no per-row counters; every activation can end a run; refresh cost grows as $T$ falls',
                      font_size=20, color=GREY_B).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The simplest defence, proposed with the discovery, is a coin toss. <bookmark mark='a'/> In our "
-            "simplified variant, refresh all modeled victim neighbors with independent probability p on each "
-            "activation. Original PARA selects an adjacent row; its selection probability must also be included. "
-            "<bookmark mark='b'/> An attacker who needs T activations in a row without a refresh succeeds with "
-            "probability one minus p to the T, about e to the minus p T. <bookmark mark='c'/> For a conservative "
-            "one-percent annual bound per bank, count every possible ending activation: at most "
-            "seconds per year divided by the row-cycle time. Multiply that budget by the probability of one "
-            "unrefreshed run. This union bound also covers overlapping runs; it does not assume those runs are "
-            "independent. <bookmark mark='d'/> At a hundred and thirty-nine thousand, p is about three hundredths "
-            "of a percent. At ten thousand it is about four tenths of a percent, and at a thousand, nearly four "
-            "percent of all activations. Each successful coin toss refreshes the modeled victim neighbors. This "
-            "union-bound calculation assumes the stated trial and timing model. It illustrates a "
-            "storage-versus-refresh tradeoff, not a certificate for arbitrary physical disturbance patterns."
+            
+            "The simplest defence came with the discovery itself: toss a coin. <bookmark mark='a'/> Every time a "
+            "row is opened, refresh its neighbours with some small chance, p. This is our simplified version of "
+            "it. <bookmark mark='b'/> To win, the attacker needs T openings in a row with no refresh in between. "
+            "The chance of that is one minus p, multiplied by itself T times, which shrinks very fast. <bookmark "
+            "mark='c'/> How small must it be? Say we allow a one percent chance of trouble in a whole year, for "
+            "each bank of memory. Count every moment in the year when such an unlucky run could end, and multiply "
+            "by the chance of one. That's a safe overestimate, even though the runs overlap. <bookmark mark='d'/> "
+            "If it takes a hundred and thirty-nine thousand openings to flip a bit, then p can be about three "
+            "hundredths of a percent. At ten thousand, it's about four tenths of a percent. At a thousand, it's "
+            "nearly four percent, and all that extra refreshing starts to cost you. This is a model, with its own "
+            "assumptions. It doesn't certify a real chip."
         ) as vo:
             self.play(FadeIn(head), FadeIn(eqs[0]))
             vo.wait_until("a")
@@ -131,21 +147,19 @@ class Frontier(WatchScene):
     def counting(self):
         d = load("hammerdefence")
         with self.voiceover(
-            "The other way is to count. Exact counts for every row would need a counter per row, millions of "
-            "them. But the problem is one Part 20 will study, finding the frequent items of a stream, and Jayadev "
-            "Misra and David Gries solved it in 1982 with a handful of counters. <bookmark mark='a'/> Keep k "
-            "counters. A row that has one adds one; a new row takes a free counter; and when none is free, every "
-            "counter goes down by one and zero entries are removed. After a modeled victim refresh, remove that "
-            "row's counter too, so no occupied zero can become negative. <bookmark mark='b'/> Each such decrement "
-            "cancels k plus one activations, so in a window of W activations there are at most W over k plus one "
-            "of them, and no row's estimate falls further below its true count. <bookmark mark='c'/> Refresh a "
-            "row's neighbours when its estimate reaches half the threshold, and the count stays below threshold "
-            "in this bounded-window, immediate-refresh teaching model if k is at least two W over T. This is a "
-            "sufficient choice, not a minimum-counter theorem. <bookmark mark='d'/> At the 2014 threshold that is "
-            "twenty counters per bank. At ten thousand it is two hundred and seventy-seven; at a thousand, nearly "
-            "three thousand. Graphene, by Park and colleagues in 2020, also builds on frequent-item counting, but "
-            "uses a spillover-counter implementation and accounts for refresh-window alignment and multiple "
-            "contributing aggressors. Our toy tracker is not its full physical guarantee."
+            
+            "The other way is to count. A counter for every row would mean millions of them. But we only care "
+            "about the rows that are opened very often, and in 1982 Jayadev Misra and David Gries found a way to "
+            "catch those with a handful of counters. <bookmark mark='a'/> Keep k counters. If a row already has "
+            "one, add one to it. If not, give it a free counter. And if none is free, every counter goes down by "
+            "one, and any that reach zero are freed. When you've refreshed a row's neighbours, free its counter "
+            "too. <bookmark mark='b'/> Each time the counters go down, k plus one openings have cancelled out. "
+            "That can't happen very often, so no count can be far below the truth. <bookmark mark='c'/> So "
+            "refresh the neighbours when a count reaches half the limit. With enough counters, at least two W "
+            "over T for W openings, no row in this model can ever reach the limit unnoticed. <bookmark mark='d'/> "
+            "At the 2014 limit, twenty counters per bank will do. At ten thousand, it takes two hundred and "
+            "seventy-seven. At a thousand, nearly three thousand. A 2020 design called Graphene is built on the "
+            "same idea, and it deals with real-world details that our toy leaves out."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.pair(D.magnifier(), B.table_(), h=2.6, w=3.6, buff=0.7), r"don't count every row: just the frequent ones"),
@@ -210,18 +224,17 @@ class Frontier(WatchScene):
     # ------------------------------------------------------------------
     def open(self):
         with self.voiceover(
-            "Where the research stands. <bookmark mark='a'/> Half-Double in 2021 and RowPress in 2023 show why "
-            "the physical model matters: disturbance can reach farther rows, and long row-open times can reduce "
-            "the activation count needed for a flip. <bookmark mark='b'/> PRAC is a framework added to the DDR5 "
-            "specification in 2024, combining per-row activation counting and controller back-off. Safety still "
-            "depends on counting, reset, queuing and refresh choices; support is not a universal deployment "
-            "guarantee. <bookmark mark='c'/> CoMeT in 2024 uses count-min sketches that can overcount but do not "
-            "undercount under their specified update and reset rules. Hash collisions can increase refresh cost; "
-            "randomness here does not simply exchange safety for space. <bookmark mark='d'/> As of November 2026, "
-            "a concrete research task is verifying complete implementations against explicit disturbance and "
-            "timing models. The June 2026 AutoPRAC preprint reports using model checking to find a reset-policy "
-            "flaw in a proposed PRAC design. Its result is attributed here, not independently proved. The "
-            "challenge is a sound guarantee with affordable area, delay, energy and refresh cost."
+            
+            "So where does this stand? <bookmark mark='a'/> In 2021 and 2023, researchers found that the damage "
+            "can reach rows further away, and that holding a row open for a long time makes a flip easier. "
+            "<bookmark mark='b'/> In 2024 the DDR5 memory standard added a scheme called PRAC. Every row gets a "
+            "counter, and the chip can ask for a pause. How safe that is still depends on the details. <bookmark "
+            "mark='c'/> Another design from 2024, CoMeT, counts with a clever sketch that sometimes counts too "
+            "high, but by its own rules never too low. The cost is some wasted refreshes. <bookmark mark='d'/> As "
+            "of November 2026, a good research question is how to prove that a complete defence works. A preprint "
+            "called AutoPRAC, from June 2026, reports that an automatic checker found a flaw in one proposed PRAC "
+            "design. That's their claim, and we haven't checked it. What's wanted is a proof, at a price a chip "
+            "can afford."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("light_bulb", 2.8), label("?", font_size=180, color=HEAD), buff=0.7), r"where the research stands", HEAD),

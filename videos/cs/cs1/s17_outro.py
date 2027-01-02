@@ -29,11 +29,13 @@ class Outro(WatchScene):
         bb = bitmap(density_rgb(np.asarray(load("beavers")["st5"])), width=3.4, height=2.2, smooth=True)
         head = label(rf"Part {PART}: \ What Is a Computation?", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we found in this part. Euclid's rule, followed without understanding, and Lamé's bound on its worst "
-            "cases. Turing's machine, which settles palindromes in n squared steps on one tape and three n on two. A "
-            "universal machine, running any other from its description, for a price. Functions alone, bowls of "
-            "pebbles, and a row of cells, all computing the same things. And beyond them all, the halting problem, and "
-            "a five-state machine whose forty-seven million steps took the world until 2024 to understand."
+            
+            
+            "So, what did we find? Euclid's rule, followed without understanding, and a limit on how long it can "
+            "take. Turing's machine, which checks a palindrome in n squared steps with one tape, and three n with "
+            "two. A universal machine, which runs any other from its description. Functions alone, bowls of "
+            "pebbles and a row of cells, all computing the same things. And beyond them all, the halting problem, "
+            "and a five-state machine whose forty-seven million steps took the world until 2024 to understand."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -64,11 +66,13 @@ class Outro(WatchScene):
             (r"polynomial slowdown, \ the extended thesis", [16, 26, 53]),
         ], font_size=26)
         with self.voiceover(
-            "Where this comes back. The universal machine becomes the stored-program computer of Part 6, the "
-            "interpreters of Part 15 and the hypervisors of Part 32. Invariants and shrinking quantities are the proofs "
-            "of Part 2 and Part 54. The finite control of a Turing machine is the finite automaton of Parts 5 and 12. "
-            "The lambda calculus becomes the type theory of Part 14. Diagonalization and reductions drive Parts 25 to "
-            "27. And the extended thesis is the foundation of complexity theory, and the claim quantum computers test."
+            
+            
+            "You'll meet all of this again. The universal machine becomes the computer we build in Part 6. Things "
+            "that never change, and things that can only shrink, become the proofs of Part 2. The table of states "
+            "becomes the finite automaton, and the lambda calculus the theory of types. The diagonal trick and "
+            "the green paint run through Parts 25 to 27. And the question of speed becomes the theory of "
+            "complexity."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -93,9 +97,10 @@ class Outro(WatchScene):
             r"least a third of $h_0, \ldots, h_{N-1}$ are even. \ Then try to prove it: \ nobody has.",
         ], font_size=22)
         with self.voiceover(
-            "Seven problems, with full solutions in the part's notes. Pause on any of them. The sixth is a build "
-            "problem: it asks you to run and change the universal machine this part used. The last, marked with a "
-            "star, is a research problem, and its final step is open."
+            
+            "There are seven problems, with full solutions in the notes. Pause on any of them. The sixth asks you "
+            "to run our universal machine and change it. The last one, with the star, is research: nobody has "
+            "finished it."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -118,10 +123,10 @@ class Outro(WatchScene):
         q = label(r"swap the 14 and the 15: \ is it solvable?", font_size=30, color=HEAD).next_to(puzzle, DOWN,
                                                                                                buff=0.35)
         with self.voiceover(
-            "Next time: proof and counting. This part used proofs without saying what a proof is. Part 2 fixes that: "
-            "logic, induction, invariants, and the counting that every later bound needs. It opens with a puzzle that "
-            "sold millions of copies in 1880: slide the tiles to swap the fourteen and the fifteen. Can it be done? An "
-            "invariant answers, in one line."
+            
+            "Next time: proof and counting. We used proofs here without ever saying what a proof is. Part 2 "
+            "starts with a puzzle that sold millions of copies in 1880. Slide the tiles, and swap the fourteen "
+            "and the fifteen. Can it be done? An invariant answers, in one line."
         ):
             self.play(FadeIn(nxt), LaggedStart(*[FadeIn(t) for t in puzzle], lag_ratio=0.04), FadeIn(q))
         self.wait(0.5)

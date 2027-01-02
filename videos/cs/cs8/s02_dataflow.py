@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, KIND_COLOR, NO, PART, YES, dag_figure,
                                   fmt, load, mono, slot_grid)
@@ -17,10 +20,26 @@ SCAN = ["scan:  beq  a2, s1, insert   # every entry looked at?",
 class Dataflow(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.loop()
         self.graph()
         self.widths()
         self.bounds()
+
+    def way_in(self):
+        with self.voiceover(
+            "Thirty people turn up to help you bake one birthday cake. <bookmark mark='a'/> One weighs the flour, "
+            "one cracks the eggs, one lights the candles. Great. <bookmark mark='b'/> But the cake is in the oven "
+            "for forty minutes, and nobody can ice it until it's cooled. <bookmark mark='c'/> However many "
+            "helpers you have, there's a time you can't beat. How do you find it, for a program?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(30, '#5AC8FA', h=0.7, cols=10), VGroup(Rectangle(width=2.6, height=1.3, stroke_width=0, fill_color='#C98B5A', fill_opacity=1), Rectangle(width=2.6, height=0.4, stroke_width=0, fill_color='#FFE3EC', fill_opacity=1).shift(UP * 0.65), *[VGroup(Rectangle(width=0.1, height=0.5, stroke_width=0, fill_color='#5AC8FA', fill_opacity=1), Ellipse(width=0.14, height=0.24, stroke_width=0, fill_color='#FFD166', fill_opacity=1).shift(UP * 0.38)).move_to([x, 1.2, 0]) for x in (-0.8, 0, 0.8)]), buff=0.9), r"thirty helpers, one cake"),
+                B.Panel(B.row(D.sack(1.7), Ellipse(width=1.0, height=1.35, color='#F2E6D0', fill_opacity=1), VGroup(Rectangle(width=0.35, height=1.4, stroke_width=0, fill_color='#5AC8FA', fill_opacity=1), Ellipse(width=0.35, height=0.6, stroke_width=0, fill_color='#FFD166', fill_opacity=1).shift(UP * 1.05)), buff=1.0), r"small jobs, all at once"),
+                B.Panel(B.row(B.pic('thermometer', 2.3), B.pic('hourglass', 2.3), B.say_(r'40 min', '#FF7A7A', 120), buff=0.7), r"but the oven won't hurry"),
+                B.Panel(B.row(B.pic('code_page', 2.4), B.arrow(), B.pic('clock', 2.3), B.say_(r'?', '#FFD166', 140), buff=0.7), r"what can't a program beat?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"The dataflow limit", "What do explicit dependencies and resources permit?", lit=(1966, 1974), extra=((1966, r"Graham's bound"), (1974, r"Dennis's dataflow machine")), part=PART, said="Chapter one. The dataflow limit.")
@@ -35,14 +54,14 @@ class Dataflow(WatchScene):
             label("question: how fast under the stated oracle model?", font_size=26, color=HEAD),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "This is the Job's table-scan fast path when an entry's length differs from the word being searched. "
-            "Matching lengths need additional letter comparisons, and reaching the insertion point follows another "
-            "path. <bookmark mark='a'/> The displayed path has six instructions: table-end test, length load, "
-            "comparison, two increments and a jump. <bookmark mark='b'/> With warm correct direction and target "
-            "prediction, Part 7's pipeline takes seven steady-state cycles per such trip, including a load-use "
-            "bubble. <bookmark mark='c'/> Now hold this known path fixed. Give its instructions explicit latencies "
-            "and ask how overlapping their true dependencies changes the schedule. This idealization assumes the "
-            "future path and relevant memory information are already known."
+            
+            "Here is the loop where the Job spends its life: looking down a list for a word. This is what it does "
+            "when the lengths don't match. <bookmark mark='a'/> Six instructions. Are we at the end? Load a "
+            "length, compare it, move two pointers on, and jump back. <bookmark mark='b'/> The pipeline from Part "
+            "7 needs seven cycles for that, when every guess is right. One of them is a wasted bubble. <bookmark "
+            "mark='c'/> Now pretend we know the whole path in advance, and every address in memory. Then only one "
+            "thing can hold an instruction up: waiting for a number that another one is still making. How fast "
+            "could it go?"
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[FadeIn(c) for c in code], lag_ratio=0.15))
             vo.wait_until("a")
@@ -77,16 +96,14 @@ class Dataflow(WatchScene):
         crit = label(rf"the critical path: \ {cp_len} cycles, \ through \texttt{{addi t0, t0, 12}}", font_size=26,
                      color=HEAD).next_to(head, DOWN, buff=0.12)
         with self.voiceover(
-            "Each node is an instruction. An arrow connects a value's producer to an instruction that uses it. "
-            "These arrows describe register data dependencies for this fixed path; real execution also has memory, "
-            "control, resource and exception constraints. <bookmark mark='a'/> Place four trips at their earliest "
-            "starts with unlimited resources. Loads take two cycles and the other displayed operations take one. "
-            "The jumps have no register predecessors in this oracle graph. <bookmark mark='b'/> A length load needs "
-            "its entry address, and the comparison waits for that load. <bookmark mark='c'/> The next entry address "
-            "comes from a one-cycle increment of the previous address. <bookmark mark='d'/> The highlighted longest "
-            "weighted chain, ending at the last comparison, spans six cycles. Under these dependencies and "
-            "latencies, no valid schedule finishes the four trips sooner. The corresponding single-start, in-order "
-            "schedule takes twenty-eight cycles; this is a scoped schedule comparison."
+            
+            "Every dot is an instruction. An arrow means: this one makes a number that that one needs. <bookmark "
+            "mark='a'/> Here are four trips round the loop. Each dot starts as early as it possibly can, on a "
+            "machine with no limits. A load takes two cycles, and everything else takes one. <bookmark mark='b'/> "
+            "To load a length you need its address, and to compare it you need the length. <bookmark mark='c'/> "
+            "The address for the next trip is ready one cycle after this one. <bookmark mark='d'/> Now find the "
+            "longest chain. It takes six cycles, and no machine can beat that, unless it changes the rules. Doing "
+            "one thing at a time, in order, takes twenty-eight."
         ) as vo:
             self.play(FadeIn(head), FadeIn(foot))
             self.play(FadeIn(axis), LaggedStart(*[FadeIn(t) for t in trips], lag_ratio=0.4), run_time=2.5)
@@ -125,14 +142,13 @@ class Dataflow(WatchScene):
         for k, c in cap.items():
             c.next_to(grids[k], DOWN, buff=0.3).align_to(grids[k], LEFT)
         with self.voiceover(
-            "In this ideal scheduler, width W limits how many operations may start each cycle. It does not limit "
-            "how many earlier operations remain in flight, and execution units are otherwise unlimited. <bookmark "
-            "mark='a'/> One start slot gives twenty-four cycles for twenty-four instructions, including jumps. "
-            "<bookmark mark='b'/> Two slots give twelve cycles. <bookmark mark='c'/> Four give seven. <bookmark "
-            "mark='d'/> Eight give six, reaching this graph's weighted critical path. These are the computed "
-            "schedules for four fixed fast-path trips. <bookmark mark='e'/> Two immediate lower bounds apply: at "
-            "least the instruction count divided by start width, rounded up, and at least the longest dependency "
-            "chain. Real cores need additional front-end, unit, ordering and retirement constraints."
+            
+            "Real machines can only start so many instructions at once. That number is called the width. "
+            "<bookmark mark='a'/> One a cycle, and our twenty-four instructions take twenty-four cycles. "
+            "<bookmark mark='b'/> Two a cycle: twelve. <bookmark mark='c'/> Four: seven. <bookmark mark='d'/> "
+            "Eight: six. And that's the longest chain, so more width won't help. <bookmark mark='e'/> So two "
+            "things hold you back. You can't start instructions faster than the width allows. And you can't "
+            "finish before the longest chain does. A real core has more limits than these."
         ) as vo:
             self.play(FadeIn(head))
             prev = None
@@ -186,16 +202,15 @@ class Dataflow(WatchScene):
         loop = label(r"fixed fast path, unlimited resources and known path: \\ one trip/cycle after startup; not whole-program IPC",
                      font_size=23, color=YES).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Keep the resource model explicit. N counts instructions, L is the longest latency-weighted path, and W "
-            "is the number of starts permitted each cycle. <bookmark mark='a'/> Every schedule in this start-slot "
-            "model needs at least the larger of ceiling N over W and L. <bookmark mark='b'/> Graham's classic "
-            "list-scheduling result concerns nonpreemptive jobs occupying W processors. Its work is A, the sum of "
-            "processing times, and a greedy schedule takes at most A over W plus one minus one over W times L. With "
-            "two-cycle loads, A and the instruction count N differ. Do not substitute one for the other when "
-            "changing resource models. <bookmark mark='c'/> Our four-trip schedules satisfy the displayed "
-            "start-slot lower bounds; they have twenty-four instructions and a six-cycle span. <bookmark mark='d'/> "
-            "Across many fixed fast-path trips, the address recurrence permits one trip per cycle in the "
-            "unlimited-resource, perfect-path idealization: six instructions per cycle after startup."
+            
+            "Let's write that down. N is the number of instructions. L is the longest chain, in cycles. And W is "
+            "how many may start in each cycle. <bookmark mark='a'/> The time is at least N over W, rounded up, "
+            "and at least L. Whichever is bigger. <bookmark mark='b'/> Is there a promise in the other direction? "
+            "Ronald Graham found one, for jobs shared among W machines. Never leave a machine idle while a job is "
+            "ready, and the time is at most this. His A counts all the working time, so a two-cycle load counts "
+            "twice. <bookmark mark='c'/> Our four schedules keep the first rule: twenty-four instructions, and a "
+            "chain of six. <bookmark mark='d'/> If the loop runs on and on, each trip starts one cycle after the "
+            "last. That's six instructions per cycle, if nothing else gets in the way."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(law), FadeIn(keys[0]))

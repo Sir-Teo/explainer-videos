@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs import LAYER_COLOR
 from videos.cs.cs1.common import CODE, COST, CTRL, DATA, HEAD, LIMIT, PART, YES, live_int, load
@@ -26,9 +27,25 @@ ACT_LAYERS = [
 class Series(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.lesson()
         self.pebble()
         self.job()
+
+    def way_in(self):
+        with self.voiceover(
+            "You tap a photo, and it opens. <bookmark mark='a'/> Under that tap there's an app. Under the app is "
+            "a language, under the language a chip, and the chip is made of switches. <bookmark mark='b'/> Most "
+            "people who work on one floor of that building have never seen the others. <bookmark mark='c'/> We're "
+            "going to walk the whole staircase from the bottom, and build each floor as we go."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.phone(2.6), B.pic('photo', 2.2), buff=0.9), r"you tap a photo"),
+                B.Panel(picture("phone > code_page > chip > lever"), r"an app, a language, a chip, switches"),
+                B.Panel(B.row(D.person(2.0), B.arrow(), B.tower(1.8), buff=0.9), r"few have seen every floor"),
+                B.Panel(picture("steps"), r"we start at the bottom"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"What we will build", r"From Turing's paper machine to a real one", part=PART, layers=tuple(k for k, _ in __import__("explainer.cs", fromlist=["LAYERS"]).LAYERS), said="Chapter fifteen. What we will build.")
@@ -131,12 +148,13 @@ class Series(WatchScene):
         q = label(r"which matters more: \ better hardware, \ or better ideas?", font_size=28, color=HEAD)
         q.to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "And one task will travel with us through every layer. The Job: count the words in thirty novels, the same "
-            "thirty that AI, Built reads, and list the twenty most common. <bookmark mark='a'/> Each part that changes how "
-            "fast or how cheaply the Job can be done adds a row to this ledger, with the time it takes: first on Pebble, "
-            "gate by gate, in Part 6, then with pipelines, caches and more cores, a compiler, better algorithms, a "
-            "database, a network, and finally a cluster and a cloud bill. <bookmark mark='b'/> The ledger will settle a "
-            "question with data: which matters more, better hardware or better ideas?"
+            
+            "And one task will travel with us through every layer. We call it the Job: count the words in thirty "
+            "novels, and list the twenty most common. <bookmark mark='a'/> Every time a part makes the Job faster "
+            "or cheaper, this ledger gets a new row. First comes Pebble, gate by gate. Then pipelines, caches, "
+            "more cores, a compiler, better algorithms, and in the end a cluster and a cloud bill. <bookmark "
+            "mark='b'/> The ledger will settle a question with data: which matters more, better hardware or "
+            "better ideas?"
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(led.axis), LaggedStart(*[FadeIn(r) for r in led.rows], lag_ratio=0.08), run_time=2.4)
@@ -147,4 +165,3 @@ class Series(WatchScene):
             self.play(FadeIn(q))
         self.wait(0.3)
         self.clear_scene()
-

@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.turing import CHAMPIONS, TM
 from videos.cs.cs1.common import CODE, COST, CTRL, DATA, HEAD, HIST, PART, YES, fmt, say, live_int, load
@@ -30,10 +33,26 @@ def color_encoding(view: TapeView, text: str, offset: int = 0):
 class Universal(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.encode()
         self.machine_u()
         self.run_u()
         self.software()
+
+    def way_in(self):
+        with self.voiceover(
+            "A music box plays one tune, the one its pins were cut for. <bookmark mark='a'/> A record player is "
+            "different. Change the disc, and the same machine plays something new. <bookmark mark='b'/> The tune "
+            "has become a thing you can carry, copy and post to a friend. <bookmark mark='c'/> In 1936 every "
+            "calculating machine was a music box. Turing worked out how to make the record player."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.grid(['1000100', '0101000', '0010010', '1000001'], on='#FFD166'), B.arrow(), B.pic('speaker', 2.4), buff=0.7), r"one box, one tune"),
+                B.Panel(picture("vinyl > speaker"), r"change the disc, not the machine"),
+                B.Panel(picture("vinyl > envelope > p1"), r"a tune you can post"),
+                B.Panel(picture("gear*6 > ?"), r"one machine for every task?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"The universal machine", r"Can one machine do the work of all of them?", lit=(1936,), part=PART, said="Chapter seven. The universal machine.")
@@ -61,13 +80,15 @@ class Universal(WatchScene):
             rule_spans.append((k, k + len(part)))
             k += len(part) + 1
         with self.voiceover(
-            "Here is the busy beaver with two states from earlier, as a table: four rules. A Turing machine's table "
-            "is finite. So it can be written down as a string of symbols. <bookmark mark='a'/> One way: number the "
-            "states in unary, A is one, B is one one, halting is the empty string. Write each rule as its state, the "
-            "symbol read, the symbol written, the direction, and the next state, separated by bars, and end each rule "
-            "with a hash. <bookmark mark='b'/> The first rule, A reading zero, write one, move right, go to B, becomes "
-            "one, bar, zero, bar, one, bar, R, bar, one one, hash. <bookmark mark='c'/> And so on for all four. The whole "
-            "machine is now this string. Call it angle-bracket M: the description of M."
+            
+            "Here is a small machine as a table: four rules. Keep an eye on it, we'll meet it again. <bookmark "
+            "mark='a'/> Because the table is finite, we can write it down as one line of text. Number the states "
+            "with strokes: A is one, B is one one, and halting is nothing at all. Write each rule as its state, "
+            "the symbol read, the symbol written, the direction and the next state. Put bars between them, and a "
+            "hash at the end. <bookmark mark='b'/> Take the first rule: A, reading zero, writes one, moves right "
+            "and goes to B. It becomes one, bar, zero, bar, one, bar, R, bar, one one, hash. <bookmark mark='c'/> "
+            "Do the same for all four. This line of text is now the whole machine. We call it the description of "
+            "M, and write it with angle brackets."
         ) as vo:
             self.play(FadeIn(tl), FadeIn(table))
             vo.wait_until("a")

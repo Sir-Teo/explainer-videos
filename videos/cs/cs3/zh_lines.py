@@ -23,6 +23,113 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "You know a way home that takes ten minutes. Is it the quickest?":
+        "你知道一条十分钟到家的路。它是最快的吗？<bookmark mark='a'/>说不定你明天就碰巧找到一条更好的。但要确定没有更好的，就得排除其他每一条路。<bookmark mark='b'/>在村子里，你可以把它们全走一遍。<bookmark mark='c'/>在城市里，永远做不到。小电路就是村子。我们来看看城市从哪里开始。",
+    # ------------------------------------------------------------------ the opening
+    "I added two numbers and got seven. Which two?":
+        "我把两个数相加，得到七。是哪两个数？<bookmark mark='a'/>你说不出来。五和二，三和四：答案已经忘了自己从哪里来。<bookmark mark='b'/>你的计算机每秒钟这样遗忘几十亿次，似乎也没有人在意。<bookmark mark='c'/>但在二十世纪六十年代，一位物理学家算出，遗忘是有代价的，而且是用热量来付的。",
+    # ------------------------------------------------------------------ the opening
+    "You've drawn a new chip. Now you send the drawing to a factory, and wait for months.":
+        "你画好了一块新芯片。现在把图纸寄给工厂，然后等上几个月。<bookmark mark='a'/>只要有一处错，你没法拿螺丝刀伸进去修。只能再付一次钱，再等一次。<bookmark mark='b'/>所以没有人这么干。你先在一台已有的计算机里把芯片造出来。<bookmark mark='c'/>在那里，一个错误只花你一个下午。我们的这一套，一页纸就写得下。",
+    # ------------------------------------------------------------------ the opening
+    "Which is bigger, seven thousand two hundred and sixty-one, or seven thousand two hundred and fifty-nine?":
+        "七千二百六十一，和七千二百五十九，哪个大？<bookmark mark='a'/>你还没看到最后就知道答案了。<bookmark mark='b'/>你从左边读起，一碰到不同的数字就停了。你每次看价钱都是这么做的。<bookmark mark='c'/>处理器也得会这一手，还有另外几件小活，每秒要做几十亿次。",
+    # ------------------------------------------------------------------ the opening
+    "A museum has one rule: there must always be a guard at the door.":
+        "博物馆有一条规矩：门口任何时候都必须有一名警卫。<bookmark mark='a'/>铃响了，警卫换班。第一位马上就走。<bookmark mark='b'/>第二位得从楼上下来，要花几秒钟。<bookmark mark='c'/>两个人都尽了职。可有那么一会儿，门口没有人。同样的事也发生在电路里，只不过小了几十亿倍。",
+    # ------------------------------------------------------------------ the opening
+    "A town has telephone numbers with three digits. Nobody has told you anything else about it.":
+        "一座城的电话号码是三位数。别的你一概不知。<bookmark mark='a'/>城里一百万人能每人有一个自己的号码吗？不能，而且你一个电话也不用打就知道了。号码只有一千个。<bookmark mark='b'/>你可以数一数有多少可能，再数一数需要多少。<bookmark mark='c'/>克劳德·香农对电路就是这么做的，而他的发现令人心惊。",
+    # ------------------------------------------------------------------ the opening
+    "Two offices each have a flow chart of yes-or-no questions, to send you to the right desk.":
+        "两个办事处各有一张是非题流程图，把你引到对的柜台。<bookmark mark='a'/>两张图看上去毫无相似之处。它们总会把人送到同一个地方吗？<bookmark mark='b'/>你可以把每一种来客都在两张图上走一遍。那要好几年。<bookmark mark='c'/>也可以按同样的规则整理两张图，直到再没什么可整理。如果那时两张图一样，那它们从来就一样。",
+    # ------------------------------------------------------------------ the opening
+    "Two railway tracks run into one. A lever decides which train gets through.":
+        "两条铁轨并成一条。一根拉杆决定哪列火车通过。<bookmark mark='a'/>多加几根拉杆，一条线就能接到八条侧线中的任何一条。<bookmark mark='b'/>现在每条侧线上停一节车厢，车身上漆着一个答案。<bookmark mark='c'/>你什么都不用算。扳好拉杆，正确答案就开过来了。电路能做到吗？",
+    # ------------------------------------------------------------------ the opening
+    "Your neighbour writes you directions. If it's Monday and raining, take the bus. If it's Monday and dry, take the bus. If it's Monday and windy, take the bus.":
+        "邻居给你写了一张说明。星期一下雨，坐公交。星期一晴天，坐公交。星期一刮风，坐公交。<bookmark mark='a'/>你看完笑了。星期一，坐公交。<bookmark mark='b'/>天气根本不重要，所以你把它划掉了。<bookmark mark='c'/>芯片里满是这样的规则，而每条规则都要花钱。这张清单能缩到多短？",
+    # ------------------------------------------------------------------ the opening
+    "A toy shop sells only one kind of brick, as many as you like. Can you build every model in the catalogue?":
+        "一家玩具店只卖一种积木，要多少有多少。你能拼出目录里的每一个模型吗？<bookmark mark='a'/>如果积木是滚圆的球，那不行。一百万个也砌不出一面墙。<bookmark mark='b'/>但要是选对了积木，也许一种就够拼出一切。<bookmark mark='c'/>芯片厂商做梦都想要这样。那么是哪一种积木，又怎么知道呢？",
+    # ------------------------------------------------------------------ the opening
+    "To fill a bath, you turn on the tap and put the plug in. To empty it, tap off, plug out.":
+        "要放满浴缸，就打开水龙头，塞上塞子。要放空，就关掉水龙头，拔掉塞子。<bookmark mark='a'/>如果两个都开着，水就直接流走，白白浪费。<bookmark mark='b'/>那么想象水龙头和塞子用一根杆连着。一个打开，另一个就关上。<bookmark mark='c'/>浴缸总是在变满或变空，一点也不浪费。芯片上的门，造得就像这个浴缸。",
+    # ------------------------------------------------------------------ the opening
+    "A bank vault opens only when two people turn their keys together.":
+        "银行的金库要两个人同时转动钥匙才会开。<bookmark mark='a'/>合租房的大门，谁的钥匙都能开。<bookmark mark='b'/>冰箱里的灯，门没关上的时候才亮。<bookmark mark='c'/>与，或，非。有人用金属造出了三个小小的词。任何机器都能这样读懂吗？",
+    # ------------------------------------------------------------------ the opening
+    "A lawyer asks: is it untrue that you did not fail to lock the door?":
+        "律师问：“你并没有忘了锁门，这话不对，是吗？”<bookmark mark='a'/>别慌。没有，忘了，不对。一共三个“不”，而两个“不”会抵消，就像两个负号一样。<bookmark mark='b'/>还剩一个。所以律师问的是：门是不是没锁。<bookmark mark='c'/>你刚才用词语做了一道算术题。这能走多远？",
+    # ------------------------------------------------------------------ the opening
+    "Next time: arithmetic. We have gates, so let's teach them to count.":
+        "下一次：算术。我们有了门，那就教它们数数。<bookmark mark='a'/>先是一个加法器，做法和你在纸上算的一样：慢慢地，一列一列来。<bookmark mark='b'/>然后是一些窍门，让它几乎同时加完所有的列，<bookmark mark='c'/>接着是负数和乘法，<bookmark mark='d'/>还有我们这台计算机心脏里的算术单元。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "There are seven problems, with full solutions in the notes. Pause on any of them. The sixth asks you to build something with our hardware library. The last one, with the star, is research, and it ends with a question nobody can answer.":
+        "一共七道题，笔记里有完整解答。随时暂停。第六题请你用我们的硬件库造点东西。最后一题带星号，是研究题，它的结尾是一个没有人能回答的问题。",
+    # ------------------------------------------------------------------ the opening
+    "You'll meet all of this again. These gates build the adders of Part 4, the memories of Part 5, and our whole computer in Part 6. The longest path through a circuit decides how fast it can run. The power formula explains why your laptop has many cores. Decision diagrams come back to check hardware and software, and gates that forget nothing come back in Part 53's quantum computer.":
+        "这一切你都会再遇到。这些门会造出第4部分的加法器、第5部分的存储器，和第6部分的整台计算机。电路里最长的那条路，决定它能跑多快。功耗公式解释了你的笔记本为什么有许多核心。决策图会回来检查硬件和软件，而什么都不忘的门，会回到第53部分的量子计算机里。",
+    # ------------------------------------------------------------------ the opening
+    "So ask a computer the question directly.":
+        "那就直接去问计算机。<bookmark mark='a'/>这是一个函数的真值表，还有一个数 s。有没有不超过 s 个门的电路？这叫最小电路规模问题。<bookmark mark='b'/>如果有人递给你一个小电路，检查起来很容易。找到它难不难？从二十世纪七十年代起就有人问，至今没人知道。<bookmark mark='c'/>2022年，平原秀一证明，如果表里有些行留空，这个问题就是难的。这是人们离答案最近的一次。<bookmark mark='d'/>密码学也系在这样的问题上。2020年，刘彦一和拉斐尔·帕斯证明，某种最基本的密码存在，当且仅当一种相关的复杂度平均来说有点难算。<bookmark mark='e'/>所以，要看出一件事有多难，这本身有多难？这个年轻的领域叫做元复杂性。",
+    # ------------------------------------------------------------------ the opening
+    "How do people prove that a function needs many gates? Almost always with one idea, called gate elimination.":
+        "人们怎样证明一个函数需要许多门？几乎总是靠一个想法，叫做门消去法。<bookmark mark='a'/>把一个输入固定成常数。<bookmark mark='b'/>这样，它所连接的门就没多少事可做了。它要么总给出同一个答案，要么只是照抄或翻转另一个输入。所以可以把它拿掉，有时别的门也跟着消失。<bookmark mark='c'/>把函数选得足够巧妙，使得在任何电路里，总有某个输入至少会带走三个门。剩下的是同一类函数，只是少了一个输入。所以 n 个输入需要大约三 n 个门。<bookmark mark='d'/>诺伯特·布卢姆在1984年做到了三 n。又花了三十二年，才多出八十六分之一 n，再过六年，才到三点一。2026年11月的预印本报告了四 n 减去一个对数项。这些都还是一条直线，而二的 n 次方除以 n 是一道悬崖。",
+    # ------------------------------------------------------------------ the opening
+    "And now the embarrassment.":
+        "现在说说尴尬的事。<bookmark mark='a'/>几乎每个函数都需要指数多个门。<bookmark mark='b'/>可你要是让人举出一个这样的函数，没有人能证明。对说得出来的函数，最好的结果大约是三点一 n，由李和杨在2022年得出。米什拉和桑塔南2026年11月的一篇预印本报告了四 n 再减去一点。那仍然小得可怜。<bookmark mark='c'/>这很要紧，因为如果你能证明 NP 类里的某个问题需要多于多项式个门，你就证明了 P 不等于 NP。那是这个领域最著名的未解问题。<bookmark mark='d'/>对较弱的电路，人们能证明这类结论。如果深度固定，奇偶校验就需要指数多个门。这是约翰·霍斯塔德证明的。",
+    # ------------------------------------------------------------------ the opening
+    "How many gates does a typical function need? Shannon answered that in 1949, and he didn't design a single circuit. He counted.":
+        "一个典型的函数需要多少个门？香农在1949年回答了这个问题，而他一个电路也没设计。他只是数数。<bookmark mark='a'/>有 n 个输入时，真值表有二的 n 次方行，所以不同的函数有二的二的 n 次方次方个。二十个输入时，这个数有三十一万五千位。<bookmark mark='b'/>再来数有 s 个门的电路。每个门都是一次选择：哪一种，接哪两根线。最多大约是 n 加 s 的平方，再取 s 次方。<bookmark mark='c'/>小电路太少，根本不够分。所以几乎每个 n 输入的函数都需要大约二的 n 次方除以 n 个门。这是指数级的。随便挑一张真值表，几乎肯定没救。",
+    # ------------------------------------------------------------------ the opening
+    "Why go to this trouble? <bookmark mark='a'/> Because once you fix the order of the questions, every function has exactly one tidy diagram. <bookmark mark='b'/> So you can check that a clever, optimized circuit does the same as the simple one it replaced. Build both diagrams in one shared table, and see whether you get the same one. <bookmark mark='c'/> You can also combine diagrams, count their yes answers, or ask whether there's any yes at all, quickly as long as the diagrams stay small. In the 1990s, this is how many chips were checked. <bookmark mark='d'/> But some functions never stay small. Bryant proved that for multiplication, one of the output bits has an enormous diagram, whatever order you choose.":
+        "为什么要费这个功夫？<bookmark mark='a'/>因为一旦固定了提问的顺序，每个函数恰好只有一张整理好的图。<bookmark mark='b'/>所以你可以检查，一个巧妙优化过的电路，和它替换掉的简单电路做的是不是同一件事。在一张共享的表里把两张图都建出来，看看是不是同一张。<bookmark mark='c'/>你还可以把图组合起来，数一数有多少个“是”，或者问到底有没有“是”，只要图保持小，这些都很快。二十世纪九十年代，许多芯片就是这样检查的。<bookmark mark='d'/>但有些函数怎么也小不了。布赖恩特证明，乘法的某一个输出位，不管选什么顺序，图都大得惊人。",
+    # ------------------------------------------------------------------ the opening
+    "In 1986 Randal Bryant made the tidy flow chart real, and it's often small.":
+        "1986年，兰德尔·布赖恩特把整理好的流程图变成了现实，而且它往往很小。<bookmark mark='a'/>从一棵提问的树开始。这一棵是多数表决：先问 a，再问 b，再问 c，在最底下读出答案。虚线表示零，实线表示一。<bookmark mark='b'/>现在用两条规则来整理。两块一模一样，就合用一份。一个问题的两个答案通向同一个地方，就把这个问题删掉。<bookmark mark='c'/>一直做，直到两条规则都用不上。剩下的叫做简化有序二叉决策图。对多数表决来说，七个问题变成了四个。",
+    # ------------------------------------------------------------------ the opening
+    "With four inputs the cube has sixteen corners, which is hard to draw. In 1953 Maurice Karnaugh found a way to flatten it.":
+        "有四个输入时，立方体有十六个角，很难画。1953年，莫里斯·卡诺找到了把它摊平的办法。<bookmark mark='a'/>把这些角摆成四乘四的格子，顺序让相邻的格子恰好只差一位。左边缘算是挨着右边缘，上边缘算是挨着下边缘。<bookmark mark='b'/>现在用两格、四格或八格的矩形把一圈起来。每个圈都是一条划掉了天气的规则。这里三个圈就盖住了全部，其中一个是四个角。<bookmark mark='c'/>十个四字母的项，变成三个两字母的项。<bookmark mark='d'/>输入再多，图就画不出来了，于是由计算机来做同样的事：一遍遍合并只差一位的项，再挑出能盖住全部的最少几项。",
+    # ------------------------------------------------------------------ the opening
+    "So which bricks work? Emil Post answered that completely in 1941.":
+        "那么哪些积木行？埃米尔·波斯特在1941年给出了完整的回答。<bookmark mark='a'/>一共恰好有五种被困住的方式。如果每个门都保零，也就是输入全是零时输出零，那么你造出来的一切也都这样，永远造不出“非”。保一也是同样。如果每个门都单调，那么打开一个输入绝不会关掉输出，你就永远没法取反。如果每个门都自对偶，或者每个门都是仿射的，也就是输入的异或再加一个常数，你同样会被困住。<bookmark mark='b'/>这里是一些门和五个陷阱的对照。叉号表示这个门逃脱了。<bookmark mark='c'/>波斯特证明，这就是全部：一组门能造出一切，当且仅当每个陷阱都有其中某个门能逃脱。在单个的两输入门里，只有 NAND 和 NOR 五个全能逃脱。",
+    # ------------------------------------------------------------------ the opening
+    "There's one more thing, and it's why this design won.":
+        "还有一点，这种设计正是靠它胜出的。<bookmark mark='a'/>这是输入变化时反相器吸取的电流。两头都是零，只在中间冒一个尖，那时两个晶体管都半开着。<bookmark mark='b'/>所以在这个理想模型里，不变化的门什么也不消耗。真实的门会漏一点。变化要花两份能量：那个尖峰，还有翻转下一根导线所需的电荷。<bookmark mark='c'/>把导线翻转得多频繁、存多少电荷、电源电压的平方和时钟频率乘起来，就是开关功耗。时钟在2005年前后不再变快，芯片转而长出许多核心，原因就在这里。",
+    # ------------------------------------------------------------------ the opening
+    "Real voltages are never exactly zero or one, so let's look in between.":
+        "真实的电压从来不会恰好是零或一，所以我们来看看中间。<bookmark mark='a'/>把输入从地电位慢慢升到电源电压，画出输出，这是用两个晶体管的标准模型算出来的。它先保持高，然后骤降，然后保持低。<bookmark mark='b'/>它在电源电压的一半处穿过中线。那里非常陡：输入轻轻一动，输出的变化大一百倍以上。<bookmark mark='c'/>但真正要紧的是平坦的部分。低于电源电压大约百分之四十五的，都读作干净的零，高于大约百分之五十五的，都读作干净的一。所以一个门能容忍晃动的信号。它能容忍的余地，叫做噪声容限。",
+    # ------------------------------------------------------------------ the opening
+    "George Boole was a schoolmaster who taught himself mathematics, and became a professor in Cork. In 1854 he published a daring idea: reasoning is a kind of algebra.":
+        "乔治·布尔是一位自学数学的小学校长，后来在科克当上了教授。1854年，他发表了一个大胆的想法：推理是一种代数。<bookmark mark='a'/>让一个字母代表一句话。真的就值一，假的就值零。<bookmark mark='b'/>乘表示“与”。加表示“或”。上面画一横表示“非”。<bookmark mark='c'/>他最喜欢的定律是 x 平方等于 x。一句话说两遍，并不会更真。普通的数不是这样，除了零和一。工程师至今仍按他的办法写逻辑。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
     # ------------------------------------------------------------------ Hook
     "In 1937 a twenty-one-year-old student at MIT":
         "1937年，麻省理工学院一位21岁的学生克劳德·香农，在照看一台占满整个房间的机器：由齿轮、电机和几百个电话继电器组成的范内瓦·布什微分分析机。<bookmark mark='a'/>当时设计继电器电路是一门手艺，靠反复试错。香农注意到，其实不必如此。乔治·布尔在1854年为描述思维规律而发明的代数，恰好精确地描述了这些电路。<bookmark mark='b'/>他关于这个想法的硕士论文，被称为也许是本世纪最重要的硕士论文。此后的每一台计算机都用代数来设计，原因就在这里。",
@@ -139,8 +246,6 @@ ZH = {
         "这是算出来的数字。<bookmark mark='a'/>大多数函数需要的门数按 2 的 n 次方除以 n 增长：三十个输入时，几千万个门。<bookmark mark='b'/>对比一个按 n 增长的电路，也就是工程师实际搭的那种，在最下面。<bookmark mark='c'/>而且这是紧的：奥列格·卢帕诺夫在1958年证明，大约 2 的 n 次方除以 n 个门对任何函数都总是够的。几乎每个函数都处在这个最坏情形。我们能搭出来的函数，才是罕见的例外。",
     "There is a second way to measure.":
         "还有第二种度量方式。<bookmark mark='a'/>对两者都固定使用与、或、非门。公式是这样一种电路：每个门的输出只用一次，所以它是一棵树，就像第2部分的表达式。电路则可以随意重复使用一个结果。<bookmark mark='b'/>共享很重要。n 位奇偶作为电路，只需要大约 4n 个与、或、非门。<bookmark mark='c'/>但作为公式，瓦列里·赫拉普琴科在1971年证明，它至少需要 n 平方个叶子，当 n 是二的幂时可以达到这个下界；对一般的 n，数量级是平方级。<bookmark mark='d'/>所以共享能省下一个多项式因子。对某个函数，它是否能省下更多，是另一个悬而未决的问题，它和问题能否快速并行求解纠缠在一起，第10部分会遇到它。",
-    "And now the embarrassment.":
-        "现在说说尴尬之处。<bookmark mark='a'/>几乎每个函数都需要指数多个门。<bookmark mark='b'/>可是，对于显式函数，下界仍然只是线性的。Li 与 Yang 在2022年达到了三点一 n。Om Swostik Mishra 与 Rahul Santhanam 的2026年11月预印本报告了四 n 减去一个对数项的下界。即便如此，和几乎所有函数的指数下界相比，它仍然很小。<bookmark mark='c'/>这之所以重要，是因为证明 NP 中某个问题需要超多项式个门，就证明了 P 不等于 NP，这个领域最著名的未解问题。<bookmark mark='d'/>在更弱的模型里我们能证明这样的事。奇偶在深度二需要指数多项，正如第6章所示，约翰·霍斯塔德证明了它在任何常数深度下都需要指数规模。第27部分会解释，为什么一般情形至今抵挡住了每一种技巧。",
 
     # ------------------------------------------------------------------ Timing
     "Chapter ten. Gates take time.": "第10章。门需要时间。",
@@ -204,13 +309,6 @@ ZH = {
         "能找到十到十二个门的电路，但要证明某一个六输入函数不存在十二个门的电路，就已经到了它们的极限。关于电路规模的精确知识止步于五个输入。",
     "How are the lower bounds that do exist proved?":
         "那些确实存在的下界是怎么证明的？几乎都靠同一个想法：门消去。<bookmark mark='a'/>把一个输入固定为常数。<bookmark mark='b'/>这个输入所驱动的门，现在变成常数、另一个输入的副本、或取反副本。化简常数和副本，把取反吸收到后续门中；有时更多的门也会随之消失。<bookmark mark='c'/>把函数选得足够巧妙，使得无论电路是什么样，总能固定某个输入去掉至少三个门，而剩下的是同一类、少一个输入的函数。那么对输入个数做归纳，就得到三 n。<bookmark mark='d'/>诺伯特·布卢姆在1984年达到了三 n。此后花了三十二年才多加了八十六分之一个 n，又过了六年才到三点一 n，每一步都靠对最小电路可能长什么样做更长的情形分析，针对的是一类叫仿射分散器的函数，它们在每个大的仿射子空间上都不是常数。Mishra 与 Santhanam 的2026年11月预印本报告了四 n 减去一个对数项的下界：消去的是独立参数，而不只是固定输入变量。这个下界仍然是线性的，离二的 n 次方除以 n 还差得很远。",
-    "So ask a computer the question directly.":
-        "那就直接把这个问题交给计算机。<bookmark mark='a'/>给定一个函数的真值表和一个数 s，是否存在至多 s 个门的电路？这就是最小电路规模问题。"
-        "<bookmark mark='b'/>它属于 NP，也就是第26部分定义的那个类：小电路一旦找到，对照每一行检查起来很容易。它和 NP 里的一切一样难吗？"
-        "列昂尼德·列文在二十世纪七十年代就想过这个问题，瓦伦丁·卡巴涅茨和蔡进一在2000年让它出了名，而它至今未解。<bookmark mark='c'/>"
-        "2022年，平原秀一证明了允许某些行不加规定的那个版本是 NP 难的，这是迄今最接近的结果。<bookmark mark='d'/>这个问题还通向密码学："
-        "刘妍伊和拉斐尔·帕斯在2020年证明，第29和第30部分的基础，单向函数，存在当且仅当某种有时间限制的柯尔莫哥洛夫复杂度在平均意义下略微"
-        "困难。<bookmark mark='e'/>这个年轻的领域叫元复杂性，它问的是：判断一件事有多难，本身有多难。它是当今理论计算机科学中最活跃的方向之一。",
     # ------------------------------------------------------------------ Outro
     "What we built in this part.":
         "这一部分我们搭建了什么。香农的词典，把开关电路翻译成布尔代数，再翻译回来。作为开关的晶体管，以及 CMOS 反相器，它陡峭的曲线在每一级都把噪声扔掉。各用四个晶体管的与非门和或非门，以及只用与非门就能搭出一切的证明。范式、卡诺图和决策图，写下一个函数并把它缩小的种种方法。还有香农的计数论证：几乎每个函数都需要巨大的电路，尽管没人能指出一个来。",

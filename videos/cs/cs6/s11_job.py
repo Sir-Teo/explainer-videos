@@ -4,6 +4,10 @@ import re
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, box, fmt, load, say, sci)
 
@@ -15,11 +19,28 @@ def mono(s, size=19, color=CODE):
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.algorithm()
         self.code()
         self.runs()
         self.formula()
         self.novels()
+
+    def way_in(self):
+        with self.voiceover(
+            "Take a novel, a pencil and a long sheet of paper, and count how often every word appears. <bookmark "
+            "mark='a'/> For each word, run your finger down the list from the top. If it's there, add a mark. If "
+            "it isn't, write it at the bottom. <bookmark mark='b'/> On page one that's quick. By page three "
+            "hundred, the list is thousands of words long, and you start at the top every time. <bookmark "
+            "mark='c'/> Now do thirty novels."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.book(2.4, '#5AC8FA'), B.pic('quill', 2.2), B.pic('clipboard', 2.4), buff=0.8), r"count every word"),
+                B.Panel(B.row(B.pic('hand', 1.9), pix.over(*[pix.mono(w, c, 64) for w, c in (('the   |||||', '#4CD98A'), ('of    |||', '#E9EDF3'), ('pride |', '#E9EDF3'))], buff=0.25, align=LEFT), buff=0.7), r"down the list, from the top"),
+                B.Panel(B.row(B.pic('clipboard', 1.1), B.arrow(), B.pic('clipboard', 3.0), B.pic('hourglass', 2.0), buff=0.7), r"and the list keeps growing"),
+                B.Panel(B.row(*[D.book(1.5, c) for c in ('#5AC8FA', '#4CD98A', '#FFD166', '#FF9F45', '#FF7A7A')], B.say_(r'30', '#FFD166', 140), buff=0.35), r"now do thirty"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"The Job, \ version 0", r"How long would Pebble take to count thirty novels?", part=PART, said="Chapter ten. The Job, version zero.")

@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 from explainer.cs import pics as pix
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, LIMIT, NO, PART, YES
 
@@ -11,9 +12,26 @@ from videos.cs.cs1.common import CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, LIMIT
 class Thesis(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.statement()
         self.evidence()
         self.not_say()
+
+    def way_in(self):
+        with self.voiceover(
+            "Hot and cold are feelings. A thermometer gives you a number. <bookmark mark='a'/> Can you prove that "
+            "the number measures the feeling? You can't, because a feeling isn't mathematics. <bookmark "
+            "mark='b'/> What you can do is check. Every time it's hot, the number is high, and after a few "
+            "centuries you stop worrying. <bookmark mark='c'/> Turing's machine is a thermometer for the word "
+            "computable. Should we trust it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("flame > thermometer"), r"a feeling, and a number"),
+                B.Panel(picture("heart = ?"), r"you can't prove they match"),
+                B.Panel(picture("thermometer + calendar*3"), r"but you can keep checking"),
+                B.Panel(picture("tape > scales"), r"is this the right measure?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"The Church--Turing thesis", r"Is this what ``computable'' means?", lit=(1936,), part=PART, said="Chapter nine. The Church-Turing thesis.")
@@ -32,12 +50,13 @@ class Thesis(WatchScene):
                                  r"of Chapter 1, \ can be computed by a Turing machine.", color=HEAD, width=11.0,
                                  font_size=28, kind=r"Thesis").to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Church and Turing had each given a precise definition of computing. <bookmark mark='a'/> On one side, the "
-            "intuitive idea from chapter one: what a clerk can do by following rules. On the other, a mathematical "
-            "object: what a Turing machine can do. <bookmark mark='b'/> The Church-Turing thesis says they are the same. "
-            "Anything that can be computed by any mechanical procedure at all can be computed by a Turing machine. "
-            "<bookmark mark='c'/> Notice what kind of statement this is. It cannot be proved, because one side of the "
-            "equals sign is not mathematics. It is a claim that a definition is the right one."
+            
+            "Church and Turing had each given a precise definition of computing. <bookmark mark='a'/> On one side "
+            "is the everyday idea: what a clerk can do by following rules. On the other is a mathematical object: "
+            "what a Turing machine can do. <bookmark mark='b'/> The Church-Turing thesis says they are the same. "
+            "Anything that any mechanical procedure can compute, a Turing machine can compute. <bookmark "
+            "mark='c'/> It can't be proved, because one side of the equals sign isn't mathematics. It is a claim "
+            "that a definition is the right one."
         ) as vo:
             self.play(FadeIn(left))
             vo.wait_until("a")
@@ -100,4 +119,3 @@ class Thesis(WatchScene):
                 B.Panel(B.pair(B.pic("world"), B.say_(r"?", "#4CD98A"), h=2.6, w=3.6, buff=0.7), r"nothing about physics"),
             ])
         self.clear_scene()
-

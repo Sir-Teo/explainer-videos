@@ -4,6 +4,9 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, fmt, load
 
@@ -11,10 +14,27 @@ from videos.cs.cs2.common import COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YE
 class Counting(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rules()
         self.choose()
         self.pascal()
         self.sierpinski()
+
+    def way_in(self):
+        with self.voiceover(
+            "A bicycle lock has three little wheels, each with ten digits. <bookmark mark='a'/> A thief who tries "
+            "one number a second needs about a quarter of an hour. <bookmark mark='b'/> Add one more wheel, and "
+            "the thief needs almost three hours. <bookmark mark='c'/> One wheel costs you a moment, and costs the "
+            "thief ten times as long. That bargain is why your passwords work, and it starts with learning to "
+            "count."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('lock', 2.6), pix.cells((7, 0, 4), side=1.2, size=70), buff=0.9), r"three wheels"),
+                B.Panel(B.row(B.say_(r'1{,}000', '#FF7A7A', 130), B.arrow(), B.pic('clock', 2.2), buff=0.7), r"a quarter of an hour"),
+                B.Panel(B.row(pix.cells((7, 0, 4, 2), side=1.2, size=70), B.arrow(), B.say_(r'10{,}000', '#4CD98A', 120), buff=0.7), r"almost three hours"),
+                B.Panel(B.row(B.say_(r'$+1$', '#5AC8FA', 140), B.arrow(), B.say_(r'$\times 10$', '#FFD166', 140), buff=0.8), r"one more wheel, ten times the work"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Counting", r"How many ways are there?", part=PART, said="Chapter eight. Counting.")
@@ -193,5 +213,3 @@ class Counting(WatchScene):
             self.play(FadeIn(luc, lag_ratio=0.3))
         self.wait(0.3)
         self.clear_scene()
-
-

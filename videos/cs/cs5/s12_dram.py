@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES, load
 
@@ -9,8 +12,25 @@ from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, 
 class Dram(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cell()
         self.leak()
+
+    def way_in(self):
+        with self.voiceover(
+            "Write your name in wet sand at the edge of the sea. <bookmark mark='a'/> In a minute the waves have "
+            "smoothed it over. <bookmark mark='b'/> You can still keep it there all afternoon, if you trace it "
+            "again before it fades. It's a silly way to keep a name. But sand is cheap, and there's a whole beach "
+            "of it. <bookmark mark='c'/> The main memory of nearly every computer works like this. So how often "
+            "does it have to write everything again?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(Rectangle(width=7.0, height=2.0, stroke_width=0, fill_color='#D9B26A', fill_opacity=1), buff=0).add(B.say_(r'\textit{Mia}', '#6B4A1E', 150)), r"a name in the sand"),
+                B.Panel(B.row(Rectangle(width=7.0, height=2.0, stroke_width=0, fill_color='#D9B26A', fill_opacity=1), buff=0).add(B.say_(r'\textit{Mia}', '#C79F58', 150), Rectangle(width=7.0, height=0.6, stroke_width=0, fill_color='#3F8FD0', fill_opacity=1).shift(DOWN * 1.2)), r"the waves smooth it over"),
+                B.Panel(B.row(B.pic('hand', 2.0), B.pic('repeat', 1.8), B.say_(r'\textit{Mia}', '#FFD166', 140), buff=0.7), r"trace it again, and it stays"),
+                B.Panel(B.row(D.laptop(2.8), B.pic('repeat', 1.9), B.say_(r'?', '#FFD166', 140), buff=0.7), r"how often must it be rewritten?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Dynamic memory", r"How do you store a bit in one transistor?", lit=(1966, 1970), part=PART, said="Chapter eleven. Dynamic memory.")
@@ -117,4 +137,3 @@ class Dram(WatchScene):
             self.play(FadeIn(side))
         self.wait(0.3)
         self.clear_scene()
-

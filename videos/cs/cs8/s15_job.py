@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, box, fmt, load,
                                   mono, sci)
@@ -10,9 +13,25 @@ from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.stack()
         self.model()
         self.corpus()
+
+    def way_in(self):
+        with self.voiceover(
+            "The box says these running shoes will make you faster. Everybody in the shop agrees. <bookmark "
+            "mark='a'/> There's only one way to find out. Same hill, same watch, old shoes, then new shoes. "
+            "<bookmark mark='b'/> Our processor has had a lot of new shoes by now: renaming, guessing, queues, a "
+            "whole ring of waiting results. <bookmark mark='c'/> Time to run the same hill again."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.sneaker(2.8), B.say_(r'faster!', '#FFD166', 110), buff=0.8), r"says the box"),
+                B.Panel(B.row(D.person(2.2), Polygon([-2, -1, 0], [2, -1, 0], [2, 1, 0], color='#4CD98A', fill_opacity=0.7), B.pic('clock', 2.0), buff=0.6), r"same hill, same watch"),
+                B.Panel(B.row(D.chip(2.2), *[D.sneaker(1.5) for _ in range(4)], buff=0.4), r"lots of new shoes"),
+                B.Panel(B.row(D.bookshelf(2.5), B.arrow(), D.chip(2.0), B.arrow(), B.pic('clock', 2.0), buff=0.5), r"the same Job, once more"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"The Job out of order", r"Where do the Job's cycles go now?", part=PART, said="Chapter fourteen. The Job out of order.")
@@ -54,18 +73,14 @@ class Job(WatchScene):
         share = label(rf"oracle-assisted run: {100 * ((cpi_real - cpi_perf) / cpi_real):.0f}\% fewer cycles \\ "
                       r"configuration comparison; not unique time spent on branches", font_size=24, color=NO).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "This stack is an accounting comparison, not a unique causal decomposition. <bookmark mark='a'/> "
-            "Four-wide architectural retirement gives an ideal lower floor of one quarter cycle per retired "
-            "instruction. It is not the total execution-start limit. <bookmark mark='b'/> The oracle-assisted run "
-            "uses about zero point three one seven cycles per instruction; its gap above that floor includes the "
-            "model's dependency, front-end and resource constraints. <bookmark mark='c'/> The tournament run uses "
-            "about zero point five two nine. Their difference is a configuration gap, not a separately measured "
-            "amount of time spent only on branches. <bookmark mark='d'/> Part 7's pipeline is another "
-            "configuration, with about one point two cycles per instruction. <bookmark mark='e'/> The "
-            "oracle-assisted core uses about forty percent fewer cycles than the tournament core on this chapter, "
-            "with interactions among prediction, queues and memory recovery. The length test is important in the "
-            "measured trace, but these comparisons do not prove its outcomes are unlearnable or assign every saved "
-            "cycle to it."
+            
+            "Where do the cycles go? <bookmark mark='a'/> Our core can finish four instructions a cycle. So each "
+            "one costs at least a quarter of a cycle. <bookmark mark='b'/> Tell it every branch in advance, and "
+            "it needs about zero point three one seven. <bookmark mark='c'/> With real guessing, about zero point "
+            "five two nine. <bookmark mark='d'/> The pipeline from Part 7 needed about one point two. <bookmark "
+            "mark='e'/> So knowing the answers would save about forty percent of the cycles on this chapter. It "
+            "doesn't follow that all of that is lost to branches, because everything in a core affects everything "
+            "else. But it does show you where to look."
         ) as vo:
             self.play(FadeIn(head))
             for mk, k in zip("abc", range(3)):
@@ -109,16 +124,13 @@ class Job(WatchScene):
                   rf"predicted: {ck['predicted']:,.0f} ({100 * ck['error']:+.2f}\%)", font_size=22, color=YES),
         ).arrange(DOWN, buff=0.35, aligned_edge=LEFT).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "A full cycle-by-cycle simulation of the corpus is expensive, so use a fitted projection and expose its "
-            "limits. <bookmark mark='a'/> The training set contains twenty-four randomly selected text slices, four "
-            "hundred to four thousand characters long. The actual inputs and byte-count features are UTF-8 encoded; "
-            "the slice length metadata is not always the encoded byte length. <bookmark mark='b'/> Fit model cycles "
-            "as a linear function of text features, including word counts, scanned entries and letter comparisons. "
-            "<bookmark mark='c'/> One separate Moby-Dick slice has sixteen thousand characters and sixteen thousand "
-            "nineteen encoded bytes. It takes about three point two nine million simulated cycles, and this fit "
-            "predicts it within about zero point zero nine percent. That is one heldout check, not a full-corpus "
-            "error bound or evidence that all unseen texts behave equally well. Host simulation speed also depends "
-            "on machine and configuration."
+            
+            "We can't run all thirty novels through this simulator. So we estimate. <bookmark mark='a'/> We ran "
+            "twenty-four pieces of text, chosen at random, from four hundred to four thousand characters long. "
+            "<bookmark mark='b'/> From those we learned how the cycles depend on things we can count: words, "
+            "entries searched, letters compared. <bookmark mark='c'/> Then a test, on a longer piece of Moby-Dick "
+            "that it hadn't seen. The simulator took about three point two nine million cycles. Our estimate was "
+            "within zero point zero nine percent. That's one good sign. It's not a guarantee for every book."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl), Create(guide), FadeIn(gl))
             vo.wait_until("a")
@@ -148,15 +160,14 @@ class Job(WatchScene):
                     rf"{j['speedup']:.2f} times: fitted projections at the shared assumed clock", font_size=26,
                     color=COST).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "Apply the fitted cycle model to the corpus's counted text features. <bookmark mark='a'/> It projects "
-            "about fifty point seven billion cycles for about a hundred six point nine billion architectural "
-            "instructions, an average IPC near two point one. Those corpus cycles were not obtained by running "
-            "every instruction through this core. <bookmark mark='b'/> Converting them to time additionally assumes "
-            "Part 7's teaching clock budget, about eight hundred eighty-five megahertz. This out-of-order design "
-            "has no gate-level timing result establishing that frequency. The projected runtime is about "
-            "fifty-seven seconds. <bookmark mark='c'/> the previous fitted pipeline "
-            "row is about two and a half times slower. Both the cycle extrapolation and frequency assumptions "
-            "travel with that ratio."
+            
+            "Now the whole library. <bookmark mark='a'/> About a hundred and seven billion instructions, in an "
+            "estimated fifty point seven billion cycles. That's about two point one per cycle. <bookmark "
+            "mark='b'/> To turn cycles into seconds we need a clock. We'll borrow the one from Part 7, eight "
+            "hundred and eighty-five megahertz. Nobody has checked that this bigger core could really keep up "
+            "with it. If it can, the Job takes about fifty-seven seconds. <bookmark mark='c'/> The pipeline took "
+            "about two and a half times as long. That goes in the ledger, as an estimate, with its assumptions "
+            "beside it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(steps[0]))
             vo.wait_until("a")

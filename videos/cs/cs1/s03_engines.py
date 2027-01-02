@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, YES, load
 
@@ -16,9 +20,26 @@ def cell(text, color=WHITE, w=1.25, h=0.5, font_size=28, fill=None):
 class Engines(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.differences()
         self.analytical()
         self.lovelace()
+
+    def way_in(self):
+        with self.voiceover(
+            "In 1821 a ship found its way with a book of numbers. <bookmark mark='a'/> Every one had been worked "
+            "out by hand, copied by hand and set in type. One slip could put you on the rocks. <bookmark "
+            "mark='b'/> That year Charles Babbage was checking some tables with his friend John Herschel, and "
+            "they kept finding mistakes. <bookmark mark='c'/> Babbage said he wished the sums had been done by "
+            "steam."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.sailboat(2.4), B.table_(), buff=1.1), r"steering by a book of numbers"),
+                B.Panel(picture("quill > press > crash"), r"one slip, and you hit the rocks"),
+                B.Panel(B.row(D.magnifier(2.4), B.table_(), pix.cross(1.0), buff=0.7), r"1821: mistake after mistake"),
+                B.Panel(B.row(D.locomotive(3.2), B.arrow(), B.table_(), buff=0.7), r"could steam do the sums?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"The engines", r"Can a machine do what the clerk does?", lit=(1822, 1837, 1843), part=PART, said="Chapter two. The engines.")
@@ -62,12 +83,13 @@ class Engines(WatchScene):
                            colors={r"p_{\text{new}}": DATA, r"p": DATA, r"\Delta": CTRL})).arrange(DOWN, buff=0.18)
         how.next_to(note1, DOWN, buff=0.35)
         with self.voiceover(
-            "Babbage's idea was that many tables need only addition. Take his favourite demonstration, the polynomial "
-            "x squared plus x plus forty-one. <bookmark mark='a'/> Tabulate it: forty-one, forty-three, forty-seven. "
-            "Next to each value, the difference to the next one: two, four. And the difference of the differences: two. "
-            "<bookmark mark='b'/> For any quadratic, the second differences are constant. So once the first few rows are "
-            "in place, every new row comes from two additions: add the constant to the difference, then add the "
-            "difference to the value. No multiplication, no thought: a job for gears."
+            
+            "Babbage's idea was that many tables need only addition. His favourite example was the polynomial x "
+            "squared plus x plus forty-one. <bookmark mark='a'/> Work it out: forty-one, forty-three, "
+            "forty-seven. Next to each value, write the step to the next one: two, four. And then the step "
+            "between the steps: two. <bookmark mark='b'/> For any quadratic, that last column never changes. So "
+            "once you've filled in the first few rows, every new row takes two additions: one for the step, and "
+            "one for the value. No multiplication, and no thought. It's a job for gears."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sub), FadeIn(hdr))
             self.play(LaggedStart(*[FadeIn(r) for r in first], lag_ratio=0.4), run_time=2.0)
@@ -145,14 +167,16 @@ class Engines(WatchScene):
         for m, b in zip(modern, (store, mill, cards, printer)):
             m.next_to(b, UP, buff=0.15)
         with self.voiceover(
-            "Babbage built a working piece of his Difference Engine. Then he designed something far more ambitious. "
-            "<bookmark mark='a'/> The Analytical Engine had a store, holding a thousand numbers of forty digits each, "
-            "<bookmark mark='b'/> and a mill that did arithmetic on numbers brought from the store. <bookmark mark='c'/> "
-            "It was controlled by punched cards, borrowed from Jacquard's loom, which wove patterns from chains of cards. "
-            "<bookmark mark='d'/> And crucially, the engine could skip or repeat cards depending on a result: it could "
-            "branch and loop. <bookmark mark='e'/> In today's words: memory, a processor, a program, and output. It was "
-            "never built; Babbage died in 1871 still revising the design. A Difference Engine was finally built from his "
-            "drawings by the Science Museum in London, in 1991. It works."
+            
+            "Babbage built a working piece of his Difference Engine. Then he designed something far more "
+            "ambitious: the Analytical Engine. <bookmark mark='a'/> It had a store, for a thousand numbers of "
+            "forty digits each. <bookmark mark='b'/> It had a mill, which did arithmetic on numbers brought from "
+            "the store. <bookmark mark='c'/> Punched cards told it what to do. He borrowed them from Jacquard's "
+            "loom, which wove patterns from chains of cards. <bookmark mark='d'/> And the engine could skip or "
+            "repeat cards, depending on a result. It could branch, and it could loop. <bookmark mark='e'/> Today "
+            "we'd say: memory, a processor, a program and output. It was never built, and Babbage died in 1871, "
+            "still changing the design. But in 1991 the Science Museum in London built one of his Difference "
+            "Engines from the drawings. It works."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -196,14 +220,15 @@ class Engines(WatchScene):
         q1 = label(r"``The Analytical Engine weaves algebraical patterns \\ just as the Jacquard-loom weaves flowers "
                    r"and leaves.''", font_size=24, color=GREY_A).to_corner(DL, buff=0.4)
         with self.voiceover(
-            "In 1843 Ada Lovelace translated an Italian article about the Analytical Engine, and added seven notes of "
-            "her own, three times as long as the article. <bookmark mark='a'/> The last, Note G, works out in full how "
-            "the engine would compute the Bernoulli numbers, the coefficients of this series, which appear all over "
-            "mathematics. <bookmark mark='b'/> They obey a recurrence: each one follows from all the ones before. So the "
-            "program is a loop, with variables in the store reused on every pass. <bookmark mark='c'/> Here they are, "
-            "computed exactly. Her table ends at the one she called B seven, which today is written B eight: minus one "
-            "thirtieth. It is the first published program for a general-purpose machine, written for a computer that "
-            "did not exist."
+            
+            "In 1843 Ada Lovelace translated an Italian article about the Analytical Engine. She added seven "
+            "notes of her own, three times as long as the article. <bookmark mark='a'/> The last one, Note G, "
+            "works out how the engine would compute the Bernoulli numbers. They are the coefficients of this "
+            "series, and they turn up all over mathematics. <bookmark mark='b'/> Each one follows from all the "
+            "ones before. So her program is a loop, and it uses the same places in the store again on every pass. "
+            "<bookmark mark='c'/> Here they are, computed exactly. Her table ends at minus one thirtieth, which "
+            "she called B seven and we call B eight. It was the first published program for a general-purpose "
+            "machine, and the machine didn't exist."
         ) as vo:
             self.play(FadeIn(hc, shift=RIGHT * 0.2))
             vo.wait_until("a")
@@ -219,14 +244,14 @@ class Engines(WatchScene):
                    r"whatever we \\ know how to order it to perform.''", font_size=26).move_to(DOWN * 0.9)
         src = note(r"Lovelace, Notes A and G (1843)", font_size=22).to_corner(DR, buff=0.4)
         with self.voiceover(
-            "Lovelace saw further than the arithmetic. <bookmark mark='a'/> The engine weaves algebraic patterns, she "
-            "wrote, the way the loom weaves flowers and leaves. Its operations need not be on numbers at all: "
-            "<bookmark mark='b'/> if the relations of musical sounds could be expressed in its notation, it might "
-            "compose elaborate pieces of music. Symbols, not just numbers. <bookmark mark='c'/> And she drew a line: the "
-            "engine originates nothing; it does whatever we know how to order it to do. Turing would answer her "
-            "objection by name, a century later. <bookmark mark='d'/> But notice what neither Babbage nor Lovelace "
-            "asked: what can such orders do at all? What is the set of everything a machine like this could ever "
-            "compute? That question came from somewhere else entirely: from the foundations of mathematics."
+            
+            "Lovelace saw further than arithmetic. <bookmark mark='a'/> The engine weaves algebraic patterns, she "
+            "wrote, the way the loom weaves flowers and leaves. <bookmark mark='b'/> And it needn't be numbers. "
+            "If the relations of musical sounds could be written in its notation, it might compose elaborate "
+            "pieces of music. <bookmark mark='c'/> She drew a line, too: the engine originates nothing. It does "
+            "whatever we know how to order it to do. A century later, Turing would answer her by name. <bookmark "
+            "mark='d'/> But neither Babbage nor Lovelace asked what such orders can do at all. What is everything "
+            "a machine like this could ever compute? That question came from the foundations of mathematics."
         ) as vo:
             self.play(FadeOut(defn), FadeOut(rec), FadeOut(rlab), FadeOut(vals), FadeOut(hl), FadeOut(hlt),
                       FadeIn(q1))

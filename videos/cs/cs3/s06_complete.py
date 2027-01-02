@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import CODE, COST, CTRL, DATA, HEAD, HIST, LIMIT, NO, PART, WIRE, YES, gate, load, wire
 
@@ -21,10 +22,27 @@ def dot(p):
 class Complete(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.from_nand()
         self.xor4()
         self.dnf()
         self.post()
+
+    def way_in(self):
+        with self.voiceover(
+            "A toy shop sells only one kind of brick, as many as you like. Can you build every model in the "
+            "catalogue? <bookmark mark='a'/> If the bricks are perfectly round balls, no. A million of them won't "
+            "even make a wall. <bookmark mark='b'/> But pick the right brick, and perhaps one kind is enough for "
+            "everything. <bookmark mark='c'/> A chip maker would love that. So which brick is it, and how would "
+            "you know?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("blocks_tower*3"), r"only one kind of brick"),
+                B.Panel(B.row(*[Circle(radius=0.55, stroke_width=0, fill_color='#FF7A7A', fill_opacity=1) for _ in range(4)], pix.cross(1.2), buff=0.4), r"balls won't make a wall"),
+                B.Panel(B.row(Rectangle(width=1.5, height=0.8, stroke_width=0, fill_color='#4CD98A', fill_opacity=1), B.arrow(), picture('house'), D.bridge(2.4), D.car(2.2), buff=0.5), r"the right brick makes anything"),
+                B.Panel(picture("chip > ?"), r"which one is it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"One gate is enough", r"Which gates can build every function?", part=PART, said="Chapter five. One gate is enough.")
@@ -194,15 +212,16 @@ class Complete(WatchScene):
         thm = theorem_card(r"Post (1941)", r"A set of gates is complete exactly when, for each of the five properties, "
                            r"at least one gate in the set lacks it.", width=5.4, font_size=21).to_corner(DR, buff=0.3)
         with self.voiceover(
-            "Which other sets of gates are complete? Emil Post answered that completely in 1941. <bookmark mark='a'/> "
-            "There are exactly five ways for a set of gates to be trapped. If every gate keeps zero, giving zero on all "
-            "zero inputs, then every circuit does too, and you can never build not. The same for keeping one. If every "
-            "gate is monotone, circuits are monotone: and and or alone can never invert. If every gate is self-dual, or "
-            "every gate is affine, an exclusive-or of its inputs plus a constant, circuits stay trapped there too. "
-            "<bookmark mark='b'/> Here are some gates against the five properties. A cross means the gate escapes that "
-            "trap. <bookmark mark='c'/> Post proved that escaping all five is also enough. A set is complete exactly "
-            "when each trap is escaped by some gate in it. Among single two-input gates, only NAND and NOR escape all "
-            "five."
+            
+            "So which bricks work? Emil Post answered that completely in 1941. <bookmark mark='a'/> There are "
+            "exactly five ways to be trapped. If every gate keeps zero, giving zero when all its inputs are zero, "
+            "then so does everything you build, and you can never make not. The same for keeping one. If every "
+            "gate is monotone, then turning an input on never turns the output off, and you can never invert. If "
+            "every gate is self-dual, or every gate is affine, an exclusive-or of its inputs plus a constant, you "
+            "stay trapped there too. <bookmark mark='b'/> Here are some gates against the five traps. A cross "
+            "means the gate escapes. <bookmark mark='c'/> Post proved that this is the whole story: a set of "
+            "gates builds everything exactly when each trap is escaped by one of them. Among single two-input "
+            "gates, only NAND and NOR escape all five."
         ) as vo:
             self.play(FadeIn(head), FadeIn(hdr), LaggedStart(*[FadeIn(r) for r in tab[1:]], lag_ratio=0.2), run_time=2.4)
             vo.wait_until("a")

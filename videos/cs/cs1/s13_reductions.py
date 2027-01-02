@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import ADV, CODE, CTRL, DATA, HEAD, HIST, LIMIT, NO, PART, YES
 
@@ -7,9 +10,25 @@ from videos.cs.cs1.common import ADV, CODE, CTRL, DATA, HEAD, HIST, LIMIT, NO, P
 class Reductions(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.blank()
         self.rice()
+
+    def way_in(self):
+        with self.voiceover(
+            "Suppose you know for certain that no key in the world opens every door. <bookmark mark='a'/> Then a "
+            "salesman offers you a key that opens every green door. <bookmark mark='b'/> But you own a pot of "
+            "green paint. <bookmark mark='c'/> With his key and your paint, you could open any door at all. So "
+            "his key can't exist either. You proved that without ever looking at it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.crossed(B.pic('key', 1.4)), B.arrow(), *[VGroup(Rectangle(width=1.3, height=2.5, stroke_width=0, fill_color=c, fill_opacity=1), Dot([0.42, 0, 0], radius=0.1, color='#FFD166')) for c in ('#FF7A7A', '#5AC8FA', '#4CD98A')], buff=0.5), r"no key opens every door"),
+                B.Panel(B.row(B.pic('key', 2.2), B.arrow(), VGroup(Rectangle(width=1.5, height=2.7, stroke_width=0, fill_color='#4CD98A', fill_opacity=1), Dot([0.5, 0, 0], radius=0.11, color='#FFD166')), buff=0.7), r"but one for every green door?"),
+                B.Panel(B.row(D.paint_can(2.4, '#4CD98A'), B.arrow(), VGroup(Rectangle(width=1.5, height=2.7, stroke_width=0, fill_color='#4CD98A', fill_opacity=1), Dot([0.5, 0, 0], radius=0.11, color='#FFD166')), buff=0.8), r"you own green paint"),
+                B.Panel(B.crossed(B.pic('key', 2.6)), r"so that key can't exist either"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Reductions", r"If one problem is impossible, which others are?", lit=(1936,), part=PART, said="Chapter twelve. Reductions.")
@@ -33,12 +52,13 @@ class Reductions(WatchScene):
         concl.to_edge(DOWN, buff=0.5)
         head = label(r"Borrowing an impossibility", font_size=40).to_edge(UP, buff=0.4)
         with self.voiceover(
-            "One impossible problem gives many. Suppose you want to show that some problem B has no decider. "
-            "<bookmark mark='a'/> Find a program that turns any halting question, a machine and an input, into a "
-            "question about B, with the same answer. <bookmark mark='b'/> Then if B had a decider, you could chain them: "
-            "transform, then decide. That would decide halting, which is impossible. <bookmark mark='c'/> So B has no "
-            "decider either. This is called a reduction: halting reduces to B. It is the most used tool in this whole "
-            "theory, and Part 26 runs on it."
+            
+            "One impossible problem gives many. Say you want to show that some problem B has no decider. "
+            "<bookmark mark='a'/> Find a program that turns any halting question into a question about B, with "
+            "the same answer. That's your green paint. <bookmark mark='b'/> If B had a decider, you could chain "
+            "the two: transform, then decide. That would decide halting, which is impossible. <bookmark "
+            "mark='c'/> So B has no decider either. This is called a reduction, and it's the most used tool in "
+            "the whole theory."
         ) as vo:
             self.play(FadeIn(head), FadeIn(inst))
             vo.wait_until("a")
@@ -120,4 +140,3 @@ class Reductions(WatchScene):
             self.play(Create(bar), FadeIn(right), FadeIn(foot))
         self.wait(0.3)
         self.clear_scene()
-

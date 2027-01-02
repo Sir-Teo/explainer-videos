@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import CODE, COST, CTRL, DATA, HEAD, HIST, NO, PART, YES, live_int, load
 
@@ -28,11 +30,28 @@ class Jug(VGroup):
 class Invariants(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.method()
         self.jugs()
         self.gcd()
         self.termination()
         self.hoare()
+
+    def way_in(self):
+        with self.voiceover(
+            "Take a chessboard, and cut off two opposite corners. Sixty-two squares are left. <bookmark "
+            "mark='a'/> A domino covers two squares. So can thirty-one dominoes cover the board? <bookmark "
+            "mark='b'/> You could push dominoes around for years. Or you could look at the colours. Every domino "
+            "covers one dark square and one light one. <bookmark mark='c'/> But the corners you cut off had the "
+            "same colour. Thirty-two against thirty. It can never work."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(*[Square(0.38, stroke_width=0, fill_color='#E9EDF3' if (r + c) % 2 == 0 else '#3A4D6B', fill_opacity=1).move_to([0.38 * c, -0.38 * r, 0]) for r in range(8) for c in range(8) if (r, c) not in ((0), (7, 7))]), r"two corners gone: 62 squares"),
+                B.Panel(B.row(B.pic('dominoes', 2.4), B.say_(r'$\times\ 31$', '#FFD166', 120), B.say_(r'?', WHITE, 150), buff=0.7), r"can 31 dominoes cover it?"),
+                B.Panel(VGroup(Square(0.9, stroke_width=0, fill_color='#E9EDF3', fill_opacity=1), Square(0.9, stroke_width=0, fill_color='#3A4D6B', fill_opacity=1)).arrange(RIGHT, buff=0).scale(1.5), r"always one dark, one light"),
+                B.Panel(B.row(B.say_(r'32', '#5AC8FA', 160), B.say_(r'$\neq$', WHITE, 110), B.say_(r'30', '#FF7A7A', 160), buff=0.8), r"so it can never work"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Invariants", r"How do you prove that a process can never do the wrong thing?", part=PART, said="Chapter five. Invariants.")
@@ -60,14 +79,14 @@ class Invariants(WatchScene):
                              color=YES)).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(DOWN, buff=0.3).to_edge(
             LEFT, buff=0.6)
         with self.voiceover(
-            "The hook's proof is an example of the most useful method in this whole series. <bookmark mark='a'/> Model "
-            "a process as a state machine: states, and the moves allowed between them. The puzzle's states are "
-            "arrangements, a program's are the values of its variables, a network protocol's are the messages in "
-            "flight. <bookmark mark='b'/> Some states are bad: a crash, two trains on one track, a lost bank transfer. "
-            "We want to prove they can never be reached. <bookmark mark='c'/> Find a property that holds at the start, "
-            "and that every move preserves. Then, by induction on the number of moves, it holds in every reachable "
-            "state. If the bad states break it, there is no path to them. You never have to explore the states; you "
-            "only have to check one move."
+            
+            "That proof, and the one about the sliding tiles, use the same method, and it's the most useful one "
+            "in this series. <bookmark mark='a'/> Describe a process as states, and the moves allowed between "
+            "them. A state could be an arrangement of tiles, or the values in a program. <bookmark mark='b'/> "
+            "Some states are bad: a crash, two trains on one track, a lost bank transfer. We want to prove they "
+            "can never be reached. <bookmark mark='c'/> So find a property that is true at the start, and that "
+            "every move keeps true. Then it is true in every state you can reach. If the bad states break it, no "
+            "path leads there. You never have to explore all the states. You only have to check one move."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

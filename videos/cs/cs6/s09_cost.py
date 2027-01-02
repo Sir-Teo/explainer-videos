@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs6.common import (BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, box, fmt, load, say)
 
@@ -13,10 +14,26 @@ from videos.cs.cs6.common import (BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD,
 class Cost(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.iron()
         self.path()
         self.arrays()
         self.mix()
+
+    def way_in(self):
+        with self.voiceover(
+            "Imagine a lift where every ride takes as long as the ride to the top floor. <bookmark mark='a'/> You "
+            "only want to go up one. The doors close, and you stand there for a full minute, because somebody, "
+            "some day, might want the fiftieth. <bookmark mark='b'/> Nobody would put up with it. <bookmark "
+            "mark='c'/> The machine we've just built works exactly like that. How much time is it throwing away?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.tower(1.3), B.say_(r'$\uparrow$', '#FFD166', 170), D.person(2.0), buff=0.8), r"a very odd lift"),
+                B.Panel(B.row(B.say_(r'$+1$ floor', '#5AC8FA', 110), B.arrow(), B.say_(r'60 s', '#FF7A7A', 140), buff=0.7), r"one floor, one full minute"),
+                B.Panel(B.row(D.person(2.3, '#FF7A7A'), B.pic('hourglass', 2.3), buff=0.9), r"nobody would put up with it"),
+                B.Panel(B.row(D.chip(2.4), B.pic('clock', 2.3), B.say_(r'?', '#FFD166', 140), buff=0.8), r"how much time is wasted?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"What a program costs", r"How long does a program take?", part=PART, said="Chapter eight. What a program costs.")
@@ -60,16 +77,16 @@ class Cost(WatchScene):
             label("assume two 1 ns accesses: \\ $T=2.63$ ns, \\ $f\\approx380$ MHz \\\\ illustrative budget; \\ not a certified hardware clock", font_size=24, color=NO),
         ).arrange(DOWN, buff=0.3).move_to(DOWN * 1.2)
         with self.voiceover(
-            "The slowest instruction is the load. <bookmark mark='a'/> In one cycle it must fetch itself from memory, "
-            "be decoded, read a register, add the offset in the ALU, read the data memory, and write the result back. "
-            "<bookmark mark='b'/> The series' library measures the logic part of that path in the netlist itself. The "
-            "deepest chain of gates is fifty-nine long; the unit-delay simulation observes at most fifty-six gate "
-            "delays across four thousand and ninety-six sampled inputs. That sample maximum is not a worst-case timing"
-            " proof. assume fifty-six ten-picosecond delays and seventy picoseconds of register"
-            " overhead: six hundred and thirty picoseconds before memory. <bookmark mark='c'/> But the two memory "
-            "accesses are in the cycle too, and our budget assumes one nanosecond for each. The total is two "
-            "point six three nanoseconds, or about three hundred and eighty megahertz. An add still fetches its instruction, and waits through the cycle budget for a load's "
-            "data access too. Part 7 fixes that by cutting the path into pieces."
+            
+            "The slowest instruction is the load. <bookmark mark='a'/> In one cycle it has to be fetched and "
+            "decoded, read a register, work out an address, read the data, and write it back. <bookmark "
+            "mark='b'/> How long does the logic take? The longest chain in our circuit is fifty-nine gates. In "
+            "four thousand and ninety-six test inputs, we never saw it need more than fifty-six gate delays, "
+            "though that doesn't prove it never could. Say each delay is ten picoseconds, and the registers need "
+            "seventy. That makes six hundred and thirty picoseconds. <bookmark mark='c'/> But it also visits "
+            "memory twice, and we allow a whole nanosecond for each visit. Together that's two point six three "
+            "nanoseconds, or about three hundred and eighty megahertz. And an add, which never touches the data "
+            "memory, has to sit and wait through it all. Part 7 fixes that by cutting the path into pieces."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bl),
                       LaggedStart(*[GrowFromEdge(b, LEFT) for b in bar], lag_ratio=0.4), run_time=2.0)

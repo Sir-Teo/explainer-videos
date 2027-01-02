@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bit_cells
 
@@ -9,8 +11,24 @@ from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PAR
 class Positional(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.places()
         self.convert()
+
+    def way_in(self):
+        with self.voiceover(
+            "How high can you count on your fingers? Ten, you might say. <bookmark mark='a'/> But that gives "
+            "every finger the same job, and only ever worth one. <bookmark mark='b'/> Let the first finger be "
+            "worth one, the next worth two, the next four, then eight, and keep doubling. <bookmark mark='c'/> "
+            "Now your ten fingers can count to one thousand and twenty-three. A chip does this with wires."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hand + hand"), r"ten fingers"),
+                B.Panel(B.row(B.say_(r'$1+1+1+1+1$', '#FF7A7A', 110)), r"every finger worth one"),
+                B.Panel(B.row(*[B.say_(str(2 ** k), c, 110) for k, c in enumerate(('#5AC8FA', '#4CD98A', '#FFD166', '#FF9F45', '#FF7A7A'))], buff=0.8), r"each worth twice the last"),
+                B.Panel(B.row(B.pic('hand', 2.0), B.pic('hand', 2.0), B.arrow(), B.say_(r'1{,}023', '#FFD166', 150), buff=0.6), r"the same ten fingers"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Bits as numbers", r"Why do computers count in twos?", lit=(1679,), part=PART, said="Chapter one. Bits as numbers.")
@@ -33,15 +51,16 @@ class Positional(WatchScene):
         rule = MathTex(r"n \text{ bits: } 2^n \text{ values, } 0 \dots 2^n - 1; \qquad N>0 \text{ needs } "
                        r"\lfloor \log_2 N \rfloor + 1 \text{ bits}", font_size=34, color=CODE).to_edge(DOWN, buff=0.6)
         with self.voiceover(
-            "Two thousand and twenty-six means two thousands, no hundreds, two tens and six ones. A digit's value "
-            "depends on its place, and each place is worth ten times the one to its right. <bookmark mark='a'/> "
-            "Nothing about this needs ten. In base two each place is worth twice the one to its right, and each digit "
-            "is a zero or a one: a bit. <bookmark mark='b'/> Two thousand and twenty-six is eleven bits: the places "
-            "worth one thousand and twenty-four, five hundred and twelve, and so on, wherever there is a one. "
-            "<bookmark mark='c'/> Add those up, and you get the number back. <bookmark mark='d'/> With n bits there "
-            "are two to the n patterns, so they can count from zero to two to the n minus one; and a positive integer N needs "
-            "about log base two of N bits. Gottfried Leibniz worked all of this out in 1679, and thought it so elegant "
-            "that he saw creation in it: everything from one and nothing."
+            
+            "Look at the number two thousand and twenty-six. It means two thousands, no hundreds, two tens and "
+            "six ones. Each place is worth ten times the one to its right. <bookmark mark='a'/> But there's "
+            "nothing special about ten. In base two, each place is worth twice the one to its right. Then every "
+            "digit is a zero or a one, and we call it a bit. <bookmark mark='b'/> Two thousand and twenty-six "
+            "takes eleven bits. There's a place worth one thousand and twenty-four, one worth five hundred and "
+            "twelve, and so on. <bookmark mark='c'/> Add up the places that hold a one, and you get the number "
+            "back. <bookmark mark='d'/> With n bits there are two to the n patterns, so you can count from zero "
+            "up to two to the n minus one. Gottfried Leibniz worked this out in 1679. He thought it so elegant "
+            "that he saw the creation in it: everything from one and nothing."
         ) as vo:
             self.play(FadeIn(head), FadeIn(dec))
             vo.wait_until("a")
@@ -99,4 +118,3 @@ class Positional(WatchScene):
             self.play(Write(result), FadeIn(why))
         self.wait(0.3)
         self.clear_scene()
-

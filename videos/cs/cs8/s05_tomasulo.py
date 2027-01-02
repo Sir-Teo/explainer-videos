@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, box, fmt,
                                   grid_table, load, mono)
@@ -17,10 +18,27 @@ REGS = ["a0", "a1", "a2", "a3", "a4", "a5"]
 class Tomasulo(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.machine()
         self.compare()
         self.catch()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your bike is at the repair shop. You could walk over every hour and ask whether it's ready. So could "
+            "everybody else. <bookmark mark='a'/> Or the shop could give each of you a ticket. <bookmark "
+            "mark='b'/> When a bike is done, they call the number once, out loud. Whoever holds that ticket steps "
+            "forward. <bookmark mark='c'/> Nobody asks, and nobody walks anywhere for nothing. In 1967 an "
+            "engineer at IBM did this with numbers."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2), B.arrow(), D.wrench(2.2), B.say_(r'?', '#FFD166', 130), buff=0.6), r"is it ready yet?"),
+                B.Panel(B.row(*[B.named(D.person(1.7, c), str(k), c, 64) for k, c in ((7, '#5AC8FA'), (8, '#FFD166'), (9, '#4CD98A'))], buff=1.3), r"everyone gets a number"),
+                B.Panel(B.row(B.pic('megaphone', 2.2), B.say_(r'8!', '#FFD166', 170), B.arrow(), D.person(2.3, '#FFD166'), buff=0.6), r"call it once: one steps forward"),
+                B.Panel(B.row(D.chip(2.3), B.say_(r'1967', '#FFD166', 130), buff=0.9), r"the same, with numbers"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Tomasulo's algorithm", r"What if every value had a name of its own?", lit=(1967,), extra=((1967, r"IBM 360/91: \ Tomasulo"),), part=PART, said="Chapter four. Tomasulo's algorithm.")
@@ -269,16 +287,15 @@ class Tomasulo(WatchScene):
                   font_size=26, color=GREY_A),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Out-of-order writeback creates an exception problem if architectural results become visible "
-            "immediately. <bookmark mark='a'/> In this teaching schedule, the younger add writes in cycle ten, "
-            "before the older divide broadcasts in cycle fifty-six. <bookmark mark='b'/> Suppose our illustrative "
-            "divide-zero policy reports a fault when the divide finishes. Pebble uses such a fault policy, unlike "
-            "RISC-V M's defined integer divide-zero result. <bookmark mark='c'/> The younger add has already "
-            "changed architectural state, so simply stopping cannot expose the state immediately before the divide. "
-            "This is an imprecise exception. The historical Model 91 had imprecise floating-point interruptions; "
-            "that is a separate ISA-specific behavior, not this integer example. Precise recovery has several "
-            "possible implementations. Next we will separate execution from architectural retirement using a "
-            "reorder buffer."
+            
+            "But there's a catch. <bookmark mark='a'/> Look at the last add. It writes its answer in cycle ten. "
+            "The divide, which comes before it in the program, isn't done until cycle fifty-six. <bookmark "
+            "mark='b'/> Now suppose that the divide fails, because it was asked to divide by zero. On Pebble, "
+            "that's an error. <bookmark mark='c'/> We'd like to stop exactly there. But we can't, because the add "
+            "has already changed a register. The machine is stuck in a state that the program could never have "
+            "been in. That's called an imprecise exception. IBM's Model 91 had trouble of this kind too, with its "
+            "floating-point errors. So let's keep doing the work early, and find another moment to make it "
+            "official."
         ) as vo:
             self.play(FadeIn(head), Create(line))
             self.play(LaggedStart(*[FadeIn(m, scale=1.4) for m in marks], lag_ratio=0.2))

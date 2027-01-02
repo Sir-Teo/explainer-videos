@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, ONE, PART, WIRE, YES, ZERO, gate, load,
                                   nand_latch, wave)
@@ -14,9 +17,26 @@ def val_col(v):
 class Feedback(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.latch_live()
         self.waves()
         self.ring()
+
+    def way_in(self):
+        with self.voiceover(
+            "Stand two playing cards on a table, and lean one against the other. <bookmark mark='a'/> Neither "
+            "card can stand up alone. Each one stays up only because the other does. <bookmark mark='b'/> Take "
+            "your hands away, and they're still standing. They're holding a position that nobody is holding for "
+            "them. <bookmark mark='c'/> Could two gates prop each other up like that, and hold on to a one or a "
+            "zero?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(Rectangle(width=1.5, height=2.4, stroke_color='#FFFFFF', fill_color='#FF7A7A', fill_opacity=1), Rectangle(width=1.5, height=2.4, stroke_color='#FFFFFF', fill_color='#5AC8FA', fill_opacity=1), buff=0.8), r"two playing cards"),
+                B.Panel(VGroup(Line([-1.0, -1.3, 0], [-0.04, 1.3, 0], stroke_width=16, color='#FF7A7A'), Line([1.0, -1.3, 0], [0.04, 1.3, 0], stroke_width=16, color='#5AC8FA'), Line([-3, -1.4, 0], [3, -1.4, 0], stroke_width=5, color='#8E9AAD')), r"each holds the other up"),
+                B.Panel(B.row(B.pic('hand', 1.9), VGroup(Line([-1.0, -1.3, 0], [-0.04, 1.3, 0], stroke_width=16, color='#FF7A7A'), Line([1.0, -1.3, 0], [0.04, 1.3, 0], stroke_width=16, color='#5AC8FA')), pix.tick(1.2), buff=1.2), r"hands off, and still standing"),
+                B.Panel(B.row(pix.box(r'gate', '#5AC8FA', 70, w=2.2, h=1.5), B.say_(r'$\rightleftarrows$', '#FFD166', 130), pix.box(r'gate', '#4CD98A', 70, w=2.2, h=1.5), buff=0.5), r"could two gates do it?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Feedback", r"How can gates hold a bit?", part=PART, said="Chapter one. Feedback.")
@@ -48,15 +68,16 @@ class Feedback(WatchScene):
                     lat.qn_out.animate.set_stroke(val_col(qn)), lat.w2.animate.set_stroke(val_col(qn))]
 
         with self.voiceover(
-            "Here is the latch again, with its inputs named S bar and R bar, for set and reset; the bars mean they "
-            "act when they are zero. <bookmark mark='a'/> A NAND gate outputs one whenever either of its inputs is "
-            "zero. So pull S bar to zero, and Q becomes one. Then the lower gate sees R bar equal to one and Q equal to "
-            "one, so its output, Q bar, becomes zero, and that zero feeds back to hold Q at one. "
-            "<bookmark mark='b'/> Now let S bar go back to one. Nothing changes: Q bar, still zero, keeps Q at one. The "
-            "latch remembers that it was set. <bookmark mark='c'/> Pull R bar to zero, and the same story runs the "
-            "other way: Q becomes zero, and stays zero when R bar is released. <bookmark mark='d'/> One input pattern "
-            "is forbidden: both at zero forces both outputs to one, which is not a stored value at all, and releasing "
-            "both at once leaves the latch with no idea which way to fall."
+            
+            "Here is the latch again. Its inputs are called S bar and R bar, for set and reset. The bar means the "
+            "input acts when it's zero. <bookmark mark='a'/> A NAND gate gives one whenever either of its inputs "
+            "is zero. So pull S bar down to zero, and Q becomes one. The lower gate now sees two ones, so its "
+            "output, Q bar, is zero. And that zero comes round and holds Q at one. <bookmark mark='b'/> Now let "
+            "go of S bar. Nothing changes. Q bar is still zero, and it keeps Q at one. The latch remembers being "
+            "set. <bookmark mark='c'/> Pull R bar to zero, and the same thing happens the other way round. Q goes "
+            "to zero, and stays there when you let go. <bookmark mark='d'/> One thing is forbidden: pulling both "
+            "to zero. Then both outputs are one, which doesn't mean anything. And if you let go of both at once, "
+            "the latch has no idea which way to fall."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lat), FadeIn(hdr))
             self.play(*paint(1, 1, 0, 1))
@@ -134,15 +155,14 @@ class Feedback(WatchScene):
                            r"\ to make random bits", font_size=24, color=HEAD)).arrange(DOWN, buff=0.25).to_edge(DOWN,
                                                                                                          buff=0.45)
         with self.voiceover(
-            "Two gates in a loop make a memory. Three inverters in a loop make something else. <bookmark "
-            "mark='a'/> Each inverter wants its output to be the opposite of its input, and with an odd number of "
-            "them, going all the way round contradicts itself: there is no consistent binary state. In this "
-            "unit-delay model, the ring oscillates. A physical ring needs sufficient gain and suitable delays; it "
-            "also has an unstable analog operating point. A change runs round and round it, and each signal flips "
-            "every three gate delays, repeating every six. <bookmark mark='b'/> This ring oscillator is how chip "
-            "makers measure the speed of a new manufacturing process, it is a cheap on-chip clock, and the jitter "
-            "of free-running rings is one of the sources of true random numbers inside processors. Loops, it "
-            "turns out, are where circuits get interesting."
+            
+            "Two gates in a loop make a memory. Put three inverters in a loop, and you get something else. "
+            "<bookmark mark='a'/> Each one wants its output to be the opposite of its input. Go round an odd "
+            "number of them, and you arrive back contradicting yourself. So in our model the loop never settles. "
+            "A change chases round and round it. Each signal flips every three gate delays, and repeats every "
+            "six. A real ring does this too, if its gates amplify enough. <bookmark mark='b'/> It's called a ring "
+            "oscillator. Chip makers use it to measure how fast a new factory process is. It makes a cheap clock. "
+            "And its tiny, unpredictable jitter is one of the places where processors get truly random numbers."
         ) as vo:
             self.play(FadeIn(head), FadeIn(gs), Create(ws), Create(back))
             vo.wait_until("a")

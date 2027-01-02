@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, KIND_COLOR, NO, PART, YES, load
 
@@ -35,10 +36,27 @@ def network(levels, x0=4.6, dx=0.6, y0=2.15, dy=0.6, color=HEAD):
 class Prefix(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.gpk()
         self.operator()
         self.networks()
         self.compare()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a rumour about, and you want to know if it will reach the last house in the street. "
+            "<bookmark mark='a'/> You could wait and see. <bookmark mark='b'/> Or you could ask every house at "
+            "once: what sort of people are you? Some start rumours. Some pass on whatever they hear. And some "
+            "never say a word. <bookmark mark='c'/> Now you can work out the answer before anyone has spoken. "
+            "That's how a fast adder deals with carries."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house > house > house > ?"), r"will it reach the last house?"),
+                B.Panel(picture("hourglass"), r"wait and see"),
+                B.Panel(B.row(B.named(B.pic('megaphone', 1.9), r'start it', '#4CD98A', 54), B.named(B.pic('speech', 1.9), r'pass it on', '#FFD166', 54), B.named(B.crossed(B.pic('speech', 1.9)), r'say nothing', '#FF7A7A', 54), buff=1.1), r"ask every house at once"),
+                B.Panel(picture("light_bulb"), r"the answer, before a word is said"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Carries in parallel", r"Can every carry be known at once?", lit=(1960, 1973), part=PART, said="Chapter four. Carries in parallel.")
@@ -51,14 +69,14 @@ class Prefix(WatchScene):
             g = VGroup(*[VGroup(Square(1.0, stroke_width=4, stroke_color=GREY_B), MathTex(t, font_size=64, color=DATA)).move_to([0, y, 0]) for t, y in ((a, 0.55), (b, -0.55))])
             return g.add(MathTex(out, font_size=110, color=color).move_to([0, -1.85, 0]))
         with self.voiceover(
-            "To break the chain, look at what one column does with a carry, before knowing what the carry is. "
-            "<bookmark mark='a'/> If both of its bits are one, it sends a carry out no matter what comes in: it "
-            "generates. If exactly one bit is one, a carry that comes in goes straight out: it propagates. If both are "
-            "zero, no carry leaves: it kills. <bookmark mark='b'/> These three cases depend only on the column's own "
-            "two bits, so every column knows its letter after one gate delay, all at once. "
-            "<bookmark mark='c'/> In symbols: g is a and b, p is a exclusive-or b, the carry out is g, or p and the "
-            "carry in, and the sum bit is p exclusive-or the carry in. The whole problem of fast addition is now "
-            "computing every carry from these letters quickly."
+            
+            "To break the chain, look at what one column does with a carry, before the carry arrives. <bookmark "
+            "mark='a'/> If both its bits are one, it sends a carry out whatever happens. It starts the rumour: we "
+            "say it generates. If just one bit is one, it passes on whatever comes in: it propagates. If both are "
+            "zero, it says nothing: it kills. <bookmark mark='b'/> That depends only on the column's own two "
+            "bits. So every column knows its letter after one gate delay, all at the same time. <bookmark "
+            "mark='c'/> In symbols, g is a and b, and p is a exclusive-or b. A carry goes out if g, or if p and a "
+            "carry came in. All that's left is to work out every carry from these letters, quickly."
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(*[column(a, b, "?", HEAD) for a, b in (("1", "1"), ("0", "1"), ("0", "0"))], buff=1.3), r"what will this column do with a carry?", HEAD),
@@ -100,15 +118,15 @@ class Prefix(WatchScene):
         so = label(r"associative: \ group the positions any way you like", font_size=28, color=HEAD).to_edge(DOWN,
                                                                                                      buff=0.45)
         with self.voiceover(
-            "Here is the algebra. <bookmark mark='a'/> Think of a column, or any block of columns, as a function from "
-            "the carry that comes in to the carry that goes out. There are only three such functions: kill sends "
-            "everything to zero, propagate is the identity, and generate sends everything to one. Every block is one of "
-            "them, and is described by its pair, g and p. <bookmark mark='b'/> Putting a high block after a low one is "
-            "composing their functions, and the pair of the combination is g plus p g prime, and p p prime. "
-            "<bookmark mark='c'/> Composition of functions is always associative, so this operator is too: combine "
-            "three blocks either way and you get the same pair. <bookmark mark='d'/> That one fact is the key. It "
-            "means the carries are prefix combinations, like running totals, and running totals of an associative "
-            "operation can be computed by a tree instead of a chain, in logarithmic depth."
+            
+            "Here is why that can be quick. <bookmark mark='a'/> Take a column, or a whole block of columns. A "
+            "carry comes in on one side, and a carry may go out on the other. There are only three things a block "
+            "can do with it: stop it, pass it on, or start one. So two bits, g and p, describe any block, however "
+            "long. <bookmark mark='b'/> Put two blocks next to each other, and you get one bigger block. This "
+            "formula gives its g and its p. <bookmark mark='c'/> And if you join three blocks, it doesn't matter "
+            "which two you join first. That property is called being associative. <bookmark mark='d'/> It's the "
+            "key to everything. It means we needn't go along the street house by house. We can join neighbours in "
+            "pairs, then pairs of pairs, like a tree, and the number of steps grows only like the logarithm."
         ) as vo:
             self.play(FadeIn(head), FadeIn(fns))
             vo.wait_until("a")
@@ -180,7 +198,7 @@ class Prefix(WatchScene):
             "The oldest is Jack Sklansky's, from 1960, and it is divide and conquer. <bookmark mark='a'/> Solve the low "
             "half and the high half separately, then let the top result of the low half fan out to every position in "
             "the high half, and do the same inside each half. Four levels, as fast as Kogge-Stone, with thirty-two "
-            "combines. <bookmark mark='b'/> But one value must drive eight gates at once, and Part 3 showed that "
+            "combines. <bookmark mark='b'/> But one value must feed eight gates as well as its own output, and "
             "fan-out costs time. Every real adder is a compromise between these three."
         ) as vo:
             self.play_net(vo, parts)

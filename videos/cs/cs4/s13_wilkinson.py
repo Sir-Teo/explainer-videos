@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, load, sci
 
@@ -13,9 +14,26 @@ from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO
 class Wilkinson(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.two_questions()
         self.polynomial()
         self.why()
+
+    def way_in(self):
+        with self.voiceover(
+            "Point a laser at the wall across the room. Your hand trembles, and the dot moves by a few "
+            "millimetres. <bookmark mark='a'/> Now point it at the Moon. The same hand, and the same little "
+            "tremble. <bookmark mark='b'/> But now the dot jumps by hundreds of kilometres. <bookmark mark='c'/> "
+            "Nobody would blame the hand, and a better laser won't help. Some questions magnify every wobble. How "
+            "can you tell which ones?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('hand', 2.2), Line(LEFT * 1.6, RIGHT * 1.6, stroke_width=7, color='#FF7A7A'), Rectangle(width=0.5, height=2.6, stroke_width=0, fill_color='#8E9AAD', fill_opacity=1), buff=0.15), r"a few millimetres"),
+                B.Panel(B.row(B.pic('hand', 2.2), Line(LEFT * 2.6, RIGHT * 2.6, stroke_width=5, color='#FF7A7A'), D.moon(0.9), buff=0.2), r"the same hand, the same tremble"),
+                B.Panel(B.row(D.moon(1.2), B.say_(r'hundreds of km', '#FF7A7A', 100), buff=0.8), r"the dot jumps"),
+                B.Panel(picture("? > magnifier"), r"some questions magnify errors"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Conditioning and stability", r"Is it the problem or the algorithm?", lit=(1959, 1963), part=PART, said="Chapter twelve. Conditioning and stability.")
@@ -142,4 +160,3 @@ class Wilkinson(WatchScene):
             self.play(FadeIn(big))
         self.wait(0.3)
         self.clear_scene()
-

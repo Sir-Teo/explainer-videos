@@ -23,6 +23,217 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "And one task will travel with us through every layer. We call it the Job: count the words in thirty novels, and list the twenty most common.":
+        "还有一个任务会陪我们走过每一层。我们就叫它“任务”：数一数三十部小说里的词，列出最常见的二十个。<bookmark mark='a'/>每当某一部分让它更快或更便宜，这本账就多一行。先是 Pebble，一个门一个门地来。然后是流水线、缓存、更多核心、编译器、更好的算法，最后是一个集群和一张云账单。<bookmark mark='b'/>这本账会用数据回答一个问题：更好的硬件，和更好的想法，哪个更要紧？",
+    # ------------------------------------------------------------------ the opening
+    "Zoom in on the first twelve hundred steps, and you can see the machine at work. A head sweeps back and forth across a growing block of ones, in a pattern that almost repeats, and never quite does. It goes on like that for forty-seven million steps, and then it stops. That's what made the proof so hard.":
+        "放大最初的一千二百步，你就能看见机器在干活。读写头在一块越来越大的一上来回扫动，图案几乎重复，却从不完全重复。它就这样走了四千七百万步，然后停了。证明之所以这么难，原因就在这里。",
+    # ------------------------------------------------------------------ the opening
+    "That left the third wish, the decision problem, and there was a reason it was hard.":
+        "剩下第三个愿望，判定问题，而它之所以难是有原因的。<bookmark mark='a'/>要证明一个程序存在，你把它写出来，检查它管用就行。<bookmark mark='b'/>要证明没有这样的程序，你得先说清楚什么才算程序，再把它们全部排除。没有人说清过。<bookmark mark='c'/>1936年，前后不过几周，有两个人说清了。在普林斯顿，阿隆佐·丘奇用的是函数的演算。在剑桥，艾伦·图灵用的是一台机器。两人都回答希尔伯特：不行。我们从图灵的开始，因为它造得出来。",
+    # ------------------------------------------------------------------ the opening
+    "You'll meet all of this again. The universal machine becomes the computer we build in Part 6. Things that never change, and things that can only shrink, become the proofs of Part 2. The table of states becomes the finite automaton, and the lambda calculus the theory of types. The diagonal trick and the green paint run through Parts 25 to 27. And the question of speed becomes the theory of complexity.":
+        "这一切你都会再遇到。通用机器会变成我们在第6部分造的计算机。不变的量和只能变小的量，会变成第2部分的证明。状态表会变成有限自动机，λ演算会变成类型理论。对角线的窍门和那罐绿漆，贯穿第25到27部分。而关于速度的问题，会变成复杂性理论。",
+    # ------------------------------------------------------------------ the opening
+    "You tap a photo, and it opens.":
+        "你点一下照片，它就打开了。<bookmark mark='a'/>这一点的下面是一个应用，应用下面是一门语言。语言下面是芯片，芯片由开关组成。<bookmark mark='b'/>在这栋楼某一层工作的人，大多没见过别的楼层。<bookmark mark='c'/>我们要从最底下开始走完整座楼梯，一边走，一边把每一层造出来。",
+    # ------------------------------------------------------------------ the opening
+    "There's a mouse in your house, and you want to be sure it can never get out.":
+        "你家里有只老鼠，你想确定它永远跑不出去。<bookmark mark='a'/>你可以盯着它一辈子。<bookmark mark='b'/>也可以绕屋子走一圈，检查每个房间的每个洞都只通向另一个房间。<bookmark mark='c'/>不必永远等下去，也能证明一件事永远不会停，就是靠这个办法。而对某些机器，至今没有人找到那几面墙。",
+    # ------------------------------------------------------------------ the opening
+    "Here's a competition. Write a program on the back of a postcard. The one that runs longest wins.":
+        "来一场比赛。在明信片背面写一个程序，运行得最久的获胜。<bookmark mark='a'/>有个条件：它最后必须停下来。永远运行的程序取消资格。<bookmark mark='b'/>一张明信片上能写下的东西只有那么多种，所以一定有一个冠军。<bookmark mark='c'/>可是想想裁判吧，他盯着一个已经跑了一年的程序。这是冠军，还是作弊？",
+    # ------------------------------------------------------------------ the opening
+    "Suppose you know for certain that no key in the world opens every door.":
+        "假设你确切知道，世上没有一把钥匙能打开所有的门。<bookmark mark='a'/>这时推销员向你推荐一把能打开所有绿门的钥匙。听起来要谦虚些。<bookmark mark='b'/>可你有一罐绿漆。<bookmark mark='c'/>有了他的钥匙和你的油漆，你就能打开任何一扇门。所以他的钥匙也不可能存在。你连看都没看，就证明了这一点。",
+    # ------------------------------------------------------------------ the opening
+    "The little wheel on your screen is turning. Has the program frozen, or will it be done in a minute?":
+        "屏幕上的小圆圈一直在转。程序是卡死了，还是再过一分钟就好？<bookmark mark='a'/>你等着。再等等。<bookmark mark='b'/>最后你把它关了，而你永远不会知道，它是不是只差一秒就完成了。<bookmark mark='c'/>总该有哪个聪明人能写一个程序，看一眼你的程序，直接告诉你答案吧。",
+    # ------------------------------------------------------------------ the opening
+    "A full theatre. Are there more people, or more seats?":
+        "剧院坐满了。是人多，还是座位多？<bookmark mark='a'/>你不用数。如果人人都坐着，又没有空座位，那数目就一样。<bookmark mark='b'/>哪怕数不过来，哪怕剧院没有尽头，配对这个办法照样管用。<bookmark mark='c'/>那我们来问问：让每个可能的程序都坐到一个待解的问题旁边，最后会有谁没有座位？",
+    # ------------------------------------------------------------------ the opening
+    "Hot and cold are feelings. A thermometer gives you a number.":
+        "冷和热是感觉。温度计给你一个数字。<bookmark mark='a'/>你能证明这个数字量的就是那种感觉吗？不能，因为感觉不是数学。<bookmark mark='b'/>你能做的是检查。每次天热，数字就高，几百年下来，你就不再担心了。<bookmark mark='c'/>图灵的机器，就是“可计算”这个词的温度计。我们该不该信它？",
+    # ------------------------------------------------------------------ the opening
+    "Three sailors who have never met each draw a map of an island.":
+        "三个从没见过面的水手，各自画了一张海岛的地图。<bookmark mark='a'/>一个从北边来，一个从南边来，还有一个是夜里漂过来的。<bookmark mark='b'/>把三张地图并排一放，海岸线一模一样。这下你相当确信，这座岛是真的。<bookmark mark='c'/>计算也发生过类似的事。一个探险者从函数出发，一个从石子出发，还有一个从一排彩色方格出发。",
+    # ------------------------------------------------------------------ the opening
+    "A music box plays one tune, the one its pins were cut for.":
+        "音乐盒只会奏一支曲子，就是它的针脚刻好的那一支。想听别的，就得再买一个盒子。<bookmark mark='a'/>唱机不一样。换一张唱片，同一台机器就放出新的东西。<bookmark mark='b'/>曲子变成了可以携带、复制、寄给朋友的东西。<bookmark mark='c'/>1936年，每一台计算机器都是音乐盒。图灵想出了怎样造唱机。",
+    # ------------------------------------------------------------------ the opening
+    "You cook dinner on a single hot plate, one pan after another, and it takes all evening.":
+        "你用一个小电炉做晚饭，一锅接一锅，要忙一整晚。<bookmark mark='a'/>后来你搬进一间有四个灶眼的厨房。半小时饭就上桌了。<bookmark mark='b'/>可那还是同一顿饭。<bookmark mark='c'/>那么对我们的机器也可以这样问。给它更多装备，它只是变快，还是能做出以前根本做不出的东西？",
+    # ------------------------------------------------------------------ the opening
+    "The word racecar reads the same backwards. You saw that at a glance.":
+        "racecar 这个词倒过来读也一样。你一眼就看出来了。<bookmark mark='a'/>现在透过钥匙孔看它，一次只看一个字母。<bookmark mark='b'/>你得走到一头，把那个字母记在心里，再一路走到另一头去比较。<bookmark mark='c'/>我们的机器永远只能透过钥匙孔看。那该怎么告诉它做什么呢？",
+    # ------------------------------------------------------------------ the opening
+    "If you had met a computer in 1936, it would have been a person. Computing was a job.":
+        "如果你在1936年遇到一个 computer，那会是一个人。计算是一份工作。<bookmark mark='a'/>你坐在桌前，有铅笔、方格纸和一张说明，整天做算术。<bookmark mark='b'/>现在，把这份工作用不着的东西都拿走。桌子可以不要，椅子也可以，聪明也可以。<bookmark mark='c'/>最少能剩下什么，而它仍然会计算？",
+    # ------------------------------------------------------------------ the opening
+    "Two people are arguing, and each is sure the other is wrong.":
+        "两个人在争论，都认定对方错了。<bookmark mark='a'/>十七世纪，戈特弗里德·莱布尼茨梦想过一种更好的办法：把双方的话都用精确的符号写下来。<bookmark mark='b'/>这样谁也不用嚷嚷。他们可以拿起笔说：我们来算一算吧。<bookmark mark='c'/>两百多年后，当时最有名的数学家之一想为整个数学做到这件事。",
+    # ------------------------------------------------------------------ the opening
+    "In 1821 a ship found its way with a book of numbers.":
+        "1821年，一艘船靠一本写满数字的书来认路。<bookmark mark='a'/>每个数字都是人手算出来的，再由别人抄写、排版。一处笔误，就可能让你撞上礁石。<bookmark mark='b'/>那一年，查尔斯·巴贝奇和朋友约翰·赫歇尔在核对一些数表，错误一个接一个。<bookmark mark='c'/>巴贝奇说，真希望这些数是蒸汽机算出来的。",
+    # ------------------------------------------------------------------ the opening
+    "You're tiling a floor, ten metres seventy-one by four metres sixty-two.":
+        "你要给一块地面铺砖，长十米七一，宽四米六二。<bookmark mark='a'/>砖必须是正方形，大小一样，而且一块都不想切。<bookmark mark='b'/>一厘米的小砖当然行，可你要用将近五十万块。<bookmark mark='c'/>那么，能铺得下的最大的砖有多大？有一条规则能找到它，而且从来不用猜。",
+    # ------------------------------------------------------------------ the opening
+    "Next time: proof and counting. We used proofs here without ever saying what a proof is. Part 2 starts with a puzzle that sold millions of copies in 1880. Slide the tiles, and swap the fourteen and the fifteen. Can it be done? An invariant answers, in one line.":
+        "下一次：证明与计数。这一部分用了证明，却从没说过证明是什么。第2部分从1880年卖出几百万份的一个谜题开始。滑动方块，把十四和十五对调。做得到吗？一个不变量，一行就答了。",
+    # ------------------------------------------------------------------ the opening
+    "There are seven problems, with full solutions in the notes. Pause on any of them. The sixth asks you to run our universal machine and change it. The last one, with the star, is research: nobody has finished it.":
+        "一共七道题，笔记里有完整解答。随时暂停。第六题请你运行我们的通用机器，再动手改它。最后一题带星号，是研究题：还没有人做完过。",
+    # ------------------------------------------------------------------ the opening
+    "And this answers Hilbert.":
+        "这也回答了希尔伯特。<bookmark mark='a'/>图灵说明了怎样为任何一台机器写出一个逻辑公式，它可证明，当且仅当这台机器停机。<bookmark mark='b'/>所以能判定逻辑的程序，也能判定停机。没有东西能判定停机，所以也没有东西能判定逻辑。<bookmark mark='c'/>判定问题无解。几周之前，丘奇用λ演算得到了同样的答案。莱布尼茨和希尔伯特的梦想到此结束，计算理论从这里开始。",
+    # ------------------------------------------------------------------ the opening
+    "There's a better way to see a whole run at once. Draw each snapshot as a row of coloured squares, and stack the rows, so that time runs down the page.":
+        "有个更好的办法，能一眼看完整个运行过程。把每张快照画成一行彩色方格，一行行叠起来，让时间沿着页面往下走。<bookmark mark='a'/>读写头所在的方格描了边。现在你能从图上读出程序：一路向右走，加号变成一，最后一个一被擦掉。<bookmark mark='b'/>这叫时空图，靠它我们能看几百万步的运行。",
+    # ------------------------------------------------------------------ the opening
+    "That kind of argument has a name. Something the procedure never changes is called an invariant. Show that it holds at the start, and that every step keeps it, and then it still holds when the procedure stops. We'll use invariants to prove things all through this series.":
+        "这种论证有个名字。过程从不改变的东西，叫做不变量。证明它一开始成立，每一步都保住它，那么过程停下时它仍然成立。整个系列里，我们都会用不变量来做证明。",
+    # ------------------------------------------------------------------ the opening
+    "Babbage's idea was that many tables need only addition. His favourite example was the polynomial x squared plus x plus forty-one.":
+        "巴贝奇的想法是，许多数表只需要加法。他最喜欢的例子是多项式 x 平方加 x 加四十一。<bookmark mark='a'/>算出来：四十一，四十三，四十七。在每个值旁边写上到下一个值的差：二，四。再写上差的差：二。<bookmark mark='b'/>对任何二次式，最后这一列永远不变。所以填好头几行之后，每一行新的只要两次加法：一次加出差，一次加出值。不用乘法，也不用动脑子。这是齿轮的活。",
+    # ------------------------------------------------------------------ the opening
+    "So, what did we find? Euclid's rule, followed without understanding, and a limit on how long it can take. Turing's machine, which checks a palindrome in n squared steps with one tape, and three n with two. A universal machine, which runs any other from its description. Functions alone, bowls of pebbles and a row of cells, all computing the same things. And beyond them all, the halting problem, and a five-state machine whose forty-seven million steps took the world until 2024 to understand.":
+        "那么，我们发现了什么？欧几里得的规则，不理解也能照做，而且它要花多久是有上限的。图灵的机器，用一条带子检查回文要 n 平方步，用两条只要三 n 步。一台通用机器，凭描述就能运行任何别的机器。函数、一碗碗石子和一排方格，算的都是同样的东西。而在这一切之外，是停机问题，还有一台五状态的机器，它的四千七百万步，全世界直到2024年才弄明白。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Church and Turing had each given a precise definition of computing.":
+        "丘奇和图灵各自给出了计算的精确定义。<bookmark mark='a'/>一边是日常的想法：一个职员照着规则能做到的事。另一边是数学对象：图灵机能做到的事。<bookmark mark='b'/>丘奇–图灵论题说，两者是一回事。任何机械程序能计算的，图灵机都能计算。<bookmark mark='c'/>它无法证明，因为等号的一边不是数学。它主张的是：这个定义下对了。",
+    # ------------------------------------------------------------------ the opening
+    "One impossible problem gives many. Say you want to show that some problem B has no decider.":
+        "一个不可能的问题会带出许多个。假设你想证明某个问题 B 没有判定器。<bookmark mark='a'/>找一个程序，把任何停机问题变成一个关于 B 的问题，而且答案相同。那就是你的绿漆。<bookmark mark='b'/>如果 B 有判定器，你就能把两者接起来：先转换，再判定。这就判定了停机，而那是不可能的。<bookmark mark='c'/>所以 B 也没有判定器。这叫做归约，是整个理论里用得最多的工具。",
+    # ------------------------------------------------------------------ the opening
+    "So, what did we find? Euclid's rule, followed without understanding, and a limit on how long it can take. Turing's machine, which checks a palindrome in n squared steps with one tape, and three n with two. A universal machine, which runs any other from its description. Functions, bowls of pebbles and a row of cells, all computing the same things. And beyond them all, the halting problem, and a five-state machine whose forty-seven million steps took the world until 2024 to understand.":
+        "那么，我们发现了什么？欧几里得的规则，不理解也能照做，而且它要花多久是有上限的。图灵的机器，用一条带子检查回文要 n 平方步，用两条只要三 n 步。一台通用机器，凭描述就能运行任何别的机器。函数、一碗碗石子和一排方格，算的都是同样的东西。而在这一切之外，是停机问题，还有一台五状态的机器，它的四千七百万步，全世界直到2024年才弄明白。",
+    # ------------------------------------------------------------------ the opening
+    "Six states can't be settled the same way, because of machines like this one.":
+        "六个状态没法用同样的办法解决，因为有这样的机器。<bookmark mark='a'/>它叫 Antihydra。它有六个状态，还有一个空缺的格子，走到那里就会停机。一位网名 mxdys 的人在2024年6月发现了它。<bookmark mark='b'/>我们让它跑了一亿步。它没有停，带子长到了一万四千格。<bookmark mark='c'/>Racheline 弄清了它在干什么。它记着一个数 h，从八开始，还有一个计数器，从零开始。每一轮，如果 h 是偶数，计数器加二。如果 h 是奇数，就减一。然后 h 增加自己的一半，向下取整。计数器到负一的那一刻，机器恰好停机。一轮比一轮长，所以我们的一亿步只相当于大约二十轮。",
+    # ------------------------------------------------------------------ the opening
+    "Lovelace saw further than arithmetic.":
+        "洛夫莱斯看到了算术以外的东西。<bookmark mark='a'/>她写道，这台机器编织代数的图案，就像织机编织花朵和叶子。<bookmark mark='b'/>而且不一定非得是数字。如果乐音之间的关系能用它的记号写出来，它也许能谱出精巧的乐曲。<bookmark mark='c'/>她也划了一条线：这台机器不会原创任何东西。我们知道怎样命令它，它就做什么。一个世纪后，图灵会点名回应她。<bookmark mark='d'/>但巴贝奇和洛夫莱斯都没有问过，这样的命令究竟能做到什么。这样一台机器所能计算的一切，是什么？这个问题来自数学的基础。",
+    # ------------------------------------------------------------------ the opening
+    "Turing then argued that you can simplify further and lose nothing that matters. The page can be one long row of squares: a tape, with no end in either direction. The person's attention becomes a head, sitting on one square. Their state of mind becomes one of a few numbered states. What's left is a machine.":
+        "图灵接着论证，还可以进一步简化，而不会丢掉任何要紧的东西。纸可以变成长长一排方格：一条带子，两头都没有尽头。人的注意力变成一个读写头，停在一个方格上。人的心态变成几个编了号的状态之一。剩下的，就是一台机器。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "A music box plays one tune, the one its pins were cut for. If you want another tune, you need another box.":
+        "音乐盒只会奏一支曲子，就是它的针脚刻好的那一支。想听别的，就得再买一个盒子。<bookmark mark='a'/>唱机不一样。换一张唱片，同一台机器就放出新的东西。<bookmark mark='b'/>曲子变成了可以携带、复制、寄给朋友的东西。<bookmark mark='c'/>1936年，每一台计算机器都是音乐盒。图灵想出了怎样造唱机。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Two people are having an argument, and each is sure the other is wrong.":
+        "两个人在争论，都认定对方错了。<bookmark mark='a'/>十七世纪，戈特弗里德·莱布尼茨梦想过一种更好的办法：把双方的话都用精确的符号写下来。<bookmark mark='b'/>这样谁也不用嚷嚷。他们可以拿起笔说：我们来算一算吧。<bookmark mark='c'/>两百多年后，当时最有名的数学家之一想为整个数学做到这件事。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "You'll meet all of this again. The universal machine becomes the computer we build in Part 6. Things that never change, and things that can only shrink, become the proofs of Part 2. The machine's table of states becomes the finite automaton, which reads text. The lambda calculus grows into the theory of types. The diagonal trick and the green paint run through Parts 25 to 27. And the question of speed becomes the theory of complexity, which quantum computers now put to the test.":
+        "这一切你都会再遇到。通用机器会变成我们在第6部分造的计算机。不变的量和只能变小的量，会变成第2部分的证明。机器的状态表会变成有限自动机，用来读文本。λ演算会长成类型理论。对角线的窍门和那罐绿漆，贯穿第25到27部分。而关于速度的问题会变成复杂性理论，如今量子计算机正在检验它。",
+    # ------------------------------------------------------------------ the opening
+    "Somewhere above six states, it stops being hard to know and becomes impossible.":
+        "在六个状态以上的某处，知道答案不再是难，而是不可能。<bookmark mark='a'/>造一台图灵机，搜索集合论公理的每一个证明，发现矛盾就停机。如果公理是一致的，它就永远不停。但根据哥德尔定理，公理自己证明不了这一点。所以它们无法确定这么大的机器的忙碌海狸值。<bookmark mark='b'/>2016年，亚当·耶迪迪亚和斯科特·阿伦森造出了这样一台有七千九百一十个状态的机器。后来别人把它缩小了：2024年到六百三十六，2025年到四百三十二，不过最新的几台还没有经过形式化验证。<bookmark mark='c'/>所以忙碌海狸在五以内是已知的，到六是未知的，到432就是不可知的了。没有人说得清，界线究竟在哪里。",
+    # ------------------------------------------------------------------ the opening
+    "How likely is that? Pretend that odd and even are fair coin tosses. Let q be the chance that the counter ever falls by one below where it stands.":
+        "这有多大可能？假装奇和偶是公平的抛硬币。设 q 是计数器有朝一日比现在低一的概率。<bookmark mark='a'/>一半的情况，第一次抛就降下去了。否则它升二，接着必须降三次，每次的概率都是 q。所以 q 等于二分之一，加上二分之一 q 的立方。<bookmark mark='b'/>解出来，q 大约是零点六一八，也就是黄金比例的倒数。<bookmark mark='c'/>计数器在 c 的时候，要降 c 加一次。在我们的一百万轮之后，这个概率是十的负十万四千次方。<bookmark mark='d'/>所以 Antihydra 几乎肯定永远不停。但这并不是抛硬币。每一次都由算术决定，而没有人能证明它们的表现像硬币。它是考拉兹猜想的亲戚，那个猜想也还没解决。在有人证明之前，BB(6) 就是未知的。",
+    # ------------------------------------------------------------------ the opening
+    "The five-state record is forty-seven million, one hundred and seventy-six thousand, eight hundred and seventy steps. To be sure of it, you must show that the machines still running never stop. How?":
+        "五状态的纪录是四千七百一十七万六千八百七十步。要确定这一点，就得证明那些还在运行的机器永远不会停。怎么证明？<bookmark mark='a'/>造一个陷阱。找一组格局：它包含起点，任何一步都走不出去，里面又没有停机格局。这样机器就永远被困住了。<bookmark mark='b'/>bbchallenge 协作组写了一些叫“判定器”的程序，专门寻找这样的陷阱。有的机器会重复自己。有的也重复，但沿着带子挪了位置。有的带子永远只由几种小块拼成。<bookmark mark='c'/>大约一亿台五状态机器里，除了十三台，都被判定器拿下了。那十三台每一台都需要单独论证。每一步证明都由一个叫证明助手的程序检查过。",
+    # ------------------------------------------------------------------ the opening
+    "Now connect the two. <bookmark mark='a'/> Take a yes-or-no problem, like: is this a palindrome? Go down our list of strings, and write a one for yes and a zero for no. Empty string, yes. Zero, yes. One, yes. Zero zero, yes. Zero one, no. So a problem is an endless sequence of zeros and ones, and every such sequence is some problem. <bookmark mark='b'/> Sequences can't be listed, and programs can. So there are strictly more problems than programs. <bookmark mark='c'/> In a precise sense, almost all problems can't be solved by any program. But this argument doesn't name a single one. Turing named one, and it's a problem you would very much like to solve.":
+        "现在把两者连起来。<bookmark mark='a'/>拿一个是非问题，比如：这是回文吗？沿着我们的字符串清单往下走，是就写一，不是就写零。空串，是。零，是。一，是。零零，是。零一，不是。所以一个问题就是一串无穷的零和一，而每一串这样的序列也都是某个问题。<bookmark mark='b'/>序列列不完，程序列得完。所以问题严格地多于程序。<bookmark mark='c'/>在精确的意义上，几乎所有问题都没有任何程序能解决。但这个论证没有指出其中任何一个。图灵指出了一个，而且是你非常想解决的那种。",
+    # ------------------------------------------------------------------ the opening
+    "Here is a small machine as a table: four rules. Keep an eye on it, we'll meet it again.":
+        "这是一台小机器，写成一张表：四条规则。留意它，我们还会遇到。<bookmark mark='a'/>因为表是有限的，我们可以把它写成一行文字。用竖划给状态编号：A 是一划，B 是两划，停机就是什么都不写。每条规则写成：状态、读到的符号、写下的符号、方向、下一个状态。中间用竖线隔开，末尾加一个井号。<bookmark mark='b'/>看第一条规则：在 A 读到零，写一，右移，转到 B。它变成：一，竖线，零，竖线，一，竖线，R，竖线，一一，井号。<bookmark mark='c'/>四条都这样做。这行文字现在就是整台机器。我们叫它 M 的描述，写的时候加尖括号。",
+    # ------------------------------------------------------------------ the opening
+    "Here it is, written precisely. A Turing machine has a finite set of states. One is the start, and one or more mean stop. It has a finite alphabet of symbols for the tape, and one of them is the blank. All its behaviour is in one table, called the transition function.":
+        "精确地写下来就是这样。图灵机有一组有限的状态。其中一个是起始状态，还有一个或几个表示停机。它有一个有限的带上符号表，其中一个是空白。它的全部行为都在一张表里，叫做转移函数。<bookmark mark='a'/>你查当前的状态和看到的符号。表给你三样东西：写什么，往哪边移，下一个状态是什么。<bookmark mark='b'/>整台机器的一张快照叫做格局：状态、带子，还有读写头的位置。运行机器，就是一遍又一遍地查表，直到到达停机状态，如果它有到达的那一天。",
+    # ------------------------------------------------------------------ the opening
+    "The first two wishes did not survive long, and the timing was cruel.":
+        "前两个愿望没能活多久，而且时机很残酷。<bookmark mark='a'/>1930年9月7日，在柯尼斯堡，二十四岁的库尔特·哥德尔宣布：算术中有一些真命题，是它自己证明不了的。<bookmark mark='b'/>第二天，在同一座城市，希尔伯特发表了广播讲话。结尾是：我们必须知道，我们必将知道。<bookmark mark='c'/>哥德尔的想法是这样的。他在算术内部造出一个命题 G，它说的是自己：我没有证明。<bookmark mark='d'/>假设 G 有证明。那它就是假的，系统也就证明了一个假命题。所以如果系统是一致的，G 就没有证明。可这正是 G 所说的。所以 G 是真的，却无法证明。完备性是不可能的。",
+    # ------------------------------------------------------------------ the opening
+    "In the 1920s that mathematician, David Hilbert, set out what he wanted. There were three wishes.":
+        "二十世纪二十年代，这位数学家，大卫·希尔伯特，说出了他想要的东西。一共三个愿望。<bookmark mark='a'/>凡是真的都能证明。这叫完备性。<bookmark mark='b'/>凡是矛盾的都证明不出来。这叫一致性。<bookmark mark='c'/>还要有一个机械的程序，对任何命题都能告诉你它能不能被证明。这叫可判定性。<bookmark mark='d'/>1928年，在和威廉·阿克曼合写的教科书里，第三个愿望变成了一个精确的问题：给出一个程序，输入任何一阶逻辑公式，在有限步内判定它是否有效。他们称之为数理逻辑的主要问题。",
+    # ------------------------------------------------------------------ the opening
+    "In 1843 Ada Lovelace translated an Italian article about the Analytical Engine. She added seven notes of her own, three times as long as the article.":
+        "1843年，埃达·洛夫莱斯翻译了一篇关于分析机的意大利文章。她加了七条自己的注释，篇幅是原文的三倍。<bookmark mark='a'/>最后一条注释 G，写出了这台机器怎样计算伯努利数。它们是这个级数的系数，在数学里到处出现。<bookmark mark='b'/>每一个都由前面所有的推出来。所以她的程序是一个循环，每一圈都重复使用存储部里的同一些位置。<bookmark mark='c'/>这就是它们，精确算出来的。她的表止于负三十分之一，她叫它 B7，我们今天叫 B8。这是第一个公开发表的通用机器程序，而那台机器并不存在。",
+    # ------------------------------------------------------------------ the opening
+    "Babbage built a working piece of his Difference Engine. Then he designed something far more ambitious: the Analytical Engine.":
+        "巴贝奇造出了差分机的一部分，而且能用。然后他设计了一台野心大得多的机器：分析机。<bookmark mark='a'/>它有一个存储部，能放一千个四十位的数。<bookmark mark='b'/>它有一个运算部，对从存储部取来的数做算术。<bookmark mark='c'/>打孔卡片告诉它做什么。这是他从雅卡尔织机借来的，那种织机用一串串卡片织出花样。<bookmark mark='d'/>而且，这台机器能根据结果跳过或重复卡片。它会分支，也会循环。<bookmark mark='e'/>用今天的话说，就是内存、处理器、程序和输出。它从未造出来，巴贝奇1871年去世时还在改设计。不过在1991年，伦敦科学博物馆按图纸造出了他的一台差分机。它能用。",
+    # ------------------------------------------------------------------ the opening
+    "And why does it ever stop?":
+        "那它为什么总会停下来？<bookmark mark='a'/>看看这些余数。每一个都比前一个小：四百六十二，一百四十七，二十一，零。<bookmark mark='b'/>对任何两个数都是这样，而且余数不可能是负的。<bookmark mark='c'/>整数不可能一直往下走却永远到不了零，所以最多 b 步，规则就停了。要证明一个循环会结束，通常就用这个办法：找到一个每转一圈就变小、又不能小于零的量。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
     # ------------------------------------------------------------------ Hook
     "Here is a game for someone who knows nothing about numbers.":
         "这是一个给完全不懂数字的人玩的游戏。两堆石子。<bookmark mark='a'/>一条规则：如果两堆不一样多，就从大的那堆里拿走和小的那堆一样多的石子。<bookmark mark='b'/>两堆一样多时，停。",
@@ -61,8 +272,6 @@ ZH = {
     "That kind of argument has a name.":
         "这种论证有个名字。程序从不改变的东西，叫作不变量。证明它在开始时成立，并且每一步都保持它，那么程序停下时它也成立。在整个系列里，我们都会用不变量来证明电路、算法，乃至整个分布式系统是正确的。",
 
-    "And why does it ever stop?":
-        "那它为什么一定会停？<bookmark mark='a'/>每个余数都比它的来源小：462、147、21、0。<bookmark mark='b'/>一般地，b大于第一个余数，第一个余数大于第二个，依此类推，而且没有一个能是负数。<bookmark mark='c'/>自然数的递减序列不可能无限延续，所以程序最多b步就停。一个不断缩小、又不能低于0的量，是证明循环会结束的标准方法。我们会在第2部分再见到它，在第54部分用机器证明程序正确时还会再见到。",
 
     'f"How many steps does it take?':
         "要走多少步？这里是233以内的每一对数，按所需步数上色，全部算出来的。<bookmark mark='a'/>对角线上，一步。靠近坐标轴，步数很少。那些明亮的射线是困难的情形。<bookmark mark='b'/>最坏的情形落在相邻的斐波那契数上，那里每个商都是1，余数缩小得尽可能慢：这里最难的一对，{say(max(a_, b_))}和{say(min(a_, b_))}，要走{int(grid.max())}步。<bookmark mark='c'/>1844年，加布里埃尔·拉梅把它变成了一条定理：步数不超过较小那个数的十进制位数的5倍。这是最早的关于算法要花多长时间的证明之一，第16部分会把这个问题变成一整门学科的中心。",
@@ -278,8 +487,6 @@ ZH = {
     "It is Cantor's diagonal again.":
         "这又是康托尔的对角线。<bookmark mark='a'/>画一张表：行是所有的机器，M1、M2，依此类推；列是它们的描述；每一格写着那台机器在那份描述上是否停机。<bookmark mark='b'/>对角线就是每台机器在它自己的描述上运行。<bookmark mark='c'/>D就是专门和对角线反着来的：Mi在自己的描述上停机的地方，D循环；Mi循环的地方，D停机。<bookmark mark='d'/>所以D的那一行和表中每一行都不同，就在对角线的位置上。D不在列表里。但列表包含了每一台机器，而如果H存在，D就会是一台机器。所以H不存在。",
 
-    "And this answers Hilbert.":
-        "这就回答了希尔伯特。<bookmark mark='a'/>图灵展示了如何为任何一台机器写出一个逻辑公式，这个公式可证，恰好当且仅当机器停机。<bookmark mark='b'/>所以，一个能判定逻辑中可证性的程序，也就能判定停机。停机不可判定，所以逻辑也不可判定。<bookmark mark='c'/>判定问题没有解。丘奇用λ演算得到了同样的答案，还早了几个星期。没有任何机械程序能解决所有的数学问题。莱布尼茨和希尔伯特的梦想到此为止，而计算理论从这里开始。",
 
     # ------------------------------------------------------------------ Reductions
     "Chapter twelve. Reductions.":

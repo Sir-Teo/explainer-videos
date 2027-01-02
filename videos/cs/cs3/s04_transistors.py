@@ -181,14 +181,15 @@ class Transistors(WatchScene):
         model = note(r"computed: \ square-law transistors, \ $V_T = 0.3\,V_{DD}$, \ matched sizes", font_size=20)
         model.to_corner(DR, buff=0.25)
         with self.voiceover(
-            "Real voltages are not exactly zero and one, so look at everything in between. <bookmark mark='a'/> Sweep "
-            "the input from ground to the supply, and plot the output, computed here from a standard model of the two "
-            "transistors. It stays high, then plunges, then stays low. <bookmark mark='b'/> It crosses the diagonal at "
-            "half the supply: the switching threshold. And in the middle it is very steep: a small change in the input "
-            "makes a change in the output more than a hundred times bigger. <bookmark mark='c'/> The flat parts are the "
-            "point. Anything below about forty-five percent of the supply is read as a clean zero, and anything above "
-            "about fifty-five percent as a clean one. The gaps between what a gate guarantees to produce and what the "
-            "next gate needs to see are the noise margins."
+            
+            "Real voltages are never exactly zero or one, so let's look in between. <bookmark mark='a'/> Raise "
+            "the input slowly from ground to the supply, and plot the output, computed from a standard model of "
+            "the two transistors. It stays high, then it plunges, then it stays low. <bookmark mark='b'/> It "
+            "crosses the middle at half the supply. And it's very steep there: nudge the input, and the output "
+            "moves more than a hundred times as far. <bookmark mark='c'/> But it's the flat parts that matter. "
+            "Anything below about forty-five percent of the supply is read as a clean zero, and anything above "
+            "about fifty-five percent as a clean one. So a gate can put up with a wobbly signal. The room it has "
+            "for that is called the noise margin."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl), Create(diag))
             vo.wait_until("a")

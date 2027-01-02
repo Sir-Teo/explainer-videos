@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, bit_cells, load
 
@@ -9,8 +13,25 @@ from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO
 class Fixed(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.qformat()
         self.range_()
+
+    def way_in(self):
+        with self.voiceover(
+            "A sandwich costs three pounds seventy-five. The till in the shop doesn't know what a fraction is. "
+            "<bookmark mark='a'/> It stores three hundred and seventy-five pence, a plain whole number. <bookmark "
+            "mark='b'/> The point is only put in when the receipt is printed. <bookmark mark='c'/> Everybody has "
+            "agreed where it goes, so nobody has to store it. You can do a lot with an agreement like that, until "
+            "you meet a number that won't fit."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('wallet', 2.4), B.say_(r'3.75', '#FFD166', 150), buff=0.9), r"the price you see"),
+                B.Panel(B.row(pix.cells((3, 7, 5), side=1.3, size=76), buff=0), r"what the till stores"),
+                B.Panel(B.row(D.invoice(2.4), B.say_(r'3', '#5AC8FA', 150), B.say_(r'.', '#FF7A7A', 190), B.say_(r'75', '#5AC8FA', 150), buff=0.35), r"the point goes in at the end"),
+                B.Panel(B.row(D.person(2.2), B.pic('deal', 2.2), D.person(2.2), buff=0.7), r"everyone agrees where it goes"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Fixed point", r"How do integers hold fractions?", part=PART, said="Chapter nine. Fixed point.")
@@ -32,15 +53,15 @@ class Fixed(WatchScene):
                     r"\text{ wide product, round, rescale by } 2^4", font_size=30, color=GREY_A),
         ).arrange(DOWN, buff=0.3).move_to(DOWN * 1.9)
         with self.voiceover(
-            "The integer hardware we have built can hold fractions, with one agreement. <bookmark mark='a'/> Decide "
-            "that the binary point sits in a fixed place, say four bits from the right. The places to its left are "
-            "worth minus eight, four, two and one in signed two's complement; to its right, a half, a quarter, an eighth and a sixteenth. "
-            "<bookmark mark='b'/> Then these eight bits mean five point six two five, which is the integer ninety "
-            "divided by sixteen. <bookmark mark='c'/> This is signed Q four point four, counting the sign among the "
-            "four integer bits. Conventions differ, so state yours. Addition and subtraction use the same integer "
-            "circuits, with a chosen overflow policy. Multiplication needs a wide integer product, rescaled by "
-            "sixteen, with explicit rounding and overflow rules. The scale is an agreement; it does not remove "
-            "the need to manage precision."
+            
+            "Our circuits only know whole numbers, but they can hold fractions, if we agree on something first. "
+            "<bookmark mark='a'/> Say the point always sits four bits from the right. The places to its left are "
+            "worth minus eight, four, two and one. To its right come a half, a quarter, an eighth and a "
+            "sixteenth. <bookmark mark='b'/> So these eight bits mean five point six two five. To the circuit, "
+            "they're just ninety, and we divide by sixteen in our heads. <bookmark mark='c'/> This layout is "
+            "called Q four point four. Adding and subtracting need nothing new. Multiplying does: the product "
+            "comes out sixteen times too big, so you have to scale it back, and decide how to round. The point "
+            "costs nothing to store, but somebody still has to look after it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cells))
             vo.wait_until("a")

@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, KIND_COLOR, NO, PART, YES, box,
                                   fmt, load, mono)
@@ -14,9 +15,25 @@ from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Risc(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.history()
         self.mix()
         self.today()
+
+    def way_in(self):
+        with self.voiceover(
+            "Ask a friend to make tea, and two words will do. <bookmark mark='a'/> Ask a robot, and you may need "
+            "twenty: walk to the kettle, pick it up, turn on the tap. <bookmark mark='b'/> The short order looks "
+            "faster. But somebody still has to walk to the kettle, and the simple steps are easy to do at top "
+            "speed. <bookmark mark='c'/> People who design processors argued about this for years."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2), B.pic('speech', 1.7), B.arrow(), B.pic('teacup', 2.2), buff=0.6), r"make tea"),
+                B.Panel(B.row(B.pic('robot_head', 2.3), pix.over(*[pix.box(t, '#5AC8FA', 44, w=3.6, h=0.8) for t in (r'walk', r'pick up', r'turn on')], buff=0.18), buff=0.9), r"walk, pick up, turn on, \dots"),
+                B.Panel(B.row(D.tap(2.0), B.pic('steps', 2.2), B.pic('clock', 2.1), buff=0.9), r"somebody still does the steps"),
+                B.Panel(B.row(D.person(2.3, '#5AC8FA'), B.pic('swap', 1.9), D.person(2.3, '#FF7A7A'), buff=0.8), r"years of argument"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"RISC and CISC", r"Should instructions be simple, \ or powerful?", lit=(1980, 2017), extra=((1980, r"Patterson and Ditzel"), (2017, r"Turing Award: \ Hennessy, \ Patterson")), part=PART, said="Chapter eleven. RISC and CISC.")
@@ -40,17 +57,14 @@ class Risc(WatchScene):
         who = label(r"John Cocke (IBM, \ 1970s); \ David Patterson and David Ditzel (1980); \ John Hennessy (1981)",
                     font_size=22, color=HIST).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Return to execution time: instruction count times cycles per instruction times clock period. <bookmark "
-            "mark='a'/> Rich instructions can express more work per architectural instruction, reducing the count "
-            "for some programs. Their implementation may use direct hardware or microcode; not every complex "
-            "instruction is slow or microcoded. <bookmark mark='b'/> RISC projects emphasized simpler operations, "
-            "regular encoding and efficient pipelines. The goal of starting or completing one operation per cycle "
-            "is a throughput goal, not a claim that every load, divide or other instruction has one-cycle latency. "
-            "<bookmark mark='c'/> Compiler quality, memory behavior and implementation choices affect all three "
-            "factors in the equation, so instruction-set labels alone do not determine performance. <bookmark "
-            "mark='d'/> IBM 801, Berkeley RISC and Stanford MIPS are influential examples. Their lessons concern "
-            "measured workload and implementation trade-offs, rather than a universal rule that fewer instructions "
-            "or simpler instructions must always win."
+            
+            "Back to the iron law: how many instructions, how many cycles each, how long a cycle. <bookmark "
+            "mark='a'/> One camp said: make each instruction do a lot. Then you need fewer. <bookmark mark='b'/> "
+            "That's CISC. A single instruction may set off a whole series of small steps inside. <bookmark "
+            "mark='c'/> The other camp said: keep them simple and regular, and the pipeline can start a new one "
+            "every cycle. You'll need more of them, but they'll fly. That's RISC, and it leaned on good "
+            "compilers. <bookmark mark='d'/> The idea grew up at IBM, Berkeley and Stanford. And nobody won by "
+            "slogan. They measured real programs, and looked at all three numbers together."
         ) as vo:
             self.play(FadeIn(head))
             self.play(Write(law))
@@ -95,15 +109,14 @@ class Risc(WatchScene):
                      r"compare plus jump still counts as two; no instruction savings established",
                      font_size=23, color=HEAD).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            " "
-            "<bookmark mark='a'/> Its arithmetic, branches, loads and jumps dominate the recorded chapter. "
-            "<bookmark mark='b'/> An x86 compare can read a memory operand directly, but the conditional jump still "
-            "remains. Our Pebble load followed by a combined compare-and-branch can therefore map to a memory "
-            "compare plus a jump: two architectural instructions, not one. <bookmark mark='c'/> The trace heuristic "
-            "finds ninety thousand seven hundred twenty-six loads whose result feeds the next instruction and soon "
-            "becomes dead. That is about fifty-nine percent of the loads. It is a local use pattern, not a count of "
-            "legal folded x86 instructions or an eleven-percent instruction reduction. Addressing, flags, branches, "
-            "register allocation and actual code generation must be included in such a comparison."
+            
+            "Here's what the Job is made of. <bookmark mark='a'/> Mostly arithmetic, branches and loads, with "
+            "some jumps. <bookmark mark='b'/> Pebble loads a length, then compares it and branches. An x86 chip "
+            "can compare straight from memory, in a single instruction. But it still needs the jump after it. So "
+            "that's two instructions on both sides. <bookmark mark='c'/> About fifty-nine percent of the Job's "
+            "loads look like this one: the next instruction uses the number, and then it's finished with. That "
+            "doesn't mean that they'd all disappear on an x86. To know that, you'd have to translate the program "
+            "and count."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cap))
             self.play(LaggedStart(*[FadeIn(b) for b in bar], lag_ratio=0.2))
@@ -124,13 +137,13 @@ class Risc(WatchScene):
                  say="Inside a modern x86 core, how are its complicated instructions executed?",
                  reveal="Mostly translated into simpler internal operations, which the out-of-order core schedules.")
         with self.voiceover(
-            "Instruction sets preserve software investments while implementations evolve. <bookmark mark='a'/> <bookmark mark='b'/> Arm designs span many implementations and markets, with distinct "
-            "instruction-set states and encoding choices. <bookmark mark='c'/> RISC-V provides an open ISA that can "
-            "be implemented without an ISA license royalty. That does not remove every other IP, implementation or "
-            "compliance cost. <bookmark mark='d'/> MIPS and other architectures also shaped processors and teaching "
-            "systems. Across these families, evaluate the generated program and the specific implementation using "
-            "instruction counts, timing and resource measurements, rather than treating RISC or CISC as a complete "
-            "performance prediction."
+            
+            "Why do instruction sets live so long? <bookmark mark='a'/> Because of the software. Nobody wants to "
+            "write it all again. <bookmark mark='b'/> Arm is in phones, laptops and servers, in many different "
+            "shapes. <bookmark mark='c'/> RISC-V is open: you can build it without paying for the instructions "
+            "themselves. <bookmark mark='d'/> MIPS and other designs taught a whole generation how a processor "
+            "works. Across these families the rule is the same. Don't trust the label. Run the program on the "
+            "chip, and measure."
         ) as vo:
             B.storyboard(self, vo, ["b", "c", "MIPS and other", "Across these families"], [
                 B.Panel(B.then(B.pair(B.pic("code_page")), B.pair(D.chip(1.6), D.chip(1.6, "#5BA8FF"))), r"software outlives the chip"),

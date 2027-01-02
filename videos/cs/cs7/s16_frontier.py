@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, box, fmt,
                                   load, mono)
@@ -17,10 +18,26 @@ class Frontier(WatchScene):
 
     def construct(self):
         self.card()
+        self.way_in()
         self.storage()
         self.mixing()
         self.xor()
         self.now()
+
+    def way_in(self):
+        with self.voiceover(
+            "Play rock, paper, scissors against a friend for long enough, and you may start to win. People have "
+            "habits. <bookmark mark='a'/> Play against a coin, and you never will. A coin has no habits. "
+            "<bookmark mark='b'/> But when you're losing, how do you know which one you're up against? <bookmark "
+            "mark='c'/> Maybe there's no pattern. Or maybe there is one, and you haven't looked far enough back."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('hand', 2.3), B.pic('snip', 2.3), Dot(radius=0.9, color='#8E9AAD'), buff=1.0), r"people have habits"),
+                B.Panel(B.row(D.coin(1.2), B.say_(r'?', '#FFD166', 150), buff=0.9), r"a coin has none"),
+                B.Panel(B.row(D.person(2.3), B.say_(r'or', GREY_A, 80), D.coin(1.0), B.say_(r'?', '#FFD166', 140), buff=0.7), r"which one are you up against?"),
+                B.Panel(B.row(D.magnifier(1.2), pix.cells((1, 0, 1, 1, 0, 0, 1), side=0.95, size=60), buff=0.6), r"look further back?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         chapter(self, 15, r"Frontier: \ the limits of prediction", r"How good could a branch predictor be?", lit=(1991, 1996, 2016, 2020), extra=((1991, r"Wall's limits of ILP"), (1996, r"prediction as compression"), (2016, r"TAGE-SC-L"), (2020, r"BranchNet")))
@@ -72,16 +89,15 @@ class Frontier(WatchScene):
             flush('one trace, online training; \\\\ compare algorithms, not an absolute ceiling', font_size=18, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.2)
         with self.voiceover(
-            "What do these experiments establish? This is an empirical comparison on one trace, not a prediction "
-            "limit. <bookmark mark='a'/> The Job chapter supplies about a quarter-million branch outcomes. The two-bit "
-            "table is our baseline. <bookmark mark='b'/> Our simplified TAGE improves as its arrays grow. The "
-            "horizontal axis estimates nominal packed table payload, excluding history, validity and implementation "
-            "overhead; it is not Python memory or a complete hardware budget. <bookmark mark='c'/> The perceptron "
-            "changes little over the tested sizes. <bookmark "
-            "mark='d'/> The dashed PPM result uses a different algorithm with unbounded context-table growth but a "
-            "bounded set of history lengths. Its advantage cannot be assigned entirely to storage, and its remaining "
-            "errors are not proved impossible. Compare algorithms under a defined training protocol before drawing "
-            "stronger conclusions."
+            
+            
+            "How good can a predictor get? We tried several on one program. So this is an experiment, not a law "
+            "of nature. <bookmark mark='a'/> One chapter of the Job gives us about a quarter of a million "
+            "branches. The simple two-bit table is the one to beat. <bookmark mark='b'/> Our small TAGE gets "
+            "better as we give it more memory. <bookmark mark='c'/> The perceptron hardly changes at the sizes we "
+            "tried. <bookmark mark='d'/> The dashed line is another method, one that's allowed to remember as "
+            "much as it likes. It does better still. But it's a different algorithm, so we can't put that down to "
+            "memory alone. And the mistakes it still makes might not be impossible to avoid."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(xl), FadeIn(yl), FadeIn(side[0]))
             self.play(FadeIn(tb), FadeIn(tbl))
@@ -130,16 +146,16 @@ class Frontier(WatchScene):
             label(rf"{fmt(d['ppm']['contexts'])} contexts stored, \ no aliasing", font_size=18, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3).shift(DOWN * 0.1)
         with self.voiceover(
-            "Try a table for each chosen history length. <bookmark mark='a'/> Predict before updating on each outcome. "
-            "In this run, online accuracy peaks near twelve outcomes of history, then falls as contexts recur less "
-            "often. This is an observed learning trade-off, not a universal optimum. <bookmark mark='b'/> The dashed "
-            "curve instead uses each context's majority label from the entire evaluated trace. That is an offline "
-            "oracle for this feature class; it uses future labels and is not a deployable online predictor. It is "
-            "bounded by one hundred percent. <bookmark mark='c'/> Our PPM-style model backs off among its configured "
-            "lengths, up to sixty-four outcomes, and stores the shown number of contexts. <bookmark mark='d'/> Partial "
-            "matching links prediction and compression, but entropy and code length concern probabilities and log "
-            "loss. They do not directly give a branch-accuracy ceiling. TAGE shares some ideas while imposing finite "
-            "hashed tables."
+            
+            
+            "How far back is it worth looking? <bookmark mark='a'/> We gave each length of history its own table, "
+            "and always guessed before we looked. Twelve outcomes back was best on this program. Look further, "
+            "and every situation is so rare that you've hardly ever seen it before. <bookmark mark='b'/> The "
+            "dashed line cheats. It has seen the whole program already, and gives the best single answer for each "
+            "situation. No real predictor could do that. <bookmark mark='c'/> A smarter method tries the longest "
+            "history first. If it has never seen it, it falls back to a shorter one. It goes as far as "
+            "sixty-four. <bookmark mark='d'/> The same trick is used to squeeze text files. Predicting well and "
+            "compressing well are close relatives."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl))
             self.play(Create(on), FadeIn(onl), run_time=2.0)
@@ -192,15 +208,15 @@ class Frontier(WatchScene):
             label('TAGE-SC-L (Seznec, 2016): TAGE + statistical corrector + loop predictor; \\\\ components, not necessarily three serial hardware stages', font_size=20, color=YES),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "A small example gives a precise representational result. <bookmark mark='a'/> Let branch B equal the "
-            "exclusive-or of two earlier bits, A and C. The taken cases lie on opposite corners. <bookmark mark='b'/> "
-            "No fixed affine line separates all four labels. With only these two features, a perceptron cannot "
-            "classify XOR perfectly; a best line can still get three of four equally likely cases right. Thus fifty "
-            "percent is not the mathematical ceiling. <bookmark mark='c'/> Our online parity run happens to give this "
-            "perceptron about forty-nine percent. Other histories, initialization and learning rules can change that "
-            "empirical result; it does not explain the entire Job plateau. <bookmark mark='d'/> Research expands "
-            "features and combines predictors: piecewise-linear methods select functions by path; multiperspective "
-            "predictors hash several history features."
+            
+            
+            "Here's a pattern that a perceptron can never learn. <bookmark mark='a'/> Branch B is taken when "
+            "exactly one of two earlier branches was taken. Draw it, and the taken cases sit on opposite corners. "
+            "<bookmark mark='b'/> A perceptron can only draw one straight line. Try it. Wherever you put the "
+            "line, at least one corner is on the wrong side. The best it can do is three out of four. <bookmark "
+            "mark='c'/> In our run it did worse than that: about forty-nine percent, no better than a coin. "
+            "<bookmark mark='d'/> So researchers give it more to work with. They mix in the path that led here, "
+            "or several kinds of history at once."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(axl))
             self.play(FadeIn(pts), Write(rule))
@@ -224,16 +240,15 @@ class Frontier(WatchScene):
     # ------------------------------------------------------------------
     def now(self):
         with self.voiceover(
-            "Research starts by defining the information and evaluation protocol. <bookmark mark='a'/> Profile which "
-            "static branches cause errors on the chosen workload. Independent unseen random data would defeat a "
-            "history-only guess, but our fixed traces do not prove such independence. <bookmark mark='b'/> BranchNet, "
-            "published in 2020, trains convolutional models offline and combines predictions for selected hard "
-            "branches with a runtime predictor. Its paper evaluates unseen inputs; that is research evidence for "
-            "specified workloads, not a claim that arbitrary branches become predictable. <bookmark mark='c'/> Large "
-            "code footprints also pressure instruction fetch and prediction capacity. Accuracy and capacity both "
-            "matter, depending on the application. <bookmark mark='d'/> A fair next experiment fixes allowed features, "
-            "all state bits, training data and heldout chapters. Keep test labels out of design and initial state. "
-            "That makes improved accuracy evidence of generalization, rather than memorization of a known trace."
+            
+            
+            "Where is there still something to win? <bookmark mark='a'/> Look at which branches cause the "
+            "mistakes. Often it's just a few. If what they depend on is truly random, no history will help. "
+            "<bookmark mark='b'/> In 2020 a project called BranchNet trained neural networks in advance on those "
+            "few stubborn branches, and let an ordinary predictor handle the rest. <bookmark mark='c'/> Big "
+            "programs have another problem: so many branches that the predictor runs out of room. <bookmark "
+            "mark='d'/> And there's a trap. If you test on the same data you trained on, a predictor can simply "
+            "learn the answers by heart. So keep some chapters back, and don't look at them until the end."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("two_paths", 2.4), D.magnifier(1.0), pix.math("?", HEAD, 180), buff=0.8), r"which branches are still hard?", HEAD),

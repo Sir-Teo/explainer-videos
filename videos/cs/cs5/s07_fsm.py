@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import fsm_block, tick_tokens, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES, load
 
@@ -21,8 +24,25 @@ def detector():
 class Fsm(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.machine()
         self.run()
+
+    def way_in(self):
+        with self.voiceover(
+            "A door has two buttons, zero and one. It opens when it sees one, zero, one, one. <bookmark "
+            "mark='a'/> A monkey gets at the buttons and presses them dozens of times. Should the door open? "
+            "<bookmark mark='b'/> The lock could write down every press since it was installed. <bookmark "
+            "mark='c'/> But it doesn't need to. All it has to know is how far into the code it has got. That's "
+            "very little to remember, and it's enough."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(picture('door'), pix.cells((0, 1), side=1.3, size=80, lit=(0, 1)), pix.mono('1011', '#FFD166', 90), buff=0.8), r"the code that opens it"),
+                B.Panel(B.row(B.pic('monkey', 2.4), B.arrow(), pix.mono('0110101', '#5AC8FA', 90), buff=0.6), r"a monkey at the buttons"),
+                B.Panel(B.crossed(B.table_(4.2, 2.6)), r"no need to keep every press"),
+                B.Panel(B.row(pix.cells((1, 0, 1, '?'), side=1.3, size=80, lit=(0, 1, 2)), buff=0), r"just: how far have I got?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Finite-state machines", r"What can a circuit with a few bits of memory do?", lit=(1955, 1956), part=PART, said="Chapter six. Finite-state machines.")
@@ -91,5 +111,3 @@ class Fsm(WatchScene):
                 self.play(sd.light(tr[i + 1]["state"]), FadeIn(cells[i][1]), run_time=0.45)
         self.wait(0.5)
         self.clear_scene()
-
-

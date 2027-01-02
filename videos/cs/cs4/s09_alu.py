@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, WIRE, YES, fmt, load, say
 
@@ -18,9 +22,26 @@ def unit(w, h, title, sub, color):
 class Alu(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.diagram()
         self.compare_ops()
         self.verified()
+
+    def way_in(self):
+        with self.voiceover(
+            "Think of a pocket knife whose tools all spring open at once, whatever you need. <bookmark mark='a'/> "
+            "You want the corkscrew, so you take the corkscrew, and ignore the blade, the saw and the scissors. "
+            "<bookmark mark='b'/> It would be a dreadful knife. On a chip it's the sensible way to work. "
+            "<bookmark mark='c'/> Every tool does its job on every pair of numbers, and then a switch lets just "
+            "one answer out."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.wrench(2.0), B.pic('snip', 2.0), B.pic('magnet', 2.0), buff=0.9), r"every tool springs open"),
+                B.Panel(B.row(D.wrench(2.6).set_opacity(0.2), B.pic('snip', 2.6), B.pic('magnet', 2.0).set_opacity(0.2), buff=0.9), r"you take just one"),
+                B.Panel(B.row(D.chip(2.4), pix.tick(1.3), buff=1.0), r"silly for a knife, right for a chip"),
+                B.Panel(B.row(pix.mono('+', '#5AC8FA', 120), pix.mono('-', '#4CD98A', 120), pix.mono('<', '#FF7A7A', 120), B.arrow(), pix.switch(True, h=1.5), B.arrow(), B.say_(r'1', '#FFD166', 130), buff=0.55), r"one answer gets out"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Pebble's ALU", r"What does one arithmetic unit need to do?", part=PART, said="Chapter eight. Pebble's ALU.")
@@ -97,14 +118,15 @@ class Alu(WatchScene):
         foot = label(r"the sign alone would get the second one wrong: \ overflow flips it", font_size=26,
                      color=HEAD).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "How does an adder compare? <bookmark mark='a'/> For unsigned numbers, a is less than b exactly when a "
-            "minus b has to borrow, and in two's complement subtraction a borrow shows up as a carry out of zero. For "
-            "signed numbers, look at the sign of a minus b, but correct it with the overflow bit. "
-            "<bookmark mark='b'/> Minus three minus two is minus five: the sign is one, no overflow, so minus three is "
-            "less. Minus eight minus one should be minus nine, which does not fit in four bits; it wraps round to plus "
-            "seven, with a sign of zero, but the overflow flag is set, and flipping the sign gives the right answer. "
-            "<bookmark mark='c'/> Getting this wrong is a classic bug in hand-written assembly: comparing by the sign "
-            "of a difference works until the numbers get large."
+            
+            "How does an adder tell which number is smaller? <bookmark mark='a'/> It subtracts, and looks at what "
+            "happened. For unsigned numbers, a is less than b exactly when a minus b has to borrow, and a borrow "
+            "shows up as a missing carry. For signed numbers, look at the sign of the answer, but flip it if "
+            "there was an overflow. <bookmark mark='b'/> Minus three minus two is minus five. The sign says "
+            "negative, so minus three is less. Now minus eight minus one. That should be minus nine, which "
+            "doesn't fit in four bits, so it wraps round to plus seven. The sign says positive, but the overflow "
+            "flag is up, so flip it, and the answer is right. <bookmark mark='c'/> Forgetting that flip is a "
+            "classic bug. It works perfectly, until the numbers get large."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rows[0]))
             vo.wait_until("a")

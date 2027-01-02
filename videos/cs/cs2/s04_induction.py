@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import CTRL, DATA, HEAD, NO, PART, YES, grid_squares, load
 
@@ -15,10 +18,27 @@ def domino(h=1.1, w=0.32, color=GREY_B) -> Rectangle:
 class Induction(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.dominoes()
         self.gauss()
         self.horses()
         self.tromino()
+
+    def way_in(self):
+        with self.voiceover(
+            "An inspector has to certify a bridge, plank by plank. The trouble is that the bridge has no end. "
+            "<bookmark mark='a'/> A thousand planks are fine. So are a million. The next one could still be "
+            "rotten. <bookmark mark='b'/> However long the inspector lives, there will always be more planks than "
+            "they have tried. <bookmark mark='c'/> So can anyone ever sign the form that says every plank is "
+            "safe?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(1.8), *[Rectangle(width=0.5, height=1.7, stroke_width=0, fill_color='#B98A55', fill_opacity=1 - 0.09 * k) for k in range(9)], buff=0.16), r"a bridge with no end"),
+                B.Panel(B.row(B.say_(r'1{,}000{,}000', '#4CD98A', 110), B.arrow(), B.say_(r'?', '#FF7A7A', 150), buff=0.7), r"and the next one?"),
+                B.Panel(picture("p1 > hourglass > ..."), r"no life is long enough"),
+                B.Panel(picture("clipboard + quill > ?"), r"who can sign for all of them?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Induction", r"How do you prove infinitely many things at once?", part=PART, said="Chapter three. Induction.")

@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES, gate, load
 
@@ -15,9 +19,26 @@ def inv(v):
 class Dynamics(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.portrait()
         self.saddle()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people meet in a narrow corridor. Both step to the left. Both step to the right. Both say sorry. "
+            "<bookmark mark='a'/> You've done this dance. In the end somebody leans a little more to one side, "
+            "and you get past. <bookmark mark='b'/> Usually it takes a second. But no law says it must. <bookmark "
+            "mark='c'/> The more evenly matched you are, the longer it goes on. A latch does exactly this dance, "
+            "with voltages."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.4, '#5AC8FA'), B.say_(r'?', '#FFD166', 130), D.person(2.4, '#FF7A7A'), buff=1.2), r"who goes which way?"),
+                B.Panel(VGroup(D.person(2.0, '#5AC8FA').move_to([-1.2, 0.75, 0]), D.person(2.0, '#FF7A7A').move_to([1.2, -0.75, 0]), Arrow([-0.5, 0.75, 0], [2.6, 0.75, 0], stroke_width=7, color='#5AC8FA'), Arrow([0.5, -0.75, 0], [-2.6, -0.75, 0], stroke_width=7, color='#FF7A7A')), r"someone leans, and you get past"),
+                B.Panel(picture("clock > ?"), r"no law says how long"),
+                B.Panel(B.row(pix.math(r'v_1', '#5AC8FA', 150), B.say_(r'$\rightleftarrows$', '#FFD166', 130), pix.math(r'v_2', '#FF7A7A', 150), buff=0.7), r"the same dance, with voltages"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Two wells and a saddle", r"Why does a latch settle, and where can it get stuck?", part=PART, said="Chapter two. Two wells and a saddle.")
@@ -150,16 +171,16 @@ class Dynamics(WatchScene):
         foot = label(r"a tiny imbalance $\delta$ takes a long time to grow: \ as $\delta \to 0$, \ $t \to \infty$",
                      font_size=28, color=NO).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "Zoom in on the saddle, where everything about metastability is decided. <bookmark mark='a'/> Near it "
-            "the equations are almost linear, and their matrix has the inverter's slope off the diagonal. "
-            "<bookmark mark='b'/> Its two eigenvalues, measured in units of the gate RC time, tell the story. "
-            "Along the diagonal, where both voltages move together, the eigenvalue is minus four: any common "
-            "motion dies out. Across the diagonal, along the difference of the voltages, it is plus two: any "
-            "imbalance grows exponentially. <bookmark mark='c'/> So an imbalance delta grows like delta times e "
-            "to the lambda t, and the time to reach a clean zero or one is the logarithm of one over delta, "
-            "divided by lambda. A latch that starts a little off balance resolves quickly. One that starts very "
-            "nearly balanced takes longer, and as the imbalance shrinks to zero the time grows without bound. A "
-            "steeper inverter, a larger lambda, makes it faster, but never instant."
+            
+            "Zoom in on that middle point, because everything is decided there. <bookmark mark='a'/> So close up, "
+            "the equations become almost straight lines, and this small matrix describes them. <bookmark "
+            "mark='b'/> It has two special directions. Along the diagonal, both voltages move together, and the "
+            "number is minus four. Any shared movement dies away. Across the diagonal is the difference between "
+            "them, and there the number is plus two. Any imbalance grows, and the bigger it gets, the faster it "
+            "grows. <bookmark mark='c'/> So how long does the latch take to decide? It depends on how far off "
+            "balance it starts. Start a little way off, and it's quick. Start very close to perfect balance, and "
+            "it takes longer. And there's no limit: the closer you start, the longer it takes. A better circuit "
+            "speeds it up, but never to nothing."
         ) as vo:
             self.play(FadeIn(head), FadeIn(J))
             vo.wait_until("a")

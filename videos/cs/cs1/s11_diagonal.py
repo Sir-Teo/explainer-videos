@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import ADV, CODE, CTRL, DATA, HEAD, INF, LIMIT, NO, PART, YES, fmt, load
 
@@ -17,10 +19,27 @@ def bit(b, size=0.42, color=None):
 class Diagonal(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.counting()
         self.programs()
         self.cantor()
         self.problems()
+
+    def way_in(self):
+        with self.voiceover(
+            "A full theatre. Are there more people, or more seats? <bookmark mark='a'/> You don't need to count. "
+            "If everyone is sitting down and no seat is empty, the numbers match. <bookmark mark='b'/> Pairing "
+            "things off works even when counting doesn't, and even if the theatre goes on forever. <bookmark "
+            "mark='c'/> So let's ask who is left standing when every possible program sits down with a problem to "
+            "solve."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p10 vs two_chairs"), r"more people, or more seats?"),
+                B.Panel(picture("matching"), r"pair them off: no counting"),
+                B.Panel(picture("p10 > p10 > p10 > ..."), r"even if it never ends"),
+                B.Panel(picture("code_page*3 vs puzzle*5"), r"programs on one side, problems on the other"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"More problems than programs", r"Is every problem solved by some program?", lit=(1874, 1891), part=PART, said="Chapter ten. More problems than programs.")
@@ -196,14 +215,14 @@ class Diagonal(WatchScene):
         concl = label(r"so most problems have no program at all \\ but this argument names none of them", font_size=30,
                       color=LIMIT).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Now connect the two. <bookmark mark='a'/> A yes-or-no problem about strings, like is it a palindrome, is "
-            "exactly an infinite sequence of zeros and ones: for each string in our list, a one if the answer is yes and "
-            "a zero if it is no. Empty string, yes. Zero, yes. One, yes. Zero zero, yes. Zero one, no. And every "
-            "infinite sequence is some problem. <bookmark mark='b'/> So the problems are uncountable, and the programs "
-            "are countable. There are strictly more problems than programs. <bookmark mark='c'/> Most problems, in a "
-            "precise sense almost all of them, cannot be solved by any program. But notice: this argument proves they "
-            "exist without naming a single one. Turing named one. And it is a problem you would very much like to "
-            "solve."
+            
+            "Now connect the two. <bookmark mark='a'/> Take a yes-or-no problem, like: is this a palindrome? Go "
+            "down our list of strings, and write a one for yes and a zero for no. Empty string, yes. Zero, yes. "
+            "One, yes. Zero zero, yes. Zero one, no. So a problem is an endless sequence of zeros and ones, and "
+            "every such sequence is some problem. <bookmark mark='b'/> Sequences can't be listed, and programs "
+            "can. So there are strictly more problems than programs. <bookmark mark='c'/> In a precise sense, "
+            "almost all problems can't be solved by any program. But this argument doesn't name a single one. "
+            "Turing named one, and it's a problem you would very much like to solve."
         ) as vo:
             self.play(FadeIn(pl), LaggedStart(*[FadeIn(VGroup(t, c)) for t, c in zip(cols, cells)], lag_ratio=0.1),
                       FadeIn(more), run_time=2.2)

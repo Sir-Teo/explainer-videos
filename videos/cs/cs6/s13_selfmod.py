@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble import isa as I
 from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, YES, box, fmt, load,
@@ -19,8 +20,25 @@ def mono(s, size=19, color=CODE):
 class SelfMod(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rewrite()
         self.why_not()
+
+    def way_in(self):
+        with self.voiceover(
+            "Here's a strange recipe. Line one: add one spoon of sugar. <bookmark mark='a'/> Line two: take a "
+            "pen, go back to line one, and change one to two. <bookmark mark='b'/> Line three: start again from "
+            "the top. <bookmark mark='c'/> Next time round it says two spoons, and then three. The cook is "
+            "following the recipe perfectly, and the recipe keeps changing. In a computer that isn't a joke. It "
+            "used to be the normal way to work."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(pix.mono('1  add 1 spoon', '#E9EDF3', 84), r"line one"),
+                B.Panel(B.row(B.pic('quill', 2.2), B.say_(r'1', '#FF7A7A', 150), B.arrow(), B.say_(r'2', '#4CD98A', 150), buff=0.6), r"line two: change line one"),
+                B.Panel(B.row(B.pic('repeat', 2.4), buff=0), r"line three: start again"),
+                B.Panel(pix.over(pix.mono('1  add 1 spoon', '#5B6678', 64), pix.mono('1  add 2 spoons', '#8E9AAD', 64), pix.mono('1  add 3 spoons', '#4CD98A', 64), buff=0.3, align=LEFT), r"a recipe that rewrites itself"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Code is data", r"What if a program rewrites itself?", lit=(1949,), part=PART, said="Chapter twelve. Code is data.")

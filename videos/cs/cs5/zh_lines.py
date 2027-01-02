@@ -24,6 +24,138 @@ CHAPTERS = {
 
 ZH = {
     # ------------------------------------------------------------------ the opening
+    "Somebody rides the train every day without a ticket. You can't check everyone.":
+        "有人天天坐火车不买票。你不可能查每一个人。<bookmark mark='a'/>那就在心里抛个硬币：五十个乘客里，碰运气查一个。<bookmark mark='b'/>单看哪一天，他几乎肯定能混过去。坐上五百次，他几乎肯定混不过去。<bookmark mark='c'/>这办法花费很少，也不用记任何东西。但几乎肯定，不等于肯定。要是漏掉一次就全完了呢？",
+    # ------------------------------------------------------------------ the opening
+    "Stand in front of a cliff and shout a phone number. A moment later it comes back to you.":
+        "站在悬崖对面，大声喊出一个电话号码。过一会儿，它传了回来。<bookmark mark='a'/>你一听到就再喊一遍，它又会传回来。<bookmark mark='b'/>你没有写下来，也没有用心去记。号码存在空气里，在你和岩壁之间的某个地方。<bookmark mark='c'/>最早的计算机里，有一台就是这样存数字的。",
+    # ------------------------------------------------------------------ the opening
+    "An orchestra of a hundred follows one stick.":
+        "一百人的乐团跟着一根指挥棒。<bookmark mark='a'/>每个人都踩着拍子动，谁也不用问。但拍子再快，也快不过最难的那一段。<bookmark mark='b'/>再看四个朋友抬着一张床下楼梯。没有指挥棒，也没有拍子。他们只说：好了吗？好了。走。<bookmark mark='c'/>几乎每块芯片都是乐团。能不能造一块像抬床那样工作的？",
+    # ------------------------------------------------------------------ the opening
+    "Your neighbour slams a door, and nothing happens.":
+        "邻居重重关了一下门，什么也没发生。<bookmark mark='a'/>他们关了十万下，你墙上的一幅画掉了下来。<bookmark mark='b'/>他们从没进过你家，也没碰过那幅画。中间那堵墙本该把你们隔开，对举止正常的人，它也做到了。<bookmark mark='c'/>现在，假设那位邻居知道那幅画，而且是故意的。",
+    # ------------------------------------------------------------------ the opening
+    "Write your name in wet sand at the edge of the sea.":
+        "在海边的湿沙上写下你的名字。<bookmark mark='a'/>不到一分钟，浪就把它抹平了。<bookmark mark='b'/>但只要在它消失之前再描一遍，你可以让它在那里留一下午。用这种办法留住名字很傻。可是沙子便宜，而且整片沙滩都是。<bookmark mark='c'/>几乎每台计算机的主存都是这样工作的。那么它得多久把所有东西重写一遍？",
+    # ------------------------------------------------------------------ the opening
+    "There are eighty thousand seats in a big stadium, and you find yours in a few minutes.":
+        "大体育场有八万个座位，你几分钟就能找到自己的。<bookmark mark='a'/>你不会一个一个地试。票上写着排和座。<bookmark mark='b'/>于是你先走到那一排，再沿着它走过去。两段短路，不用找。<bookmark mark='c'/>有几百万个单元的存储器，也是这样找到其中一个。可是每个座位上坐的是什么呢？",
+    # ------------------------------------------------------------------ the opening
+    "A carpenter doesn't walk to the shed for every screw.":
+        "木匠不会为了每颗螺丝都跑一趟库房。<bookmark mark='a'/>这一分钟要用的几样东西，就在围裙口袋里，伸手就到。<bookmark mark='b'/>围裙里装十六样东西，不是一万六千样。快就快在这里：你从来不用找。<bookmark mark='c'/>处理器也系着一条围裙。它每秒往里面伸手几十亿次，一次拿两样，同时放回第三样。",
+    # ------------------------------------------------------------------ the opening
+    "Press shuffle, and fifteen songs come out in a jumbled order, each of them once.":
+        "按下随机播放，十五首歌乱着顺序放出来，每首恰好一次。<bookmark mark='a'/>你会想，播放器得有一张清单，或者一对骰子。<bookmark mark='b'/>假设都没有。它只有四个比特，每次挪一格，再加一个门。<bookmark mark='c'/>这就足够走遍全部十五首，没有一首重复，顺序看上去像碰运气。这么一点东西，怎么能做到这么多？",
+    # ------------------------------------------------------------------ the opening
+    "A friend reads you a long number, one digit at a time, and at the end you must say whether it divides by three.":
+        "朋友给你念一个很长的数，一次一位，最后你得说出它能不能被三整除。<bookmark mark='a'/>要把它写下来吗？它可能有一千位。<bookmark mark='b'/>你听到的大部分都可以扔掉。但不能全扔。<bookmark mark='c'/>所以谜题来了：脑子里最少要留住什么？又怎么能肯定，没有人能记得更少？",
+    # ------------------------------------------------------------------ the opening
+    "A door has two buttons, zero and one. It opens when it sees one, zero, one, one.":
+        "一扇门有两个按钮，零和一。看到一、零、一、一，它就打开。<bookmark mark='a'/>一只猴子跑来，把按钮按了几十下。门该开吗？<bookmark mark='b'/>这把锁可以把装好以来的每一次按键都记下来。<bookmark mark='c'/>但没有必要。它只需要知道，密码已经对上了几位。要记的东西很少，但已经够了。",
+    # ------------------------------------------------------------------ the opening
+    "You run for a train as the doors are closing.":
+        "车门正在关，你冲向火车。<bookmark mark='a'/>几乎每一次，你要么上去了，要么没上去。<bookmark mark='b'/>但偶尔，门会夹住你的外套。这时你两边都不是，车开不了，谁也说不准要多久。<bookmark mark='c'/>按键什么时候来，由不得计算机，有时正好赶在门关上的那一刻。那时计算机会怎么办？",
+    # ------------------------------------------------------------------ the opening
+    "How long should the green light last at a crossing?":
+        "过马路的绿灯应该亮多久？<bookmark mark='a'/>一个少年只要四秒。<bookmark mark='b'/>这没有用。绿灯得等可能过马路的人里最慢的那一个，再多留一点时间保险。<bookmark mark='c'/>每台计算机的每个时钟，都得有人这样算一遍。差一丝一毫，车流开动的时候，就还有人在路中间。",
+    # ------------------------------------------------------------------ the opening
+    "To lift a boat from a low river to a high one, you can't just open a gate. The water would rush straight through.":
+        "要把船从低处的河送到高处的河，不能只开一道闸门。水会一下子冲过来。<bookmark mark='a'/>所以船闸有两道门，而且从不同时打开。<bookmark mark='b'/>船从第一道门进来，门在它身后关上。<bookmark mark='c'/>然后第二道门才打开。一条船，走一步。要让比特在计算机里一步一步地走，造的也是这样的东西。",
+    # ------------------------------------------------------------------ the opening
+    "Two people meet in a narrow corridor. Both step to the left. Both step to the right. Both say sorry.":
+        "两个人在窄窄的走廊里迎面碰上。都往左让。都往右让。都说对不起。<bookmark mark='a'/>这支舞你也跳过。最后总有人稍稍偏向一边，你们就过去了。<bookmark mark='b'/>通常一秒钟就好。但没有哪条规律保证它。<bookmark mark='c'/>两个人越是势均力敌，拖得就越久。锁存器跳的正是这支舞，只不过用的是电压。",
+    # ------------------------------------------------------------------ the opening
+    "Stand two playing cards on a table, and lean one against the other.":
+        "在桌上立两张扑克牌，让它们互相靠着。<bookmark mark='a'/>哪一张都没法单独站住。每一张站得住，只是因为另一张站着。<bookmark mark='b'/>把手拿开，它们还立着。没有人扶，它们自己保持着这个样子。<bookmark mark='c'/>两个门能不能也这样互相撑着，把一个一或者零留住？",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Next time: we put it all together. We have gates, adders, registers and memory. Part 6 wires them into Pebble, a complete thirty-two-bit computer built from NAND gates. It fetches its own instructions from memory and carries them out, one after another. And the first thing it runs is a program more than two thousand years old.":
+        "下一次：把这一切装到一起。我们已经有了门、加法器、寄存器和存储器。第6部分把它们接成 Pebble，一台完全由与非门搭成的三十二位计算机。它自己从存储器里取出指令，一条接一条地执行。而它最先运行的，是一个两千多年前的程序。",
+    # ------------------------------------------------------------------ the opening
+    "There are seven problems, with full solutions in the notes. Pause on any of them. The sixth asks you to build something with our circuit library. The last one, with the star, is research: prove that a toy tracker never misses a hammered row, and then ask what a real one would also have to worry about.":
+        "一共七道题，笔记里有完整解答。随时暂停。第六题请你用我们的电路库造点东西。最后一题带星号，是研究题：证明一个玩具追踪器绝不会漏掉被锤打的行，再问一问，真实的追踪器还要操心什么。",
+    # ------------------------------------------------------------------ the opening
+    "In practice, chip designers have special tools that check every place where a signal crosses from one clock to another. Servers use memory that repairs a single flipped bit by itself, and they keep sweeping through it, looking for more. And machines with a few states are everywhere: in washing machines, in network connections, in the programs that read other programs.":
+        "在实践中，芯片设计者有专门的工具，检查信号从一个时钟跨到另一个时钟的每一处地方。服务器用的内存能自己修好一个翻转的比特，还不停地扫过全部内容，寻找更多。而只有几个状态的机器到处都是：洗衣机里，网络连接里，读别的程序的程序里。",
+    # ------------------------------------------------------------------ the opening
+    "You'll meet all of this again. In Part 6 the registers and the clock become a working computer. Part 9 is about hiding how slow this cheap memory is. The machines with a handful of states come back in Part 12, when we ask what they can never do. The shift registers return to catch errors, and to keep secrets. And Rowhammer comes back as a way to break into things.":
+        "这一切你都会再遇到。在第6部分，寄存器和时钟会变成一台能工作的计算机。第9部分讲的是，怎样掩盖这种便宜的存储器有多慢。只有几个状态的机器会在第12部分回来，那时我们要问，什么是它们永远做不到的。移位寄存器会回来抓错误、守秘密。而行锤会作为一种入侵的手段回来。",
+    # ------------------------------------------------------------------ the opening
+    "So where does this stand?":
+        "那么现在走到哪一步了？<bookmark mark='a'/>2021年和2023年，研究者发现，破坏能影响到更远的行，而且让一行长时间开着，翻转会更容易。<bookmark mark='b'/>2024年，DDR5 内存标准加入了一种叫 PRAC 的机制。每一行都有一个计数器，芯片还可以要求暂停。它有多安全，仍然取决于细节。<bookmark mark='c'/>2024年的另一个设计 CoMeT，用一种巧妙的“草图”来计数，有时会数多，但按它自己的规则，绝不会数少。代价是多做一些刷新。<bookmark mark='d'/>截至2026年11月，一个好的研究问题是：怎样证明一套完整的防护真的有效。2026年6月一篇叫 AutoPRAC 的预印本报告说，自动检查器在一个提议的 PRAC 设计里发现了缺陷。这是他们的说法，我们没有核实。大家想要的是一个证明，而且代价是芯片付得起的。",
+    # ------------------------------------------------------------------ the opening
+    "The other way is to count. A counter for every row would mean millions of them. But we only care about the rows that are opened very often, and in 1982 Jayadev Misra and David Gries found a way to catch those with a handful of counters.":
+        "另一种办法是计数。每行一个计数器，就要几百万个。但我们只关心那些被打开得特别频繁的行。1982年，杰亚德夫·米斯拉和大卫·格里斯找到了办法，用几个计数器就能抓住它们。<bookmark mark='a'/>准备 k 个计数器。一行如果已经有计数器，就加一。没有的话，给它一个空闲的。如果没有空闲的，所有计数器都减一，减到零的就腾出来。刷新过一行的邻居之后，也把它的计数器腾出来。<bookmark mark='b'/>计数器每集体减一次，就有 k 加一次打开互相抵消。这不可能经常发生，所以没有哪个计数会比真实值低很多。<bookmark mark='c'/>于是，计数到了上限的一半，就刷新邻居。对 W 次打开，只要计数器够多，至少二 W 除以 T 个，在这个模型里就没有哪一行能悄悄到达上限。<bookmark mark='d'/>按2014年的上限，每个存储体二十个计数器就够了。一万次的时候，要二百七十七个。一千次的时候，将近三千个。2020年一个叫 Graphene 的设计用的就是同样的想法，还处理了我们这个玩具没有考虑的现实细节。",
+    # ------------------------------------------------------------------ the opening
+    "The simplest defence came with the discovery itself: toss a coin.":
+        "最简单的防护和这个发现一起提出来：抛硬币。<bookmark mark='a'/>每打开一行，就以一个很小的概率 p 刷新它的邻居。这是我们简化过的版本。<bookmark mark='b'/>攻击者要赢，就得连续打开 T 次，中间一次刷新也没有。这个概率是一减 p，自己乘自己 T 次，缩小得非常快。<bookmark mark='c'/>要小到什么程度？假设每个存储体，一整年里我们只允许百分之一的出事机会。把一年里这种倒霉的连续可能结束的每个时刻都数上，再乘以一次的概率。即使这些连续彼此重叠，这也是个安全的高估。<bookmark mark='d'/>如果要打开十三万九千次才能翻转一个比特，p 大约取万分之三就行。一万次的时候，大约百分之零点四。一千次的时候，将近百分之四，这些额外的刷新就开始让你付出代价了。这是个模型，有它自己的假设。它不能为真实的芯片作保证。",
+    # ------------------------------------------------------------------ the opening
+    "Rowhammer has become an arms race, and the numbers show who's winning.":
+        "行锤已经变成一场军备竞赛，数字说明谁占上风。<bookmark mark='a'/>2014年，要激活十三万九千次才能翻转一个比特。到2020年，一项研究关掉防护，测了一千五百多块芯片，发现有些较新的在一万次左右就撑不住了。最弱的一块，九千六百次就翻转了，由两侧的两行分摊。<bookmark mark='b'/>更小的单元存的电荷更少，彼此也靠得更近。许多较新的芯片更弱，虽然不是每一块都这样。<bookmark mark='c'/>而攻击者有的是本钱。如果没有别的事妨碍，两次刷新之间，有时间做将近一百四十万次激活。<bookmark mark='d'/>这是所需次数的一百多倍。",
+    # ------------------------------------------------------------------ the opening
+    "The explanation is a small, strange kind of arithmetic. There are only two numbers, and one plus one is zero. That's exactly what an exclusive-or gate does.":
+        "解释它的，是一种小小的、奇怪的算术。只有两个数，而且一加一等于零。这正是异或门做的事。<bookmark mark='a'/>把四个比特读成一个多项式：几个一，几个 x，几个 x 平方，几个 x 立方。把同一个门换一种接法，也就是所谓的伽罗瓦形式，看起来最清楚。<bookmark mark='b'/>每一次滴答，都把多项式乘以 x，所以每个比特往上挪一位。如果有一个从顶上掉出去，一条规则会把它放回下面：x 的四次方等于 x 立方加一。就像钟面，过了十二又回到一。<bookmark mark='c'/>所以这个寄存器只是在依次数 x 的各次幂，某个幂又回到一的时候，它就开始重复。两种接法，重复的周期一样长。<bookmark mark='d'/>规则选得好，也就是所谓“本原”的，x 的幂就会走遍除了全零以外的每一种样子。所罗门·戈洛姆在二十世纪五十年代弄清了这些，从那以后，这种寄存器一直在产生编码、密码和测试图样。",
+    # ------------------------------------------------------------------ the opening
+    "You can find those groups by taking a machine and splitting its states.":
+        "要找到这些组，可以拿一台机器，把它的状态不断拆分。<bookmark mark='a'/>先分成两块：说“是”的状态，和说“不是”的状态。<bookmark mark='b'/>然后问同一块里的每个状态：读到零，或者读到一，你去哪一块？如果两个状态回答不同，它们就不可能相同，把它们拆开。这里一和四表现一样，二和五也一样，但和一、四不同。所以这一块分成两半。<bookmark mark='c'/>一直做下去，直到再也拆不开。剩下三块：零和三，一和四，二和五。这正好是三种余数。<bookmark mark='d'/>把每一块变成一个状态，就得到最小的机器。这是爱德华·摩尔的方法。1971年，约翰·霍普克罗夫特找到了一个快得多的。在文本里搜索模式的工具用的就是这样的想法，虽然并不是每一个都去找最小的机器。",
+    # ------------------------------------------------------------------ the opening
+    "In the 1950s John Myhill and Anil Nerode found a way to answer that without looking at any machine.":
+        "二十世纪五十年代，约翰·迈希尔和阿尼尔·内罗德找到了回答的办法，连机器都不用看。<bookmark mark='a'/>取一个数的两种开头。假如不管后面接什么数字，两者的答案总是一样。那就没有必要区分它们。称它们等价。<bookmark mark='b'/>现在把所有可能的开头这样分组。定理说：只有组数有限，有限的机器才能胜任，而且最小的机器正好每组一个状态。<bookmark mark='c'/>为什么？两个开头如果在不同的组，就有某个结尾能把它们分开，所以机器必须让它们处在不同的状态。这就是说，状态至少和组一样多。而这些组本身就是一台机器：读一个数字，就从一组走到另一组。<bookmark mark='d'/>对三的倍数，要紧的只有余数：零、一或二。三个组，所以三个状态就够了。我们那台六个状态的机器，多了三个。",
+    # ------------------------------------------------------------------ the opening
+    "Surely somebody can build a better flip-flop, one that never gets stuck? No. And there's a reason.":
+        "总有人能造出更好的、永远不会卡住的触发器吧？不能。而且有道理可讲。<bookmark mark='a'/>把锁存器做决定要用的时间，对着输入变化的时刻画出来。离滴答远的时候，很快。近一些，慢一些。而在某一个关键时刻，没有任何上限。<bookmark mark='b'/>莱斯利·兰波特把这叫做布里丹原理，论文写于1984年，发表于2012年。名字来自那头驴：它正好站在两堆干草的中间，结果饿死了。论证是这样的。一种输入通向零，另一种通向一，而电路对中间的一切都平滑地作出反应。所以在中间某处，有一种输入两边都不通向，不管你愿意等多久。<bookmark mark='c'/>风险没法消除。只能把它变得小到荒唐，那两个触发器做的就是这件事。",
+    # ------------------------------------------------------------------ the opening
+    "The cure is cheap. <bookmark mark='a'/> Pass the outside signal through two flip-flops in a row. The first one may get stuck in the middle. But nobody looks at it until the next tick, a whole cycle later, and then only the second flip-flop does. <bookmark mark='b'/> That one extra cycle gives it far longer to make up its mind. And every bit of waiting multiplies your safety. So instead of failing every ten hours, it fails about once in ten to the eighteen years. That's hundreds of millions of times the age of the universe, for one cycle of delay. <bookmark mark='c'/> This works for a single bit. If you do it to each wire of a whole number separately, the bits can arrive on different ticks and the number is garbled, so that needs other tricks. Thomas Chaney and Charles Molnar measured all this in 1973. For years before that, many engineers had refused to believe it happened at all.":
+        "解决办法很便宜。<bookmark mark='a'/>让外来的信号接连通过两个触发器。第一个可能会卡在中间。但在下一次滴答之前，没有人看它，那已经是一整个周期以后，而且只有第二个触发器会看。<bookmark mark='b'/>这多出来的一个周期，给了它长得多的时间拿定主意。而每多等一点，安全性就翻上几倍。于是它不再是每十小时出错一次，而是大约十的十八次方年一次。那是宇宙年龄的几亿倍，代价只是一个周期的延迟。<bookmark mark='c'/>这适用于单个比特。如果对一整个数的每根线分别这样做，各个比特可能在不同的滴答到达，数就乱了，所以那需要别的办法。托马斯·钱尼和查尔斯·莫尔纳在1973年测量了这一切。在那之前的许多年里，不少工程师根本不相信会有这种事。",
+    # ------------------------------------------------------------------ the opening
+    "One more thing. The clock's tick travels along wires too.":
+        "还有一件事。时钟的那一下滴答，也是沿着导线走的。<bookmark mark='a'/>所以它到达有些寄存器会比别的稍晚。这个差叫时钟偏斜。如果第二个寄存器的滴答来得晚，数据就有更多时间赶到，这是好事。<bookmark mark='b'/>但还有第二条规则，晚到对它是坏事。最快的信号不能来得太早，把第二个寄存器还在接收的值给盖掉。<bookmark mark='c'/>注意第二条规则里少了什么：时钟周期的长度。信号太慢，可以把时钟放慢。信号太快，世界上没有哪个时钟救得了你。这块芯片就是坏的。所以设计者在太快的路径里加入延迟，还精心搭起导线的树，让那一下滴答在几皮秒之内到达几十亿个晶体管。",
+    # ------------------------------------------------------------------ the opening
+    "An open latch is a problem if its output feeds back into its own input. While the door is open, the signal can race round and round.":
+        "如果一个打开的锁存器，输出又接回自己的输入，就麻烦了。门开着的时候，信号会一圈一圈地跑。<bookmark mark='a'/>所以用两个锁存器排成一列，就像船闸的两道门。时钟低的时候，第一个，叫主锁存器，跟着 D 走；第二个，从锁存器，保持不动。时钟上升时，第一个关上，把 D 关在里面。第二个打开，把这个值交给 Q。<bookmark mark='b'/>它们从不同时打开，至少理想情况是这样。在真实的芯片里，设计者得保证这一点。这里是模拟结果。只要 D 在上升沿前后稳定，Q 就在沿后不久取到它的值。<bookmark mark='c'/>这就是边沿触发的触发器。它把平滑流动的时间变成一步一步。",
+    # ------------------------------------------------------------------ the opening
+    "That latch has two inputs, and a combination you must never use. Here's how to get rid of both problems.":
+        "那个锁存器有两个输入，还有一种绝不能用的组合。这样就能把两个问题都去掉。<bookmark mark='a'/>只用一个数据输入 D，和一个使能 E。置位信号来自 D，复位信号来自 D 的反面，而且只有 E 是一的时候才算数。所以只要输入稳定，就不可能同时要求两件事。<bookmark mark='b'/>把 E 想成一扇门。门开着，Q 跟着 D 走，慢几个门延迟。门一关，Q 就留住那一刻的 D，之后 D 爱怎么变都行。在真实的电路里，关门前后 D 得稳住一小会儿。这就是 D 锁存器，这里是逐门模拟的。",
+    # ------------------------------------------------------------------ the opening
+    "Zoom in on that middle point, because everything is decided there.":
+        "把中间那个点放大，因为一切都在那里决定。<bookmark mark='a'/>靠得这么近，方程几乎变成直线，用这个小矩阵就能描述。<bookmark mark='b'/>它有两个特殊的方向。沿着对角线，两个电压一起动，那个数是负四。共同的移动会慢慢消失。横穿对角线的，是两个电压的差，那里的数是正二。任何不平衡都会变大，而且越大，长得越快。<bookmark mark='c'/>那么锁存器要多久才能决定？这取决于一开始偏离平衡多远。偏得稍多一点，很快。非常接近完美的平衡，就要更久。而且没有上限：起点越近，时间越长。更好的电路能让它快一些，但永远不会快到零。",
+    # ------------------------------------------------------------------ the opening
+    "Two gates in a loop make a memory. Put three inverters in a loop, and you get something else.":
+        "两个门接成环，就是存储器。三个反相器接成环，得到的是另一种东西。<bookmark mark='a'/>每一个都想让自己的输出和输入相反。绕过奇数个再回来，你就和自己矛盾了。所以在我们的模型里，这个环永远停不下来。一个变化绕着它一圈一圈地追。每个信号每三个门延迟翻转一次，六个门延迟重复一次。真实的环也会这样，只要它的门放大得足够。<bookmark mark='b'/>它叫环形振荡器。芯片厂用它测量新工艺有多快。它是个便宜的时钟。而它那微小的、无法预测的抖动，是处理器取得真随机数的来源之一。",
+    # ------------------------------------------------------------------ the opening
+    "Here is the latch again. Its inputs are called S bar and R bar, for set and reset. The bar means the input acts when it's zero.":
+        "还是那个锁存器。它的输入叫 S 非和 R 非，代表置位和复位。上面那一横表示，输入为零时才起作用。<bookmark mark='a'/>与非门只要有一个输入是零，就输出一。所以把 S 非拉到零，Q 就变成一。这时下面的门看到两个一，它的输出 Q 非就是零。这个零绕回来，把 Q 稳在一。<bookmark mark='b'/>现在松开 S 非。什么都没变。Q 非还是零，让 Q 一直是一。锁存器记得自己被置位过。<bookmark mark='c'/>把 R 非拉到零，同样的事反过来发生。Q 变成零，松手以后也不变。<bookmark mark='d'/>有一件事是禁止的：两个都拉到零。这时两个输出都是一，没有任何意义。如果两个同时松开，锁存器就不知道该往哪边倒了。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
     "Press a doorbell and it rings. Let go and it stops.":
         "按下门铃，它响；松手，它停。<bookmark mark='a'/>再按笔记本电脑的电源键，它开机。<bookmark mark='b'/>再按一次同一个键，它关机。同一根手指，同一个按键，结果却不同。<bookmark mark='c'/>门铃只知道此刻发生了什么。笔记本却必须记得自己上次做了什么。<bookmark mark='d'/>可是计算机是用开关搭成的，而开关一松手就忘了。那么，怎样用没有记忆的零件造出记忆？",
     # ------------------------------------------------------------------ Hook

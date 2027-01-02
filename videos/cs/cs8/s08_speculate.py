@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, OooChart, bar_chart,
                                   box, fmt, load, mono, phase_legend)
@@ -14,9 +15,25 @@ from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Speculate(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.recorded()
         self.numbers()
+
+    def way_in(self):
+        with self.voiceover(
+            "On election night in 1948 the Chicago Tribune had to go to press before the votes were counted. So "
+            "it printed a guess: Dewey Defeats Truman. <bookmark mark='a'/> Truman won. Two days later he held up "
+            "that front page, with a very big grin. <bookmark mark='b'/> The guess wasn't the mistake. Sending it "
+            "out was. <bookmark mark='c'/> Could you guess early, work on, and let nobody see until you're sure?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.newspaper(2.8), B.say_(r'1948', '#FFD166', 130), buff=0.9), r"``Dewey Defeats Truman''"),
+                B.Panel(B.row(D.person(2.5), D.newspaper(2.2), pix.cross(1.2), buff=0.5), r"Truman won"),
+                B.Panel(B.row(B.pic('dice', 2.0), pix.tick(1.0), D.newspaper(2.0), B.arrow(), B.people(4, '#8E9AAD', h=1.0, cols=2), pix.cross(1.0), buff=0.4), r"guessing is fine. publishing isn't"),
+                B.Panel(B.row(B.pic('dice', 2.0), B.arrow(), B.pic('safe', 2.5), B.say_(r'?', '#FFD166', 130), buff=0.7), r"keep it in until you're sure"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Speculation", r"How does a machine run ahead of what it knows?", lit=(1995,), extra=((1995, r"Pentium Pro: \ 40 in flight"),), part=PART, said="Chapter seven. Speculation.")
@@ -28,15 +45,14 @@ class Speculate(WatchScene):
             n = max(a + b for a, b, _ in rows)
             return VGroup(*[Rectangle(width=w * b, height=h, stroke_width=0, fill_color=c, fill_opacity=0.9).move_to([w * (a + b / 2 - n / 2), -0.58 * k, 0]) for k, (a, b, c) in enumerate(rows)])
         with self.voiceover(
-            "Prediction lets fetch proceed before a branch resolves. <bookmark mark='a'/> Fetch follows a predicted "
-            "direction and target, within its bandwidth limits. <bookmark mark='b'/> Younger operations may be "
-            "renamed and execute when their operands, resources and ordering rules allow. <bookmark mark='c'/> "
-            "Ordered retirement prevents younger architectural effects from committing past an unresolved older "
-            "branch. It does not keep every physical result or cache effect inside the reorder buffer. <bookmark "
-            "mark='d'/> A wrong direction or target discards younger work, repairs register mappings and recovery "
-            "state, and redirects fetch. Our simulator rebuilds its alias table from surviving entries. Physical "
-            "processors use different mixtures of checkpoints and rollback; checkpoint availability and front-end "
-            "refill affect recovery time. A single-cycle universal repair rule would be misleading."
+            
+            "Now put guessing and the ring together. <bookmark mark='a'/> At a branch, the machine guesses which "
+            "way to go and keeps fetching. <bookmark mark='b'/> The instructions after it get registers, and they "
+            "run as soon as their numbers are ready. <bookmark mark='c'/> But they can't leave the ring until the "
+            "branch is settled. So nothing official happens on a guess. <bookmark mark='d'/> If the guess was "
+            "wrong, throw the younger work away, put the register table back as it was, and fetch from the right "
+            "place. Our simulator works the table out again from what's left. Real chips often keep a snapshot, "
+            "and how long it takes depends on the chip."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("two_paths", 2.8), label("?", font_size=170, color=HEAD), buff=0.8), r"guess, run ahead, keep the receipts", HEAD),
@@ -64,15 +80,14 @@ class Speculate(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_corner(UR, buff=0.3).shift(DOWN * 1.4)
         pen = tl[13]["t"][1] - tl[2]["t"][1] if len(tl) > 13 else 0
         with self.voiceover(
-            "This is a recorded branch redirect in the functional core. Grey covers fetch and decode; the other "
-            "colors distinguish waiting, execution, completion and retirement. <bookmark mark='a'/> The prediction "
-            "follows a same-length entry into the letter-comparison path. <bookmark mark='b'/> Eleven displayed "
-            "younger entries are later squashed. They reached different stages; some executed and some only waited. "
-            "<bookmark mark='c'/> The resolved branch selects the different-length path. No younger entry has "
-            "retired, but its resource use and any modeled cache effects still matter. <bookmark mark='d'/> The "
-            "chart measures about eight cycles from the branch's rename to the first refetched instruction's "
-            "rename. That interval includes branch execution and front-end progress. Recovery penalty depends on "
-            "the timestamps and configuration; it is not a universal constant for all branches or processors."
+            
+            "Here's a wrong guess, recorded as it happened in our core. Grey is fetching. The other colours show "
+            "waiting, running, done and made official. <bookmark mark='a'/> The machine guesses that the lengths "
+            "match, and goes off to compare the letters. <bookmark mark='b'/> These eleven instructions are on "
+            "the wrong path. Some ran. Some only waited. <bookmark mark='c'/> Then the branch is settled. The "
+            "lengths are different. All eleven are thrown out, and not one of them ever counted. <bookmark "
+            "mark='d'/> From the branch coming in to the right path coming in takes about eight cycles. That's "
+            "this branch, on this core. Others cost more, or less."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ch.heads), FadeIn(leg), LaggedStart(*[FadeIn(r) for r in ch.rows[:3]]),
                       *[FadeIn(VGroup(ch.bars[i], ch.commits[i])) for i in range(2)])
@@ -112,16 +127,15 @@ class Speculate(WatchScene):
             label(rf"{t['stats']['wrong_path_loads']:,} loads on wrong paths", font_size=22, color=INF),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(RIGHT, buff=0.5).shift(UP * 0.3)
         with self.voiceover(
-            "These four functional-core runs differ in prediction policy. <bookmark mark='a'/> Always-taken "
-            "prediction gives about zero point six nine retired instructions per cycle. <bookmark mark='b'/> "
-            "Two-bit and tournament prediction give about one point eight seven and one point eight nine. <bookmark "
-            "mark='c'/> The oracle-assisted setting gives about three point one six. It knows correct-path "
-            "outcomes, yet this implementation still records two redirects and one memory-order violation, so its label must not imply zero recovery events. <bookmark mark='d'/> In the tournament "
-            "run, the model counts twenty-two thousand two hundred ninety-six branch redirects and two hundred "
-            "fifty-three thousand seven hundred sixty-four squashed renamed entries. That is about thirty-one "
-            "percent of the retired count, not thirty-one percent extra executed instructions. Some entries never "
-            "issued. Separately, twenty-eight thousand nine hundred five loads execute on wrong paths in the "
-            "modeled memory system."
+            
+            "How much does a good guess matter? Here is one chapter on four versions of our core. <bookmark "
+            "mark='a'/> Always guess taken, and it finishes about zero point six nine instructions per cycle. "
+            "<bookmark mark='b'/> With two-bit counters it's about one point eight seven. With a tournament, one "
+            "point eight nine. <bookmark mark='c'/> Tell it the answers in advance, and it gets to about three "
+            "point one six. Even then it had to go back three times. <bookmark mark='d'/> The tournament version "
+            "guessed wrong twenty-two thousand two hundred and ninety-six times. It threw away about a quarter of "
+            "a million instructions, or thirty-one for every hundred that counted. Many of those never ran. But "
+            "nearly twenty-nine thousand loads did, on the wrong path. Remember those."
         ) as vo:
             self.play(FadeIn(head), FadeIn(yl), FadeIn(ch[0]))
             for mk, ks in (("a", [0]), ("b", [1, 2]), ("c", [3])):
@@ -135,4 +149,3 @@ class Speculate(WatchScene):
             self.play(LaggedStart(*[FadeIn(s) for s in stats], lag_ratio=0.4))
         self.wait(0.3)
         self.clear_scene()
-

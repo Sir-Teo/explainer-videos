@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import (BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, KIND_COLOR, LIMIT, NO, PART, WIRE, YES,
                                   axis_plot, load)
@@ -23,8 +24,24 @@ def block(w, h, text, color=CTRL, font_size=22):
 class Race(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.race()
         self.table()
+
+    def way_in(self):
+        with self.voiceover(
+            "You can cross town on foot, by bus or by taxi. <bookmark mark='a'/> The walk is free, and it takes "
+            "an hour. The taxi takes ten minutes, and it costs you. <bookmark mark='b'/> Nobody can say which is "
+            "best until you tell them what a minute is worth. <bookmark mark='c'/> We now have six ways to add "
+            "two numbers, and the currency is gates. What does a minute cost?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2), B.pic('bus', 2.8), B.pic('taxi', 2.8), buff=0.9), r"three ways across town"),
+                B.Panel(B.row(B.named(D.person(1.9), r'60 min', '#4CD98A', 60), B.named(B.pic('taxi', 2.8), r'10 min', '#FFD166', 60), buff=1.8), r"free and slow, or fast and dear"),
+                B.Panel(B.row(B.pic('clock', 2.3), B.say_(r'$=$'), D.coin(1.0), B.say_(r'?', '#FFD166', 130), buff=0.6), r"what is a minute worth?"),
+                B.Panel(B.row(pix.math('a + b', '#5AC8FA', 130), B.arrow(), B.say_(r'6 ways', '#FFD166', 120), buff=0.8), r"and the price is in gates"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"The adders, raced", r"Which adder is fastest, and what does it cost?", lit=(1962,), part=PART, said="Chapter five. The adders, raced.")

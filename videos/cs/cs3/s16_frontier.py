@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import PART, load, gate, wire
 
@@ -25,10 +26,26 @@ class Frontier(WatchScene):
 
     def construct(self):
         self.card()
+        self.way_in()
         self.census()
         self.wall()
         self.elimination()
         self.mcsp()
+
+    def way_in(self):
+        with self.voiceover(
+            "You know a way home that takes ten minutes. Is it the quickest? <bookmark mark='a'/> You could find "
+            "a better one tomorrow, by luck. But to be sure there's nothing better, you'd have to rule out every "
+            "other way. <bookmark mark='b'/> In a village you could walk them all. <bookmark mark='c'/> In a city "
+            "you never could. Small circuits are the village. Let's see where the city begins."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(picture('house'), B.say_(r'10 min', '#FFD166', 120), buff=0.9), r"is it the quickest?"),
+                B.Panel(picture("maze > ?"), r"rule out every other way"),
+                B.Panel(B.row(*[picture('house').scale(0.45) for _ in range(3)], pix.tick(1.2), buff=0.5), r"a village: try them all"),
+                B.Panel(B.city(6.0), r"a city: nobody can"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ the smallest circuit", r"Can we find the best circuit, \ and can we "
@@ -140,17 +157,16 @@ class Frontier(WatchScene):
         cases.move_to(RIGHT * 2.5 + UP * 1.65)
         steps.scale(0.88).move_to(DOWN * 0.65)
         with self.voiceover(
-            "How are the lower bounds that do exist proved? Almost all of them by one idea, gate elimination. "
-            "<bookmark mark='a'/> Fix one input to a constant. <bookmark mark='b'/> A gate that input fed becomes "
-            "a constant, a copy, or an inverted copy of its other input. Simplify constants and copies, and fold "
-            "inversions into following gates; sometimes further gates disappear too. <bookmark mark='c'/> Choose the function so cleverly that, whatever the circuit, some input "
-            "can always be fixed to remove at least three gates, and what remains is a function of the same kind with "
-            "one input fewer. Then induction on the number of inputs gives three n. <bookmark mark='d'/> Norbert Blum "
-            "reached three n in 1984. It took thirty-two years to add one eighty-sixth of n, and six more to reach three "
-            "point one n, each by a longer case analysis of how a minimal circuit can look, for functions called affine "
-            "dispersers, which stay non-constant on every large affine subspace. A November 2026 preprint by "
-            "Mishra and Santhanam reports four n minus a logarithmic term, by eliminating independent parameters "
-            "rather than only fixing input variables. The bound is still linear, a long way from two to the n over n."
+            
+            "How do people prove that a function needs many gates? Almost always with one idea, called gate "
+            "elimination. <bookmark mark='a'/> Fix one input to a constant. <bookmark mark='b'/> Now a gate it "
+            "fed has less to do. It always gives the same answer, or it only copies or flips its other input. So "
+            "you can remove it, and sometimes other gates go with it. <bookmark mark='c'/> Choose the function so "
+            "cleverly that, in any circuit, some input always takes at least three gates with it. What's left is "
+            "the same kind of function, with one input fewer. So n inputs need about three n gates. <bookmark "
+            "mark='d'/> Norbert Blum got to three n in 1984. It took thirty-two years to add one eighty-sixth of "
+            "n, and six more to reach three point one. The November 2026 preprint reports four n minus a "
+            "logarithmic term. All of that is still a straight line, and two to the n over n is a cliff."
         ) as vo:
             self.play(FadeIn(head), FadeIn(example), FadeIn(cases))
             for mk, st in zip("abc", steps[:3]):
@@ -169,17 +185,16 @@ class Frontier(WatchScene):
         def circuit():
             return pix.tree((r"", (r"", "$a$", "$b$"), (r"", "$b$", "$c$")), dx=1.1, dy=1.1, color=GATE, r=0.4, size=50)
         with self.voiceover(
-            "So ask a computer the question directly. <bookmark mark='a'/> Given the truth table of a function and a "
-            "number s, is there a circuit of at most s gates? This is the minimum circuit size problem. "
-            "<bookmark mark='b'/> It is in NP, the class Part 26 defines: a small circuit, once found, is easy to check "
-            "against every row. Is it as hard as everything in NP? Leonid Levin wondered in the 1970s, Valentine "
-            "Kabanets and Jin-Yi Cai made the question famous in 2000, and it is still open. "
-            "<bookmark mark='c'/> In 2022 Shuichi Hirahara proved the version with some rows left unspecified NP-hard, "
-            "the closest anyone has come. <bookmark mark='d'/> And the question reaches cryptography: Yanyi Liu and "
-            "Rafael Pass proved in 2020 that one-way functions, the foundation of Parts 29 and 30, exist exactly when a "
-            "time-bounded version of Kolmogorov complexity is mildly hard on average. <bookmark mark='e'/> This young "
-            "field, meta-complexity, asks how hard it is to tell how hard something is, and it is one of the most "
-            "active in theory today."
+            
+            "So ask a computer the question directly. <bookmark mark='a'/> Here is a function's truth table, and "
+            "a number s. Is there a circuit with at most s gates? That's called the minimum circuit size problem. "
+            "<bookmark mark='b'/> If somebody hands you a small circuit, it's easy to check. Is it hard to find "
+            "one? People have asked since the 1970s, and nobody knows. <bookmark mark='c'/> In 2022 Shuichi "
+            "Hirahara proved that it is hard when some rows of the table are left blank. That's the closest "
+            "anyone has come. <bookmark mark='d'/> Cryptography hangs on a question like this. In 2020 Yanyi Liu "
+            "and Rafael Pass proved that secret codes of a basic kind exist exactly when a related measure of "
+            "complexity is mildly hard to compute on average. <bookmark mark='e'/> So how hard is it to tell how "
+            "hard something is? This young field is called meta-complexity."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("eye", 2.2), pix.math("?", HEAD, 180), buff=0.9), r"put the question to a computer", HEAD),

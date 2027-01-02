@@ -84,12 +84,11 @@ class Outro(WatchScene):
             (r"machine-checked arithmetic", [54]),
         ], font_size=26)
         with self.voiceover(
-            "Where this comes back. Part 6 wires this ALU into Pebble, and Part 7 adds the multiplier and the "
-            "divider to its pipeline. The parallel prefix returns in Part 10 as the scan, a basic tool of parallel "
-            "programming. Overflow and integer types come back in the compiler of Part 13 and in the security of Part "
-            "55. Big integers and fast multiplication meet in Part 19 and drive public-key cryptography in Part 30. "
-            "Rounding and conditioning return in optimization and in Part 52's real numbers, and machine-checked "
-            "arithmetic in Part 54."
+            
+            "You'll meet all of this again. In Part 6 this unit becomes the heart of our computer, and Part 7 "
+            "adds the multiplier and the divider. The tree of carries comes back in Part 10, where thousands of "
+            "processors add things up together. Overflow comes back as a way to break into programs. Huge "
+            "multiplications drive the secret codes of Part 30. And rounding never goes away."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -114,10 +113,10 @@ class Outro(WatchScene):
             r"a midpoint. \ Recheck candidates; \ what would certify the search?",
         ], font_size=22)
         with self.voiceover(
-            "Seven problems, with full solutions in the part's notes. Pause on any of them. The sixth is a build "
-            "problem: it asks you to use this series' arithmetic library yourself. The last, marked with a star, is a "
-            "research problem: a bounded search for hard single-precision exponential inputs. Separate the fast "
-            "screen from high-precision candidate checks, and ask what would certify its coverage."
+            
+            "There are seven problems, with full solutions in the notes. Pause on any of them. The sixth asks you "
+            "to build something with our arithmetic library. The last one, with the star, is research: hunt for "
+            "the inputs that are hardest to round, and ask how you'd know you had found them all."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -128,10 +127,11 @@ class Outro(WatchScene):
         loop = VGroup(gate_pair()).move_to(DOWN * 0.3)
         q = label(r"how does a circuit remember?", font_size=30, color=HEAD).next_to(loop, DOWN, buff=0.5)
         with self.voiceover(
-            "Next time: memory and time. Every circuit in this part forgets its answer the moment its inputs change. "
-            "Feed a gate's output back into its own input, and it can remember. Part 5 builds latches and flip-flops, "
-            "the clock that keeps them in step, the strange physics of metastability, finite state machines, and the "
-            "registers and memories Pebble will run on."
+            
+            "Next time: memory and time. Every circuit so far forgets its answer the moment its inputs change. "
+            "But feed a gate's output back into its own input, and it can remember. Part 5 builds memory out of "
+            "that loop, and the clock that keeps everything in step. And we meet a strange thing that can happen "
+            "when a circuit can't make up its mind."
         ):
             self.play(FadeIn(nxt), FadeIn(loop), FadeIn(q))
         self.wait(0.5)

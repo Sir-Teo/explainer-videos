@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, STAGES, YES,
                                   PipeFigure, box, fmt, load, mono)
@@ -10,9 +14,26 @@ from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FU
 class Precise(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.rule()
         self.stale()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a power cut at the bank. Five people were in the middle of sending money. <bookmark "
+            "mark='a'/> When the lights come back, which payments went through? Which never started? <bookmark "
+            "mark='b'/> The worst answer is half: the money left one account and never reached the other. "
+            "<bookmark mark='c'/> You want a clean line: everything before it done, everything after it never "
+            "begun. Can a pipeline draw it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.bank_building(3.0), B.pic('power_cut', 2.4), buff=0.9), r"a power cut at the bank"),
+                B.Panel(B.row(*[pix.box(str(k), '#5AC8FA', 80, w=1.3, h=1.3) for k in range(1, 6)], B.say_(r'?', '#FFD166', 130), buff=0.3), r"which ones went through?"),
+                B.Panel(B.row(D.sack(1.8), B.arrow(), pix.cross(1.1), D.person(2.1), buff=0.6), r"the worst case: half done"),
+                B.Panel(B.row(*[pix.box(str(k), '#4CD98A', 80, w=1.3, h=1.3) for k in (1, 2, 3)], Line(UP * 1.5, DOWN * 1.5, stroke_width=10, color='#FFD166'), *[pix.box(str(k), '#5B6678', 80, w=1.3, h=1.3) for k in (4, 5)], buff=0.35), r"done, and never begun"),
+            ])
+        self.clear_scene()
 
     def card(self):
         chapter(self, 10, r"Precise exceptions", r"Where exactly was the machine when it stopped?")
@@ -31,14 +52,14 @@ class Precise(WatchScene):
             label('precise architectural state: older effects committed; \\\\ faulting instruction obeys its policy; no younger effects committed', font_size=26, color=HEAD),
         ).arrange(DOWN, buff=0.25).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "An exception needs a precise architectural boundary. <bookmark mark='a'/> In this sketch, Pebble's custom "
-            "policy treats division by zero as a fault. The divide is in execute, with older and younger instructions "
-            "around it. RISC-V's M extension instead defines a result for division by zero. <bookmark mark='b'/> At a "
-            "precise fault, older instructions have committed their architectural effects; the faulting instruction "
-            "follows its defined side-effect policy, and younger instructions have not committed theirs. Pebble stops "
-            "and reports the divide's address. An operating system could use such a boundary for recovery, but this "
-            "simulator implements no operating-system resume mechanism. Cache and predictor effects are a separate "
-            "question."
+            
+            
+            "Here are five instructions in the pipe, and one of them goes wrong. <bookmark mark='a'/> It's trying "
+            "to divide by zero. On Pebble that's an error, though RISC-V simply defines an answer. The ones ahead "
+            "of it aren't quite finished. The ones behind it have already started. So where is the program, "
+            "exactly? <bookmark mark='b'/> We want a clean line. Everything before the divide is done, and "
+            "nothing after it has left a mark that the program can see. Then we can report the address, and an "
+            "operating system could fix the problem and carry on. Ours just stops."
         ) as vo:
             self.play(FadeIn(head), FadeIn(fig), FadeIn(tk))
             vo.wait_until("a")
@@ -67,14 +88,14 @@ class Precise(WatchScene):
                                                                                     buff=0.08)
         demo.to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Separate detecting a fault from committing it. <bookmark mark='a'/> The model records a detected problem "
-            "with its instruction. <bookmark mark='b'/> When that instruction reaches write-back, it stops the machine "
-            "and discards younger work. Older operations have completed. Stores occur in MEM only after older "
-            "instructions have passed the stages where this model can discover a fault. <bookmark mark='c'/> In this "
-            "test, the first store commits, the divide faults, and the younger store does not change memory. The final "
-            "architectural state and fault address agree with the emulator. That is the tested promise; it does not "
-            "erase all microarchitectural traces of younger activity. Out-of-order execution needs additional "
-            "machinery to preserve the same boundary."
+            
+            
+            "The trick is to notice the trouble early, and act on it late. <bookmark mark='a'/> When an "
+            "instruction goes wrong, don't stop. Just pin a note to it. <bookmark mark='b'/> The note travels "
+            "down the pipe. When that instruction reaches the last stage, everything older has finished. Now stop "
+            "the machine, and throw away everything younger. <bookmark mark='c'/> Here's a test. The first store "
+            "goes through. The divide fails. And the second store never touches memory. The result is exactly "
+            "what our simple emulator says it should be."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(steps[0]))
@@ -113,14 +134,15 @@ class Precise(WatchScene):
             label('RISC-V \\texttt{fence.i}: same-hart fetch ordering; \\\\ other harts, migration and x86 need their specified protocols', font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Self-modifying code exposes another boundary. <bookmark mark='a'/> This loop changes the offset in its "
-            "own load. <bookmark mark='b'/> The sequential emulator and gate machine give thirty-one, while this "
-            "predicted pipeline gives twenty-six. <bookmark mark='c'/> Fetch can revisit the load before the older "
-            "store updates its encoding. Without prediction the redirect happens to refetch the newer word; that is "
-            "accidental. Instruction-fetch synchronization is ISA-specific. RISC-V fence dot i orders a hart's "
-            "already-visible prior stores before its later fetches; other harts and operating-system migration need "
-            "broader protocols. x86 also specifies self- and cross-modification rules. Our Pebble model implements no "
-            "instruction fence, so this example demonstrates its explicit limitation."
+            
+            
+            "Here's a place where the pipeline shows through. <bookmark mark='a'/> This loop changes one of its "
+            "own instructions as it runs. <bookmark mark='b'/> On our simple machine the answer is thirty-one. On "
+            "the pipeline with prediction, it's twenty-six. <bookmark mark='c'/> The pipeline is in such a hurry "
+            "that it fetches the old instruction before the new one has been written. If you switch prediction "
+            "off, the answer comes out right, but only by luck. Real processors have rules for this. RISC-V has a "
+            "special instruction that says: everything I've written, see it before you fetch again. Pebble has "
+            "none, so here is a program it gets wrong."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code))
             vo.wait_until("b")

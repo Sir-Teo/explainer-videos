@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import DATA, FUNC, HEAD, INF, NO, PART, YES, chapter, load
 
@@ -7,9 +11,25 @@ from videos.cs.cs7.common import DATA, FUNC, HEAD, INF, NO, PART, YES, chapter, 
 class Structural(WatchScene):
     def construct(self):
         chapter(self, 4, r"Structural hazards", r"What if two instructions need the same part at once?")
+        self.way_in()
         self.hazards()
         self.memory()
         self.divider()
+
+    def way_in(self):
+        with self.voiceover(
+            "Five people, one bathroom, half past seven in the morning. <bookmark mark='a'/> Everybody has a "
+            "plan. And all five plans say: bathroom, now. <bookmark mark='b'/> You can queue, and be late. Or you "
+            "can build a second bathroom. <bookmark mark='c'/> A pipeline has mornings like that too: two "
+            "instructions, one part, the same tick of the clock."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(5, '#5AC8FA', h=1.3), picture('door'), buff=0.9), r"five people, one bathroom"),
+                B.Panel(B.row(B.pic('clipboard', 2.2), B.say_(r'7:30', '#FFD166', 150), buff=0.9), r"every plan says: now"),
+                B.Panel(B.row(B.pic('hourglass', 2.2), B.say_(r'or', GREY_A, 70), picture('door'), picture('door'), buff=0.8), r"queue, or build another"),
+                B.Panel(B.row(pix.box(r'lw', '#5AC8FA', 80, w=1.9, h=1.3), B.arrow(), D.chip(2.0), B.arrow().rotate(PI), pix.box(r'sw', '#FF7A7A', 80, w=1.9, h=1.3), buff=0.35), r"two instructions, one part"),
+            ])
+        self.clear_scene()
 
     # ------------------------------------------------------------------
     def hazards(self):

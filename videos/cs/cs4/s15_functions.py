@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, load, sci
 
@@ -15,9 +16,25 @@ from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, I
 class Functions(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.reduce()
         self.minimax()
         self.cordic()
+
+    def way_in(self):
+        with self.voiceover(
+            "Press the sine key on a calculator, and you get ten digits at once. <bookmark mark='a'/> Look "
+            "inside, and there's no triangle in there, and no circle. <bookmark mark='b'/> There isn't a list of "
+            "every answer either. There are far too many angles for that. <bookmark mark='c'/> All the chip can "
+            "do is add, multiply and shift. So where does the sine come from?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.calculator(2.6), B.say_(r'$\sin 40^\circ$', '#FFD166', 120), buff=0.9), r"ten digits at once"),
+                B.Panel(B.row(B.crossed(Triangle(color='#5AC8FA', stroke_width=7).scale(1.2)), B.crossed(Circle(radius=1.1, color='#4CD98A', stroke_width=7)), buff=1.4), r"no triangles inside"),
+                B.Panel(B.crossed(B.table_(4.0, 2.6)), r"no list of answers"),
+                B.Panel(B.row(*[pix.mono(t, c, 130) for t, c in (('+', '#5AC8FA'), ('x', '#4CD98A'), ('<<', '#FFD166'))], B.arrow(), B.say_(r'$\sin$', WHITE, 120), buff=0.7), r"only these"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Computing sin, exp and log", r"How does a chip compute a sine?", lit=(1959, 1972), part=PART, said="Chapter fourteen. Computing sine, exp and log.")
@@ -145,4 +162,3 @@ class Functions(WatchScene):
                 self.play(Transform(cur, v), run_time=0.5)
         self.wait(0.3)
         self.clear_scene()
-

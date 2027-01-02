@@ -75,11 +75,11 @@ class Outro(WatchScene):
             (r"the Job's ledger", [7, 9, 10, 13, 16, 17]),
         ], font_size=26)
         with self.voiceover(
-            "Where this comes back. Part 7 cuts the single-cycle machine's long path into a pipeline, and Part 8 runs "
-            "instructions out of order. Part 9 builds the memory hierarchy behind the loads and stores. Part 11 turns "
-            "jump-and-link into a calling convention, and Part 13 writes a compiler whose output runs on Pebble. "
-            "Interrupts and exceptions become an operating system in Parts 31 and 32. And the ledger gains a row each "
-            "time the Job gets faster, from better hardware or better ideas."
+            
+            "From here on, this machine gets faster. Part 7 cuts its long cycle into pieces, and Part 8 lets "
+            "instructions overtake each other. In Part 13 we write a compiler for it, and in Part 31 it gets an "
+            "operating system. And every time the Job speeds up, through better hardware or a better idea, we add "
+            "a row to the ledger."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -96,11 +96,12 @@ class Outro(WatchScene):
             (r"co-simulation", r"chip teams check RTL against an instruction-set model, \ exactly as this part did"),
         ])
         with self.voiceover(
-            "In practice: RISC-V now runs in microcontrollers and data centres, ARM in phones and laptops, x86 in PCs "
-            "and servers. QEMU runs one instruction set on another, the same idea as our emulator. Simulators like "
-            "gem5 are where processors are designed before they are built. Every microcontroller's peripherals are "
-            "addresses. And every chip team checks its hardware description against an instruction-set model, "
-            "running random programs on both, exactly as this part did."
+            
+            "In practice, three families of instructions run most of the world. ARM is in phones and laptops, x86 "
+            "in PCs and servers, and RISC-V is spreading from tiny controllers to data centres. Programs that "
+            "pretend to be another machine, like our emulator, are everyday tools, and new processors are tried "
+            "out that way before they're built. And chip teams check their designs the way we did: with random "
+            "programs, against a model they trust."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -121,9 +122,10 @@ class Outro(WatchScene):
             "$\\bigstar$ \\textit{Research.} \\ Add boundary-value generation; \\ rerun all nine mutants. \\ Define operand classes and demonstrate coverage; \\ state what remains unproved.",
         ], font_size=22)
         with self.voiceover(
-            "Seven problems, with full solutions in the part's notes. Pause on any of them. The sixth is a build "
-            "problem: it asks you to change the Job's program yourself and measure what a small idea buys. The last, "
-            "marked with a star, is a research problem about the tests themselves."
+            
+            "There are seven problems, with full solutions in the notes. Pause on any of them. In the sixth, you "
+            "change the Job's program yourself, and measure how much one small idea saves. The last one, with the "
+            "star, is a research problem about the tests."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -138,10 +140,11 @@ class Outro(WatchScene):
         q = label(r"five instructions at once: \ what could go wrong?", font_size=30, color=HEAD).next_to(stages, DOWN,
                                                                                                     buff=0.6)
         with self.voiceover(
-            "Next time, Act Two begins: making it fast. Pebble's clock waits for the slowest instruction. Part 7 cuts "
-            "the datapath into five stages, like an assembly line, so that five instructions are in flight at once and "
-            "the clock can run several times faster. Then we find out everything that goes wrong when an instruction "
-            "needs a result that has not been written yet."
+            
+            "Next time, we make it fast. Right now every instruction waits for the slowest one. Part 7 cuts the "
+            "machine into five stages, like an assembly line, so that five instructions are on the move at once "
+            "and the clock can run several times faster. And then we find out what goes wrong, when an "
+            "instruction needs a number that hasn't been written yet."
         ):
             self.play(FadeIn(nxt), LaggedStart(*[FadeIn(s, shift=RIGHT * 0.2) for s in stages], lag_ratio=0.2),
                       FadeIn(q))

@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES, load, wave
 
@@ -15,9 +18,26 @@ def box(w, h, text, color=CTRL, font_size=26):
 class Timing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.windows()
         self.fmax()
         self.skew()
+
+    def way_in(self):
+        with self.voiceover(
+            "How long should the green light last at a crossing? <bookmark mark='a'/> A teenager needs four "
+            "seconds. <bookmark mark='b'/> It doesn't matter. The light has to wait for the slowest person who "
+            "might cross, and then a little longer to be safe. <bookmark mark='c'/> Somebody has to work that out "
+            "for every clock in every computer. Get it wrong by a hair, and somebody is still in the road when "
+            "the traffic starts."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(VGroup(RoundedRectangle(width=1.3, height=3.2, corner_radius=0.3, stroke_width=0, fill_color='#2B3340', fill_opacity=1), Dot([0, 1.0, 0], radius=0.4, color='#5A2A2A'), Dot([0, 0, 0], radius=0.4, color='#5A4A20'), Dot([0, -1.0, 0], radius=0.4, color='#4CD98A')), B.say_(r'?', '#FFD166', 150), buff=1.0), r"how long should it stay green?"),
+                B.Panel(B.row(D.person(2.2, '#5AC8FA'), B.arrow(), B.say_(r'4 s', '#4CD98A', 130), buff=0.7), r"the quickest one"),
+                B.Panel(B.row(D.person(2.2, '#FF7A7A'), B.arrow(), B.say_(r'20 s', '#FF7A7A', 130), B.say_(r'$+$', WHITE, 100), B.pic('hourglass', 1.6), buff=0.5), r"it must wait for the slowest"),
+                B.Panel(B.row(D.chip(2.4), B.pic('clock', 2.3), buff=1.0), r"every clock in every computer"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"How fast can the clock go?", r"What sets the length of a clock cycle?", part=PART, said="Chapter four. How fast can the clock go?")
@@ -148,16 +168,16 @@ class Timing(WatchScene):
         br = BraceBetweenPoints([e1, -0.95, 0], [e2, -0.95, 0], direction=DOWN, color=CLOCK, buff=0.05)
         bl = MathTex(r"\delta", font_size=26, color=CLOCK).next_to(br, DOWN, buff=0.05)
         with self.voiceover(
-            "One more effect, because a clock signal is a wire too. <bookmark mark='a'/> It reaches different "
-            "registers at slightly different times; call the difference delta, the clock skew. A late clock at "
-            "the second register gives the data more time to arrive, which helps the setup inequality. <bookmark "
-            "mark='b'/> But it hurts the second one, the hold condition: the fastest path from the first register "
-            "must not change the second register's input before that register has finished capturing its old "
-            "value. <bookmark mark='c'/> Notice what is missing from that inequality: the clock period. In this "
-            "timing model, a longer period relaxes setup. It does not relax hold. Use maximum clock-to-Q and "
-            "logic delays for setup, and minimum delays for hold; a hold failure needs a path or clocking change. "
-            "So design tools insert extra delay into paths that are too fast, and engineers build balanced trees "
-            "of wires that deliver the clock to billions of transistors within a few picoseconds of each other."
+            
+            "One more thing. The clock's tick travels along wires too. <bookmark mark='a'/> So it reaches some "
+            "registers slightly later than others. That lateness is called skew. If the tick comes late at the "
+            "second register, the data has more time to get there, and that helps. <bookmark mark='b'/> But "
+            "there's a second rule, and lateness hurts that one. The fastest signal mustn't arrive too soon, and "
+            "overwrite a value that the second register is still taking in. <bookmark mark='c'/> Now notice "
+            "what's missing from that second rule: the length of the clock cycle. If a signal is too slow, you "
+            "can slow the clock down. If it's too fast, no clock in the world will save you. The chip is broken. "
+            "So designers put extra delay into paths that are too quick, and they build careful trees of wires, "
+            "so that the tick reaches billions of transistors within a few picoseconds."
         ) as vo:
             self.play(FadeIn(head), Create(w1), Create(w2))
             vo.wait_until("a")

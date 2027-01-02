@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import ADV, CTRL, DATA, FUNC, HEAD, INF, LIMIT, NO, PART, YES, load
 
@@ -13,8 +14,25 @@ from videos.cs.cs2.common import ADV, CTRL, DATA, FUNC, HEAD, INF, LIMIT, NO, PA
 class Cardinality(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rationals()
         self.cantor()
+
+    def way_in(self):
+        with self.voiceover(
+            "A hotel has endless rooms, and every one is taken. A traveller walks in and asks for a bed. "
+            "<bookmark mark='a'/> No problem, says the manager. Everyone moves one room along, and room one is "
+            "free. <bookmark mark='b'/> David Hilbert used to tell this story. Full doesn't mean what you think "
+            "when there is no last room. <bookmark mark='c'/> Now a bus pulls up, with one passenger for every "
+            "fraction there is. Will they all fit?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("hotel + p1"), r"full, and someone wants a bed"),
+                B.Panel(B.row(B.say_(r'$1$', '#4CD98A', 120), B.arrow(), B.say_(r'$2$', '#5AC8FA', 120), B.arrow(), B.say_(r'$3$', '#5AC8FA', 120), B.arrow(), B.say_(r'$\cdots$', '#5AC8FA', 120), buff=0.45), r"everyone moves along one"),
+                B.Panel(picture("door > door > door > ..."), r"there is no last room"),
+                B.Panel(B.row(B.pic('bus', 3.0), B.say_(r'$\tfrac12\ \ \tfrac13\ \ \tfrac23\ \ \tfrac14\ \cdots$', '#FFD166', 90), buff=0.8), r"a passenger for every fraction"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Sizes of infinity", r"When are two infinite sets the same size?", lit=(1874, 1891), part=PART, said="Chapter seven. Sizes of infinity.")

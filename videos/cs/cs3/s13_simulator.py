@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from explainer.cs.gates import junction
 from videos.cs.cs3.common import CODE, COST, CTRL, DATA, HEAD, NO, PART, WIRE, YES, gate, load, wire
@@ -10,10 +13,27 @@ from videos.cs.cs3.common import CODE, COST, CTRL, DATA, HEAD, NO, PART, WIRE, Y
 class Simulator(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.netlist()
         self.bitparallel()
         self.nandify()
         self.verify()
+
+    def way_in(self):
+        with self.voiceover(
+            "You've drawn a new chip. Now you send the drawing to a factory, and wait for months. <bookmark "
+            "mark='a'/> If there's one mistake in it, you can't get in there with a screwdriver. You pay again, "
+            "and wait again. <bookmark mark='b'/> So nobody works like that. You build the chip first inside a "
+            "computer that already exists. <bookmark mark='c'/> There, a mistake costs you an afternoon. Ours "
+            "fits on one page."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.blueprint(2.6), B.arrow(), D.chip_fab(3.0), buff=0.8), r"a drawing goes to the factory"),
+                B.Panel(picture("!wrench"), r"you can't repair it"),
+                B.Panel(B.row(D.laptop(3.0), B.arrow(), D.chip(2.0), buff=0.8), r"so build it in software first"),
+                B.Panel(picture("bug > clock"), r"a mistake costs an afternoon"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Our hardware layer", r"How will this series simulate a computer, gate by gate?", part=PART, said="Chapter twelve. Our hardware layer.")

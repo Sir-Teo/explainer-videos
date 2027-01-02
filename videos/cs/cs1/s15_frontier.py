@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, LIMIT, NO, PART, YES, fmt, load, say,
                                   spacetime_mob)
@@ -17,11 +18,28 @@ class Frontier(WatchScene):
 
     def construct(self):
         self.card()
+        self.way_in()
         self.proof()
         self.antihydra()
         self.walk()
         self.odds()
         self.zfc()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's a mouse in your house, and you want to be sure it can never get out. <bookmark mark='a'/> "
+            "You could watch it for the rest of your life. <bookmark mark='b'/> Or you could walk round once, and "
+            "check that every hole in every room only leads to another room. <bookmark mark='c'/> That's how you "
+            "show something goes on forever without waiting forever. And for some machines, nobody has managed to "
+            "find the walls."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("rat > house"), r"can it ever get out?"),
+                B.Panel(picture("eye > hourglass*3"), r"watch it forever"),
+                B.Panel(picture("maze"), r"or check every way out"),
+                B.Panel(picture("maze > ?"), r"some walls nobody has found"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Frontier: \ the edge of the knowable", r"Where does mechanical certainty run out?", lit=(2016, 2024, 2025), part=PART, extra=((2016, r"a 7{,}910-state machine beyond ZFC"), (2024, r"BB(5) proved; Antihydra"),
@@ -46,17 +64,16 @@ class Frontier(WatchScene):
                 g.add(pix.cells([""] * 6, color=GREY_D, lit=range(k, k + 3), hue=CTRL, side=0.5).move_to([0, -0.6 * k, 0]))
             return g
         with self.voiceover(
-            "Chapter thirteen ended on the proof that the five-state busy beaver is forty-seven million, one hundred "
-            "and seventy-six thousand, eight hundred and seventy. How do you prove that a machine never halts, when "
-            "running it cannot? <bookmark mark='a'/> With a certificate: a set of configurations that contains the "
-            "starting one, is closed under taking a step, and contains no halting configuration. If such a set exists, "
-            "the machine is trapped in it forever. It is the invariant method of Part 2, applied to machines. "
-            "<bookmark mark='b'/> The bbchallenge collaboration built deciders that search for certificates of "
-            "different shapes: a configuration that repeats; one that repeats shifted along the tape; tapes always built "
-            "from a finite set of pieces; and, most powerful, sets of tapes recognised by a finite automaton, which "
-            "Part 12 will build. <bookmark mark='c'/> Of about a hundred million five-state machines, all but thirteen "
-            "fell to these deciders, and the thirteen sporadic machines each needed an argument of its own. Every step "
-            "of the proof was checked by a proof assistant, which Part 54 explains."
+            
+            "The five-state record is forty-seven million, one hundred and seventy-six thousand, eight hundred "
+            "and seventy steps. To be sure of it, you must show that the machines still running never stop. How? "
+            "<bookmark mark='a'/> You build a trap. Find a set of configurations that contains the start, that no "
+            "step can leave, and that has no halting configuration in it. Then the machine is caught forever. "
+            "<bookmark mark='b'/> The bbchallenge collaboration wrote programs, called deciders, that look for "
+            "such traps. Some machines repeat themselves. Some repeat, but shifted along the tape. Some only ever "
+            "build tapes from a small set of pieces. <bookmark mark='c'/> Out of about a hundred million "
+            "five-state machines, all but thirteen fell to the deciders. Each of those thirteen needed an "
+            "argument of its own. And a program called a proof assistant checked every step."
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(B.named(B.say_("47{,}176{,}870", HEAD, 110), r"the five-state record", GREY_A, 54), B.pic("repeat", 2.0), pix.math("?", HEAD, 180), buff=0.8), r"how do you prove a machine never stops?", HEAD),
@@ -109,14 +126,15 @@ class Frontier(WatchScene):
             MathTex(r"\text{halts} \iff c = -1", font_size=32, color=LIMIT),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to(RIGHT * 4.6 + UP * 0.3)
         with self.voiceover(
-            "BB(6) cannot be settled the way BB(5) was, because of machines like this one. <bookmark mark='a'/> "
-            "It is called Antihydra: six states, one missing transition that would halt it, found by mxdys in June "
-            "2024. <bookmark mark='b'/> We ran it here for a hundred million steps. It has not halted, and its tape has "
-            "grown to fourteen thousand cells. <bookmark mark='c'/> Racheline decoded what it is doing. It keeps two "
-            "numbers, h starting at eight, and a counter c at zero. Each round, if h is even the counter goes up by two, "
-            "and if h is odd it goes down by one; then h grows by half of itself, rounded down. The machine halts "
-            "exactly when the counter reaches minus one. Each round takes the machine longer than the last, so our "
-            "hundred million steps are only about twenty rounds."
+            
+            "Six states can't be settled the same way, because of machines like this one. <bookmark mark='a'/> "
+            "It's called Antihydra. It has six states and one missing entry, which would halt it. Someone who "
+            "goes by mxdys found it in June 2024. <bookmark mark='b'/> We ran it for a hundred million steps. It "
+            "hasn't halted, and its tape has grown to fourteen thousand cells. <bookmark mark='c'/> Racheline "
+            "worked out what it is doing. It keeps a number h, which starts at eight, and a counter, which starts "
+            "at zero. Each round, if h is even, the counter goes up two. If h is odd, it goes down one. Then h "
+            "grows by half of itself, rounded down. The machine halts exactly when the counter reaches minus one. "
+            "Rounds get longer and longer, so our hundred million steps are only about twenty of them."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -208,16 +226,17 @@ class Frontier(WatchScene):
                   font_size=22, color=GREY_A),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "How likely is that? Pretend the parities are fair coin tosses, and ask for q, the probability that the "
-            "counter ever falls by one below where it stands. <bookmark mark='a'/> Either the first toss takes it down "
-            "at once, or it goes up two, and must then fall three times, each with probability q. So q equals a half, "
-            "plus a half q cubed. <bookmark mark='b'/> The cubic factors, and the root below one is the golden ratio's "
-            "reciprocal, zero point six one eight. <bookmark mark='c'/> To reach minus one from a counter at c, it must "
-            "fall c plus one times: probability q to the c plus one, which after our million rounds is ten to the "
-            "minus one hundred and four thousand. <bookmark mark='d'/> Antihydra almost certainly never halts. But "
-            "the parities are not coin tosses: they are fixed by arithmetic. Proving that they behave like coins is a "
-            "problem of the same family as the Collatz conjecture and Kurt Mahler's three-halves problem of 1968, and "
-            "nobody knows how to do it. Until somebody does, BB(6) is unknown."
+            
+            "How likely is that? Pretend that odd and even are fair coin tosses. Let q be the chance that the "
+            "counter ever falls by one below where it stands. <bookmark mark='a'/> Half the time, the first toss "
+            "takes it down at once. Otherwise it goes up two, and then it must fall three times, each with chance "
+            "q. So q equals a half, plus a half q cubed. <bookmark mark='b'/> Solve that, and q is about zero "
+            "point six one eight. It's one over the golden ratio. <bookmark mark='c'/> From a counter at c, it "
+            "must fall c plus one times. After our million rounds, the chance of that is ten to the minus one "
+            "hundred and four thousand. <bookmark mark='d'/> So Antihydra almost certainly never halts. But these "
+            "aren't coin tosses. Arithmetic fixes every one of them, and nobody can prove that they behave like "
+            "coins. It's a relative of the Collatz conjecture, which is also open. Until somebody does, BB(6) is "
+            "unknown."
         ) as vo:
             self.play(FadeIn(head), FadeIn(steps[0]))
             vo.wait_until("a")
@@ -257,16 +276,16 @@ class Frontier(WatchScene):
                   font_size=22, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.25).shift(UP * 0.2)
         with self.voiceover(
-            "Somewhere above six states, knowledge does not merely become hard; it becomes impossible. "
-            "<bookmark mark='a'/> A Turing machine can search through every proof that follows from the axioms of set "
-            "theory, halting if it ever finds a contradiction. If the axioms are consistent it never halts, and Gödel's "
-            "theorem, which Part 25 proves, says the axioms cannot prove that. So its busy-beaver value can never be "
-            "proved. <bookmark mark='b'/> In 2016 Adam Yedidia and Scott Aaronson built such a machine with seven "
-            "thousand nine hundred and ten states. Since then, smaller ones: seven hundred and forty-five in 2023, six "
-            "hundred and thirty-six in 2024, and four hundred and thirty-two in 2025, though the newest constructions "
-            "have not yet been formally verified. <bookmark mark='c'/> So the busy-beaver function is known up to five, "
-            "unknown at six, and unknowable by 432. Exactly where the line falls is one of the open questions at the "
-            "border of computer science and logic, and a problem in this part's set."
+            
+            "Somewhere above six states, it stops being hard to know and becomes impossible. <bookmark mark='a'/> "
+            "Build a Turing machine that searches every proof from the axioms of set theory, and halts if it "
+            "finds a contradiction. If the axioms are consistent, it never halts. But by Gödel's theorem, the "
+            "axioms can't prove that. So they can't settle the busy beaver for a machine of that size. <bookmark "
+            "mark='b'/> In 2016 Adam Yedidia and Scott Aaronson built such a machine with seven thousand nine "
+            "hundred and ten states. Others have shrunk it since: to six hundred and thirty-six in 2024, and four "
+            "hundred and thirty-two in 2025, though the newest ones haven't been formally verified. <bookmark "
+            "mark='c'/> So the busy beaver is known up to five, unknown at six, and unknowable by 432. Nobody can "
+            "say exactly where the line falls."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(yt), FadeIn(yl))
             vo.wait_until("a")

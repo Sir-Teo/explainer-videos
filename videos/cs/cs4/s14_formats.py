@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, load, sci
 
@@ -20,7 +23,23 @@ def layout_bar(e, m, unit=0.17, h=0.36):
 class Formats(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.ml()
+
+    def way_in(self):
+        with self.voiceover(
+            "You want to send a friend a hundred holiday photos. <bookmark mark='a'/> You shrink them first. Look "
+            "closely and a little detail is gone, but your friend will never notice, and they arrive in a quarter "
+            "of the time. <bookmark mark='b'/> A large neural network has billions of numbers to send back and "
+            "forth. <bookmark mark='c'/> How much detail could you throw away there before anybody noticed?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.pic('photo', 2.0) for _ in range(4)], buff=0.35), r"a hundred photos"),
+                B.Panel(B.row(B.pic('photo', 2.8), B.arrow(), B.pic('photo', 1.3), buff=0.8), r"smaller, and nobody minds"),
+                B.Panel(B.row(D.neural_net(3.0), B.say_(r'billions', '#FFD166', 110), buff=0.9), r"numbers going back and forth"),
+                B.Panel(B.row(B.say_(r'32 bits', '#5AC8FA', 110), B.arrow(), B.say_(r'?', '#FFD166', 170), buff=0.8), r"how few would do?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Beyond IEEE", r"Why does machine learning want fewer bits?", lit=(2017, 2022), part=PART, said="Chapter thirteen. Beyond IEEE.")
@@ -52,16 +71,15 @@ class Formats(WatchScene):
             label(r"FP8 (2022): \ E4M3 for weights and activations, \ E5M2 for gradients", font_size=24, color=INF),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Machine learning answered that question in an unusual way. <bookmark mark='a'/> Google Brain's bfloat16 "
-            "shares the high-bit layout of a single-precision float: eight exponent bits and seven fraction bits. "
-            "Conversion normally rounds, rather than just discarding the low bits. IEEE's half precision made the opposite choice, five exponent bits and ten of fraction. "
-            "<bookmark mark='b'/> For many neural networks, bfloat16 is useful. Gradients span many decades, and its "
-            "wide exponent range reduces underflow compared with binary16. Many models tolerate low precision, "
-            "but not every quantity does; accumulation and training recipes still matter. <bookmark mark='c'/> Fewer bits also means more "
-            "numbers per transfer from memory, which is usually the real bottleneck, and a significand multiplier's area grows roughly "
-            "with the square of the fraction width. In 2022 the industry agreed on two eight-bit formats, one with "
-            "more precision for weights and activations and one with more range for gradients. Part 17 of AI, Built "
-            "trains a model in these formats and measures what they cost."
+            
+            "Neural networks made an unusual choice. <bookmark mark='a'/> Google's bfloat16 keeps the same eight "
+            "bits for the size of the number as an ordinary float does, and only seven bits for the digits. The "
+            "older sixteen-bit format does the opposite: five bits for the size, and ten for the digits. "
+            "<bookmark mark='b'/> In training, some numbers are enormously smaller than others. A wide range "
+            "stops the small ones from vanishing to zero. And many networks don't mind rough digits, though not "
+            "every step is so forgiving. <bookmark mark='c'/> Half the bits also means twice as many numbers in "
+            "every trip to memory, which is usually what holds you up. The multipliers get smaller too. In 2022 "
+            "the industry went down to eight bits, with one format for more precision and one for more range."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bars))
             vo.wait_until("a")
@@ -72,4 +90,3 @@ class Formats(WatchScene):
             self.play(FadeIn(pts[2]), FadeIn(pts[3]))
         self.wait(0.3)
         self.clear_scene()
-

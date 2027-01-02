@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import BG, DATA, HEAD, NO, PART, YES, chapter, load, mono
 
@@ -35,10 +39,26 @@ class Predict(WatchScene):
     def construct(self):
         chapter(self, 7, r"Predicting branches", r"Can the past predict a branch?", lit=(1981,),
                 extra=((1981, r"Smith's branch predictors"),))
+        self.way_in()
         self.static()
         self.counters()
         self.fsm()
         self.table()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your colleague takes the stairs every day. Tomorrow? The stairs, of course. <bookmark mark='a'/> "
+            "Then one morning they take the lift, with a heavy box. <bookmark mark='b'/> Do you change your mind "
+            "about them? One odd day shouldn't wipe out a hundred ordinary ones. <bookmark mark='c'/> But if they "
+            "take it again the next day, something has changed. That much common sense fits in two bits."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('steps', 2.6), B.say_(r'every day', '#4CD98A', 100), buff=0.9), r"the stairs, always"),
+                B.Panel(B.row(D.person(2.2), D.parcel(1.7), D.elevator(2.6), buff=0.6), r"one day, the lift"),
+                B.Panel(B.row(pix.cells((1, 1, 1, 0), side=1.2, size=70, lit=(3,)), B.say_(r'?', '#FFD166', 140), buff=0.8), r"does one day change your mind?"),
+                B.Panel(B.row(pix.cells((1, 0), side=1.7, size=100, lit=(0, 1)), buff=0), r"common sense, in two bits"),
+            ])
+        self.clear_scene()
 
     # ------------------------------------------------------------------
     def static(self):

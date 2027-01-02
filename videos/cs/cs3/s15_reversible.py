@@ -4,6 +4,9 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES
 
@@ -11,9 +14,25 @@ from videos.cs.cs3.common import COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WI
 class Reversible(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.forgetting()
         self.toffoli()
         self.future()
+
+    def way_in(self):
+        with self.voiceover(
+            "I added two numbers and got seven. Which two? <bookmark mark='a'/> You can't tell. Five and two, "
+            "three and four: the answer has forgotten where it came from. <bookmark mark='b'/> Your computer "
+            "forgets like that billions of times a second, and nobody seems to mind. <bookmark mark='c'/> But in "
+            "the 1960s a physicist worked out that forgetting has a price, and that it's paid in heat."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'$? + ? = 7$', '#FFD166', 170)), r"which two numbers?"),
+                B.Panel(B.row(B.say_(r'$5 + 2$', '#5AC8FA', 110), B.say_(r'$3 + 4$', '#4CD98A', 110), B.arrow(), B.say_(r'7', WHITE, 170), buff=0.8), r"the answer has forgotten"),
+                B.Panel(B.row(D.chip(2.4), B.arrow(), B.crossed(B.say_(r'$5 + 2$', '#5AC8FA', 130)), buff=0.8), r"chips throw it away"),
+                B.Panel(picture("chip > flame"), r"and the price is heat"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"Gates that forget nothing", r"Does computing have to cost energy?", part=PART, said="Chapter fourteen. Gates that forget nothing.")

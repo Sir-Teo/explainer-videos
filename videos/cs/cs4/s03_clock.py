@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, bit_cells, load
 
@@ -39,10 +40,27 @@ def arc_path(w, a, steps, color=HEAD):
 class Clock(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.unsigned()
         self.twos()
         self.negate()
         self.overflow()
+
+    def way_in(self):
+        with self.voiceover(
+            "An old car has little wheels that count the miles. When it's brand new, they all say zero. <bookmark "
+            "mark='a'/> Now push the car backwards for one mile. The wheels turn back, and they say ninety-nine "
+            "thousand, nine hundred and ninety-nine. <bookmark mark='b'/> So on those wheels, all the nines means "
+            "minus one. Drive a mile forward, and you're at zero again. <bookmark mark='c'/> No minus sign "
+            "anywhere. Computers use the same trick."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.car(3.0), pix.cells((0, 0, 0, 0, 0), side=0.95, size=56), buff=0.7), r"a brand-new car"),
+                B.Panel(B.row(pix.cells((0, 0, 0, 0, 0), side=0.9, size=54), B.arrow(), pix.cells((9, 9, 9, 9, 9), side=0.9, size=54, color='#FF7A7A'), buff=0.5), r"one mile backwards"),
+                B.Panel(B.row(B.say_(r'99999', '#FF7A7A', 130), B.say_(r'$=$', WHITE, 110), B.say_(r'$-1$', '#4CD98A', 150), buff=0.7), r"all the nines: minus one"),
+                B.Panel(B.row(D.chip(2.4), B.say_(r'$-1$', '#4CD98A', 140), buff=1.0), r"no minus sign needed"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Integers on a clock", r"How does a fixed number of bits hold negative numbers?", part=PART, said="Chapter two. Integers on a clock.")
@@ -154,15 +172,16 @@ class Clock(WatchScene):
         langs = note(r"C: \ signed overflow is undefined behaviour; \ Java, Go: \ wraps; \ Rust: \ panics in debug "
                      r"builds; \ Python: \ never overflows (bignums)", font_size=20).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The clock has an edge, and crossing it is overflow. <bookmark mark='a'/> In signed four-bit arithmetic, "
-            "five plus four goes past seven and lands on minus seven. <bookmark mark='b'/> The adder cannot know "
-            "whether you meant signed or unsigned, so it reports both kinds of trouble. For unsigned numbers, overflow "
-            "is a carry out of the top bit. For signed numbers it is subtler: the result is wrong exactly when the "
-            "carry into the top bit differs from the carry out of it, which happens when two positives give a negative "
-            "or two negatives a positive. One exclusive-or gate detects it. <bookmark mark='c'/> Languages disagree "
-            "about what to do. In C, signed overflow is undefined behaviour, and compilers optimize as if it never "
-            "happens; Java and Go wrap around the clock; Rust panics in debug builds; Python's integers simply grow. "
-            "Integer overflow is still behind a steady stream of security holes."
+            
+            "The clock has an edge, and crossing it is called overflow. <bookmark mark='a'/> In signed four-bit "
+            "arithmetic, five plus four goes past seven and lands on minus seven. <bookmark mark='b'/> The adder "
+            "can't know whether you meant signed or unsigned numbers, so it watches for both kinds of trouble. "
+            "Unsigned is easy: a carry falls out of the top bit. Signed is subtler. The answer is wrong exactly "
+            "when the carry into the top bit differs from the carry out of it. That's when two positives give a "
+            "negative, or two negatives a positive. One exclusive-or gate spots it. <bookmark mark='c'/> "
+            "Languages disagree about what to do next. In C, anything may happen. Java and Go just wrap around. "
+            "Rust stops the program in debug builds, and Python's integers simply grow. Overflow is still behind "
+            "a steady stream of security holes."
         ) as vo:
             self.play(FadeIn(head), FadeIn(w))
             vo.wait_until("a")

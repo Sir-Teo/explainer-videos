@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, box, fmt,
                                   grid_table, load, mono)
@@ -16,10 +17,27 @@ STAGE_NAMES = [r"issue", r"read operands", r"execute done", r"write result"]
 class Scoreboard(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.history()
         self.stages()
         self.table()
         self.limits()
+
+    def way_in(self):
+        with self.voiceover(
+            "Ten builders are working on one house. The electrician can't start until the wall is up. <bookmark "
+            "mark='a'/> The plasterer mustn't cover the wall until the electrician has finished. And two of them "
+            "want the same ladder. <bookmark mark='b'/> So somebody stands in the yard with a clipboard. Who's "
+            "busy? Who's waiting, and for whom? <bookmark mark='c'/> In 1964 a computer was given a clipboard of "
+            "its own."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(picture('house'), B.people(10, '#5AC8FA', h=0.9, cols=5), buff=0.9), r"ten builders, one house"),
+                B.Panel(B.row(pix.box(r'wall', '#8E9AAD', 60), B.arrow(), B.pic('plug', 1.9), B.arrow(), pix.box(r'plaster', '#FFD166', 60), buff=0.4), r"one job waits for another"),
+                B.Panel(B.row(D.person(2.3), B.pic('clipboard', 2.5), buff=0.7), r"who's waiting for whom?"),
+                B.Panel(B.row(D.server_rack(2.6), B.pic('clipboard', 2.4), B.say_(r'1964', '#FFD166', 120), buff=0.8), r"a computer with a clipboard"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"The scoreboard", "How does dynamic scheduling keep track?", lit=(1964,), extra=((1964, r"CDC 6600: \ Thornton and Cray"),), part=PART, said="Chapter three. The scoreboard.")
@@ -41,15 +59,14 @@ class Scoreboard(WatchScene):
             label("a landmark in dynamic instruction scheduling", font_size=24, color=HIST),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "The Control Data 6600, delivered in 1964, is a landmark in dynamic instruction scheduling, associated "
-            "with Seymour Cray and James Thornton. <bookmark mark='a'/> Its ten functional units could overlap "
-            "different operations, subject to dependencies and shared resources. <bookmark mark='b'/> The "
-            "scoreboard tracked functional-unit availability, pending register writers and operand readiness. That "
-            "bookkeeping let instructions execute out of order while protecting their register dependencies. "
-            "<bookmark mark='c'/> The machine used a hundred-nanosecond clock. Historical peak floating-point rates "
-            "and application throughput are different measures, so we will focus on its scheduling mechanism rather "
-            "than a universal performance ranking. The important question is how several units cooperate without "
-            "changing the program's results."
+            
+            "The Control Data 6600 was delivered in 1964. It was designed by Seymour Cray, with James Thornton. "
+            "<bookmark mark='a'/> It had ten separate units for doing the work, and they could all be busy at "
+            "once. <bookmark mark='b'/> In the middle sat the scoreboard. It knew which units were busy, who was "
+            "about to write which register, and whose numbers were ready. So instructions could run out of order "
+            "without spoiling each other's results. <bookmark mark='c'/> Its clock ticked every hundred "
+            "nanoseconds, which is slow today. But the question it answered is still the same one: how do many "
+            "units work together, and still get the program right?"
         ) as vo:
             self.play(FadeIn(head))
             self.play(LaggedStart(*[FadeIn(b) for b in boxes], lag_ratio=0.08))
@@ -178,14 +195,14 @@ class Scoreboard(WatchScene):
     # ------------------------------------------------------------------
     def limits(self):
         with self.voiceover(
-            "This scoreboard handles several hazards by waiting. <bookmark mark='a'/> A pending writer blocks "
-            "another writer of the same register, and an earlier reader can delay a later writeback. <bookmark "
-            "mark='b'/> <bookmark mark='c'/> Dispatch is in program order: if the next instruction cannot reserve its "
-            "required unit, later instructions cannot dispatch past it. <bookmark mark='d'/> Tomasulo's algorithm "
-            "adds reservation stations, producer tags and direct result broadcast. Those remove register-name "
-            "hazards and decouple dispatch from immediate unit availability. Traditional Tomasulo still dispatches "
-            "in order, and still stalls when the needed station is full. It does not remove every limit listed "
-            "here."
+            
+            "The scoreboard has one answer to every problem: wait. <bookmark mark='a'/> If two instructions write "
+            "the same register, the second one waits. <bookmark mark='b'/> Numbers only travel through the "
+            "registers, so you wait for them to be written there. <bookmark mark='c'/> And if the next "
+            "instruction can't get the unit it needs, everybody behind it is stuck too. <bookmark mark='d'/> The "
+            "next machine does better. It names the value, not the register, and sends it straight to whoever is "
+            "waiting. It still takes instructions in order, though, and it still stops when it runs out of places "
+            "to wait."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.over(*[pix.box(t, INF, 44, w=3) for t in (r"in order", r"checked", r"or waiting")], buff=0.2), B.pic("hourglass", 2.2), buff=1.0), r"a scoreboard handles hazards by waiting", HEAD),

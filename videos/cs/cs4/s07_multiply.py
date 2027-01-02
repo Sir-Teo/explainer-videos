@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, KIND_COLOR, NO, PART, YES, axis_plot, load)
 
@@ -38,9 +41,26 @@ def dot_matrix(heights, x0=4.6, dx=0.42, y0=-2.2, dy=0.38, color=DATA):
 class Multiply(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.schoolbook()
         self.carry_save()
         self.tree()
+
+    def way_in(self):
+        with self.voiceover(
+            "Sixty-four tennis players, one trophy. That takes sixty-three matches, because every match knocks "
+            "out one player. <bookmark mark='a'/> With a single court, you play them one after another, all "
+            "summer. <bookmark mark='b'/> But with plenty of courts, everybody plays at once, and half of them go "
+            "home. Then half again. <bookmark mark='c'/> Six rounds, and it's over. The number of matches is the "
+            "same. Can you add up a pile of numbers that way?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('tennis_ball', 2.2), B.say_(r'64', '#5AC8FA', 150), B.arrow(), D.trophy(2.4), buff=0.6), r"sixty-three matches"),
+                B.Panel(B.row(B.say_(r'one court', '#FF7A7A', 90), B.arrow(), B.pic('calendar', 2.4), buff=0.8), r"one after another"),
+                B.Panel(B.row(*[B.say_(t, '#4CD98A', 110) for t in ('64', '32', '16', '8', '4', '2', '1')], buff=0.55), r"half go home each round"),
+                B.Panel(B.row(B.say_(r'63', '#FF7A7A', 130), B.say_(r'matches', GREY_A, 60), B.say_(r'6', '#4CD98A', 170), B.say_(r'rounds', GREY_A, 60), buff=0.5), r"the same work, far sooner"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Multiplication", r"How do you multiply in logarithmic time?", lit=(1951, 1964), part=PART, said="Chapter six. Multiplication.")
@@ -188,5 +208,3 @@ class Multiply(WatchScene):
             self.play(FadeOut(fin), FadeIn(res))
         self.wait(0.3)
         self.clear_scene()
-
-

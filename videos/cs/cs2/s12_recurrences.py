@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, fmt, load
 from videos.cs.cs2.s05_structural import tree_mob
@@ -47,9 +50,26 @@ def mountain(path, unit=0.22, color=INF) -> VGroup:
 class Recurrences(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tilings()
         self.catalan()
         self.recurrence()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're in a long queue in the dark, and you can't see the front. What's your place? <bookmark "
+            "mark='a'/> Tap the person ahead and ask for theirs. Yours is one more. <bookmark mark='b'/> They "
+            "don't know either, so they do the same, and so on, all the way to the front. <bookmark mark='c'/> "
+            "The first person says one. Then the answers come back down the line. Everybody did one tiny sum, and "
+            "nobody counted the queue."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.people(7, '#5B6678', h=1.5), D.person(1.5, '#FFD166'), B.say_(r'?', '#FFD166', 130), buff=0.4), r"what's your place?"),
+                B.Panel(B.row(B.say_(r'theirs', '#5AC8FA', 110), B.say_(r'$+\ 1$', '#FFD166', 130), buff=0.6), r"one more than the person ahead"),
+                B.Panel(picture("p1 > p1 > p1 > ..."), r"everyone asks the same thing"),
+                B.Panel(B.row(B.say_(r'1', '#4CD98A', 130), B.arrow(), B.say_(r'2', '#4CD98A', 130), B.arrow(), B.say_(r'3', '#4CD98A', 130), B.arrow(), B.say_(r'$\cdots$', '#4CD98A', 130), buff=0.5), r"and the answers come back"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Counting by recursion", r"What if the answer for $n$ is built from smaller answers?", part=PART, said="Chapter eleven. Counting by recursion.")
@@ -164,4 +184,3 @@ class Recurrences(WatchScene):
             self.play(FadeIn(grow))
         self.wait(0.3)
         self.clear_scene()
-

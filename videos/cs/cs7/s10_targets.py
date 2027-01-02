@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, box, fmt,
                                   load, mono)
@@ -10,9 +14,25 @@ from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FU
 class Targets(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.btb()
         self.ras()
         self.measured()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your grandparents have gone on holiday. You're sure of it: the car has gone. <bookmark mark='a'/> "
+            "But to send them a card, you need an address. <bookmark mark='b'/> Luckily they're creatures of "
+            "habit. You look up where the last one went. <bookmark mark='c'/> A processor knows the program is "
+            "about to jump. Now it has to know where to."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(picture('house'), B.arrow(), D.car(3.0), buff=0.7), r"they've gone"),
+                B.Panel(B.row(B.pic('envelope', 2.4), B.say_(r'to: ?', '#FFD166', 120), buff=0.9), r"but where to?"),
+                B.Panel(B.row(B.pic('repeat', 2.0), B.pic('envelope', 2.4), pix.tick(1.2), buff=0.8), r"the same place as last time"),
+                B.Panel(B.row(pix.mono('jump', '#5AC8FA', 110), B.arrow(), B.say_(r'?', '#FFD166', 160), buff=0.8), r"it jumps. where to?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         chapter(self, 9, r"Where the branch goes", r"Knowing it is taken is not enough")
@@ -41,13 +61,15 @@ class Targets(WatchScene):
                   color=YES),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Direction alone is not enough: fetch also needs a target. <bookmark mark='a'/> A branch target buffer, "
-            "indexed by the program counter, remembers the kind and target of earlier control transfers. <bookmark "
-            "mark='b'/> On a hit with a correct taken prediction and correct target, our ideal front end fetches from "
-            "that target next cycle. On a miss it continues at pc plus four until a redirect. <bookmark mark='c'/> A "
-            "warm, correct BTB hit can therefore remove the modeled unconditional-jump redirect cost. Cold misses, "
-            "aliases, wrong indirect targets and real fetch-bandwidth constraints can still cost time. Free here is a "
-            "condition of this model, not a universal property of jumps."
+            
+            
+            "Guessing that a branch will jump isn't enough. You need to know where to. <bookmark mark='a'/> So "
+            "the front of the pipeline keeps an address book. Look up the current instruction, and it tells you: "
+            "this one is a jump, and last time it went there. It's called the branch target buffer. <bookmark "
+            "mark='b'/> If it's in the book, and the book is right, the next instruction is fetched straight from "
+            "the new place. If not, carry on with the next one in line, and fix it later. <bookmark mark='c'/> So "
+            "in our model, a jump we've seen before costs nothing at all. New ones still cost, and so do wrong "
+            "addresses. Real chips have other limits too."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(frame), FadeIn(tab))
@@ -81,13 +103,14 @@ class Targets(WatchScene):
                   font_size=22, color=NO),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "A return can have many targets. <bookmark mark='a'/> The same instruction returns to different callers, "
-            "so remembering only its last target often fails in recursion. <bookmark mark='b'/> Recognized calls and "
-            "returns normally nest: push the return address on a small front-end stack at each call and pop it at a "
-            "return. <bookmark mark='c'/> A sixteen-entry stack works well on the balanced call patterns shown. Deeper "
-            "nesting can discard entries; unusual control transfers, context switches and speculative repair also "
-            "matter in real systems. Its residual misses must be measured rather than attributed to overflow from the "
-            "count alone."
+            
+            "One kind of jump makes a fool of the address book: the return. <bookmark mark='a'/> The same "
+            "function gets called from many places, and it has to go back to a different one each time. Where it "
+            "went last time is often wrong. <bookmark mark='b'/> But calls are like plates in a pile. The last "
+            "one you put on is the first you take off. So each time we call, put the way back on a small pile, "
+            "and each time we return, take the top one. <bookmark mark='c'/> Sixteen places are plenty for the "
+            "programs here. Call deeper than that, and the oldest ones fall off the bottom. Real chips also have "
+            "to mend the pile after a wrong guess."
         ) as vo:
             self.play(FadeIn(head), FadeIn(code))
             vo.wait_until("a")
@@ -130,11 +153,12 @@ class Targets(WatchScene):
         note = label(r"the same program, \ the same predictor for conditional branches; \ only the front end differs",
                      font_size=22, color=GREY_B).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Run the same recursive Fibonacci program on three modeled front ends. <bookmark mark='a'/> With no target "
-            "buffer, the table records redirects for jumps and returns. <bookmark mark='b'/> A BTB removes many jump "
-            "redirects, but a last-target entry still misses many returns. <bookmark mark='c'/> Adding a sixteen-entry "
-            "return stack cuts return misses to a few hundred and lowers CPI to about one point one two in this run. "
-            ""
+            
+            "Now run one program, which calls itself over and over, on three different front ends. <bookmark "
+            "mark='a'/> With no address book, every jump and every return costs us. <bookmark mark='b'/> With an "
+            "address book, most of the jumps are free, but the returns are still mostly wrong. <bookmark "
+            "mark='c'/> Add the little pile of sixteen, and only a few hundred returns go wrong. Each instruction "
+            "now takes about one point one two cycles."
         ) as vo:
             self.play(FadeIn(head), FadeIn(note))
             for mk, r in zip("abc", rows):

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from explainer.cs.turing import CHAMPIONS, TM, run
 from videos.cs.cs1.common import (ADV, CODE, COST, CTRL, DATA, HEAD, HIST, LIMIT, NO, PART, YES, fmt, say, live_int, load,
@@ -18,10 +20,27 @@ def density_rgb(a: np.ndarray) -> np.ndarray:
 class Beavers(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.game()
         self.two_states()
         self.five()
         self.uncomputable()
+
+    def way_in(self):
+        with self.voiceover(
+            "Here's a competition. Write a program on the back of a postcard. The one that runs longest wins. "
+            "<bookmark mark='a'/> There's a catch: it has to stop in the end. A program that runs forever is "
+            "disqualified. <bookmark mark='b'/> Only so many different things fit on a postcard, so there must be "
+            "a winner. <bookmark mark='c'/> But picture the judge, watching an entry that has been running for a "
+            "year. Is it a champion, or a cheat?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("envelope > trophy"), r"longest-running program wins"),
+                B.Panel(picture("!repeat"), r"running forever doesn't count"),
+                B.Panel(picture("envelope*6 > trophy"), r"so many cards, one winner"),
+                B.Panel(picture("eye > hourglass > ?"), r"champion, or cheat?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Busy beavers", r"How long can a small machine run, and still stop?", lit=(1962, 2024), part=PART, said="Chapter thirteen. Busy beavers.")
@@ -180,10 +199,11 @@ class Beavers(WatchScene):
             vo.wait_until("b")
             self.play(FadeIn(proof, shift=UP * 0.2))
         with self.voiceover(
-            "Zoom in on the first twelve hundred steps, cell by cell, and you can see the machine at work: a head "
-            "sweeping back and forth across a growing block of ones, in a pattern that keeps almost repeating, and "
-            "never quite does. That near-regularity, sustained for forty-seven million steps and then broken, is what "
-            "made proving it so hard."
+            
+            "Zoom in on the first twelve hundred steps, and you can see the machine at work. A head sweeps back "
+            "and forth across a growing block of ones, in a pattern that almost repeats, and never quite does. It "
+            "goes on like that for forty-seven million steps, and then it stops. That's what made the proof so "
+            "hard."
         ):
             self.play(FadeOut(hc), FadeOut(proof))
             self.play(FadeIn(zoom), Create(zf), FadeIn(zl))

@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import (COST, CTRL, DATA, HEAD, NO, ONE, PART, VDD_COLOR, WIRE, YES, ZERO, ground, load,
                                   nmos, pmos)
@@ -69,10 +72,27 @@ def cmos_gate(kind="NAND", center=ORIGIN, s=1.05):
 class Cmos(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.nand()
         self.nor()
         self.costs()
         self.power()
+
+    def way_in(self):
+        with self.voiceover(
+            "To fill a bath, you turn on the tap and put the plug in. To empty it, tap off, plug out. <bookmark "
+            "mark='a'/> If both are open, the water runs straight through and is wasted. <bookmark mark='b'/> So "
+            "picture the tap and the plug joined by a rod. Whenever one opens, the other shuts. <bookmark "
+            "mark='c'/> The bath is always on its way to full or to empty, and nothing is wasted. A gate on a "
+            "chip is built like that bath."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.tap(2.4), B.arrow(), Rectangle(width=2.6, height=1.5, color='#E9EDF3', fill_color='#5AC8FA', fill_opacity=0.8, stroke_width=6), buff=0.6), r"tap on, plug in: it fills"),
+                B.Panel(B.row(D.tap(2.4), B.arrow(), D.drop(1.4), D.drop(1.4), D.drop(1.4), buff=0.5), r"both open: water wasted"),
+                B.Panel(picture("links"), r"one opens, the other shuts"),
+                B.Panel(B.row(B.say_(r'full', '#4CD98A', 120), B.say_(r'or', WHITE, 80), B.say_(r'empty', '#8E9AAD', 120), buff=0.8), r"one or zero, and no waste"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"CMOS gates", r"How are gates built from transistors?", lit=(1958,), part=PART, said="Chapter four. CMOS gates.")
@@ -199,14 +219,14 @@ class Cmos(WatchScene):
                      label(r"lower $V_{DD}$, \ fewer switchings: \ Parts 7 and 10", font_size=26, color=GREY_A)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.3).move_to(RIGHT * 3.3 + DOWN * 0.2)
         with self.voiceover(
-            "One more property, and it is why CMOS won. <bookmark mark='a'/> The current the inverter draws from its "
-            "supply, computed across the sweep, is zero at both ends and spikes only in the middle, while both "
-            "transistors are partly on. <bookmark mark='b'/> In this ideal model, a stable CMOS gate draws no current; real gates still leak. Switching costs "
-            "energy in two ways: overlap current while both transistors conduct, and the charge needed to flip the "
-            "wires and gates it drives. <bookmark mark='c'/> The capacitive switching power is roughly the fraction of wires that switch, "
-            "times their capacitance, times the supply voltage squared, times the clock frequency. That one formula "
-            "explains why clocks stopped getting faster around 2005, and why chips grew many cores instead, which is "
-            "Part 10."
+            
+            "There's one more thing, and it's why this design won. <bookmark mark='a'/> Here is the current the "
+            "inverter draws as the input changes. It's zero at both ends, and it spikes only in the middle, where "
+            "both transistors are partly on. <bookmark mark='b'/> So in this ideal model, a gate that isn't "
+            "changing uses nothing. Real ones leak a little. Changing costs energy in two ways: that spike, and "
+            "the charge needed to flip the next wire. <bookmark mark='c'/> Multiply how often wires flip, how "
+            "much charge they hold, the supply voltage squared, and the clock speed. That's the switching power. "
+            "It's why clocks stopped getting faster around 2005, and why chips grew many cores instead."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

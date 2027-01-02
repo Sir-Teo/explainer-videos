@@ -62,14 +62,15 @@ class Graphs(WatchScene):
         )]).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(RIGHT * 3.3 + DOWN * 0.1)
         hc = note(r"Leonhard Euler, \ 1736: \ the first theorem of graph theory", font_size=22).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The last structure of this part, and the one that carries networks, maps, dependencies and the web. "
-            "<bookmark mark='a'/> The city of Königsberg had seven bridges joining two river banks, an island and a "
-            "fourth piece of land. Could you take a walk that crosses every bridge exactly once? <bookmark mark='b'/> "
-            "Leonhard Euler threw away everything but the land and the bridges: dots, and lines between them. A graph. "
-            "<bookmark mark='c'/> Every time a walk passes through a place, it uses two bridges, one in and one out. "
-            "So every place except the start and the end must touch an even number of bridges. <bookmark mark='d'/> In "
-            "Königsberg all four touch an odd number. No such walk exists. That was 1736, and it was the first theorem "
-            "of graph theory."
+            
+            "This last shape carries maps, networks and the whole web, and it began with a walk. <bookmark "
+            "mark='a'/> The city of Königsberg had seven bridges, joining two river banks, an island and a fourth "
+            "piece of land. Could you take a walk that crosses every bridge exactly once? <bookmark mark='b'/> "
+            "Leonhard Euler threw away everything except the land and the bridges: dots, and lines between them. "
+            "That's called a graph. <bookmark mark='c'/> Each time you pass through a place, you use two bridges, "
+            "one in and one out. So every place, except the start and the end, must touch an even number of "
+            "bridges. <bookmark mark='d'/> In Königsberg all four touch an odd number. So no such walk exists. "
+            "That was 1736, and it was the first theorem of graph theory."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*nodes.values())), FadeIn(VGroup(*names.values())),
                       FadeIn(txt[0]))

@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, YES, box, fmt, load,
                                   mono)
@@ -10,9 +14,25 @@ from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FU
 class IronLaw(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.derive()
         self.apply()
         self.myth()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your friend's watch says they take two hundred steps a minute. You take a hundred. <bookmark "
+            "mark='a'/> So they're twice as fast? Not if their steps are tiny. <bookmark mark='b'/> And not if "
+            "they go the long way round. <bookmark mark='c'/> To know who gets home first, you need to know all "
+            "three. Computers often get sold on just one."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.named(D.person(2.0, '#FF7A7A'), r'200 steps', '#FF7A7A', 54), B.named(D.person(2.0, '#5AC8FA'), r'100 steps', '#5AC8FA', 54), buff=1.8), r"steps in one minute"),
+                B.Panel(pix.over(B.row(*[Dot(radius=0.11, color='#FF7A7A') for _ in range(16)], buff=0.14), B.row(*[Dot(radius=0.16, color='#5AC8FA') for _ in range(8)], buff=0.72), buff=0.8), r"tiny steps don't count for much"),
+                B.Panel(VGroup(pix.path([(-3, 0), (-2, 1.3), (0, 1.5), (2, 1.3), (3, 0)], color='#FF7A7A', dots=True), Line([-3, 0, 0], [3, 0, 0], stroke_width=8, color='#5AC8FA')), r"and one took the long way"),
+                B.Panel(B.row(*[B.say_(t, c, 84) for t, c in ((r'how many?', '#5AC8FA'), (r'how often?', '#4CD98A'), (r'which route?', '#FFD166'))], buff=0.9), r"you need all three"),
+            ])
+        self.clear_scene()
 
     def card(self):
         chapter(self, 1, r"The iron law", r"What does ``faster'' mean?")
@@ -40,16 +60,15 @@ class IronLaw(WatchScene):
             label(r"$t_{\text{cycle}}$: \ the circuits, \ and how the work is cut up", font_size=24, color=CLOCK),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "To make a computer faster we first need to say what faster means: less time to run a program. "
-            "<bookmark mark='a'/> That time can be split into three ratios. The number of instructions the program "
-            "executes. The average number of clock cycles each instruction takes. And the length of a cycle in "
-            "seconds. Multiply them, and the instructions and the cycles cancel, leaving seconds per program. "
-            "<bookmark mark='b'/> Architects write it as T equals N times CPI times the cycle time. The textbooks call it "
-            "the processor performance equation; engineers call it the iron law. <bookmark mark='c'/> Its power is that the three "
-            "factors belong to different people. N belongs to the algorithm, the compiler and the instruction set. "
-            "CPI belongs to the organization of the processor. The cycle time belongs to the circuits, and to how the "
-            "work of an instruction is divided up. Making one factor smaller often makes another larger, and the law "
-            "keeps the accounts honest."
+            
+            
+            "Faster means less time to run a program. So where does the time go? <bookmark mark='a'/> Count the "
+            "instructions. Count how many clock cycles each one takes, on average. And measure how long a cycle "
+            "is. Multiply the three, and you have the time. <bookmark mark='b'/> Engineers write it like this, "
+            "and they call it the iron law. CPI is short for cycles per instruction. <bookmark mark='c'/> What "
+            "makes it powerful is that each number belongs to somebody else. The first is up to the algorithm and "
+            "the compiler. The second depends on how the processor is organised. The third belongs to the "
+            "circuits. And if you push one of them down, another often comes up."
         ) as vo:
             self.play(FadeIn(head))
             self.play(Write(eq1), run_time=2.5)

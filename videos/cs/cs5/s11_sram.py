@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES, gate, load
 
@@ -9,9 +13,26 @@ from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, 
 class Sram(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cell()
         self.sense()
         self.array()
+
+    def way_in(self):
+        with self.voiceover(
+            "There are eighty thousand seats in a big stadium, and you find yours in a few minutes. <bookmark "
+            "mark='a'/> You don't try them one by one. The ticket gives you a row and a seat. <bookmark "
+            "mark='b'/> So you walk up to the right row, and then along it. Two short trips, and no searching. "
+            "<bookmark mark='c'/> A memory with millions of cells finds one the same way. But what sits in each "
+            "seat?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.stadium(4.0), B.say_(r'80{,}000', '#FFD166', 120), buff=0.7), r"one of these seats is yours"),
+                B.Panel(B.row(D.ticket(3.0), B.say_(r'row 41, seat 7', '#5AC8FA', 90), buff=0.7), r"a row and a seat"),
+                B.Panel(B.row(pix.grid([[1 if r == 2 else 0 for c in range(8)] for r in range(5)], on='#FFD166'), B.arrow(), pix.grid([[1 if (r, c) == (2, 5) else 0 for c in range(8)] for r in range(5)], on='#4CD98A'), buff=0.6), r"first the row, then along it"),
+                B.Panel(B.row(pix.cells(('?',), side=1.9, size=120), buff=0), r"what sits in each seat?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Static memory", r"How do you build a million bits?", part=PART, said="Chapter ten. Static memory.")

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, load
 
@@ -9,10 +11,27 @@ from videos.cs.cs2.common import COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, lo
 class Pigeonhole(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.basic()
         self.monotone()
         self.proof()
         self.compression()
+
+    def way_in(self):
+        with self.voiceover(
+            "It's dark, and you don't want to wake anyone. Your drawer is full of loose socks, some black and "
+            "some blue. <bookmark mark='a'/> How many must you take to be sure of a matching pair? <bookmark "
+            "mark='b'/> Three. Two might differ, but the third has to match one of them. <bookmark mark='c'/> You "
+            "don't know which colour you'll get, and you don't need to. You'll be amazed how far that one idea "
+            "goes."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("moon"), r"no light, loose socks"),
+                B.Panel(B.row(B.pic('hand', 2.4), B.arrow(), B.say_(r'?', '#FFD166', 170), buff=0.8), r"how many to be sure?"),
+                B.Panel(B.row(*[Square(1.3, stroke_width=3, color='#8E9AAD', fill_color=c, fill_opacity=1) for c in ('#1B2230', '#3D7DFF')], B.arrow(), Square(1.3, stroke_width=6, color='#FFD166', fill_color='#3D7DFF', fill_opacity=1), buff=0.5), r"the third must match"),
+                B.Panel(B.row(B.say_(r'2', '#5AC8FA', 140), B.say_(r'colours', GREY_A, 60), B.say_(r'$<$', WHITE, 110), B.say_(r'3', '#4CD98A', 140), B.say_(r'socks', GREY_A, 60), buff=0.5), r"certain, without looking"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Pigeons", r"What must happen, just because there is not enough room?", part=PART, said="Chapter nine. Pigeons.")

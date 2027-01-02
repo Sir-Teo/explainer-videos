@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, axis_plot, load, sci
 
@@ -13,10 +14,27 @@ from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO
 class Error(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.model()
         self.cancel()
         self.summation()
         self.patriot()
+
+    def way_in(self):
+        with self.voiceover(
+            "How heavy is a ship's captain? Weigh the ship with the captain on board, weigh it again without, and "
+            "take one from the other. <bookmark mark='a'/> The scale is superb. It's right to one part in a "
+            "million. <bookmark mark='b'/> But the ship weighs fifty thousand tonnes, so that's fifty kilos "
+            "either way. <bookmark mark='c'/> Both weights were excellent, and the answer is rubbish. Computers "
+            "fall into this trap all the time."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.ship(3.4), B.say_(r'$-$', WHITE, 130), D.ship(3.4), buff=0.6), r"with the captain, and without"),
+                B.Panel(B.row(D.scales(2.4), B.say_(r'1 in 1{,}000{,}000', '#4CD98A', 100), buff=0.8), r"a superb scale"),
+                B.Panel(B.row(B.say_(r'50{,}000 t', '#5AC8FA', 110), B.arrow(), B.say_(r'$\pm 50$ kg', '#FF7A7A', 130), buff=0.7), r"a small error, of a huge thing"),
+                B.Panel(B.row(D.person(2.4), B.say_(r'$80 \pm 100$ kg', '#FF7A7A', 110), buff=0.8), r"a useless answer"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Rounding error", r"How do tiny errors become big ones?", lit=(1991, 1996), part=PART, said="Chapter eleven. Rounding error.")
@@ -24,13 +42,16 @@ class Error(WatchScene):
     # ------------------------------------------------------------------
     def model(self):
         with self.voiceover(
-            "Away from overflow and underflow, the rounding rule gives a simple relative-error model. <bookmark mark='a'/> The computed result is "
-            "the exact result times one plus delta, where delta is at most u in size: about six parts in a hundred "
-            "million for single precision, about one in ten million billion for double. <bookmark mark='b'/> So every "
-            "single operation is very accurate, relative to its own answer. <bookmark mark='c'/> Trouble only comes from what later "
-            "operations do with those errors, and it comes in two main forms. <bookmark mark='d'/> Subtracting two nearly equal numbers "
-            "turns small relative errors into huge ones. <bookmark mark='e'/> And adding up very many numbers lets errors pile up. "
-            "<bookmark mark='f'/> James Wilkinson built the whole of numerical analysis on this model in the 1960s."
+            
+            "As long as a number is neither too huge nor too tiny to store, rounding follows one simple rule. "
+            "<bookmark mark='a'/> What you get is the exact answer, times one plus a very small error. The error "
+            "is never more than u: about six parts in a hundred million in single precision, and about one in ten "
+            "million billion in double. <bookmark mark='b'/> So every single step is very accurate, for the size "
+            "of its answer. <bookmark mark='c'/> The trouble comes from what later steps do with those errors, "
+            "and it comes in two forms. <bookmark mark='d'/> Subtract two numbers that are nearly equal, and "
+            "small errors turn into huge ones. <bookmark mark='e'/> Add up very many numbers, and the errors pile "
+            "up. <bookmark mark='f'/> In the 1960s James Wilkinson built the whole study of these errors on this "
+            "one line."
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(VGroup(NumberLine(x_range=[0, 3, 1], length=9, stroke_width=5, tick_size=0.25, color=GREY_B), Dot([0.35, 0, 0], radius=0.17, color=DATA), Dot([1.5, 0, 0], radius=0.17, color=YES), CurvedArrow([0.35, 0.3, 0], [1.5, 0.3, 0], angle=-1.8, stroke_width=8, color=HEAD)), r"every answer is rounded to the nearest float", HEAD),
@@ -168,4 +189,3 @@ class Error(WatchScene):
                 B.Panel(B.row(B.named(B.pair(B.say_(r"28", "#FF9F43")), r"soldiers killed", size=40), B.pic("calendar"), buff=0.9), r"25 February 1991"),
             ])
         self.clear_scene()
-

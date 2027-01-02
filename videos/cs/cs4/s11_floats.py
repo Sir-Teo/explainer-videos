@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, bit_cells, load, sci
 
@@ -11,10 +14,27 @@ SIGN, EXP, FRAC = "#E5484D", "#4DABF7", "#69DB7C"
 class Floats(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.layout()
         self.ruler()
         self.spacing()
         self.rounding()
+
+    def way_in(self):
+        with self.voiceover(
+            "How far away is the Moon? About three hundred and eighty-four thousand kilometres. <bookmark "
+            "mark='a'/> How thick is a hair? About seven hundredths of a millimetre. <bookmark mark='b'/> Nobody "
+            "gives you the Moon to the nearest hair. You keep the first few digits, and then you say how big the "
+            "thing is. <bookmark mark='c'/> A computer measures that way too. So its ruler has to be very "
+            "strange."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.moon(1.2), B.say_(r'384{,}000 km', '#FFD166', 120), buff=0.9), r"about"),
+                B.Panel(B.row(Line(UP * 1.3, DOWN * 1.3, stroke_width=3, color='#B98A55'), B.say_(r'0.07 mm', '#5AC8FA', 120), buff=1.0), r"also about"),
+                B.Panel(B.row(B.named(B.say_(r'3.84', '#4CD98A', 130), r'a few digits', GREY_A, 54), B.say_(r'$\times$', WHITE, 90), B.named(B.say_(r'$10^5$', '#FFD166', 130), r'how big', GREY_A, 54), buff=0.6), r"digits, and a size"),
+                B.Panel(picture("ruler > ?"), r"what a strange ruler"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Floating point", r"How do 32 bits cover 76 decades?", lit=(1985,), part=PART, said="Chapter ten. Floating point.")
@@ -40,16 +60,17 @@ class Floats(WatchScene):
             label(r"bias 127: \ unsigned bits sort nonnegative finite values", font_size=24, color=GREY_A),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "In 1985 the IEEE published a standard, led by William Kahan of Berkeley, that ended a decade of every "
-            "company doing floating point its own way. <bookmark mark='a'/> A number is stored like scientific "
-            "notation, in binary: a sign, an exponent and a fraction. For normal numbers, the value is plus or minus one point f, times two "
-            "to the power e minus a bias. <bookmark mark='b'/> In thirty-two bits: one bit of sign, eight of "
-            "exponent, twenty-three of fraction. <bookmark mark='c'/> Here is zero point one. Its exponent field says "
-            "two to the minus four; its fraction says one point six, nearly. The number actually stored is zero point "
-            "one, zero zero zero, zero zero zero, one four nine and more: the closest float to a tenth, but not a "
-            "tenth. <bookmark mark='d'/> Two tricks make the format efficient. The leading one of a normalized number "
-            "is always one, so it is not stored, buying a free bit. And the exponent is stored with a bias, so that "
-            "comparing nonnegative finite floats as unsigned bit patterns gives the right order; NaNs are excluded."
+            
+            "In the early days every company had its own way of storing fractions. In 1985 a standard led by "
+            "William Kahan put an end to that. <bookmark mark='a'/> A number is stored the way scientists write "
+            "it, only in binary: a sign, a few digits, and a power of two. <bookmark mark='b'/> In thirty-two "
+            "bits, that's one bit for the sign, eight for the power, and twenty-three for the digits. <bookmark "
+            "mark='c'/> Here is zero point one. The number that is really stored is zero point one, zero zero "
+            "zero, zero zero zero, one four nine and more. It's the closest float to a tenth, and it isn't a "
+            "tenth. <bookmark mark='d'/> There are two neat tricks. In binary, the first digit of an ordinary "
+            "number is always one, so there's no need to store it. And the power is stored with a fixed amount "
+            "added, called a bias. That way, if you compare two positive floats as if they were whole numbers, "
+            "you get the right order."
         ) as vo:
             self.play(FadeIn(head), FadeIn(form))
             vo.wait_until("a")
@@ -131,16 +152,17 @@ class Floats(WatchScene):
             label(r"the first integer a 32-bit float cannot hold", font_size=22, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to(RIGHT * 1.2 + UP * 0.2, aligned_edge=LEFT)
         with self.voiceover(
-            "The gap between a float and the next one up is called an ulp, a unit in the last place. "
-            "<bookmark mark='a'/> In thirty-two-bit floats, the ulp of one is two to the minus twenty-three, about "
-            "one ten-millionth; between two and four it is twice that, and so on. Divide the ulp by the number itself, "
-            "and you get a sawtooth that never leaves a factor of two: normal floats, large or small, have approximately the "
-            "same relative precision. <bookmark mark='b'/> Two to the minus twenty-three is the format's machine "
-            "epsilon. Half of it, called u, bounds the relative error of rounding any real number to the nearest "
-            "float, provided we stay in the normal range and avoid overflow. For sixty-four-bit doubles, epsilon is about two times ten to the minus sixteen: sixteen decimal "
-            "digits. <bookmark mark='c'/> One consequence surprises people. Above two to the twenty-four, sixteen "
-            "million, a thirty-two-bit float's ulp is two, and the odd integers are simply gone: sixteen million, seven "
-            "hundred and seventy-seven thousand, two hundred and seventeen rounds to the even number below it."
+            
+            "The gap between one float and the next has a name: an ulp, a unit in the last place. <bookmark "
+            "mark='a'/> In thirty-two bits, the gap just above one is about one ten-millionth. Above two it's "
+            "twice that, and so on. Divide the gap by the number itself, and you get this sawtooth, which never "
+            "strays by more than a factor of two. So big floats and small ones are about equally precise, for "
+            "their size. <bookmark mark='b'/> The gap above one is called machine epsilon. Round any number to "
+            "the nearest float, and you're off by at most half of that, relative to the number. We call that half "
+            "u. With sixty-four bits, you get about sixteen decimal digits. <bookmark mark='c'/> And here's a "
+            "surprise. Above sixteen million or so, the gap in thirty-two bits is two. The odd numbers are simply "
+            "gone. Sixteen million, seven hundred and seventy-seven thousand, two hundred and seventeen gets "
+            "rounded to the even number below it."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

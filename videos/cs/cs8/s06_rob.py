@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, OooChart, RobRing,
                                   box, fmt, load, mono, phase_legend)
@@ -23,9 +27,25 @@ def squash_times(tl):
 class Rob(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.idea()
         self.ring()
         self.precise()
+
+    def way_in(self):
+        with self.voiceover(
+            "Four friends are writing a story together, one chapter each, all on the same evening. <bookmark "
+            "mark='a'/> Chapter three is finished first. Do you print it? Not yet. You keep it in a drawer until "
+            "one and two are there. <bookmark mark='b'/> And that turns out to be lucky. Chapter two goes wrong, "
+            "and everything after it has to be thrown away. <bookmark mark='c'/> No reader ever saw a word of it."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[B.named(D.person(1.6), str(k), '#5AC8FA', 64) for k in (1, 2, 3, 4)], buff=0.9), r"four friends, one story"),
+                B.Panel(B.row(pix.box(r'1', '#5B6678', 80, w=1.5, h=1.9), pix.box(r'2', '#5B6678', 80, w=1.5, h=1.9), pix.box(r'3', '#4CD98A', 80, w=1.5, h=1.9), B.pic('hourglass', 2.0), buff=0.5), r"three is done, and waits"),
+                B.Panel(B.row(pix.box(r'1', '#4CD98A', 80, w=1.5, h=1.9), pix.box(r'2', '#FF7A7A', 80, w=1.5, h=1.9), *[B.crossed(pix.box(t, '#5B6678', 80, w=1.5, h=1.9)) for t in (r'3', r'4')], buff=0.5), r"two goes wrong"),
+                B.Panel(B.row(D.person(2.3), B.pic('eye', 1.8), pix.box(r'1', '#4CD98A', 90, w=1.7, h=2.1), buff=0.8), r"readers only saw chapter one"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"The reorder buffer", r"How can a machine run out of order, \ yet stop in order?", lit=(1985, 1995), extra=((1985, r"Smith and Pleszkun"), (1995, r"Pentium Pro")), part=PART, said="Chapter five. The reorder buffer.")
@@ -53,14 +73,13 @@ class Rob(WatchScene):
             label("architectural effects retire oldest first; \\ cache effects are separate", font_size=26, color=HEAD),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.7)
         with self.voiceover(
-            "Smith and Pleszkun's 1985 work studied several ways to provide precise interrupts in pipelined "
-            "processors. The reorder buffer is one important approach. <bookmark mark='a'/> Dispatch instructions "
-            "in order, execute them when their operands, resources and ordering constraints permit, and retire "
-            "architectural effects in program order. <bookmark mark='b'/> Execution results may already be in "
-            "temporary storage or a physical register file, and dependent instructions may use them before "
-            "retirement. <bookmark mark='c'/> A precise exception exposes a valid architectural prefix of the "
-            "program, with the faulting instruction handled according to its specified policy. Cache and predictor "
-            "effects require separate reasoning."
+            
+            "In 1985 Jim Smith and Andrew Pleszkun compared several ways out of this. The best known is the "
+            "reorder buffer. <bookmark mark='a'/> Take the instructions in order. Do the work in any order you "
+            "like. Then make the results official in order again. <bookmark mark='b'/> Until then a result is "
+            "only a draft. Other instructions may already use it, but it doesn't count yet. <bookmark mark='c'/> "
+            "So if something goes wrong, there's a clean line: everything before it happened, and nothing after "
+            "it did, as far as the program can tell. Traces in the cache are another matter."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(a), FadeIn(tags[0]))
@@ -111,14 +130,13 @@ class Rob(WatchScene):
             return DATA
 
         with self.voiceover(
-            "We draw this reorder buffer as a ring of slots. <bookmark mark='a'/> The animation follows a short "
-            "recorded scan-loop window. Up to four instructions are renamed into tail slots each cycle. Orange "
-            "means waiting, green executing, and blue complete but waiting to retire. <bookmark mark='b'/> Up to "
-            "four completed instructions retire from the head in order. A completed younger instruction cannot "
-            "retire around an unfinished older one. <bookmark mark='c'/> A branch redirect discards its younger "
-            "entries and restarts fetch. Their architectural destinations were never committed, but their execution "
-            "was real within the model: loads may already have changed the simulated cache. The ring records "
-            "retirement order; it does not erase every microarchitectural trace of squashed work."
+            
+            "Picture it as a ring of slots. <bookmark mark='a'/> New instructions come in at the tail, up to four "
+            "in each cycle. Orange ones are waiting, green ones are running, and blue ones are done. <bookmark "
+            "mark='b'/> Finished ones leave at the head, in order, again up to four at a time. If the one at the "
+            "head isn't done, the ones behind it stay where they are. <bookmark mark='c'/> When a branch turns "
+            "out to be wrong, everything after it is thrown out, and we start again from there. The program never "
+            "sees any of it. But the work was really done, and it may have left something behind in the cache."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ring), FadeIn(leg), FadeIn(clock), FadeIn(counter), FadeIn(hp), FadeIn(tp))
             self.add(fills, tags)  # above the ring's opaque slots
@@ -200,16 +218,15 @@ class Rob(WatchScene):
             res.shift(LEFT * (res.get_right()[0] - 6.9))
             mark.shift(LEFT * (mark.get_right()[0] - 6.9) if mark.get_right()[0] > 6.9 else 0)
         with self.voiceover(
-            "Here is Pebble's deliberate divide-zero fault policy. <bookmark mark='a'/> Division has a modeled "
-            "sixteen-cycle latency. The fault is recorded with its instruction instead of being reported "
-            "immediately. <bookmark mark='b'/> Younger operations can compute results, including a store's address "
-            "and data. They wait behind the divide and cannot commit architectural effects. <bookmark mark='c'/> "
-            "When the fault reaches the head, older instructions have retired, the faulting divide does not write a "
-            "result, and younger instructions are discarded. Pebble stops and reports the fault; it does not "
-            "implement an operating-system resume path. <bookmark mark='d'/> The older store has written eleven to "
-            "memory. The younger store has not committed its write. That is precise architectural state under this "
-            "policy. Remaining cache or predictor effects are a separate question, and RISC-V M defines a different "
-            "result for integer division by zero."
+            
+            "Let's divide by zero, on purpose. <bookmark mark='a'/> A divide takes sixteen cycles here. When it "
+            "goes wrong, we don't shout. We make a note on that instruction. <bookmark mark='b'/> The younger "
+            "ones carry on working. One of them even has a number ready to store. But they're all behind the "
+            "divide, so none of it counts yet. <bookmark mark='c'/> The divide reaches the head of the ring. "
+            "Everything older is done. Now we stop, and throw away everything younger. <bookmark mark='d'/> In "
+            "memory, the earlier store has written its eleven. The later one has written nothing. That's exactly "
+            "where the program was. The caches may remember more than that. And real RISC-V wouldn't stop here at "
+            "all, because it gives division by zero an answer."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ch.heads), LaggedStart(*[FadeIn(r) for r in ch.rows], lag_ratio=0.05),
                       FadeIn(leg))
@@ -224,5 +241,3 @@ class Rob(WatchScene):
             self.play(FadeIn(res))
         self.wait(0.3)
         self.clear_scene()
-
-

@@ -64,11 +64,11 @@ class Outro(WatchScene):
             (r"reversible gates", [53]),
         ], font_size=26)
         with self.voiceover(
-            "Where this comes back. Gates, multiplexers and decoders build the adders of Part 4, the memories of Part "
-            "5 and Pebble itself in Part 6. Depth and the critical path decide how fast those circuits run, and Part "
-            "7's pipeline exists to shorten it. The power formula explains Part 10's turn to many cores. Decision "
-            "diagrams come back in Part 54 to check hardware and software, circuit lower bounds in Parts 26 and 27, "
-            "and reversible gates in Part 53's quantum computer."
+            
+            "You'll meet all of this again. These gates build the adders of Part 4, the memories of Part 5, and "
+            "our whole computer in Part 6. The longest path through a circuit decides how fast it can run. The "
+            "power formula explains why your laptop has many cores. Decision diagrams come back to check hardware "
+            "and software, and gates that forget nothing come back in Part 53's quantum computer."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -90,9 +90,10 @@ class Outro(WatchScene):
             r"\ and recover Knuth's maximum of 7 gates. \ Open: \ is the Minimum Circuit Size Problem NP-complete?",
         ], font_size=22)
         with self.voiceover(
-            "Seven problems, with full solutions in the part's notes. Pause on any of them. The sixth is a build "
-            "problem: it asks you to use this series' hardware library yourself. The last, marked with a star, is a "
-            "research problem: a computation that took Knuth real ingenuity, and a question nobody can answer."
+            
+            "There are seven problems, with full solutions in the notes. Pause on any of them. The sixth asks you "
+            "to build something with our hardware library. The last one, with the star, is research, and it ends "
+            "with a question nobody can answer."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -100,10 +101,12 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            "Next time: arithmetic. With gates in hand, we teach them to count. <bookmark mark='a'/> A half adder, a full adder, and a "
-            "ripple of them that adds numbers of any length, slowly; <bookmark mark='b'/> then the tricks that make addition take log n "
-            "time instead of n, <bookmark mark='c'/> two's complement for negative numbers, multiplication, <bookmark mark='d'/> and the arithmetic unit at the "
-            "heart of Pebble."
+            
+            "Next time: arithmetic. We have gates, so let's teach them to count. <bookmark mark='a'/> First comes "
+            "an adder that works the way you do on paper: slowly, one column at a time. <bookmark mark='b'/> Then "
+            "come the tricks that let it add all the columns almost at once, <bookmark mark='c'/> and after that "
+            "negative numbers and multiplication, <bookmark mark='d'/> and the arithmetic unit at the heart of "
+            "our computer."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.pic("gate", 2.2), B.arrow(), pix.over(pix.mono("1011", DATA, 80), pix.mono("+0110", DATA, 80), buff=0.2, align=RIGHT), buff=0.8), r"next time: gates that count", HEAD),

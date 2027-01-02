@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, LIMIT, NO, PART, YES, box, fmt, load,
                                   say)
@@ -13,9 +17,26 @@ class Frontier(WatchScene):
 
     def construct(self):
         self.card()
+        self.way_in()
         self.mutants()
         self.odds()
         self.fuzzing()
+
+    def way_in(self):
+        with self.voiceover(
+            "How good is a proofreader? They hand back your page and say they found nothing. <bookmark mark='a'/> "
+            "Is the page perfect, or were they half asleep? <bookmark mark='b'/> Here's a way to find out. Hide "
+            "ten mistakes in a page yourself, and give them that. If they find nine, you can begin to trust them. "
+            "<bookmark mark='c'/> So before we believe the tests that say our processor works, let's hide some "
+            "bugs and see what they catch."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2), B.pic('clipboard', 2.5), pix.tick(1.2), buff=0.8), r"nothing wrong here"),
+                B.Panel(B.row(B.pic('clipboard', 2.5), B.say_(r'?', '#FFD166', 150), buff=0.9), r"perfect, or half asleep?"),
+                B.Panel(B.row(B.pic('clipboard', 2.5), B.say_(r'10', '#FF7A7A', 130), B.arrow(), B.say_(r'9', '#4CD98A', 150), buff=0.7), r"hide ten, and count"),
+                B.Panel(B.row(B.pic('bug', 2.0), B.arrow(), D.chip(2.3), D.magnifier(1.1), buff=0.6), r"now hide some in a processor"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ is the processor right?", r"How much can random tests prove?", lit=(1994, 2017, 2024), part=PART, extra=((1994, r"the Pentium FDIV bug, found by hand"), (2017, r"Kami: a verified RISC-V core"),
@@ -44,19 +65,17 @@ class Frontier(WatchScene):
             DOWN, buff=0.35)
         top = d["rows"][[r["rate"] for r in d["rows"]].index(max(r["rate"] for r in d["rows"]))]
         with self.voiceover(
-            "This part trusted random programs: the gate-level machine had to agree with the emulator on hundreds of "
-            "them. How much does that prove? Verification engineers answer with mutation analysis. <bookmark "
-            "mark='a'/> Plant one known bug in a copy of the emulator, run two thousand fixed-seed random programs on "
-            "it, using the generator with a multiply-and-divide extension, and count how many end differently. "
-            "<bookmark mark='b'/> Some bugs are caught almost at once: a store that also writes the next byte shows up"
-            " in two programs out of three, and shifts that read only four bits of their amount in more than half. "
-            "<bookmark mark='c'/> Others are rare. A byte load that forgets its sign shows up in one program in four "
-            "hundred, because memory mostly holds zeros, and a branch that misbehaves only when both registers are "
-            "zero in one in forty. <bookmark mark='d'/> And one bug is caught by zero of these two thousand programs: "
-            "dividing minus two to the thirty-one by minus one, the single input where a thirty-two-bit quotient "
-            "overflows. That observation does not give its true hit probability. The generator evolves correlated "
-            "register values and forces the divisor odd; there is no justified one-in-four-billion rate for this "
-            "experiment. This study mutates the instruction emulator, not a gate-level divider."
+            
+            "We trusted random programs to tell us that the gates were right. Was that wise? <bookmark mark='a'/> "
+            "Put one bug into a copy of the emulator. Run two thousand random programs on it, and count how many "
+            "go wrong. This time the programs can multiply and divide too. <bookmark mark='b'/> Some bugs are "
+            "caught almost at once. A store that spills into the next byte ruins two programs out of three. "
+            "<bookmark mark='c'/> Others hide well. A byte load that forgets its sign shows up in only one "
+            "program in four hundred, because memory is mostly zeros. <bookmark mark='d'/> And one bug was never "
+            "caught at all. Divide the most negative number by minus one, and the answer doesn't fit in "
+            "thirty-two bits. It's the only division that overflows, and none of our two thousand programs "
+            "exposed the bug. That doesn't tell us how rare it really is, only that we missed it. And all this "
+            "tests the emulator, not a divider made of gates."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sub), FadeIn(rows[:5]))
             self.play(FadeIn(cap))
@@ -121,18 +140,17 @@ class Frontier(WatchScene):
         # Keep the right-hand notes inside the frame in both languages.
         VGroup(eq, side, probe).shift(LEFT * 0.45)
         with self.voiceover(
-            "Turn those rates into a budget. <bookmark mark='a'/> Under independent tests with a fixed true per-test "
-            "hit rate r, the chance of at least one detection in N tests is one minus, one minus r, to the N. Plugging"
-            " in our observed rates is only an illustration, not a guarantee. <bookmark mark='b'/> The common bugs are"
-            " caught within a handful of programs, and the rare byte-load bug within a few hundred. <bookmark "
-            "mark='c'/> The faint curve assumes a hypothetical rate of two to the minus thirty-two. For the overflow "
-            "pair, two independent uniform thirty-two-bit operands instead give two to the minus sixty-four; fixing "
-            "the divisor to minus one gives two to the minus thirty-two. Neither describes our evolving generator. "
-            "Testing can reveal bugs without proving their absence. <bookmark mark='d'/> A directed test puts the "
-            "boundary pair in registers deliberately: the correct wrapped quotient is the most-negative integer; the "
-            "planted mutant returns zero. One suitable test exposes it. In 1994 Thomas Nicely publicly exposed the "
-            "Pentium FDIV problem; Intel had already discovered it internally. Part 4 examined that different "
-            "arithmetic bug."
+            
+            "How many programs would be enough? <bookmark mark='a'/> If every test has the same small chance of "
+            "hitting a bug, and the tests don't depend on each other, this formula gives the chance that at least "
+            "one of them does. Ours aren't quite like that, so treat these curves as a picture. <bookmark "
+            "mark='b'/> The common bugs fall within a handful of programs, and the shy byte-load bug within a few "
+            "hundred. <bookmark mark='c'/> The faint curve is a bug that only one test in four billion would hit. "
+            "And if you pick both numbers of a division at random, the overflow is rarer still: one chance in two "
+            "to the sixty-four. You could test for ever. Testing finds bugs. It can't prove that there are none. "
+            "<bookmark mark='d'/> But one test, chosen by somebody who thought about it, finds this one straight "
+            "away. Put in the awkward pair on purpose, and the faulty divider answers zero. Four billion random "
+            "tries, or one good idea."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl), Write(eq))
             vo.wait_until("a")
@@ -173,17 +191,15 @@ class Frontier(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3).shift(UP * 0.4)
         foot = label("boundary inputs and coverage goals can help; \\ no time-to-discovery guarantee", font_size=20, color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Industry and research do not give up on random testing; they steer it. <bookmark mark='a'/> A fuzzer "
-            "generates a program, runs it on the hardware design and on a reference model, and measures coverage: "
-            "which states of the hardware's control logic the program reached. Programs that reached something new are"
-            " kept and mutated, so the search drifts towards the unexplored corners. <bookmark mark='b'/> DifuzzRTL, "
-            "in 2021, measured coverage through the registers of the control logic and found new bugs in open RISC-V "
-            "cores. <bookmark mark='c'/> Cascade, in 2024, generated long programs whose control flow and data flow "
-            "are tangled together, and found thirty-seven new bugs in five of the six RISC-V processors it tested. "
-            "<bookmark mark='d'/> Boundary-value generation or a suitable coverage objective can improve the chance of"
-            " reaching an overflow case, but no time-to-discovery guarantee follows from coverage alone. Cascade's "
-            "result also shows the value of generating long valid programs; it is not simply the same "
-            "coverage-feedback loop as DifuzzRTL."
+            
+            "Nobody gives up on random tests, though. They steer them. <bookmark mark='a'/> A fuzzer makes up a "
+            "program, runs it on the new design and on a trusted model, and watches which corners of the control "
+            "logic it got into. If a program reaches somewhere new, keep it, and change it a little. So the "
+            "search creeps towards places nobody has looked. <bookmark mark='b'/> In 2021 a tool called DifuzzRTL "
+            "worked like this, and it found new bugs in open RISC-V processors. <bookmark mark='c'/> In 2024 "
+            "another one, Cascade, wrote long, tangled programs instead. It found thirty-seven new bugs, in five "
+            "of the six processors it tried. <bookmark mark='d'/> None of this promises that you'll find the next "
+            "bug by Friday. But steering, and better programs, both help."
         ) as vo:
             self.play(FadeIn(head))
             self.play(LaggedStart(*[FadeIn(b) for b in loop], lag_ratio=0.2), LaggedStart(*[GrowArrow(a) for a in arrows],
@@ -198,4 +214,3 @@ class Frontier(WatchScene):
             self.play(FadeIn(foot))
         self.wait(0.3)
         self.clear_scene()
-

@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble import isa as I
 from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, YES, box, fmt, load,
@@ -15,10 +19,27 @@ def mono(s, size=20, color=CODE):
 class Assembler(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.why()
         self.pass1()
         self.pass2()
         self.pseudo()
+
+    def way_in(self):
+        with self.voiceover(
+            "Here's how to get to my house: turn left after the eleventh door. <bookmark mark='a'/> Then somebody "
+            "builds a new house on the street, and every visitor ends up at the wrong place. <bookmark mark='b'/> "
+            "A better way is to say: turn left at the bakery. Build what you like, and it still works. <bookmark "
+            "mark='c'/> But a machine can only count doors. So somebody has to turn bakery into a number, every "
+            "time the street changes."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[picture('door') for _ in range(4)], B.say_(r'11', '#FFD166', 130), buff=0.5), r"after the eleventh door"),
+                B.Panel(B.row(picture('house'), B.arrow(), B.crossed(B.say_(r'11', '#FF7A7A', 140)), buff=0.8), r"one new house, and it's wrong"),
+                B.Panel(B.row(D.shop(3.0), B.arrow(), pix.tick(1.3), buff=0.8), r"at the bakery: always right"),
+                B.Panel(B.row(B.say_(r'bakery', '#4CD98A', 110), B.arrow(), B.say_(r'12', '#FFD166', 150), buff=0.8), r"somebody must look it up"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"The assembler", r"Who writes the numbers?", lit=(1947, 1949), part=PART, said="Chapter six. The assembler.")
@@ -190,4 +211,3 @@ class Assembler(WatchScene):
             narration="Checkpoint. What is an instruction set architecture? And what is the von Neumann bottleneck?",
             answers_narration="A contract that says what each instruction does, and not how. And the single path that every "
                               "instruction and most data must squeeze through, one word at a time.")
-

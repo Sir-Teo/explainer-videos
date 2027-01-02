@@ -61,12 +61,12 @@ class Outro(WatchScene):
             (r"trees, \ two-colouring, \ graphs", [18, 36]),
         ], font_size=26)
         with self.voiceover(
-            "Where this comes back. Invariants and decreasing measures prove algorithms in Part 16, locks in Part 33, "
-            "replicated systems in Part 39, and whole programs by machine in Part 54. Structural induction is how Part "
-            "12 reasons about grammars and Part 14 about types. Counting and pigeonholes give the lower bounds of Part "
-            "16, the hash tables of Part 17 and the randomized algorithms of Part 20. Bézout, congruences and the "
-            "Chinese remainder theorem are the arithmetic of Parts 29 and 30. Linearity of expectation and tail "
-            "bounds analyse every randomized algorithm. And graphs carry Part 18's algorithms and Part 36's networks."
+            
+            "You'll meet all of this again. Invariants, and things that can only shrink, prove that algorithms "
+            "and whole programs are right. Induction on structures is how we'll reason about languages. Counting "
+            "and pigeonholes show that some tasks can't be done any faster. Remainders become the secret codes of "
+            "Parts 29 and 30. Adding up averages explains every algorithm that tosses a coin. And graphs carry "
+            "maps, networks and the web."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -90,9 +90,10 @@ class Outro(WatchScene):
             r"$q \equiv 1 \pmod 4$ up to 1000. \ Open: \ prove it is at most $(\log q)^{C}$ for some constant $C$.",
         ], font_size=22)
         with self.voiceover(
-            "Seven problems, with full solutions in the part's notes. Pause on any of them. The sixth is a build "
-            "problem: it asks you to run this part's search on a board we did not show. The last, marked with a star, "
-            "is a research problem whose second half nobody has solved."
+            
+            "There are seven problems, with full solutions in the notes. Pause on any of them. The sixth asks you "
+            "to run our search on a board you haven't seen. The last one, with the star, is research: nobody has "
+            "solved its second half."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -100,10 +101,12 @@ class Outro(WatchScene):
 
     def next_time(self):
         with self.voiceover(
-            "Next time: logic from switches. Chapter one's truth tables were written on paper. <bookmark mark='a'/> Part 3 builds them out "
-            "of physical switches, relays first, the way Claude Shannon showed in 1937, <bookmark mark='b'/> then transistors. <bookmark mark='c'/> And it proves "
-            "a surprising fact: one kind of gate, NAND, wired together enough times, computes every truth table there "
-            "is. <bookmark mark='d'/> That gate is the only part Pebble needs."
+            
+            "Next time: logic from switches. Here, the truth tables were written on paper. <bookmark mark='a'/> "
+            "Part 3 builds them out of real switches. Relays come first, the way Claude Shannon showed in 1937, "
+            "<bookmark mark='b'/> and then transistors. <bookmark mark='c'/> And there's a surprise. One kind of "
+            "gate, called NAND, can be wired up to make every truth table there is. <bookmark mark='d'/> It's the "
+            "only part our computer will need."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.grid([[0, 0, 1], [0, 1, 1], [1, 0, 1], [1, 1, 0]], on=DATA, side=0.7), B.arrow(), pix.math("?", HEAD, 180), buff=0.8), r"truth tables, on paper", HEAD),

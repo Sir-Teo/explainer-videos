@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, WIRE, YES, axis_plot, gate, load,
                                   wire)
@@ -38,10 +41,27 @@ def tt_table(header, rows, font_size=26, col_colors=None):
 class Ripple(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.by_hand()
         self.half_full()
         self.chain()
         self.slow()
+
+    def way_in(self):
+        with self.voiceover(
+            "Ten children stand in a row, and each one is given a single column of a long sum. <bookmark "
+            "mark='a'/> Each adds their two digits, writes one digit down, and whispers the carry to the child on "
+            "the left. <bookmark mark='b'/> No child knows what the numbers are, or needs to. The sum still comes "
+            "out right. <bookmark mark='c'/> But look at the child on the far left. They can't finish until "
+            "everybody else has whispered."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.people(10, '#5AC8FA', h=1.3), r"one column each"),
+                B.Panel(B.row(D.person(2.2, '#FFD166'), B.pic('speech', 1.6), D.person(2.2, '#5AC8FA'), buff=0.5), r"whisper the carry along"),
+                B.Panel(picture("seal"), r"the sum comes out right"),
+                B.Panel(picture("p1 > hourglass"), r"the last child has to wait"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Adding, one bit at a time", r"How do gates add two numbers?", lit=(1937,), part=PART, said="Chapter three. Adding, one bit at a time.")

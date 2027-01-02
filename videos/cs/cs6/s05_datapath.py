@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs6.common import (BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, USES, WIRE, YES, box, fmt,
                                   load)
@@ -21,6 +25,7 @@ def instr_tag(src, color=CODE):
 class Datapath(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         dp = DatapathFigure().scale(0.9).shift(DOWN * 0.3)
         self.dp = dp
         self.fetch()
@@ -30,6 +35,22 @@ class Datapath(WatchScene):
         self.branches()
         self.summary()
         self.one_cycle()
+
+    def way_in(self):
+        with self.voiceover(
+            "Think of a train set on the bedroom floor. The track never moves. <bookmark mark='a'/> But at every "
+            "fork there's a set of points, and flicking one sends the train somewhere new. <bookmark mark='b'/> "
+            "Set them one way, and it goes past the station. Set them another way, and it goes through the tunnel "
+            "and back. <bookmark mark='c'/> Same rails, every journey different. Now lay track for numbers "
+            "instead of trains."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.locomotive(4.0), buff=0), r"the track never moves"),
+                B.Panel(VGroup(Line([-3, 0, 0], [0, 0, 0], stroke_width=10, color='#8E9AAD'), Line([0, 0, 0], [3, 1.3, 0], stroke_width=10, color='#4CD98A'), Line([0, 0, 0], [3, -1.3, 0], stroke_width=10, color='#3A4352'), Dot([0, 0, 0], radius=0.25, color='#FFD166')), r"flick the points"),
+                B.Panel(VGroup(Line([-3, 0, 0], [0, 0, 0], stroke_width=10, color='#8E9AAD'), Line([0, 0, 0], [3, 1.3, 0], stroke_width=10, color='#3A4352'), Line([0, 0, 0], [3, -1.3, 0], stroke_width=10, color='#4CD98A'), Dot([0, 0, 0], radius=0.25, color='#FFD166')), r"and it goes another way"),
+                B.Panel(B.row(pix.mono('0101', '#5AC8FA', 100), B.arrow(), pix.switch(True, h=1.4), B.arrow(), D.chip(2.2), buff=0.5), r"now lay track for numbers"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"The datapath, \ one instruction at a time", r"Where do the bits go?", part=PART, said="Chapter four. The datapath, one instruction at a time.")
@@ -256,16 +277,15 @@ class Datapath(WatchScene):
         foot = label(r"grey: \ still settling; \ coloured: \ correct. \ The cycle must outlast the slowest row.",
                      font_size=22, color=GREY_B).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "It helps to watch one cycle in time. <bookmark mark='a'/> At the rising edge, the program counter and the"
-            " registers load their new values, and everything downstream starts to change. <bookmark mark='b'/> The "
-            "instruction word comes out of memory first, then the register file's outputs settle, then the ALU's "
-            "result, then, for a load, the data from memory, and last of all the value to be written back. Before each"
-            " one settles, the wires may carry glitches and unfinished values; synchronous registers must sample only "
-            "after their timing requirements are met. <bookmark mark='c'/> At the next rising edge, the register file "
-            "and the program counter capture what is on their inputs, and the cycle starts again. Part 5's timing "
-            "rules still apply: values must settle before the next edge with setup margin, and remain stable for the "
-            "required hold window. The "
-            "next chapter opens the one block we have treated as a black box: the control unit."
+            
+            "Let's watch a single cycle go by. <bookmark mark='a'/> At the tick, the program counter and the "
+            "registers take in their new values, and everything after them starts to change. <bookmark mark='b'/> "
+            "First the instruction comes out of memory. Then the registers settle, then the ALU, then, for a "
+            "load, the data, and last of all the value to be written back. Until each one settles, its wires may "
+            "carry nonsense. So nobody may look too early. <bookmark mark='c'/> At the next tick, the results are "
+            "caught, and it all begins again. That only works if everything has settled in time, and holds still "
+            "for a moment around the tick. So far we've treated one block as a black box. Let's open it: the "
+            "control unit."
         ) as vo:
             self.play(FadeIn(head), FadeIn(edges), *[FadeIn(r[0]) for r in g])
             self.play(Create(g[0][1]))

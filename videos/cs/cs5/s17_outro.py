@@ -77,12 +77,11 @@ class Outro(WatchScene):
             (r"synchronizers and arbiters", [10, 38]),
         ], font_size=26)
         with self.voiceover(
-            "Where this comes back. Registers, the clock and the register file become Pebble in Part 6, and Part 7 "
-            "slices its critical path with more registers. Static and dynamic memory are the raw material of Part 9's "
-            "memory hierarchy. Finite automata are the first rung of Part 12's languages and of Part 25's limits. "
-            "Shift registers over the field with two elements return as error-detecting codes in Part 28 and as "
-            "ciphers in Part 29. Rowhammer returns in virtual memory and in web security, and arbiters, which decide "
-            "which request came first, return when many processors, and many machines, have to agree."
+            
+            "You'll meet all of this again. In Part 6 the registers and the clock become a working computer. Part "
+            "9 is about hiding how slow this cheap memory is. The machines with a handful of states come back in "
+            "Part 12, when we ask what they can never do. The shift registers return to catch errors, and to keep "
+            "secrets. And Rowhammer comes back as a way to break into things."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -99,11 +98,11 @@ class Outro(WatchScene):
             (r"FPGAs", r"lookup tables and flip-flops; \ one-hot state machines"),
         ])
         with self.voiceover(
-            "In practice: unrelated clock-domain crossings need appropriate synchronizers, handshakes or "
-            "asynchronous FIFOs, with dedicated checks. Servers use error-correcting memory, which repairs single "
-            "flipped bits, and scrub their memory in the background. Embedded firmware is built from state "
-            "machines, and so are network protocols, parsers and regular-expression engines, which often contain "
-            "finite-state components; full parsers and protocol implementations can require more memory."
+            
+            "In practice, chip designers have special tools that check every place where a signal crosses from "
+            "one clock to another. Servers use memory that repairs a single flipped bit by itself, and they keep "
+            "sweeping through it, looking for more. And machines with a few states are everywhere: in washing "
+            "machines, in network connections, in the programs that read other programs."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -124,10 +123,11 @@ class Outro(WatchScene):
             '$\\bigstar$ \\textit{Research.} In one window of $W$ events, prove the toy tracker bound; \\\\ test $[0,0]+[1]^{20}$ with one counter and trigger 2. What must a physical guarantee also model?',
         ], font_size=22)
         with self.voiceover(
-            "Seven problems, with full solutions in the part's notes. Pause on any of them. The sixth is a build "
-            "problem: it asks you to use this series' sequential-circuit library yourself. The last, marked with "
-            "a star, is a research problem: a bounded-model counting proof, a counter-reset regression, and the "
-            "harder question of which assumptions a physical defence must satisfy."
+            
+            "There are seven problems, with full solutions in the notes. Pause on any of them. The sixth asks you "
+            "to build something with our circuit library. The last one, with the star, is research: prove that a "
+            "toy tracker never misses a hammered row, and then ask what a real one would also have to worry "
+            "about."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -139,10 +139,11 @@ class Outro(WatchScene):
                           font_size=28).move_to(DOWN * 0.2)
         q = label(r"how does a pile of gates run a program?", font_size=30, color=HEAD).next_to(code, DOWN, buff=0.5)
         with self.voiceover(
-            "Next time: the stored-program computer, the end of act one. We have gates, adders, an ALU, registers and "
-            "memory. Part 6 puts them together, with a program counter, an instruction decoder and a control unit, "
-            "into Pebble itself: a thirty-two-bit processor, built from NAND gates, that fetches its own instructions "
-            "from memory and runs them, including the Euclid program of Part 1."
+            
+            "Next time: we put it all together. We have gates, adders, registers and memory. Part 6 wires them "
+            "into Pebble, a complete thirty-two-bit computer built from NAND gates. It fetches its own "
+            "instructions from memory and carries them out, one after another. And the first thing it runs is a "
+            "program more than two thousand years old."
         ):
             self.play(FadeIn(nxt), FadeIn(code), FadeIn(q))
         self.wait(0.5)

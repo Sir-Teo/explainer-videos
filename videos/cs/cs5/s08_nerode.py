@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES, load
 
@@ -25,10 +29,27 @@ def mod6(colors=None):
 class Nerode(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.languages()
         self.theorem()
         self.refine()
         self.bridge()
+
+    def way_in(self):
+        with self.voiceover(
+            "A friend reads you a long number, one digit at a time, and at the end you must say whether it "
+            "divides by three. <bookmark mark='a'/> Do you have to write it down? It may have a thousand digits. "
+            "<bookmark mark='b'/> Most of what you hear you can throw away. But not all of it. <bookmark "
+            "mark='c'/> So here's the puzzle: what's the very least you must keep in your head? And how could you "
+            "be sure that nobody can do it with less?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2, '#5AC8FA'), B.pic('speech', 1.8), pix.mono('7 4 1 ...', '#FFD166', 90), buff=0.6), r"one digit at a time"),
+                B.Panel(B.row(B.pic('clipboard', 2.4), B.say_(r'?', '#FFD166', 140), buff=0.9), r"do you need to write it down?"),
+                B.Panel(B.row(pix.mono('741', '#8E9AAD', 90), B.arrow(), D.wheelie_bin(2.0), buff=0.8), r"most of it can go"),
+                B.Panel(B.row(D.person(2.4), B.say_(r'\{\ ?\ \}', '#FFD166', 150), buff=0.9), r"what is the least you must keep?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Machines and languages", r"What is the smallest machine for a job?", lit=(1957, 1958, 1971), part=PART, said="Chapter seven. Machines and languages.")
@@ -94,18 +115,18 @@ class Nerode(WatchScene):
         ex = label(r"for multiples of 3: \ the classes are the remainders 0, 1, 2 \ $\Rightarrow$ \ 3 states", font_size=26,
                    color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "John Myhill and Anil Nerode looked at a language from the outside, with no machine at all. <bookmark "
-            "mark='a'/> Call two prefixes equivalent if no continuation can tell them apart: for every suffix z, "
-            "x z is in the language exactly when y z is. <bookmark mark='b'/> Their theorem says a language can "
-            "be recognized by a finite automaton exactly when this equivalence has finitely many classes, and "
-            "then the smallest automaton has one state per class, no more and no fewer. <bookmark mark='c'/> The "
-            "proof is short. Any machine must send two inequivalent prefixes to different states, because if they "
-            "reached the same state every suffix would treat them alike; so a machine has at least as many states "
-            "as there are classes. And the classes themselves form a machine: reading a bit takes the class of x "
-            "to the class of x followed by that bit. This is well defined: equivalent prefixes remain equivalent "
-            "after the same appended bit. <bookmark mark='d'/> For multiples of three, two prefixes are "
-            "equivalent exactly when they leave the same remainder mod three. Three classes, so three states "
-            "suffice, and the six-state machine has three it does not need."
+            
+            "In the 1950s John Myhill and Anil Nerode found a way to answer that without looking at any machine. "
+            "<bookmark mark='a'/> Take two beginnings of a number. Suppose that whatever digits come next, the "
+            "answer is always the same for both. Then there's no point in telling them apart. Call them "
+            "equivalent. <bookmark mark='b'/> Now sort all possible beginnings into groups like that. The theorem "
+            "says: a finite machine can do the job exactly when there are finitely many groups, and the smallest "
+            "machine has one state for each. <bookmark mark='c'/> Why? If two beginnings are in different groups, "
+            "some ending tells them apart, so a machine must keep them in different states. That means at least "
+            "as many states as groups. And the groups themselves make a machine: read a digit, and you move from "
+            "one group to another. <bookmark mark='d'/> For multiples of three, all that matters is the "
+            "remainder: zero, one or two. Three groups, so three states are enough. Our machine with six has "
+            "three too many."
         ) as vo:
             self.play(FadeIn(head), FadeIn(defn))
             vo.wait_until("a")
@@ -142,17 +163,17 @@ class Nerode(WatchScene):
                     for s in range(6)]
 
         with self.voiceover(
-            "There is an algorithm that finds those classes in any machine. <bookmark mark='a'/> Start by "
-            "splitting the states into two blocks: accepting and rejecting. The empty suffix already "
-            "distinguishes those two blocks. <bookmark mark='b'/> Then look at each block and ask, for each input "
-            "bit, which block each state goes to. States that disagree must be split, because some suffix tells "
-            "them apart. Here states one and four behave alike, and so do two and five, but differently from one "
-            "and four, so the rejecting block splits in two. <bookmark mark='c'/> Repeat until no block splits. "
-            "The three blocks that remain, zero and three, one and four, two and five, are exactly the remainders "
-            "mod three. <bookmark mark='d'/> Merge each block into a single state and you have the minimal "
-            "machine. Edward Moore's method, used here, is simple; John Hopcroft's refinement of 1971 runs in n "
-            "log n time for a fixed alphabet. Such algorithms minimize deterministic automata used in lexers and "
-            "regular-language tools; not every regular-expression engine uses a minimal DFA."
+            
+            "You can find those groups by taking a machine and splitting its states. <bookmark mark='a'/> Start "
+            "with two blocks: the states that say yes, and the states that say no. <bookmark mark='b'/> Then ask "
+            "each state in a block: if I read a zero, or a one, which block do you go to? If two states disagree, "
+            "they can't be the same, so split them up. Here one and four behave alike, and so do two and five, "
+            "but not like one and four. So that block splits in two. <bookmark mark='c'/> Carry on until nothing "
+            "splits. Three blocks are left: zero with three, one with four, two with five. Those are exactly the "
+            "three remainders. <bookmark mark='d'/> Turn each block into one state, and you have the smallest "
+            "machine. This is Edward Moore's method. In 1971 John Hopcroft found a much faster one. Tools that "
+            "search text for patterns use ideas like these, though not all of them bother to find the smallest "
+            "machine."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sd))
             vo.wait_until("a")

@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES, load
 
@@ -9,9 +12,26 @@ from videos.cs.cs5.common import BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, 
 class Rowhammer(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.hammer()
         self.why()
         self.exploit()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your neighbour slams a door, and nothing happens. <bookmark mark='a'/> They slam it a hundred "
+            "thousand times, and a picture falls off your wall. <bookmark mark='b'/> They never came into your "
+            "flat, and they never touched the picture. The wall between you was meant to keep you apart, and it "
+            "did, for anyone behaving normally. <bookmark mark='c'/> Now suppose the neighbour knows about the "
+            "picture, and is doing it on purpose."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(picture('door'), B.pic('speaker', 1.9), B.pic('photo', 2.2), buff=0.9), r"one slam: nothing"),
+                B.Panel(B.row(B.say_(r'$\times 100{,}000$', '#FF7A7A', 110), B.arrow(), B.pic('photo', 2.2).rotate(-0.6), buff=0.7), r"and the picture falls"),
+                B.Panel(B.row(D.person(2.2, '#FF7A7A'), Rectangle(width=0.35, height=2.9, stroke_width=0, fill_color='#8E9AAD', fill_opacity=1), B.pic('photo', 2.2), buff=0.9), r"they never touched it"),
+                B.Panel(B.row(D.person(2.3, '#FF7A7A'), B.arrow(), B.pic('target', 1.9), B.pic('photo', 2.2), buff=0.8), r"what if it's on purpose?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"When memory leaks", r"Can reading memory change it?", lit=(2014, 2015), part=PART, said="Chapter twelve. When memory leaks.")

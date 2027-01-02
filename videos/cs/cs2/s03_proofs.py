@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import CODE, COST, CTRL, DATA, HEAD, HIST, LIMIT, NO, PART, YES, fmt, load
 
@@ -23,10 +24,26 @@ def odd_dots(n_pairs: int, color, r=0.15, gap=0.46) -> VGroup:
 class Proofs(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.direct()
         self.contrapositive()
         self.sqrt2()
         self.primes()
+
+    def way_in(self):
+        with self.voiceover(
+            "Put dots on a circle and join them all up. Two dots cut the circle into two pieces. <bookmark "
+            "mark='a'/> Three dots make four. Four dots make eight, and five make sixteen. <bookmark mark='b'/> "
+            "So six dots make thirty-two. Obviously. Now count them. <bookmark mark='c'/> It's thirty-one. A "
+            "pattern can hold five times in a row and then let you down. So when can you be sure?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(Circle(radius=1.5, color='#AAB4C4', stroke_width=5), *[Line([1.5*np.cos(a), 1.5*np.sin(a), 0], [1.5*np.cos(b), 1.5*np.sin(b), 0], stroke_width=4, color='#FFD166') for i, a in enumerate((0.4, 3.3)) for b in (0.4, 3.3)[:i]], *[Dot([1.5*np.cos(a), 1.5*np.sin(a), 0], radius=0.11, color='#5AC8FA') for a in (0.4, 3.3)]), r"two dots, two pieces"),
+                B.Panel(B.row(B.named(VGroup(Circle(radius=1.5, color='#AAB4C4', stroke_width=5), *[Line([1.5*np.cos(a), 1.5*np.sin(a), 0], [1.5*np.cos(b), 1.5*np.sin(b), 0], stroke_width=4, color='#FFD166') for i, a in enumerate((0.4, 2.3, 4.6)) for b in (0.4, 2.3, 4.6)[:i]], *[Dot([1.5*np.cos(a), 1.5*np.sin(a), 0], radius=0.11, color='#5AC8FA') for a in (0.4, 2.3, 4.6)]), r'4', '#4CD98A', 60), B.named(VGroup(Circle(radius=1.5, color='#AAB4C4', stroke_width=5), *[Line([1.5*np.cos(a), 1.5*np.sin(a), 0], [1.5*np.cos(b), 1.5*np.sin(b), 0], stroke_width=4, color='#FFD166') for i, a in enumerate((0.4, 1.9, 3.3, 5.1)) for b in (0.4, 1.9, 3.3, 5.1)[:i]], *[Dot([1.5*np.cos(a), 1.5*np.sin(a), 0], radius=0.11, color='#5AC8FA') for a in (0.4, 1.9, 3.3, 5.1)]), r'8', '#4CD98A', 60), B.named(VGroup(Circle(radius=1.5, color='#AAB4C4', stroke_width=5), *[Line([1.5*np.cos(a), 1.5*np.sin(a), 0], [1.5*np.cos(b), 1.5*np.sin(b), 0], stroke_width=4, color='#FFD166') for i, a in enumerate((0.2, 1.5, 2.7, 3.9, 5.3)) for b in (0.2, 1.5, 2.7, 3.9, 5.3)[:i]], *[Dot([1.5*np.cos(a), 1.5*np.sin(a), 0], radius=0.11, color='#5AC8FA') for a in (0.2, 1.5, 2.7, 3.9, 5.3)]), r'16', '#4CD98A', 60), buff=0.9).scale(0.85), r"four, eight, sixteen"),
+                B.Panel(B.row(VGroup(Circle(radius=1.5, color='#AAB4C4', stroke_width=5), *[Line([1.5*np.cos(a), 1.5*np.sin(a), 0], [1.5*np.cos(b), 1.5*np.sin(b), 0], stroke_width=4, color='#FFD166') for i, a in enumerate((0.2, 1.2, 2.5, 3.3, 4.5, 5.6)) for b in (0.2, 1.2, 2.5, 3.3, 4.5, 5.6)[:i]], *[Dot([1.5*np.cos(a), 1.5*np.sin(a), 0], radius=0.11, color='#5AC8FA') for a in (0.2, 1.2, 2.5, 3.3, 4.5, 5.6)]), B.say_(r'32?', '#FFD166', 150), buff=1.1), r"so, thirty-two?"),
+                B.Panel(B.row(VGroup(Circle(radius=1.5, color='#AAB4C4', stroke_width=5), *[Line([1.5*np.cos(a), 1.5*np.sin(a), 0], [1.5*np.cos(b), 1.5*np.sin(b), 0], stroke_width=4, color='#FFD166') for i, a in enumerate((0.2, 1.2, 2.5, 3.3, 4.5, 5.6)) for b in (0.2, 1.2, 2.5, 3.3, 4.5, 5.6)[:i]], *[Dot([1.5*np.cos(a), 1.5*np.sin(a), 0], radius=0.11, color='#5AC8FA') for a in (0.2, 1.2, 2.5, 3.3, 4.5, 5.6)]), B.say_(r'31', '#FF7A7A', 190), buff=1.1), r"the pattern breaks"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Ways to prove", r"What counts as a proof?", part=PART, said="Chapter two. Ways to prove.")
@@ -113,16 +130,17 @@ class Proofs(WatchScene):
                    r"$q$ even: \ not lowest terms", font_size=21).to_edge(DOWN, buff=0.2).to_edge(LEFT, buff=0.4)
         tag = note(r"picture: \ Stanley Tennenbaum", font_size=20).next_to(big, UP, buff=0.12)
         with self.voiceover(
-            "Proof by contradiction assumes the opposite of what you want, and derives something impossible. The "
-            "classic: the square root of two is not a fraction. <bookmark mark='a'/> Suppose it were p over q, in "
-            "lowest terms. Squaring, p squared is two q squared. <bookmark mark='b'/> Here is that equation as a "
-            "picture. A square of side p has the same area as two squares of side q. <bookmark mark='c'/> Put the two "
-            "smaller squares in opposite corners of the big one. They overlap in the middle, and they leave two corners "
-            "uncovered. Since the areas match, the overlap has exactly the combined area of the two uncovered corners. "
-            "<bookmark mark='d'/> But that is the same equation again, with smaller whole numbers: a square equal to "
-            "two smaller squares. <bookmark mark='e'/> Repeat, and the numbers shrink forever, which whole numbers "
-            "cannot do. So there was no p and q to begin with. The usual proof uses parity, the hook's tool, in the "
-            "same way: it shows p and q are both even, so the fraction was not in lowest terms."
+            
+            "You can also assume the opposite of what you want, and show that it leads to something impossible. "
+            "That's proof by contradiction. Let's prove that the square root of two is not a fraction. <bookmark "
+            "mark='a'/> Suppose it were p over q, in lowest terms. Square it, and p squared is two q squared. "
+            "<bookmark mark='b'/> Now look at that as a picture. A square of side p has the same area as two "
+            "squares of side q. <bookmark mark='c'/> Put the two smaller squares in opposite corners of the big "
+            "one. They overlap in the middle, and leave two corners bare. The areas match, so the overlap must "
+            "equal the two bare corners together. <bookmark mark='d'/> But that's the same equation again, with "
+            "smaller whole numbers. <bookmark mark='e'/> Repeat it, and the numbers shrink forever, and whole "
+            "numbers can't do that. So there never was a p and a q. The usual proof uses odd and even instead: it "
+            "shows that p and q are both even, so the fraction wasn't in lowest terms."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -167,15 +185,16 @@ class Proofs(WatchScene):
             rows, RIGHT, buff=0.5).align_to(rows, DOWN)
         tag = note(r"\textit{Elements}, Book IX, Proposition 20; \ computed", font_size=20).to_corner(DR, buff=0.25)
         with self.voiceover(
-            "Another contradiction, perhaps the oldest proof still taught. Euclid: there are infinitely many primes. "
-            "<bookmark mark='a'/> Suppose there were only finitely many. <bookmark mark='b'/> Multiply them all together "
-            "and add one. <bookmark mark='c'/> Every prime on the list leaves remainder one when it divides that "
-            "number, so none of them divides it. <bookmark mark='d'/> But every number bigger than one has some prime "
-            "factor. That factor is a prime not on the list. Contradiction. <bookmark mark='e'/> A common misreading is "
-            "that the new number is itself prime. Computing them: two plus one, three; up to two times three times "
-            "five times seven times eleven, plus one: all prime. But the next one, thirty thousand and thirty-one, is "
-            "fifty-nine times five hundred and nine: two new primes, exactly as the proof promised. The one after "
-            "that is a product of three."
+            
+            "Here's another contradiction, and it may be the oldest proof still taught. Euclid showed that the "
+            "primes never run out. <bookmark mark='a'/> Suppose they did, and you had a list of them all. "
+            "<bookmark mark='b'/> Multiply them together, and add one. <bookmark mark='c'/> Divide that number by "
+            "any prime on your list, and one is left over. So none of them divides it. <bookmark mark='d'/> But "
+            "every number above one has a prime factor. So there's a prime that isn't on your list. "
+            "Contradiction. <bookmark mark='e'/> It's tempting to think the new number is itself prime. At first "
+            "it is: three, seven, and so on, up to two times three times five times seven times eleven, plus one. "
+            "But the next one, thirty thousand and thirty-one, is fifty-nine times five hundred and nine. Those "
+            "are two new primes, just as the proof promised."
         ) as vo:
             self.play(FadeIn(head))
             for mk, s_ in zip("abcd", steps):
@@ -186,5 +205,3 @@ class Proofs(WatchScene):
             self.play(FadeIn(warn), FadeIn(tag))
         self.wait(0.3)
         self.clear_scene()
-
-

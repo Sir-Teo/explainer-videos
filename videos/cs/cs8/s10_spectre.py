@@ -5,6 +5,8 @@ from explainer import storyboard as B
 
 import numpy as np
 
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, bar_chart, box, fmt,
                                   load, mono)
@@ -22,12 +24,28 @@ VICTIM = ["victim: lw   t2, 0(s1)       # array1_size",
 class Spectre(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.channel()
         self.gadget()
         self.attack()
         self.probe()
         self.mitigate()
         self.world()
+
+    def way_in(self):
+        with self.voiceover(
+            "You come home, and your brother says he's been doing his homework all afternoon. <bookmark "
+            "mark='a'/> The television is off. The remote is back in its place. Nothing to see. <bookmark "
+            "mark='b'/> Then you put your hand on the back of the set, and it's warm. <bookmark mark='c'/> A "
+            "processor can guess wrong and take everything back, neatly. But what about the warmth?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.3, '#FFD166'), B.pic('speech', 1.7), B.pic('quill', 2.0), buff=0.6), r"homework, all afternoon"),
+                B.Panel(B.row(D.tv(3.2), pix.tick(1.1), buff=0.9), r"everything in its place"),
+                B.Panel(B.row(D.tv(2.9), B.pic('hand', 2.0), B.pic('thermometer', 2.2), buff=0.6), r"but it's warm"),
+                B.Panel(B.row(D.chip(2.4), B.pic('thermometer', 2.2), B.say_(r'?', '#FFD166', 140), buff=0.8), r"what does a wrong guess leave?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Spectre", "Can squashed execution leave a cache trace?", lit=(2014, 2018), extra=((2014, r"Flush+Reload"), (2018, r"Spectre and Meltdown")), part=PART, said="Chapter nine. Spectre.")
@@ -55,16 +73,15 @@ class Spectre(WatchScene):
                   font_size=24, color=HEAD),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "We will demonstrate a cache timing channel entirely inside the functional simulator. The victim and "
-            "observer share its byte-array memory and a probe array. The observer can evict and time probe lines "
-            "using model devices. <bookmark mark='a'/> Allocate two hundred fifty-six probe lines, one for each "
-            "possible byte value. The diagram shows sixteen of them. <bookmark mark='b'/> A victim access leaves "
-            "its selected line in the modeled cache. Access assigns a two-cycle hit or sixty-cycle miss and "
-            "allocates a missed line immediately; it is a simplified cache model. <bookmark mark='c'/> Timing later "
-            "accesses distinguishes a warm line from cold ones; the measured interval includes the timer and "
-            "surrounding instructions. <bookmark mark='d'/> Flush-and-reload-style attacks exploit this kind of "
-            "observable shared state on suitable hardware. Our demonstration supplies those sharing and timing "
-            "assumptions explicitly and does not extract secrets from the host processor."
+            
+            "Remember: memory is slow, so a processor keeps what it used last in a small, fast store, the cache. "
+            "That can be used to spy. Everything here happens inside our simulator. <bookmark mark='a'/> Lay out "
+            "two hundred and fifty-six lines of memory, one for every value that a byte can have. Here are "
+            "sixteen of them. <bookmark mark='b'/> Now the victim touches one of them. That line is now in the "
+            "cache. <bookmark mark='c'/> Then read them all, and time each one. A cold line takes sixty cycles. "
+            "The warm one takes two, plus the time it takes to measure. <bookmark mark='d'/> The fast one gives "
+            "it away. This only works if the two of them share that memory, and if the spy has a good clock. On "
+            "our machine, both are true."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cap))
             self.play(LaggedStart(*[FadeIn(l) for l in lines], lag_ratio=0.05), FadeIn(idx))
@@ -100,15 +117,13 @@ class Spectre(WatchScene):
         b2 = Brace(mem[7:], DOWN, color=NO)
         l2 = label(r"a secret, \ just past the end", font_size=20, color=NO).next_to(b2, DOWN, buff=0.08)
         with self.voiceover(
-            "The victim interface accepts an unsigned word-sized index and a nonempty sixteen-byte array. <bookmark "
-            "mark='a'/> On architectural execution, the unsigned bounds check rejects indices at or above the array "
-            "size. An accepted byte selects one probe line. <bookmark mark='b'/> The assembly uses an unsigned "
-            "branch, then loads the byte and shifts it by six to select a sixty-four-byte line. The adjacent secret "
-            "is outside the victim interface's permitted array, but inside the same modeled address space. This is "
-            "a software bounds policy, not a hardware page-permission boundary. <bookmark mark='c'/> The secret "
-            "bytes spell PEBBLE and begin at index sixteen. Correct architectural control flow rejects those "
-            "indices. The experiment asks whether transient execution can nevertheless encode their values in the "
-            "simulated cache."
+            
+            "Here's the victim. It's an ordinary piece of code, and it's careful. <bookmark mark='a'/> You give "
+            "it a number, and it checks that the number is within the array. Only then does it read that byte, "
+            "and use it to pick one of the lines. <bookmark mark='b'/> These are the actual instructions. First "
+            "the check, then the byte, then a shift to find the right line. <bookmark mark='c'/> And just past "
+            "the end of the array lies a secret: six bytes that spell PEBBLE. Ask for number sixteen, and the "
+            "check says no. So the secret is safe. Isn't it?"
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(c))
@@ -151,16 +166,14 @@ class Spectre(WatchScene):
         after = label("younger architectural results are squashed; \\\\ the transient access leaves a modeled cache effect",
                       font_size=22, color=HEAD).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Follow the actual program order in the simulated attack. <bookmark mark='a'/> First flush all probe "
-            "lines, then make six in-bounds training calls. The allowed array contains zeros, so those calls warm "
-            "probe line zero. <bookmark mark='b'/> Next evict the size variable and execute the model's timer "
-            "barrier before the attack call. The next bounds check must wait for the modeled miss. <bookmark "
-            "mark='c'/> Call with index sixteen, then successive secret positions. Prediction follows the in-bounds "
-            "path while the size is delayed. A transient byte load reads P and a dependent access selects its probe "
-            "line. The timing diagram illustrates that overlap; it is not a gate-level timing trace. <bookmark "
-            "mark='d'/> Once the size arrives, the branch rejects the index and squashes younger architectural "
-            "results. The selected probe line remains warm. That observable cache effect is exactly "
-            "why saying the access never happened would be wrong."
+            
+            "Here's the attack, step by step. <bookmark mark='a'/> Clear all the lines. Then call the victim six "
+            "times with honest numbers. The predictor learns: the check always passes. <bookmark mark='b'/> Next, "
+            "push the size of the array out of the cache. Now the check has to wait for slow memory. <bookmark "
+            "mark='c'/> And now ask for number sixteen. The machine can't check yet, so it guesses: fine, as "
+            "always. It reads the secret byte, a P, and touches the line for P. <bookmark mark='d'/> Then the "
+            "size arrives. Wrong guess. Everything is thrown away, and the program sees nothing. But the line for "
+            "P is still warm."
         ) as vo:
             self.play(FadeIn(head))
             for mk, s in zip("ab", steps[:2]):
@@ -200,14 +213,13 @@ class Spectre(WatchScene):
         cap = label(rf"six rounds, \ {d['cycles']:,} cycles: \ the console prints", font_size=24,
                     color=GREY_A).next_to(letters, UP, buff=0.25)
         with self.voiceover(
-            "The actual attack probes indices one through two hundred fifty-five. Line zero is intentionally "
-            "omitted because the training calls warm it, so this simple decoder cannot recover a zero-valued secret "
-            "byte. <bookmark mark='a'/> Each plotted measurement is the difference between two model-counter reads "
-            "around one probe access. <bookmark mark='b'/> In the first round, line eighty, ASCII P, is the "
-            "uniquely fast tested line. It takes five measured cycles versus sixty-three for the other tested "
-            "lines, including timing overhead. <bookmark mark='c'/> Repeating the procedure recovers the six "
-            "supplied nonzero secret bytes, PEBBLE. That is a concrete simulated witness under the "
-            "stated shared-memory and timing capabilities, not evidence of a leak from arbitrary host memory."
+            
+            "Now put your hand on the back of the television. We read lines one to two hundred and fifty-five. "
+            "Line zero is no use, because the honest calls warmed it. <bookmark mark='a'/> Each bar is the time "
+            "for one line. <bookmark mark='b'/> One is fast: line eighty. Five cycles, and sixty-three for all "
+            "the others. Eighty is the code for the letter P. <bookmark mark='c'/> Do it again for the next byte, "
+            "and the next. Six rounds, and there it is: PEBBLE. This is our own little machine, with its own "
+            "rules. It doesn't show that any computer you own would leak."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl))
             self.play(Create(bars), run_time=2.5)
@@ -248,17 +260,15 @@ class Spectre(WatchScene):
         why = label("finite gadget result; barrier and masking guarantees depend on the model", font_size=24,
                     color=GREY_A).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Compare two mitigations for this gadget. <bookmark mark='a'/> The first inserts our custom serializing "
-            "timer read after the check. In this program its known device address lets the model recognize the "
-            "barrier and prevent younger issue until it retires. This is not a universal description of x86 RDTSC "
-            "or LFENCE; real barriers require the specified ISA and vendor protocol. <bookmark mark='b'/> The "
-            "second makes the array index depend on the unsigned bounds result: all ones for an allowed index, zero "
-            "otherwise. <bookmark mark='c'/> Here array element zero exists, so the out-of-bounds transient path is "
-            "redirected to a valid element. Compilers and hardware must preserve the dependency for such hardening "
-            "to work. <bookmark mark='d'/> Both tested runs fail to recover the supplied secret from the nonzero "
-            "probe lines. <bookmark mark='e'/> "
-            "The benign-call costs shown below are specific to this program and model. Real applications need their "
-            "own correctness, performance and threat-model evaluation."
+            
+            "How do you stop it? Here are two ways. <bookmark mark='a'/> The first puts a barrier after the "
+            "check. Nothing behind it may run until it's settled. Ours is home-made. Real chips each have their "
+            "own kind. <bookmark mark='b'/> The second does a bit of arithmetic. If the number is allowed, it "
+            "stays as it is. If not, it becomes zero. <bookmark mark='c'/> So even on the wrong path, the machine "
+            "can only read the first byte of the array, and that's no secret. <bookmark mark='d'/> With either "
+            "one, our attack comes back with nothing. <bookmark mark='e'/> And both cost time on every honest "
+            "call, as you can see. On a real program, you'd have to measure it, and check that nothing undoes the "
+            "protection."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(col1))
@@ -277,17 +287,14 @@ class Spectre(WatchScene):
     # ------------------------------------------------------------------
     def world(self):
         with self.voiceover(
-            "Spectre and Meltdown were publicly disclosed in January 2018, with variants affecting different "
-            "processor implementations. <bookmark mark='a'/> Spectre-style attacks manipulate predictions to induce "
-            "transient computations that reveal information through observable microarchitectural state. Our "
-            "example is bounds-check bypass, not every Spectre variant. <bookmark mark='b'/> Meltdown's original "
-            "attack exploited delayed enforcement of access restrictions on affected processors. Its prerequisites "
-            "and mitigations differ from this shared-address-space victim-interface experiment. <bookmark "
-            "mark='c'/> Operating systems, browsers, compilers and processors have adopted multiple defenses, "
-            "including isolation, hardening and prediction controls. Their applicability depends on architecture, "
-            "version, configuration and threat model. Speculation does not by itself imply that every "
-            "implementation is vulnerable to every attack, and precise architectural exceptions alone do not "
-            "establish security."
+            
+            "The world found out in January 2018. There were two families of attack. <bookmark mark='a'/> Spectre "
+            "tricks the processor into a wrong guess, and reads the traces. What you just saw is one kind of it. "
+            "<bookmark mark='b'/> Meltdown was different. Some processors checked too late whether a program was "
+            "allowed to read something at all. <bookmark mark='c'/> Operating systems, browsers, compilers and "
+            "chips all had to change. Which fix you need depends on which chip you have. Speculation does not "
+            "make every chip open to every attack. But we learned something: a program can be perfectly correct, "
+            "and the machine can still tell its secrets."
         ) as vo:
             B.storyboard(self, vo, ["a", "b", "c", "Speculation does not"], [
                 B.Panel(B.pair(B.pic("calendar"), B.say_(r"2018", "#5AC8FA"), h=2.6, w=3.6, buff=0.7), r"January 2018"),

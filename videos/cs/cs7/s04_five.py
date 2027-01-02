@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import CLOCK, CTRL, HEAD, PART, STAGE_COLOR, STAGES, YES, chapter, load
 
@@ -12,8 +16,24 @@ class Five(WatchScene):
     def construct(self):
         chapter(self, 3, r"Pebble's five stages", r"Where do you cut a single-cycle machine?", lit=(1985,),
                 extra=((1985, r"the MIPS R2000"),))
+        self.way_in()
         self.stages()
         self.run()
+
+    def way_in(self):
+        with self.voiceover(
+            "Before 1913, a car at Henry Ford's factory stood still, and the workers walked round it. <bookmark "
+            "mark='a'/> Then the car began to move, and the workers stood still, each doing one small job. "
+            "<bookmark mark='b'/> But somebody first had to decide where one job stops and the next begins. "
+            "<bookmark mark='c'/> If you had to cut up the work of a processor, where would you cut?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(1.6, '#5AC8FA'), D.model_t(3.0), D.person(1.6, '#5AC8FA'), D.person(1.6, '#5AC8FA'), buff=0.35), r"the workers walk round the car"),
+                B.Panel(B.row(D.model_t(1.9), B.arrow(0.8), D.model_t(1.9), B.arrow(0.8), D.model_t(1.9), buff=0.3), r"1913: now the car moves"),
+                B.Panel(B.row(*[pix.box('', c, 40, w=1.6, h=1.6) for c in ('#5AC8FA', '#4CD98A', '#FFD166', '#FF9F45')], buff=0.12), r"where does each job end?"),
+                B.Panel(B.row(D.chip(2.6), B.pic('snip', 2.2), buff=0.9), r"where would you cut?"),
+            ])
+        self.clear_scene()
 
     # ------------------------------------------------------------------
     def stages(self):

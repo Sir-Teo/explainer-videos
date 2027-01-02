@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import COST, CTRL, DATA, HEAD, NO, ONE, PART, WIRE, YES, ZERO, load
 from videos.cs.cs3.s08_mux import mux_symbol
@@ -23,10 +24,27 @@ def byte_row(bits, cell=0.5, color=DATA):
 class Blocks(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.comparator()
         self.priority()
         self.shifter()
         self.table()
+
+    def way_in(self):
+        with self.voiceover(
+            "Which is bigger, seven thousand two hundred and sixty-one, or seven thousand two hundred and "
+            "fifty-nine? <bookmark mark='a'/> You answered before you reached the end. <bookmark mark='b'/> You "
+            "read both from the left, and the moment the digits differed you stopped. You do it every time you "
+            "look at a price. <bookmark mark='c'/> A processor has to do that too, and a few other small jobs, "
+            "billions of times a second."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'7261', '#5AC8FA', 150), B.say_(r'?', WHITE, 110), B.say_(r'7259', '#FFD166', 150), buff=0.8), r"which is bigger?"),
+                B.Panel(B.row(B.say_(r'72', GREY_B, 150), B.say_(r'6', '#4CD98A', 190), B.say_(r'1', '#3A4454', 150), buff=0.15), r"you never read the last digit"),
+                B.Panel(B.row(B.say_(r'7.99', '#FFD166', 130), B.say_(r'or', WHITE, 80), B.say_(r'8.20', '#4CD98A', 130), buff=0.9), r"you do it with every price"),
+                B.Panel(picture("chip > gear*3"), r"a few small jobs, very fast"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"The blocks Pebble needs", r"What does a processor build from gates?", part=PART, said="Chapter eleven. The blocks Pebble needs.")

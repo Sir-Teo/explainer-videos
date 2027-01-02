@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import (COST, CTRL, DATA, HEAD, HIST, NO, PART, YES, history_spacetime, load, replay,
                                   step_counter, tape_from)
@@ -25,11 +28,28 @@ def mini_row(tape: str, head: int | None, cell=0.3) -> VGroup:
 class Machine(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.analysis()
         self.definition()
         self.adder()
         self.spacetime()
         self.forever()
+
+    def way_in(self):
+        with self.voiceover(
+            "If you had met a computer in 1936, it would have been a person. Computing was a job. <bookmark "
+            "mark='a'/> You sat at a desk with a pencil, squared paper and a sheet of instructions, and you did "
+            "sums all day. <bookmark mark='b'/> Now take away everything the job doesn't need. The desk can go, "
+            "and the chair, and being clever. <bookmark mark='c'/> How little can you leave, and still have "
+            "something that computes?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.6), B.say_(r'='), B.say_(r'computer', '#FFD166', 120), buff=0.6), r"computer: a job for a person"),
+                B.Panel(picture("p1 > clipboard + quill"), r"pencil, paper, instructions"),
+                B.Panel(picture("!two_chairs"), r"the desk can go, and the chair"),
+                B.Panel(picture("? > tape"), r"how little is enough?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Turing's machine", r"What exactly is a mechanical procedure?", lit=(1936,), part=PART, said="Chapter four. Turing's machine.")
@@ -83,9 +103,11 @@ class Machine(WatchScene):
         cap = label(r"two dimensions add nothing essential: \ one row of squares, \ the \textbf{tape}", font_size=30,
                     color=GREY_A).next_to(tape, DOWN, buff=0.6)
         with self.voiceover(
-            "Turing then argued that nothing essential is lost if we simplify further. The page can be one long row of "
-            "squares, a tape, unlimited in both directions. The person's attention becomes a head, sitting on one "
-            "square. Their state of mind becomes one of finitely many states. What remains is a machine."
+            
+            "Turing then argued that you can simplify further and lose nothing that matters. The page can be one "
+            "long row of squares: a tape, with no end in either direction. The person's attention becomes a head, "
+            "sitting on one square. Their state of mind becomes one of a few numbered states. What's left is a "
+            "machine."
         ):
             self.play(FadeOut(rules), FadeOut(gaze), ReplacementTransform(VGroup(paper, digits), tape), run_time=2.2)
             self.play(FadeIn(cap))
@@ -110,12 +132,14 @@ class Machine(WatchScene):
                                r"contents, \ and the head's position. \ A run is a sequence of configurations.",
                                color=HEAD, width=11.0, font_size=24, kind=r"Definition").next_to(defn, DOWN, buff=0.35)
         with self.voiceover(
-            "Here it is, written precisely. A Turing machine has a finite set of states, including a start state and "
-            "one or more halting states, and a finite alphabet of tape symbols, including a blank. Its whole behaviour "
-            "is one table, the transition function. <bookmark mark='a'/> In state q, reading symbol a, the table gives "
-            "three things: a symbol to write, a direction to move, and the next state. <bookmark mark='b'/> A "
-            "configuration is a snapshot: the state, the tape, and where the head is. Running the machine means applying "
-            "the table to get from each configuration to the next, until it reaches a halting state, if it ever does."
+            
+            "Here it is, written precisely. A Turing machine has a finite set of states. One is the start, and "
+            "one or more mean stop. It has a finite alphabet of symbols for the tape, and one of them is the "
+            "blank. All its behaviour is in one table, called the transition function. <bookmark mark='a'/> You "
+            "look up the state you're in, and the symbol you see. The table gives you three things: what to "
+            "write, which way to move, and which state comes next. <bookmark mark='b'/> A snapshot of the whole "
+            "machine is called a configuration: the state, the tape, and where the head is. To run the machine, "
+            "you apply the table again and again, until it reaches a halting state, if it ever does."
         ) as vo:
             self.play(FadeIn(defn, shift=UP * 0.2))
             vo.wait_until("a")
@@ -202,11 +226,12 @@ class Machine(WatchScene):
         txt = label(r"each row is one configuration; \\ the head's path is the machine's \textit{trace}", font_size=26,
                     color=GREY_A).next_to(legend_, DOWN, buff=0.5)
         with self.voiceover(
-            "There is a better way to see a whole run at once. Draw each configuration as a row of coloured squares, "
-            "and stack the rows, so that time runs down the page. <bookmark mark='a'/> The head's square is outlined. "
-            "You can read the program off the picture: a march to the right across the ones, the plus turning into a "
-            "one, the turn at the end, the last one erased. <bookmark mark='b'/> This space-time diagram will let us "
-            "look at runs of millions of steps, where watching one step at a time would take years."
+            
+            "There's a better way to see a whole run at once. Draw each snapshot as a row of coloured squares, "
+            "and stack the rows, so that time runs down the page. <bookmark mark='a'/> The head's square is "
+            "outlined. Now you can read the program off the picture: a march to the right, the plus turning into "
+            "a one, and the last one rubbed out. <bookmark mark='b'/> This is called a space-time diagram, and it "
+            "will let us look at runs of millions of steps."
         ) as vo:
             self.play(FadeIn(head), FadeIn(x_lab))
             self.play(LaggedStart(*[FadeIn(r, shift=DOWN * 0.15) for r in rows], lag_ratio=0.25), GrowArrow(t_arrow),

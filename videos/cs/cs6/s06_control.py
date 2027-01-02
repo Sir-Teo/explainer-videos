@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs6.common import (code_text, BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, YES, box, fmt, load)
 
@@ -37,9 +41,25 @@ def truth_grid(d, cw=0.3, ch=0.152):
 class Control(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.table()
         self.logic()
         self.microcode()
+
+    def way_in(self):
+        with self.voiceover(
+            "A puppet hangs from twenty strings. <bookmark mark='a'/> Pull the right ones, and it waves. Pull a "
+            "different set, and it bows. <bookmark mark='b'/> The puppet isn't clever. It doesn't know that it's "
+            "waving. All the skill is in knowing which strings go with which move. <bookmark mark='c'/> Our "
+            "machine has about twenty strings too. Who pulls them, and how do they know which?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(VGroup(Line([-2.0, 1.7, 0], [2.0, 1.7, 0], stroke_width=12, color='#B98A55'), *[Line([-1.9 + 0.2 * k, 1.7, 0], [-0.75 + 0.08 * k, 0.1, 0], stroke_width=2.5, color='#E9EDF3') for k in range(20)], D.person(1.9, '#5AC8FA').move_to([0, -0.7, 0])), r"twenty strings"),
+                B.Panel(B.row(pix.cells((1, 0, 1, 0, 0), side=1.0, size=60, lit=(0, 2)), B.arrow(), B.pic('hand', 2.2), buff=0.6), r"these strings, and it waves"),
+                B.Panel(B.row(D.person(2.3, '#5AC8FA'), B.say_(r'?', '#FFD166', 140), buff=0.8), r"the puppet doesn't know"),
+                B.Panel(B.row(B.say_(r'?', '#FFD166', 150), B.arrow(), D.chip(2.4), buff=0.8), r"who pulls the machine's strings?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"The control unit", r"How does a word of bits steer the datapath?", lit=(1951,), part=PART, said="Chapter five. The control unit.")
@@ -127,14 +147,15 @@ class Control(WatchScene):
         same = label(r"both built, \ and both run the same 300 random programs \ with identical results", font_size=24,
                      color=YES).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "A truth table can be built in two ways, and Pebble's library builds both. <bookmark mark='a'/> The direct "
-            "way gives every opcode its own detector, an AND of six literals, and makes each control signal the OR of "
-            "the detectors where it is one. This is a programmable logic array, or a read-only memory: an AND plane "
-            "and an OR plane, and changing the instruction set means changing which dots are connected. It costs "
-            "about three hundred gates. <bookmark mark='b'/> The clever way minimizes each signal with Part 3's "
-            "Quine–McCluskey method, using the thirty illegal opcodes as don't-cares, and shares the product terms "
-            "between signals. Two hundred and five gates, a third fewer. <bookmark mark='c'/> Both versions of the "
-            "processor run the same three hundred random programs, and end in exactly the same state."
+            
+            "You can build that table in two ways, and we did both. <bookmark mark='a'/> The plain way gives "
+            "every instruction its own detector, a gate that lights up for that opcode and no other. Each control "
+            "wire then listens to the detectors that should switch it on. It costs about three hundred gates. "
+            "It's easy to read, and easy to change. <bookmark mark='b'/> The clever way squeezes the logic with "
+            "Part 3's method. Thirty opcodes are never used, so it doesn't matter what the circuit does with "
+            "them, and that freedom saves gates. Two hundred and five are enough, a third fewer. <bookmark "
+            "mark='c'/> We gave both versions the same three hundred random programs. They ended up in exactly "
+            "the same state every time."
         ) as vo:
             self.play(FadeIn(head))
             self.play(Create(ins), Create(lines), Create(outs), run_time=1.5)
@@ -183,16 +204,16 @@ class Control(WatchScene):
                   color=CTRL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to(RIGHT * 2.3 + DOWN * 0.1)
         with self.voiceover(
-            "There is a third way, and for decades it was the usual one. <bookmark mark='a'/> In 1951 Maurice Wilkes, "
-            "of EDSAC, proposed that control should itself be a program: a store of microinstructions, each a row of "
-            "control signals plus the address of the next row, kept in a matrix of diodes. <bookmark mark='b'/> A "
-            "simple instruction uses one row. A complicated one, a multiplication or a string copy, walks through "
-            "several, one per clock cycle, just as a program walks through instructions. <bookmark mark='c'/> "
-            "Microcode let IBM's System/360 of 1964 offer one instruction set on a whole family of machines, small to "
-            "huge, most of them microcoded. Modern x86 processors still hard-wire the common instructions and microcode "
-            "the rare complex ones, and the microcode can be patched after the chip is sold: some of the fixes for "
-            "the Spectre attacks in 2018 shipped exactly this way. Pebble's instructions are all simple, so its whole "
-            "control store would be one row each: thirty-four words of twenty bits."
+            
+            "There's a third way, and for decades it was the usual one. <bookmark mark='a'/> In 1951 Maurice "
+            "Wilkes suggested that the control unit should itself run a tiny program. Each line says which wires "
+            "to switch on, and which line comes next. It's called microcode. <bookmark mark='b'/> A simple "
+            "instruction takes one line. A complicated one, like a multiplication, walks through several, one per "
+            "tick. <bookmark mark='c'/> In 1964 it let IBM sell a whole family of machines, small to huge, that "
+            "all understood the same instructions. Today's x86 processors still use it for their rare, "
+            "complicated instructions, and it can be patched after the chip is sold. Some of the fixes for the "
+            "Spectre attacks of 2018 arrived that way. Pebble's instructions are all simple, so its whole "
+            "microcode would be thirty-four lines of twenty bits."
         ) as vo:
             self.play(FadeIn(head))
             self.play(LaggedStart(*[FadeIn(c) for c in grid], lag_ratio=0.01), FadeIn(nxt), FadeIn(gl), run_time=2.0)

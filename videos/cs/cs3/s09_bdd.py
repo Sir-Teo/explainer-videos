@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, load
 
@@ -46,9 +50,26 @@ def draw_bdd(nodes, order, root, width=5.0, height=4.6, origin=ORIGIN, names=Non
 class Bdd(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.reduce()
         self.order()
         self.uses()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two offices each have a flow chart of yes-or-no questions, to send you to the right desk. <bookmark "
+            "mark='a'/> The charts look nothing alike. Do they always send people to the same place? <bookmark "
+            "mark='b'/> You could walk every possible visitor through both. That would take years. <bookmark "
+            "mark='c'/> Or you could tidy both charts by the same rules, until there's nothing left to tidy. If "
+            "they're the same then, they were always the same."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.tree(('?', ('?', '1', '2'), '3')), B.arrow(), D.person(2.0), buff=0.8), r"questions that lead to a desk"),
+                B.Panel(B.row(pix.tree(('?', ('?', '1', '2'), '3')), B.say_(r'$\stackrel{?}{=}$', '#FFD166', 130), pix.tree(('?', '3', ('?', '2', '1'))), buff=0.8), r"the same, or not?"),
+                B.Panel(picture("crowd > hourglass"), r"trying everyone takes years"),
+                B.Panel(B.row(pix.tree(('?', '1', '2')), B.say_(r'$=$', '#4CD98A', 130), pix.tree(('?', '1', '2')), buff=1.0), r"tidy both, then compare"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Decision diagrams", r"Is there a canonical form that is usually small?", part=PART, said="Chapter eight. Decision diagrams.")
@@ -90,13 +111,14 @@ class Bdd(WatchScene):
                        names={0: "a", 1: "b", 2: "c"}, r=0.22)
         cnt = label(r"15 nodes \ $\to$ \ 6", font_size=26, color=YES).next_to(bdd, DOWN, buff=0.3)
         with self.voiceover(
-            "Truth tables and normal forms are either huge or not unique. In 1986 Randal Bryant made a data structure "
-            "that is often small, and unique once the variable order is fixed. <bookmark mark='a'/> Start with a decision tree. Here is majority: "
-            "test a, then b, then c, and read the answer at a leaf. Dashed lines are zero, solid lines one. It is just "
-            "the truth table, spread out. <bookmark mark='b'/> Now apply two rules. Share any two identical pieces, so "
-            "all the zero leaves become one leaf and all the ones another. And delete any test whose two branches lead "
-            "to the same place, because it does not matter. <bookmark mark='c'/> Repeat until neither rule applies. "
-            "What remains is a reduced ordered binary decision diagram: for majority, four tests instead of seven."
+            
+            "In 1986 Randal Bryant made the tidy flow chart real, and it's often small. <bookmark mark='a'/> "
+            "Start with a tree of questions. This one is majority: ask about a, then b, then c, and read the "
+            "answer at the bottom. A dashed line means zero, and a solid line means one. <bookmark mark='b'/> Now "
+            "tidy it, with two rules. If two pieces are identical, share them. And if a question's two answers "
+            "lead to the same place, delete the question. <bookmark mark='c'/> Keep going until neither rule "
+            "applies. What's left is called a reduced ordered binary decision diagram. For majority, seven "
+            "questions have become four."
         ) as vo:
             self.play(FadeIn(head), Create(edges), FadeIn(nodes), FadeIn(leaves), FadeIn(key), run_time=2.0)
             vo.wait_until("a")
@@ -187,16 +209,15 @@ class Bdd(WatchScene):
         later = note(r"hardware verification, \ model checking: \ Part 54; \ SAT solvers, \ the other approach: \ Part 26",
                      font_size=22).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Why go to this trouble? <bookmark mark='a'/> Because with the order fixed, every function has exactly one "
-            "reduced diagram. <bookmark mark='b'/> So to check that a clever optimized circuit computes the same "
-            "function as its simple specification, build both diagrams in one shared table and compare two pointers. "
-            "<bookmark mark='c'/> And, or and not on diagrams, and asking whether any input makes the function true, "
-            "are polynomial in diagram size; combining two may take the product of their node counts. Counting how many inputs "
-            "make a function true is fast too: one pass over the nodes. That made decision diagrams the workhorse of "
-            "chip verification in the 1990s. "
-            "<bookmark mark='d'/> The catch never goes away: Bryant also proved that the middle output bit of a "
-            "multiplier has an exponentially large diagram under every possible order. Part 54 uses them anyway, where "
-            "they work, and Part 26 meets the other great approach, satisfiability solvers."
+            
+            "Why go to this trouble? <bookmark mark='a'/> Because once you fix the order of the questions, every "
+            "function has exactly one tidy diagram. <bookmark mark='b'/> So you can check that a clever, "
+            "optimized circuit does the same as the simple one it replaced. Build both diagrams in one shared "
+            "table, and see whether you get the same one. <bookmark mark='c'/> You can also combine diagrams, "
+            "count their yes answers, or ask whether there's any yes at all, quickly as long as the diagrams stay "
+            "small. In the 1990s, this is how many chips were checked. <bookmark mark='d'/> But some functions "
+            "never stay small. Bryant proved that for multiplication, one of the output bits has an enormous "
+            "diagram, whatever order you choose."
         ) as vo:
             self.play(FadeIn(head), FadeIn(boxes))
             vo.wait_until("a")

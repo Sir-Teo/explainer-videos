@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import CODE, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, WIRE, YES, gate, wire
 
@@ -20,10 +22,26 @@ def venn(scale=1.0):
 class Boole(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.laws_of_thought()
         self.laws()
         self.distributive()
         self.proofs()
+
+    def way_in(self):
+        with self.voiceover(
+            "A lawyer asks: is it untrue that you did not fail to lock the door? <bookmark mark='a'/> Don't "
+            "panic. Untrue, not, fail. That's three nots, and two nots cancel, just as two minus signs do. "
+            "<bookmark mark='b'/> One is left. So the lawyer is asking whether the door was unlocked. <bookmark "
+            "mark='c'/> You just did a sum with words. How far can that go?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("megaphone > ?"), r"what was the question?"),
+                B.Panel(B.row(*[B.say_(r'not', c, 120) for c in ('#FF7A7A', '#FF7A7A', '#FFD166')], buff=0.8), r"two of them cancel"),
+                B.Panel(B.row(B.say_(r'not', '#FFD166', 120), B.pic('lock', 2.4), buff=0.8), r"the door was not locked"),
+                B.Panel(B.row(B.say_(r'words', '#5AC8FA', 110), B.arrow(), B.say_(r'$x + y$', '#4CD98A', 130), buff=0.7), r"arithmetic, with words"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Boole's algebra", r"Can reasoning be done with equations?", lit=(1854,), part=PART, said="Chapter one. Boole's algebra.")
@@ -40,12 +58,13 @@ class Boole(WatchScene):
         note_ = note(r"engineers still write \textsc{and} as a product, \ \textsc{or} as a sum, \ \textsc{not} as a bar",
                      font_size=22).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "George Boole was a self-taught schoolmaster who became a professor in Cork. In 1854 he published An "
-            "Investigation of the Laws of Thought, and its idea was audacious: reasoning is a kind of algebra. "
-            "<bookmark mark='a'/> A variable stands for a statement, and takes the value one for true or zero for false. "
-            "<bookmark mark='b'/> Multiplication is and, addition is or, and a bar is not. <bookmark mark='c'/> His "
-            "favourite law was x squared equals x: saying something twice is the same as saying it once, which is false "
-            "for ordinary numbers but true for zero and one. Engineers still use his notation."
+            
+            "George Boole was a schoolmaster who taught himself mathematics, and became a professor in Cork. In "
+            "1854 he published a daring idea: reasoning is a kind of algebra. <bookmark mark='a'/> Let a letter "
+            "stand for a statement. It's worth one if it's true, and zero if it's false. <bookmark mark='b'/> "
+            "Multiplying means and. Adding means or. A bar on top means not. <bookmark mark='c'/> His favourite "
+            "law was x squared equals x. If you say something twice, it isn't any truer. Ordinary numbers don't "
+            "behave like that, except for zero and one. Engineers still write logic his way."
         ) as vo:
             self.play(FadeIn(hc))
             for mk, r in zip("abc", rows):

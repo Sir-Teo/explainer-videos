@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, box, fmt,
                                   load, mono)
@@ -11,12 +14,28 @@ from videos.cs.cs7.s08_predict import acc_table
 class Correlate(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.history()
         self.gshare()
         self.tage()
         self.perceptron()
         self.heatmap()
         self.table()
+
+    def way_in(self):
+        with self.voiceover(
+            "You work in an office with no windows. Is it raining outside? <bookmark mark='a'/> You could try to "
+            "remember what the weather did yesterday. <bookmark mark='b'/> Or you could look at who comes in. The "
+            "first has a wet coat. So has the second. <bookmark mark='c'/> You still haven't seen the sky, and "
+            "you're nearly sure about the third. Can a branch be given away by its neighbours too?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2), B.say_(r'?', '#FFD166', 130), B.pic('cloud', 2.2), buff=0.9), r"no windows: is it raining?"),
+                B.Panel(B.row(B.pic('calendar', 2.3), B.say_(r'?', '#FFD166', 130), buff=0.9), r"yesterday is a weak clue"),
+                B.Panel(B.row(D.person(2.0, '#5AC8FA'), D.drop(1.0), D.person(2.0, '#5AC8FA'), D.drop(1.0), B.arrow(), picture('door'), buff=0.4), r"one wet coat, then another"),
+                B.Panel(B.row(D.person(2.0, '#5AC8FA'), D.person(2.0, '#5AC8FA'), D.person(2.0, '#FFD166'), B.say_(r'?', '#FFD166', 130), buff=0.5), r"so what about the third?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         chapter(self, 8, r"Correlation, \ and a perceptron", r"Can other branches predict this one?", lit=(1991, 1993, 2001, 2006), extra=((1991, r"two-level prediction"), (1993, r"gshare"), (2001, r"the perceptron predictor"), (2006, r"TAGE")))
@@ -39,12 +58,14 @@ class Correlate(WatchScene):
         ins = label(r"Yeh and Patt, \ 1991: \ two-level predictors, \ indexed by history", font_size=22,
                     color=HIST).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "A branch's own past is not the only clue. <bookmark mark='a'/> If the first two conditions here are "
-            'known, the third is determined. A counter watching only the third branch does not directly observe that '
-            "cross-branch information. <bookmark mark='b'/> Record recent outcomes in order in a global history shift "
-            "register: one for taken, zero for not taken. <bookmark mark='c'/> Yeh and Patt's 1991 work demonstrated "
-            'two-level adaptive prediction. Which information helps depends on the program, history representation, '
-            'table sharing and training.'
+            
+            
+            
+            "Branches can give each other away. <bookmark mark='a'/> Look at these three. Once you know the first "
+            "two, the third is no secret. But a counter that watches only the third one will never notice. "
+            "<bookmark mark='b'/> So keep a short diary of every branch: one for taken, zero for not, in the "
+            "order they happened. It's called the global history. <bookmark mark='c'/> In 1991 Yeh and Patt "
+            "showed how well it works to look things up by history."
         ) as vo:
             self.play(FadeIn(head))
             self.play(LaggedStart(*[FadeIn(c) for c in code], lag_ratio=0.4), run_time=2.0)
@@ -75,13 +96,15 @@ class Correlate(WatchScene):
             flush('our tournament: bimodal counters + gshare + chooser; \\\\ Alpha 21264 instead combined local-history and global-history predictors', font_size=22, color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "Global history records recent branch outcomes. <bookmark mark='a'/> McFarling's gshare hashes that "
-            "history with the branch address using exclusive-or, then selects a two-bit counter. Different contexts "
-            "can select different counters; collisions can also make unrelated contexts share one. <bookmark "
-            "mark='b'/> Our tournament chooses between a per-address bimodal counter table and gshare, using another "
-            "table of counters. This illustrates adaptive choice. It is not a reproduction of Alpha 21264's historical "
-            "local-history and global-history predictor: a per-address direction counter is simpler than a "
-            "local-history predictor."
+            
+            
+            
+            "So how do you use that diary? <bookmark mark='a'/> Scott McFarling had a neat idea, called gshare. "
+            "Mix the history with the branch's address, using exclusive-or, and let the result pick a counter. "
+            "Now the same branch can have one counter for one situation and another for the next. <bookmark "
+            "mark='b'/> Some branches do better with plain counters, and some with gshare. So run both, and keep "
+            "a third set of counters that learns which one to trust. That's a tournament. Ours is a simple "
+            "version, not a copy of any real chip."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(rows[0]), FadeIn(rows[1]))
@@ -112,13 +135,14 @@ class Correlate(WatchScene):
                   font_size=22, color=YES),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Different branches benefit from different history lengths. <bookmark mark='a'/> Seznec and Michaud's TAGE "
-            "combines a base predictor with partially tagged components using geometrically spaced histories. Our "
-            "simplified version uses four through sixty-four outcomes. <bookmark mark='b'/> It selects the longest "
-            "matching tag and allocates longer-history entries after some misses. Full designs add "
-            "confidence, alternate-provider and replacement policies. <bookmark mark='c'/> TAGE and its descendants "
-            "are influential competition and processor designs. We will compare our small implementation, keeping its "
-            "results distinct from commercial predictors and the full published algorithms."
+            
+            
+            "How far back should you look? It depends on the branch. <bookmark mark='a'/> TAGE, by André Seznec "
+            "and Pierre Michaud, keeps several tables. Each one looks further back than the one before. Ours go "
+            "from the last four outcomes to the last sixty-four. <bookmark mark='b'/> When a branch comes along, "
+            "ask the table with the longest memory that recognises the situation. If it gets it wrong, make a "
+            "note in a table that looks further back still. <bookmark mark='c'/> The idea has shaped real "
+            "processors. What we test next is our own small version, so its scores aren't theirs."
         ) as vo:
             self.play(FadeIn(head))
             self.play(LaggedStart(*[FadeIn(t, shift=UP * 0.1) for t in tabs], lag_ratio=0.25), FadeIn(tags),
@@ -154,13 +178,14 @@ class Correlate(WatchScene):
                      r"one per table entry, \ a few hundred bytes of weights, \ answering in a cycle", font_size=22,
                      color=GREY_B).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Jimenez and Lin proposed perceptron branch prediction in 2001. <bookmark mark='a'/> Represent each of the "
-            "last h outcomes as plus one or minus one. A hash of the branch address selects a weight vector, so "
-            "different branches can share and interfere with the same weights. <bookmark mark='b'/> Add a bias and the "
-            "weighted inputs; a nonnegative sum predicts taken. <bookmark mark='c'/> When wrong or insufficiently "
-            "confident, adjust weights toward the observed outcome. The heatmap next shows the weights this rule "
-            "learns. <bookmark mark='d'/> Parameter count grows linearly with history length, unlike a fully "
-            "enumerated context table. That comparison does not cover every table-based scheme."
+            
+            "In 2001 Daniel Jiménez and Calvin Lin put a tiny neural network inside the predictor. It's called a "
+            "perceptron. <bookmark mark='a'/> Write each past outcome as plus one or minus one. And for each "
+            "branch, keep a list of weights that say how much each of those past outcomes matters. <bookmark "
+            "mark='b'/> Multiply, and add it all up. If the sum is zero or more, guess taken. <bookmark "
+            "mark='c'/> If the guess was wrong, or only just right, nudge every weight a little towards what "
+            "really happened. <bookmark mark='d'/> Looking twice as far back costs only twice as many weights. A "
+            "table with a row for every possible history would have to square its size."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(xs), FadeIn(xl))

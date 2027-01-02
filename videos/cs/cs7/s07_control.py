@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import COST, DATA, HEAD, HIST, NO, PART, YES, chapter, load, mono
 
@@ -7,9 +11,25 @@ from videos.cs.cs7.common import COST, DATA, HEAD, HIST, NO, PART, YES, chapter,
 class Control(WatchScene):
     def construct(self):
         chapter(self, 6, r"Control hazards", r"What do you fetch before you know where the program goes?")
+        self.way_in()
         self.penalty()
         self.cost()
         self.options()
+
+    def way_in(self):
+        with self.voiceover(
+            "A heavy train is thundering towards a junction. You work the points, and nobody has told you which "
+            "way. <bookmark mark='a'/> You could stop it and ask. But that takes ages. <bookmark mark='b'/> Or "
+            "you could guess. If you're right, it never slows down. <bookmark mark='c'/> If you're wrong, it has "
+            "to back up and take the other line. What would you do?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.locomotive(2.8), B.arrow(), VGroup(Line([-1.2, 0, 0], [0, 0, 0], stroke_width=9, color='#8E9AAD'), Line([0, 0, 0], [1.8, 1.0, 0], stroke_width=9, color='#8E9AAD'), Line([0, 0, 0], [1.8, -1.0, 0], stroke_width=9, color='#8E9AAD')), B.say_(r'?', '#FFD166', 130), buff=0.5), r"which way does it go?"),
+                B.Panel(B.row(B.pic('stop_sign', 2.3), B.pic('hourglass', 2.2), buff=0.9), r"stop and ask: slow"),
+                B.Panel(B.row(D.locomotive(3.2), pix.tick(1.3), buff=0.9), r"guess right, and never slow down"),
+                B.Panel(B.row(B.pic('repeat', 2.2), D.locomotive(3.0), pix.cross(1.2), buff=0.7), r"guess wrong, and back up"),
+            ])
+        self.clear_scene()
 
     # ------------------------------------------------------------------
     def penalty(self):

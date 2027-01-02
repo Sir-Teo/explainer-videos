@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.s05_cmos import cmos_gate
 from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, YES, Datapath, box, fmt,
@@ -15,9 +16,26 @@ from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, 
 class Counted(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.blocks()
         self.missing()
         self.tower()
+
+    def way_in(self):
+        with self.voiceover(
+            "Take the whole machine apart, and sort the pieces into piles on the floor. <bookmark mark='a'/> One "
+            "pile for everything that does sums. One for everything that makes decisions. One for everything that "
+            "carries a number from here to there. <bookmark mark='b'/> It's called a computer, so you'd expect "
+            "the pile for computing to be the biggest. <bookmark mark='c'/> It isn't, by a long way. Before we "
+            "count, guess which one is."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.chip(2.4), B.arrow(), *[pix.box('', c, 40, w=0.8, h=0.8) for c in ('#5AC8FA', '#4CD98A', '#FF7A7A', '#FFD166')], buff=0.35), r"take it all apart"),
+                B.Panel(B.row(B.named(pix.math(r'+', '#5AC8FA', 150), r'sums', GREY_A, 54), B.named(B.say_(r'?', '#4CD98A', 150), r'decisions', GREY_A, 54), B.named(B.say_(r'$\to$', '#FFD166', 150), r'carrying', GREY_A, 54), buff=1.5), r"three piles"),
+                B.Panel(B.row(D.calculator(2.5), B.say_(r'biggest?', '#FFD166', 110), buff=0.9), r"surely the sums?"),
+                B.Panel(B.row(B.crossed(D.calculator(2.5)), B.say_(r'?', '#FFD166', 160), buff=1.0), r"guess which one it is"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"The whole machine, \ counted", r"How big is a computer?", lit=(1975,), part=PART, said="Chapter fourteen. The whole machine, counted.")

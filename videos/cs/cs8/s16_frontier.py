@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, bar_chart, box, fmt,
                                   load, mono)
@@ -17,10 +18,27 @@ class Frontier(WatchScene):
 
     def construct(self):
         self.card()
+        self.way_in()
         self.values()
         self.verdict_vp()
         self.secure()
         self.now()
+
+    def way_in(self):
+        with self.voiceover(
+            "You ring your gran and ask how she is. You know what she'll say. Mustn't grumble. <bookmark "
+            "mark='a'/> You could have your next question ready before she's opened her mouth. <bookmark "
+            "mark='b'/> It works nearly every time. Then one day she says something else, and you've just asked a "
+            "very silly question. <bookmark mark='c'/> Loads from memory often give the same old answer too. "
+            "Would you dare to reply before you've heard it?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.1), D.desk_phone(2.2), B.pic('speech', 1.8), D.person(2.1, '#FF9F45'), buff=0.5), r"how are you, gran?"),
+                B.Panel(B.row(D.person(2.2), B.pic('speech', 1.8), B.pic('clock', 1.9), buff=0.7), r"reply before she's answered"),
+                B.Panel(B.row(D.person(2.1, '#FF9F45'), B.say_(r'?!', '#FF7A7A', 150), D.person(2.1), buff=0.8), r"one day, a different answer"),
+                B.Panel(B.row(pix.mono('lw', '#5AC8FA', 110), B.arrow(), B.say_(r'42?', '#FFD166', 150), buff=0.8), r"guess the answer, and run on?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ past the dataflow limit, \ safely", r"Can a machine guess values, \ and can guessing be made safe?", lit=(1996, 2014, 2019), extra=((1996, r"Lipasti: \ value prediction"), (2014, r"Perais and Seznec"),
@@ -62,18 +80,16 @@ class Frontier(WatchScene):
         side = note("trace oracle: 8 starts/cycle; start distance 256; modeled control barriers \\\\ per-load stride predictions; red: IPC and conditional accuracy", font_size=17).next_to(ax, UP, buff=0.12).align_to(
             ax, LEFT)
         with self.voiceover(
-            "Value prediction changes the dependency model by guessing a load's result before it is verified. "
-            "<bookmark mark='a'/> Dependents can tentatively use a predicted value, then correctness requires "
-            "validation and recovery if it was wrong. This can pass a dependency bound derived for waiting on "
-            "actual values because the assumptions changed. <bookmark mark='b'/> Here a per-load-PC stride "
-            "predictor learns from the recorded trace, with a confidence threshold. It is an offline scheduling "
-            "study, including trace-supplied inputs, not an implemented functional value-predicting core. <bookmark "
-            "mark='c'/> At eight start slots, the no-value-prediction baseline is about three point three four IPC; "
-            "an oracle that guesses every load correctly reaches about three point nine eight under the other "
-            "retained assumptions. <bookmark mark='d'/> The real heuristic predicts only a subset and makes "
-            "mistakes, so its schedules are slower than the baseline at the shown thresholds. Correctness, "
-            "coverage, prediction availability, I/O ordering and recovery cost must all be addressed before "
-            "translating this exercise into hardware."
+            
+            "The longest chain runs through loads. You can't beat it by waiting. So guess what the load will "
+            "bring, and carry on. <bookmark mark='a'/> Later the real number arrives. If you were right, you've "
+            "won time. If not, undo it. That's how you can beat the limit from chapter one: you've changed the "
+            "rules. <bookmark mark='b'/> Our guesser watches each load for a pattern, such as always four more "
+            "than last time, and only speaks up when it's been right often enough. This is again the ideal "
+            "scheduler, not a working core. <bookmark mark='c'/> Without guessing: about three point three four "
+            "instructions per cycle. If every guess were right: three point nine eight. <bookmark mark='d'/> And "
+            "our real guesser? Slower than not guessing at all. It covers only some of the loads, and its "
+            "mistakes cost more than it gains."
         ) as vo:
             self.play(FadeIn(head))
             self.play(LaggedStart(*[FadeIn(i) for i in idea], lag_ratio=0.4))
@@ -90,16 +106,14 @@ class Frontier(WatchScene):
     # ------------------------------------------------------------------
     def verdict_vp(self):
         with self.voiceover(
-            "Accuracy alone does not determine whether value prediction pays. <bookmark mark='a'/> Benefit depends "
-            "on which loads are covered, when predictions arrive, how much dependent work they unlock, and the cost "
-            "of validation and mistakes. There is no universal ninety-nine-percent threshold. <bookmark mark='b'/> "
-            "High-confidence value-prediction work, including Perais and Seznec's 2014 research, studies particular "
-            "mechanisms and recovery choices. Our simple scheduler is not a reproduction of those designs. "
-            "<bookmark mark='c'/> In the shown eight-slot configuration, perfect load guesses improve this trace "
-            "schedule by about nineteen percent, while the simple stride heuristic loses performance. Both "
-            "statements are conditional on the rest of the scheduler's assumptions, including its prediction "
-            "barriers and idealized memory information. <bookmark mark='d'/> A useful research question is which "
-            "workload, coverage and recovery policy produces net benefit under a realistic functional model."
+            
+            "Being right often isn't enough. <bookmark mark='a'/> It matters which loads you guess, how early the "
+            "guess comes, how much work is waiting for it, and what a mistake costs. <bookmark mark='b'/> Arthur "
+            "Perais and André Seznec looked into this in 2014. They guess only when they're very sure. Our toy is "
+            "not their design. <bookmark mark='c'/> In our study, perfect guesses would make this program about "
+            "nineteen percent faster, and our simple guesser makes it slower. <bookmark mark='d'/> So the open "
+            "question is a practical one. Which programs have numbers worth guessing, on a core that really has "
+            "to pay for its mistakes?"
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.box(r"load", INF, 60), B.arrow(), label(r"$42\,?$", font_size=130, color=HEAD), buff=0.8), r"guess the value itself: does it pay?", HEAD),
@@ -128,16 +142,14 @@ class Frontier(WatchScene):
             label("other data sources and channels still need analysis; \\ no general proof here", font_size=22, color=GREY_A),
         ).arrange(DOWN, buff=0.3).move_to(DOWN * 0.8)
         with self.voiceover(
-            "Our optional rule delays broadcasting a completed load's value while an older branch or indirect jump "
-            "remains unresolved. <bookmark mark='a'/> That prevents dependent operations from using that value "
-            "during the unresolved control speculation. It is inspired by information-flow defenses, "
-            "but does not implement complete STT or NDA algorithms. <bookmark mark='b'/> In the supplied Spectre "
-            "experiment, the tested nonzero probe lines no longer reveal PEBBLE. <bookmark mark='c'/> On the Job chapter, "
-            "model cycles increase from four hundred thirty-seven thousand five hundred eighty to four hundred "
-            "fifty-three thousand one hundred twelve, about three point five percent. That cost is specific to this "
-            "trace and implementation. <bookmark mark='d'/> Fault speculation, memory-alias speculation, "
-            "preexisting register secrets, stores and other channels require separate analysis. We must state the "
-            "attacker, permitted observations and protected data before making a security guarantee."
+            
+            "Can you guess, and still keep a secret? Here's one rule to try. A load that finishes while an older "
+            "branch is still open must keep its number to itself. <bookmark mark='a'/> So nobody can use that "
+            "number to touch another line. It's in the spirit of two published defences, but much simpler. "
+            "<bookmark mark='b'/> We ran our attack again. PEBBLE doesn't come out any more. <bookmark mark='c'/> "
+            "And the price? On this chapter of the Job, about three and a half percent more cycles. <bookmark "
+            "mark='d'/> But it only closes one door. Secrets could already be in a register, or leak in some "
+            "other way. Before you say that something's safe, you have to say against whom."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(rule))
@@ -151,17 +163,14 @@ class Frontier(WatchScene):
     # ------------------------------------------------------------------
     def now(self):
         with self.voiceover(
-            "Secure speculation is an active research area with formal results under explicit models. <bookmark "
-            "mark='a'/> ProSpeCT, published in 2023, gives a formal processor model and a constant-time-policy "
-            "security proof, plus a RISC-V hardware prototype. <bookmark "
-            "mark='b'/> Dolma's 2021 transient-non-observability design examines broader data sources and "
-            "store-related attacks, with overheads measured on its chosen workloads and threat models. Such papers "
-            "show why a successful gadget test is weaker than a stated security theorem. <bookmark mark='c'/> "
-            "Compare like observations, attacker powers, protected inputs and baseline behavior before comparing "
-            "guarantees or costs. There is no single minimum security overhead without those definitions. <bookmark "
-            "mark='d'/> Likewise, the earlier oracle IPC is a trace-and-assumption result, not an implementation "
-            "target guaranteed by a universal parallelism theorem. Good research turns an explicit model into a "
-            "precise claim, then tests where that claim stops applying."
+            
+            "People are working hard on this. <bookmark mark='a'/> In 2023 a group published ProSpeCT: a model of "
+            "a processor, a proof that certain programs keep their secrets on it, and a working prototype. "
+            "<bookmark mark='b'/> Dolma, in 2021, covers more ways to leak, and measures what that costs. A proof "
+            "says much more than our one attack that failed. <bookmark mark='c'/> But read the small print. What "
+            "can the attacker see? What counts as a secret? If two papers answer differently, you can't compare "
+            "their prices. <bookmark mark='d'/> The same goes for our twenty-four hundred instructions per cycle. "
+            "That was an answer under certain rules. It was never a promise about a chip."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(D.chip(2.2), B.pic("lock", 2.2), label("?", font_size=170, color=HEAD), buff=0.8), r"can speculation be made safe?", HEAD),

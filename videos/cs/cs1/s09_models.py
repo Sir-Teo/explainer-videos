@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer import storyboard as B
 from videos.cs.cs1.common import (COST, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, YES, bowl, fmt, say, load, pebble,
@@ -35,11 +37,28 @@ def frames_rgba(frames: np.ndarray, on, off) -> np.ndarray:
 class Models(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.church()
         self.reduction()
         self.counters()
         self.minsky()
         self.automata()
+
+    def way_in(self):
+        with self.voiceover(
+            "Three sailors who have never met each draw a map of an island. <bookmark mark='a'/> One came from "
+            "the north, one from the south, and one drifted in at night. <bookmark mark='b'/> Put the three maps "
+            "side by side, and the coastline is the same. Now you're fairly sure the island is real. <bookmark "
+            "mark='c'/> Something like that happened to computing. One explorer set out from functions, one from "
+            "pebbles, and one from a row of coloured squares."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("sailboat*3"), r"three sailors, three maps"),
+                B.Panel(picture("compass*3 > eye"), r"three ways in"),
+                B.Panel(B.row(*[Polygon([-1, -0.4, 0], [-0.9, 0.5, 0], [-0.2, 0.4, 0], [0.3, 0.9, 0], [1, 0.3, 0], [0.6, -0.1, 0], [0.8, -0.8, 0], [0, -0.6, 0], color=c, fill_color=c, fill_opacity=0.35, stroke_width=6).round_corners(0.15) for c in ('#5AC8FA', '#FFD166', '#4CD98A')], buff=0.9).scale(1.2), r"the same coastline"),
+                B.Panel(B.row(pix.math(r'\lambda', '#FFD166', 150), B.pic('urn_balls', 2.2), pix.grid(['01110', '11010', '01001'], on='#5AC8FA'), buff=1.1), r"three ways to compute"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Other machines, same power", r"Do different definitions of computing agree?", lit=(1936, 1967, 1970, 2004), part=PART, said="Chapter eight. Other machines, same power.")
@@ -312,4 +331,3 @@ class Models(WatchScene):
         life_img.clear_updaters()
         self.wait(0.3)
         self.clear_scene()
-

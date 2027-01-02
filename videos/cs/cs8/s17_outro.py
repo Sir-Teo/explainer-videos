@@ -46,14 +46,13 @@ class Outro(WatchScene):
         led = ledger_table(job["ledger"], font_size=18, row_h=0.4, label_width=1.8, bar_width=3.0)
         head = label(rf"Part {PART}: \ Out of Order", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "This part connected dependency graphs to scheduling under stated latencies and resources, then "
-            "separated register-name hazards from real value dependencies. We followed scoreboards, producer tags "
-            "and precise architectural retirement, and checked a functional out-of-order model against the emulator "
-            "on finite tests. Trace-oracle studies exposed the importance of their own knowledge, resource and "
-            "ordering assumptions. A simulated Spectre gadget showed that squashed architectural work can leave "
-            "observable cache effects, while two mitigations stopped that supplied witness under the model's rules. "
-            "Finally, passage simulations supported a fitted full-corpus ledger projection. "
-            "Each conclusion travels with that evidence and scope."
+            
+            "So, this is how a processor jumps the queue. The longest chain sets the limit. Renaming gets rid of "
+            "the waits that were only about names. The reorder buffer lets the work finish in any order, and "
+            "count in the right one. Then came the wall: if you have to guess the branches, most of that "
+            "wonderful parallelism is gone. Spectre showed that a guess can be taken back, and still leave a "
+            "trace. We rebuilt the attack in our own machine, and stopped it in two ways. And the Job is about "
+            "two and a half times faster than on the pipeline, by our estimate."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -63,7 +62,7 @@ class Outro(WatchScene):
                 (curve, r"the ILP wall: \ branches", NO),
                 (probe, r"Spectre, \ on our core", INF),
                 (led, rf"the Job: \ ledger row 2", COST),
-            ], cols=3, vo=vo, marks=["This part", "register-name hazards", "precise architectural", "Trace-oracle studies", "A simulated", "passage simulations"])
+            ], cols=3, vo=vo, marks=["The longest chain", "Renaming gets", "The reorder buffer", "Then came the wall", "Spectre showed", "And the Job"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(
@@ -85,13 +84,12 @@ class Outro(WatchScene):
             (r"specialized hardware, \ scheduled ahead of time", [60]),
         ], font_size=25)
         with self.voiceover(
-            "These ideas return in several later parts. Larger windows interact with cache misses and memory-level "
-            "parallelism in Part 9. Width, energy and multiple cores interact in Part 10. Static scheduling and "
-            "software pipelining return with compiler transformations. Reordering loads and stores connects to concurrency and memory models, where "
-            "single-thread correctness and inter-thread visibility are different questions. The simulated security "
-            "example leads into threat models and operating-system defenses, and static scheduling reappears in "
-            "specialized hardware. The common habit is to connect a mechanism to a measured workload and explicit "
-            "assumptions."
+            
+            "You'll meet all of this again. Part 9 is about memory, and what it costs to wait for it. In Part 10 "
+            "one core becomes many. When we build a compiler, it will do some of this planning itself. And when "
+            "two threads share memory, the order of loads and stores becomes a real headache. Spectre comes back "
+            "when we talk about attackers. And one thing stays the same: when somebody says that a trick makes "
+            "things faster, ask on which program."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -110,14 +108,12 @@ class Outro(WatchScene):
             (r"simulators", r"gem5, \ ChampSim: \ the tools architecture research uses"),
         ])
         with self.voiceover(
-            "In practice, use implementation manuals and measurements together. Linux perf and top-down analysis "
-            "expose supported event categories when hardware and permissions allow, but event meanings differ "
-            "across cores. Production processors combine related scheduling ideas with many details omitted by "
-            "Pebble. BOOM and other open designs let you inspect an implementation, while gem5 and trace simulators "
-            "answer different modeling questions. Compiler and kernel hardening can mitigate particular speculative "
-            "attacks under specified conditions; their names are not blanket security guarantees. When a counter, "
-            "simulator or diagram supports a claim, state what it measures and what assumptions connect that "
-            "measurement to the question."
+            
+            "In practice, your own computer can tell you a lot. On Linux, perf shows how many instructions you "
+            "finish per cycle, and where the rest of the time goes, if the machine allows it. The names of these "
+            "counters mean slightly different things on different chips, so look them up. If you want to see a "
+            "real design, BOOM is an out-of-order core you can read. And if you look after other people's "
+            "secrets, know which Spectre fixes you're relying on, and what they don't cover."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -142,12 +138,12 @@ class Outro(WatchScene):
             r"and a rule that blocks the same leaks for less.",
         ], font_size=22)
         with self.voiceover(
-            "The exercises ask you to build dependency schedules, distinguish instruction-count start limits from "
-            "weighted processing-work bounds, and rename live register versions. Treat the CPI penalty calculation "
-            "as a defined accounting model rather than a universal causal law. Before hoisting a load, prove its "
-            "address and exception safety. For the research exercise, define protected data, public inputs, "
-            "permitted observations and a non-speculative baseline, then search for a counterexample to our "
-            "control-shadow rule. A finite successful test and a general security proof are different deliverables."
+            
+            "There are six problems in the notes. Draw a dependency graph, and find the best schedule. Rename a "
+            "program by hand. Work out what a wrong guess costs. And in the fifth, move one load in the Job's "
+            "loop, show that it's safe, and see what it saves now. The last one, with the star, is research. Our "
+            "safety rule stopped one attack. Does it stop every leak through the cache? Try to break it. One "
+            "attack that fails is not a proof."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -164,10 +160,10 @@ class Outro(WatchScene):
         q = label("illustrative latency hierarchy; \\ core-cycle costs depend on the system", font_size=28,
                   color=HEAD).to_edge(DOWN, buff=0.7)
         with self.voiceover(
-            "Next, the memory hierarchy. Part 9 studies caches, locality and the "
-            "Job's miss-rate curves, and measures a latency staircase on this host. It also develops data-movement "
-            "bounds for classical matrix multiplication under a specified computation model and limited fast "
-            "memory."
+            
+            "Next time: memory. Your processor can add two numbers in less than a billionth of a second, and then "
+            "wait a hundred times as long for the next one. Why? We'll measure it on this very machine, and learn "
+            "how to make a program wait far less."
         ):
             self.play(FadeIn(nxt), LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.3), FadeIn(names))
             self.play(FadeIn(q))

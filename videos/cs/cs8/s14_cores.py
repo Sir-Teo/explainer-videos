@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, box, fmt, load,
                                   mono)
@@ -33,8 +34,24 @@ VENDOR = {"Intel": DATA, "AMD": NO, "Apple": GREY_A, "MIPS": YES, "DEC": CTRL}
 class Cores(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.windows()
         self.widths()
+
+    def way_in(self):
+        with self.voiceover(
+            "I'll read you some numbers, and you say them back. Seven? No trouble. Seventy? Forget it. <bookmark "
+            "mark='a'/> Processors have a limit like that as well: how many instructions they can have on the go "
+            "before they lose track. <bookmark mark='b'/> In 1995 a good one from Intel managed forty. <bookmark "
+            "mark='c'/> What do you think it is now?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.3), pix.cells((4, 1, 9, 2, 7, 3, 8), side=0.95, size=60), buff=0.6), r"can you say them back?"),
+                B.Panel(B.row(D.chip(2.3), *[pix.box('', '#5AC8FA', 30, w=0.7, h=1.3) for _ in range(6)], B.say_(r'\dots', GREY_A, 100), buff=0.25), r"how many on the go?"),
+                B.Panel(B.row(D.chip(2.2), pix.grid([[1] * 10] * 4, on='#5AC8FA', side=0.5), B.say_(r'40', '#FFD166', 150), buff=0.7), r"1995: forty"),
+                B.Panel(B.row(D.chip(2.8), B.say_(r'?', '#FFD166', 180), buff=0.9), r"and today?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Modern cores in numbers", r"How far have real machines taken all this?", lit=(1995, 2021), extra=((1995, r"Pentium Pro: \ 40"), (2021, r"Golden Cove: \ 512")), part=PART, said="Chapter thirteen. Modern cores in numbers.")
@@ -66,18 +83,15 @@ class Cores(WatchScene):
         fn = note("Firestorm measured separately: \\ $\\sim330$ coalesced retire groups; \\\\ $\\sim623$ rename-retire entries (Dougall Johnson; reverse engineered)",
                   font_size=17).to_edge(DOWN, buff=0.15)
         with self.voiceover(
-            "These are reported retirement-tracking capacities in a historical selection of cores from 1995 through "
-            "2024. The entries do not all count the same thing: architectural instructions, micro-operations and "
-            "fused operations must be distinguished. <bookmark mark='a'/> The early examples include Pentium Pro, "
-            "MIPS R10000 and Alpha 21264. <bookmark mark='b'/> Later examples include Core 2, Sandy Bridge, "
-            "Haswell, Skylake and Zen. Their capacities increased as implementations changed, but capacity alone "
-            "does not predict workload performance. <bookmark mark='c'/> Sunny Cove, Golden Cove, Zen 4 and Zen 5 "
-            "extend this historical sample. Apple Firestorm is shown separately: Dougall Johnson's "
-            "reverse-engineered notes describe about three hundred thirty coalesced retire groups and six hundred "
-            "twenty-three rename-retire entries. A single six-hundred-thirty-instruction ROB dot would hide that "
-            "distinction. <bookmark mark='d'/> Our model tracks a hundred twenty-eight architectural instructions "
-            "and is never full on this chapter; its entries are not directly interchangeable with every hardware "
-            "entry on the plot."
+            
+            
+            "How many instructions can a core keep in flight? <bookmark mark='a'/> In the nineties, somewhere "
+            "between thirty and eighty. <bookmark mark='b'/> By the time of Haswell and Skylake, around two "
+            "hundred. <bookmark mark='c'/> And now several hundred, up to five hundred and twelve. Be a little "
+            "careful: different makers count different things. For Apple's Firestorm we only have outside "
+            "measurements, by Dougall Johnson, and they don't fit on the same scale. So they're in a note of "
+            "their own. <bookmark mark='d'/> Our own core has room for a hundred and twenty-eight. On this "
+            "chapter it never fills up. And a big number doesn't tell you how fast your program will be."
         ) as vo:
             self.play(FadeIn(head), Create(ax))
             groups = {"a": [0, 1, 2], "b": [3, 4, 5, 6, 7, 8], "c": [9, 10, 11, 12]}
@@ -96,17 +110,14 @@ class Cores(WatchScene):
     # ------------------------------------------------------------------
     def widths(self):
         with self.voiceover(
-            "Larger windows can expose independent work while a long-latency operation waits. <bookmark mark='a'/> "
-            "As an illustration, a memory access lasting three hundred core cycles represents twelve hundred "
-            "potential start opportunities at four per cycle. Whether they exist and can be reached depends on "
-            "dependencies, prediction and resources; DRAM latency in cycles also depends on the clock and memory "
-            "system. <bookmark mark='b'/> Branch accuracy varies with workload, predictor and measurement "
-            "definition. A few misses per thousand instructions is not a universal property of typical code. "
-            "<bookmark mark='c'/> Fetch, decode, dispatch, issue and retirement widths must be specified "
-            "separately. Encoding, fusion and instruction mix change the operations counted at each stage. "
-            "<bookmark mark='d'/> Larger tracking and selection structures cost area and energy. Banking, "
-            "clustering, gating and other implementation choices change those costs. This discussion does not "
-            "measure which structure is hottest or establish one universal best window size."
+            
+            "Why so big? Because of memory. <bookmark mark='a'/> Say one trip to memory takes three hundred "
+            "cycles. At four instructions a cycle, that's twelve hundred chances to start something. <bookmark "
+            "mark='b'/> But only if there's something to start. You have to guess your way past the branches, and "
+            "find work that doesn't need the missing number. <bookmark mark='c'/> People like to say how wide a "
+            "core is. Ask them where. It can fetch one number of instructions, start another, and finish a third. "
+            "<bookmark mark='d'/> And a longer list costs space and energy. So every maker draws the line "
+            "somewhere else."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(*[D.chip(s) for s in (0.8, 1.4, 2.4)], buff=1.0), r"why are cores so big?", HEAD),
@@ -116,4 +127,3 @@ class Cores(WatchScene):
                 B.Panel(B.row(pix.grid([[1] * 14] * 5, on=COST, side=0.36), B.pic("thermometer", 2.4), buff=1.0), r"a longer list costs area and energy", COST),
             ])
         self.clear_scene()
-

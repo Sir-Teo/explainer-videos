@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs4.common import (BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, LIMIT, NO, PART, YES, fmt,
                                   load, say)
@@ -13,10 +16,27 @@ class Frontier(WatchScene):
 
     def construct(self):
         self.card()
+        self.way_in()
         self.multiply()
         self.record()
         self.rounding()
         self.dilemma()
+
+    def way_in(self):
+        with self.voiceover(
+            "In 1960 a great mathematician, Andrey Kolmogorov, told a seminar in Moscow that the way you multiply "
+            "at school can't be beaten. People had been at it for thousands of years, after all. <bookmark "
+            "mark='a'/> In the audience sat a student of twenty-three, Anatoly Karatsuba. <bookmark mark='b'/> "
+            "Within a week he was back, with a faster way. <bookmark mark='c'/> So how fast can multiplying get? "
+            "It took until 2019 to reach the best answer we have."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.4, '#FFD166'), B.pic('speech', 2.0), B.say_(r'$n^2$', '#FF7A7A', 150), buff=0.6), r"1960: this can't be beaten"),
+                B.Panel(B.row(B.people(9, '#5B6678', h=0.95, cols=5), D.person(2.2, '#4CD98A'), buff=0.7), r"a student was listening"),
+                B.Panel(B.row(B.pic('calendar', 2.2), B.arrow(), B.say_(r'$n^{1.585}$', '#4CD98A', 150), buff=0.8), r"a week later: faster"),
+                B.Panel(B.row(B.say_(r'2019', GREY_A, 100), B.arrow(), B.say_(r'$n \log n$', '#FFD166', 140), buff=0.8), r"the best we have"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ arithmetic's open questions", r"How fast can we multiply, \ and how exactly "
@@ -102,16 +122,16 @@ class Frontier(WatchScene):
                   r"for constant-degree Boolean circuits \ (Afshani et al., 2019; network coding conjecture)", font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The theory went further than any library. <bookmark mark='a'/> Anatoly Karatsuba broke the square in 1960, "
-            "Toom and Cook pushed the exponent towards one, and in 1971 Arnold Schönhage and Volker Strassen used the "
-            "fast Fourier transform to reach n log n times log log n, and conjectured that n log n was the truth. "
-            "<bookmark mark='b'/> Martin Fürer improved the last factor in 2007, and in 2019 David Harvey and Joris van "
-            "der Hoeven reached n log n itself, with a Fourier transform in one thousand seven hundred and twenty-nine "
-            "dimensions. <bookmark mark='c'/> An illustrative asymptotic crossover estimate is two to the "
-            "seventeen-twenty-nine to the twelfth bits, far beyond practical sizes. That is not a measured or "
-            "exact threshold. <bookmark mark='d'/> Is n log n optimal? We have a linear unconditional lower "
-            "bound. A 2019 result gives n log n circuit size for constant-degree Boolean circuits, conditional "
-            "on a conjecture about network coding. It is not an unconditional runtime bound."
+            
+            "The theory went further than any library. <bookmark mark='a'/> Karatsuba broke the square in 1960. "
+            "In 1971 Arnold Schönhage and Volker Strassen came within a whisker of n log n, and guessed that n "
+            "log n was the truth. <bookmark mark='b'/> In 2019 David Harvey and Joris van der Hoeven reached n "
+            "log n itself. Their method uses a Fourier transform in one thousand seven hundred and twenty-nine "
+            "dimensions. <bookmark mark='c'/> Don't try it at home. One estimate says it only starts to win for "
+            "numbers so long that even their length couldn't be written out in this universe. It matters for what "
+            "it proves. <bookmark mark='d'/> Is n log n the end of the road? Nobody has proved it. All we know "
+            "for sure is that you have to read the digits. There's evidence that n log n can't be beaten, but it "
+            "rests on a conjecture."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab[:3]))
             vo.wait_until("a")
@@ -201,19 +221,17 @@ class Frontier(WatchScene):
             label(r"research continues: \ complete certified coverage, \ fast implementations and wider adoption", font_size=22, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Why is correct rounding hard? <bookmark mark='a'/> Rounding means deciding which of two neighbouring "
-            "floats the true value is nearer to, which side of halfway it lies. When it lies extremely close to "
-            "halfway, you have to compute many more digits than the answer itself has before you know. This is the "
-            "table-maker's dilemma, as old as printed tables of logarithms. <bookmark mark='b'/> How many more? "
-            "Rigorous error bounds and worst-case searches can answer that. Structured methods can exclude whole "
-            "ranges rather than evaluate every input. Work by Vincent Lefèvre, Jean-Michel Muller and others "
-            "found binary64 cases requiring more than twice its fifty-three bits to resolve. "
-            "<bookmark mark='c'/> CORE-MATH already provides single-precision and many double-precision "
-            "routines, with proofs for several binary64 functions. As of November 2026, the project reports "
-            "seven binary64 functions integrated into GNU libc two point forty-three. "
-            "<bookmark mark='d'/> Complete certified coverage, speed and wider adoption remain active work. "
-            "This part's research problem explores a bounded search for hard single-precision inputs, and asks "
-            "what extra evidence would make the search a certificate."
+            
+            "Why is it hard to round correctly? <bookmark mark='a'/> Rounding means asking which of two "
+            "neighbouring floats the true value is nearer to. Suppose it lies almost exactly halfway. Then you "
+            "have to compute many more digits than the answer has, before you can tell. People who printed tables "
+            "of logarithms knew this well. It's called the table-maker's dilemma. <bookmark mark='b'/> How many "
+            "more digits? For double precision, people have found cases that need more than twice its fifty-three "
+            "bits. <bookmark mark='c'/> A project called CORE-MATH now offers correctly rounded functions: all "
+            "the common ones in single precision, and many in double. As of November 2026, it reports that seven "
+            "of its double-precision functions are in the standard C library on Linux. <bookmark mark='d'/> Being "
+            "certain for every input, and fast as well, is still hard work. This part's research problem lets you "
+            "hunt for difficult inputs yourself."
         ) as vo:
             self.play(FadeIn(head), Create(line), FadeIn(fl))
             vo.wait_until("a")

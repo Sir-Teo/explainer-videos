@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble import isa as I
 from videos.cs.cs6.common import (code_text, BG, CODE, COST, CTRL, DATA, FIELD_COLORS, FUNC, HEAD, INF, NO, PART, YES, box,
@@ -11,10 +14,27 @@ from videos.cs.cs6.common import (code_text, BG, CODE, COST, CTRL, DATA, FIELD_C
 class Isa(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.state()
         self.formats()
         self.opcodes()
         self.compare()
+
+    def way_in(self):
+        with self.voiceover(
+            "A shepherd can move three hundred sheep across a hill with one dog and a handful of whistles. Left. "
+            "Right. Stop. Come on. <bookmark mark='a'/> There's no whistle for bring me the one with the black "
+            "ear. <bookmark mark='b'/> A dog that had to learn a thousand whistles would be slow, and it would "
+            "get them wrong. <bookmark mark='c'/> The skill is in choosing a few that can be combined into "
+            "anything. Which ones would you choose for a machine?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.4), B.pic('speech', 1.8), B.pic('dog', 2.2), buff=0.7), r"a handful of whistles"),
+                B.Panel(B.row(B.say_(r'left', '#5AC8FA', 90), B.say_(r'right', '#4CD98A', 90), B.say_(r'stop', '#FF7A7A', 90), B.say_(r'come', '#FFD166', 90), buff=1.0), r"every command is simple"),
+                B.Panel(B.row(B.say_(r'1{,}000 whistles', '#FF7A7A', 100), B.arrow(), B.crossed(B.pic('dog', 2.2)), buff=0.7), r"too many, and the dog is lost"),
+                B.Panel(B.row(D.chip(2.4), B.say_(r'?', '#FFD166', 150), buff=0.9), r"which few would you choose?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Designing an instruction set", r"What should a machine's words mean?", lit=(1964, 1980, 2010), part=PART, said="Chapter three. Designing an instruction set.")
@@ -50,14 +70,15 @@ class Isa(WatchScene):
                   color=GREY_A),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to(RIGHT * 1.7 + DOWN * 1.7)
         with self.voiceover(
-            "Designing an instruction set starts with what a program can see. <bookmark mark='a'/> Pebble has sixteen "
-            "registers of thirty-two bits. Registers are the processor's working values: a handful of fast storage "
-            "cells right next to the ALU, and few enough that four bits can name any of them. Register zero always "
-            "reads zero, which turns out to be wonderfully useful: it is a free constant, and writing to it throws a "
-            "result away. <bookmark mark='b'/> Memory is a long array of bytes, numbered from zero. A word is four "
-            "consecutive bytes at an address divisible by four, stored little end first, the convention used here and "
-            "by x86; ARM and RISC-V also support little-endian systems. <bookmark mark='c'/> And there is the program "
-            "counter, which no instruction reads or writes directly: it moves on by itself, or jumps."
+            
+            "Start with what a program is allowed to see. <bookmark mark='a'/> Pebble has sixteen registers of "
+            "thirty-two bits. They're the few fast storage cells right next to the arithmetic, and there are so "
+            "few that four bits can name any one. Register zero always reads as zero. That sounds useless, and it "
+            "turns out to be wonderful. You always have a zero to hand, and if you don't want a result, you can "
+            "throw it in there. <bookmark mark='b'/> Then there's memory: a long row of bytes, numbered from "
+            "zero. Four of them in a row make a word, and the smallest part is stored first. <bookmark mark='c'/> "
+            "And there's the program counter, which says where we are. No instruction can write to it like an "
+            "ordinary register. It moves on by itself, or it jumps."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(rl), LaggedStart(*[FadeIn(r) for r in regs], lag_ratio=0.04), run_time=1.6)
@@ -195,15 +216,15 @@ class Isa(WatchScene):
         hist = label(r"lineage: \ IBM 801 (1980), \ Berkeley RISC \ and Stanford MIPS (1981), \ RISC-V (2010)",
                      font_size=22, color=GREY_B).next_to(why, UP, buff=0.25)
         with self.voiceover(
-            "Pebble is a close cousin of RISC-V, the open instruction set begun at Berkeley in 2010, and the "
-            "differences are deliberate. <bookmark mark='a'/> RISC-V has thirty-two registers and five-bit register "
-            "fields; Pebble's sixteen leave room for longer constants. RISC-V packs several instructions under one "
-            "opcode, told apart by extra function fields; Pebble gives each its own. <bookmark mark='b'/> And RISC-V "
-            "scatters the bits of its constants around the word, so sign extension can start from bit thirty-one for "
-            "signed immediates; the branch and jump layouts also reduce immediate-routing hardware. That is a good "
-            "engineering trade, and a terrible one for drawing, so Pebble keeps each constant in one piece. <bookmark "
-            "mark='c'/> Both descend from the reduced instruction set computers of around 1980, IBM's 801, Berkeley's "
-            "RISC and Stanford's MIPS, which bet that a few simple instructions, run fast, beat many complicated ones."
+            
+            "Pebble is a close cousin of RISC-V, an open instruction set begun at Berkeley in 2010. They differ "
+            "on purpose. <bookmark mark='a'/> RISC-V has thirty-two registers. Pebble has sixteen, and uses the "
+            "saved bits for longer constants. Several RISC-V instructions share one opcode. In Pebble each has "
+            "its own, so it's easier to read. <bookmark mark='b'/> RISC-V also scatters the bits of a constant "
+            "around the word. That saves wires in the hardware, and it's a good trade. But it's terrible to draw, "
+            "so Pebble keeps each constant in one piece. <bookmark mark='c'/> Both come from an idea of around "
+            "1980: a few simple instructions, run fast, can beat many complicated ones. IBM, Berkeley and "
+            "Stanford each bet on it."
         ) as vo:
             self.play(FadeIn(head), FadeIn(table[0]))
             self.play(LaggedStart(*[FadeIn(r) for r in table[1:5]], lag_ratio=0.3), run_time=2.0)

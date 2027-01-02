@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import CODE, COST, CTRL, DATA, FUNC, HEAD, INF, LIMIT, NO, PART, YES, load
 
@@ -25,10 +26,27 @@ def cube_points(scale=1.6, origin=ORIGIN):
 class Normal(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cube()
         self.kmap()
         self.parity()
         self.hard()
+
+    def way_in(self):
+        with self.voiceover(
+            "Your neighbour writes you directions. If it's Monday and raining, take the bus. If it's Monday and "
+            "dry, take the bus. If it's Monday and windy, take the bus. <bookmark mark='a'/> You read it and "
+            "laugh. On Mondays, take the bus. <bookmark mark='b'/> The weather never mattered, so you crossed it "
+            "out. <bookmark mark='c'/> Chips are full of rules like that, and every rule costs money. How short "
+            "can you make the list?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('calendar', 2.0), B.pic('rain', 2.0), B.arrow(), B.pic('bus', 2.4), buff=0.6), r"Monday and raining: bus"),
+                B.Panel(picture("calendar > bus"), r"Mondays: bus"),
+                B.Panel(picture("!rain"), r"the weather never mattered"),
+                B.Panel(picture("snip > chip"), r"every rule saved is money"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Normal forms and maps", r"How small can a formula for a function be?", part=PART, said="Chapter six. Normal forms and maps.")
@@ -127,15 +145,16 @@ class Normal(WatchScene):
                     note(rf"here: \ {len(d['primes'])} prime implicants, \ {len(d['cover'])} needed \ (computed)",
                          font_size=22)).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(cmp, DOWN, buff=0.45)
         with self.voiceover(
-            "With four inputs the cube has sixteen corners, and in 1953 Maurice Karnaugh found a way to flatten it. "
-            "<bookmark mark='a'/> Lay the corners out in a four by four grid, with rows and columns in Gray-code "
-            "order, so that cells side by side differ in exactly one bit. The left edge is next to the right edge, and "
-            "the top to the bottom: the map is really a torus. <bookmark mark='b'/> Now groups of ones in rectangles of "
-            "two, four or eight cells are terms with variables dropped. Here three groups cover everything, including "
-            "the four corners, which are neighbours on the torus. <bookmark mark='c'/> Ten terms of four literals "
-            "become three terms of two. <bookmark mark='d'/> For more inputs, maps fail and an algorithm takes over: "
-            "Quine and McCluskey's method merges terms that differ in one bit, again and again, to find every prime "
-            "implicant, and then picks the fewest that cover the function."
+            
+            "With four inputs the cube has sixteen corners, which is hard to draw. In 1953 Maurice Karnaugh found "
+            "a way to flatten it. <bookmark mark='a'/> Lay the corners out in a four by four grid, in an order "
+            "where neighbours differ in exactly one bit. The left edge counts as next to the right edge, and the "
+            "top as next to the bottom. <bookmark mark='b'/> Now draw loops round the ones, in rectangles of two, "
+            "four or eight. Every loop is a rule with the weather crossed out. Here three loops cover everything, "
+            "and one of them is the four corners. <bookmark mark='c'/> Ten terms of four letters become three "
+            "terms of two. <bookmark mark='d'/> With more inputs you can't draw the map, so a computer does the "
+            "same job: it merges terms that differ in one bit, again and again, and then picks the fewest that "
+            "cover everything."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             vo.wait_until("a")

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import CODE, CTRL, DATA, HEAD, HIST, LIMIT, NO, PART, YES
 
@@ -7,9 +9,26 @@ from videos.cs.cs1.common import CODE, CTRL, DATA, HEAD, HIST, LIMIT, NO, PART, 
 class Hilbert(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.program()
         self.godel()
         self.asymmetry()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two people are arguing, and each is sure the other is wrong. <bookmark mark='a'/> In the seventeenth "
+            "century, Gottfried Leibniz dreamed of a better way: write both sides down in exact symbols. "
+            "<bookmark mark='b'/> Then they can take up their pens and say, let us calculate. <bookmark "
+            "mark='c'/> More than two hundred years later, one of the most famous mathematicians alive wanted "
+            "exactly that, for the whole of mathematics."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("megaphone vs megaphone"), r"both sides are certain"),
+                B.Panel(picture("speech > matrix"), r"write the argument in symbols"),
+                B.Panel(picture("quill > scales"), r"let us calculate"),
+                B.Panel(picture("bookshelf > gear > ?"), r"could all of mathematics work so?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Hilbert's question", r"Could a machine settle every question in mathematics?", lit=(1879, 1900, 1928, 1931), part=PART, said="Chapter three. Hilbert's question.")
@@ -39,13 +58,14 @@ class Hilbert(WatchScene):
         name = note(r"Hilbert and Ackermann, \textit{Grundz\"uge der theoretischen Logik} (1928)", font_size=22)
         name.to_corner(DR, buff=0.3)
         with self.voiceover(
-            "In the 1920s David Hilbert, the most influential mathematician of his time, set out a programme to put "
-            "all of mathematics on such foundations. He wanted three things. <bookmark mark='a'/> Completeness: every "
-            "true statement can be proved. <bookmark mark='b'/> Consistency: no contradiction can be proved. "
-            "<bookmark mark='c'/> And decidability: a mechanical procedure that, given any statement, decides whether "
-            "it can be proved. <bookmark mark='d'/> In his 1928 textbook with Wilhelm Ackermann the third wish became a "
-            "precise problem: give a procedure that takes any formula of first-order logic and decides, in finitely many "
-            "steps, whether it is valid. They called it the main problem of mathematical logic."
+            
+            "In the 1920s that mathematician, David Hilbert, set out what he wanted. There were three wishes. "
+            "<bookmark mark='a'/> Everything true can be proved. That is called completeness. <bookmark "
+            "mark='b'/> Nothing contradictory can be proved. That is consistency. <bookmark mark='c'/> And "
+            "there's a mechanical procedure that tells you, for any statement, whether it can be proved. That is "
+            "decidability. <bookmark mark='d'/> In a textbook of 1928, with Wilhelm Ackermann, the third wish "
+            "became an exact problem. Give a procedure that takes any formula of first-order logic, and decides "
+            "in finitely many steps whether it is valid. They called it the main problem of mathematical logic."
         ) as vo:
             self.play(FadeIn(head))
             for mk, c in zip("abc", cards):
@@ -77,14 +97,15 @@ class Hilbert(WatchScene):
         ).arrange(DOWN, buff=0.25).next_to(g, DOWN, buff=0.4)
         payoff = note(r"made precise, \ with Turing's machines, \ in Part 25", font_size=22).to_corner(DR, buff=0.3)
         with self.voiceover(
-            "The first two wishes did not survive long, and the timing was cruel. <bookmark mark='a'/> On the seventh of "
-            "September 1930, at a conference in Königsberg, a twenty-four-year-old Kurt Gödel announced that arithmetic "
-            "contains true statements it cannot prove. <bookmark mark='b'/> The next day, in the same city, Hilbert "
-            "gave a radio address that ended: we must know, we will know. <bookmark mark='c'/> Gödel's idea, in one "
-            "picture: he built, inside arithmetic, a statement G that says of itself, I have no proof. "
-            "<bookmark mark='d'/> If G had a proof, it would be false, and the system would prove something false. "
-            "So, if the system is consistent, G has no proof, which is exactly what it says. G is true and unprovable. "
-            "Completeness is impossible. We will prove this properly in Part 25, using what this part builds."
+            
+            "The first two wishes did not survive long, and the timing was cruel. <bookmark mark='a'/> On the "
+            "seventh of September 1930, in Königsberg, a twenty-four-year-old named Kurt Gödel announced that "
+            "arithmetic contains true statements it cannot prove. <bookmark mark='b'/> The next day, in the same "
+            "city, Hilbert gave a radio address. It ended: we must know, we will know. <bookmark mark='c'/> Here "
+            "is Gödel's idea. Inside arithmetic, he built a statement G that says of itself: I have no proof. "
+            "<bookmark mark='d'/> Suppose G had a proof. Then it would be false, and the system would have proved "
+            "something false. So if the system is consistent, G has no proof. But that is exactly what G says. So "
+            "G is true, and it can't be proved. Completeness is impossible."
         ) as vo:
             self.play(FadeIn(h1, shift=RIGHT * 0.2))
             vo.wait_until("b")
@@ -120,13 +141,13 @@ class Hilbert(WatchScene):
             history_card(r"May 1936", r"Alan Turing", r"answers with machines: \ no", width=5.6, font_size=24, pic="gear"),
         ).arrange(RIGHT, buff=0.5).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "Gödel had not answered the third question, the decision problem, and there was a reason it was hard. "
-            "<bookmark mark='a'/> To show that a procedure exists, you write one down and check it works. "
-            "<bookmark mark='b'/> To show that none exists, you must say exactly what counts as a procedure, every "
-            "possible procedure, and then rule them all out. Nobody had a definition of a mechanical procedure. "
-            "<bookmark mark='c'/> In 1936, within weeks of each other, two people supplied one. In Princeton, Alonzo "
-            "Church, with a calculus of functions. In Cambridge, Alan Turing, with a machine. Both answered Hilbert: no. "
-            "We start with Turing's, because his definition is the one you can build."
+            
+            "That left the third wish, the decision problem, and there was a reason it was hard. <bookmark "
+            "mark='a'/> To show that a procedure exists, you write one down and check that it works. <bookmark "
+            "mark='b'/> To show that none exists, you must say exactly what counts as a procedure, and then rule "
+            "them all out. Nobody had said. <bookmark mark='c'/> In 1936, within weeks of each other, two people "
+            "did. In Princeton, Alonzo Church used a calculus of functions. In Cambridge, Alan Turing used a "
+            "machine. Both answered Hilbert: no. We start with Turing's, because you can build it."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

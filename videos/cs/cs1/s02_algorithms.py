@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import COST, CTRL, DATA, HEAD, HIST, NO, PART, YES, fmt, say, load
 
@@ -20,10 +23,26 @@ def ramp(t: np.ndarray) -> np.ndarray:
 class Algorithms(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.rectangle()
         self.correct()
         self.terminates()
         self.how_long()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're tiling a floor, ten metres seventy-one by four metres sixty-two. <bookmark mark='a'/> The "
+            "tiles must be square, all one size, and you don't want to cut a single one. <bookmark mark='b'/> "
+            "One-centimetre tiles would work, but you'd need almost half a million. <bookmark mark='c'/> So what "
+            "is the biggest tile that fits? There's a rule that finds it, and it never has to guess."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(Rectangle(width=6.2, height=2.67, color='#FFD166', fill_color='#FFD166', fill_opacity=0.15, stroke_width=6).add(pix.math(r'10.71\text{ m} \times 4.62\text{ m}', '#FFD166', 70)), r"a floor to tile"),
+                B.Panel(picture("tiles"), r"square tiles, and no cutting"),
+                B.Panel(B.row(pix.math(r'1\text{ cm}', '#5AC8FA', 90), B.arrow(), pix.math(r'494{,}802', '#FF7A7A', 110), buff=0.7), r"tiny tiles always work"),
+                B.Panel(picture("ruler > ?"), r"how big can the tile be?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Algorithms before machines", r"What does it mean to follow a rule?", part=PART, said="Chapter one. Algorithms before machines.")
@@ -151,9 +170,10 @@ class Algorithms(WatchScene):
                               r"\ Prove it holds at the start and survives every step, \ and it holds at the end.",
                               color=YES, width=8.6).to_corner(DR, buff=0.35)
         with self.voiceover(
-            "That kind of argument has a name. Something the procedure never changes is an invariant. Show it holds at "
-            "the start, and that every step preserves it, and it holds when the procedure stops. Invariants are how we "
-            "will prove circuits, algorithms and whole distributed systems correct, all through this series."
+            
+            "That kind of argument has a name. Something the procedure never changes is called an invariant. Show "
+            "that it holds at the start, and that every step keeps it, and then it still holds when the procedure "
+            "stops. We'll use invariants to prove things all through this series."
         ):
             self.play(FadeOut(foot), FadeIn(inv.move_to(DOWN * 2.45), shift=UP * 0.2))
         self.wait(0.3)
@@ -182,13 +202,13 @@ class Algorithms(WatchScene):
                       font_size=28, color=GREY_A).next_to(rule, DOWN, buff=0.4)
         note_.set_x(min(note_.get_x(), 6.9 - note_.width / 2))
         with self.voiceover(
-            "And why does it ever stop? <bookmark mark='a'/> Each remainder is smaller than the number it came from: "
-            "four hundred and sixty-two, one hundred and forty-seven, twenty-one, zero. <bookmark mark='b'/> In general, "
-            "b is bigger than the first remainder, which is bigger than the second, and so on, and none of them can be "
-            "negative. <bookmark mark='c'/> A decreasing sequence of natural numbers cannot go on forever, so the "
-            "procedure stops after at most b steps. A quantity that shrinks and cannot go below zero is the standard way "
-            "to prove that a loop ends. We will meet it again in Part 2, and in Part 54, when we prove programs correct "
-            "by machine."
+            
+            "And why does it ever stop? <bookmark mark='a'/> Look at the remainders. Each one is smaller than the "
+            "last: four hundred and sixty-two, one hundred and forty-seven, twenty-one, zero. <bookmark "
+            "mark='b'/> That's true for any two numbers, and a remainder can never be negative. <bookmark "
+            "mark='c'/> Whole numbers can't go down forever without reaching zero, so the rule stops after at "
+            "most b steps. This is the usual way to prove that a loop ends: find something that shrinks at every "
+            "turn and can't go below zero."
         ) as vo:
             self.play(FadeIn(head), Create(base))
             vo.wait_until("a")
@@ -259,4 +279,3 @@ class Algorithms(WatchScene):
             self.play(FadeIn(lame, shift=UP * 0.2))
         self.wait(0.3)
         self.clear_scene()
-

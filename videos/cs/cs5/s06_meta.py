@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import (BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES, load, sci,
                                   wave)
@@ -16,11 +19,28 @@ def box(w, h, text, color=CTRL, font_size=24):
 class Meta(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.violation()
         self.histogram()
         self.mtbf()
         self.synchronizer()
         self.buridan()
+
+    def way_in(self):
+        with self.voiceover(
+            "You run for a train as the doors are closing. <bookmark mark='a'/> Nearly always you're either in or "
+            "out. <bookmark mark='b'/> But once in a while the door shuts on your coat. Now you're neither, and "
+            "the train can't leave, and nobody can say how long it will take. <bookmark mark='c'/> A key press "
+            "arrives whenever it likes, and sometimes that's just as the door is closing. What does the computer "
+            "do then?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.2), B.arrow(), D.locomotive(3.0), buff=0.7), r"the doors are closing"),
+                B.Panel(B.row(B.named(D.person(1.9, '#4CD98A'), r'in', '#4CD98A', 60), B.say_(r'or', GREY_A, 70), B.named(D.person(1.9, '#FF7A7A'), r'out', '#FF7A7A', 60), buff=1.2), r"nearly always"),
+                B.Panel(B.row(Rectangle(width=1.1, height=2.9, stroke_width=0, fill_color='#8E9AAD', fill_opacity=1), D.person(2.0, '#FFD166'), Rectangle(width=1.1, height=2.9, stroke_width=0, fill_color='#8E9AAD', fill_opacity=1), buff=-0.25), r"stuck: neither in nor out"),
+                B.Panel(B.row(D.laptop(2.8), B.pic('hand', 1.7), B.arrow(), D.chip(2.2), B.say_(r'?', '#FFD166', 140), buff=0.6), r"a key pressed at the wrong instant"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Metastability", r"What happens when the outside world ignores the clock?", lit=(1973,), part=PART, said="Chapter five. Metastability.")
@@ -207,17 +227,17 @@ class Meta(WatchScene):
                  r"illustrative constants, not an implemented path budget", font_size=22),
         ).arrange(DOWN, buff=0.28).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "The cure is cheap. <bookmark mark='a'/> Send the outside signal through two flip-flops in a row. The "
-            "first one may go metastable. But nobody looks at its output until the next clock edge, a whole cycle "
-            "later, and only the second flip-flop does. <bookmark mark='b'/> That extra cycle adds to the time "
-            "allowed to resolve, and because the failure rate falls exponentially with that time, the mean time "
-            "between failures becomes about ten to the eighteen years, hundreds of millions of times the age of "
-            "the universe, for the price of one cycle of delay. <bookmark mark='c'/> This is a common pattern for "
-            "a single-bit control signal. Real settling time comes from the implemented path budget. Pulses and "
-            "multi-bit data need suitable handshakes, encodings or asynchronous FIFOs; independently "
-            "synchronizing every bus bit does not preserve a word. Thomas Chaney and Charles Molnar measured the "
-            "effect convincingly in 1973, after years in which many engineers refused to believe in it; "
-            "forgetting it still produces the rarest and most maddening hardware bugs."
+            
+            "The cure is cheap. <bookmark mark='a'/> Pass the outside signal through two flip-flops in a row. The "
+            "first one may get stuck in the middle. But nobody looks at it until the next tick, a whole cycle "
+            "later, and then only the second flip-flop does. <bookmark mark='b'/> That one extra cycle gives it "
+            "far longer to make up its mind. And every bit of waiting multiplies your safety. So instead of "
+            "failing every ten hours, it fails about once in ten to the eighteen years. That's hundreds of "
+            "millions of times the age of the universe, for one cycle of delay. <bookmark mark='c'/> This works "
+            "for a single bit. If you do it to each wire of a whole number separately, the bits can arrive on "
+            "different ticks and the number is garbled, so that needs other tricks. Thomas Chaney and Charles "
+            "Molnar measured all this in 1973. For years before that, many engineers had refused to believe it "
+            "happened at all."
         ) as vo:
             self.play(FadeIn(head), FadeIn(f1), FadeIn(f2), GrowArrow(a0), GrowArrow(a1), GrowArrow(a2), FadeIn(l0))
             vo.wait_until("a")
@@ -250,18 +270,16 @@ class Meta(WatchScene):
                   font_size=24, color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(RIGHT * 3.0 + DOWN * 0.2)
         with self.voiceover(
-            "It is tempting to think a better flip-flop could eliminate metastability. It cannot, and a "
-            "continuous-state model explains why. <bookmark mark='a'/> Plot the time a latch takes to decide "
-            "against the moment the input changed, relative to the clock. Far from the edge it decides quickly. "
-            "Near the edge it takes longer, and right at one critical moment, the time is unbounded. <bookmark "
-            "mark='b'/> Leslie Lamport's 1984 manuscript, published in 2012, calls this Buridan's principle, "
-            "after the donkey that starved halfway between two bales of hay: a discrete decision based on an "
-            "input with a continuous range of values cannot always be made in a bounded time. The argument is "
-            "continuity. For this argument, assume continuous dependence of the device state on its input and a "
-            "requirement to return the appropriate stable decision for either input class, so if one input leads "
-            "to zero and another to one, some input in between leads to a state that is neither, for as long as "
-            "you care to wait. <bookmark mark='c'/> Engineers cannot remove the risk, only make it astronomically "
-            "small, and that is exactly what the synchronizer does."
+            
+            "Surely somebody can build a better flip-flop, one that never gets stuck? No. And there's a reason. "
+            "<bookmark mark='a'/> Plot how long the latch takes to decide, against the moment when the input "
+            "changed. Far from the tick, it's quick. Nearer, it's slower. And at one critical moment, there's no "
+            "limit at all. <bookmark mark='b'/> Leslie Lamport called this Buridan's principle, in a paper "
+            "written in 1984 and published in 2012. It's named after the donkey that stood exactly halfway "
+            "between two bales of hay, and starved. The argument goes like this. One input leads to zero, another "
+            "leads to one, and the circuit responds smoothly to everything in between. So somewhere in between, "
+            "there's an input that leads to neither, for as long as you care to wait. <bookmark mark='c'/> You "
+            "can't remove the risk. You can only make it absurdly small, and that's what the two flip-flops do."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl), Create(left), Create(right))
             vo.wait_until("a")

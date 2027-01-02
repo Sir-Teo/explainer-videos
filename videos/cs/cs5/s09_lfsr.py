@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs5.common import (BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, WIRE, YES, gate, load, wire,
                                   wave)
@@ -15,9 +19,26 @@ def cell(bit, size=0.55, col=DATA):
 class Lfsr(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.counters()
         self.lfsr()
         self.algebra()
+
+    def way_in(self):
+        with self.voiceover(
+            "Press shuffle, and fifteen songs come out in a jumbled order, each of them once. <bookmark "
+            "mark='a'/> You'd think the player needs a list, or a pair of dice. <bookmark mark='b'/> Suppose it "
+            "has neither. It has four bits that slide along by one place, and a single gate. <bookmark mark='c'/> "
+            "That's enough to visit all fifteen, never one twice, in an order that looks like chance. How can so "
+            "little do so much?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.headphones(2.6), pix.mono('7 3 12 1 ...', '#FFD166', 84), buff=0.8), r"fifteen songs, shuffled"),
+                B.Panel(B.row(B.table_(), B.say_(r'or', GREY_A, 70), B.pic('dice', 2.2), buff=0.8), r"a list, or dice?"),
+                B.Panel(B.row(pix.cells((1, 0, 0, 0), side=1.2, size=70), B.say_(r'$+$', WHITE, 110), B.pic('gate', 2.0), buff=0.6), r"four bits and one gate"),
+                B.Panel(B.row(B.say_(r'15', '#4CD98A', 180), pix.tick(1.3), buff=0.8), r"every one, exactly once"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Counters and shift registers", r"What can a register do with almost no logic?", lit=(1954, 1967), part=PART, said="Chapter eight. Counters and shift registers.")
@@ -155,18 +176,18 @@ class Lfsr(WatchScene):
         sl = MathTex(r"x^3", font_size=32, color=CODE).next_to(boxes, LEFT, buff=0.5)
         red = MathTex(r"x^4 \equiv x^3 + 1", font_size=30, color=NO).next_to(ghost, RIGHT, buff=0.35)
         with self.voiceover(
-            "The explanation is algebra over the field with two elements, where one plus one is zero and adding "
-            "is exclusive-or. <bookmark mark='a'/> Read the register's bits as the coefficients of a polynomial; "
-            "this is cleanest for the same taps wired in the so-called Galois form, which folds the exclusive-or "
-            "into the shift. <bookmark mark='b'/> One clock step multiplies that polynomial by x, shifting every "
-            "coefficient up, and the feedback reduces the result modulo the tap polynomial, exactly as an integer "
-            "is reduced modulo a number. This quotient is a field when the polynomial is irreducible; reducible "
-            "polynomials need not give a field. <bookmark mark='c'/> So the states the register visits are the "
-            "powers of x, and its period is the smallest power of x that comes back to one; either wiring has the "
-            "same period. <bookmark mark='d'/> The period is the maximum, two to the n minus one, exactly when "
-            "the polynomial is primitive: when the powers of x run through every non-zero element of the finite "
-            "field with two to the n elements. Solomon Golomb worked out this theory in the 1950s, and these "
-            "registers have generated codes, ciphers and test patterns ever since."
+            
+            "The explanation is a small, strange kind of arithmetic. There are only two numbers, and one plus one "
+            "is zero. That's exactly what an exclusive-or gate does. <bookmark mark='a'/> Read the four bits as a "
+            "polynomial: this many ones, this many x's, x squareds and x cubeds. It's easiest to see with the "
+            "same gate wired slightly differently, in what's called the Galois form. <bookmark mark='b'/> Each "
+            "tick multiplies the polynomial by x, so every bit moves up one place. If one falls off the top, a "
+            "rule puts it back lower down: x to the four is x cubed plus one. It's like a clock, where going past "
+            "twelve brings you back to one. <bookmark mark='c'/> So the register is simply counting through the "
+            "powers of x, and it repeats when a power comes back to one. Both ways of wiring take equally long to "
+            "repeat. <bookmark mark='d'/> With a well-chosen rule, called primitive, the powers of x reach every "
+            "pattern except all zeros. Solomon Golomb worked this out in the 1950s, and these registers have been "
+            "making codes, ciphers and test patterns ever since."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]), FadeIn(lines[1]))
             vo.wait_until("a")
@@ -201,4 +222,3 @@ class Lfsr(WatchScene):
             self.play(FadeIn(tail[1]))
         self.wait(0.3)
         self.clear_scene()
-

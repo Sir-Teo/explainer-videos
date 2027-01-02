@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import COST, CTRL, DATA, HEAD, INF, NO, PART, YES, load, step_counter, tape_from
 
@@ -12,10 +14,27 @@ PHASE = {"copy": r"copy the input onto tape 2", "rewind": r"rewind tape 1", "com
 class Robust(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.two_tapes()
         self.race()
         self.simulation()
         self.nondeterminism()
+
+    def way_in(self):
+        with self.voiceover(
+            "You cook dinner on a single hot plate, one pan after another, and it takes all evening. <bookmark "
+            "mark='a'/> Then you move to a kitchen with four rings. Dinner is on the table in half an hour. "
+            "<bookmark mark='b'/> But it's the same dinner. <bookmark mark='c'/> So here is a question about our "
+            "machine. If we give it more equipment, does it only get faster, or can it cook something it never "
+            "could before?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("flame > hourglass"), r"one ring: all evening"),
+                B.Panel(picture("flame*4 > clock"), r"four rings: half an hour"),
+                B.Panel(picture("burger = burger"), r"the same dinner"),
+                B.Panel(picture("tape + tape > ?"), r"only faster, or something new?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"More tapes, same power", r"Does a more elaborate machine compute more?", lit=(1936,), part=PART, said="Chapter six. More tapes, same power.")

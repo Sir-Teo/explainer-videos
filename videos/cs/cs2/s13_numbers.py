@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, NO, PART, YES, live_int, load
 
@@ -37,10 +38,27 @@ class Clock(VGroup):
 class Numbers(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.bezout()
         self.clocks()
         self.inverse()
         self.crt()
+
+    def way_in(self):
+        with self.voiceover(
+            "It's ten o'clock. What will the clock say in a hundred hours? <bookmark mark='a'/> You don't count "
+            "them off. A hundred hours is four whole days, and four hours more. <bookmark mark='b'/> The days "
+            "don't move the hands at all, so throw them away. It will be two o'clock. <bookmark mark='c'/> Keep "
+            "the remainder, and forget the rest. That little habit is the arithmetic that protects your card "
+            "number when you shop online."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('clock', 2.6), B.say_(r'$+\ 100$ hours', '#FFD166', 100), buff=0.8), r"what will it say?"),
+                B.Panel(B.row(B.say_(r'$100 = 4 \times 24 + 4$', '#5AC8FA', 120)), r"four days, and four hours"),
+                B.Panel(B.row(B.say_(r'$10 + 4$', '#5AC8FA', 120), B.arrow(), B.say_(r'2', '#4CD98A', 170), buff=0.8), r"two o'clock"),
+                B.Panel(picture("pay_card > lock"), r"remainders keep secrets"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Numbers", r"What can you do with remainders?", part=PART, said="Chapter twelve. Numbers.")
@@ -198,4 +216,3 @@ class Numbers(WatchScene):
             self.play(FadeIn(thm))
         self.wait(0.3)
         self.clear_scene()
-

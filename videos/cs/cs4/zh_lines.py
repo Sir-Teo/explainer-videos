@@ -23,6 +23,132 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "In 1960 a great mathematician, Andrey Kolmogorov, told a seminar in Moscow that the way you multiply at school can't be beaten. People had been at it for thousands of years, after all.":
+        "1960年，大数学家安德雷·柯尔莫哥洛夫在莫斯科的一个讨论班上说，学校里教的乘法不可能被超越。毕竟人们已经这样乘了几千年。<bookmark mark='a'/>听众里坐着一个二十三岁的学生，阿纳托利·卡拉楚巴。<bookmark mark='b'/>不到一周，他就带着一个更快的办法回来了。<bookmark mark='c'/>那么乘法究竟能有多快？直到2019年，人们才得到目前最好的答案。",
+    # ------------------------------------------------------------------ the opening
+    "Press the sine key on a calculator, and you get ten digits at once.":
+        "在计算器上按一下正弦键，立刻得到十位数字。<bookmark mark='a'/>往里面看，没有三角形，也没有圆。<bookmark mark='b'/>也没有一张写着所有答案的清单。角度太多了，写不下。<bookmark mark='c'/>芯片会做的只有加、乘和移位。那正弦是从哪里来的？",
+    # ------------------------------------------------------------------ the opening
+    "You want to send a friend a hundred holiday photos.":
+        "你想给朋友发一百张度假照片。<bookmark mark='a'/>你先把它们压小。仔细看会少一点细节，但朋友根本不会注意到，而且只用四分之一的时间就到了。<bookmark mark='b'/>一个大型神经网络有几十亿个数要来回搬运。<bookmark mark='c'/>在那里，你能扔掉多少细节而没有人发现？",
+    # ------------------------------------------------------------------ the opening
+    "Point a laser at the wall across the room. Your hand trembles, and the dot moves by a few millimetres.":
+        "把激光笔对准房间那头的墙。手一抖，光点移动几毫米。<bookmark mark='a'/>现在对准月亮。还是同一只手，还是同样轻轻一抖。<bookmark mark='b'/>可这回光点跳了几百公里。<bookmark mark='c'/>没有人会怪那只手，换一支更好的激光笔也没用。有些问题会放大每一点晃动。怎么看出是哪些问题呢？",
+    # ------------------------------------------------------------------ the opening
+    "How heavy is a ship's captain? Weigh the ship with the captain on board, weigh it again without, and take one from the other.":
+        "船长有多重？先称船长在船上时整艘船的重量，再称船长不在时的，然后相减。<bookmark mark='a'/>秤好极了，误差只有百万分之一。<bookmark mark='b'/>可船重五万吨，所以那就是上下五十公斤。<bookmark mark='c'/>两次称得都很出色，答案却一塌糊涂。计算机老是掉进这个陷阱。",
+    # ------------------------------------------------------------------ the opening
+    "How far away is the Moon? About three hundred and eighty-four thousand kilometres.":
+        "月亮有多远？大约三十八万四千公里。<bookmark mark='a'/>一根头发有多粗？大约百分之七毫米。<bookmark mark='b'/>没有人会把月亮的距离精确到一根头发。你留下头几位数字，再说明它有多大。<bookmark mark='c'/>计算机也是这样量东西的。所以它的尺子一定非常奇怪。",
+    # ------------------------------------------------------------------ the opening
+    "A sandwich costs three pounds seventy-five. The till in the shop doesn't know what a fraction is.":
+        "一个三明治三英镑七十五便士。店里的收银机并不知道分数是什么。<bookmark mark='a'/>它存的是三百七十五便士，一个普普通通的整数。<bookmark mark='b'/>只有打小票的时候，才把小数点加上去。<bookmark mark='c'/>大家约定好了它在哪里，所以谁也不用存它。靠这样一个约定能做很多事，直到你碰上一个放不下的数。",
+    # ------------------------------------------------------------------ the opening
+    "Think of a pocket knife whose tools all spring open at once, whatever you need.":
+        "想象一把折叠刀，不管你要什么，所有工具都一起弹开。<bookmark mark='a'/>你要开瓶器，就用开瓶器，不理会刀刃、锯子和剪刀。<bookmark mark='b'/>这会是一把糟糕的刀。在芯片上，这却是合理的做法。<bookmark mark='c'/>每件工具都对每一对数字做自己的活，然后一个开关只放一个答案出来。",
+    # ------------------------------------------------------------------ the opening
+    "Of all the sums you learned at school, division is the odd one out. It's the only one where you have to guess.":
+        "在学校学的算术里，除法最特别。只有它需要你猜。<bookmark mark='a'/>两百里有几个十三？你试一个数，乘一乘，有时还得擦掉重来。<bookmark mark='b'/>芯片可没工夫擦掉重来。所以设计者给了它一张“猜得准”的表。<bookmark mark='c'/>有一家公司弄错了其中几格，为此付出了一大笔钱。",
+    # ------------------------------------------------------------------ the opening
+    "Sixty-four tennis players, one trophy. That takes sixty-three matches, because every match knocks out one player.":
+        "六十四名网球选手，一个奖杯。这要打六十三场，因为每场淘汰一个人。<bookmark mark='a'/>只有一块场地，就得一场接一场，打上整个夏天。<bookmark mark='b'/>但场地够多的话，大家同时开打，一半人回家。然后再走一半。<bookmark mark='c'/>六轮，结束。比赛场数是一样的。一大堆数能不能也这样加起来？",
+    # ------------------------------------------------------------------ the opening
+    "You can cross town on foot, by bus or by taxi.":
+        "穿过城区可以走路、坐公交，或者打车。<bookmark mark='a'/>走路不要钱，要一个小时。打车十分钟，但要花钱。<bookmark mark='b'/>你不说一分钟值多少，谁也说不出哪个最好。<bookmark mark='c'/>现在我们有六种办法做加法，用来付账的是门。一分钟要多少钱？",
+    # ------------------------------------------------------------------ the opening
+    "There's a rumour about, and you want to know if it will reach the last house in the street.":
+        "街上有个传言，你想知道它会不会传到最后一家。<bookmark mark='a'/>你可以等着看。<bookmark mark='b'/>也可以同时问每一家：你们是哪种人？有的会挑起传言。有的听到什么就传什么。还有的一个字也不说。<bookmark mark='c'/>现在，还没有人开口，你就能算出答案。快速加法器就是这样对付进位的。",
+    # ------------------------------------------------------------------ the opening
+    "Ten children stand in a row, and each one is given a single column of a long sum.":
+        "十个孩子站成一排，每人分到一道长加法里的一列。<bookmark mark='a'/>每个人把自己的两个数字加起来，写下一位，再把进位悄悄告诉左边的孩子。<bookmark mark='b'/>没有一个孩子知道那两个数是多少，也不需要知道。结果照样正确。<bookmark mark='c'/>可是看看最左边的那个孩子。别人没有都说完，他就没法算完。",
+    # ------------------------------------------------------------------ the opening
+    "An old car has little wheels that count the miles. When it's brand new, they all say zero.":
+        "一辆老汽车用几个小轮子记里程。全新的时候，它们都是零。<bookmark mark='a'/>现在把车倒着推一英里。轮子往回转，显示九万九千九百九十九。<bookmark mark='b'/>所以在这些轮子上，全是九就表示负一。往前开一英里，又回到零。<bookmark mark='c'/>哪儿都没有负号。计算机用的正是这一招。",
+    # ------------------------------------------------------------------ the opening
+    "How high can you count on your fingers? Ten, you might say.":
+        "用手指头最多能数到几？你可能会说，十。<bookmark mark='a'/>但那样每根手指干的是同一件活，永远只值一。<bookmark mark='b'/>让第一根手指值一，第二根值二，第三根值四，然后是八，一路翻倍。<bookmark mark='c'/>现在，你的十根手指能数到一千零二十三。芯片用导线做的就是这件事。",
+    # ------------------------------------------------------------------ the opening
+    "As long as a number is neither too huge nor too tiny to store, rounding follows one simple rule.":
+        "只要一个数不是大得或小得存不下，舍入就遵循一条简单的规则。<bookmark mark='a'/>你得到的是精确答案，乘以一加一个很小的误差。这个误差从不超过 u：单精度大约是一亿分之六，双精度大约是一亿亿分之一。<bookmark mark='b'/>所以每一步，相对于自己的答案，都非常精确。<bookmark mark='c'/>麻烦来自后面的步骤怎么对待这些误差，它有两种形式。<bookmark mark='d'/>把两个几乎相等的数相减，小误差会变成大误差。<bookmark mark='e'/>把很多很多数加起来，误差会越积越多。<bookmark mark='f'/>二十世纪六十年代，詹姆斯·威尔金森把对这些误差的全部研究，都建立在这一行式子上。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    "Next time: memory and time. Every circuit so far forgets its answer the moment its inputs change. But feed a gate's output back into its own input, and it can remember. Part 5 builds memory out of that loop, and the clock that keeps everything in step. And we meet a strange thing that can happen when a circuit can't make up its mind.":
+        "下一次：记忆与时间。到目前为止，每个电路的输入一变，它就忘了答案。但是把一个门的输出接回它自己的输入，它就能记住。第5部分用这个回路造出存储器，还有让一切步调一致的时钟。我们还会遇到一件怪事：电路拿不定主意的时候会发生什么。",
+    # ------------------------------------------------------------------ the opening
+    "There are seven problems, with full solutions in the notes. Pause on any of them. The sixth asks you to build something with our arithmetic library. The last one, with the star, is research: hunt for the inputs that are hardest to round, and ask how you'd know you had found them all.":
+        "一共七道题，笔记里有完整解答。随时暂停。第六题请你用我们的算术库造点东西。最后一题带星号，是研究题：去搜寻最难舍入的输入，再问问自己，怎么知道已经全找到了。",
+    # ------------------------------------------------------------------ the opening
+    "You'll meet all of this again. In Part 6 this unit becomes the heart of our computer, and Part 7 adds the multiplier and the divider. The tree of carries comes back in Part 10, where thousands of processors add things up together. Overflow comes back as a way to break into programs. Huge multiplications drive the secret codes of Part 30. And rounding never goes away.":
+        "这一切你都会再遇到。在第6部分，这个单元会成为我们计算机的心脏，第7部分再加上乘法器和除法器。进位的那棵树会在第10部分回来，那里有成千上万个处理器一起做加法。溢出会作为一种入侵程序的手段回来。巨大的乘法推动着第30部分的密码。而舍入，永远不会离开。",
+    # ------------------------------------------------------------------ the opening
+    "Why is it hard to round correctly?":
+        "为什么正确舍入这么难？<bookmark mark='a'/>舍入就是问：真实的值离两个相邻浮点数中的哪一个更近？假设它几乎正好在正中间。那你就得算出比答案多得多的位数，才能分辨。从前印对数表的人很清楚这一点。这叫做“制表者的困境”。<bookmark mark='b'/>要多算多少位？对双精度，人们找到过一些例子，需要的位数超过它五十三位的两倍。<bookmark mark='c'/>一个叫 CORE-MATH 的项目现在提供正确舍入的函数：单精度的常用函数，和许多双精度的。截至2026年11月，它报告说有七个双精度函数已经进入了 Linux 上的标准 C 库。<bookmark mark='d'/>要对每个输入都有把握，还要快，仍然很难。这一部分的研究题，让你亲自去搜寻那些难缠的输入。",
+    # ------------------------------------------------------------------ the opening
+    "The theory went further than any library.":
+        "理论走得比任何程序库都远。<bookmark mark='a'/>1960年，卡拉楚巴打破了平方。1971年，阿诺德·舍恩哈格和福尔克尔·施特拉森离 n log n 只差一丝，并猜测 n log n 就是真相。<bookmark mark='b'/>2019年，大卫·哈维和约里斯·范德胡芬达到了 n log n。他们的方法用到一千七百二十九维的傅里叶变换。<bookmark mark='c'/>别在家里试。有一种估计说，要等数字长到连它的长度在这个宇宙里都写不下，它才开始占上风。它的意义在于它证明了什么。<bookmark mark='d'/>n log n 是终点吗？没有人证明过。我们唯一确定的，是你总得把数字读一遍。有证据表明 n log n 无法超越，但它依赖一个猜想。",
+    # ------------------------------------------------------------------ the opening
+    "Neural networks made an unusual choice.":
+        "神经网络作了一个不寻常的选择。<bookmark mark='a'/>谷歌的 bfloat16 表示大小用的位数和普通浮点数一样，都是八位，数字却只留七位。更早的十六位格式正相反：大小五位，数字十位。<bookmark mark='b'/>训练中，有些数比别的数小得多得多。范围够宽，小的数才不会消失成零。而许多网络并不在乎数字粗糙一点，虽然不是每一步都这么宽容。<bookmark mark='c'/>位数减半，也意味着每次去内存能搬两倍的数，而那通常才是瓶颈。乘法器也变小了。2022年，业界降到了八位，一种格式精度更高，一种范围更宽。",
+    # ------------------------------------------------------------------ the opening
+    "The gap between one float and the next has a name: an ulp, a unit in the last place.":
+        "一个浮点数到下一个浮点数的间隔有个名字：ulp，末位单位。<bookmark mark='a'/>在三十二位里，一上面的间隔大约是一千万分之一。二上面是它的两倍，依此类推。用间隔除以数本身，就得到这条锯齿线，上下不会超过两倍。所以大的浮点数和小的浮点数，相对于自己的大小来说，精度差不多。<bookmark mark='b'/>一上面的那个间隔叫机器精度。把任何数舍入到最近的浮点数，相对误差最多是它的一半。我们把这一半叫做 u。用六十四位，就有大约十六位十进制数字。<bookmark mark='c'/>有件事会让你吃惊。到了一千六百多万以上，三十二位浮点数的间隔是二。奇数干脆不见了。一千六百七十七万七千二百一十七，会被舍入成它下面的那个偶数。",
+    # ------------------------------------------------------------------ the opening
+    "In the early days every company had its own way of storing fractions. In 1985 a standard led by William Kahan put an end to that.":
+        "早年间，每家公司都有自己存分数的办法。1985年，由威廉·卡汉主导的一个标准结束了这种局面。<bookmark mark='a'/>一个数的存法，和科学家的写法一样，只不过是二进制的：一个符号，几位数字，还有一个二的幂。<bookmark mark='b'/>在三十二个比特里，符号占一位，幂占八位，数字占二十三位。<bookmark mark='c'/>这是零点一。真正存下来的数是零点一，零零零，零零零，一四九，后面还有。它是离十分之一最近的浮点数，但它不是十分之一。<bookmark mark='d'/>有两个巧妙的窍门。在二进制里，普通数的第一位总是一，所以不用存。而幂在存的时候会加上一个固定的量，叫做偏置。这样，把两个正浮点数当成整数来比大小，顺序也是对的。",
+    # ------------------------------------------------------------------ the opening
+    "Our circuits only know whole numbers, but they can hold fractions, if we agree on something first.":
+        "我们的电路只认得整数，但只要先约定好一件事，它们也能存分数。<bookmark mark='a'/>比如说，小数点永远在右起第四位。左边各位值负八、四、二和一。右边是二分之一、四分之一、八分之一和十六分之一。<bookmark mark='b'/>所以这八个比特表示五点六二五。对电路来说它就是九十，除以十六是我们心里做的。<bookmark mark='c'/>这种布局叫 Q4.4。加减什么都不用改。乘法要改：乘积大了十六倍，所以得缩回来，还要决定怎么舍入。小数点不花一点存储，但总得有人照看它。",
+    # ------------------------------------------------------------------ the opening
+    "How does an adder tell which number is smaller?":
+        "加法器怎么看出哪个数更小？<bookmark mark='a'/>它做减法，再看看发生了什么。对无符号数，a 减 b 需要借位，就恰好说明 a 小于 b，而借位表现为少了一个进位。对有符号数，看结果的符号，但如果溢出了，就把它翻过来。<bookmark mark='b'/>负三减二是负五。符号说是负的，所以负三更小。再看负八减一。本该是负九，四位里放不下，于是绕到了正七。符号说是正的，但溢出标志亮着，所以翻过来，答案就对了。<bookmark mark='c'/>忘了翻这一下，是个经典的错误。它一直运行得很好，直到数字变大。",
+    # ------------------------------------------------------------------ the opening
+    "In 1994 a mathematician in Virginia, Thomas Nicely, was adding up a long series on his new Intel Pentium, and the sums came out wrong.":
+        "1994年，弗吉尼亚的数学家托马斯·奈斯利在他新买的英特尔奔腾上累加一个很长的级数，结果不对。<bookmark mark='a'/>原因就是那张表。它有一千零六十六格，其中上边缘的五格写着零，而本该是二。有人以为那里永远走不到。<bookmark mark='b'/>最有名的那个例子，结果应该是一点三三三八二。奔腾说是一点三三三七三。第四位小数就错了。<bookmark mark='c'/>我们可以对自己的表做同样的事。在五列里，把随机除法到过的最高的格子清空，然后做两百万次除法。现在将近百分之一的结果是错的，因为这么大的错误，后面的数字再也补不回来。英特尔的坏格子大约每九十亿次随机除法才碰上一次，所以测试没有发现。英特尔先是说大多数用户永远不会注意到。后来它更换了芯片，付出了四亿七千五百万美元。",
+    # ------------------------------------------------------------------ the opening
+    "In 1958 three people found that idea independently, in New York, Illinois and London: Sweeney, Robertson and Tocher. Their initials gave it its name, SRT.":
+        "1958年，纽约、伊利诺伊和伦敦的三个人各自独立地找到了这个想法：斯威尼、罗伯逊和托彻。他们姓氏的首字母成了它的名字：SRT。<bookmark mark='a'/>用四进制，这样每一步得出答案的两个比特。还允许负的数字：负二、负一、零、一或二。<bookmark mark='b'/>这样做的好处在这里。对每个数字，画出它应付得了的余数范围。这些范围是重叠的。所以在边界附近，两个不同的数字都行，要是猜得高了一点，后面的数字会把它纠正过来。<bookmark mark='c'/>也就是说，硬件不必知道精确的余数就能做选择。看几个高位，就能在一张小表里查出数字。与此同时，真正的减法以进位保留的形式进行，不用等任何进位。",
+    # ------------------------------------------------------------------ the opening
+    "Here is why that can be quick.":
+        "为什么可以很快？原因在这里。<bookmark mark='a'/>取一列，或者连着的一整块。一边有进位进来，另一边可能有进位出去。一个块对它只能做三件事：拦住它，传下去，或者自己发起一个。所以不管多长的块，用 g 和 p 两个比特就能描述。<bookmark mark='b'/>把两块挨着放，就得到一个更大的块。这个公式给出它的 g 和 p。<bookmark mark='c'/>如果要接三块，先接哪两块都没关系。这个性质叫做结合律。<bookmark mark='d'/>它是一切的关键。它意味着我们不必沿着街一家一家地走。可以先把邻居两两合并，再把一对对合并，像一棵树那样，步数只按对数增长。",
+    # ------------------------------------------------------------------ the opening
+    "To break the chain, look at what one column does with a carry, before the carry arrives.":
+        "要打断这条链，就看看一列在进位到来之前，打算怎么对待它。<bookmark mark='a'/>如果两位都是一，不管怎样它都会送出一个进位。它挑起传言：我们说它“生成”。如果只有一位是一，进来什么它就传什么：它“传播”。如果两位都是零，它什么也不说：它“消除”。<bookmark mark='b'/>这只取决于这一列自己的两位。所以每一列过一个门延迟就知道自己的字母，而且大家同时知道。<bookmark mark='c'/>写成符号，g 是 a 与 b，p 是 a 异或 b。g 成立，或者 p 成立又有进位进来，就有进位出去。剩下的事，就是从这些字母快速算出每一个进位。",
+    # ------------------------------------------------------------------ the opening
+    "The clock has an edge, and crossing it is called overflow.":
+        "钟面有一条边界，越过它就叫溢出。<bookmark mark='a'/>在有符号的四位算术里，五加四越过七，落在负七上。<bookmark mark='b'/>加法器不知道你指的是有符号数还是无符号数，所以两种麻烦它都盯着。无符号的很简单：最高位掉出来一个进位。有符号的要微妙些。进入最高位的进位和离开最高位的进位不一样，结果就错了，而且只有这时才错。也就是两个正数得出负数，或者两个负数得出正数的时候。一个异或门就能发现。<bookmark mark='c'/>接下来怎么办，各种语言意见不一。在 C 里，什么都可能发生。Java 和 Go 就绕过去。Rust 在调试版本里会停下程序，而 Python 的整数干脆变长。直到今天，溢出仍然不断造成安全漏洞。",
+    # ------------------------------------------------------------------ the opening
+    "Look at the number two thousand and twenty-six. It means two thousands, no hundreds, two tens and six ones. Each place is worth ten times the one to its right.":
+        "看看二千零二十六这个数。它是两个千，零个百，两个十，六个一。每一位都是右边一位的十倍。<bookmark mark='a'/>但十没有什么特别的。在二进制里，每一位是右边一位的两倍。这样每个数字不是零就是一，我们叫它一个比特。<bookmark mark='b'/>二千零二十六要用十一个比特。有一位值一千零二十四，有一位值五百一十二，依此类推。<bookmark mark='c'/>把写着一的那些位加起来，就又得到这个数。<bookmark mark='d'/>n 个比特有二的 n 次方种样子，所以可以从零数到二的 n 次方减一。莱布尼茨在1679年想通了这一点。他觉得这太优雅了，甚至从中看到了创世：万物出自一和无。",
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
+    # ------------------------------------------------------------------ the opening
     # ------------------------------------------------------------------ Hook
     "In December 2014, YouTube announced":
         "2014年12月，YouTube 宣布，一个音乐视频的观看次数，超过了原来计数器的设计上限。<bookmark mark='a'/>原计数器使用有符号三十二位整数，最大值是二的三十一次方减一，约二十一亿四千七百多万。<bookmark mark='b'/>再加一，这种计数器不会继续增大，而会回绕成负二十一亿。动画演示的是有符号二的补码计数器；YouTube 在达到这个里程碑前就已升级为六十四位，足够用很久。",
@@ -85,7 +211,7 @@ ZH = {
     "Richard Brent and H. T. Kung":
         "理查德·布伦特和孔祥重在1982年找到了节俭的排法。<bookmark mark='a'/>向上建一棵二叉树，两两合并，再把两对合并，直到最顶端的位置持有整个和；然后把部分结果沿树送回下面，填补中间的位置。<bookmark mark='b'/>二十六次合并，不到行波的两倍，七层：大约两倍的 log n。同样的上扫与下扫，就是第10部分的并行扫描，它在图形处理器上做求和、排序和分配。",
     "The oldest is Jack Sklansky's":
-        "最古老的是杰克·斯克兰斯基在1960年提出的，它就是分治法。<bookmark mark='a'/>分别解决低半部分和高半部分，然后让低半部分的顶端结果扇出到高半部分的每一个位置，在每一半内部也这样做。四层，和 Kogge-Stone 一样快，三十二次合并。<bookmark mark='b'/>但一个值必须同时驱动八个门，而第3部分说过，扇出是要花时间的。每一个真实的加法器，都是这三者之间的折中。",
+        "最古老的是杰克·斯克兰斯基在1960年提出的，它就是分治法。<bookmark mark='a'/>分别解决低半部分和高半部分，然后让低半部分的顶端结果扇出到高半部分的每一个位置，在每一半内部也这样做。四层，和 Kogge-Stone 一样快，三十二次合并。<bookmark mark='b'/>但有一个值除了自己的输出，还得驱动八个门，而扇出是要花时间的。每一个真实的加法器，都是这三者之间的折中。",
     "Side by side, for sixteen positions.":
         "把十六个位置的情形并排放在一起。<bookmark mark='a'/>行波链最小、最深。Kogge-Stone 最浅、最大，扇出为二，但有一大片长导线。Brent-Kung 几乎和行波一样小，深度是 Kogge-Stone 的两倍。Sklansky 又浅又小，但扇出达到九。<bookmark mark='b'/>还有一条定理说你不能样样都要：马克·斯尼尔在1986年证明，任何前缀网络的规模加深度至少是 2n 减 2。真实芯片的设计者使用混合结构，Han-Carlson、Ladner-Fischer 等等，针对每种工艺的导线和门来调整。",
 

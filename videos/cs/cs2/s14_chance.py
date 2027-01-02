@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, fmt, load
 
@@ -22,10 +23,27 @@ def door(label_txt: str, color=GREY_B) -> VGroup:
 class Chance(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.monty()
         self.bayes()
         self.linearity()
         self.bounds()
+
+    def way_in(self):
+        with self.voiceover(
+            "A coin comes up heads five times in a row. Surely tails is due? <bookmark mark='a'/> The coin "
+            "doesn't think so. It has no memory, and the next toss is still fifty-fifty. <bookmark mark='b'/> "
+            "People have lost fortunes at roulette tables by feeling otherwise. <bookmark mark='c'/> Our "
+            "instincts about chance are bad, and they're bad in the same way every time. What can you trust "
+            "instead?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(*[D.coin(0.75) for _ in range(5)], B.arrow(), B.say_(r'?', '#FFD166', 140), buff=0.3), r"five heads: is tails due?"),
+                B.Panel(B.row(D.coin(1.1), B.say_(r'50 : 50', '#4CD98A', 130), buff=0.9), r"a coin has no memory"),
+                B.Panel(picture("wallet > dice"), r"a costly feeling"),
+                B.Panel(picture("!brain"), r"don't trust your gut"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Chance", r"How do you reason precisely about what is likely?", part=PART, said="Chapter thirteen. Chance.")
@@ -177,15 +195,15 @@ class Chance(WatchScene):
         al = note(r"52 people, \ simulated \ (blue) \\ against $e^{-1}/k!$ \ (yellow)", font_size=20).next_to(
             ax, LEFT, buff=0.4)
         with self.voiceover(
-            "The most useful fact in discrete probability is almost too simple to believe. <bookmark mark='a'/> Back to "
-            "the hats. On average, how many people get their own? <bookmark mark='b'/> Write the count as a sum of "
-            "indicators: X i is one if person i gets their own hat, and zero otherwise. Each person has a one in n "
-            "chance. <bookmark mark='c'/> The expectation of a sum is the sum of the expectations: n times one over n. "
-            "One. For every n. <bookmark mark='d'/> The indicators are tangled together, since if one person has the "
-            "wrong hat it changes the odds for the others, but linearity holds anyway, with no independence needed. "
-            "<bookmark mark='e'/> The simulations agree, and the whole distribution of fixed points is close to the "
-            "Poisson law with mean one. Part 16 uses exactly this trick, indicators and linearity, to show that "
-            "quicksort makes about two n times the natural logarithm of n comparisons on average."
+            
+            "Here's the most useful fact about chance, and it looks too simple to be true. <bookmark mark='a'/> "
+            "Back to the hats. On average, how many people get their own? <bookmark mark='b'/> Give each person a "
+            "counter, which shows one if they get their own hat, and zero if not. Each has a one in n chance. "
+            "<bookmark mark='c'/> The average of a sum is the sum of the averages. That's n times one over n, "
+            "which is one. However many people there are. <bookmark mark='d'/> The counters do affect each other: "
+            "if you have my hat, I can't have it. It doesn't matter. This rule works anyway, and it's called "
+            "linearity of expectation. <bookmark mark='e'/> The simulations agree, and the whole pattern is close "
+            "to a famous curve, the Poisson law. Part 16 uses this same trick to show how fast quicksort is."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -206,17 +224,17 @@ class Chance(WatchScene):
     # ------------------------------------------------------------------
     def bounds(self):
         with self.voiceover(
-            "Often we cannot compute a probability exactly, but we can bound it, and the bound is what a guarantee is "
-            "made of. <bookmark mark='a'/> Toss a hundred fair coins. What is the chance of seventy-five heads or more? "
-            "<bookmark mark='b'/> Markov's inequality uses only the average, fifty: the chance is at most fifty over "
-            "seventy-five, two thirds. True, and nearly useless. <bookmark mark='c'/> Chebyshev's inequality also uses "
-            "the spread, the variance, twenty-five: being twenty-five away from the mean has chance at most twenty-five "
-            "over six hundred and twenty-five, four percent. <bookmark mark='d'/> The exact answer is about three in ten "
-            "million. Each extra fact about the distribution buys a much sharper bound, and Part 16 adds the Chernoff "
-            "bound, which is close to the truth. <bookmark mark='e'/> And the crudest bound of all: the chance that any "
-            "of several bad things happens is at most the sum of their chances. With twenty-three people, the "
-            "chance that two share a birthday is at most two hundred and fifty-three pairs over three hundred and "
-            "sixty-five, sixty-nine percent; the truth is fifty-one. Part 17 uses this to size hash tables."
+            
+            "Often you can't work out a probability exactly. But you can say it's at most so much, and that's "
+            "what a guarantee is made of. <bookmark mark='a'/> Toss a hundred fair coins. What's the chance of "
+            "seventy-five heads or more? <bookmark mark='b'/> Markov's inequality uses only the average, which is "
+            "fifty. It says: at most fifty over seventy-five, two thirds. True, and nearly useless. <bookmark "
+            "mark='c'/> Chebyshev's inequality also uses the spread, which is twenty-five here. Now it's at most "
+            "four percent. <bookmark mark='d'/> The exact answer is about three in ten million. So every extra "
+            "fact buys you a much sharper limit. <bookmark mark='e'/> The crudest limit of all just adds up the "
+            "chances of everything that could go wrong. With twenty-three people there are two hundred and "
+            "fifty-three pairs, so the chance of a shared birthday is at most sixty-nine percent. The truth is "
+            "fifty-one. Part 17 uses this to size hash tables."
         ) as vo:
             B.storyboard(self, vo, "abcde", [
                 B.Panel(B.row(B.pic("dice", 2.4), B.arrow(), B.pic("seal", 2.4), buff=0.9), r"when you cannot compute it, bound it", HEAD),

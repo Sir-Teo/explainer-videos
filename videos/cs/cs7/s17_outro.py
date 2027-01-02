@@ -45,11 +45,13 @@ class Outro(WatchScene):
         led = ledger_table(job["ledger"], font_size=18, row_h=0.4, label_width=1.8, bar_width=3.0)
         head = label(rf"Part {PART}: \ Pipelines", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            " We visualized hazards, forwarding, load-use stalls, and precise architectural exceptions, "
-            "with finite emulator comparisons. We measured counter, TAGE and perceptron implementations on specified "
-            "traces, without claiming an absolute prediction limit. Short Job passages were simulated cycle by cycle; "
-            "the full-corpus ledger row is a fitted projection, nearly twice as fast under its assumptions. Multiple "
-            "instructions overlap, while this one-wide pipeline retires them in order."
+            
+            
+            "We visualized the hazards that hold it up, and the shortcuts that get it moving again. We measured "
+            "ways to guess a branch, from two-bit counters to our own TAGE and perceptron implementations. Short "
+            "Job passages ran cycle by cycle, and from them we project the whole library: nearly twice as fast as "
+            "before, on the same program. Multiple instructions are now on the move at once. But they still "
+            "finish one at a time, and in order."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
@@ -73,11 +75,11 @@ class Outro(WatchScene):
             (r"Amdahl's law, \ for parallel programs and for whole systems", [10, 39, 48]),
         ], font_size=26)
         with self.voiceover(
-            'Where this comes back. Our pipeline overlaps instructions but retires at most one per cycle in order; '
-            "Part 8 lets independent instructions execute out of order. The assumed memory delays lead to Part 9's "
-            'caches. Power constraints motivate multicore and SIMD. Instruction scheduling can hide some load-use '
-            "bubbles when movement is safe. Speculation's microarchitectural traces connect to Spectre, and Amdahl's "
-            'fixed-work accounting returns in parallel and distributed systems.'
+            
+            
+            "All of this comes back. Part 8 lets instructions overtake each other. Those slow memories get their "
+            "own film in Part 9. The power wall is why your phone has several cores, and that's Part 10. And "
+            "guessing ahead leaves footprints that a thief can read."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.3), run_time=3.0)
@@ -97,12 +99,13 @@ class Outro(WatchScene):
                                   r"readable on GitHub"),
         ])
         with self.voiceover(
-            "In practice, measure first. Linux perf stat can report supported cycle, instruction and branch events "
-            "when permissions allow; results depend on the processor and operating system. Profilers help find "
-            "baseline time shares, and wall time differs from processor time. Conditional moves, safe if-conversion "
-            "and data reordering can help hot loops, but measure their extra work too. Vendor manuals and Agner Fog's "
-            "tables provide useful measured and documented costs, not every core's complete internal pipeline. "
-            "Open-source Rocket and BOOM offer concrete predictor implementations to inspect."
+            
+            
+            
+            "In practice, measure first. On Linux, a tool called perf will count the cycles, the instructions and "
+            "the wrong guesses of your own program, if the machine allows it. Another kind of tool, a profiler, "
+            "shows where the time goes. Then you can sort the data or remove a branch, and measure again, because "
+            "sometimes that makes it worse."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)
@@ -134,11 +137,11 @@ class Outro(WatchScene):
             '$\\bigstar$ \\textit{Research.} Design a predictor with at most 64 KiB of total state. \\\\ Fix train/tune/heldout chapters; exclude future test labels. \\\\ Report heldout accuracy, full bit accounting and remaining errors.',
         ], font_size=22)
         with self.voiceover(
-            "Six problems are in the notes. The fifth schedules the Job's loop, with a required proof that a hoisted "
-            "load is safe under this memory layout. The starred exercise designs a predictor within sixty-four "
-            "kibibytes of fully accounted state. Choose training and tuning chapters first, then evaluate untouched "
-            "chapters with no encoded future outcomes. A known trace can be memorized, so replay accuracy alone is not "
-            "the research question. Report the protocol, remaining misses and what generalizes."
+            
+            "There are six problems in the notes. In the fifth, you rearrange the Job's loop to hide a bubble, "
+            "and prove that your change is safe. The sixth, with the star, is research: design the best predictor "
+            "you can in sixty-four kibibytes. Choose which chapters to learn from, keep the others hidden until "
+            "the end, and report how it does on those."
         ):
             self.play(FadeIn(ps.head), LaggedStart(*[FadeIn(r) for r in ps.rows], lag_ratio=0.3), run_time=3.0)
         self.wait(6.0)
@@ -153,11 +156,12 @@ class Outro(WatchScene):
         q = label(r"if one instruction waits, \ why should the ones after it?", font_size=30, color=HEAD).to_edge(
             DOWN, buff=0.8)
         with self.voiceover(
-            "Next time: our pipeline overlaps instructions, but executes and retires in order. When an older operation "
-            "blocks progress, independent younger work may still be ready. Part 8 studies scheduling that work with "
-            "register renaming and a reorder buffer to preserve precise architectural state. Modern cores can keep "
-            "many instructions in flight. The 2018 Spectre disclosures also showed how some speculative activity can "
-            "leak information through microarchitectural effects, under specific attack conditions."
+            
+            "Next time: why should everybody wait, just because one instruction is stuck? In our pipeline, if the "
+            "one in front has to wait, all the others wait behind it. But some of them may be ready to go. Part 8 "
+            "lets them overtake, and then makes it look as if nobody ever did. Modern processors juggle hundreds "
+            "of instructions like that. And in 2018 we learned that some of what they do in secret can be "
+            "overheard."
         ):
             self.play(FadeIn(nxt), LaggedStart(*[FadeIn(s, shift=RIGHT * 0.2) for s in order], lag_ratio=0.2))
             self.play(order[2].animate(path_arc=-PI / 2).move_to(slots[0]),

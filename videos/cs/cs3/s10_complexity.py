@@ -4,6 +4,10 @@ import math
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import CODE, COST, CTRL, DATA, FUNC, HEAD, INF, LIMIT, NO, PART, WIRE, YES, gate, load, wire
 
@@ -11,11 +15,28 @@ from videos.cs.cs3.common import CODE, COST, CTRL, DATA, FUNC, HEAD, INF, LIMIT,
 class Complexity(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.size_depth()
         self.counting()
         self.curve()
         self.formulas()
         self.gap()
+
+    def way_in(self):
+        with self.voiceover(
+            "A town has telephone numbers with three digits. Nobody has told you anything else about it. "
+            "<bookmark mark='a'/> Can each of its million people have their own number? No, and you didn't have "
+            "to ring anyone to find out. There are only a thousand numbers. <bookmark mark='b'/> You can count "
+            "what's possible, and count what's needed. <bookmark mark='c'/> Claude Shannon did that with "
+            "circuits, and what he found was alarming."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.desk_phone(2.4), pix.cells((4, 1, 7), side=1.2, size=70), buff=0.9), r"three digits each"),
+                B.Panel(B.row(B.say_(r'1{,}000', '#FFD166', 130), B.say_(r'$<$', WHITE, 120), B.say_(r'1{,}000{,}000', '#FF7A7A', 130), buff=0.6), r"not enough numbers"),
+                B.Panel(picture("scales"), r"what's possible, what's needed"),
+                B.Panel(picture("chip*3 > ?"), r"are there enough small circuits?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"How many gates?", r"How big must a circuit be?", part=PART, said="Chapter nine. How many gates?")
@@ -100,14 +121,15 @@ class Complexity(WatchScene):
                        label(r"so almost every function needs exponentially many gates", font_size=28, color=NO)).arrange(
             DOWN, buff=0.35).move_to(DOWN * 1.8)
         with self.voiceover(
-            "How many gates does a typical function need? Shannon answered in 1949 without designing a single circuit. "
-            "He counted. <bookmark mark='a'/> A function of n inputs is a truth table with two to the n rows, so there "
-            "are two to the two to the n functions. For twenty inputs, a number with three hundred and fifteen thousand "
-            "digits. <bookmark mark='b'/> A circuit with s gates is a list of s choices: a kind of gate, and two input "
-            "wires. So there are at most about n plus s squared, to the s, of them. <bookmark mark='c'/> If the count of "
-            "small circuits is a vanishing fraction of the function count, almost all functions need larger circuits. "
-            "Almost every function of n inputs needs on the order of two to the n over n gates. Exponential. A random "
-            "truth table is, almost surely, hopelessly hard."
+            
+            "How many gates does a typical function need? Shannon answered that in 1949, and he didn't design a "
+            "single circuit. He counted. <bookmark mark='a'/> With n inputs, a truth table has two to the n rows, "
+            "so there are two to the two to the n different functions. For twenty inputs, that number has three "
+            "hundred and fifteen thousand digits. <bookmark mark='b'/> Now count the circuits with s gates. Each "
+            "gate is a choice: which kind, and which two wires. That gives at most about n plus s squared, to the "
+            "s. <bookmark mark='c'/> There are far too few small circuits to go round. So almost every function "
+            "of n inputs needs around two to the n over n gates. That's exponential. Pick a truth table at "
+            "random, and it's almost surely hopeless."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lhs))
             vo.wait_until("a")
@@ -264,15 +286,16 @@ class Complexity(WatchScene):
              r"constant depth \ (H\aa stad, 1986); \ why the rest is so hard: \ Part 27", YES),
         )]).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(DOWN, buff=0.35).align_to(axis, LEFT)
         with self.voiceover(
-            "And now the embarrassment. <bookmark mark='a'/> Almost every function needs exponentially many gates. "
-            "<bookmark mark='b'/> Yet for explicit functions the lower bounds remain linear. Li and Yang reached "
-            "three point one n in 2022. A November 2026 preprint by Om Swostik Mishra and Rahul Santhanam reports "
-            "four n minus a logarithmic term. Even that is tiny beside the exponential bound for almost every function. "
-            "<bookmark mark='c'/> The reason it matters: proving that some problem in NP needs more than polynomially "
-            "many gates would prove that P is not equal to NP, the most famous open problem in the field. "
-            "<bookmark mark='d'/> In weaker models we can prove such things. Parity needs exponentially many terms in "
-            "depth two, as chapter six showed, and Johan Håstad proved it needs exponential size in any constant depth. "
-            "Part 27 explains why the general case has resisted every technique so far."
+            
+            "And now the embarrassment. <bookmark mark='a'/> Almost every function needs exponentially many "
+            "gates. <bookmark mark='b'/> Yet if you ask for one particular function that does, nobody can prove "
+            "it. The best result for a function anyone can describe is about three point one n, by Li and Yang in "
+            "2022. A preprint from November 2026, by Mishra and Santhanam, reports four n minus a little. That's "
+            "still tiny. <bookmark mark='c'/> It matters, because if you could prove that some problem in the "
+            "class called NP needs more than polynomially many gates, you'd have shown that P is not equal to NP. "
+            "That's the most famous open problem in the field. <bookmark mark='d'/> With weaker circuits, people "
+            "can prove such things. If the depth is fixed, parity needs exponentially many gates. Johan Håstad "
+            "showed it."
         ) as vo:
             self.play(FadeIn(head), Create(axis), FadeIn(ticks), FadeIn(cap))
             vo.wait_until("a")

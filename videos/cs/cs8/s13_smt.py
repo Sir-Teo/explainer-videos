@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, bar_chart, box, fmt,
                                   load, mono)
@@ -29,9 +33,26 @@ def slots(counts, width=4, cw=0.42, ch=0.42, colors=(DATA,)):
 class Smt(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.empty()
         self.share()
         self.numbers()
+
+    def way_in(self):
+        with self.voiceover(
+            "A hairdresser has just put the colour in, and now it has to soak for half an hour. <bookmark "
+            "mark='a'/> She could sit down and wait. Or she could cut somebody else's hair. <bookmark mark='b'/> "
+            "One pair of hands, one pair of scissors, two customers. Nobody gets served any faster. But more "
+            "people go home with new hair. <bookmark mark='c'/> A processor has empty moments like that too. Who "
+            "should it let in?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.3, '#FF7A7A'), B.pic('hourglass', 2.2), B.say_(r'30 min', '#FFD166', 110), buff=0.8), r"the colour has to soak"),
+                B.Panel(B.row(B.pic('snip', 2.2), B.arrow(), D.person(2.3, '#5AC8FA'), buff=0.8), r"so cut someone else's hair"),
+                B.Panel(B.row(D.person(2.1, '#FF7A7A'), B.pic('hand', 1.8), B.pic('snip', 1.8), D.person(2.1, '#5AC8FA'), buff=0.6), r"one pair of hands, two customers"),
+                B.Panel(B.row(D.chip(2.3), pix.cells((1, '', 1, '', ''), side=1.0, size=60, lit=(0, 2)), buff=0.8), r"a processor has gaps too"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Simultaneous multithreading", r"Who uses the empty slots?", lit=(1995, 2002), extra=((1995, r"Tullsen, \ Eggers, \ Levy"), (2002, r"Hyper-Threading")), part=PART, said="Chapter twelve. Simultaneous multithreading.")
@@ -51,16 +72,12 @@ class Smt(WatchScene):
             label("sharing can improve aggregate throughput; \\ this is an oracle study", font_size=26, color=HEAD),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            "This grid shows starts in a twenty-four-cycle sample from the offline trace scheduler, with four start "
-            "slots per cycle. It is not an issue-activity recording from the functional core. <bookmark mark='a'/> "
-            "Fifty-eight of its ninety-six displayed slots contain scheduled instructions. The empty cells are "
-            "directly counted in this particular sample. <bookmark mark='b'/> Separately, the functional core "
-            "retires about one point nine instructions per cycle. Retired IPC cannot tell us how many issue slots "
-            "were used: wrong-path and replayed operations may execute without retiring. Our implementation also "
-            "has a different total execution-start limit from its four-wide front end. <bookmark mark='c'/> The "
-            "useful question is whether another independent thread can share resources and improve aggregate "
-            "throughput, under an explicitly stated scheduling model. Neither the grid nor retired IPC measures "
-            "powered idle hardware or energy consumption."
+            
+            "Each column here is a cycle, and each one has four places to start an instruction. This comes from "
+            "our ideal scheduler, not from the real core. <bookmark mark='a'/> Of ninety-six places, fifty-eight "
+            "are used. The rest stay empty. <bookmark mark='b'/> Our real core finishes about one point nine "
+            "instructions per cycle. That's a different count, because some of what it starts gets thrown away. "
+            "<bookmark mark='c'/> So here's the question. Could somebody else use the empty places?"
         ) as vo:
             self.play(FadeIn(head), FadeIn(g.frame), FadeIn(lab))
             self.play(LaggedStart(*[FadeIn(u) for u in g.used], lag_ratio=0.02), run_time=2.0)
@@ -94,16 +111,14 @@ class Smt(WatchScene):
             label("this scheduler gives each thread independent control barriers", font_size=23, color=YES),
         ).arrange(DOWN, buff=0.18).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            "Simultaneous multithreading lets operations from different threads share execution resources. Tullsen, "
-            "Eggers and Levy's 1995 paper is an influential study of this approach. <bookmark mark='a'/> Here we "
-            "interleave two known Job traces in an offline oracle scheduler, sharing four start slots and giving "
-            "each thread its own dependency state, control barriers and half of the start-distance allowance. This "
-            "is not a functionally verified SMT implementation of Pebble. <bookmark mark='b'/> Real SMT needs "
-            "per-thread architectural, retirement, exception and recovery state, plus ownership information for "
-            "shared queues. PCs, register mappings and branch history alone are not enough. Sharing and "
-            "partitioning policies vary by design. <bookmark mark='c'/> The colored grid illustrates how one thread "
-            "can use cycles where another lacks ready work. Actual fairness, cache contention, recovery and "
-            "isolation require a fuller machine and workload analysis."
+            
+            "Let two programs share one core. It's called simultaneous multithreading, and Dean Tullsen and his "
+            "colleagues made the case for it in 1995. <bookmark mark='a'/> Here the Job reads two novels at once, "
+            "in our ideal scheduler. They share the same four places, and each has its own branches to worry "
+            "about. <bookmark mark='b'/> A real chip needs more: two sets of registers, two places to go back to "
+            "when something fails, and labels to say who owns what. <bookmark mark='c'/> Look at the colours. "
+            "Where one has nothing to do, the other often does. Whether the sharing is fair, and whether it's "
+            "safe, is another question."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g.frame), FadeIn(leg))
             self.play(LaggedStart(*[FadeIn(u) for u in g.used], lag_ratio=0.015), run_time=2.0)
@@ -136,15 +151,13 @@ class Smt(WatchScene):
                   font_size=22, color=NO),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "These bars report combined throughput in the same offline scheduling study. The traces are truncated "
-            "to equal instruction counts, and both must finish. <bookmark mark='a'/> With four start slots and the "
-            "stated lookahead allowance, one trace averages about two point seven instructions per cycle; the two "
-            "together reach about three point seven. <bookmark mark='b'/> At eight slots, the aggregate improvement "
-            "is larger for these particular traces and assumptions. This is not a universal scaling rule or a "
-            "measurement of a production SMT processor. <bookmark mark='c'/> Real sharing can improve aggregate "
-            "throughput while slowing an individual thread, and results depend on workload, partitioning and "
-            "contention. Fairness, latency, energy and security are separate evaluation axes. Timing interactions "
-            "between threads can also expose information, so throughput alone is not a complete design objective."
+            
+            "What does it bring? These are again numbers from the ideal scheduler. <bookmark mark='a'/> With four "
+            "places, one program gets about two point seven instructions per cycle. Two together get about three "
+            "point seven. <bookmark mark='b'/> With eight places, the gain is bigger still, for these two "
+            "programs. <bookmark mark='c'/> So more gets done in total. But each of them may run slower than it "
+            "would alone. And two programs that share a core can sometimes feel each other's timing. After "
+            "Spectre, you know why that matters."
         ) as vo:
             self.play(FadeIn(head), FadeIn(yl))
             for mk, gr in zip("ab", groups):

@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble import isa as I
 from videos.cs.cs6.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, YES, box, fmt, load, say)
@@ -14,9 +17,26 @@ def mono(s, size=19, color=CODE):
 class First(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.sum()
         self.euclid()
         self.verify()
+
+    def way_in(self):
+        with self.voiceover(
+            "You've spent a month building a clock from a kit. Hundreds of little wheels, and every one of them "
+            "is in place. <bookmark mark='a'/> Well, there is one screw left over. <bookmark mark='b'/> You can "
+            "stare at it as long as you like. Looking won't tell you whether it works. <bookmark mark='c'/> You "
+            "have to wind it up, let go, and listen. Our machine has eight thousand gates, and nobody has wound "
+            "it up yet."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.gear(1.1), D.gear(0.8), D.gear(0.55), D.gear(0.8), buff=0.15), r"every wheel in place"),
+                B.Panel(B.row(Dot(radius=0.35, color='#C9D3E0'), B.say_(r'?', '#FFD166', 140), buff=0.7), r"and one screw left over"),
+                B.Panel(B.row(D.magnifier(1.3), B.pic('clock', 2.3), buff=0.7), r"looking won't tell you"),
+                B.Panel(B.row(B.pic('hand', 2.0), B.arrow(), D.chip(2.4), buff=0.8), r"wind it up, and listen"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"First programs, \ gate by gate", r"Does the pile of gates really compute?", part=PART, said="Chapter seven. First programs, gate by gate.")
@@ -155,16 +175,16 @@ class First(WatchScene):
         sp = label(r"the netlist is compiled to C, \ one line per gate: \ thousands of cycles a second", font_size=22,
                    color=GREY_B).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Two programs are not a proof. To trust the gate-level machine, the series' library tests it against an "
-            "independent model. <bookmark mark='a'/> The emulator is a short Python program that states what each "
-            "instruction means, with no circuits at all. <bookmark mark='b'/> A generator writes random programs, the "
-            "base instruction set with random registers and constants, branches and jumps, loads and stores of words "
-            "and bytes. <bookmark mark='c'/> Both machines run three hundred of them, with both versions of the "
-            "control unit. After each completed program, all registers, every memory byte, the program counter and the"
-            " step count agree. This is a final-state comparison, not a comparison at every instruction boundary or a "
-            "proof for all programs. <bookmark mark='d'/> To make that affordable, the netlist is compiled to C, one "
-            "line per gate, so the gate-level Pebble runs a few thousand cycles a second: slow, but fast enough to run"
-            " real programs."
+            
+            "Two programs that work don't prove much. So we test the gates against something simpler. <bookmark "
+            "mark='a'/> The emulator is a short Python program. It says what each instruction should do, and "
+            "there are no circuits in it at all. <bookmark mark='b'/> Another program writes random programs: "
+            "arithmetic, jumps, loads and stores, in any old order. <bookmark mark='c'/> Both machines run three "
+            "hundred of them, with each version of the control unit. Afterwards we compare every register, every "
+            "byte of memory and the number of steps, and they all agree. We only compare at the end of each "
+            "program, and three hundred programs aren't all programs. <bookmark mark='d'/> To make it quick "
+            "enough, we turn the circuit into C, one line per gate. Even so, it manages only a few thousand "
+            "cycles a second. That's slow, but it's enough to run real programs."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(emu))

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import HEAD, NO, PART, YES, chapter, load
 
@@ -11,11 +14,28 @@ def stalls(d) -> int:
 class Data(WatchScene):
     def construct(self):
         chapter(self, 5, r"Data hazards and forwarding", r"What if an instruction needs a result still on its way?")
+        self.way_in()
         self.raw()
         self.forwarding()
         self.loaduse()
         self.measured()
         self.check()
+
+    def way_in(self):
+        with self.voiceover(
+            "You can't buy the tickets until your friend, who's on the phone, finds out which film everyone "
+            "wants. <bookmark mark='a'/> They hang up. They could walk over and write the answer on your notepad, "
+            "for you to read. <bookmark mark='b'/> Or they could just shout it across the room. <bookmark "
+            "mark='c'/> Instructions often wait like that, for a number that already exists but hasn't been "
+            "written down."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.1, '#5AC8FA'), D.ticket(2.4), B.say_(r'?', '#FFD166', 130), D.phone(2.0), D.person(2.1, '#4CD98A'), buff=0.5), r"waiting for an answer"),
+                B.Panel(B.row(D.person(2.1, '#4CD98A'), B.arrow(), B.pic('clipboard', 2.3), B.arrow(), D.person(2.1, '#5AC8FA'), buff=0.5), r"write it down, then read it"),
+                B.Panel(B.row(D.person(2.1, '#4CD98A'), B.pic('megaphone', 2.0), B.arrow(1.6), D.person(2.1, '#5AC8FA'), buff=0.5), r"or just shout it"),
+                B.Panel(B.row(B.say_(r'42', '#FFD166', 160), B.arrow(), D.chip(2.3), buff=0.8), r"the number already exists"),
+            ])
+        self.clear_scene()
 
     # ------------------------------------------------------------------
     def raw(self):

@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs7.common import (chapter, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, NO, PART, YES, PipeChart,
                                   box, fmt, load, mono, sci)
@@ -13,9 +17,25 @@ PART_COLORS = {"base": GREY_B, "load-use": FUNC, "data (no forwarding)": INF, "b
 class Job(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.inner()
         self.breakdown()
         self.corpus()
+
+    def way_in(self):
+        with self.voiceover(
+            "Every month your money runs out, and you don't know where it goes. <bookmark mark='a'/> You could "
+            "promise yourself to spend less. That never works. <bookmark mark='b'/> Or you could go through the "
+            "bank statement, until every penny has a name. <bookmark mark='c'/> Let's do that with the Job, and "
+            "give every clock cycle a name."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('wallet', 2.6), B.say_(r'?', '#FFD166', 150), buff=0.9), r"where does it all go?"),
+                B.Panel(B.row(D.person(2.2), B.pic('speech', 1.9), pix.cross(1.1), buff=0.7), r"just spend less: no use"),
+                B.Panel(B.row(D.invoice(2.8), D.magnifier(1.2), buff=0.7), r"line by line"),
+                B.Panel(B.row(B.pic('clock', 2.3), B.arrow(), D.invoice(2.6), buff=0.8), r"every cycle gets a name"),
+            ])
+        self.clear_scene()
 
     def card(self):
         chapter(self, 11, r"The Job on the pipeline", r"Where do the Job's cycles go now?")
@@ -34,14 +54,14 @@ class Job(WatchScene):
             label('mismatched-length fast path: 6 instructions, 7 cycles; \\\\ warm correct predictions; equal-length entries do more work', font_size=22, color=HEAD),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Look closely at the Job's search loop. <bookmark mark='a'/> The displayed mismatched-length fast path has "
-            "six instructions. Loading the entry length immediately before testing it causes one load-use bubble. "
-            "Equal-length entries can enter the letter-comparison path and do more work. <bookmark mark='b'/> With "
-            "warm, correct direction and target predictions, the jump back adds no modeled redirect cost. <bookmark "
-            "mark='c'/> On that fast path, six instructions then take seven steady-state cycles. The larger "
-            "ninety-nine point seven percent figure covers the whole search in the single-cycle instruction count, not "
-            "only this path. Scheduling an independent, safe instruction between the load and use can hide the bubble; "
-            "moving a load past a bounds check first needs an address-safety proof."
+            
+            "This is the loop where the Job spends its life: one trip for every entry in the word table. "
+            "<bookmark mark='a'/> When the lengths don't match, it takes six instructions. One of them loads the "
+            "length, and the very next one tests it. That costs a bubble, every time round. <bookmark mark='b'/> "
+            "The jump back to the top is free, as long as the predictor has seen it before. <bookmark mark='c'/> "
+            "So six instructions take seven cycles. The searching as a whole makes up ninety-nine point seven "
+            "percent of all the instructions the Job runs. You could hide that bubble by moving some other "
+            "instruction in between. But then you must be sure the move is safe, and that takes a proof."
         ) as vo:
             self.play(FadeIn(head), FadeIn(pc.heads), FadeIn(VGroup(*pc.rows.values())))
             for c in range(pc.ncycles):
@@ -128,15 +148,16 @@ class Job(WatchScene):
                     rf"{j['speedup']:.2f} times faster, \ for the same program", font_size=26,
                     color=COST).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "The full-corpus pipeline row is a projection. <bookmark mark='a'/> Fit a linear bubble model to "
-            "twenty-four short passages, using text events such as scanned entries. This is different from Part 6's "
-            "instruction path-count formula. <bookmark mark='b'/> The displayed sixteen-thousand-character heldout "
-            'text, encoded as sixteen thousand and nineteen bytes, checks one prediction and reports its error. It '
-            "does not establish an error bound for the thirty novels. <bookmark mark='c'/> Combining the fitted "
-            'bubbles with the corpus instruction count and eight-hundred-and-eighty-five-megahertz clock gives '
-            'the displayed CPI and projected minutes. '
-            "<bookmark mark='d'/> The ledger's speedup is therefore a model-based estimate for the same program. A "
-            'full run or broader validation could reveal a different result.'
+            
+            
+            "Running all thirty novels through this simulator would take far too long. So this is a projection. "
+            "<bookmark mark='a'/> We ran twenty-four short passages, counted the bubbles in each, and worked out "
+            "how they depend on things like table entries searched. <bookmark mark='b'/> Then we tried the rule "
+            "on a longer piece of text that it had never seen: sixteen thousand characters. Here is how far off "
+            "it was. That's one check, not a promise about the novels. <bookmark mark='c'/> Now put the bubbles "
+            "together with the instruction count and a clock of eight hundred and eighty-five megahertz, and you "
+            "get minutes for the whole library. <bookmark mark='d'/> That's the speedup we write in the ledger: "
+            "same program, better machine."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(steps[0]))

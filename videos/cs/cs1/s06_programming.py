@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs1.common import (COST, CTRL, DATA, HEAD, NO, PART, YES, load, spacetime_mob, step_counter,
                                   tape_from)
@@ -11,13 +13,13 @@ NODES = {"start": (-3.6, 0.0), "acc1": (-3.6, 2.0), "have0": (-1.3, 1.5), "have1
          "rej1": (3.9, -2.3)}
 NAMES = {"start": "start", "acc1": "acc", "have0": "have0", "have1": "have1", "want0": "want0", "want1": "want1",
          "back": "back", "acc2": "acc", "rej0": "rej", "rej1": "rej"}
-B = "□"
-EDGES = [("start", "have0", f"0→{B},R", 0), ("start", "have1", f"1→{B},R", 0), ("start", "acc1", f"{B}", 0),
+BLANK_ = "□"
+EDGES = [("start", "have0", f"0→{BLANK_},R", 0), ("start", "have1", f"1→{BLANK_},R", 0), ("start", "acc1", f"{BLANK_}", 0),
          ("have0", "have0", "0,1: R", UP), ("have1", "have1", "0,1: R", DOWN),
-         ("have0", "want0", f"{B}: L", 0), ("have1", "want1", f"{B}: L", 0),
-         ("want0", "back", f"0→{B},L", 0), ("want1", "back", f"1→{B},L", 0),
-         ("back", "back", "0,1: L", UP), ("back", "start", f"{B}: R", 0),
-         ("want0", "acc2", f"{B}", 0), ("want1", "acc2", f"{B}", 0),
+         ("have0", "want0", f"{BLANK_}: L", 0), ("have1", "want1", f"{BLANK_}: L", 0),
+         ("want0", "back", f"0→{BLANK_},L", 0), ("want1", "back", f"1→{BLANK_},L", 0),
+         ("back", "back", "0,1: L", UP), ("back", "start", f"{BLANK_}: R", 0),
+         ("want0", "acc2", f"{BLANK_}", 0), ("want1", "acc2", f"{BLANK_}", 0),
          ("want0", "rej0", "1", 0), ("want1", "rej1", "0", 0)]
 
 
@@ -32,9 +34,25 @@ def node_of(state: str, pos: int, n: int) -> str:
 class Programming(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.problem()
         self.run_it()
         self.cost()
+
+    def way_in(self):
+        with self.voiceover(
+            "The word racecar reads the same backwards. You saw that at a glance. <bookmark mark='a'/> Now look "
+            "at it through a keyhole, one letter at a time. <bookmark mark='b'/> You'd have to hold the first "
+            "letter in your head, walk to the other end, and compare. <bookmark mark='c'/> Our machine only ever "
+            "sees through a keyhole. So how do you tell it what to do?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'racecar', '#4CD98A', 170)), r"the same backwards"),
+                B.Panel(B.row(B.say_(r'r', '#4CD98A', 170), B.say_(r'? ? ? ? ? ?', '#6E7681', 130), buff=0.5), r"one letter at a time"),
+                B.Panel(B.row(B.say_(r'r', '#FFD166', 150), B.arrow(), B.pic('brain', 2.2), B.arrow(), B.say_(r'r', '#FFD166', 150), buff=0.6), r"carry it in your head"),
+                B.Panel(picture("eye > key > ?"), r"a machine behind a keyhole"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"Programming with a table", r"How do you write a program with nothing but rules?", lit=(1936,), part=PART, said="Chapter five. Programming with a table.")

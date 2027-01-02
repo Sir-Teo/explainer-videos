@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import CLOCK, COST, CTRL, DATA, HEAD, NO, ONE, PART, WIRE, YES, ZERO, gate, load, wire
 
@@ -20,10 +23,27 @@ def waveform(values, x0, y0, dx=0.55, h=0.45, color=DATA, label_tex=""):
 class Timing(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.delay()
         self.hazard()
         self.fix()
         self.wires()
+
+    def way_in(self):
+        with self.voiceover(
+            "A museum has one rule: there must always be a guard at the door. <bookmark mark='a'/> A bell rings, "
+            "and the guards change over. The first one leaves at once. <bookmark mark='b'/> The second has to "
+            "come down the stairs, and that takes a few seconds. <bookmark mark='c'/> Both of them did their job. "
+            "Yet for a moment there was nobody at the door. The same thing happens inside a circuit, billions of "
+            "times smaller."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.person(2.4, '#4CD98A'), picture('door'), buff=0.8), r"always one at the door"),
+                B.Panel(B.row(B.pic('bell_ring', 2.2), B.arrow(), D.person(2.2), buff=0.8), r"one leaves at once"),
+                B.Panel(B.row(D.person(1.8), B.pic('steps', 2.4), B.pic('clock', 1.8), buff=0.7), r"the other needs a moment"),
+                B.Panel(B.row(picture('door'), B.say_(r'?', '#FF7A7A', 190), buff=1.0), r"nobody there, for an instant"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Gates take time", r"What happens between one answer and the next?", part=PART, said="Chapter ten. Gates take time.")

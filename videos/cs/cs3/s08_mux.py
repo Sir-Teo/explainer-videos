@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import (CODE, COST, CTRL, DATA, FUNC, HEAD, NO, ONE, PART, WIRE, YES, ZERO, gate, load,
                                   wire)
@@ -24,11 +28,27 @@ def mux_symbol(h=1.0, w=0.55, color=CTRL):
 class Mux(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.mux2()
         self.universal()
         self.expansion()
         self.lut()
         self.decoder()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two railway tracks run into one. A lever decides which train gets through. <bookmark mark='a'/> Add "
+            "more levers, and one line can be joined to any of eight sidings. <bookmark mark='b'/> Now park a "
+            "wagon in each siding, with an answer painted on its side. <bookmark mark='c'/> You don't work "
+            "anything out. You set the levers, and the right answer rolls up. Can a circuit do that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.pic('lever', 2.2), B.arrow(), D.locomotive(3.4), buff=0.8), r"the lever picks the train"),
+                B.Panel(B.row(B.pic('lever', 1.5), B.pic('lever', 1.5), B.pic('lever', 1.5), B.arrow(), B.say_(r'1 of 8', '#FFD166', 130), buff=0.5), r"three levers, eight sidings"),
+                B.Panel(pix.cells((0, 1, 1, 0, 1, 0, 0, 1), side=1.1, size=60, lit=(4,)), r"an answer parked in each"),
+                B.Panel(B.row(B.pic('lever', 2.0), B.arrow(), B.say_(r'1', '#4CD98A', 190), buff=0.8), r"look it up, don't work it out"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Choosing with gates", r"Can a circuit look up an answer?", part=PART, said="Chapter seven. Choosing with gates.")

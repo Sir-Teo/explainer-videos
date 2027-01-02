@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs8.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES, box, fmt, load, mono)
 
@@ -11,8 +15,25 @@ DEP_COLOR = {"RAW": YES, "WAR": CTRL, "WAW": NO}
 class Rename(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.kinds()
         self.renaming()
+
+    def way_in(self):
+        with self.voiceover(
+            "There's one whiteboard in the office. You're copying down the phone number on it. <bookmark "
+            "mark='a'/> Somebody is standing behind you with a cloth and a number of their own. They have to wait "
+            "for you. <bookmark mark='b'/> But you don't need anything from each other. You're only sharing the "
+            "board. <bookmark mark='c'/> So buy a second board. How many of the waits inside a processor are just "
+            "like that?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(pix.box(r'555 0134', '#5AC8FA', 64, w=4.2, h=2.2), D.person(2.3), buff=0.7), r"one whiteboard"),
+                B.Panel(B.row(pix.box(r'555 0134', '#5AC8FA', 64, w=4.2, h=2.2), D.person(2.0), D.person(2.0, '#FF7A7A'), B.pic('hourglass', 1.8), buff=0.5), r"someone wants to wipe it"),
+                B.Panel(B.row(D.person(2.3), pix.cross(1.0), D.person(2.3, '#FF7A7A'), buff=0.8), r"they don't need each other"),
+                B.Panel(B.row(pix.box(r'555 0134', '#5AC8FA', 60, w=3.9, h=2.0), pix.box(r'555 0199', '#FF7A7A', 60, w=3.9, h=2.0), buff=0.7), r"so get a second board"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"False dependences, \ and renaming", r"Which orderings are real?", lit=(1967, 1975), extra=((1967, r"Tomasulo renames registers"), (1975, r"Keller's look-ahead processors")), part=PART, said="Chapter two. False dependences, and renaming.")
@@ -49,15 +70,14 @@ class Rename(WatchScene):
         punch = label(r"only the green arrows carry data", font_size=28, color=HEAD).to_edge(DOWN, buff=0.35)
         punch.align_to(keys, RIGHT).shift(UP * 1.9)
         with self.voiceover(
-            "These five instructions illustrate register dependencies and name hazards. <bookmark mark='a'/> The "
-            "first load produces the value used by the following add. Without value prediction, that add must wait "
-            "for its actual input: a read-after-write dependence. <bookmark mark='b'/> The second load reuses a0. "
-            "If all versions shared one storage location, it must not overwrite the old value before the earlier "
-            "add reads it: a write-after-read hazard. <bookmark mark='c'/> The two loads also reuse the destination "
-            "name, creating a write-after-write hazard in such an organization. <bookmark mark='d'/> Those last "
-            "hazards arise from storage-name reuse, not a value passing between the operations. Separate live "
-            "versions remove them. The genuine producer-consumer chains, and any memory, control or resource "
-            "constraints, still have to be respected."
+            
+            "Look at these five instructions. Who really has to wait for whom? <bookmark mark='a'/> The first "
+            "load fetches a number, and the add uses it. That's real. The add can't start without it. <bookmark "
+            "mark='b'/> The second load wants to put a new number in a0. It mustn't wipe out the old one before "
+            "the add has read it. <bookmark mark='c'/> And both loads write to the same place, so the last one "
+            "has to win. <bookmark mark='d'/> But in those two cases nothing is handed over. They only share a "
+            "name. Give each new number a place of its own, and both problems are gone. Only the real one is "
+            "left."
         ) as vo:
             self.play(FadeIn(head), LaggedStart(*[FadeIn(VGroup(n, c)) for n, c in zip(nums, code)], lag_ratio=0.15))
             vo.wait_until("a")
@@ -109,16 +129,13 @@ class Rename(WatchScene):
         chains = VGroup(SurroundingRectangle(VGroup(renamed[0], renamed[1]), color=FUNC, buff=0.08),
                         SurroundingRectangle(VGroup(renamed[2], renamed[3]), color=INF, buff=0.08))
         with self.voiceover(
-            "Give each live destination version a separate physical name. <bookmark mark='a'/> A register alias "
-            "table maps architectural names to their current physical versions. Source operands capture either an "
-            "existing value or its producing version. <bookmark mark='b'/> Process instructions in order: look up "
-            "sources first, allocate a fresh destination version, then update the mapping. Here the first load "
-            "writes p twenty, and its add reads that version while writing p twenty-one. <bookmark mark='c'/> The "
-            "later load writes p twenty-two. It cannot overwrite the earlier load's value, though its own address, "
-            "memory and execution-resource constraints still apply. <bookmark mark='d'/> The displayed live "
-            "versions have distinct names, removing register anti and output hazards. Physical registers are safely "
-            "reclaimed and reused later; they are not unique forever. The two value chains can overlap when their "
-            "remaining constraints permit."
+            
+            "So give every new number a fresh register. <bookmark mark='a'/> A small table remembers who is who. "
+            "It says where the newest a0 lives right now. <bookmark mark='b'/> Take the instructions in order. "
+            "Look up what each one reads, hand it a fresh register to write to, and update the table. The first "
+            "load writes p twenty. The add reads p twenty, and writes p twenty-one. <bookmark mark='c'/> The "
+            "second load gets p twenty-two. It can't disturb the first one any more. <bookmark mark='d'/> Now the "
+            "two chains can run side by side. And when nobody needs an old register any longer, it's used again."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(nums, code)))
             vo.wait_until("a")
@@ -136,4 +153,3 @@ class Rename(WatchScene):
             self.play(Create(chains), FadeIn(after))
         self.wait(0.3)
         self.clear_scene()
-

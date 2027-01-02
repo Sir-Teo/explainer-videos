@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import (ADV, COST, CTRL, DATA, FUNC, HEAD, HIST, INF, LIMIT, NO, PART, YES, fmt, load, say)
 
@@ -23,10 +24,26 @@ class Frontier(WatchScene):
 
     def construct(self):
         self.card()
+        self.way_in()
         self.party()
         self.bounds()
         self.breakthrough()
         self.explicit()
+
+    def way_in(self):
+        with self.voiceover(
+            "Look up on a clear night. There's a bear, and a hunter, and a plough. <bookmark mark='a'/> Nobody "
+            "put them there. The stars are scattered with no plan at all. <bookmark mark='b'/> But there are so "
+            "many of them that some have to line up into something. <bookmark mark='c'/> Is that just our "
+            "imagination? Or does enough of anything force a pattern to appear, whether it wants one or not?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bear + star*3"), r"a bear in the stars"),
+                B.Panel(VGroup(*[Dot([0.24 * k - 3.1, ((k * 37) % 23) / 7 - 1.6, 0], radius=0.07 + 0.04 * (k % 3), color='#E9EDF3') for k in range(27)]), r"scattered with no plan"),
+                B.Panel(B.row(pix.path([(-2.4, 0.9), (-1.5, 1.0), (-0.7, 0.6), (0, 0.2), (0.3, -0.8), (1.7, -0.8), (1.9, 0.3), (0, 0.2)], color='#FFD166', dots=True)), r"some line up into something"),
+                B.Panel(picture("graph > ?"), r"is some order unavoidable?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ order in chaos", r"How big must a party be?", lit=(1930, 1947, 2023), part=PART, extra=((1930, r"Ramsey's theorem"), (1947, r"Erd\H{o}s: the probabilistic method"),
@@ -115,16 +132,17 @@ class Frontier(WatchScene):
     # ------------------------------------------------------------------
     def breakthrough(self):
         with self.voiceover(
-            "Then, in 2023, the upper end moved. <bookmark mark='a'/> For decades the only progress shaved off factors "
-            "smaller than any exponential: Andrew Thomason in 1988, David Conlon in 2009. <bookmark mark='b'/> In March 2023 Marcelo "
-            "Campos, Simon Griffiths, Robert Morris and Julian Sahasrabudhe proved that R of k is less than four minus "
-            "a small epsilon, all to the k, the first exponential improvement since 1935, with a new way of growing "
-            "a structure they called a book. <bookmark mark='c'/> A year later Gupta, Ndiaye, Norin and Wei sharpened "
-            "the same argument to three point eight to the k. The lower bound has not moved by an exponential factor "
-            "since 1947. <bookmark mark='d'/> And the small cases remain brutally hard: the five-person number is between "
-            "forty-three and forty-six, the forty-six proved in 2024 with linear programming and a large computer "
-            "search. Erdős liked to say that if aliens demanded R of five on pain of destroying the Earth, we should "
-            "set every computer to work on it; if they asked for R of six, we should try to destroy the aliens."
+            
+            "Then, in 2023, the upper end moved. <bookmark mark='a'/> For decades people had only managed to "
+            "shave a little off. <bookmark mark='b'/> In March 2023 four mathematicians, Marcelo Campos, Simon "
+            "Griffiths, Robert Morris and Julian Sahasrabudhe, proved that R of k is less than four minus a small "
+            "epsilon, all to the k. It was the first exponential improvement since 1935, and it came from growing "
+            "a structure they called a book. <bookmark mark='c'/> A year later another team sharpened the "
+            "argument to three point eight to the k. The lower bound hasn't moved by an exponential factor since "
+            "1947. <bookmark mark='d'/> And even the small cases are brutally hard. For five people who all know "
+            "each other, the answer is somewhere from forty-three to forty-six. Erdős liked to say: if aliens "
+            "demanded R of five or they'd destroy the Earth, we should set every computer to work on it. If they "
+            "asked for R of six, we should try to destroy the aliens."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(B.named(pix.math(r"4^k", GREY_A, 180), r"since 1935", GREY_A, 56), B.arrow(), pix.math("?", HEAD, 190), buff=0.9), r"2023: the upper end moves", HEAD),
@@ -164,15 +182,16 @@ class Frontier(WatchScene):
                   font_size=20, color=GREY_B),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).to_edge(RIGHT, buff=0.3)
         with self.voiceover(
-            "The lower bound hides a deeper open problem. <bookmark mark='a'/> Erdős's argument proves that good "
-            "colourings exist, colourings of two to the k over two people with no large one-colour group, without "
-            "saying where a single one of them is. <bookmark mark='b'/> Nobody knows how to build one by a rule that "
-            "matches a random colouring: this has been open since 1947. <bookmark mark='c'/> Paley graphs are the "
-            "natural candidate. We computed the largest group of friends in every Paley graph up to four hundred "
-            "people: it grows like the logarithm, as a random colouring's would, nine at most here. But the best bound "
-            "anyone can prove is of the order of the square root, near twenty at four hundred, far from the truth. "
-            "<bookmark mark='d'/> Building order-free structures on purpose is the same problem as extracting good "
-            "randomness from bad sources, which Parts 20 and 27 take up. It is the research problem of this part."
+            
+            "The lower bound hides a deeper puzzle. <bookmark mark='a'/> Erdős proved that good colourings exist, "
+            "for two to the k over two people, with no large group all in one colour. But he didn't point to a "
+            "single one. <bookmark mark='b'/> Nobody knows a rule for building one that does as well as tossing "
+            "coins. That has been open since 1947. <bookmark mark='c'/> The natural candidates are called Paley "
+            "graphs. We computed the largest group of friends in each of them, up to four hundred people. It's "
+            "never above nine, about what coin tosses would give. But the best anyone can prove is around the "
+            "square root, near twenty at four hundred. That's far from the truth we see. <bookmark mark='d'/> "
+            "Making disorder on purpose is surprisingly hard. It's the same problem as squeezing good randomness "
+            "out of a bad source, and it's this part's research problem."
         ) as vo:
             self.play(FadeIn(head), FadeIn(side[0]))
             vo.wait_until("b")

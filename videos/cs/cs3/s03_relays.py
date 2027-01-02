@@ -6,6 +6,7 @@ from explainer.cs import pics as pix
 
 import numpy as np
 
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs3.common import CODE, CTRL, DATA, HEAD, HIST, NO, ONE, PART, WIRE, YES, lamp, light, switch
 from videos.cs.cs2.common import truth_table
@@ -39,10 +40,26 @@ def ladder(branches, x0=-4.0, x1=1.0, y0=1.2, dy=1.0, length=0.9):
 class Relays(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.dictionary()
         self.staircase()
         self.simplify()
         self.consensus()
+
+    def way_in(self):
+        with self.voiceover(
+            "A bank vault opens only when two people turn their keys together. <bookmark mark='a'/> The front "
+            "door of a shared house opens for anybody's key. <bookmark mark='b'/> And the light in the fridge "
+            "comes on when the door is not closed. <bookmark mark='c'/> And, or, not. Somebody has built three "
+            "little words out of metal. Could you read any machine that way?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("key + key > lock"), r"this key and that one"),
+                B.Panel(B.row(B.pic('key', 1.5), B.say_(r'or', '#FFD166', 90), B.pic('key', 1.5), B.arrow(), picture('door'), buff=0.5), r"this key or that one"),
+                B.Panel(B.row(B.say_(r'not', '#FF7A7A', 120), B.say_(r'closed', WHITE, 80), B.arrow(), B.pic('light_bulb', 2.4), buff=0.6), r"when the door is not closed"),
+                B.Panel(B.row(B.say_(r'and', '#5AC8FA', 120), B.say_(r'or', '#FFD166', 120), B.say_(r'not', '#FF7A7A', 120), buff=1.2), r"words made of metal"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"Circuits are expressions", r"How does a switching circuit compute?", lit=(1937,), part=PART, said="Chapter two. Circuits are expressions.")

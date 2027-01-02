@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs2.common import CLOCK, CTRL, DATA, FUNC, HEAD, INF, NO, PART, YES
 
@@ -35,9 +38,26 @@ def arrow_diagram(n_left, n_right, pairs, color=FUNC, gap=0.62, width=3.2) -> VG
 class Relations(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.functions()
         self.equivalence()
         self.orders()
+
+    def way_in(self):
+        with self.voiceover(
+            "Here are the children of one school class. <bookmark mark='a'/> Draw an arrow from each child to "
+            "their chair. <bookmark mark='b'/> Rub it out, and join every two children born in the same month. "
+            "Now they fall into groups. <bookmark mark='c'/> Rub that out too, and draw an arrow from each child "
+            "to everyone taller. Now there's an order. Three drawings on the same dots, and most of what a "
+            "computer stores looks like one of them."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("p10"), r"one class"),
+                B.Panel(picture("matching"), r"each child to a chair"),
+                B.Panel(B.row(B.people(4, '#FF7A7A', h=1.1, cols=2), B.people(3, '#4CD98A', h=1.1, cols=2), B.people(4, '#5AC8FA', h=1.1, cols=2), buff=1.2), r"same month, same group"),
+                B.Panel(B.row(*[D.person(h) for h in (1.0, 1.5, 2.0, 2.6)], buff=0.6), r"who is taller than whom?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Sets, relations, functions", r"What shapes can mathematical data take?", part=PART, said="Chapter six. Sets, relations and functions.")
@@ -115,15 +135,15 @@ class Relations(WatchScene):
                       note(r"states a machine cannot tell apart: \ Part 5 (Myhill--Nerode)", font_size=22)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.12).to_corner(DR, buff=0.35)
         with self.voiceover(
-            "A relation is just a set of pairs: which elements are related to which. One kind deserves a name. "
-            "<bookmark mark='a'/> An equivalence relation is reflexive, symmetric and transitive: everything is related "
-            "to itself, the relation goes both ways, and it chains. <bookmark mark='b'/> Example: call two integers "
-            "related when their difference is a multiple of three. <bookmark mark='c'/> Then the integers fall apart "
-            "into three classes, the numbers that leave remainder zero, one and two, and every integer is in exactly "
-            "one. Every equivalence relation does this: it partitions its set into disjoint classes. "
-            "<bookmark mark='d'/> The puzzle's positions under can reach each other form two classes, the hook's two "
-            "halves. And in Part 5, the states of a machine that no input can tell apart form classes, and merging "
-            "each class into one state gives the smallest machine possible."
+            
+            "A relation is just a list of pairs: who is related to whom. One kind has a special name. <bookmark "
+            "mark='a'/> In an equivalence relation, everything is related to itself, it works both ways, and it "
+            "chains. <bookmark mark='b'/> For example, call two whole numbers related when their difference is a "
+            "multiple of three. <bookmark mark='c'/> Then the numbers fall into three groups: those that leave "
+            "remainder zero, one and two. Every number is in exactly one group. An equivalence relation always "
+            "does this. It cuts a set into separate classes. <bookmark mark='d'/> The sliding puzzle has two "
+            "classes, the positions you can reach and the ones you can't. And in Part 5 we'll group the states of "
+            "a machine that nobody can tell apart, and get the smallest machine that does the job."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -169,15 +189,15 @@ class Relations(WatchScene):
         uses = note(r"lattices: \ dataflow analysis (Part 13), \ CRDTs that merge without conflict (Part 39)",
                     font_size=22).to_edge(DOWN, buff=0.25)
         with self.voiceover(
-            "A second kind of relation orders things. <bookmark mark='a'/> Take the divisors of sixty, related by "
-            "divides. It is reflexive and transitive, and antisymmetric: if a divides b and b divides a, they are equal. "
-            "That makes it a partial order. <bookmark mark='b'/> Partial, because some pairs are not comparable at all: "
-            "four does not divide six, and six does not divide four. <bookmark mark='c'/> Draw only the steps that "
-            "multiply by one prime, with bigger numbers higher, and the whole order is visible: a divides b exactly when "
-            "there is an upward path. <bookmark mark='d'/> Any two elements here have a greatest common lower bound, "
-            "their gcd, and a least common upper bound, their lcm. An order with that property is a lattice. Lattices "
-            "come back twice: compilers use them to combine what they know about a program, and replicated databases "
-            "use them to merge edits without conflicts."
+            
+            "A second kind of relation puts things in order. <bookmark mark='a'/> Take the divisors of sixty, and "
+            "say that a comes before b if a divides b. It chains, and two different numbers never divide each "
+            "other. That's called a partial order. <bookmark mark='b'/> Partial, because some pairs can't be "
+            "compared. Four doesn't divide six, and six doesn't divide four. <bookmark mark='c'/> Draw only the "
+            "steps that multiply by one prime, with bigger numbers higher. Now a divides b exactly when you can "
+            "climb from a to b. <bookmark mark='d'/> Any two numbers here have a highest one below both, which is "
+            "their gcd, and a lowest one above both, their lcm. An order like that is called a lattice. Compilers "
+            "use lattices, and so do shared documents, to merge everyone's edits without a conflict."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")
@@ -194,4 +214,3 @@ class Relations(WatchScene):
             self.play(FadeIn(uses))
         self.wait(0.3)
         self.clear_scene()
-

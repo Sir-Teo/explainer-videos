@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from explainer.cs.pebble import seq as S
 from videos.cs.cs5.common import (fsm_block, BG, CLOCK, CODE, COST, CTRL, DATA, FUNC, HEAD, NO, PART, WIRE, YES, gate, load,
@@ -17,9 +21,26 @@ def box(w, h, text, color=CTRL, font_size=26):
 class FlipFlop(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.d_latch()
         self.edge()
         self.registers()
+
+    def way_in(self):
+        with self.voiceover(
+            "To lift a boat from a low river to a high one, you can't just open a gate. The water would rush "
+            "straight through. <bookmark mark='a'/> So a canal lock has two gates, and they're never open "
+            "together. <bookmark mark='b'/> The boat comes in through the first, which closes behind it. "
+            "<bookmark mark='c'/> Only then does the second one open. One boat goes one step. To move bits "
+            "through a computer one step at a time, you build the same thing."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(D.sailboat(2.6), B.arrow(), B.say_(r'?', '#FFD166', 140), buff=0.8), r"up to the higher river"),
+                B.Panel(B.row(Rectangle(width=0.3, height=2.6, stroke_width=0, fill_color='#FF7A7A', fill_opacity=1), D.sailboat(2.0), Rectangle(width=0.3, height=2.6, stroke_width=0, fill_color='#4CD98A', fill_opacity=1), buff=1.0), r"two gates, never open together"),
+                B.Panel(B.row(Rectangle(width=0.3, height=2.6, stroke_width=0, fill_color='#FF7A7A', fill_opacity=1), D.sailboat(2.0), B.arrow(), Rectangle(width=0.3, height=2.6, stroke_width=3, stroke_color='#4CD98A', fill_opacity=0), B.arrow(), buff=0.6), r"one shuts, then the other opens"),
+                B.Panel(B.row(pix.cells((1,), side=1.3, size=80), B.arrow(), pix.cells((1,), side=1.3, size=80), B.arrow(), pix.cells((1,), side=1.3, size=80), buff=0.4), r"one step at a time"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Latches, flip-flops \ and the clock", r"How do many bits change at the same moment?", part=PART, said="Chapter three. Latches, flip-flops and the clock.")
@@ -47,14 +68,14 @@ class FlipFlop(WatchScene):
                        label(r"stable Boolean inputs: mutually exclusive requests", font_size=22, color=GREY_B)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.18).move_to(LEFT * 3.0 + UP * 1.5)
         with self.voiceover(
-            "An SR latch needs two inputs and has a forbidden one. Gate the data and its complement into the set "
-            "and reset inputs. <bookmark mark='a'/> Feed the latch from a data input D and an enable E, so that "
-            "set is D and E, and reset is not D and E. <bookmark mark='b'/> While the enable is one, the latch is "
-            "transparent: Q follows D, a few gate delays behind. While the enable is zero, the door is shut, and "
-            "Q holds whatever D was at the moment it closed, no matter what D does afterwards. For stable Boolean "
-            "inputs, those set and reset requests are mutually exclusive. Real transitions still have gate "
-            "delays, and data must meet setup and hold around closing. This is the D latch, simulated here gate "
-            "by gate."
+            
+            "That latch has two inputs, and a combination you must never use. Here's how to get rid of both "
+            "problems. <bookmark mark='a'/> Use one data input, D, and an enable, E. The set signal comes from D, "
+            "the reset signal from its opposite, and both only count while E is one. So with steady inputs you "
+            "can never ask for both at once. <bookmark mark='b'/> Think of E as a door. While it's open, Q "
+            "follows D, a few gate delays behind. When it shuts, Q keeps whatever D was at that moment, and D can "
+            "do what it likes. In a real circuit, D must hold still for a moment around the closing. This is the "
+            "D latch, simulated here gate by gate."
         ) as vo:
             self.play(FadeIn(head), FadeIn(blk))
             vo.wait_until("a")
@@ -95,16 +116,15 @@ class FlipFlop(WatchScene):
         cap = label(r"$Q$ takes the value $D$ had at the rising edge, \ and holds it for a whole cycle", font_size=26,
                     color=HEAD).to_edge(DOWN, buff=0.1)
         with self.voiceover(
-            "A latch is transparent for as long as its enable is high, and that is a problem when its output "
-            "feeds logic that feeds back into its input: the signal can race round the loop many times while the "
-            "door is open. <bookmark mark='a'/> The cure is two latches in a row, enabled by opposite phases of a "
-            "clock. While the clock is low, the first, the master, follows D, and the second, the slave, holds. "
-            "When the clock rises, the master shuts, capturing D, and the slave opens, passing the captured value "
-            "to Q. <bookmark mark='b'/> In the ideal opposite-phase model, the two are not transparent together. "
-            "Real designs must control phase overlap and satisfy their timing constraints. Here it is, simulated: "
-            "With data stable around the sampling edge, Q takes the captured value after the rising edge. "
-            "<bookmark mark='c'/> This is the edge-triggered D flip-flop, and it turns continuous time into "
-            "discrete steps."
+            
+            "An open latch is a problem if its output feeds back into its own input. While the door is open, the "
+            "signal can race round and round. <bookmark mark='a'/> So use two latches in a row, like the two "
+            "gates of a canal lock. While the clock is low, the first one, called the master, follows D, and the "
+            "second, the slave, holds still. When the clock rises, the first one shuts, with D inside it. And the "
+            "second opens, and passes that value on to Q. <bookmark mark='b'/> They're never both open, at least "
+            "in the ideal picture. In real chips, designers have to make sure of it. Here it is, simulated. As "
+            "long as D is steady around the rising edge, Q takes its value just after. <bookmark mark='c'/> This "
+            "is the edge-triggered flip-flop. It turns smooth, flowing time into steps."
         ) as vo:
             race = fsm_block(0.9).move_to(UP * 0.4)
             race[6].become(MathTex(r"\text{latch: open}", font_size=22, color=NO).move_to(race.reg))
