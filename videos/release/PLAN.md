@@ -23,17 +23,19 @@ After the first eight films, look at **YouTube Studio → Analytics → Content*
 | 7 | econ34 What Decides Exchange Rates? | stats37 How a Water Pump Proved What Causes Cholera | cs41 How Git Actually Works |
 | 8 | psych34 Would You Have Pressed the Switch? | econ38 What Happens When You Raise the Minimum Wage? | stats45 Stein's Paradox |
 
-### A short cut beside each of the twelve strongest
+### Short cuts
 
 A film here runs forty to seventy minutes. The largest study of course videos (6.9 million sessions on edX; Guo, Kim and
-Rubin, 2014) found that a typical viewer stays about six minutes, however long the video is. So twelve of these films also
-have a **cut**: the hook and the chapter or two that answer it, whole, in five to ten minutes, ending on a frame that
+Rubin, 2014) found that a typical viewer stays about six minutes, however long the video is. So the twelve strongest
+of these films, and every Computer Science film whose opening sets up a question one chapter answers (45 more), also have
+a **cut**: the hook and the chapter or two that answer it, whole, in five to ten minutes, ending on a frame that
 points to the full film. The rows are `cuts.txt`; `python tools/build.py econ26 --cut` makes one from scenes that are
 already rendered, and `python tools/release_kit.py --cuts` its thumbnail and text.
 
 Put the film up first and its cut a week later, so that the link in the cut works. One cut a week at most, each with its
 own title and thumbnail. A cut repeats part of a film on purpose; a channel of nothing but repeats is what YouTube's
-rule on [inauthentic content](https://support.google.com/youtube/answer/1311392) is about, so keep to one cut a film.
+rule on [inauthentic content](https://support.google.com/youtube/answer/1311392) is about, so keep to one cut a film. The
+twelve go first; the 45 are a stock to draw on as their films go up, not a second schedule.
 
 Then each series in part order, one film a week per series, skipping what is already up. The graduate stages (Statistics
 43–65, Economics 51–56, Computer Science 56–61) go last: they are for people who have come through the course.

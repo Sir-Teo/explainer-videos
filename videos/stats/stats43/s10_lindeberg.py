@@ -4,6 +4,8 @@ import numpy as np
 from scipy import stats
 
 from videos.stats.stats43.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Lindeberg(StatsScene):
@@ -154,12 +156,6 @@ class Lindeberg(StatsScene):
         self.clear_scene()
 
     def part6(self):
-        rows = fit_rows(VGroup(
-            label(r"i.i.d. centered, \ $0<\sigma^2<\infty$: \ $L_n(\varepsilon) = E[X^2 1(|X| > \varepsilon\sigma\sqrt n)]/\sigma^2 \to 0$ \ by DCT", font_size=26, color=GOODC),
-            label(r"so the classical CLT needs only a finite variance", font_size=26, color=GREY_A),
-            label(r"Part 6's proof assumed an MGF: \ it excluded $t$-distributions, \ Pareto tails, \ incomes", font_size=26, color=BADC),
-            label(r"Lyapunov's condition, \ $\sum E|X_k|^{2+\delta} / s_n^{2+\delta} \to 0$, \ implies Lindeberg's", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> For identically distributed summands with finite variance, Lindeberg's quantity is "
             "the expected squared value beyond epsilon sigma root n, which tends to zero by dominated convergence. "
@@ -169,7 +165,14 @@ class Lindeberg(StatsScene):
             "mark='d'/> In practice one often checks Lyapunov's stronger condition on moments slightly above two, "
             "which implies Lindeberg's."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"E\big[X^2\, 1(|X| > \varepsilon\sigma\sqrt n)\big] / \sigma^2 \to 0", font_size=72),
+                        r"i.i.d.: \ the tail's share vanishes", GOODC),
+                B.Panel(picture("bell"),
+                        r"a finite positive variance is enough", GREY_A),
+                B.Panel(picture("outlier"),
+                        r"Part 6 had to leave heavy tails out", BADC),
+                B.Panel(MathTex(r"\textstyle\sum_k E|X_k|^{2+\delta} \,/\, s_n^{2+\delta} \to 0", font_size=72),
+                        r"Lyapunov's condition: \ easier to check", S.ACCENT),
+            ])
         self.clear_scene()

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.endscreen import end_screen
 from explainer.industry import draw as D
 from videos.psychology.psych49.common import *  # noqa: F403
@@ -32,18 +33,6 @@ class Outro(VoiceoverScene):
 
     def your_numbers(self):
         m, dc, b, t = load("multiverse"), load("decoding"), load("bwas"), load("thresholds")
-        head = heading(r"Your four numbers, \ checked")
-        rows = VGroup()
-        for k, q, ans, col in (
-                (r"1", r"different maps from 72 pipelines", rf"{m['distinct']}", PERSON),
-                (r"2", r"leaky decoding of pure noise", rf"{100 * dc['null_leaky']:.0f}\%", MODEL),
-                (r"3", r"average reported $|r|$ at $n = 25$ (truth 0.1)", rf"{b['reported'][0]:.2f}", AUTH),
-                (r"4", r"people for 80\% power at $r = 0.1$", rf"{num(t['n_r01'])}", GOOD)):
-            rows.add(VGroup(label(k, font_size=30, color=col), wrapped_label(q, 6.4, 22, WHITE),
-                            label(ans, font_size=26, color=col)).arrange(RIGHT, buff=0.4))
-        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to([0, 0.4, 0])
-        foot = wrapped_label(r"a brain map is a measurement made by a pipeline: \ fix the pipeline, \ match the "
-                             r"threshold to the noise and the sample to the effect", 12.0, 22, YOU).to_edge(DOWN, buff=0.8)
         with self.voiceover(
             "First, your four numbers. <bookmark mark='a'/> Seventy-two pipelines gave forty-four different maps. A "
             "decoder that chose its voxels with all the data read pure noise at ninety-four percent. With twenty-five "
@@ -52,11 +41,14 @@ class Outro(VoiceoverScene):
             "<bookmark mark='b'/> A brain map is a measurement made by a pipeline. Fix the pipeline, match the "
             "threshold to the noise, and match the sample to the effect."
         ) as vo:
-            self.play(FadeIn(head))
-            vo.wait_until("a")
-            self.play(LaggedStart(*[FadeIn(r_, shift=RIGHT * 0.15) for r_ in rows], lag_ratio=0.8), run_time=9.0)
-            vo.wait_until("b")
-            self.play(FadeIn(foot))
+            B.storyboard(self, vo, ["Seventy-two pipelines", "A decoder", "With twenty-five", "And eighty percent", "b"], [
+                B.Panel(picture("clipboard"), r"your four numbers, \ checked", WHITE),
+                B.Panel(picture("brain_grid"), rf"1. \ 72 pipelines, \ {m['distinct']} different maps", PERSON),
+                B.Panel(picture(f"bar:{100 * dc['null_leaky']:.0f}%/50%"), r"2. \ pure noise, \ read by a leaky decoder; \ chance is half", MODEL),
+                B.Panel(picture(f"bar:{b['reported'][0]:.2f}/0.10"), r"3. \ the average reported $|r|$ at $n = 25$, \ and the truth", AUTH),
+                B.Panel(picture("crowd_dots"), rf"4. \ {num(t['n_r01'])} people for 80\% power", GOOD),
+                B.Panel(picture("ruler"), r"a brain map is a measurement made by a pipeline", YOU),
+            ])
         self.clear_scene()
 
     def recap(self):

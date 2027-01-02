@@ -6,6 +6,7 @@ from explainer import storyboard as B
 import numpy as np
 
 from videos.stats.stats51.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class MatrixBernstein(StatsScene):
@@ -28,13 +29,6 @@ class MatrixBernstein(StatsScene):
         self.chapter(5, r"Matrix concentration", r"Bernstein's inequality, \ for sums of random matrices", lit=(2012,), part=PART, said="Chapter five. Matrix concentration: Bernstein's inequality, for sums of random matrices.")
 
     def why_matrices(self):
-        rows = fit_rows(VGroup(
-            label(r"many estimators are sums of independent random matrices:", font_size=28, color=GREY_A),
-            label(r"the sample covariance: \ $\hat\Sigma - \Sigma = \tfrac1n \sum_i (x_i x_i^\top - \Sigma)$", font_size=26, color=MATC),
-            label(r"a random graph's adjacency matrix: \ $\sum_{i<j} A_{ij}(e_i e_j^\top + e_j e_i^\top)$", font_size=26, color=MATC),
-            label(r"random sampling of a matrix's entries, \ columns, \ or rows", font_size=26, color=MATC),
-            label(r"the question: \ how large is $\|\sum_i X_i\|_{op}$? \ \ a scalar Bernstein for matrices", font_size=26, color=BNDC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why sums of random matrices? Because many statistical objects are sums of independent "
             "random matrices. <bookmark mark='b'/> The sample covariance minus the truth is an average of the independent "
@@ -43,9 +37,18 @@ class MatrixBernstein(StatsScene):
             "a large matrix, as in matrix completion and randomized linear algebra, produces such sums too. <bookmark "
             "mark='e'/> In each case we want the operator norm of the sum: Bernstein's inequality, but for matrices."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(picture("matrix + matrix"),
+                        r"sums of independent random matrices", GREY_A),
+                B.Panel(MathTex(r"\hat\Sigma - \Sigma = \tfrac1n \sum_i (x_i x_i^\top - \Sigma)", font_size=72),
+                        r"the sample covariance", MATC),
+                B.Panel(picture("graph"),
+                        r"a random graph, \ edge by edge", MATC),
+                B.Panel(picture("sparse"),
+                        r"a matrix sampled in places", MATC),
+                B.Panel(MathTex(r"\big\|\textstyle\sum_i X_i\big\|_{op} = \ ?", font_size=72),
+                        r"how large is the sum? \ Bernstein, \ for matrices", BNDC),
+            ])
         self.clear_scene()
 
     def theorem(self):

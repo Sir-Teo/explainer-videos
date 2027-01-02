@@ -1,5 +1,11 @@
 {
  "strings": {
+  "your four numbers, \\ checked": "你的四个数字，已核对",
+  "1. \\ 72 pipelines, \\ 44 different maps": "1. 72条流程，44张不同的脑图",
+  "2. \\ pure noise, \\ read by a leaky decoder; \\ chance is half": "2. 纯噪声，由泄漏的解码器来读；随机水平是一半",
+  "3. \\ the average reported $|r|$ at $n = 25$, \\ and the truth": "3. $n = 25$ 时报告出来的平均 $|r|$，和真实值",
+  "4. \\ 783 people for 80\\% power": "4. 要有80\\%的功效，需要783人",
+  "a brain map is a measurement made by a pipeline": "脑图是由流程做出的测量",
   "1.\\ Kant's Wager": "1.\\ 康德的赌局",
   "Kant's Wager": "康德的赌局",
   "2.\\ The Experiment": "2.\\ 实验",

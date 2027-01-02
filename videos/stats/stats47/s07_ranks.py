@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Ranks(StatsScene):
@@ -114,12 +116,6 @@ class Ranks(StatsScene):
         self.clear_scene()
 
     def scores(self):
-        rows = fit_rows(VGroup(
-            label(r"general linear rank statistics: \ $\sum_i a(R_i) c_i$, \ with scores $a(i) = \varphi(i/(n+1))$", font_size=26),
-            label(r"locally most powerful for density $f$: \ $\varphi(u) = -f'(F^{-1}(u)) / f(F^{-1}(u))$", font_size=26, color=GOODC),
-            label(r"normal scores \ (van der Waerden): \ ARE $\ge1$ against $t$: \ regular continuous finite-variance location models \ (Chernoff \& Savage 1958)", font_size=26, color=S.ACCENT),
-            label(r"Hájek \& Šidák, \ \emph{Theory of Rank Tests} (1967): \ efficient tests from ranks alone", font_size=24, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Wilcoxon's is one of a family: sums of scores of the ranks. <bookmark mark='b'/> "
             "For a suitably differentiable location density with finite positive Fisher information there is an "
@@ -130,9 +126,16 @@ class Ranks(StatsScene):
             "location-model regularity conditions. <bookmark mark='d'/> Hájek and Zbyněk Šidák's Theory of Rank Tests"
             " of 1967 is the classic account."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"\textstyle\sum_i a(R_i)\, c_i", font_size=72),
+                        r"sums of scores of the ranks", WHITE),
+                B.Panel(MathTex(r"\varphi(u) = -\frac{f'(F^{-1}(u))}{f(F^{-1}(u))}", font_size=72),
+                        r"the best scores for a density $f$", GOODC),
+                B.Panel(picture("bell"),
+                        r"normal scores: \ efficiency at least 1 against $t$ \ (1958)", S.ACCENT),
+                B.Panel(picture("book"),
+                        r"H\'ajek and \v{S}id\'ak, \ 1967", GREY_A),
+            ])
         self.clear_scene()
 
     def hodges_lehmann(self):

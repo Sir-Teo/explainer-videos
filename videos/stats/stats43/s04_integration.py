@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats43.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Integration(StatsScene):
@@ -210,12 +212,6 @@ class Integration(StatsScene):
         self.clear_scene()
 
     def estimator(self):
-        rows = fit_rows(VGroup(
-            label(r"$\lambda>0$: extended estimate $\hat\theta=1/\bar X$, with $1/0=+\infty$", font_size=26),
-            label(r"$\bar X \to \lambda$ almost surely, \ so $\hat\theta \to 1/\lambda$: \ consistent", font_size=26, color=GOODC),
-            label(r"but $P(\bar X = 0) = e^{-n\lambda} > 0$, \ so $E\hat\theta = \infty$ \ for every $n$", font_size=26, color=BADC),
-            label(r"consistency is about probability; \ moment convergence needs UI; for MSE, UI of squared errors", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A statistician meets this every day. For a positive Poisson mean, define an "
             "extended-valued estimate as one over the sample mean, taking one over zero to be positive infinity. "
@@ -228,7 +224,14 @@ class Integration(StatsScene):
             " For mean squared error it is the squared errors that must be uniformly integrable; which is why careful"
             " asymptotics, from Part forty-seven on, speaks of limiting distributions rather than limiting moments."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"\hat\theta = 1 / \bar X", font_size=72),
+                        r"estimate one over a Poisson mean", WHITE),
+                B.Panel(picture("target"),
+                        r"the estimate converges: \ consistent", GOODC),
+                B.Panel(MathTex(r"P(\bar X = 0) = e^{-n\lambda} > 0 \ \Rightarrow \ E\hat\theta = \infty", font_size=72),
+                        r"but its mean is infinite, \ for every $n$", BADC),
+                B.Panel(picture("two_paths"),
+                        r"probabilities converge; \ moments need uniform integrability", S.ACCENT),
+            ])
         self.clear_scene()

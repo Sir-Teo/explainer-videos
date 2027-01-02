@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats43.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class CharacteristicFunctions(StatsScene):
@@ -174,12 +176,6 @@ class CharacteristicFunctions(StatsScene):
         self.clear_scene()
 
     def wold(self):
-        rows = fit_rows(VGroup(
-            label(r"Cram\'er--Wold (1936): \ $X_n \Rightarrow X$ in $\mathbb R^k$ \ $\iff$ \ $t^\top X_n \Rightarrow t^\top X$ \ for every $t$", font_size=26, color=LAWC),
-            label(r"proof: \ $\varphi_{X_n}(t) = E e^{i t^\top X_n} = \varphi_{t^\top X_n}(1)$", font_size=26, color=GREY_A),
-            label(r"so the multivariate CLT is the univariate one, \ in every direction", font_size=26, color=S.ACCENT),
-            label(r"used in every multi-parameter asymptotic of Parts 22--41", font_size=24, color=GOODC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> One more consequence, by Harald Cramér and Herman Wold in 1936: random vectors converge in "
             "law exactly when every linear combination of their coordinates does. <bookmark mark='b'/> The proof is a single "
@@ -188,7 +184,14 @@ class CharacteristicFunctions(StatsScene):
             "in every direction at once. <bookmark mark='d'/> Every asymptotic statement about several parameters in the "
             "master's, from Wald tests to the sandwich, rests on it."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("ellipse_cloud"),
+                        r"Cram\'er--Wold (1936): \ check every direction", LAWC),
+                B.Panel(MathTex(r"\varphi_{X_n}(t) = \varphi_{t^\top X_n}(1)", font_size=72),
+                        r"the proof is a single line", GREY_A),
+                B.Panel(picture("compass"),
+                        r"the multivariate CLT: \ one direction at a time", S.ACCENT),
+                B.Panel(picture("anchor"),
+                        r"Wald tests and sandwiches rest on it", GOODC),
+            ])
         self.clear_scene()

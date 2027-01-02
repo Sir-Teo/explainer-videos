@@ -6,6 +6,7 @@ from explainer import storyboard as B
 import numpy as np
 
 from videos.stats.stats34.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class Shift(StatsScene):
@@ -168,12 +169,6 @@ class Shift(StatsScene):
                    [("a", [0]), ("b", [1])])
 
     def unknown(self):
-        rows = fit_rows(VGroup(
-            label(r"$w$ unknown? \ estimate it: \ a classifier telling calibration from test inputs", font_size=26),
-            label(r"$\hat w(x) = \hat P(\text{test} \mid x) / \hat P(\text{calibration} \mid x)$, \ times a constant", font_size=26, color=CALC),
-            label(r"the guarantee then holds only approximately", font_size=26, color=GREY_A),
-            label(r"general drift: \ coverage $\ge 1 - \alpha - \sum_i \tilde w_i\, d_{TV}(Z, Z^{(i)})$ \ (Barber et al. 2023)", font_size=26, color=PREDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Usually the likelihood ratio is unknown. It can be estimated by training a classifier to "
             "tell calibration inputs from test inputs, <bookmark mark='b'/> since the odds it assigns to test are "
@@ -182,9 +177,16 @@ class Shift(StatsScene):
             "2023 that weighting recent cases more heavily loses coverage only in proportion to how far the data have "
             "drifted, measured in total variation. And when the drift never stops, there is another approach."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("two_crowds"),
+                        r"train a classifier: \ calibration input, \ or test input?", WHITE),
+                B.Panel(MathTex(r"\hat w(x) \ \propto \ \frac{\hat P(\text{test} \mid x)}{\hat P(\text{calibration} \mid x)}", font_size=72),
+                        r"its odds are the weights", CALC),
+                B.Panel(picture("shield_check"),
+                        r"the guarantee is as good as the classifier", GREY_A),
+                B.Panel(picture("river"),
+                        r"slow drift: \ weight recent cases more \ (2023)", PREDC),
+            ])
         self.clear_scene()
 
     def stream(self):

@@ -6,6 +6,7 @@ from explainer import storyboard as B
 import numpy as np
 
 from videos.stats.stats39.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class GPML(StatsScene):
@@ -156,12 +157,6 @@ class GPML(StatsScene):
 
     def result(self):
         d = load("bayesopt")
-        rows = fit_rows(VGroup(
-            label(rf"the true minimum: \ $x = {d['true_min']:.2f}$, \ $f = {d['f_min']:.2f}$", font_size=28, color=TRUEC),
-            label(rf"found: \ $x = {d['found']:.2f}$, \ within eight evaluations", font_size=28, color=BANDC),
-            label(r"a grid search at the same resolution: \ 401 evaluations", font_size=28, color=MISSC),
-            label(r"Snoek, \ Larochelle \& Adams (2012): \ tuning neural networks this way", font_size=28, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The true minimum is at " + say(d["true_min"], 2) + ". <bookmark mark='b'/> Bayesian "
             "optimization found " + say(d["found"], 2) + " within eight evaluations, counting the first three. <bookmark mark='c'/> This run makes eleven function"
@@ -171,10 +166,16 @@ class GPML(StatsScene):
             "2012 that this beats experts at tuning the hyperparameters of neural networks, where each evaluation is "
             "a full training run. Krige's mine valuation, choosing learning rates."
         ) as vo:
-            self.add(seeded_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(rf"x = {d['true_min']:.2f}", font_size=120),
+                        r"the true minimum", TRUEC),
+                B.Panel(MathTex(rf"x = {d['found']:.2f}", font_size=120),
+                        r"found within eight evaluations", BANDC),
+                B.Panel(picture("bar:11/401"),
+                        r"evaluations: \ this run, \ and the whole grid", MISSC),
+                B.Panel(picture("neural_net"),
+                        r"2012: \ tuning neural networks this way", TAUC),
+            ], tag=seeded_tag())
         self.clear_scene()
 
     def wider(self):

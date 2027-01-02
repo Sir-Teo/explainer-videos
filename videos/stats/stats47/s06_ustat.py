@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class UStatistics(StatsScene):
@@ -163,12 +165,6 @@ class UStatistics(StatsScene):
         self.clear_scene()
 
     def projection(self):
-        rows = fit_rows(VGroup(
-            label(r"Hájek's projection (1968): \ for any statistic $T$ of independent $X_i$,", font_size=26),
-            label(r"$\hat T = \sum_i E[T \mid X_i] - (n - 1) E T$ \ is its best approximation by a sum", font_size=26, color=GOODC),
-            label(r"if the projection obeys a CLT and $\mathrm{Var}\,\hat T/\mathrm{Var}\,T\to1$, \ standardized $T$ inherits it", font_size=26, color=S.ACCENT),
-            label(r"next: \ rank statistics, \ where no kernel is in sight", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Jaroslav Hájek generalized the idea in 1968. For any statistic of independent "
             "observations, <bookmark mark='b'/> the sum of its conditional expectations given each observation, "
@@ -178,9 +174,16 @@ class UStatistics(StatsScene):
             "standardized statistic inherits that normal limit. Variance capture alone is insufficient. <bookmark "
             "mark='d'/> Next, this is applied where no obvious kernel is in sight: statistics built from ranks."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"T(X_1, \dots, X_n)", font_size=72),
+                        r"any statistic of independent data", WHITE),
+                B.Panel(MathTex(r"\hat T = \textstyle\sum_i E[T \mid X_i] - (n - 1)\, E T", font_size=72),
+                        r"its best approximation by a sum \ (1968)", GOODC),
+                B.Panel(picture("bell"),
+                        r"lose almost no variance, \ and the sum's CLT carries over", S.ACCENT),
+                B.Panel(picture("trophy"),
+                        r"next: \ statistics built from ranks", GREY_A),
+            ])
         self.clear_scene()
 
 

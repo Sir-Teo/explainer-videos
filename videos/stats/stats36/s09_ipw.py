@@ -4,6 +4,7 @@ from explainer.industry import draw as D
 from explainer import storyboard as B
 
 from videos.stats.stats36.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class IPW(StatsScene):
@@ -31,12 +32,6 @@ class IPW(StatsScene):
         self.chapter(8, r"Weighting", r"Rebuild the population the coin would have made", lit=(1952, 1983), part=PART, said="Chapter eight. Inverse probability weighting.")
 
     def idea(self):
-        rows = fit_rows(VGroup(
-            label(r"a treated patient with $e(x) = 0.2$ is one of five similar patients, \ the others untreated", font_size=26),
-            label(r"let them stand for all five: \ weight $1/e(x) = 5$", font_size=26, color=Y1C),
-            label(r"an untreated patient with $e(x) = 0.2$: \ weight $1/(1 - e(x)) = 1.25$", font_size=26, color=Y0C),
-            label(r"the weighted arms each resemble the whole population: \ a pseudo-randomized trial", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Weighting uses the propensity score differently. A treated patient whose propensity is "
             "point two is, in effect, one of five similar patients, four of whom were not treated. <bookmark mark='b'/> Let "
@@ -46,9 +41,16 @@ class IPW(StatsScene):
             "trial built from observational data. It is Part 18's Horvitz–Thompson estimator, with treatment in place of "
             "being sampled."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("p5/1"),
+                        r"$e(x) = 0.2$: \ one treated, \ of five alike", WHITE),
+                B.Panel(picture("p1 = p5/5"),
+                        r"let that one stand for all five", Y1C),
+                B.Panel(MathTex(r"\frac{1}{1 - 0.2} = 1.25", font_size=72),
+                        r"an untreated one stands for 1.25", Y0C),
+                B.Panel(picture("scales"),
+                        r"each weighted arm resembles the whole population", TAUC),
+            ])
         self.clear_scene()
 
     def estimators(self):

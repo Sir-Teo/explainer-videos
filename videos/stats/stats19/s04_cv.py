@@ -5,6 +5,8 @@ import numpy as np
 from explainer.boards import board_section
 from explainer.stats.board import coverage_board, load_all
 from videos.stats.stats19.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class CrossValidation(StatsScene):
@@ -164,12 +166,6 @@ class CrossValidation(StatsScene):
         self.clear_scene()
 
     def loo(self):
-        rows = fit_rows(VGroup(
-            label(r"$K = n$: \ leave-one-out; \ nearly unbiased, \ variable, \ cheap for linear smoothers", font_size=24),
-            label(r"$K = 5$ or $10$: \ the usual choice", font_size=24, color=CVC),
-            label(r"folds must respect the structure: \ blocks of time (Part 17), \ whole clusters (Part 18)", font_size=24, color=RES),
-            label(r"every choice made with the data goes inside the loop: \ chapter ten", font_size=24, color=OBS),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> With one fold per observation, cross-validation is leave-one-out: often with small "
             "training-size bias, with variance that depends on the learner, and for linear smoothers computable from "
@@ -179,7 +175,14 @@ class CrossValidation(StatsScene):
             "the data, including which variables to use, has to be repeated inside each fold, or the estimate leaks. "
             "Chapter ten shows how badly."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"K = n", font_size=180),
+                        r"leave one out: \ little bias", WHITE),
+                B.Panel(MathTex(r"K = 5 \ \text{ or } \ 10", font_size=72),
+                        r"the usual compromise", CVC),
+                B.Panel(picture("calendar + city"),
+                        r"keep blocks of time, \ and whole clusters, \ together", RES),
+                B.Panel(picture("repeat"),
+                        r"repeat every choice inside each fold", OBS),
+            ])
         self.clear_scene()

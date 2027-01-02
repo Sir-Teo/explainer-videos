@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats47.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class MEstimators(StatsScene):
@@ -170,12 +172,6 @@ class MEstimators(StatsScene):
         self.clear_scene()
 
     def misspec(self):
-        rows = fit_rows(VGroup(
-            label(r"with identification and uniform convergence: \ a misspecified MLE can converge to a KL projection", font_size=26),
-            label(r"its variance is the sandwich $V^{-1} B V^{-\top}$, \ not $I^{-1}$ \ (Huber 1967; \ White 1982)", font_size=26, color=GOODC),
-            label(r"a calibrated information-matrix test can detect some failures of $V=-B$", font_size=26, color=S.ACCENT),
-            label(r"Part 23's robust standard errors \ are this theorem, \ applied", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The theory does not need the model to be right. Under suitable identification, "
             "uniform convergence, and a well-separated finite maximizer, a misspecified likelihood can converge to "
@@ -186,7 +182,14 @@ class MEstimators(StatsScene):
             "its own estimated null distribution. <bookmark mark='d'/> Part twenty-three's robust standard errors are"
             " this theorem, applied to least squares."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("bell_shift"),
+                        r"a wrong model can still converge: \ to the closest fit", WHITE),
+                B.Panel(MathTex(r"V^{-1} B\, V^{-\top}", font_size=72),
+                        r"its variance is the sandwich", GOODC),
+                B.Panel(MathTex(r"V \neq -B", font_size=72),
+                        r"a wrong model can break this equality", S.ACCENT),
+                B.Panel(picture("intervals"),
+                        r"Part 23's robust standard errors", GREY_A),
+            ])
         self.clear_scene()

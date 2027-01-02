@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats43.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Stein(StatsScene):
@@ -153,12 +155,6 @@ class Stein(StatsScene):
 
     def n30(self):
         d = load("rates")
-        rows = fit_rows(VGroup(
-            label(rf"the exponential at $n = 30$: \ Kolmogorov distance {d['k30']:.3f}, \ bound {d['be30']:.3f}", font_size=26, color=S.ACCENT),
-            label(r"so the CDF is within 2.4\% everywhere: \ ``$n \ge 30$'' looks safe", font_size=26, color=GREY_A),
-            label(r"but a $t$ interval needs the tails, \ and the leading CDF term cancels in a symmetric two-sided interval", font_size=26, color=BADC),
-            label(r"Part 47's Edgeworth correction: \ $P(T \le z) \approx \Phi(z) + \frac{\gamma}{6\sqrt n}(2z^2 + 1)\phi(z)$", font_size=26, color=GOODC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             f"<bookmark mark='a'/> What about the folklore of Part six, that thirty is enough? For the exponential at thirty, "
             f"the Kolmogorov distance is {say(d['k30'], 3)}, against a bound of {say(d['be30'], 3)}. <bookmark mark='b'/> The "
@@ -167,9 +163,16 @@ class Stein(StatsScene):
             f"and the t statistic's skewness enters at exactly the one-over-root-n rate. <bookmark mark='d'/> Part forty-seven's "
             f"Edgeworth expansion will give the correction term; the Board shows what happens without it."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(rf"{d['k30']:.3f} \ \le \ {d['be30']:.3f}", font_size=110),
+                        r"the exponential at $n = 30$: \ distance, \ and its bound", S.ACCENT),
+                B.Panel(picture("bell"),
+                        r"within 2.4\% everywhere: \ it looks safe", GREY_A),
+                B.Panel(picture("rejection"),
+                        r"but an interval lives in the tails", BADC),
+                B.Panel(MathTex(r"P(T \le z) \approx \Phi(z) + \frac{\gamma}{6\sqrt n}(2z^2 + 1)\phi(z)", font_size=72),
+                        r"Edgeworth's correction \ (Part 47)", GOODC),
+            ])
         self.clear_scene()
 
     def board(self):

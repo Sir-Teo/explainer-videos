@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats29.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class RKHS(StatsScene):
@@ -182,12 +184,6 @@ class RKHS(StatsScene):
         self.clear_scene()
 
     def bridge(self):
-        rows = fit_rows(VGroup(
-            label(r"penalized least squares in an RKHS \ $=$ \ a Gaussian-process posterior mean", font_size=24, color=KDEC),
-            label(r"the penalty \ $=$ \ the prior; \ \ $\lambda$ \ $=$ \ noise over signal", font_size=24),
-            label(r"kernel width and $\lambda$ \ $=$ \ hyperparameters: \ choose by CV or marginal likelihood", font_size=24, color=PATH),
-            label(r"general dense solve: \ $O(n^3)$; structure or approximations can reduce it", font_size=24, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The dictionary: penalized least squares in a reproducing kernel space is a "
             "Gaussian-process posterior mean. <bookmark mark='b'/> The penalty is the prior, and lambda the "
@@ -196,7 +192,14 @@ class RKHS(StatsScene):
             "solve costs order n cubed; specialized banded spline solvers and approximate kernel methods can cost "
             "less."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("spaghetti"),
+                        r"penalized least squares is a Gaussian process's mean", KDEC),
+                B.Panel(MathTex(r"\text{penalty} = \text{prior}", font_size=72),
+                        r"and $\lambda$ is noise over signal", WHITE),
+                B.Panel(picture("gauge_face"),
+                        r"kernel width and $\lambda$: \ hyperparameters to choose", PATH),
+                B.Panel(MathTex(r"O(n^3)", font_size=180),
+                        r"the price of a general solve", RES),
+            ])
         self.clear_scene()

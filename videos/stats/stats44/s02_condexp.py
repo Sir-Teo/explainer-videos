@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats44.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class ConditionalExpectation(StatsScene):
@@ -163,12 +165,6 @@ class ConditionalExpectation(StatsScene):
         self.clear_scene()
 
     def disintegration(self):
-        rows = fit_rows(VGroup(
-            label(r"regular conditional distributions: \ a kernel $\kappa(y, \cdot)$ with $P(X \in A \mid Y) = \kappa(Y, A)$ a.s.", font_size=26),
-            label(r"they exist when $X$ takes values in $\mathbb R^k$ \ (or any Polish space)", font_size=26, color=GREY_A),
-            label(r"disintegration: \ $P(X \in A, Y \in B) = \int_B \kappa(y, A) \, \mu_Y(dy)$", font_size=26, color=MARTC),
-            label(r"a posterior is one: \ Bayes's theorem for densities is a disintegration \ (Parts 15, 26)", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> For whole distributions, one wants a regular conditional distribution: a "
             "probability kernel that gives the conditional law of X for each value of Y at once. <bookmark mark='b'/>"
@@ -179,9 +175,16 @@ class ConditionalExpectation(StatsScene):
             "conditioning value under the law of Y. It may still be changed at a particular value of probability "
             "zero."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("pie"),
+                        r"a law of $X$ for each value of $Y$: \ a kernel $\kappa$", WHITE),
+                B.Panel(MathTex(r"X \in \mathbb R^k", font_size=180),
+                        r"it exists in Euclidean space", GREY_A),
+                B.Panel(MathTex(r"P(X \in A,\, Y \in B) = \int_B \kappa(y, A)\, \mu_Y(dy)", font_size=72),
+                        r"the joint law comes apart", MARTC),
+                B.Panel(picture("bell_shift"),
+                        r"every posterior is one", S.ACCENT),
+            ])
         self.clear_scene()
 
     def variance(self):

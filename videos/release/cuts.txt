@@ -12,3 +12,50 @@ cs30 | How to Agree on a Secret While Everyone Listens | A SECRET / IN PUBLIC | 
 psych24 | Four Cards, One Rule: Which Do You Turn? | E K 4 7 / WHICH? | Hook Content
 stats18 | How a Huge Poll Can Be Worth Six People | WORTH / SIX | Hook WhatWentWrong Meng
 econ68 | What New York's Toll Changed, and What It Didn't | $9 / LATER | Hook Design Estimates
+# The rest of Computer Science, where the opening sets up the question a single chapter answers (fourteen films open on
+# another story, and have no cut).  None goes up before its film does (PLAN.md).
+cs1 | How to Prove a Program Can't Be Written | NO SUCH / PROGRAM | Hook Diagonal Halting
+cs2 | The Sliding Puzzle That Can't Be Solved, and the Proof | SWAP / 14 AND 15 | Hook Invariants
+cs3 | The Student Who Turned Logic Into Wiring | LOGIC / = WIRES | Hook Boole Relays
+cs4 | Why 0.1 + 0.2 Is Not 0.3 | 0.1 + 0.2 / ≠ 0.3 | Hook Floats
+cs5 | How Two Gates Hold On to a Bit | TWO GATES / ONE BIT | Hook Feedback FlipFlop
+cs7 | How a Processor Guesses What Happens Next | LEFT OR / RIGHT? | Hook Laundry Control Predict
+cs9 | Same Math, Two Loops Swapped: Why One Is Slower | SAME MATH / SLOWER | Hook Locality Programming
+cs10 | The Formula That Stopped Faster Chips | TOO HOT / TO RUN | Hook Power
+cs12 | The Little Pattern That Takes Forever to Match | STILL / MATCHING | Hook Backtrack
+cs13 | How a Compiler Improves Code You Already Wrote | SAME CODE / LESS WORK | Hook IR Optimize
+cs15 | How a Program Finds the Memory It Forgot | WHO / FORGOT / THIS? | Hook Counting Tracing
+cs16 | Why No Comparison Sort Will Ever Be Faster | THE FLOOR / OF SORTING | Hook Merge Lower
+cs17 | Why Hash Tables Collide, and Why It's Fine | COLLISION | Hook Dictionary Chaining
+cs19 | How to Multiply With Three Products, Not Four | 3 / NOT 4 | Hook Karatsuba Strassen
+cs21 | How Search Skips Most of What It Searches | SKIP / AHEAD | Hook Naive BoyerMoore
+cs24 | Same Search, Different Layout: Why It Gets Faster | MOVE THE / DATA | Hook Layouts Simd
+cs25 | Can These Tiles Cover the Plane? Nobody Can Always Tell | COVER / THE PLANE? | Hook Pcp Tiles
+cs26 | One Puzzle That Contains Thousands of Others | SOLVE ONE / SOLVE ALL | Hook Np Reductions CookLevin
+cs27 | How to Prove You Know a Secret Without Telling It | I KNOW / I WON'T / SAY | Hook Interactive ZeroKnowledge
+cs28 | How Seven Bits Repair Their Own Mistake | ONE BIT / IS WRONG | Hook Distance Hamming
+cs31 | How One CPU Keeps Changing Its Mind | STOP. SAVE. / SWITCH. | Hook Process Switch
+cs32 | What Happens When Memory Isn't There? | NOT / THERE | Hook Problem Paging Faults
+cs34 | How a Disk Survives a Crash Halfway Through a Save | HALF / SAVED | Hook Crash Journal
+cs35 | Why an Index Makes a Query Fast | ONE ROW / OF MILLIONS | Hook Iterators Indexes
+cs36 | How a Router Picks the Next Hop From a Million Routes | A MILLION / ROUTES | Hook Packets Forwarding
+cs37 | 1986: When a Network Slowed a Thousandfold | 1,000× / SLOWER | Hook Collapse
+cs38 | How Five Computers Elect a Leader | VOTE / AGAIN | Hook Raft
+cs39 | Why One Slow Server Slows Everyone | 1 IN 100 / HITS 63% | Hook Tail
+cs41 | What Git Really Stores When You Commit | INSIDE / .git | Hook Objects
+cs42 | What a Browser Does With Broken HTML | YOU FORGOT / A TAG | Hook Parsing
+cs43 | Charged Twice: Why Sending It Again Is Dangerous | SENT / TWICE | Hook Delivery
+cs44 | Why You Shouldn't Peek at Your Experiment | STOP / PEEKING | Hook Peeking
+cs45 | Where Does Code Run When There's No Server? | NO / SERVER? | Hook Serverless
+cs47 | How a Bored Surfer Ranks the Web | CLICK / CLICK / BORED | Hook Links
+cs50 | How "Try Again" Takes a Site Down | 1 TAP / 64 TRIES | Hook Retries
+cs51 | How to Draw a Scene by Following Light Backwards | LIGHT / BACKWARDS | Hook Rays
+cs52 | When a Tiny Change Ruins the Answer | TINY / CHANGE | Hook Conditioning
+cs53 | What Is a Qubit, Really? | NOT / 0 AND 1 | Hook Qubit
+cs54 | How to Prove Binary Search Is Right | PROVE / THE LOOP | Hook Bsearch
+cs55 | How a Compiler Can Hide Its Own Backdoor | THE SOURCE / IS CLEAN | Hook Trojan
+cs56 | How One Vibration Cuts a Network in Two | WHERE TO / CUT? | Hook Fiedler
+cs58 | When Are Two Programs Really the Same? | x + x / = 2x? | Hook Equivalence
+cs59 | How Many Rounds Does It Take to Agree? | f + 1 / ROUNDS | Hook Sync
+cs60 | How a Chip Multiplies Like a Beating Heart | LIKE A / HEARTBEAT | Hook Systolic
+cs61 | Can a Variable Nobody Reads Change a Program's Speed? | NOBODY / READS IT | Hook Bias

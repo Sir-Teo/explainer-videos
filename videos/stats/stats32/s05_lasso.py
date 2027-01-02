@@ -5,6 +5,7 @@ from explainer import storyboard as B
 import numpy as np
 
 from videos.stats.stats32.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class Lasso(StatsScene):
@@ -30,12 +31,6 @@ class Lasso(StatsScene):
         self.chapter(4, r"The lasso", r"Shrinkage and selection in one convex problem", lit=(1996,), part=PART, said="Chapter four. The lasso.")
 
     def history(self):
-        rows = fit_rows(VGroup(
-            label(r"Breiman's nonnegative garrote (1995): \ shrink least squares by factors $c_j \ge 0$, \ $\sum c_j \le t$", font_size=24),
-            label(r"Tibshirani (1996): \ bound $\sum_j |\beta_j|$ directly", font_size=24, color=LASSO),
-            label(r"`least absolute shrinkage and selection operator'", font_size=24, color=GREY_A),
-            label(r"slow to catch on: \ no fast algorithm until 2002--2007", font_size=24, color=RES),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Leo Breiman's nonnegative garrote of 1995 shrank each least-squares coefficient by a "
             "nonnegative factor, with the factors constrained to a budget. <bookmark mark='b'/> Robert Tibshirani, then at "
@@ -44,9 +39,16 @@ class Lasso(StatsScene):
             "<bookmark mark='d'/> It caught on slowly, because it needed quadratic programming for every value of the "
             "budget. Only when fast path algorithms arrived, between 2002 and 2007, did it become the workhorse it is now."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("shrink"),
+                        r"1995: \ Breiman's garrote, \ factors on a budget", WHITE),
+                B.Panel(MathTex(r"\textstyle\sum_j |\beta_j| \le t", font_size=72),
+                        r"1996: \ Tibshirani puts the budget on the coefficients", LASSO),
+                B.Panel(label(r"\textsc{lasso}", font_size=130),
+                        r"least absolute shrinkage and selection operator", GREY_A),
+                B.Panel(picture("hourglass > bolt"),
+                        r"slow to catch on, \ until fast algorithms, \ 2002--2007", RES),
+            ])
         self.clear_scene()
 
     def kkt(self):

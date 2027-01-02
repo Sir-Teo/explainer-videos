@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats44.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Concentration(StatsScene):
@@ -111,12 +113,6 @@ class Concentration(StatsScene):
         self.clear_scene()
 
     def freedman(self):
-        rows = fit_rows(VGroup(
-            label(r"Freedman (1975): \ steps $\le c$, \ predictable variation $\langle M \rangle_n \le v$", font_size=26),
-            label(r"$P(M_n - M_0 \ge t, \ \langle M \rangle_n \le v) \le \exp\!\Big(-\dfrac{t^2}{2(v + ct/3)}\Big)$", font_size=28, color=MARTC),
-            label(r"Bernstein for martingales: \ the variance, \ not the range, \ sets the scale", font_size=26, color=S.ACCENT),
-            label(r"the workhorse of bandit and sequential-testing proofs \ (Part 58)", font_size=24, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> David Freedman's inequality of 1975 uses the variance. If the steps are bounded by "
             "c and the predictable variation is at most v, <bookmark mark='b'/> the tail is bounded by the "
@@ -125,9 +121,16 @@ class Concentration(StatsScene):
             "rather than the range sets the scale. <bookmark mark='d'/> It is the workhorse of the proofs for bandits"
             " and sequential tests in Part fifty-eight."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("random_walk"),
+                        r"steps $\le c$, \ predictable variation $\le v$", WHITE),
+                B.Panel(MathTex(r"\exp\!\Big(-\frac{t^2}{2(v + ct/3)}\Big)", font_size=72),
+                        r"Freedman's bound on the tail \ (1975)", MARTC),
+                B.Panel(picture("ruler"),
+                        r"the variance, \ not the range, \ sets the scale", S.ACCENT),
+                B.Panel(picture("slots"),
+                        r"at work in bandits and sequential tests", GREY_A),
+            ])
         self.clear_scene()
 
     def idea(self):

@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats44.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Convergence(StatsScene):
@@ -100,12 +102,6 @@ class Convergence(StatsScene):
         self.clear_scene()
 
     def two_cases(self):
-        rows = fit_rows(VGroup(
-            label(r"P\'olya's urn: \ bounded, \ so UI: \ the limit's mean is the start's, \ $\tfrac12$", font_size=26, color=GOODC),
-            label(r"the likelihood ratio under $H_0$: \ $\ge 0$, \ so it converges, \ to 0", font_size=26, color=BADC),
-            label(r"$E L_n = 1$ for every $n$, \ but $E L_\infty = 0$: \ not UI", font_size=26, color=BADC),
-            label(r"the mass escapes on rare paths: \ the escaping bump of Part 43, \ as a martingale", font_size=24, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Two martingales from chapter two show the difference. Pólya's urn is bounded, hence "
             "uniformly integrable: its random limit has mean one half, the starting share. <bookmark mark='b'/> The likelihood "
@@ -114,9 +110,16 @@ class Convergence(StatsScene):
             "mass escapes along ever rarer paths of ever larger wealth, Part forty-three's escaping bump in the form of a "
             "martingale."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("urn_balls"),
+                        r"P\'olya's urn: \ bounded, \ so its mean is kept", GOODC),
+                B.Panel(picture("decay"),
+                        r"a likelihood ratio goes to zero", BADC),
+                B.Panel(MathTex(r"E L_n = 1, \qquad E L_\infty = 0", font_size=72),
+                        r"its mean does not follow", BADC),
+                B.Panel(picture("spike"),
+                        r"the mass escapes on rare paths", GREY_A),
+            ])
         self.clear_scene()
 
     def levy(self):

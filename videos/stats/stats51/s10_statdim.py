@@ -6,6 +6,7 @@ from explainer import storyboard as B
 import numpy as np
 
 from videos.stats.stats51.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class StatisticalDimension(StatsScene):
@@ -152,17 +153,19 @@ class StatisticalDimension(StatsScene):
         self.clear_scene()
 
     def beyond(self):
-        rows = fit_rows(VGroup(
-            label(r"the same recipe, \ any convex regularizer:", font_size=28, color=GREY_A),
-            label(r"low-rank matrices by the nuclear norm: \ $\delta \le 3r(p_1 + p_2 - r)$ for rank $r$", font_size=26, color=MATC),
-            label(r"sign vectors by the $\ell_\infty$ norm: \ $\delta = p/2$", font_size=26, color=MATC),
-            label(r"demixing two signals: \ randomly oriented cones: \ transition near $\delta_1+\delta_2=p$", font_size=26, color=MATC),
-            label(r"the price of a regularizer \ = \ the statistical dimension of its descent cone", font_size=26, color=SPHC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The recipe works for any convex regularizer. <bookmark mark='b'/> For a low-rank matrix recovered by minimizing the nuclear norm, the statistical dimension is at most three r times the sum of the dimensions minus r, a small multiple of the number of free parameters in a rank-r matrix. <bookmark mark='c'/> For a vector of signs recovered by the l-infinity norm, it is exactly half the dimension. <bookmark mark='d'/> For separating two superposed signals, each with its own regularizer, randomly oriented demixing succeeds with high probability when the sum of the statistical dimensions is below the ambient dimension by a sufficient finite-dimensional margin. <bookmark mark='e'/> The number of measurements a convex method needs is the statistical dimension of its descent cone, a single geometric number that can be computed before any data are collected."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(picture("polytope"),
+                        r"one recipe for every convex regularizer", GREY_A),
+                B.Panel(picture("matrix"),
+                        r"low rank $r$: \ $\delta \le 3r(p_1 + p_2 - r)$", MATC),
+                B.Panel(MathTex(r"(+1, -1, -1, +1, \dots)", font_size=72),
+                        r"a vector of signs: \ $\delta = p/2$", MATC),
+                B.Panel(picture("waves_match"),
+                        r"two mixed signals: \ near $\delta_1 + \delta_2 = p$", MATC),
+                B.Panel(picture("ruler"),
+                        r"measurements needed: \ the cone's statistical dimension", SPHC),
+            ])
         self.clear_scene()

@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats26.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Hierarchy(StatsScene):
@@ -202,12 +204,6 @@ class Hierarchy(StatsScene):
         self.clear_scene()
 
     def vs_eb(self):
-        rows = fit_rows(VGroup(
-            label(r"empirical Bayes: \ plug in $\hat\tau$; \ here $\hat\tau = 0$, \ so complete pooling", font_size=24, color=POOLED),
-            label(r"full Bayes: \ average over $p(\tau \mid y)$, \ which leaves room for $\tau = 15$", font_size=24, color=SHRUNK),
-            label(r"the difference matters when the groups are few", font_size=24, color=RES),
-            label(r"many informative groups can make the approaches agree closely", font_size=24, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Compare Part 25. Empirical Bayes plugs in an estimate of tau; here the estimate is "
             "zero, so every school would be told seven point seven, with intervals that omit uncertainty about the "
@@ -217,9 +213,16 @@ class Hierarchy(StatsScene):
             "suitable model, tau can be tightly estimated and the approaches can agree closely. Group count alone is "
             "not a guarantee."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"\hat\tau = 0", font_size=180),
+                        r"plug in one guess: \ every school is told the same", POOLED),
+                B.Panel(picture("hist"),
+                        r"average over $\tau$: \ room for $\tau = 15$", SHRUNK),
+                B.Panel(picture("schoolhouse*8"),
+                        r"with eight groups, \ a large difference", RES),
+                B.Panel(picture("map_dots"),
+                        r"with many informative groups, \ they can agree", GREY_A),
+            ])
         self.clear_scene()
 
     def draws(self):

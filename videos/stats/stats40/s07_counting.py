@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats40.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Counting(StatsScene):
@@ -158,12 +160,6 @@ class Counting(StatsScene):
         self.clear_scene()
 
     def payoff(self):
-        rows = fit_rows(VGroup(
-            label(r"Nelson--Aalen: $\hat H-\int 1\{Y>0\}h\,dt=\int 1\{Y>0\}\,dM/Y$", font_size=26, color=HAZC),
-            label(r"Kaplan--Meier: \ $\hat S / S - 1 = -\int (\hat S_- / S)\, dM / Y$: \ Greenwood's formula falls out", font_size=26, color=SURVC),
-            label(r"log-rank: \ a weighted integral of $dM$ \ (chapter 7)", font_size=26, color=TAUC),
-            label(r"Cox's score: \ a sum of martingale increments \ (chapter 8; \ Andersen \& Gill 1982)", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Why bother? Because every estimator in this part is an integral against M. The "
             "Nelson-Aalen error is the martingale integral of dM over Y, for the cumulative hazard stopped when the "
@@ -174,7 +170,14 @@ class Counting(StatsScene):
             "score. Per Kragh Andersen and Richard Gill used this in 1982 to give Cox's model its large-sample "
             "theory, including covariates that change over time."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"\hat H - \int 1\{Y > 0\}\, h\, dt = \int 1\{Y > 0\}\, \frac{dM}{Y}", font_size=72),
+                        r"Nelson--Aalen's error", HAZC),
+                B.Panel(picture("km_steps"),
+                        r"Kaplan--Meier's error, \ and Greenwood's formula", SURVC),
+                B.Panel(picture("two_trends"),
+                        r"the log-rank test: \ a weighted integral of $dM$", TAUC),
+                B.Panel(picture("clock"),
+                        r"Cox's score: \ the same \ (Andersen and Gill, 1982)", GREY_A),
+            ])
         self.clear_scene()

@@ -3,6 +3,7 @@ from __future__ import annotations
 from explainer import storyboard as B
 
 from videos.stats.stats57.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class Methods(StatsScene):
@@ -187,18 +188,21 @@ class Methods(StatsScene):
         self.clear_scene()
 
     def cvplus(self):
-        rows = fit_rows(VGroup(
-            label(r"Conformal methods: guarantees and computation", font_size=36, color=WHITE),
-            label(r"split: \ one fit; \ $\ge 1 - \alpha$; \ wastes the calibration half", font_size=26, color=CALC),
-            label(r"CV$+$: \ $K$ fits; \ $\ge 1 - 2\alpha$, \ less a small term in $K$ and $n$", font_size=26, color=CALC),
-            label(r"jackknife$+$: \ $n$ fits; \ $\ge 1 - 2\alpha$", font_size=26, color=COVC),
-            label(r"full: \ a fit per candidate; \ $\ge 1 - \alpha$; \ no universal length ordering", font_size=26, color=COVC),
-            label(r"the trade is computation against data, \ never validity", font_size=26, color=TESTPT),
-        ), 12.4, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The menu, then. <bookmark mark='b'/> Split conformal: one fit, coverage at least one minus alpha, but half the data wasted. <bookmark mark='c'/> Cross-validation plus: K fits, and a guarantee slightly below one minus two alpha. <bookmark mark='d'/> Jackknife plus: n fits, at least one minus two alpha. <bookmark mark='e'/> Full conformal: a fit for every candidate, at least one minus alpha, with no universal ordering of interval length. <bookmark mark='f'/> The trade is always computation against data; validity is never the price."
         ) as vo:
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(picture("clipboard"),
+                        r"the menu", WHITE),
+                B.Panel(picture("snip"),
+                        r"split: \ one fit, \ $\ge 1 - \alpha$, \ half the data", CALC),
+                B.Panel(picture("pie"),
+                        r"CV$+$: \ $K$ fits, \ a little under $1 - 2\alpha$", CALC),
+                B.Panel(picture("repeat"),
+                        r"jackknife$+$: \ $n$ fits, \ $\ge 1 - 2\alpha$", COVC),
+                B.Panel(picture("hourglass"),
+                        r"full: \ a fit per candidate, \ $\ge 1 - \alpha$", COVC),
+                B.Panel(picture("scales"),
+                        r"computation against data, \ never validity", TESTPT),
+            ])
         self.clear_scene()

@@ -3,6 +3,7 @@ from __future__ import annotations
 from explainer import storyboard as B
 
 from videos.stats.stats36.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class DML(StatsScene):
@@ -159,12 +160,6 @@ class DML(StatsScene):
                    [("a", [0, 1]), ("b", [2])])
 
     def plr(self):
-        rows = fit_rows(VGroup(
-            label(r"for a constant effect: \ the partially linear model $Y = \theta T + g(X) + \varepsilon$", font_size=26),
-            label(r"Robinson (1988): \ regress $Y - \hat E[Y \mid X]$ on $T - \hat E[T \mid X]$", font_size=26, color=BANDC),
-            label(r"Frisch--Waugh--Lovell with machine learning: \ residuals on residuals", font_size=26, color=GREY_A),
-            label(r"next: \ effects that differ from person to person", font_size=26, color=TAUC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> When the effect is assumed constant, the same ideas give the partially linear model. "
             "<bookmark mark='b'/> Peter Robinson showed in 1988 that one can regress the outcome's residual from its "
@@ -172,7 +167,14 @@ class DML(StatsScene):
             "Frisch–Waugh–Lovell theorem with machine-learned residuals, cross-fitted. <bookmark mark='d'/> Next, effects "
             "that are allowed to differ from one person to the next."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"Y = \theta T + g(X) + \varepsilon", font_size=72),
+                        r"one constant effect", WHITE),
+                B.Panel(MathTex(r"Y - \hat E[Y \mid X] \ \text{ on } \ T - \hat E[T \mid X]", font_size=72),
+                        r"Robinson (1988): \ residuals on residuals", BANDC),
+                B.Panel(picture("robot_head"),
+                        r"Frisch--Waugh--Lovell, \ with learned predictions", GREY_A),
+                B.Panel(picture("p1 /= p1"),
+                        r"next: \ effects that differ between people", TAUC),
+            ])
         self.clear_scene()

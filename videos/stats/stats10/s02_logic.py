@@ -9,6 +9,7 @@ import numpy as np
 from scipy import stats
 
 from videos.stats.stats10.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class Logic(StatsScene):
@@ -33,19 +34,6 @@ class Logic(StatsScene):
         self.chapter(1, r"Fisher's logic", r"A null, \ a statistic, \ a tail probability", lit=(1710,), part=PART, said="Chapter one. Fisher's logic.")
 
     def ingredients(self):
-        items = [
-            (r"1.\ \ a \emph{null hypothesis} $H_0$: \ a specified statistical claim and its sampling assumptions", NULLC),
-            (r"2.\ \ a \emph{test statistic} $T(X)$: \ a number that is large when the data disagree with $H_0$", WHITE),
-            (r"3.\ \ the \emph{$p$-value}: \ $p = P_{H_0}\big(T(X) \ge T(x_{\mathrm{obs}})\big)$", OBS),
-        ]
-        rows = fit_rows(VGroup(*[label(t, font_size=28, color=c) for t, c in items]), 12.6, 0.55, [0, 0.8, 0])
-        ex = fit_rows(VGroup(
-            label(r"Arbuthnot: \ $H_0$: \ each year is a fair coin; \ $T$ = years with more boys; \ $p = P(T \ge 82) = 2^{-82}$",
-                  font_size=24, color=GREY_A),
-            label(r"the tea: \ $H_0$: \ she is guessing; \ $T$ = milk-first cups found; \ $p = P(T \ge 4) = 1/70$", font_size=24,
-                  color=GREY_A),
-        ), 12.6, 0.3, [0, -2.0, 0])
-        intro = label('A specified null, a statistic, and its null tail probability', font_size=36)
         with self.voiceover(
             "Arbuthnot's argument, and the tea, share a structure that Fisher made into a method. "
             "<bookmark mark='a'/> First, a null hypothesis: a specified claim and sampling model, here how the data would arise if nothing "
@@ -58,16 +46,20 @@ class Logic(StatsScene):
             "p-value is one in seventy. Notice what's absent: there's no alternative hypothesis anywhere. Fisher's test "
             "only asks how surprising the data are, if the null is true."
         ) as vo:
-            self.play(FadeIn(intro))
-            for k, m_ in enumerate("abc"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
-            vo.wait_until("d")
-            self.play(FadeIn(ex[0]))
-            vo.wait_until("e")
-            self.play(FadeIn(ex[1]))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(picture("calendar + teacup"),
+                        r"two arguments, \ one structure", WHITE),
+                B.Panel(picture("coin"),
+                        r"a null hypothesis $H_0$: \ nothing interesting is going on", NULLC),
+                B.Panel(picture("gauge_face"),
+                        r"a test statistic $T$: \ large when the data disagree", WHITE),
+                B.Panel(picture("rejection"),
+                        r"the $p$-value: \ the chance of a $T$ at least this large", OBS),
+                B.Panel(MathTex(r"P(T \ge 82) = 2^{-82}", font_size=72),
+                        r"Arbuthnot: \ 82 years with more boys", GREY_A),
+                B.Panel(B.row(picture("teacup"), MathTex(r"P(T \ge 4) = \tfrac{1}{70}", font_size=72), buff=0.7),
+                        r"the tea: \ all four milk-first cups found", GREY_A),
+            ])
         self.clear_scene()
 
     def sign_test(self):

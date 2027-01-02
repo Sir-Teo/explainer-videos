@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from videos.stats.stats32.common import *  # noqa: F403
+from explainer import storyboard as B
 
 
 class Upgrade(StatsScene):
@@ -102,12 +103,6 @@ class Upgrade(StatsScene):
         self.clear_scene()
 
     def plan(self):
-        rows = fit_rows(VGroup(
-            label(r"penalize: \ $\min_\beta \ \tfrac1{2n}\|y - X\beta\|^2 + \lambda\, \mathrm{pen}(\beta)$", font_size=26),
-            label(r"$\mathrm{pen} = \|\beta\|_2^2$: \ ridge, \ generically dense, without a selection threshold", font_size=26, color=RIDGE),
-            label(r"$\mathrm{pen} = \|\beta\|_0$: \ best subset, \ sparse but intractable", font_size=26, color=RES),
-            label(r"$\mathrm{pen} = \|\beta\|_1$: \ the lasso, \ sparse and convex", font_size=26, color=LASSO),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Every method in this part adds a penalty to the least-squares loss. <bookmark "
             "mark='b'/> Penalize the squared length of beta and you get ridge regression: stable and generically "
@@ -116,7 +111,14 @@ class Upgrade(StatsScene):
             "computationally intractable. <bookmark mark='d'/> Penalize the sum of absolute values and you get the "
             "lasso: sparse, and convex. The next three chapters take them in turn."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"\min_\beta \ \tfrac1{2n}\|y - X\beta\|^2 + \lambda\, \mathrm{pen}(\beta)", font_size=72),
+                        r"a fit, \ plus a penalty", WHITE),
+                B.Panel(VGroup(Line(LEFT * 2, RIGHT * 2, color=GREY_B), Line(DOWN * 1.6, UP * 1.6, color=GREY_B), Circle(radius=1.2, color=RIDGE, stroke_width=8)),
+                        r"ridge, \ $\|\beta\|_2^2$: \ stable, \ and dense", RIDGE),
+                B.Panel(VGroup(Line(LEFT * 2, RIGHT * 2, color=GREY_B), Line(DOWN * 1.6, UP * 1.6, color=GREY_B), Line(LEFT * 1.6, RIGHT * 1.6, color=RES, stroke_width=12), Line(DOWN * 1.3, UP * 1.3, color=RES, stroke_width=12)),
+                        r"best subset, \ $\|\beta\|_0$: \ sparse, \ but intractable", RES),
+                B.Panel(VGroup(Line(LEFT * 2, RIGHT * 2, color=GREY_B), Line(DOWN * 1.6, UP * 1.6, color=GREY_B), Square(1.75, color=LASSO, stroke_width=8).rotate(PI / 4)),
+                        r"the lasso, \ $\|\beta\|_1$: \ sparse, \ and convex", LASSO),
+            ])
         self.clear_scene()

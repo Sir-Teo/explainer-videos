@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats45.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Information(StatsScene):
@@ -202,12 +204,6 @@ class Information(StatsScene):
         self.clear_scene()
 
     def hodges(self):
-        rows = fit_rows(VGroup(
-            label(r"the bounds are for unbiased estimators, \ at each $\theta$ separately", font_size=26),
-            label(r"Hodges (1951): \ $\hat\theta = \bar x$ unless $|\bar x| < n^{-1/4}$, \ then 0", font_size=26, color=INADC),
-            label(r"beats $1/n$ at $\theta = 0$ \ (superefficiency), \ pays nearby", font_size=26, color=INADC),
-            label(r"the right asymptotic statement is local and minimax: \ H\'ajek and Le Cam, \ Part 47", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> A caution. These bounds are for unbiased estimators, one parameter value at a time. "
             "<bookmark mark='b'/> Joseph Hodges's estimator of 1951 uses the sample mean unless it is very close to zero, "
@@ -216,7 +212,14 @@ class Information(StatsScene):
             "mark='d'/> The correct asymptotic version of the bound is local and minimax: Jaroslav Hájek's and Lucien Le "
             "Cam's theory, in Part forty-seven."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("barrier"),
+                        r"bounds for unbiased rules, \ one $\theta$ at a time", WHITE),
+                B.Panel(MathTex(r"\hat\theta = \begin{cases} \bar x & |\bar x| \ge n^{-1/4} \\ 0 & \text{otherwise} \end{cases}", font_size=72),
+                        r"Hodges (1951): \ close to zero, \ say zero", INADC),
+                B.Panel(picture("bump_dent"),
+                        r"beats the bound at 0, \ and pays nearby", INADC),
+                B.Panel(picture("magnifier"),
+                        r"the right bound is local and minimax \ (Part 47)", S.ACCENT),
+            ])
         self.clear_scene()

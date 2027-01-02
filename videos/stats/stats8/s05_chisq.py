@@ -6,6 +6,7 @@ from explainer import storyboard as B
 import numpy as np
 
 from videos.stats.stats8.common import *  # noqa: F403
+from explainer.boards import picture
 
 CHI_COLS = {"1": S.RESID, "2": S.POST, "3": S.ACCENT, "5": S.LIK, "9": S.EST, "15": S.PRIOR}
 
@@ -156,18 +157,7 @@ class ChiSq(StatsScene):
         d = load("extras2")
         cov, kurt = d["varcover"], d["kurt"]
         wh = d["wh"]
-        rows = fit_rows(VGroup(
-            label(r"the $\chi^2$ interval for $\sigma^2$, \ $n = 10$, \ nominal 95\%:", font_size=26),
-            MathTex(rf"\text{{normal men }}(\kappa = {kurt['normal men']:.2f}):\ {100 * cov['normal men']:.1f}\%", font_size=28, color=S.KEPT),
-            MathTex(rf"\text{{all adults }}(\kappa = {kurt['all adults']:.2f}):\ {100 * cov['all adults']:.1f}\%", font_size=28, color=S.CONS),
-            MathTex(rf"\text{{log incomes }}(\kappa = {kurt['log incomes']:.2f}):\ {100 * cov['log incomes']:.1f}\%", font_size=28,
-                    color=S.BROKEN),
-            label(r"normal theory: exact for IID normal data; \ kurtosis is one key sensitivity", font_size=24, color=S.ACCENT),
-            MathTex(rf"\text{{a shortcut: }} \chi^2_{{9,\,0.975}} = {wh['9']['exact']:.2f};\ \ \text{{Wilson--Hilferty}}\ {wh['9']['wh']:.2f};"
-                    rf"\ \ \text{{normal}}\ {wh['9']['normal']:.2f}", font_size=24, color=GREY_A),
-        ), 12.6, 0.32, [0, 0.2, 0])
         tag = simulated_tag(r"simulated: 20,000 samples each")
-        intro = label('Checking normal-theory variance intervals', font_size=36)
         with self.voiceover(
             "How far can that interval be trusted? <bookmark mark='a'/> Try it on three populations from the World, "
             "with samples of ten. <bookmark mark='b'/> For men's heights, which are normal, it covers ninety-five point "
@@ -178,13 +168,22 @@ class ChiSq(StatsScene):
             "when tables of chi-squared weren't to hand, the cube root of chi-squared over k is nearly normal, a trick "
             "of Edwin Wilson and Margaret Hilferty from 1931, accurate to two decimals even with nine degrees of freedom."
         ) as vo:
-            self.play(FadeIn(intro))
-            self.play(FadeIn(tag))
-            for k, m_ in enumerate("abcdef"):
-                vo.wait_until(m_)
-                if k == 0:
-                    self.play(FadeOut(intro), run_time=0.25)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcdef", [
+                B.Panel(picture("intervals"),
+                        r"how far can that interval be trusted?", WHITE),
+                B.Panel(picture("hist"),
+                        r"three populations, \ samples of ten, \ nominal 95\%", WHITE),
+                B.Panel(picture("bell"),
+                        rf"men's heights, \ normal: \ {100 * cov['normal men']:.1f}\%", S.KEPT),
+                B.Panel(picture("two_humps"),
+                        rf"all adults: \ {100 * cov['all adults']:.1f}\%, \ cautious", S.CONS),
+                B.Panel(picture("spike"),
+                        rf"log incomes: \ {100 * cov['log incomes']:.1f}\%, \ broken", S.BROKEN),
+                B.Panel(MathTex(r"\kappa = \frac{E(X - \mu)^4}{\sigma^4} - 3", font_size=72),
+                        r"kurtosis is a key sensitivity", S.ACCENT),
+                B.Panel(MathTex(rf"{wh['9']['exact']:.2f} \ \approx \ {wh['9']['wh']:.2f}", font_size=110),
+                        r"$\chi^2_{9,\,0.975}$: \ exact, \ and by Wilson and Hilferty's cube root", GREY_A),
+            ], tag=tag)
         self.clear_scene()
 
     def history(self):

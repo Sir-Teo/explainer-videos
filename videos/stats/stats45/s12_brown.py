@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats45.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Brown(StatsScene):
@@ -59,13 +61,6 @@ class Brown(StatsScene):
         self.clear_scene()
 
     def theorem(self):
-        rows = fit_rows(VGroup(
-            label(r"Brown (1971): \ the generalized Bayes rule $\delta_\pi$ is admissible", font_size=28, color=ADMC),
-            label(r"under Brown's regularity assumptions, iff \ the diffusion $dY = \tfrac12\nabla\log m(Y)\,dt+dB$ is recurrent", font_size=26),
-            label(r"for spherical $m$: \ \ admissible \ $\iff \ \displaystyle\int^\infty \frac{dr}{r^{p - 1}\, m(r)} = \infty$", font_size=28, color=S.ACCENT),
-            label(r"flat prior, \ $m \equiv 1$: \ \ $\int^\infty r^{1 - p}\, dr = \infty \iff p \le 2$", font_size=28, color=MMC),
-            label(r"$X$ is admissible exactly when Brownian motion is recurrent", font_size=28, color=JSC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Brown's theorem. Under Brown's recurrence and admissibility regularity conditions, "
             "the generalized Bayes rule <bookmark mark='b'/> is admissible precisely when the associated diffusion is"
@@ -77,9 +72,18 @@ class Brown(StatsScene):
             "the dimensions where Brownian motion is recurrent: one and two. Stein's paradox in three dimensions is "
             "Pólya's transience in three dimensions."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(MathTex(r"\delta_\pi", font_size=180),
+                        r"Brown (1971): \ when is a Bayes rule admissible?", ADMC),
+                B.Panel(picture("random_walk"),
+                        r"when its diffusion keeps coming back", WHITE),
+                B.Panel(MathTex(r"\int^\infty \frac{dr}{r^{p - 1}\, m(r)} = \infty", font_size=72),
+                        r"a spherical marginal: \ an integral test", S.ACCENT),
+                B.Panel(MathTex(r"\int^\infty r^{1 - p}\, dr = \infty \iff p \le 2", font_size=72),
+                        r"a flat prior: \ one or two dimensions", MMC),
+                B.Panel(picture("maze"),
+                        r"in three, \ Brownian motion wanders off for good", JSC),
+            ])
         self.clear_scene()
 
     def integrals(self):

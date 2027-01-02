@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats43.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class RandomVariables(StatsScene):
@@ -95,12 +97,6 @@ class RandomVariables(StatsScene):
         self.clear_scene()
 
     def everything(self):
-        rows = fit_rows(VGroup(
-            label(r"one uniform $\omega$ \ $\to$ \ infinitely many fair coins \ (its digits)", font_size=26, color=LAWC),
-            label(r"deal the coins into infinitely many columns \ $\to$ \ infinitely many independent uniforms", font_size=26),
-            label(r"apply $F^{-1}$ to each \ $\to$ \ an i.i.d.\ sequence from any law $F$", font_size=26),
-            label(r"so every limit theorem for i.i.d.\ sequences is a theorem about $([0, 1), \mathcal B, \lambda)$", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> An ideal real uniform number supplies infinitely many fair binary digits, up to the"
             " null set with ambiguous expansions. A finite-precision computer draw has only finitely many random "
@@ -112,9 +108,16 @@ class RandomVariables(StatsScene):
             "interval and its length. Infinite sequences of independent variables exist; chapter four gives the "
             "general reason."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"\omega = 0.1011001\ldots_2", font_size=72),
+                        r"one uniform number holds endless fair coins", LAWC),
+                B.Panel(picture("matrix"),
+                        r"deal the digits into columns: \ endless uniforms", WHITE),
+                B.Panel(picture("dice > bell"),
+                        r"apply $F^{-1}$: \ an i.i.d.\ sequence from any law", WHITE),
+                B.Panel(MathTex(r"\big([0, 1),\ \mathcal B,\ \lambda\big)", font_size=72),
+                        r"every limit theorem here is about the unit interval", S.ACCENT),
+            ])
         self.clear_scene()
 
     def quantile(self):

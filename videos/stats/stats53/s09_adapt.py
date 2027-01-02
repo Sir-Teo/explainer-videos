@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats53.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Adaptation(StatsScene):
@@ -158,17 +160,19 @@ class Adaptation(StatsScene):
         self.clear_scene()
 
     def hierarchical(self):
-        rows = fit_rows(VGroup(
-            label(r"but for uncertainty, \ adaptation has a price (Part 50, \ Low 1997):", font_size=28, color=GREY_A),
-            label(r"the posterior's spread depends on $\hat\alpha$; \ if $\hat\alpha$ is too large, \ the ball is too small", font_size=26, color=BADC),
-            label(r"for most truths, \ $\hat\alpha$ is about right, \ and an inflated ball covers", font_size=26, color=GOODC),
-            label(r"for some truths, \ $\hat\alpha$ is fooled, \ and no inflation saves every $n$", font_size=26, color=BADC),
-            label(r"which truths? \ the next chapter, \ and the Board", font_size=26, color=BALLC),
-        ), 12.4, 0.55, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> But for uncertainty quantification, adaptation has a price, as Mark Low's theorem in Part fifty warned. <bookmark mark='b'/> The posterior's spread depends on the estimated smoothness. If the data make alpha hat too large, the posterior is too confident and the credible ball too small. <bookmark mark='c'/> For suitable tail-regular truths in the covered regime, and a modestly inflated ball covers. <bookmark mark='d'/> For some truths, alpha hat is fooled, and no fixed inflation rescues coverage at every sample size. <bookmark mark='e'/> Which truths those are is the next chapter's question."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(picture("price_tag"),
+                        r"for uncertainty, \ adaptation has a price", GREY_A),
+                B.Panel(picture("shrink"),
+                        r"$\hat\alpha$ too large: \ the ball is too small", BADC),
+                B.Panel(picture("shield_check"),
+                        r"for suitable truths, \ an inflated ball covers", GOODC),
+                B.Panel(picture("mask"),
+                        r"some truths fool $\hat\alpha$, \ and nothing helps every $n$", BADC),
+                B.Panel(picture("magnifier"),
+                        r"which truths? \ the next chapter", BALLC),
+            ])
         self.clear_scene()

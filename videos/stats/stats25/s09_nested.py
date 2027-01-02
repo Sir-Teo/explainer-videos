@@ -6,6 +6,7 @@ from explainer import storyboard as B
 import numpy as np
 
 from videos.stats.stats25.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class Nested(StatsScene):
@@ -207,13 +208,6 @@ class Nested(StatsScene):
         self.clear_scene()
 
     def syntax(self):
-        rows = fit_rows(VGroup(
-            label(r"\texttt{score $\sim$ ses + (1 | school)}: \ \ random intercepts, \ chapter four", font_size=24, color=SHRUNK),
-            label(r"\texttt{height $\sim$ age + (age | child)}: \ \ random slopes, \ chapter seven", font_size=24, color=SHRUNK),
-            label(r"\texttt{score $\sim$ 1 + (1 | town/school)}: \ \ nested", font_size=24, color=PATH),
-            label(r"\texttt{grade $\sim$ 1 + (1 | essay) + (1 | rater)}: \ \ crossed", font_size=24, color=PATH),
-            label(r"the notation of R's lme4 \ (Bates, M\"achler, Bolker \& Walker 2015)", font_size=22, color=GREY_A),
-        ), 12.6, 0.5, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> In practice these models are written in a compact formula language. A random intercept for "
             "each school is one plus bar school, in brackets. <bookmark mark='b'/> A random intercept and slope in age for "
@@ -221,7 +215,16 @@ class Nested(StatsScene):
             "<bookmark mark='d'/> and crossed essays and raters are simply two separate terms. <bookmark mark='e'/> This is "
             "the notation of Douglas Bates's lme4 package for R, now copied by most other software."
         ) as vo:
-            for k, m_ in enumerate("abcde"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(VGroup(picture("schoolhouse*3"), label(r"\texttt{score $\sim$ ses + (1 | school)}", font_size=44)).arrange(DOWN, buff=0.45),
+                        r"a level for each school", SHRUNK),
+                B.Panel(VGroup(picture("growth_line"), label(r"\texttt{height $\sim$ age + (age | child)}", font_size=44)).arrange(DOWN, buff=0.45),
+                        r"a level and a slope for each child", SHRUNK),
+                B.Panel(VGroup(picture("city > schoolhouse"), label(r"\texttt{score $\sim$ 1 + (1 | town/school)}", font_size=44)).arrange(DOWN, buff=0.45),
+                        r"schools nested in towns", PATH),
+                B.Panel(VGroup(picture("book + p2"), label(r"\texttt{grade $\sim$ 1 + (1 | essay) + (1 | rater)}", font_size=44)).arrange(DOWN, buff=0.45),
+                        r"essays crossed with raters", PATH),
+                B.Panel(picture("laptop"),
+                        r"R's \texttt{lme4}, \ now copied widely \ (Bates et al., 2015)", GREY_A),
+            ])
         self.clear_scene()

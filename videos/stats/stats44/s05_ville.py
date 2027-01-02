@@ -5,6 +5,8 @@ import math
 import numpy as np
 
 from videos.stats.stats44.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class Maximal(StatsScene):
@@ -145,12 +147,6 @@ class Maximal(StatsScene):
                    [("a", [0]), ("b", [1])])
 
     def pvalues(self):
-        rows = fit_rows(VGroup(
-            label(r"an anytime-valid p-value: \ $p_n = 1 / \max_{0 \le k \le n} M_k$", font_size=26, color=MARTC),
-            label(r"by Ville, \ $P_0(p_n \le \alpha \text{ for some } n) \le \alpha$: \ valid however you stop", font_size=26),
-            label(r"an e-value: \ $M_\tau$ itself, \ with $E_0 M_\tau \le 1$ at finite stopping times (or a defined limit)", font_size=26, color=S.ACCENT),
-            label(r"evidence that can be multiplied across studies \ and continued after a look", font_size=26, color=GOODC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Ville's inequality turns wealth into p-values. Include the initial wealth of one. "
             "One over the running maximum is then an anytime-valid p-value: <bookmark mark='b'/> under the null, the "
@@ -162,7 +158,14 @@ class Maximal(StatsScene):
             "continue after an interim look while following the same valid wealth process; choosing a new favorable "
             "bet after seeing its outcomes is not licensed. Part fifty-eight is built on them."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(MathTex(r"p_n = 1 \,/\, \max_{0 \le k \le n} M_k", font_size=72),
+                        r"an anytime-valid $p$-value", MARTC),
+                B.Panel(picture("stop_sign"),
+                        r"valid whenever you stop", WHITE),
+                B.Panel(picture("wallet"),
+                        r"the wealth itself is an $e$-value", S.ACCENT),
+                B.Panel(MathTex(r"e_1 \times e_2 \times e_3", font_size=72),
+                        r"independent studies can be multiplied", GOODC),
+            ])
         self.clear_scene()

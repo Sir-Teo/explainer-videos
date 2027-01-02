@@ -6,6 +6,7 @@ from explainer import storyboard as B
 import numpy as np
 
 from videos.stats.stats38.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class LongMemory(StatsScene):
@@ -93,12 +94,6 @@ class LongMemory(StatsScene):
     def estimate(self):
         d = load("longmem")
         g = d["gph_range"]
-        rows = fit_rows(VGroup(
-            label(r"near frequency zero, \ $s(f) \propto f^{-2d}$: \ estimate $d$ from the lowest frequencies only", font_size=26, color=SPECC),
-            label(r"Geweke \& Porter-Hudak (1983): \ regress $\log I(f_j)$ on $-\log(4\sin^2 \pi f_j)$", font_size=26),
-            label(rf"on the minima: \ $\hat d$ from {min(g.values()):.2f} to {max(g.values()):.2f}, \ depending on how many frequencies", font_size=26, color=MISSC),
-            label(rf"Robinson's local Whittle (1995), \ $m = n^{{0.65}}$: \ $\hat d$ = {d['d']:.2f} \ (SE {d['se']:.2f}), \ $H$ = {d['H']:.2f}", font_size=26, color=BANDC),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Long memory is a statement about the lowest frequencies: near zero, the spectrum grows like "
             "the frequency to the power minus two d. So d can be estimated from the lowest frequencies alone, whatever the "
@@ -109,10 +104,16 @@ class LongMemory(StatsScene):
             "is " + say(d["d"], 2) + ", with a standard error of " + say(d["se"], 2) + ", so Hurst's exponent is about "
             + say(d["H"], 2) + "."
         ) as vo:
-            self.add(minima_tag())
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("spectrum"),
+                        r"long memory lives at the lowest frequencies", SPECC),
+                B.Panel(picture("scatter"),
+                        r"1983: \ regress log power on log frequency", WHITE),
+                B.Panel(MathTex(rf"\hat d = {min(g.values()):.2f} \ \text{{to}} \ {max(g.values()):.2f}", font_size=100),
+                        r"the estimate moves with the bandwidth", MISSC),
+                B.Panel(MathTex(rf"\hat d = {d['d']:.2f}, \quad H = {d['H']:.2f}", font_size=100),
+                        rf"Robinson's local Whittle \ (1995), \ SE {d['se']:.2f}", BANDC),
+            ], tag=minima_tag())
         self.clear_scene()
 
     def mean(self):

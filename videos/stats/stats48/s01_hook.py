@@ -6,6 +6,7 @@ from explainer import storyboard as B
 import numpy as np
 
 from videos.stats.stats48.common import *  # noqa: F403
+from explainer.boards import picture
 
 
 class Hook(StatsScene):
@@ -94,12 +95,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"$F_n(x)$ is an average: \ $P_n f = \tfrac1n \sum_i f(X_i)$ \ with $f = \mathbf 1\{\cdot \le x\}$", font_size=28),
-            label(r"the empirical process: \ $\mathbb G_n f = \sqrt n\,(P_n f - P f)$, \ indexed by a class $\mathcal F$", font_size=28, color=EMPC),
-            label(r"the question: \ for which classes $\mathcal F$ do the LLN and the CLT hold \emph{uniformly}, \ and how fast?", font_size=28, color=CLASSC),
-            label(r"why it matters: \ M-estimators, \ bootstraps, \ bands, \ classifiers \ all take a sup over a class", font_size=26, color=GREY_A),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The general idea is a change of viewpoint. The empirical distribution function at x is an "
             "average: the average of an indicator function over the sample. <bookmark mark='b'/> So instead of one "
@@ -110,9 +105,16 @@ class Hook(StatsScene):
             "mark='d'/> It matters because so much of statistics takes a supremum over a class: the consistency of "
             "M-estimators, the bootstrap, confidence bands, and the theory of classifiers."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("ecdf"),
+                        r"$F_n(x)$ is an average", WHITE),
+                B.Panel(MathTex(r"\mathbb G_n f = \sqrt n\,(P_n f - P f)", font_size=72),
+                        r"one average for every $f$ in a class $\mathcal F$", EMPC),
+                B.Panel(picture("spaghetti"),
+                        r"for which classes do the LLN and CLT hold \emph{uniformly}?", CLASSC),
+                B.Panel(picture("intervals"),
+                        r"bands, \ bootstraps, \ classifiers: \ a sup over a class", GREY_A),
+            ])
         self.clear_scene()
 
     def upgrades(self):

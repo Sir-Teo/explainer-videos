@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats27.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class VI(StatsScene):
@@ -166,12 +168,6 @@ class VI(StatsScene):
         self.clear_scene()
 
     def check(self):
-        rows = fit_rows(VGroup(
-            label(r"VI wins: \ millions of parameters, \ data streams, \ topic models, \ deep nets", font_size=24, color=VIC),
-            label(r"ADVI: \ transform to $\mathbb R^d$, \ Gaussian $q$, \ stochastic gradients \ (Kucukelbir et al.\ 2017)", font_size=24),
-            label(r"VI loses: \ uncertainty, \ funnels, \ multiple modes", font_size=24, color=RES),
-            label(r"check it: \ PSIS $\hat k$ \ (Yao et al.\ 2018), \ or SBC", font_size=24, color=HIT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Variational inference wins on scale: millions of parameters, streaming data, topic "
             "models and neural networks, where sampling is out of reach. <bookmark mark='b'/> Automatic "
@@ -181,9 +177,16 @@ class VI(StatsScene):
             "colleagues' Pareto k-hat, or with Part 26's simulation-based calibration, remembering that a passing "
             "diagnostic is not proof of accuracy."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("neural_net"),
+                        r"wins on scale: \ millions of parameters", VIC),
+                B.Panel(picture("bell"),
+                        r"ADVI: \ fit one Gaussian by stochastic gradients", WHITE),
+                B.Panel(picture("two_humps"),
+                        r"loses on uncertainty, \ funnels, \ several modes", RES),
+                B.Panel(picture("stethoscope"),
+                        r"so check it: \ Pareto $\hat k$, \ or calibration by simulation", HIT),
+            ])
         self.clear_scene()
 
     def richer(self):

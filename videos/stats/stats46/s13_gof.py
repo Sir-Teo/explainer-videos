@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats46.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 class GoodnessOfFit(StatsScene):
@@ -165,12 +167,6 @@ class GoodnessOfFit(StatsScene):
         self.clear_scene()
 
     def durbin(self):
-        rows = fit_rows(VGroup(
-            label(r"why? \ \ $\sqrt n(F_n(x)-F(x))\Rightarrow B(F(x))$ for continuous $F$ \ (Part 44's Donsker)", font_size=26),
-            label(r"with $\hat\theta$ plugged in: \ a different Gaussian process, \ estimator-dependent correction; \ efficient regular MLE gives a projection \ (Durbin 1973)", font_size=26, color=GREY_A),
-            label(r"its law depends on the family, \ and sometimes on $\theta$: \ no universal table", font_size=26, color=REJC),
-            label(r"Part 48: \ empirical processes, \ where this is proved", font_size=26, color=S.ACCENT),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> The reason is a theorem about processes. for independent observations from a "
             "continuous distribution, the empirical CDF fluctuation tends to a Brownian bridge evaluated at the true "
@@ -182,9 +178,16 @@ class GoodnessOfFit(StatsScene):
             " parameter, so no universal table exists. <bookmark mark='d'/> Part forty-eight, on empirical processes,"
             " proves these limits."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("ecdf"),
+                        r"the gap tends to a Brownian bridge", WHITE),
+                B.Panel(MathTex(r"B(F(x)) \; + \; \text{a correction}", font_size=72),
+                        r"plug in an estimate: \ another process \ (Durbin, 1973)", GREY_A),
+                B.Panel(picture("!spreadsheet"),
+                        r"its law depends on the family: \ no universal table", REJC),
+                B.Panel(picture("book"),
+                        r"proved in Part 48", S.ACCENT),
+            ])
         self.clear_scene()
 
     def board(self):

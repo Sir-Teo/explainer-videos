@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.cs import pics as pix
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs16.common import (BG, CODE, COST, CTRL, DATA, FUNC, HEAD, LAM, NO, PART, YES, grid_table, load,
                                    mono, words)
@@ -116,18 +118,6 @@ class Heap(WatchScene):
     def sort(self):
         d = load("heap")
         r = d["rows"][-1]
-        head = label(r"Heapsort", font_size=34).to_edge(UP, buff=0.3)
-        pts = VGroup(
-            label(r"swap the root, \ the maximum, \ to the end; \ the heap shrinks by one; \ sift the new root down",
-                  font_size=22, color=GREY_A),
-            label(r"$n - 1$ times, \ each at most $2 \lg n$ comparisons: \ $O(n \log n)$ in the \textit{worst} case",
-                  font_size=22, color=YES),
-            label(rf"measured, \ $n = {words(r['n'])}$: \ {words(r['total'])} comparisons, \ about "
-                  rf"{r['total'] / r['nlgn']:.2f} $n \lg n$", font_size=22, color=GREY_A),
-            label(r"in place with $O(1)$ auxiliary storage; \ not stable; \ parent-child accesses can hurt locality", font_size=21, color=GREY_A),
-            label(r"libraries keep it as the safety net: \ introsort switches to heapsort if quicksort goes badly",
-                  font_size=21, color=HEAD),
-        ).arrange(DOWN, buff=0.24).next_to(head, DOWN, buff=0.6)
         with self.voiceover(
             (
             "Once the heap is built, repeat extraction. <bookmark mark='a'/> Swap the maximum at the root to the "
@@ -140,9 +130,13 @@ class Heap(WatchScene):
             "quicksort's recursion becomes too deep."
         )
         ) as vo:
-            self.play(FadeIn(head))
-            for mk, p in zip("abcde", pts):
-                vo.wait_until(mk)
-                self.play(FadeIn(p))
-        self.wait(0.3)
+            B.storyboard(self, vo, "abcde", [
+                B.Panel(pix.tree((9, (7, 3, 5), (8, 2, 6))), r"Heapsort: \ the largest is at the root", HEAD),
+                B.Panel(pix.cells([6, 7, 8, 3, 5, 2, 9], lit=(6,)), r"swap it to the end, \ and sift the new root down", GREY_A),
+                B.Panel(MathTex(r"(n - 1) \times 2 \lg n", font_size=110), r"$O(n \log n)$, \ even in the \textit{worst} case", YES),
+                B.Panel(MathTex(rf"{r['total'] / r['nlgn']:.2f} \ n \lg n", font_size=120),
+                        rf"comparisons measured, \ $n = {words(r['n'])}$", GREY_A),
+                B.Panel(B.pic("shuffle"), r"$O(1)$ extra storage, \ but not stable", GREY_A),
+                B.Panel(B.pic("lifebuoy"), r"introsort's safety net, \ if quicksort goes badly", HEAD),
+            ])
         self.clear_scene()

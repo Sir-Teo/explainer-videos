@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 
 from videos.stats.stats26.common import *  # noqa: F403
+from explainer import storyboard as B
+from explainer.boards import picture
 
 
 def schools_axes(center=(-1.8, 0.2, 0), y_range=(-35, 60)):
@@ -132,12 +134,6 @@ class Hook(StatsScene):
         self.clear_scene()
 
     def question(self):
-        rows = fit_rows(VGroup(
-            label(r"no pooling assumes $\tau = \infty$: \ the schools tell us nothing about each other", font_size=26, color=RAW),
-            label(r"complete pooling assumes $\tau = 0$: \ the schools are identical", font_size=26, color=POOLED),
-            label(r"Part 25's empirical Bayes estimates $\tau$, \ and here gets $\hat\tau = 0$", font_size=26, color=RES),
-            label(r"a Bayesian treats $\tau$ as unknown, \ and averages over it", font_size=26, color=SHRUNK),
-        ), 12.4, 0.6, [0, 0, 0])
         with self.voiceover(
             "<bookmark mark='a'/> Both answers are extreme choices of one unknown, tau, the standard deviation of the"
             " true effects across schools. No pooling takes tau to be infinite. <bookmark mark='b'/> Complete pooling"
@@ -146,7 +142,14 @@ class Hook(StatsScene):
             "Bayesian answer treats tau itself as unknown, with a prior, and averages over everything the data leave "
             "uncertain."
         ) as vo:
-            for k, m_ in enumerate("abcd"):
-                vo.wait_until(m_)
-                self.play(FadeIn(rows[k], shift=RIGHT * 0.2))
+            B.storyboard(self, vo, "abcd", [
+                B.Panel(picture("schoolhouse /= schoolhouse"),
+                        r"no pooling: \ $\tau = \infty$, \ the schools share nothing", RAW),
+                B.Panel(picture("schoolhouse = schoolhouse"),
+                        r"complete pooling: \ $\tau = 0$, \ all the same", POOLED),
+                B.Panel(MathTex(r"\hat\tau = 0", font_size=180),
+                        r"empirical Bayes: \ one best guess, \ here zero", RES),
+                B.Panel(picture("hist"),
+                        r"a Bayesian averages over every $\tau$", SHRUNK),
+            ])
         self.clear_scene()
