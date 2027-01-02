@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, load, mono, tag_box
 
@@ -26,10 +29,27 @@ def _two(a: str, b: str, ca=LAM, cb=DATA, size=17):
 class Compression(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.gaps()
         self.vbyte()
         self.golomb()
         self.score()
+
+    def way_in(self):
+        with self.voiceover(
+            "A friend gives you directions along a long straight road. <bookmark mark='a'/> They could say: stop "
+            "at house one thousand and four, then one thousand and nine, then one thousand and eleven. <bookmark "
+            "mark='b'/> Or they could say: go to a thousand and four, then five more, then two more. <bookmark "
+            "mark='c'/> Smaller numbers, same houses. This one trick lets a search engine keep far more of the "
+            "web in memory."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("house > house > house"), r"three stops on one road"),
+                B.Panel(B.row(B.say_(r'1004, \ 1009, \ 1011', '#FF7A7A', 110)), r"say every number in full"),
+                B.Panel(B.row(B.say_(r'1004, \ +5, \ +2', '#4CD98A', 120)), r"or say only the steps"),
+                B.Panel(B.row(B.pic('world', 2.6), B.arrow(), D.chip(2.0), buff=0.7), r"more of the web in memory"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(4, r"Compressing postings", r"How do two million postings fit in a few megabytes?", lit=(1966, 1975), extra=((1966, r"Golomb: \ run-length codes"),
@@ -209,13 +229,15 @@ class Compression(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.26)
         steps.next_to(head, DOWN, buff=0.5).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "But we know each list's length, so fit the code to it. <bookmark mark='a'/> If each passage "
-            "holds a term independently, with probability p equal to f over N, gaps are geometric. <bookmark "
-            "mark='b'/> Solomon Golomb's code of 1966 divides g minus one by a parameter M: the quotient in unary, "
-            "the remainder in binary. <bookmark mark='c'/> The quotient is geometric too, and unary, one more bit per "
-            "step, is ideal when each step halves the probability. <bookmark mark='d'/> So set one minus p, to the "
-            "power M, to one half: M is about point six nine times the mean gap, near twenty for whale. <bookmark "
-            "mark='e'/> Rice rounds M down to a power of two, so the remainder takes exactly k bits: here, four."
+            
+            "We can do better, because we know how long each list is. <bookmark mark='a'/> Suppose a word turns "
+            "up in passages by pure chance. Then short gaps are common, and each longer gap is rarer than the "
+            "last. <bookmark mark='b'/> In 1966 Solomon Golomb found the code that fits. Divide the gap by a "
+            "number M. Write how many times it goes as a row of ones, and the remainder in binary. <bookmark "
+            "mark='c'/> Each extra one in the row costs a bit, which is just right if each step is half as "
+            "likely. <bookmark mark='d'/> So choose M to make that true: about point six nine times the average "
+            "gap, near twenty for whale. <bookmark mark='e'/> Robert Rice rounded M down to a power of two, and "
+            "the remainder takes a fixed number of bits: here, four."
         ) as vo:
             self.play(FadeIn(head), Create(axis))
             vo.wait_until("a")

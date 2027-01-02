@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, tag_box
 
@@ -49,10 +51,26 @@ def wand_steps():
 class Topk(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.everything()
         self.bounds()
         self.wand()
         self.savings()
+
+    def way_in(self):
+        with self.voiceover(
+            "A talent show has ten thousand people in the queue, and ten places in the final. <bookmark "
+            "mark='a'/> The tenth-best singer so far has scored eighty. <bookmark mark='b'/> Now someone steps up "
+            "whose best possible score is seventy. <bookmark mark='c'/> Do you still need to hear them sing? A "
+            "search engine saves most of its work with that one question."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("crowd_dots > trophy"), r"ten thousand singers, ten places"),
+                B.Panel(B.row(B.say_(r'80', '#FFD166', 200)), r"the score to beat"),
+                B.Panel(B.row(B.pic('speaker', 2.4), B.say_(r'at most 70', '#FF7A7A', 100), buff=0.8), r"even at their very best"),
+                B.Panel(picture("!speaker"), r"no need to listen"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(7, r"Top $k$, fast", r"Why score a passage that cannot make the top ten?", lit=(2003, 2011), extra=((1995, r"Turtle and Flood: \ max-score"), (2003, r"Broder et al.: \ WAND"),
@@ -220,13 +238,13 @@ class Topk(WatchScene):
             return label(rf"{terms}: \ bounds pass $\theta$ at doc {pd}: \ {act}", font_size=19,
                          color=YES if kind == "score" else HEAD).move_to([0, -0.5, 0])
         with self.voiceover(
-            "Broder and his colleagues, in 2003, made the bound into a walk called WAND, for weak, or weighted, and. "
-            "<bookmark mark='a'/> Each term has a cursor. Sort the cursors by the document they point at, and add up "
-            "their bounds in that order: the first cursor where the sum passes theta is the pivot. "
-            "<bookmark mark='b'/> No earlier document can reach theta, so every earlier cursor jumps straight to the "
-            "pivot document, with chapter three's skip pointers or galloping. <bookmark mark='c'/> When they all land"
-            " on it, that document is scored in full. Here four of thirteen documents are scored: exactly those with "
-            "ahab."
+            
+            "In 2003 Andrei Broder and his colleagues turned that into a walk. They called it WAND. <bookmark "
+            "mark='a'/> Put a finger on each word's list. Sort the fingers by the passage they point at, and add "
+            "up the most each word could score, in that order. The finger where the sum first beats theta is "
+            "called the pivot. <bookmark mark='b'/> Nothing before the pivot can win, so every earlier finger "
+            "jumps straight to it. <bookmark mark='c'/> When they all land on it, that passage is scored in full. "
+            "Here four passages of thirteen are scored: exactly those with ahab."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rows), FadeIn(th), *[FadeIn(c) for c in cursors.values()])
             vo.wait_until("a")

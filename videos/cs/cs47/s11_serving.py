@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, load, mono, module_box,
                                    tag_box)
@@ -14,10 +16,27 @@ SHARD_COLORS = [DATA, LAM, YES, KERN]
 class Serving(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.cuts()
         self.query()
         self.tail()
         self.caches()
+
+    def way_in(self):
+        with self.voiceover(
+            "A library is too big for one building, so you split it into a hundred. <bookmark mark='a'/> You "
+            "could put a slice of every subject in each one. Then every question goes to all hundred. <bookmark "
+            "mark='b'/> Or you could give each building its own subjects. Then a question goes to two or three, "
+            "and one of them is always crowded. <bookmark mark='c'/> Which would you choose? A search engine has "
+            "to."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("bookshelf > office_tower*6"), r"one library, a hundred buildings"),
+                B.Panel(picture("? > office_tower*6"), r"ask every building"),
+                B.Panel(picture("crowd > office_tower"), r"or a few, and one is crowded"),
+                B.Panel(picture("scales > ?"), r"which would you choose?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(10, r"Serving at scale", r"How do a thousand machines answer one query?", lit=(2003, 2013), extra=((2003, r"Barroso, \ Dean and H\"olzle: \ a cluster for search"),

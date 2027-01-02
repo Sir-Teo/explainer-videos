@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load
 
@@ -14,10 +16,25 @@ def _clean(s: str) -> str:
 class Engine(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.pipeline()
         self.answers()
         self.size()
         self.missing()
+
+    def way_in(self):
+        with self.voiceover(
+            "We have all the parts on the bench now. <bookmark mark='a'/> An index, a way to squeeze it, a way to "
+            "rank, a way to skip. <bookmark mark='b'/> Put them together and ask one question about thirty "
+            "novels. <bookmark mark='c'/> Does the right page come back first?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("gear + gear + gear"), r"all the parts are ready"),
+                B.Panel(picture("bookshelf + sieve + trophy"), r"find, squeeze, rank, skip"),
+                B.Panel(picture("? > bookshelf"), r"one question, thirty novels"),
+                B.Panel(picture("trophy > ?"), r"is the right page first?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(14, r"A search engine for the novels", r"What does it take to answer a query well?", lit=(1980, 1994), extra=((1980, r"Porter's stemmer"),

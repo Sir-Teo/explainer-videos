@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 
@@ -16,8 +18,24 @@ def tile(title, body, col, w=4.2, h=3.0):
 class Frontier(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.graphs()
         self.generative()
+
+    def way_in(self):
+        with self.voiceover(
+            "You used to ask a search engine, and it gave you ten links. <bookmark mark='a'/> Now you ask, and it "
+            "gives you an answer, in sentences. <bookmark mark='b'/> That's easier to read. It's also harder to "
+            "check. <bookmark mark='c'/> Where did the answer come from, and what happens when the machine behind "
+            "it finds the wrong page?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("magnifier > browser"), r"it used to give you links"),
+                B.Panel(picture("robot_head > speech"), r"now it gives you an answer"),
+                B.Panel(picture("speech > ?"), r"easier to read, harder to check"),
+                B.Panel(picture("robot_head > two_docs"), r"what if it read the wrong page?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(15, r"Frontier: \ retrieval and its limits", r"What should a search engine return now?", lit=(2018, 2022), extra=((2018, r"HNSW published"),

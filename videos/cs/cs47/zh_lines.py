@@ -23,6 +23,126 @@ CHAPTERS = {
 }
 
 ZH = {
+    # ------------------------------------------------------------------ the opening
+    "In 2003 Andrei Broder and his colleagues turned that into a walk. They called it WAND.":
+        "2003年，安德烈·布罗德和同事把它变成了一种走法，叫做 WAND。<bookmark mark='a'/>在每个词的表上放一根手指。按它们指着的段落把手指排好，依次把每个词最多能得的分加起来。总和第一次超过阈值的那根手指，叫做枢轴。<bookmark mark='b'/>枢轴之前的都不可能赢，所以更早的手指全都直接跳过去。<bookmark mark='c'/>等它们都落到同一段上，才给这一段完整打分。这里十三段里只有四段被打分：恰好是含有 ahab 的那些。",
+    # ------------------------------------------------------------------ the opening
+    "At the same time, Jon Kleinberg read links differently.":
+        "与此同时，乔恩·克莱因伯格用另一种方式读链接。<bookmark mark='a'/>有些网页是好答案，他称之为权威页。另一些是好答案的清单，他称之为枢纽页。好的枢纽指向好的权威，好的权威被好的枢纽指向。<bookmark mark='b'/>听起来是循环的，但转上几圈，分数就稳定下来。用代数的话说，它们是链接矩阵的奇异向量。克莱因伯格只在查询结果周围的网页上运行它。<bookmark mark='c'/>在我们的网上它很容易上当。排第一的权威是农场的目标，排第一的枢纽是农场里的一页，而二十个农场页全都在前二十个枢纽之中。",
+    # ------------------------------------------------------------------ the opening
+    "Write it down. <bookmark mark='a'/> Most of the time, the surfer follows a link. Otherwise they jump anywhere. So a page's rank has two parts: a small equal share of the jumps, and whatever flows in from the pages that link to it. Brin and Page suggested following a link eighty-five percent of the time. <bookmark mark='b'/> A page with no links passes its rank to everyone. <bookmark mark='c'/> In the language of matrices, the ranks are the one pattern that a step of surfing leaves unchanged. That is the stationary distribution of a Markov chain. <bookmark mark='d'/> And because a jump can reach any page from any other, there is exactly one such pattern. That is the Perron–Frobenius theorem.":
+        "把它写下来。<bookmark mark='a'/>大多数时候，冲浪者跟着链接走。否则就随便跳到任何地方。所以一个网页的排名有两部分：跳转中平分到的一小份，以及从链接到它的网页流进来的部分。布林和佩奇建议百分之八十五的时候跟着链接走。<bookmark mark='b'/>没有链接的网页把它的排名分给所有网页。<bookmark mark='c'/>用矩阵的话说，这些排名就是走一步之后保持不变的那个分布。它是马尔可夫链的平稳分布。<bookmark mark='d'/>又因为一跳就能从任何网页到任何网页，这样的分布恰好只有一个。这就是佩龙–弗罗贝尼乌斯定理。",
+    # ------------------------------------------------------------------ the opening
+    "But some answers are better than others, and readers rarely get to the bottom. A measure from 2002, by Järvelin and Kekäläinen, handles both.":
+        "但有些答案比别的更好，而读者很少看到底。贾尔维林和凯凯莱宁2002年提出的指标两样都照顾到。<bookmark mark='a'/>每一段得一个等级。高度相关的一段，抵得上三段只是相关的。<bookmark mark='b'/>然后按你要往下翻多远来打折。第一名算满分，第十名不到三分之一。把它们加起来。<bookmark mark='c'/>再除以完美排序的得分，每个问题就得到零到一之间的一个分数，不管它有多少个好答案。这里是零点八零。",
+    # ------------------------------------------------------------------ the opening
+    "But that model counts a word once, however often it appears. A passage that says whale twenty times is surely more about whales.":
+        "但那个模型对一个词只算一次，不管它出现多少次。说了二十次鲸鱼的段落，肯定更是在讲鲸鱼。<bookmark mark='a'/>1975年，斯蒂芬·哈特设想了两种段落：真正在讲某个词的，和只是提到它的。顺着想下去，每多提一次，分量就更小，直到权重变平。<bookmark mark='b'/>1994年，罗伯逊和沃克画了一条简单的曲线，效果一样。提到一次时是一，然后朝着 k1 加一爬升。<bookmark mark='c'/>把 k1 调到零，就只有第一次算数。把它调高，每一次都算满分。",
+    # ------------------------------------------------------------------ the opening
+    "Here is the simplest way to estimate it.":
+        "这是估计它的最简单的办法。<bookmark mark='a'/>按概率排序和按几率排序是一回事。<bookmark mark='b'/>贝叶斯法则把几率翻过来，其中一部分对每一段都一样，所以消掉。<bookmark mark='c'/>现在假装各个词的出现互不相干。其实不是，但这样才算得出来。<bookmark mark='d'/>分数就成了一个和：把这一段里含有的你的词加起来，每个词的权重取决于它在相关段落里的可能性高出多少。<bookmark mark='e'/>如果对相关性一无所知，就当作五五开。又因为几乎每一段都不相关，另一个数就是这个词有多常见。于是得出了我们之前猜的稀有词权重，而这一次是推导出来的。",
+    # ------------------------------------------------------------------ the opening
+    "We can do better, because we know how long each list is.":
+        "我们可以做得更好，因为我们知道每张表有多长。<bookmark mark='a'/>假设一个词纯凭运气出现在各段里。那么短间隔很常见，每个更长的间隔都比前一个更少见。<bookmark mark='b'/>1966年，所罗门·哥伦布找到了合适的编码。用一个数M去除间隔。商写成一串1，余数写成二进制。<bookmark mark='c'/>串里每多一个1就多花一位，如果每一步的可能性都减半，这就刚刚好。<bookmark mark='d'/>所以选一个M让它成立：大约是平均间隔的0.69倍，对 whale 来说接近二十。<bookmark mark='e'/>罗伯特·赖斯把M向下取到二的幂，余数就占固定的位数：这里是四位。",
+    # ------------------------------------------------------------------ the opening
+    "Martin Porter's stemmer of 1980 is still in wide use.":
+        "马丁·波特1980年的词干提取器至今仍被广泛使用。<bookmark mark='a'/>它没有词典，只有大约六十条关于词尾的规则，分五步。跟着 generalizations 走一遍。先去掉复数。然后 ization 变成 ize，alize 变成 al，al 也去掉，剩下 gener。<bookmark mark='b'/>但不能切得太狠。波特数一数会剩下多少个元音加辅音的组合。gener 有两个，所以 al 可以去掉。riv 只有一个，所以 rival 保留词尾。<bookmark mark='c'/>我们的版本把公布的二十个例子全做对了。whaling 和 whales 都变成 whale。<bookmark mark='d'/>它也会出错。general 和 generous 都变成 gener，而 ran 永远遇不到 run。词典能解决这两个问题，但要付出代价。",
+    # ------------------------------------------------------------------ the opening
+    "You used to ask a search engine, and it gave you ten links.":
+        "以前你问搜索引擎，它给你十个链接。<bookmark mark='a'/>现在你问，它用句子直接给你答案。<bookmark mark='b'/>读起来更容易，也更难核对。<bookmark mark='c'/>答案是从哪儿来的？要是背后的机器找错了网页，又会怎样？",
+    # ------------------------------------------------------------------ the opening
+    "We have all the parts on the bench now.":
+        "现在零件都摆在工作台上了。<bookmark mark='a'/>一个索引，一种压缩它的办法，一种排序的办法，一种跳过的办法。<bookmark mark='b'/>把它们装起来，向三十部小说提一个问题。<bookmark mark='c'/>对的那一页会排在第一吗？",
+    # ------------------------------------------------------------------ the opening
+    "You search for how to fix a flat tyre, and the best page on the web is called mending a bicycle puncture.":
+        "你搜索怎样修瘪掉的轮胎，而网上最好的那一页叫《补自行车内胎》。<bookmark mark='a'/>它和你没有一个有用的词相同。<bookmark mark='b'/>我们到目前为止造的一切都会漏掉它。<bookmark mark='c'/>你需要一张地图，意思相同的东西在上面挨得很近，不管用的是什么词。",
+    # ------------------------------------------------------------------ the opening
+    "You're buying a second-hand car.":
+        "你要买一辆二手车。<bookmark mark='a'/>价格重要，车龄、里程、气味也都重要。<bookmark mark='b'/>每一项各值多少？你写不出公式。但给你看两辆车，你说得出哪辆更好。<bookmark mark='c'/>向足够多的人问足够多这样的问题，机器就能替你找出那个公式。",
+    # ------------------------------------------------------------------ the opening
+    "You type teh. Nobody has ever wanted to know about teh.":
+        "你输入了 teh。从来没有人想了解 teh。<bookmark mark='a'/>你一眼就看出了对的词，从没想过自己是怎么做到的。<bookmark mark='b'/>你知道有哪些词，也知道手指会怎么滑。<bookmark mark='c'/>把这两种知识交给机器，它也能猜中你的一点心思。",
+    # ------------------------------------------------------------------ the opening
+    "A library is too big for one building, so you split it into a hundred.":
+        "图书馆太大，一栋楼装不下，于是分成一百栋。<bookmark mark='a'/>你可以在每栋楼里都放一点各个学科的书。那每个问题都得问遍一百栋。<bookmark mark='b'/>也可以让每栋楼专管几个学科。那一个问题只问两三栋，可总有一栋挤满了人。<bookmark mark='c'/>你选哪一种？搜索引擎也得选。",
+    # ------------------------------------------------------------------ the opening
+    "Nobody keeps a list of all the web pages in the world.":
+        "没有人手里有一份全世界网页的清单。<bookmark mark='a'/>那搜索引擎怎么找到它们？它从几个网页出发，跟着每个链接走，再跟着那些网页上的每个链接走。<bookmark mark='b'/>与此同时，读过的网页又在它背后变了样。<bookmark mark='c'/>要是问得太快，它还可能把别人的网站弄垮。它得快，还得有礼貌。",
+    # ------------------------------------------------------------------ the opening
+    "In a new town, you ask strangers for a good doctor.":
+        "到了一座新城，你向陌生人打听好医生。<bookmark mark='a'/>每个人都说自己的表亲了不起。这什么也没告诉你。<bookmark mark='b'/>于是你问：别的医生生病时去找谁？<bookmark mark='c'/>谁都能夸自己。被本身受人尊敬的人推荐，就难多了。能不能用同样的办法来评判一个网页？",
+    # ------------------------------------------------------------------ the opening
+    "A talent show has ten thousand people in the queue, and ten places in the final.":
+        "一场选秀有一万人排队，决赛只有十个名额。<bookmark mark='a'/>目前第十名唱了八十分。<bookmark mark='b'/>这时上来一个人，他最多只能得七十分。<bookmark mark='c'/>还有必要听他唱吗？搜索引擎靠这一个问题省下了大部分工作。",
+    # ------------------------------------------------------------------ the opening
+    "Two search engines answer your question, and you prefer the one on the left.":
+        "两个搜索引擎回答了你的问题，你更喜欢左边那个。<bookmark mark='a'/>是它更好，还是你问了个容易的问题？<bookmark mark='b'/>你的朋友更喜欢右边那个。<bookmark mark='c'/>要分出高下，你需要一个不取决于谁在看的分数。我们来造一个。",
+    # ------------------------------------------------------------------ the opening
+    "You ask a library for the whale that bit off a captain's leg, and hundreds of pages match some of your words.":
+        "你向图书馆打听那头咬掉船长一条腿的鲸鱼，有几百页都含有你说的某些词。<bookmark mark='a'/>没有人会读几百页。你读第一页，也许再读第二页。<bookmark mark='b'/>所以全部的本事都在顺序上。<bookmark mark='c'/>你的问题里哪些词最要紧，又怎么把这变成一个数字？",
+    # ------------------------------------------------------------------ the opening
+    "A friend gives you directions along a long straight road.":
+        "朋友给你指一条又长又直的路。<bookmark mark='a'/>他可以说：在一千零四号停，再到一千零九号，再到一千零十一号。<bookmark mark='b'/>也可以说：到一千零四号，再走五家，再走两家。<bookmark mark='c'/>数字更小，房子一样。就凭这一招，搜索引擎能在内存里装下多得多的网页。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends each give you a list of restaurants they like, in alphabetical order. Which ones are on both?":
+        "两个朋友各给你一张他们喜欢的餐馆清单，按字母排好。哪些两张上都有？<bookmark mark='a'/>你不会拿每个名字去和每个名字比。<bookmark mark='b'/>你在两张单子上各放一根手指，总是移动落后的那一根。<bookmark mark='c'/>从上到下走一遍，就全找到了。搜索两个词，就是这样做的。",
+    # ------------------------------------------------------------------ the opening
+    "You want every page of a thick book that mentions Paris.":
+        "你想找出一本厚书里每一页提到巴黎的地方。<bookmark mark='a'/>你可以从第一页读起。那要一个周末。<bookmark mark='b'/>也可以翻到书末，在P下面找到 Paris，照着页码念。那只要十秒。<bookmark mark='c'/>搜索引擎就是世界上最大的那本书末尾的索引。",
+    # ------------------------------------------------------------------ the opening
+    "Type the word running into a search box.":
+        "在搜索框里输入 running。<bookmark mark='a'/>如果它忽略了写着 run 的网页，或者开头大写的 Running，你会很恼火。<bookmark mark='b'/>可计算机只看见字母。在它眼里，这是三个不同的词。<bookmark mark='c'/>所以在搜索任何东西之前，得有人决定什么算同一个词。",
+    # ------------------------------------------------------------------ the opening
+    "You type teh. Nobody has ever wanted to know about teh.":
+        "你输入了 teh。从来没有人想了解 teh。<bookmark mark='a'/>你一眼就看出了对的词，从没想过自己是怎么做到的。<bookmark mark='b'/>你知道有哪些词，也知道手指会怎么滑。<bookmark mark='c'/>把这两种知识交给机器，它也能猜中你的一点心思。",
+    # ------------------------------------------------------------------ the opening
+    "A library is too big for one building, so you split it into a hundred.":
+        "图书馆太大，一栋楼装不下，于是分成一百栋。<bookmark mark='a'/>你可以在每栋楼里都放一点各个学科的书。那每个问题都得问遍一百栋。<bookmark mark='b'/>也可以让每栋楼专管几个学科。那一个问题只问两三栋，可总有一栋挤满了人。<bookmark mark='c'/>你选哪一种？搜索引擎也得选。",
+    # ------------------------------------------------------------------ the opening
+    "Nobody keeps a list of all the web pages in the world.":
+        "没有人手里有一份全世界网页的清单。<bookmark mark='a'/>那搜索引擎怎么找到它们？它从几个网页出发，跟着每个链接走，再跟着那些网页上的每个链接走。<bookmark mark='b'/>与此同时，读过的网页又在它背后变了样。<bookmark mark='c'/>要是问得太快，它还可能把别人的网站弄垮。它得快，还得有礼貌。",
+    # ------------------------------------------------------------------ the opening
+    "In a new town, you ask strangers for a good doctor.":
+        "到了一座新城，你向陌生人打听好医生。<bookmark mark='a'/>每个人都说自己的表亲了不起。这什么也没告诉你。<bookmark mark='b'/>于是你问：别的医生生病时去找谁？<bookmark mark='c'/>谁都能夸自己。被本身受人尊敬的人推荐，就难多了。能不能用同样的办法来评判一个网页？",
+    # ------------------------------------------------------------------ the opening
+    "A talent show has ten thousand people in the queue, and ten places in the final.":
+        "一场选秀有一万人排队，决赛只有十个名额。<bookmark mark='a'/>目前第十名唱了八十分。<bookmark mark='b'/>这时上来一个人，他最多只能得七十分。<bookmark mark='c'/>还有必要听他唱吗？搜索引擎靠这一个问题省下了大部分工作。",
+    # ------------------------------------------------------------------ the opening
+    "Two search engines answer your question, and you prefer the one on the left.":
+        "两个搜索引擎回答了你的问题，你更喜欢左边那个。<bookmark mark='a'/>是它更好，还是你问了个容易的问题？<bookmark mark='b'/>你的朋友更喜欢右边那个。<bookmark mark='c'/>要分出高下，你需要一个不取决于谁在看的分数。我们来造一个。",
+    # ------------------------------------------------------------------ the opening
+    "You ask a library for the whale that bit off a captain's leg, and hundreds of pages match some of your words.":
+        "你向图书馆打听那头咬掉船长一条腿的鲸鱼，有几百页都含有你说的某些词。<bookmark mark='a'/>没有人会读几百页。你读第一页，也许再读第二页。<bookmark mark='b'/>所以全部的本事都在顺序上。<bookmark mark='c'/>你的问题里哪些词最要紧，又怎么把这变成一个数字？",
+    # ------------------------------------------------------------------ the opening
+    "A friend gives you directions along a long straight road.":
+        "朋友给你指一条又长又直的路。<bookmark mark='a'/>他可以说：在一千零四号停，再到一千零九号，再到一千零十一号。<bookmark mark='b'/>也可以说：到一千零四号，再走五家，再走两家。<bookmark mark='c'/>数字更小，房子一样。就凭这一招，搜索引擎能在内存里装下多得多的网页。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends each give you a list of restaurants they like, in alphabetical order. Which ones are on both?":
+        "两个朋友各给你一张他们喜欢的餐馆清单，按字母排好。哪些两张上都有？<bookmark mark='a'/>你不会拿每个名字去和每个名字比。<bookmark mark='b'/>你在两张单子上各放一根手指，总是移动落后的那一根。<bookmark mark='c'/>从上到下走一遍，就全找到了。搜索两个词，就是这样做的。",
+    # ------------------------------------------------------------------ the opening
+    "You want every page of a thick book that mentions Paris.":
+        "你想找出一本厚书里每一页提到巴黎的地方。<bookmark mark='a'/>你可以从第一页读起。那要一个周末。<bookmark mark='b'/>也可以翻到书末，在P下面找到 Paris，照着页码念。那只要十秒。<bookmark mark='c'/>搜索引擎就是世界上最大的那本书末尾的索引。",
+    # ------------------------------------------------------------------ the opening
+    "Type the word running into a search box.":
+        "在搜索框里输入 running。<bookmark mark='a'/>如果它忽略了写着 run 的网页，或者开头大写的 Running，你会很恼火。<bookmark mark='b'/>可计算机只看见字母。在它眼里，这是三个不同的词。<bookmark mark='c'/>所以在搜索任何东西之前，得有人决定什么算同一个词。",
+    # ------------------------------------------------------------------ the opening
+    "Two search engines answer your question, and you prefer the one on the left.":
+        "两个搜索引擎回答了你的问题，你更喜欢左边那个。<bookmark mark='a'/>是它更好，还是你问了个容易的问题？<bookmark mark='b'/>你的朋友更喜欢右边那个。<bookmark mark='c'/>要分出高下，你需要一个不取决于谁在看的分数。我们来造一个。",
+    # ------------------------------------------------------------------ the opening
+    "You ask a library for the whale that bit off a captain's leg, and hundreds of pages match some of your words.":
+        "你向图书馆打听那头咬掉船长一条腿的鲸鱼，有几百页都含有你说的某些词。<bookmark mark='a'/>没有人会读几百页。你读第一页，也许再读第二页。<bookmark mark='b'/>所以全部的本事都在顺序上。<bookmark mark='c'/>你的问题里哪些词最要紧，又怎么把这变成一个数字？",
+    # ------------------------------------------------------------------ the opening
+    "A friend gives you directions along a long straight road.":
+        "朋友给你指一条又长又直的路。<bookmark mark='a'/>他可以说：在一千零四号停，再到一千零九号，再到一千零十一号。<bookmark mark='b'/>也可以说：到一千零四号，再走五家，再走两家。<bookmark mark='c'/>数字更小，房子一样。就凭这一招，搜索引擎能在内存里装下多得多的网页。",
+    # ------------------------------------------------------------------ the opening
+    "Two friends each give you a list of restaurants they like, in alphabetical order. Which ones are on both?":
+        "两个朋友各给你一张他们喜欢的餐馆清单，按字母排好。哪些两张上都有？<bookmark mark='a'/>你不会拿每个名字去和每个名字比。<bookmark mark='b'/>你在两张单子上各放一根手指，总是移动落后的那一根。<bookmark mark='c'/>从上到下走一遍，就全找到了。搜索两个词，就是这样做的。",
+    # ------------------------------------------------------------------ the opening
+    "You want every page of a thick book that mentions Paris.":
+        "你想找出一本厚书里每一页提到巴黎的地方。<bookmark mark='a'/>你可以从第一页读起。那要一个周末。<bookmark mark='b'/>也可以翻到书末，在P下面找到 Paris，照着页码念。那只要十秒。<bookmark mark='c'/>搜索引擎就是世界上最大的那本书末尾的索引。",
+    # ------------------------------------------------------------------ the opening
+    "Type the word running into a search box.":
+        "在搜索框里输入 running。<bookmark mark='a'/>如果它忽略了写着 run 的网页，或者开头大写的 Running，你会很恼火。<bookmark mark='b'/>可计算机只看见字母。在它眼里，这是三个不同的词。<bookmark mark='c'/>所以在搜索任何东西之前，得有人决定什么算同一个词。",
     # ------------------------------------------------------------------ s01_hook
     "How do you find the ten most useful pages among hundreds of":
         "如何在几分之一秒内，从几千亿个网页中找出最有用的十个？<bookmark mark='a'/>第一个搜索引擎 Archie 于1990年在麦吉尔大学写成，它索引的是 FTP 服务器上的文件名，而不是文件的内容。"

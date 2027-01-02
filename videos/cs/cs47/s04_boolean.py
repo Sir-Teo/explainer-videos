@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, tag_box
 
@@ -73,10 +75,26 @@ def skip_events(a, b):
 class Boolean(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.merge()
         self.gallop()
         self.compare()
         self.phrases()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two friends each give you a list of restaurants they like, in alphabetical order. Which ones are on "
+            "both? <bookmark mark='a'/> You don't compare every name with every name. <bookmark mark='b'/> You "
+            "put a finger on each list, and always move the finger that is behind. <bookmark mark='c'/> One pass "
+            "down the page, and you have them all. That is how a search for two words works."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("two_docs"), r"which names are on both?"),
+                B.Panel(picture("!shuffle"), r"no need to try every pair"),
+                B.Panel(picture("hand + hand"), r"one finger on each list"),
+                B.Panel(picture("seal"), r"one pass, and you're done"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(3, r"Merging postings", r"Which passages contain all the words?", lit=(1976, 2000), extra=((1976, r"Bentley and Yao: \ unbounded search"),

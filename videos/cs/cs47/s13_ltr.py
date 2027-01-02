@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, module_box, mono, tag_box
 
@@ -51,10 +53,26 @@ def row_mob(k, size=18):
 class Ltr(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.features()
         self.three()
         self.lambdas()
         self.clicks()
+
+    def way_in(self):
+        with self.voiceover(
+            "You're buying a second-hand car. <bookmark mark='a'/> The price matters, and the age, and the "
+            "mileage, and the smell. <bookmark mark='b'/> How much is each one worth? You couldn't write down the "
+            "formula. But show you two cars, and you can say which is better. <bookmark mark='c'/> Ask enough "
+            "people enough questions like that, and a machine can find the formula for you."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("car > ?"), r"is it a good one?"),
+                B.Panel(picture("price_tag + calendar + gauge_face"), r"many things matter at once"),
+                B.Panel(picture("car vs car"), r"you can't say why, but you can choose"),
+                B.Panel(picture("p10 > robot_head"), r"learn the formula from choices"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(12, r"Learning to rank", r"Hundreds of signals: \ how should they be combined?", lit=(2005, 2010, 2017), extra=((2005, r"Burges et al.: \ RankNet"), (2010, r"Burges: \ LambdaMART"),

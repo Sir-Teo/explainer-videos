@@ -5,6 +5,8 @@ import random
 
 import numpy as np
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, trace
 
@@ -28,11 +30,27 @@ def toy_pagerank(d=0.85, iters=100):
 class Links(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.votes()
         self.surfer()
         self.power()
         self.hits()
         self.spam()
+
+    def way_in(self):
+        with self.voiceover(
+            "In a new town, you ask strangers for a good doctor. <bookmark mark='a'/> Everybody says their own "
+            "cousin is wonderful. That tells you nothing. <bookmark mark='b'/> So you ask who the other doctors "
+            "go to when they are ill. <bookmark mark='c'/> Anyone can praise themselves. Being recommended by "
+            "people who are themselves respected is harder. Could you judge a web page the same way?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("stethoscope > ?"), r"who is a good doctor?"),
+                B.Panel(picture("megaphone*3"), r"everyone praises their own"),
+                B.Panel(picture("stethoscope > stethoscope"), r"who do the doctors trust?"),
+                B.Panel(picture("graph"), r"links are recommendations"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(8, r"Links and the random surfer", r"Which pages does the web itself vouch for?", lit=(1998, 1999), extra=((1998, r"Brin and Page: \ PageRank"), (1999, r"Kleinberg: \ hubs and authorities")), part=PART, said="Chapter eight. Links and the random surfer.")
@@ -135,14 +153,15 @@ class Links(WatchScene):
                           r"vector exists and is unique", 6.0, font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to([3.5, -1.0, 0])
         with self.voiceover(
-            "Write it down. <bookmark mark='a'/> With probability d the surfer follows a link; otherwise it teleports"
-            " anywhere. So a page's rank is the teleport share, one minus d over the number of pages, plus d times "
-            "the rank flowing in, each page giving an equal part of its rank to each of its links. Brin and Page "
-            "suggested a d of zero point eight five. <bookmark mark='b'/> A page with no links passes its rank to "
-            "everyone. <bookmark mark='c'/> In matrix form, the rank vector is the eigenvector of the Google matrix "
-            "with eigenvalue one: the stationary distribution of a Markov chain, as in Part 18. <bookmark mark='d'/> "
-            "Teleporting connects every page to every other, so by the Perron–Frobenius theorem that vector exists "
-            "and is unique."       ) as vo:
+            
+            "Write it down. <bookmark mark='a'/> Most of the time, the surfer follows a link. Otherwise they jump "
+            "anywhere. So a page's rank has two parts: a small equal share of the jumps, and whatever flows in "
+            "from the pages that link to it. Brin and Page suggested following a link eighty-five percent of the "
+            "time. <bookmark mark='b'/> A page with no links passes its rank to everyone. <bookmark mark='c'/> In "
+            "the language of matrices, the ranks are the one pattern that a step of surfing leaves unchanged. "
+            "That is the stationary distribution of a Markov chain. <bookmark mark='d'/> And because a jump can "
+            "reach any page from any other, there is exactly one such pattern. That is the Perron–Frobenius "
+            "theorem."       ) as vo:
             self.play(FadeIn(head), Write(eq))
             vo.wait_until("a")
             self.play(FadeIn(p), FadeIn(pl), FadeIn(q1), FadeIn(q2), FadeIn(q1l), FadeIn(q2l), Create(stubs))
@@ -256,13 +275,14 @@ class Links(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(eq, DOWN, buff=0.4).align_to(eq, LEFT)
         farm_ok = pr["hits_top_authority"] == pr["target"] and pr["hits_top_hub"] >= n_web
         with self.voiceover(
-            "Jon Kleinberg, at the same time, read links differently. <bookmark mark='a'/> Authorities are pages "
-            "linked to by good hubs; hubs are pages that link to good authorities. Each score is the sum of the other"
-            " kind over the links. <bookmark mark='b'/> Iterate and normalise, and the two vectors converge to the "
-            "leading eigenvectors of A transpose A and A A transpose, the singular vectors of the link matrix. "
-            "Kleinberg ran it on the neighbourhood of a query's results. <bookmark mark='c'/> On our web it is easily"
-            " led. The top authority is the farm's target, the top hub is a farm page, and all twenty farm pages are "
-            "among the twenty best hubs."
+            
+            "At the same time, Jon Kleinberg read links differently. <bookmark mark='a'/> Some pages are good "
+            "answers. He called them authorities. Others are good lists of answers, and he called those hubs. A "
+            "good hub points to good authorities, and a good authority is pointed to by good hubs. <bookmark "
+            "mark='b'/> It sounds circular, but go round it a few times and the scores settle down. In algebra, "
+            "they are the singular vectors of the link matrix. Kleinberg ran it on the pages around a query's "
+            "results. <bookmark mark='c'/> On our web it is easily fooled. The top authority is the farm's "
+            "target, the top hub is a farm page, and all twenty farm pages are among the twenty best hubs."
         ) as vo:
             self.play(FadeIn(head), *[FadeIn(c) for c in hubs + auths], Create(edges), FadeIn(hl), FadeIn(al),
                       FadeIn(ill), FadeIn(bar))

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, tag_box
 
@@ -84,11 +86,27 @@ def tree_layout(parent_of, order, dx, dy, top):
 class Spelling(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.channel()
         self.distance()
         self.bktree()
         self.corrections()
         self.complete()
+
+    def way_in(self):
+        with self.voiceover(
+            "You type teh. Nobody has ever wanted to know about teh. <bookmark mark='a'/> You see the right word "
+            "at once, and you never think about how. <bookmark mark='b'/> You knew which words exist, and you "
+            "knew how fingers slip. <bookmark mark='c'/> Give a machine those two kinds of knowledge, and it can "
+            "read your mind a little too."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'teh', '#FF7A7A', 190)), r"nobody wants to know about this"),
+                B.Panel(B.row(B.say_(r'teh', '#FF7A7A', 120), B.arrow(), B.say_(r'the', '#4CD98A', 150), buff=0.7), r"you fix it without thinking"),
+                B.Panel(picture("brain + hand"), r"you know words, and fingers"),
+                B.Panel(picture("robot_head > light_bulb"), r"can a machine learn both?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(11, r"Spelling and autocomplete", r"What did the user mean to type?", lit=(1964, 1973, 1990), extra=((1964, r"Damerau: \ transpositions"), (1973, r"Burkhard and Keller: \ BK-trees"),

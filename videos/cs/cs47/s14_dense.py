@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, bar_chart, grid_table, load,
                                    module_box, tag_box)
@@ -21,11 +23,27 @@ def _d2(a, b):
 class Dense(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.mismatch()
         self.pq()
         self.pq_cost()
         self.hnsw()
         self.hybrid()
+
+    def way_in(self):
+        with self.voiceover(
+            "You search for how to fix a flat tyre, and the best page on the web is called mending a bicycle "
+            "puncture. <bookmark mark='a'/> It doesn't share a single useful word with you. <bookmark mark='b'/> "
+            "Everything we've built so far would miss it. <bookmark mark='c'/> You need a map on which things "
+            "that mean the same lie close together, whatever words they use."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(B.row(B.say_(r'flat tyre', '#5AC8FA', 100), B.say_(r'puncture', '#FFD166', 100), buff=1.2), r"two ways to say one thing"),
+                B.Panel(picture("venn > ?"), r"not one word in common"),
+                B.Panel(picture("!magnifier"), r"our engine would miss it"),
+                B.Panel(picture("map_dots"), r"a map of meanings"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(13, r"Dense retrieval", r"How do you find a passage that shares no words with the query?", lit=(2011, 2018, 2020), extra=((2011, r"J\'egou, \ Douze and Schmid: \ product quantization"),

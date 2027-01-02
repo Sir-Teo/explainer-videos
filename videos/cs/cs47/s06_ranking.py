@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, bar_chart, load, trace
 
@@ -9,11 +11,27 @@ from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes
 class Ranking(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tfidf()
         self.prp()
         self.bim()
         self.saturation()
         self.length()
+
+    def way_in(self):
+        with self.voiceover(
+            "You ask a library for the whale that bit off a captain's leg, and hundreds of pages match some of "
+            "your words. <bookmark mark='a'/> Nobody reads hundreds of pages. You read the first, perhaps the "
+            "second. <bookmark mark='b'/> So the whole art is in the order. <bookmark mark='c'/> Which words in "
+            "your question matter most, and how do you turn that into a number?"
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("whale > ?"), r"hundreds of pages match"),
+                B.Panel(picture("p1 > two_docs"), r"you read one or two"),
+                B.Panel(picture("trophy"), r"so the order is everything"),
+                B.Panel(picture("scales > ?"), r"which words weigh the most?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(5, r"From tf-idf to BM25", r"Which passage should come first?", lit=(1972, 1977, 1994), extra=((1972, r"Sp\"arck Jones: \ idf"),
@@ -164,14 +182,15 @@ class Ranking(WatchScene):
                              r"form, \ which never goes below zero", 12.4, font_size=20, color=HEAD)
         foot.to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "The binary independence model is the simplest estimate. <bookmark mark='a'/> Ranking by probability is "
-            "ranking by odds. <bookmark mark='b'/> Bayes' rule turns the odds around, and the prior odds are the same "
-            "for every passage, so they drop out. <bookmark mark='c'/> Treat a passage as present or absent terms, "
-            "independent given relevance. <bookmark mark='d'/> The log odds become a sum over the query terms the "
-            "passage contains, each weighted by how much likelier it is in relevant passages. <bookmark mark='e'/> "
-            "Knowing nothing about relevance, set p to one half; since almost every passage is irrelevant, set u to "
-            "the document frequency over N. Out comes idf, derived rather than guessed: Robertson and Spärck Jones, "
-            "1976."
+            
+            "Here is the simplest way to estimate it. <bookmark mark='a'/> Ranking by probability is the same as "
+            "ranking by odds. <bookmark mark='b'/> Bayes' rule turns the odds around, and one part is the same "
+            "for every passage, so it drops out. <bookmark mark='c'/> Now pretend that words turn up "
+            "independently of one another. They don't, but it makes the sum possible. <bookmark mark='d'/> The "
+            "score becomes a sum over your words that the passage contains, each weighted by how much likelier it "
+            "is in a relevant passage. <bookmark mark='e'/> If we know nothing about relevance, we call it "
+            "fifty-fifty. Since almost every passage is irrelevant, the other number is just how common the word "
+            "is. Out comes the rare-word weight we guessed before, and this time it's derived."
         ) as vo:
             self.play(FadeIn(head))
             for i, mk in enumerate("abcde"):
@@ -216,13 +235,14 @@ class Ranking(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         right.next_to(head, DOWN, buff=0.5).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "But that model counts a word once, however often it appears, and a passage that says whale twenty times "
-            "is likelier to be about whales. <bookmark mark='a'/> Stephen Harter's two-Poisson model of 1975 says a "
-            "passage either is about the term or is not, with the count Poisson in each case; the weight it implies "
-            "grows with the count and levels off. <bookmark mark='b'/> Robertson and Walker, in 1994, approximated it "
-            "with one curve: term frequency times k one plus one, over term frequency plus k one. It is one at a "
-            "single occurrence and rises towards k one plus one. <bookmark mark='c'/> With k one near zero, it is the "
-            "binary model again; as k one grows, raw counts."
+            
+            "But that model counts a word once, however often it appears. A passage that says whale twenty times "
+            "is surely more about whales. <bookmark mark='a'/> In 1975 Stephen Harter pictured two kinds of "
+            "passage: those that are really about a word, and those that only mention it. Follow that through, "
+            "and each extra mention counts for less, until the weight levels off. <bookmark mark='b'/> In 1994 "
+            "Robertson and Walker drew one simple curve that does the same. It starts at one for a single "
+            "mention, and climbs towards k one plus one. <bookmark mark='c'/> Turn k one down to nothing, and "
+            "only the first mention counts. Turn it up, and every mention counts in full."
         ) as vo:
             self.play(FadeIn(head), Create(g), FadeIn(right[0]))
             vo.wait_until("a")

@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, axes, grid_table, load, mono, tag_box,
                                    trace)
@@ -31,10 +33,26 @@ def flow(items, width, hbuff=0.12, vbuff=0.18):
 class Text(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.tokens()
         self.porter()
         self.zipf()
         self.heaps()
+
+    def way_in(self):
+        with self.voiceover(
+            "Type the word running into a search box. <bookmark mark='a'/> You would be annoyed if it ignored a "
+            "page that says run, or Running with a capital. <bookmark mark='b'/> But a computer sees only "
+            "letters. To it, those are three different words. <bookmark mark='c'/> So before it can search "
+            "anything, somebody has to decide what counts as the same word."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("magnifier > browser"), r"search for running"),
+                B.Panel(B.row(B.say_(r'run', '#4CD98A', 110), B.say_(r'Running', '#FFD166', 110), buff=1.2), r"you meant these too"),
+                B.Panel(picture("laptop > ?"), r"three strings of letters"),
+                B.Panel(B.row(B.say_(r'run', '#4CD98A', 100), B.say_(r'='), B.say_(r'running', '#5AC8FA', 100), B.say_(r'?', '#FFD166', 130), buff=0.5), r"what counts as the same word?"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(1, r"Words, \ stems and Zipf", r"What is a word, \ to a search engine?", lit=(1949, 1980), extra=((1949, r"Zipf: \ the principle of least effort"),
@@ -135,16 +153,15 @@ class Text(WatchScene):
         right = VGroup(meas, good, bad).arrange(DOWN, aligned_edge=LEFT, buff=0.45)
         right.next_to(head, DOWN, buff=0.6).to_edge(RIGHT, buff=0.35)
         with self.voiceover(
-            "Martin Porter published his stemmer in 1980, and it is still in wide use for English. "
-            "<bookmark mark='a'/> It uses no dictionary: about sixty suffix rules in five steps, applied in order. "
-            "Follow generalizations. Step one strips the plural. Step two turns ization into ize, step three turns "
-            "alize into al, and step four removes the al, leaving gener. <bookmark mark='b'/> A rule may fire only "
-            "if enough of the word would remain. Porter measures a stem by counting its vowel-consonant pairs: gener "
-            "has two, so its al can go, but riv has only one, so rival keeps its ending. <bookmark mark='c'/> Our "
-            "implementation reproduces all twenty of the published examples. It merges whaling and whales into "
-            "whale, and connection, connected and connecting into connect. <bookmark mark='d'/> It also errs: "
-            "general and generous both become gener, and ran never meets run. A lemmatizer, with a dictionary of "
-            "word forms, would fix both, at a price."
+            
+            "Martin Porter's stemmer of 1980 is still in wide use. <bookmark mark='a'/> It has no dictionary, "
+            "only about sixty rules for endings, in five steps. Follow generalizations. Off comes the plural. "
+            "Then ization becomes ize, alize becomes al, and the al goes too, leaving gener. <bookmark mark='b'/> "
+            "But it mustn't cut too far. Porter counts the vowel-consonant pairs that would be left. Gener has "
+            "two, so its al can go. Riv has only one, so rival keeps its ending. <bookmark mark='c'/> Our version "
+            "gets all twenty of the published examples right. Whaling and whales both become whale. <bookmark "
+            "mark='d'/> It makes mistakes too. General and generous both become gener, and ran never meets run. A "
+            "dictionary would fix both, at a price."
         ) as vo:
             self.play(FadeIn(head), FadeIn(start), FadeIn(VGroup(*tab.cells[0])), Create(tab.rule))
             vo.wait_until("a")

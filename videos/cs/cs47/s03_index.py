@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import random
 
+from explainer import storyboard as B
+from explainer.boards import picture
+from explainer.industry import draw as D
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load, mono, tag_box
 
@@ -9,9 +12,25 @@ from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, load
 class Index(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.matrix()
         self.postings()
         self.sorting()
+
+    def way_in(self):
+        with self.voiceover(
+            "You want every page of a thick book that mentions Paris. <bookmark mark='a'/> You could start at "
+            "page one and read. That's a weekend. <bookmark mark='b'/> Or you could turn to the back, find Paris "
+            "under P, and read off the page numbers. That's ten seconds. <bookmark mark='c'/> A search engine is "
+            "the index at the back of the biggest book in the world."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(D.book(2.4), r"where is Paris?"),
+                B.Panel(picture("eye > hourglass"), r"read it all: a weekend"),
+                B.Panel(B.row(B.say_(r'Paris', '#FFD166', 110), B.say_(r'12, 88, 301', '#4CD98A', 90), buff=0.9), r"look at the back: ten seconds"),
+                B.Panel(picture("world > magnifier"), r"the index of everything"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(2, r"The inverted index", r"Which passages contain this word?", lit=(1994, 2003), extra=((1994, r"Witten, \ Moffat and Bell: \ \textit{Managing Gigabytes}"),
@@ -214,5 +233,3 @@ class Index(WatchScene):
             self.play(FadeIn(notes[1]))
         self.wait(0.4)
         self.clear_scene()
-
-

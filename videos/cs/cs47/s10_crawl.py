@@ -3,6 +3,8 @@ from __future__ import annotations
 import hashlib
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import (BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, mono, module_box,
                                    tag_box, timeline_bar)
@@ -16,10 +18,27 @@ def h64(s: str) -> int:
 class Crawl(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.loop()
         self.frontier()
         self.simhash()
         self.scale()
+
+    def way_in(self):
+        with self.voiceover(
+            "Nobody keeps a list of all the web pages in the world. <bookmark mark='a'/> So how does a search "
+            "engine find them? It starts with a few, follows every link, and then every link on those pages. "
+            "<bookmark mark='b'/> Meanwhile the pages it has read keep changing behind its back. <bookmark "
+            "mark='c'/> And if it asks too fast, it can knock somebody's website over. It has to be quick, and it "
+            "has to be polite."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("world > ?"), r"nobody has a list of it"),
+                B.Panel(picture("browser > browser*3 > browser*9"), r"follow every link"),
+                B.Panel(picture("browser > repeat"), r"pages change behind its back"),
+                B.Panel(picture("outage"), r"ask too fast, and it breaks"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(9, r"Crawling the web", r"How do you keep a copy of the web, \ and keep it fresh?", lit=(1994, 2002), extra=((1994, r"Koster: \ robots.txt"), (1999, r"Heydon and Najork: \ Mercator"),

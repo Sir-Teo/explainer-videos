@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import math
 
+from explainer import storyboard as B
+from explainer.boards import picture
 from explainer.cs import *  # noqa: F403
 from videos.cs.cs47.common import BG, DATA, HEAD, KERN, LAM, NO, PART, YES, grid_table, load, tag_box
 
@@ -26,11 +28,27 @@ def _row(grades, size=0.62):
 class Evaluation(WatchScene):
     def construct(self):
         self.card()
+        self.way_in()
         self.precision()
         self.average()
         self.ndcg()
         self.ours()
         self.significance()
+
+    def way_in(self):
+        with self.voiceover(
+            "Two search engines answer your question, and you prefer the one on the left. <bookmark mark='a'/> Is "
+            "it better, or did you ask it an easy question? <bookmark mark='b'/> Your friend prefers the one on "
+            "the right. <bookmark mark='c'/> To settle it, you need a score that doesn't depend on who is "
+            "looking. Let's build one."
+        ) as vo:
+            B.storyboard(self, vo, "abc", [
+                B.Panel(picture("browser vs browser"), r"which one is better?"),
+                B.Panel(picture("dice"), r"or was the question easy?"),
+                B.Panel(picture("p1 vs p1"), r"two people, two opinions"),
+                B.Panel(picture("trophy > ?"), r"we need a fair score"),
+            ])
+        self.clear_scene()
 
     def card(self):
         self.chapter(6, r"Is the ranking good?", r"How do you know one ranking beats another?", lit=(1992, 2002), extra=((1992, r"the first TREC, \ at NIST"),
@@ -179,13 +197,13 @@ class Evaluation(WatchScene):
         ill = note(r"the illustrative ranking again", font_size=17).next_to(head, DOWN, buff=0.35).to_edge(LEFT,
                                                                                                       buff=0.6)
         with self.voiceover(
-            "But relevance comes in degrees, and readers rarely reach the bottom. Järvelin and Kekäläinen's measure "
-            "of 2002 handles both. <bookmark mark='a'/> Each passage gets a grade, and a gain of two to the grade "
-            "minus one, so a highly relevant passage is worth three relevant ones. <bookmark mark='b'/> Discount each "
-            "gain by the log of its rank plus one: rank one counts in full, rank ten under a third. The sum is the "
-            "discounted cumulative gain. <bookmark mark='c'/> Divide by the same sum for the ideal order of every "
-            "judged passage, and each query scores between zero and one, however many relevant passages it has. Here, "
-            "point eight zero."
+            
+            "But some answers are better than others, and readers rarely get to the bottom. A measure from 2002, "
+            "by Järvelin and Kekäläinen, handles both. <bookmark mark='a'/> Each passage gets a grade. A highly "
+            "relevant one is worth three that are merely relevant. <bookmark mark='b'/> Then each is marked down "
+            "for how far you have to scroll. The first place counts in full, and the tenth counts for less than a "
+            "third. Add them up. <bookmark mark='c'/> Now divide by the score of a perfect list, and every "
+            "question gets a mark between zero and one, however many good answers it has. Here, point eight zero."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ill), Create(base1), FadeIn(t1))
             vo.wait_until("a")
