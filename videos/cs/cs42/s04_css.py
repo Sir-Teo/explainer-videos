@@ -98,13 +98,13 @@ class Css(WatchScene):
         tie = [k + 1 for k, (s, t) in enumerate(ranked) if [x for _, x in ranked].count(t) > 1]
 
         def triple(sel, t, col):
-            m = MathTex(r"(", f"{t[0]}", r",\,", f"{t[1]}", r",\,", f"{t[2]}", r")", font_size=44, color=col)
+            m = MathTex(r"(\,", f"{t[0]}", r"\;,\,", f"{t[1]}", r",\,", f"{t[2]}", r")", font_size=44, color=col)
             return VGroup(mono(sel, size=18, color=col), m).arrange(RIGHT, buff=0.35)
         tc = triple(".a.b.c", ranked[r_cls - 1][1], LAM)
         ti = triple("#main", ranked[r_id - 1][1], HEAD)
         cmp = VGroup(tc, ti).arrange(DOWN, buff=0.4, aligned_edge=RIGHT).move_to([3.9, 1.6, 0])
-        first = VGroup(SurroundingRectangle(tc[1][1], color=WHITE, buff=0.08),
-                       SurroundingRectangle(ti[1][1], color=WHITE, buff=0.08))
+        first = VGroup(SurroundingRectangle(tc[1][1], color=WHITE, buff=0.06),
+                       SurroundingRectangle(ti[1][1], color=WHITE, buff=0.06))
         notes = VGroup(
             wrapped_label(r"compared like words in a dictionary: \ ids first; \ classes only if the ids tie; \ "
                           r"tags only if both tie", 5.6, font_size=19, color=WHITE),

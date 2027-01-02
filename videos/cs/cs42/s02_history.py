@@ -88,7 +88,7 @@ class History(WatchScene):
         boxes_.arrange(RIGHT, buff=0.35).next_to(doc_t, DOWN, buff=0.3)
         links_ = VGroup(*[Arrow(boxes_[k].get_right(), boxes_[k + 1].get_left(), buff=0.04, stroke_width=1.5,
                                 color=GREY_B, max_tip_length_to_length_ratio=0.3) for k in range(2)])
-        vague = label(r"``Vague but exciting''", font_size=21, color=HEAD).rotate(0.12).next_to(doc, UR, buff=-0.35)
+        vague = label(r"``Vague but exciting''", font_size=21, color=HEAD).next_to(doc, UP, buff=0.12).align_to(doc, RIGHT)
         prop = VGroup(doc, doc_t, boxes_, links_, vague)
         cap = wrapped_label(r"the first HTTP: \ one line in, \ one document out, \ then the connection closes; \ "
                             r"no headers, \ no status codes", 12.4, font_size=20, color=GREY_A).to_edge(DOWN, buff=0.5)
