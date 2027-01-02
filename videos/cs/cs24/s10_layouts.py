@@ -31,7 +31,7 @@ class Layouts(WatchScene):
             "you arrange its shelf?"
         ) as vo:
             B.storyboard(self, vo, "abc", [
-                B.Panel(picture("sack + house + basket"), r"everything is somewhere else"),
+                B.Panel(picture("sack + house + cart"), r"everything is somewhere else"),
                 B.Panel(B.row(B.pic('clock', 2.4), B.say_(r'30 min', '#FF7A7A', 110), buff=0.8), r"three steps, half an hour"),
                 B.Panel(picture("shelf"), r"the same things, side by side"),
                 B.Panel(B.row(D.shelf(2.4), B.arrow(), D.chip(2.0), buff=0.7), r"how should numbers be arranged?"),

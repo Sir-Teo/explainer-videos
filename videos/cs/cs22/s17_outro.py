@@ -38,7 +38,7 @@ class Outro(WatchScene):
                 (B.pic("mosaic_cells"), r"Voronoi, \ Delaunay, \ lifting", HEAD),
                 (B.pic("dice"), r"backwards analysis", CTRL),
                 (VGroup(*[Dot([x, y, 0], radius=0.11, color="#F6C453" if 0.7 < x < 2.3 and 0.4 < y < 1.5 else GREY_B) for x, y in ((0.2, 0.3), (0.5, 1.6), (1, 0.8), (1.4, 1.3), (1.9, 0.6), (2.1, 1.2), (2.7, 1.7), (2.9, 0.5), (1.6, 0.1), (1.3, 1.9))], Rectangle(width=1.6, height=1.1, stroke_width=6, color="#F6C453").move_to([1.5, 0.95, 0])), '2D kd-tree range reporting', COST),
-            ], cols=3, vo=vo, marks=["exact integer", "five convex-hull", "swept intersections", "Voronoi Delaunay", "Random order", "Range queries"])
+            ], cols=3, vo=vo, marks=["ask left", "tightest fence", "streets cross", "borders between", "A shuffle", "Cafés on"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

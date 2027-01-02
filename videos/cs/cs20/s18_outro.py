@@ -27,7 +27,7 @@ class Outro(WatchScene):
             "So what did the coins buy us? A way to check a product without doing it again, and to compare two "
             "enormous files with sixteen bytes. The weakest spot in a network, found with our eyes shut. Primes. "
             "A drunkard who solves puzzles. The power of a second glance. Sets that forget their members. The top "
-            "twenty words of thirty novels, in eighteen kilobytes. And proofs that things exist which nobody has "
+            "twenty words of thirty novels, in eighteen kilobytes, and a crowd counted from one lucky streak. And proofs that things exist which nobody has "
             "seen, along with ways to take the coins back out."
         )
         ) as vo:
@@ -39,7 +39,7 @@ class Outro(WatchScene):
                 (pix.cells("01101001", lit=(1, 2, 4, 7)), r"Bloom filters", HEAD),
                 (pix.grid(((1, 0, 2, 0, 1), (0, 2, 1, 1, 0), (2, 0, 0, 1, 1)), side=0.6, colors={0: "#263044", 1: "#5BA8FF", 2: "#F6C453"}), r"Count-Min: \ ledger row 9", COST),
                 (pix.bits("00001"), r"HyperLogLog", CTRL),
-            ], cols=3, vo=vo, marks=["Freivalds' check", "Karger's random", "Miller–Rabin", "Bloom filters", "and Count-Min", "HyperLogLog the"])
+            ], cols=3, vo=vo, marks=["check a product", "weakest spot", "Primes", "Sets that", "The top twenty", "a crowd counted"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

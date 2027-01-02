@@ -156,7 +156,7 @@ class Frontier(WatchScene):
         ) as vo:
             B.storyboard(self, vo, "abcdef", [
                 B.Panel(B.then(B.pair(B.pic("code_page")), B.pair(pix.box("kernel", "#5BA8FF", 60))), r"your code, inside the kernel"),
-                B.Panel(B.pair(D.calculator(1.8), B.pic("funnel"), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"count, filter, guard"),
+                B.Panel(B.pair(D.calculator(1.8), B.pic("sieve"), B.pic("lock"), h=2.2, w=3.0, buff=0.6), r"count, filter, guard"),
                 B.Panel(B.pair(D.magnifier(), B.pic("code_page"), B.pic("shield_check"), h=2.2, w=3.0, buff=0.6), r"first a check: it ends, and stays in bounds"),
                 B.Panel(B.then(B.pair(pix.box("bytecode", "#B79CFF", 48)), B.pair(D.chip(1.6))), r"then real machine code"),
                 B.Panel(B.pair(B.pic("world"), D.server_rack(2.4), h=2.6, w=3.6, buff=0.7), r"large websites run on it"),

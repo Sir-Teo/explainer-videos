@@ -34,13 +34,13 @@ class Outro(WatchScene):
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [
-                (B.row(pix.box("max", YES, 60), pix.math("=", YES, 110), pix.box("min", YES, 60), buff=0.3), r"duality's certificate", YES),
                 (B.pic("polytope"), r"simplex: \ walk the edges", DATA),
                 (pix.graph({0: (0, 0), 1: (1.7, 0), 2: (1.7, 1.7), 3: (0, 1.7), 4: (0.7, 0.6), 5: (2.4, 0.6), 6: (2.4, 2.3), 7: (0.7, 2.3)}, [(0, 1), (1, 2), (2, 3), (3, 0), (4, 5), (5, 6), (6, 7), (7, 4), (0, 4), (1, 5), (2, 6), (3, 7)], hot=[(0, 1), (1, 2), (2, 3), (3, 7), (6, 7), (5, 6), (4, 5)], names={k: "" for k in range(8)}, r=0.16), r"Klee--Minty; \ smoothed analysis", NO),
+                (B.row(pix.box("max", YES, 60), pix.math("=", YES, 110), pix.box("min", YES, 60), buff=0.3), r"duality's certificate", YES),
                 (pix.cells(("0", "1", "-1", "0"), lit=(1, 2)), r"free integrality", HEAD),
                 (VGroup(pix.ring(7), pix.path(((-2, -0.9), (2, 1.1)), "#F6C453", 12)), r"a random hyperplane", LAM),
                 (B.pic("heights"), r"online; \ multiplicative weights", COST),
-            ], cols=3, vo=vo, marks=["linear programs", "a feasible-basis", "Klee-Minty instances", "total unimodularity", "hyperplane rounding", "multiplicative weights"])
+            ], cols=3, vo=vo, marks=["walk uphill", "a building made", "Prices that", "Dances that", "children on", "ten friends"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

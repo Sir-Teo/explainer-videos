@@ -38,7 +38,7 @@ class Outro(WatchScene):
                 (B.pic("taxi"), r"city expansion count", LAM),
                 (B.pic("water_pump"), r"flows", CTRL),
                 (pix.graph({"a": (0, 0), "b": (2, 0), "c": (1, 1.7), "d": (1, 0.62)}, ["ab", "bc", "ac", "ad", "bd", "cd"], colors={"a": "#FF7A7A", "b": "#4CD98A", "c": "#F6C453", "d": "#5BA8FF"}, names={k: "" for k in "abcd"}, r=0.3), r"planarity", FUNC),
-            ], cols=3, vo=vo, marks=["Euler circuits", "depth-first intervals", "We proved", "compared actual", "feasible flows", "planar colouring"])
+            ], cols=3, vo=vo, marks=["Counting ways", "going deep", "Dijkstra got", "a good guess", "narrowest line", "a sheet of"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

@@ -37,7 +37,7 @@ class Outro(WatchScene):
                 (B.pic("waves_match"), r"the FFT", LAM),
                 (pix.grid(((2, 1, 1, 1), (1, 2, 1, 1), (1, 1, 2, 2), (0, 0, 0, 2)), side=0.6, colors={0: "#263044", 1: "#5BA8FF", 2: "#F6C453"}), r"dynamic programming", CTRL),
                 (B.pic("puzzle"), r"dancing links", FUNC),
-            ], cols=3, vo=vo, marks=["Greedy algorithms", "Karatsuba's three", "Strassen's seven", "The fast", "Dynamic programming", "Backtracking and"])
+            ], cols=3, vo=vo, marks=["Greedy and", "Karatsuba's three", "Strassen's seven", "The fast", "Dynamic programming", "dancing links"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

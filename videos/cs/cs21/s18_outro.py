@@ -37,7 +37,7 @@ class Outro(WatchScene):
                 (mono("annb$aa", 40, HEAD), r"the BWT and FM-index", HEAD),
                 (B.row(D.book(2.2), B.arrow(0.9), D.book(1.0), buff=0.35), r"Lempel--Ziv; \ ANS", CTRL),
                 (B.pic("two_docs"), 'Myers: \\ insertions/deletions', COST),
-            ], cols=3, vo=vo, marks=["Knuth Morris", "Boyer and", "a suffix array", "The Burrows–Wheeler", "Lempel–Ziv Huffman", "Alignment Myers'"])
+            ], cols=3, vo=vo, marks=["learns from", "skips what", "a sorted list", "a strange transform", "zip files", "to git"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(

@@ -142,7 +142,7 @@ class Estimation(WatchScene):
                 B.Panel(B.row(B.pic("clock", 2.4), pix.math("?", HEAD, 180), buff=0.9), r"what helps?", HEAD),
                 B.Panel(B.row(pix.math(r"80\%", YES, 180), label(r"by the 15th", font_size=80, color=YES), buff=0.9), r"a chance and a date, never a date alone", YES),
                 B.Panel(B.row(B.pic("hist", 2.8), B.arrow().rotate(PI), label(r"ours?", font_size=84, color=HEAD), buff=0.7), r"start from how long the others took", HEAD),
-                B.Panel(B.row(B.pic("scissors", 2.0), pix.over(pix.box(r"scope", YES, 60, w=3.4), pix.box(r"quality", GREY_B, 60, w=3.4), buff=0.3), buff=0.9), r"cut the scope, not the quality", WHITE),
+                B.Panel(B.row(B.pic("snip", 2.0), pix.over(pix.box(r"scope", YES, 60, w=3.4), pix.box(r"quality", GREY_B, 60, w=3.4), buff=0.3), buff=0.9), r"cut the scope, not the quality", WHITE),
             ])
         self.clear_scene()
 

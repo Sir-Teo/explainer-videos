@@ -38,7 +38,7 @@ class Outro(WatchScene):
                 (B.row(pix.tree(("b", ("a", "1", "2"), "3"), lit=(1,)), B.arrow(0.9), pix.tree(("a", "1", ("b", "2", "3")), lit=(0,)), buff=0.4), r"the access lemma", YES),
                 (pix.graph({"a": (0, 1.3), "b": (-1.1, 0), "c": (1.1, 0), "d": (3.2, 1.3), "e": (3.2, 0)}, ["ba", "ca", "ed"], directed=True, lit=("a", "d")), r"union--find", HEAD),
                 (pix.job(), r"the Job, \ projected", COST),
-            ], cols=3, vo=vo, marks=["Birthday probabilities", "collision resolution", "balanced trees", "splaying uses", "Heap and", "native event"])
+            ], cols=3, vo=vo, marks=["Chance brings", "A random hash", "balanced trees", "splay trees", "union-find knows", "the Job"])
         self.wait(0.5)
         self.clear_scene()
         self.checkpoint(
