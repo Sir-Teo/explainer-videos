@@ -79,7 +79,17 @@ class Data(WatchScene):
         self.clear_scene()
 
     def subtyping(self):
-        with self.voiceover("Subtyping specifies which replacements preserve an interface's guarantees. <bookmark mark='a'/> A value of subtype S can be used where a T is expected under the language's subtype rules. A Dog can supply an Animal interface. <bookmark mark='b'/> For ordinary function subtyping, the replacement accepts at least the promised inputs and returns a sufficiently specific result. A function that can handle every Animal can serve a caller that supplies only Dogs. <bookmark mark='c'/> Results are covariant; arguments are contravariant. The arrows in the rule point in opposite directions for that reason. <bookmark mark='d'/> An unchecked mutable array both produces and consumes elements. Allowing Dog arrays to be used as writable Animal arrays would let a caller insert a Cat. Invariance prevents that substitution. Read-only views or runtime store checks permit other designs, with different contracts and costs.") as vo:
+        with self.voiceover(
+            "You asked for an animal, and I bring you a dog. Fine. When is a swap like that safe? "
+            "<bookmark mark='a'/> If S is a kind of T, then an S will do wherever a T is wanted. A "
+            "dog will do for an animal. <bookmark mark='b'/> Now swap functions instead. You need "
+            "somebody to look after your dog. A vet who treats any animal will do. A vet who only "
+            "treats poodles won't. <bookmark mark='c'/> So results may be more special, but what a "
+            "function accepts must be more general. The two arrows point in opposite ways. "
+            "<bookmark mark='d'/> And here's the trap. Is a list of dogs a list of animals? If you "
+            "only read it, yes. But if I may write to it, I can put a cat in, and you still think "
+            "they're all dogs. So a list you can change has to match exactly. Java allowed it for "
+            "arrays, and has to check every write while the program runs.") as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(pix.box(r"plug", DATA, 66), B.arrow(), pix.box(r"socket", HEAD, 66), label("?", font_size=150, color=HEAD), buff=0.6), r"what may stand in for what?", HEAD),
                 B.Panel(B.row(pix.box(r"Dog", YES, 72), B.arrow(1.4), pix.box(r"Animal", DATA, 72, w=5, h=2.4), buff=0.7), r"a Dog goes wherever an Animal is expected", YES),

@@ -138,14 +138,14 @@ class Rowhammer(WatchScene):
             (r"a reliability margin \\ quietly became a security boundary", YES),
         )]).arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to(RIGHT * 3.75 + DOWN * 0.1)
         with self.voiceover(
-            "Why did this appear only around 2010? <bookmark mark='a'/> Scaling often shrinks cells and packs "
-            "rows closer, though vulnerability varies by device and mitigation, and a cell now holds only tens of "
-            "thousands of electrons, or fewer. <bookmark mark='b'/> Opening a row swings its word line from zero "
-            "to full voltage, and the electrical coupling into the neighbouring rows, together with charge "
-            "trapped in the silicon between them, speeds up their leakage a little every time. <bookmark "
-            "mark='c'/> The sixty-four millisecond refresh interval was chosen for ordinary leakage, with a "
-            "safety margin, which does not by itself guarantee safety against repeated neighboring-row activity. "
-            "A reliability margin had quietly become a security boundary, and nobody had been guarding it."
+            "Why did this appear only around 2010? <bookmark mark='a'/> Because cells got small and "
+            "close together. A cell now holds only tens of thousands of electrons, or fewer. "
+            "<bookmark mark='b'/> Every time a row is opened, its word line swings from zero to full "
+            "voltage. The rows next door feel that swing, and each time they leak a little faster. "
+            "<bookmark mark='c'/> The sixty-four millisecond refresh was chosen for ordinary "
+            "leaking, with some margin. Nobody had planned for a neighbour slamming the door a "
+            "hundred thousand times. A margin meant for reliability had quietly become a wall "
+            "against attackers, and nobody was guarding it."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl), Create(thr), FadeIn(tl), Create(calm), FadeIn(cl))
             vo.wait_until("a")

@@ -100,11 +100,13 @@ class PebbleVM(WatchScene):
         ).arrange(DOWN, buff=0.15).next_to(tab, DOWN, buff=0.45)
         with self.voiceover(
             (
-            "Two implementations give us an opportunity to cross-check. <bookmark mark='a'/> Run the same "
-            "in-range Job passage on the Python reference VM and the Pebble implementation. Their output, "
-            "bytecode work, collection counts, copied words and deepest stack are checked as shown. <bookmark "
-            "mark='b'/> This is finite cosimulation evidence for these programs and heap settings. A mismatch would still be valuable: it would identify a concrete counterexample to "
-            "investigate."
+            "We now have two machines for the same bytecode: one in Python, and one in Pebble's own "
+            "code. Let's set one to check the other. <bookmark mark='a'/> Both get the same passage "
+            "of the Job. Then we compare everything: what they print, how many steps they take, how "
+            "often they clean up, how much they copy, and how deep the stack gets. It all agrees. "
+            "<bookmark mark='b'/> Two witnesses who agree aren't a proof, because they could share a "
+            "mistake. But if they ever disagreed, we'd know at once that one of them is wrong, and "
+            "exactly where to look."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.rule), *[FadeIn(c) for c in tab.cells[0]])

@@ -54,7 +54,14 @@ class Simd(WatchScene):
             g, LEFT, buff=0.2)
         xl = VGroup(xl, yl)
         with self.voiceover(
-            "In 1966 Michael Flynn classified computers by instruction streams and data streams. <bookmark mark='a'/> One instruction stream and one data stream is the simple SISD abstraction. A modern CPU can combine this execution model with vector instructions and other forms of parallelism. <bookmark mark='b'/> Multiple independent instruction streams working on different data give MIMD: multiple cores or machines. <bookmark mark='c'/> SIMD applies one instruction to a vector of logical data lanes. It amortizes instruction control across those elements. The implementation chooses how wide instructions map onto its execution hardware."
+            "In 1966 Michael Flynn sorted computers with two questions: how many lists of "
+            "instructions, and how many streams of data? <bookmark mark='a'/> One list and one "
+            "stream is the simplest: one cook, one pot. <bookmark mark='b'/> Many lists, each with "
+            "data of its own, is a kitchen full of cooks who each follow their own recipe. That's "
+            "your computer's cores. <bookmark mark='c'/> And then there's one list for many pieces "
+            "of data: a single cook with a knife that has eight blades. One chop, eight slices. It's "
+            "called SIMD, and it saves the trouble of giving the same order eight times. Modern "
+            "chips mix all three."
         ) as vo:
             self.play(FadeIn(head), run_time=0.5)
             for mk, k in zip('abc', (0, 3, 1)):
@@ -143,7 +150,15 @@ class Simd(WatchScene):
         auto = note(r"linear-scan strategy, \ different layout; \ top twenty checked against the reference",
                     font_size=17).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            f"We wrote the Job in C with the same linear-scan dictionary strategy but a different data layout and implementation, ran it on all thirty novels on this computer, and checked its top twenty against the reference. <bookmark mark='a'/> The scalar version, one entry per iteration, takes {a:.0f} seconds. <bookmark mark='b'/> The AVX2 version takes {b:.0f}. <bookmark mark='c'/> {a / b:.0f} times faster, not thirty-two, and the reasons are instructive. Entries with the same length as the word still need a letter-by-letter comparison. And the rest of the program is not vectorized at all. Early exits and candidate comparisons make automatic vectorization harder. Here we explicitly use AVX2 intrinsics."
+            f"We wrote the Job in C, looking through the words one after another, and ran it on all "
+            f"thirty novels. Both versions get the top twenty exactly right. <bookmark mark='a'/> One "
+            f"word at a time, it takes {a:.0f} seconds. <bookmark mark='b'/> With the wide "
+            f"instructions of AVX2, {b:.0f}. <bookmark mark='c'/> That's {a / b:.0f} times faster. "
+            f"But each instruction checks thirty-two entries at once, so why not thirty-two times? "
+            f"Because finding a word of the right length is only the start. Then the letters have to "
+            f"be compared, and the rest of the program still goes one step at a time. We also had to "
+            f"write the wide instructions ourselves. A loop that may stop at any moment is hard for a "
+            f"compiler to widen."
         ) as vo:
             self.play(FadeIn(head), FadeIn(ch[0]), FadeIn(ch.names), FadeIn(auto))
             vo.wait_until("a")

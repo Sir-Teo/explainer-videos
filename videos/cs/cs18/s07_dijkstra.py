@@ -174,13 +174,13 @@ class Dijkstra(WatchScene):
         src = Dot(at(pos[tuple(d["source"])]), radius=0.1, color=WHITE)
         pts = label(f"{words(d['n'])} intersections, \\ {words(d['m'])} roads; \\ arterials \\ (gold) \\ cost $0.35$ times geometric length", font_size=20, color=GREY_B).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "Here is Dijkstra on a synthetic city of two thousand four hundred intersections. <bookmark "
-            "mark='a'/> A dot appears when an intersection is settled, coloured by its distance from the "
-            "source. <bookmark mark='b'/> Gold arterial edges cost zero point three five times their "
-            "geometric length, so the wavefront advances farther along them; these are synthetic travel "
-            "costs. <bookmark mark='c'/> A point-to-point query settles vertices in distance order until "
-            "the destination is selected. How much of the city that includes depends on the destination. "
-            "Chapter nine compares exact alternatives on fixed queries."
+            "Let it loose on a city with two thousand four hundred crossings. We made the city up. "
+            "<bookmark mark='a'/> A dot lights up when its shortest time is settled, and its colour "
+            "shows how far away it is. <bookmark mark='b'/> The gold roads are fast. Driving on them "
+            "takes about a third of the time, so the wave races ahead along them. "
+            "<bookmark mark='c'/> If you only want to go to one place, you can stop as soon as it "
+            "lights up. But by then, how much of the city have you searched, in directions you'd "
+            "never drive? In chapter nine we'll stop that waste."
         ) as vo:
             self.play(FadeIn(head), FadeIn(roads), FadeIn(src), FadeIn(pts))
             vo.wait_until("a")

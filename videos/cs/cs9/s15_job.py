@@ -97,12 +97,13 @@ class Job(WatchScene):
         lat = j["clocks"]["pebble"]["latencies"]
         dram_s = sc["line_reads"] * lat[3] / (884.9557522123894e6)
         with self.voiceover(
-            "Here is a deliberately serialized waiting-budget calculation. <bookmark mark='a'/> Assign the selected "
-            "large-working-set delay to every abstract table-line visit, convert it at the Pebble clock, and "
-            "allow no overlap. <bookmark mark='b'/> The product is the displayed number of minutes. It is neither a "
-            "measured no-cache corpus execution nor a general lower or upper bound for actual runtime: real transfer "
-            "size, reuse, bandwidth, parallelism and instruction work all matter. <bookmark mark='c'/> Compare it "
-            "with the fitted ledger only as an illustration of how assumptions change the apparent cost."
+            "What if there were no caches at all? Let's do a sum on the back of an envelope. "
+            "<bookmark mark='a'/> Take every visit to the table of words. Make each one wait the "
+            "full time it takes to reach big, slow memory, one after another, never two at once. "
+            "<bookmark mark='b'/> It comes to this many minutes. No real machine would be quite so "
+            "bad, because it would overlap some of the waiting. Nobody ran this; it's just a "
+            "multiplication. <bookmark mark='c'/> But put it beside what the Job really costs, and "
+            "you can see what the caches have been doing for us, without a word, all along."
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(D.chip(2.0), pix.math(r"\cdots", GREY_C, 150), pix.cells([""] * 8, color=GREY_B, side=0.6), buff=0.7), r"and with no cache at all?", HEAD),

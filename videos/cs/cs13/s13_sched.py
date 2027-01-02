@@ -128,7 +128,19 @@ class Schedule(WatchScene):
             label(r"why: \ inverted loops branch \textit{backward} every iteration, \ and this pipeline predicts "
                   r"``not taken''", font_size=20, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).next_to(cap, DOWN, buff=0.4)
-        with self.voiceover(f"Now measure the generated code on Part 7's simulated pipeline, using the same {s['bytes']:,}-byte passage. <bookmark mark='a'/> Compare the hand-written program, the compiled array program, its scheduled form and the compiled list program. <bookmark mark='b'/> Scheduling removes {a['load_use'] - a2['load_use']:,} of the compiled array program's {a['load_use']:,} load-use stall cycles. The remaining dependency chains limit this local scheduler's opportunities. <bookmark mark='c'/> Relative to hand-written code, the compiled array instruction count changes by {100 * (a['instructions'] / h['instructions'] - 1):+.1f} percent, while its cycle count changes by {100 * (a['cycles'] / h['cycles'] - 1):+.1f} percent. <bookmark mark='d'/> In this configuration, every conditional branch is predicted not taken. The inverted loops repeatedly take their conditional back branches, creating flushes. The next comparison changes the predictor while keeping this program and input fixed.") as vo:
+        with self.voiceover(
+            f"Fewer instructions is nice, but what about time? We ran the code on Part 7's pipeline, "
+            f"with {s['bytes']:,} bytes of the novel. <bookmark mark='a'/> Here are the hand-written "
+            f"program, the compiled one, the compiled one after reordering, and the version with "
+            f"lists. <bookmark mark='b'/> Reordering saves {a['load_use'] - a2['load_use']:,} of the "
+            f"{a['load_use']:,} cycles lost to waiting for a load. For the rest, there was nothing "
+            f"useful to do in the meantime. <bookmark mark='c'/> Compared with the hand-written "
+            f"program, the instruction count changes by "
+            f"{100 * (a['instructions'] / h['instructions'] - 1):+.1f} percent, but the cycle count "
+            f"by {100 * (a['cycles'] / h['cycles'] - 1):+.1f} percent. Why so much worse? "
+            f"<bookmark mark='d'/> Because this pipeline always guesses that a branch won't be taken. "
+            f"And we turned our loops upside down, so that their branch is taken nearly every time. "
+            f"Next, let's give it a better guesser.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(tab), FadeIn(cap), run_time=0.6)
             vo.wait_until('a')

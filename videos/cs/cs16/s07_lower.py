@@ -145,14 +145,16 @@ class Lower(WatchScene):
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            "Now assume n distinct keys and a binary comparison model. <bookmark mark='a'/> A correct sort must "
-            "distinguish n factorial input orders, requiring at least that many leaves. Its worst-case depth is "
-            "at least log base two of n factorial. Stirling gives n log n minus about one point four four n, plus "
-            "lower-order terms. <bookmark mark='b'/> Each binary answer supplies at most one bit of information. "
-            "<bookmark mark='c'/> If all distinct-key permutations are equally likely, the average leaf depth is "
-            "also at least log n factorial. The distribution matters: a promise that input is already sorted "
-            "changes the average-case question. In this unrestricted comparison problem, merge sort and heapsort "
-            "have optimal asymptotic worst-case growth."
+            "How many questions does it take to sort? It's like the game of twenty questions. "
+            "<bookmark mark='a'/> There are n factorial ways the cards could be lying, and your "
+            "questions have to tell every one of them apart. Each answer is yes or no, so k "
+            "questions can tell apart at most two to the k. That means you need at least the "
+            "logarithm of n factorial, which is about n log n, minus one point four four n. "
+            "<bookmark mark='b'/> In other words, one comparison can't tell you more than one bit. "
+            "<bookmark mark='c'/> Even on average, over all the ways to shuffle, you can't do "
+            "better. Of course, if somebody tells you that the cards are nearly in order, it's a "
+            "different game. But with no hints, merge sort and heapsort are about as good as "
+            "comparing will ever get."
         )
         ) as vo:
             self.play(FadeIn(head))

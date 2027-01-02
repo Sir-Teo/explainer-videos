@@ -80,13 +80,12 @@ class Outro(WatchScene):
             (r"interviews", "BFS, \\ DFS, \\ topological sort, \\ Dijkstra and union--find are useful building blocks"),
         ])
         with self.voiceover(
-            "In practice, routing systems may use contraction hierarchies, landmark bounds, other "
-            "preprocessing or direct searches, depending on updates and objectives. Build systems combine"
-            " dependency ordering with caching and invalidation. OSPF uses shortest-path computation on "
-            "link-state data, while BGP adds path attributes and policy; it is not simply a shortest "
-            "numeric-distance solver. Graph databases and fraud analysis use reachability, cycles and "
-            "neighbourhood queries. These algorithms are "
-            "useful building blocks whose application assumptions still need checking."
+            "Where do you meet all this? Your map app prepares shortcuts in advance, so that it can "
+            "answer in an instant. A build tool sorts its jobs in order, and skips the ones it has "
+            "done. Inside a company's network, the routers run Dijkstra's algorithm themselves. "
+            "Between companies, money and contracts have a say as well, so the shortest way doesn't "
+            "always win. And when a bank looks for fraud, it looks for circles: money that goes out "
+            "through five accounts and comes home again."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)

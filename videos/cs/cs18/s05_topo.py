@@ -131,14 +131,14 @@ class Topo(WatchScene):
 
     def uses(self):
         with self.voiceover(
-            "Topological order applies when dependencies form a directed acyclic graph. <bookmark "
-            "mark='a'/> It orders compilation prerequisites and acyclic spreadsheet recalculation. In a "
-            "DFS forest, decreasing finish time orders the graph after its back edges are removed; a "
-            "control-flow graph itself may still have loops. Package managers may need extra policy for "
-            "cycles, versions and optional dependencies. <bookmark mark='b'/> A longest path in a DAG is "
-            "also computed in one topological pass. With task durations as weights, unlimited workers and"
-            " no other resource or communication costs, the critical-path length is the minimum project "
-            "completion time."
+            "Where do you meet this? Anywhere one thing has to wait for another. "
+            "<bookmark mark='a'/> A build tool compiles the parts in this order. A spreadsheet works "
+            "out its cells in this order. And if your package manager ever tells you about a "
+            "circular dependency, this is the step that failed. <bookmark mark='b'/> There's a "
+            "bonus. Write on each task how many days it takes. Go through them in order once, and "
+            "for each one note the earliest day it could be finished. The last of those numbers is "
+            "the shortest the whole project can take, however many people you hire. The chain behind "
+            "it is called the critical path. It's the one to worry about."
         ) as vo:
             B.storyboard(self, vo, "ab", [
                 B.Panel(B.row(pix.graph({"a": (-2.6, 0), "b": (0, 1.1), "c": (0, -1.1), "d": (2.6, 0)}, ["ab", "ac", "bd", "cd"], directed=True, r=0.45), B.arrow(), pix.cells(tuple("abcd"), color=YES, side=1.1, size=60), buff=0.7), r"dependencies in, an order out", HEAD),

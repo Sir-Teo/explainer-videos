@@ -85,14 +85,14 @@ class Oblivious(WatchScene):
                       label(r"recursive \ (oblivious)", font_size=20, color=YES)).arrange(
             DOWN, aligned_edge=LEFT, buff=0.2).to_edge(RIGHT, buff=0.4).shift(UP * 0.8)
         with self.voiceover(
-            "The experiment transposes a row-major matrix and simulates a cold fully associative LRU cache. Each "
-            "output element contributes two address references, one to the input and one to the output. The vertical "
-            "axis is allocation misses per reference; it excludes dirty write-backs. <bookmark mark='a'/> The "
-            "row-by-row traversal has poor output locality at small capacities. <bookmark mark='b'/> A fixed "
-            "thirty-two-by-thirty-two block changes the curve, reaching the cold line-fill floor from four kibibytes "
-            "in this experiment. <bookmark mark='c'/> The recursive traversal reaches that floor across all "
-            "displayed capacities. One eighth here means one fill per eight references, or one quarter of a fill per "
-            "output element."
+            "Let's turn a matrix on its side, in three ways, and count how often each one misses in "
+            "a simulated cache. Lower is better, and the axis along the bottom is the size of the "
+            "cache. <bookmark mark='a'/> Row by row is the obvious way. It reads neatly and writes "
+            "all over the place, and a small cache can't cope. <bookmark mark='b'/> Work in blocks "
+            "of thirty-two by thirty-two, and from four kibibytes up it's as good as it can be. "
+            "<bookmark mark='c'/> Now cut the matrix in half, and in half again, and keep going. "
+            "That way is the best at every size we tried, and nobody had to tell it how big the "
+            "cache was."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(xl), Create(ideal), FadeIn(il))
             for mk, k in zip("abc", range(3)):
@@ -136,14 +136,13 @@ class Oblivious(WatchScene):
         memory.arrange(RIGHT, buff=.04).move_to(DOWN * 1.85)
         assert len(order) == len(set(order)) == 15
         with self.voiceover(
-            "A static search layout can use recursive clustering too. <bookmark mark='a'/> For a balanced binary "
-            "tree, the van Emde Boas layout stores a recursively arranged top tree, followed by recursively arranged "
-            "lower subtrees. <bookmark mark='b'/> Under the usual block-transfer assumptions, a root-to-leaf search "
-            "uses order one plus log base B of n block transfers. The extra one handles even a tree that fits in a "
-            "block. This is a layout bound, not a claim about arbitrary unbalanced trees, dynamic updates or "
-            "physical search latency. <bookmark mark='c'/> A B-tree instead chooses node capacity with the block "
-            "size in mind. Both approaches organize related search steps to reduce data movement, under their "
-            "respective models."
+            "The same trick works for searching a tree. <bookmark mark='a'/> Cut the tree across the "
+            "middle. Store the top half together, then each of the little trees below it, and cut "
+            "every one of those the same way. This is the van Emde Boas layout. <bookmark mark='b'/> "
+            "A search goes from the root to a leaf, and on the way it touches only about log n over "
+            "log B blocks, whatever the block size B happens to be. <bookmark mark='c'/> A B-tree "
+            "gets there by another road: it asks how big a block is, and builds its nodes to fit. "
+            "Both follow one idea. Keep together the things you'll need one after another."
         ) as vo:
             self.play(FadeIn(head), FadeIn(items[0]))
             self.play(FadeIn(regions), Create(edges), FadeIn(nodes), FadeIn(memory))

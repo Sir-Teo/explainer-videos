@@ -128,16 +128,17 @@ class Pumping(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).next_to(head, DOWN, buff=0.5)
         with self.voiceover(
             (
-            "The distinction matters when reading programs. <bookmark mark='a'/> If balanced parentheses were "
-            "regular, intersecting them with the regular pattern opening-brackets-star then closing-brackets-star "
-            "would leave equal numbers of opens and closes, a language the same pumping argument rules out. "
-            "<bookmark mark='b'/> Ordinary finite automata therefore cannot validate arbitrary nesting. A fixed "
-            "depth limit changes the language, and engines with recursion or other extensions go beyond "
-            "mathematical regular expressions. <bookmark mark='c'/> Myhill and Nerode give another proof for a to "
-            "the n b to the n: different counts of initial a's require different states, since a suitable suffix "
-            "of b's distinguishes each pair. <bookmark mark='d'/> Regular expressions are useful for this "
-            "language's token forms; recognizing its unbounded nested syntax needs more memory. <bookmark "
-            "mark='e'/> A stack supplies that memory in chapter ten."
+            "Why does this matter when you read a program? Because brackets come in pairs. "
+            "<bookmark mark='a'/> Suppose one of these machines could check that brackets match. "
+            "Feed it only words with all the openings first, and it would be telling us that the two "
+            "counts are equal. We've just shown that no such machine can. <bookmark mark='b'/> So a "
+            "plain regular expression can't check nesting of any depth. Some tools add recursion, "
+            "and then they're no longer playing by these rules. <bookmark mark='c'/> John Myhill and "
+            "Anil Nerode saw it another way. After five a's and after six, you need different "
+            "endings, so the machine must be in different states. And there's no end to the numbers. "
+            "<bookmark mark='d'/> So we'll use regular expressions for the words of a language, and "
+            "something stronger for its sentences. <bookmark mark='e'/> That something is a stack, "
+            "and it arrives in chapter ten."
         )
         ) as vo:
             self.play(FadeIn(head))

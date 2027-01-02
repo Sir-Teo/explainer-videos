@@ -86,7 +86,16 @@ class Thompson(WatchScene):
             g.add(VGroup(f, label(name, font_size=20, color=GREY_A).next_to(f, DOWN, buff=0.3)))
         g.arrange_in_grid(2, 2, buff=(1.6, 0.9)).next_to(head, DOWN, buff=0.6)
         nd = label("$\\varepsilon$ consumes no input symbol; computing epsilon closure still costs work", font_size=21, color=HEAD).to_edge(DOWN, buff=0.4)
-        with self.voiceover("Thompson's 1968 construction builds an automaton from fragments. <bookmark mark='a'/> A fragment has one entrance and one exit; a symbol supplies a labeled transition. <bookmark mark='b'/> Concatenation connects an exit to the next entrance with epsilon: a transition consuming no input symbol. <bookmark mark='c'/> Union uses epsilon transitions to choose either fragment and then merge. <bookmark mark='d'/> Star allows both another repetition and an exit without a repetition. <bookmark mark='e'/> Nondeterminism means several paths may be possible for the same input. A simulator tracks all reachable states, including epsilon closure. Those transitions consume no input, but computing that closure still costs work.") as vo:
+        with self.voiceover(
+            "In 1968 Ken Thompson built these machines out of little pieces, like track for a toy "
+            "train. <bookmark mark='a'/> Every piece has one way in and one way out. The simplest "
+            "has one letter on it. <bookmark mark='b'/> To put one pattern after another, join the "
+            "way out to the next way in, with a free step that reads nothing. <bookmark mark='c'/> "
+            "For this one or that one, a fork gives you free steps into both, and they meet again at "
+            "the end. <bookmark mark='d'/> For the star, one free step goes back to do it again, and "
+            "another goes on without it. <bookmark mark='e'/> So at a fork, which way should the "
+            "train go? Both. The machine keeps track of every place it could be. The free steps read "
+            "no letters, but following them still takes work.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             for mk, x in zip('abcd', g):
                 if mk != 'a':
@@ -128,7 +137,15 @@ class Thompson(WatchScene):
             return anims
         res = label(r"after the last \texttt{b}, \ the set contains state 13, \ the accepting state: \ a match",
                     font_size=21, color=YES).to_edge(DOWN, buff=0.35)
-        with self.voiceover("Here is the construction for parenthesized a-or-b, starred, followed by a b b: any binary-alphabet prefix, then the suffix a b b. <bookmark mark='a'/> This implementation produces fourteen states, including the repetition and the three final symbol fragments. <bookmark mark='b'/> Its starting set contains the start state and every state reachable using only epsilon transitions. <bookmark mark='c'/> For each input character, follow matching transitions from the active set, then compute epsilon closure again. Duplicate paths reaching the same state are merged; the active set has at most fourteen states. <bookmark mark='d'/> After the entire input is consumed, accept exactly when the accepting state is active. This is whole-string membership, distinct from searching for a matching substring.") as vo:
+        with self.voiceover(
+            "Here's the whole machine for any a's and b's you like, and then a b b. "
+            "<bookmark mark='a'/> Our pieces make fourteen states. <bookmark mark='b'/> At the start "
+            "it's in several places at once: the first state, and everywhere the free steps lead. "
+            "<bookmark mark='c'/> Then it reads a letter. Every place that can follow that letter "
+            "moves on, and the free steps are taken again. If two paths meet, they become one. So "
+            "however long the word is, it's never in more than fourteen places. <bookmark mark='d'/> "
+            "When the letters run out, look at one thing only: is the last state lit? If so, the "
+            "whole word fits the pattern.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(sd), FadeIn(braces), run_time=0.6)
             vo.wait_until('a')

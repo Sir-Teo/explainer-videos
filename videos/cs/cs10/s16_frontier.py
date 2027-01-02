@@ -73,17 +73,16 @@ class Frontier(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(VGroup(n1, t1), DOWN, buff=0.6).to_edge(LEFT, buff=0.6)
         with self.voiceover(
             (
-            "A subtle research problem concerns causal cycles in language memory models. <bookmark mark='a'/> "
-            "Here x and y are initially zero, and all shared accesses mean relaxed atomic accesses. One thread "
-            "loads x and stores that value to y; the other loads y and copies it to x. <bookmark mark='b'/> Every "
-            "ordinary program-order interleaving keeps both values zero. <bookmark mark='c'/> Now consider a "
-            "deliberately permissive toy model that exposes a guessed store before confirming its source load. "
-            "This is stronger than ordinary internal value prediction. <bookmark mark='d'/> A guess of forty-two "
-            "can circulate through both threads and confirm itself. Our enumerator checks the candidate values "
-            "zero, one and forty-two; it illustrates the circular justification, not a complete language "
-            "semantics. <bookmark mark='e'/> Such out-of-thin-air cycles are discouraged by the C++ standard. "
-            "Conventional processors do not publish unconfirmed speculative store values this way. The difficult "
-            "question is how to specify causality precisely while preserving valid compiler transformations."
+            "Here's a puzzle that is still open. Can a number come out of nowhere? "
+            "<bookmark mark='a'/> Two boxes, x and y, both hold zero. One thread copies x into y. "
+            "The other copies y into x. <bookmark mark='b'/> Run them in any order you like, step by "
+            "step, and both stay zero. Where would anything else come from? <bookmark mark='c'/> Now "
+            "suppose a processor could guess a value and show it to others before checking. "
+            "<bookmark mark='d'/> The first thread guesses forty-two and writes it down. The second "
+            "copies it back. And now the guess looks right: forty-two is there because forty-two is "
+            "there. Our little program finds exactly that loop. <bookmark mark='e'/> No ordinary "
+            "processor does this, and the C++ standard says it shouldn't happen. But nobody has "
+            "found a clean rule that forbids it and still lets compilers do all their useful tricks."
         )
         ) as vo:
             self.play(FadeIn(head), run_time=0.5)

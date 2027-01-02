@@ -111,7 +111,14 @@ class FalseShare(WatchScene):
         punch = label(rf"four threads: \ {fs[3]['same']:.0f} ns against {fs[3]['padded']:.1f} ns, \ {r4:.0f} times "
                       r"slower, \ for nothing", font_size=24, color=HEAD).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            f"Here it is, measured on this computer. Each thread increments its own counter fifty million times, and we divide elapsed wall time by the fifty million increments per thread. This is a per-thread completion interval, not aggregate time per increment across all threads. <bookmark mark='a'/> One thread alone: {fs[0]['same']:.1f} nanoseconds in this run, the cost of an atomic add on a line the core already owns. <bookmark mark='b'/> Give each counter a line of its own, by padding it to sixty-four bytes, and the chart shows how much this run improves. Padding removes false sharing between counters, but scheduling, frequency and shared resources still affect time. <bookmark mark='c'/> Put the four counters in one line, and contending cores repeatedly transfer ownership. With four threads, each increment takes {fs[3]['same']:.0f} nanoseconds, {r4:.0f} times the padded four-thread interval, though no thread ever reads another's counter."
+            f"Here it is, measured on this computer. Each thread adds one to its own counter, fifty "
+            f"million times. We show how long each thread takes per step. <bookmark mark='a'/> One "
+            f"thread alone: {fs[0]['same']:.1f} nanoseconds, because its core already has the line. "
+            f"<bookmark mark='b'/> Now four threads, with each counter on a line of its own. No line "
+            f"ever has to move. <bookmark mark='c'/> Now put all four counters on one line. No thread "
+            f"ever reads another's counter, and still the line has to fly from core to core, again "
+            f"and again. Each step takes {fs[3]['same']:.0f} nanoseconds, {r4:.0f} times as long. The "
+            f"program is correct. The data is separate. It's only the seating that's wrong."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xt), FadeIn(yt), FadeIn(xl), FadeIn(yl))
             vo.wait_until("a")

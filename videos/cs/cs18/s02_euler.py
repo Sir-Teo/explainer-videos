@@ -115,15 +115,15 @@ class Euler(WatchScene):
         if steps.width > 6.0:
             steps.scale_to_fit_width(6.0).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "The proof becomes a stack algorithm. <bookmark mark='a'/> Start at a vertex with an edge and"
-            " follow unused edges. At a vertex other than the start, entering consumes one of an even "
-            "number, so an unused exit remains whenever the walk would otherwise stop. The walk closes at"
-            " its start. <bookmark mark='b'/> If edges remain, connectivity gives a detour from a vertex "
-            "already on the circuit; splice that closed detour into it. <bookmark mark='c'/> Our "
-            "implementation pairs edge incidences with identifiers and skips used identifiers. It handles"
-            " each incidence a constant number of times, including validation: expected order V plus E "
-            "with hash tables, rather than repeatedly removing from the middle of a list. <bookmark "
-            "mark='d'/> The highlighted edges show the checked circuit on this graph."
+            "How do you find the walk? Just start walking. <bookmark mark='a'/> Take any line you "
+            "haven't used yet, and go on. Every corner has an even number of lines. So if you can "
+            "get in, you can get out again, unless you're back where you started. That's where "
+            "you'll stop. <bookmark mark='b'/> Are some lines still unused? Then at least one of "
+            "them touches your walk. Start there, make another loop, and join it in. Go on until "
+            "nothing is left. <bookmark mark='c'/> A program does it with a stack, crossing off each "
+            "line as it goes. So every line is handled just a few times, and the work grows only as "
+            "fast as the map. <bookmark mark='d'/> And here's the finished walk. Every line is used, "
+            "and none of them twice."
         ) as vo:
             self.play(FadeIn(head), FadeIn(gr))
             vo.wait_until("a")

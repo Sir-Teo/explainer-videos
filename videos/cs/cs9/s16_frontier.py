@@ -57,14 +57,14 @@ class Frontier(WatchScene):
         rule = label(r"bimodal insertion: \ put a new line at the \textit{least}-recently-used end, \ except once in 32",
                      font_size=24, color=DATA).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "This experiment replays an approximate line-event stream from the first six thousand corpus words in a "
-            "cold fully associative one-hundred-twenty-eight-line cache. It is not the full instruction-level memory "
-            "trace. <bookmark mark='a'/> The LRU and seeded-random bars use that same stream and capacity. <bookmark "
-            "mark='b'/> Bimodal insertion usually places a newly fetched line at the LRU end, promoting a fraction "
-            "of new lines to the MRU end. Here that fraction is one in thirty-two in expectation, not an exact "
-            "periodic schedule. Hits update recency. <bookmark mark='c'/> MIN supplies the offline comparison under "
-            "the same forced-insertion miss model. A reduced gap on this stream says nothing universal about other "
-            "workloads; changing locality phases, training information or available state can change the result."
+            "How close can we get to an oracle? We took the first six thousand words of the novels, "
+            "and a small cache of one hundred and twenty-eight lines. <bookmark mark='a'/> Here is "
+            "throwing out the oldest, and here is throwing out anything at random. "
+            "<bookmark mark='b'/> The third one is suspicious of newcomers. A new line goes straight "
+            "to the exit, and only about one in thirty-two gets a good seat at once. If it's used "
+            "again, it can stay. <bookmark mark='c'/> And this is MIN, which knows the future. The "
+            "gap is what a cleverer rule could still win. On other programs the order could come out "
+            "differently. That's why real caches keep testing their rules while they run."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cap), FadeIn(ch[0]))
             for mk, ks in (("a", [0, 1]), ("b", [2]), ("c", [3])):

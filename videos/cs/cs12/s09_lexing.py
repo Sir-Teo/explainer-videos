@@ -138,7 +138,15 @@ class Lexing(WatchScene):
         tot = label(rf"{lx['chars']:,} characters, \ {lx['lines']} lines \ $\to$ \ {lx['tokens']} tokens; \ about "
                     rf"{lx['chars_per_s'] / 1000:.0f},000 characters a second, \ in plain Python", font_size=21,
                     color=YES).to_edge(DOWN, buff=0.45)
-        with self.voiceover("Now apply the lexer to the Job. <bookmark mark='a'/> The lookup line becomes tokens with kinds, lexemes and source locations: names, keywords, operators and punctuation. <bookmark mark='b'/> The complete sample has two thousand two hundred and eighty-five characters on eighty-eight lines, producing six hundred and fifty-one non-end-marker tokens. More than half are operators or punctuation. <bookmark mark='c'/> The parser consumes these tokens. It still needs their spelling and locations for identifiers, literals and diagnostics; it no longer has to rediscover character-level token boundaries.") as vo:
+        with self.voiceover(
+            "Now let's point it at the Job. <bookmark mark='a'/> This one line becomes a row of "
+            "tokens. Each has its kind, its spelling, and the place where it was found: names, "
+            "keywords, operators and punctuation. <bookmark mark='b'/> The whole program is two "
+            "thousand two hundred and eighty-five characters long. It becomes six hundred and "
+            "fifty-one tokens, and more than half of them are just symbols, like brackets and "
+            "semicolons. <bookmark mark='c'/> From here on, the compiler thinks in words, not "
+            "letters. It keeps the spelling, because names matter, and it keeps the place, because "
+            "one day it will have to tell you where your mistake is.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(src), LaggedStart(*[FadeIn(c) for r in row for c in r], lag_ratio=0.05), run_time=0.6)
             vo.wait_until('a')

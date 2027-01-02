@@ -26,11 +26,13 @@ class Outro(WatchScene):
         sier = bitmap(np.asarray(load("pascal")["mod2"]), ["#0E131C", C.CS_HEAD], width=3.4, height=1.75)
         head = label(rf"Part {PART}: \ Proof and Counting", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Logic, the grammar of precise statements, and the ways to prove them: "
-            "directly, by contrapositive, by contradiction, by cases, and by induction, on numbers and on structures. "
-            "Invariants, which proved Loyd's puzzle impossible and every jug amount a multiple of the gcd. Counting: "
-            "choices, Pascal's triangle and its hidden fractal, pigeonholes, inclusion and exclusion, and the Catalan "
-            "numbers. And remainders, chance and graphs, the raw materials of cryptography, algorithms and networks."
+            "Here's what we built. Logic gave us a grammar for saying things exactly, and five ways "
+            "to prove them. Invariants, which never change, showed that Loyd's puzzle can't be "
+            "solved, and that every jug amount is a multiple of one number. Then we learned to count "
+            "without counting: with choices, with Pascal's triangle and the fractal hiding in it, "
+            "with pigeonholes, with inclusion and exclusion, and with the Catalan numbers. And "
+            "remainders, chance and graphs are the raw material of secret codes, algorithms and "
+            "networks."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [

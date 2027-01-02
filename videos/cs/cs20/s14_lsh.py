@@ -193,17 +193,15 @@ class Lsh(WatchScene):
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            f"Now the novels. <bookmark mark='a'/> We use collision-free dictionary IDs for whole five-word shingles."
-            f' The producer records actual signature and banding times, yielding '
-            f"{d['candidates']}"
-            f" candidate pairs. Timing includes the stated stages only. <bookmark mark='b'/> An exhaustive inverted "
-            f'index includes every posting list, even common shingles. Every pair with positive intersection is '
-            f'checked using exact integer intersection and union counts. Seven pairs have Jaccard similarity at least'
-            f" one fifth. <bookmark mark='c'/> Recall is reported with its threshold: finding two of two pairs above "
-            f'one half does not mean finding all seven above one fifth. The table gives exact scores and candidate '
-            f"flags for the full seven-pair inventory. <bookmark mark='d'/> Broader applications include web-page "
-            f'similarity and training-data deduplication. SimHash is a different locality-sensitive sketch; practical'
-            f' systems must also select thresholds and verify candidate pairs.'
+            f"Now the novels. Does any passage appear twice? <bookmark mark='a'/> Out of millions of "
+            f"possible pairs, our method picked out just {d['candidates']} worth a look. "
+            f"<bookmark mark='b'/> Then we checked every pair the slow way, to see what it had "
+            f"missed. Seven pairs share at least a fifth of their phrases. <bookmark mark='c'/> Of "
+            f"the two that share more than half, it found both. Of all seven, it found three. That's "
+            f"what we asked for: the bands were set to catch near-copies, and to let weaker "
+            f"likenesses go. <bookmark mark='d'/> This is how a search engine avoids showing you the "
+            f"same page ten times. And it's how people clean the text that language models learn "
+            f"from, so that they don't read the same thing again and again."
         )
         ) as vo:
             self.play(FadeIn(head))

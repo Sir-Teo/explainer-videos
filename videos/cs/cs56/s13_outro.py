@@ -23,13 +23,14 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Spectral Graphs and Expanders", font_size=34).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. The Laplacian, whose quadratic form is the energy of a labelling, and whose "
-            "second eigenvalue says how connected a graph is. The Fiedler vector and the sweep cut, with Cheeger's "
-            "inequality to guarantee them. Random walks whose mixing time is set by the spectral gap. Expanders, "
-            "random and Ramanujan, and the zig-zag product that builds them explicitly. Graphs as electrical "
-            "networks, where commute times are resistances, and the sparsifiers and solvers that led to maximum flow "
-            "in almost linear time. One idea runs through it: a graph's eigenvalues summarize its global shape in a "
-            "handful of numbers."
+            "Here's what we built. The Laplacian measures how much a labelling disagrees with itself "
+            "across the lines of a graph, and its second eigenvalue says how well the graph hangs "
+            "together. The Fiedler vector shows where to cut, and Cheeger promises that the cut is a "
+            "good one. Random walks forget where they started, as fast as the gap allows. Expanders, "
+            "random and Ramanujan, are sparse and yet have no weak spot, and the zig-zag product "
+            "builds them by hand. Graphs as electrical circuits told us how long a round trip takes, "
+            "and which lines we can throw away. One idea runs through it all: a handful of numbers "
+            "can tell you the shape of the whole."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [

@@ -114,17 +114,17 @@ class Frontier(WatchScene):
                      "sequence?",
                  reveal="Nobody knows. Sleator and Tarjan conjectured that splay trees are, in 1985, and it's still open.")
         with self.voiceover(
-            "Dynamic optimality remains a demanding sequence question. <bookmark mark='a'/> Can an online"
-            " binary-search-tree algorithm stay within a constant factor of the best offline execution, "
-            "under the same model and initialization convention? Splay and Greedy are central candidates."
-            " <bookmark mark='b'/> Splay already has strong locality theorems; those do not establish "
-            "constant competitiveness on every sequence. <bookmark mark='c'/> Tango's log-log competitive"
-            " ratio is a historical benchmark for general trees. Selected 2026 preprints state improved "
-            "sublogarithmic competitive bounds specifically for Splay and Greedy. We identify their "
-            "preprint status and checked scope in the notes. <bookmark mark='d'/> The geometric view asks"
-            " for arborally satisfied point sets, a precise rectangle condition, rather than saying every"
-            " rectangle is nonempty. <bookmark mark='e'/> None of these selected statements resolves the "
-            "constant-factor conjecture. This is a dated snapshot, not an exhaustive literature survey."
+            "So how good is the splay tree, really? Nobody knows. <bookmark mark='a'/> Imagine a "
+            "rival who sees the whole list of requests in advance and plans every move. Can a tree "
+            "that knows nothing of the future always stay within, say, ten times that? Two "
+            "candidates look promising: Splay, and one called Greedy. <bookmark mark='b'/> We know "
+            "that Splay does well on many kinds of lists. We can't show that it does well on all of "
+            "them. <bookmark mark='c'/> In 2004 a tree called Tango got within a factor of log log "
+            "n, which is a tiny number, but still grows. Selected 2026 preprints claim better bounds "
+            "for Splay and Greedy themselves. They're new, and the notes say what has been checked. "
+            "<bookmark mark='d'/> There's even a way to draw the question as dots on a grid, where "
+            "any two dots that make a box need a third one in it. <bookmark mark='e'/> But the big "
+            "question, asked in 1985, is still waiting for somebody to answer it."
         ) as vo:
             B.storyboard(self, vo, ["a", "b", "c", "Selected 2026", "d", "e"], [
                 B.Panel(B.pair(pix.tree(("", ("", "", ""), ("", "", ""))), B.pic("crystal"), h=2.6, w=3.6, buff=0.7), r"as good as seeing the future?"),

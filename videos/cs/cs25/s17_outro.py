@@ -27,7 +27,14 @@ class Outro(WatchScene):
         hp = Polygon(*[np.array([x, y, 0]) for x, y in hat["P"]], color=HEAD, stroke_width=3).set_fill(HEAD, 0.35)
         head = label(rf"Part {PART}: \ Undecidable", font_size=38).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Decidable, recognizable and co-recognizable, and reductions that carry impossibility from one problem to the next. Rice's theorem for nontrivial extensional properties of unbounded programs. Programs that print their own source, in Python and in Pebble. Dominoes, tiles and Diophantine equations, each hiding a Turing machine, and the hat. Gödel's theorems, proved from halting; oracles and the arithmetic hierarchy; Kolmogorov complexity and Chaitin's Omega; and the busy beaver, where proof runs out."
+            "Here's what we built. We met questions that can be answered, questions where only the "
+            "yes ever arrives, and reductions that pass the trouble from one problem to the next. "
+            "Rice showed that almost nothing about what a program does can be decided by another "
+            "program. Programs that print themselves turned out to be possible, even on Pebble. "
+            "Dominoes, tiles and Diophantine equations all had a Turing machine hiding inside, and "
+            "the hat covers the floor without ever repeating. Gödel's theorems fell out of the "
+            "halting problem. Then came the oracles, the shortest descriptions, and Chaitin's "
+            "number. And last came the busy beaver, where even proof runs out."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [

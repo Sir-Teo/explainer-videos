@@ -132,7 +132,17 @@ class History(WatchScene):
         spine.set_x(-5.55)
         foot = label("reproducible compiler demonstrations; historical and research claims have cited sources",
                      font_size=24, color=HEAD).to_edge(DOWN, buff=0.4)
-        with self.voiceover(f"Here is the linked-list Job passing through our compiler. <bookmark mark='a'/> Its {p['chars']:,} source characters become {p['tokens']} tokens and {p['nodes']} syntax-tree nodes. <bookmark mark='b'/> After checking names and types, lowering produces {p['ir']} intermediate instructions in {p['blocks']} blocks. SSA construction inserts {p['phis']} phis. <bookmark mark='c'/> The final recorded optimizer configuration leaves {p['ir_optimized']} intermediate instructions. Inlining, loop tests and other transformations can increase static size while trying to improve execution; smaller source or IR is not the sole objective. <bookmark mark='d'/> The backend emits {p['asm']} machine instructions occupying {p['bytes']:,} bytes in this recorded count. The instructions execute repeatedly, so static code size differs from dynamic work. <bookmark mark='e'/> These demonstrations are reproducible computations. Historical events and general mathematical results require their cited sources and assumptions as well.") as vo:
+        with self.voiceover(
+            f"Follow the Job all the way through our own compiler. <bookmark mark='a'/> It goes in as "
+            f"{p['chars']:,} characters. They become {p['tokens']} tokens, and then a tree with "
+            f"{p['nodes']} nodes. <bookmark mark='b'/> Once the names and types are checked, the tree "
+            f"is flattened into {p['ir']} small steps, in {p['blocks']} blocks. Then every value gets "
+            f"a name of its own, with {p['phis']} phis where paths meet. <bookmark mark='c'/> The "
+            f"optimizer hands on {p['ir_optimized']} steps. Fewer isn't always the aim: sometimes it "
+            f"copies code so that it runs faster. <bookmark mark='d'/> Out come {p['asm']} machine "
+            f"instructions, in {p['bytes']:,} bytes. That's all there is. But they go round and "
+            f"round, so a few hundred lines turn into hundreds of thousands of steps. "
+            f"<bookmark mark='e'/> Every stage has a chapter. Let's open them one by one.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(LaggedStart(*[FadeIn(r) for r in rows[:3]], lag_ratio=0.4), GrowArrow(spine), run_time=0.6)
             vo.wait_until('a')

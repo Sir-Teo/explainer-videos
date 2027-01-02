@@ -132,7 +132,17 @@ class Loops(WatchScene):
         false_label = label(r"false", font_size=15, color=YES).next_to(skip_edge, UP, buff=0.07)
         guard_view = VGroup(guard, conditional_load, skipped, guarded_edge, skip_edge,
                             true_label, false_label, case)
-        with self.voiceover(f"Some computations produce the same value on every iteration. <bookmark mark='a'/> Operand invariance is the starting point: each input comes from outside the loop or from another invariant computation. <bookmark mark='b'/> Moving a total, effect-free instruction into the preheader can replace repeated work with one computation. The recorded word-function example hoists {lp['stats']['hoisted']} instructions; follow their destinations in the intermediate-code panel. <bookmark mark='c'/> Loads require two separate arguments: the memory must not change, and moving the access must not introduce a trap on a path that previously skipped it. Our repaired pass allows only header loads before any potentially trapping or effectful instruction, with invariant addresses and no loop stores or calls. It does not assume different widths cannot overlap. A conditional body load remains guarded, even when its address is invariant. <bookmark mark='d'/> In this array-Job pass comparison, the instruction count changes by {pct(p['rows'], 5, 6):+.1f} percent. The result measures this program, not a general promise about loops.") as vo:
+        with self.voiceover(
+            f"If you're reading a recipe aloud to fifty guests, you don't look up the oven "
+            f"temperature fifty times. <bookmark mark='a'/> Some steps inside a loop are like that. "
+            f"Everything they use comes from outside the loop, so the answer never changes. "
+            f"<bookmark mark='b'/> Move such a step to just before the loop, and it's done once. In "
+            f"our word function, {lp['stats']['hoisted']} steps move out. You can see where they "
+            f"land. <bookmark mark='c'/> Reading memory is riskier. Could something in the loop "
+            f"change that place? Could the read crash, on a day when the loop would never have "
+            f"reached it? Our compiler moves a read only when it's sure on both counts. Otherwise it "
+            f"stays where it is. <bookmark mark='d'/> On the Job, this changes the count by "
+            f"{pct(p['rows'], 5, 6):+.1f} percent. Another program could gain far more, or nothing.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(rules[0]), run_time=0.6)
             vo.wait_until('a')
@@ -172,7 +182,16 @@ class Loops(WatchScene):
         meas = label(rf"on the array Job: \ {p['rows'][6]['array']:,} $\to$ {p['rows'][7]['array']:,} \ "
                      rf"({pct(p['rows'], 6, 7):+.0f}\%): \ the pointer Part 6 wrote by hand", font_size=21,
                      color=YES).to_edge(DOWN, buff=0.45)
-        with self.voiceover(f"An induction recurrence can replace repeated address arithmetic. <bookmark mark='a'/> The left panel recomputes an indexed table address inside the scan. <bookmark mark='b'/> If i increases by one, table plus twelve times i increases by twelve, under this machine's word and address semantics. <bookmark mark='c'/> Carry that derived address as another loop value and advance it by twelve. The compiler must initialize it correctly, preserve exits and updates, and retain valid memory accesses. This is induction-variable strength reduction. The right panel shows the pointer recurrence in the actual generated code. <bookmark mark='d'/> In this pass comparison, the array Job changes from {p['rows'][6]['array']:,} to {p['rows'][7]['array']:,} executed instructions, or {pct(p['rows'], 6, 7):+.1f} percent. It recovers the hand-written loop's pointer idea; the full compiled program still has its own overhead and need not beat that baseline.") as vo:
+        with self.voiceover(
+            f"To find house number seven, you could start at the corner and multiply. Or you could "
+            f"just walk on from number six. <bookmark mark='a'/> On the left, the loop multiplies "
+            f"every time: twelve times i, plus the start of the table. <bookmark mark='b'/> But when "
+            f"i goes up by one, the address always goes up by twelve. <bookmark mark='c'/> So carry "
+            f"the address along, and add twelve. That's strength reduction: a strong operation "
+            f"replaced by a weaker, cheaper one. On the right is the code our compiler really writes. "
+            f"<bookmark mark='d'/> The array Job goes from {p['rows'][6]['array']:,} instructions to "
+            f"{p['rows'][7]['array']:,}, {pct(p['rows'], 6, 7):+.1f} percent. And the compiler has "
+            f"found, on its own, the very trick we used when we wrote this loop by hand.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(left), FadeIn(lt), run_time=0.6)
             vo.wait_until('a')

@@ -44,7 +44,16 @@ class Regex(WatchScene):
                                                      (1959, r"Rabin and Scott: \ finite automata")), part=PART, said="Chapter two. Regular expressions and automata.")
 
     def operations(self):
-        with self.voiceover("Mathematical regular expressions build languages using three operations, developed by Kleene in his work on finite automata. <bookmark mark='a'/> Union chooses a string from either language. Concatenation joins a string from each. Star joins any finite number of strings from one language, including zero. <bookmark mark='b'/> Ordinary plus, question mark, finite character classes and dot are expressible with these operations over the chosen alphabet. Practical extensions such as backreferences require a separate discussion. <bookmark mark='c'/> The examples include suffixes, identifiers and binary divisibility by three. Our divisibility convention allows leading zeros and also accepts the empty word as representing zero; requiring at least one digit would change that language slightly.") as vo:
+        with self.voiceover(
+            "Three ways of putting patterns together are enough. Stephen Kleene found them. "
+            "<bookmark mark='a'/> This one or that one. This one and then that one. And this one as "
+            "many times as you like, even none at all, which is written with a star. "
+            "<bookmark mark='b'/> Everything else you may have seen, the plus, the question mark, "
+            "the square brackets and the dot, is shorthand for those three. Real tools also add "
+            "things that go beyond them, and we'll come to that. <bookmark mark='c'/> You can "
+            "describe words that end in a b b, or names in a program. You can even describe the "
+            "binary numbers that divide by three. Ours lets you write zeros in front, and takes an "
+            "empty page to mean zero.") as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(*[pix.mono(t, HEAD, 130) for t in ("r|s", "rs", "r*")], buff=1.4), r"three operations: Kleene, 1951", HEAD),
                 B.Panel(B.row(B.named(pix.math(r"r \cup s", HEAD, 110), r"either", GREY_A, 56), B.named(pix.cells(("$r$", "$s$"), color=HEAD, side=1.2, size=64), r"one, then the other", GREY_A, 56), B.named(pix.cells(("$r$", "$r$", "$r$"), color=HEAD, side=1.2, size=64), r"any number", GREY_A, 56), buff=1.0), r"or, then, again and again", GREY_A),

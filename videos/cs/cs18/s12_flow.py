@@ -170,17 +170,16 @@ class Flow(WatchScene):
         if pts.width > 6.4:
             pts.scale_to_fit_width(6.4).to_edge(RIGHT, buff=0.5)
         with self.voiceover(
-            "An augmenting-path rule affects the amount of work. <bookmark mark='a'/> This network "
-            "carries two thousand units, but alternating zig-zag paths through its unit-capacity middle "
-            "edge add only one unit each. A backward residual arc cancels previous flow; it is not a new "
-            "original pipe. <bookmark mark='b'/> That prescribed unlucky sequence takes two thousand "
-            "augmentations. Integer capacities ensure progress in integral units; arbitrary irrational "
-            "capacities do not give the same termination guarantee for arbitrary path choices. <bookmark "
-            "mark='c'/> Breadth-first augmenting paths take two on this example. <bookmark mark='d'/> The"
-            " random sixty-vertex example separately reports its actual distinct directed arcs, not the "
-            "number of attempted dictionary writes, and has a checked flow/cut certificate. <bookmark "
-            "mark='e'/> The research chapter will distinguish almost-linear theoretical bounds from "
-            "practical implementations."
+            "Does it matter which route we choose? Look at this small network. It can carry two "
+            "thousand. <bookmark mark='a'/> But suppose we always choose the zigzag through the thin "
+            "pipe in the middle. Each trip adds just one. The next trip sends one back, and adds one "
+            "more. <bookmark mark='b'/> At that rate it takes two thousand trips. With whole numbers "
+            "we do get there in the end. With strange numbers, like roots, a stubborn walker might "
+            "never arrive. <bookmark mark='c'/> Now always choose the route with the fewest pipes. "
+            "Two trips, and we're done. <bookmark mark='d'/> Here's a bigger, random network, with "
+            "sixty places. We checked the answer the way the theorem says: a flow and a cut of the "
+            "same size. <bookmark mark='e'/> So a good choice of route takes us from thousands to "
+            "two. How far can that go? We'll come back to it at the end of this part."
         ) as vo:
             self.play(FadeIn(head), FadeIn(g))
             for mk, p in zip("abcde", pts):

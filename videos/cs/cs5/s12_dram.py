@@ -120,14 +120,14 @@ class Dram(WatchScene):
                       flush('cost depends on device, \\\\ temperature and workload', font_size=24,
                             color=GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.25).to_edge(RIGHT, buff=0.3).shift(DOWN * 1.5)
         with self.voiceover(
-            "There is a second problem. <bookmark mark='a'/> A capacitor that small is not perfectly isolated, "
-            "and its charge leaks away, in a fraction of a second for the weakest cells. Left alone, a one would "
-            "slowly turn into a zero. <bookmark mark='b'/> So the memory refreshes itself: the controller "
-            "schedules refresh commands, and the chip's internal circuits sense and restore each row, on a fixed "
-            "schedule, using sixty-four milliseconds as a common normal-temperature example. The required "
-            "interval depends on device and temperature, and the charge is topped up long before it falls below "
-            "the threshold. That is why it is called dynamic: the bits survive only because they are constantly "
-            "rewritten, with time and energy costs that depend on the device, temperature and workload."
+            "There is a second problem. <bookmark mark='a'/> The capacitor leaks. In the weakest "
+            "cells the charge drains away in a fraction of a second, and a one would quietly turn "
+            "into a zero. <bookmark mark='b'/> So the memory keeps topping itself up. Row by row, "
+            "the chip reads what is there and writes it back at full strength, and it gets round "
+            "every row in about sixty-four milliseconds, sooner if it's hot. It's like a "
+            "plate-spinner running from stick to stick. That is why it's called dynamic: the bits "
+            "survive only because somebody keeps rewriting them. And that costs time and energy, "
+            "even when your computer is doing nothing at all."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl), Create(thr), FadeIn(tl), Create(no), FadeIn(nl))
             vo.wait_until("a")

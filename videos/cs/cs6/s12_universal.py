@@ -143,14 +143,15 @@ class Universal(WatchScene):
                   font_size=22, color=GREY_B),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "Universality has a very practical face: emulation. Here are two measured execution methods and one "
-            "hypothetical hardware projection. <bookmark mark='a'/> The bars show host-dependent rates from the cached"
-            " paragraph and chapter runs: a C-evaluated gate netlist and a Python instruction emulator. The third bar "
-            "assumes the clock budget of problem 3. It is a projection, not a third machine we ran. <bookmark "
-            "mark='b'/> On the paragraph that both actually ran, output and step count agree. That is how QEMU runs "
-            "ARM programs on an x86 laptop, and how a phone runs games written for consoles of the 1980s. <bookmark "
-            "mark='c'/> These implementations have very different speeds. The test establishes agreement on the "
-            "example, rather than a universal speed ratio or proof of equivalence."
+            "Being universal is useful. It means one machine can pretend to be another. "
+            "<bookmark mark='a'/> Here is the same Pebble run in two ways: as thousands of gates, "
+            "worked out one by one, and as a short Python program that just follows the "
+            "instructions. The third bar is a guess, for real hardware at the clock speed of problem "
+            "3. Nobody has built that one. <bookmark mark='b'/> On the paragraph that both of them "
+            "ran, they print the same answer in the same number of steps. This is how QEMU runs "
+            "programs for a phone's chip on a laptop, and how your phone plays games written for "
+            "consoles of the 1980s. <bookmark mark='c'/> They run at wildly different speeds. And "
+            "one paragraph that agrees is a good sign, not a proof."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

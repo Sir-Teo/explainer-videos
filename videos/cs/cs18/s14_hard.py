@@ -69,15 +69,15 @@ class Hard(WatchScene):
         if side.width > 5.6:
             side.scale_to_fit_width(5.6).to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            "Hamilton's 1857 puzzle asks for a cycle through every corner of a dodecahedron. <bookmark "
-            "mark='a'/> The flattened drawing has twenty vertices, thirty edges and degree three "
-            "everywhere; the producer checks these counts. <bookmark mark='b'/> Visit each vertex once "
-            "and return to the start. <bookmark mark='c'/> A complete backtracking enumeration finds "
-            "thirty distinct undirected cycles, treating reverse orientations and different starting "
-            "positions as the same cycle. One checked solution is highlighted. <bookmark mark='d'/> "
-            "Success on twenty vertices is not a polynomial-time guarantee. The general decision problem "
-            "is NP-complete; whether it has a polynomial algorithm is part of P versus NP, not something "
-            "this small experiment resolves."
+            "In 1857 William Hamilton made up a puzzle. Visit every corner of a solid with twelve "
+            "faces, once each, and come home. <bookmark mark='a'/> Here it is, pressed flat: twenty "
+            "corners, thirty edges, and three ways to go from every corner. <bookmark mark='b'/> "
+            "Every line once was easy, remember? Every corner once sounds just as simple. "
+            "<bookmark mark='c'/> So we let the computer try everything. It found thirty different "
+            "tours, and here's one of them. <bookmark mark='d'/> Twenty corners is nothing. But "
+            "nobody knows a quick way that works for every map. This is one of the famous hard "
+            "problems. Find a fast method, or prove that there isn't one, and you've settled P "
+            "versus NP."
         ) as vo:
             self.play(FadeIn(head), Create(edges), FadeIn(dots))
             vo.wait_until("a")

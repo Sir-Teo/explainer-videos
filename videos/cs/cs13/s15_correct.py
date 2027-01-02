@@ -130,7 +130,19 @@ class Correct(WatchScene):
             bugs.scale_to_fit_width(6.2)
         bugs.next_to(pts, DOWN, buff=0.45).align_to(pts, LEFT)
         with self.voiceover(
-            f"Our compiler also has a differential test generator. <bookmark mark='a'/> It creates loops, arrays, pointers and globals. Indices are normalized into range. A square plus one stays nonzero even under thirty-two-bit wrapping, because a square is zero or one modulo four. But loop bodies can modify their counters, so small written bounds do not guarantee termination. <bookmark mark='b'/> The reference is the unoptimized IR interpreter. Its assumptions and implementation need testing too. <bookmark mark='c'/> This run generated {total} programs, averaging {fz['lines']:.1f} lines. The interpreter excluded {fz['stuck']} executions; their recorded reasons accompany the data. <bookmark mark='d'/> The remaining {fz['ran']} programs were compared at four compiler levels, with {len(fz['mismatches'])} mismatches. That is finite evidence within the step limits. <bookmark mark='e'/> Separate directed semantic checks found two load-hoisting errors: a skipped null load became a trap, and overlapping byte and word accesses produced a stale value. The repaired cases retain their original results. These directed regressions complement the fuzzer; they were not discoveries made by this displayed random sample."
+            f"How do you test a compiler? Let a machine write the tests. <bookmark mark='a'/> Ours "
+            f"invents programs at random, with loops, arrays and pointers. It takes care that they "
+            f"never read outside an array and never divide by zero. But some of them run for ever. "
+            f"<bookmark mark='b'/> Then it needs to know the right answer. For that we have a slow, "
+            f"simple interpreter, which takes the program one step at a time. <bookmark mark='c'/> "
+            f"This time it wrote {total} programs of about {fz['lines']:.0f} lines each. "
+            f"{fz['stuck']} of them never finished, and we set those aside. <bookmark mark='d'/> The "
+            f"other {fz['ran']} we compiled at all four levels and ran. Mismatches: "
+            f"{len(fz['mismatches'])}. Does that mean there are no bugs? <bookmark mark='e'/> No. "
+            f"Testing by hand, we found two that the random programs never hit. Both came from moving "
+            f"a read out of a loop: one made a program crash that shouldn't, and the other read a "
+            f"value that was out of date. We've fixed them. A test can show you a bug. It can't show "
+            f"you that there aren't any."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sample), FadeIn(sl))
             vo.wait_until("a")

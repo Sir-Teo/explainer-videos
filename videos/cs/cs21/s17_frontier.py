@@ -76,7 +76,16 @@ class Frontier(WatchScene):
                    font_size=18, color=YES)
         VGroup(l1, s1, l2, s2).arrange(DOWN, buff=0.1).next_to(tab, DOWN, buff=0.35)
         with self.voiceover(
-            f"Repetition changes what a useful index should store. <bookmark mark='a'/> We concatenate {d['versions']} captured syllabus revisions in reverse chronological git traversal order, without separators, and append one unique end marker. The comparison uses the same number of bytes from the novels, plus that marker. The table reports complete BWT run counts, not an extrapolation from these two display strips. <bookmark mark='b'/> xz's emitted size is checked by decoding it; the compression ratio is for this exact snapshot. <bookmark mark='c'/> Versioned documents and source histories commonly contain this kind of reuse. <bookmark mark='d'/> Genomic collections are another motivation, although this experiment measures no genome data. <bookmark mark='e'/> Fixed-order statistical entropy can miss long-range copies. BWT run count and phrase count capture different kinds of repetitiveness."
+            f"What if the text repeats itself, over and over? <bookmark mark='a'/> We took "
+            f"{d['versions']} saved versions of our own plan, one after another. They're nearly all "
+            f"the same. Beside them we put a piece of the novels of exactly the same size. Now look "
+            f"at how many runs each one has after the transform. <bookmark mark='b'/> And look how "
+            f"small the saved versions get when they're squeezed. <bookmark mark='c'/> A lot of the "
+            f"world's text is like this: every old version of every program, and every edition of "
+            f"every encyclopedia page. <bookmark mark='d'/> So are our genes. Two people's are nearly "
+            f"the same, though we haven't measured any here. <bookmark mark='e'/> Counting how common "
+            f"each letter is will never notice that. You need a measure that sees the copying itself. "
+            f"The number of runs is one. The number of pieces in chapter ten's compressor is another."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

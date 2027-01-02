@@ -199,7 +199,15 @@ class Diff(WatchScene):
             side.width = 5.6
             side.to_edge(RIGHT, buff=0.4)
         with self.voiceover(
-            f"We ran Myers on adjacent pairs in the {d['revisions']} captured syllabus revisions, in chronological order. Full commit IDs and content hashes fix the input history. <bookmark mark='a'/> The chart shows the exact insertion-and-deletion distances. The timing shown is a host observation for that pair. <bookmark mark='b'/> Similar adjacent revisions usually have smaller D. Identical files still need a linear scan, hence N times the quantity D plus one. <bookmark mark='c'/> Every script reconstructs both inputs, and every distance equals the independent quadratic LCS reference. A shortest script describes a possible transformation, not the author's causal edit history. <bookmark mark='d'/> Git's minimal diff has a different line count on {diffs} of these {len(rows)} pairs. Its preprocessing and heuristics can choose a different script. This is not evidence of corrupt output."
+            f"We tried it on our own writing: the plan for this series, which we've saved "
+            f"{d['revisions']} times. <bookmark mark='a'/> Each bar says how many lines went in or "
+            f"out between one version and the next. <bookmark mark='b'/> When little has changed, the "
+            f"search is short, and that's the beauty of it. You pay for the changes, not for the "
+            f"whole file. <bookmark mark='c'/> We checked every answer against a slower method. And "
+            f"remember, a diff is the shortest story that explains the change. It isn't always what "
+            f"really happened. You may have moved a paragraph; it sees one thing deleted and another "
+            f"one added. <bookmark mark='d'/> On {diffs} of the {len(rows)} pairs, git itself tells a "
+            f"slightly different story. It uses shortcuts, and both stories are right."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(yl), FadeIn(xt), FadeIn(yt),
                       LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.05))

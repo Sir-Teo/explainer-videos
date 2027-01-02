@@ -207,14 +207,14 @@ class BottomUp(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).to_edge(DOWN, buff=0.5)
         with self.voiceover(
             (
-            "Bison supplies an external cross-check on these grammar tables. <bookmark mark='a'/> In the selected "
-            "configurations, its state counts are one above ours because of its extra end-of-input acceptance "
-            "state. Agreement in counts is useful evidence, but does not by itself prove the transition tables "
-            "are identical. <bookmark mark='b'/> On the dangling-else grammar, both tools report one shift-reduce "
-            "conflict. <bookmark mark='c'/> With else as lookahead, reducing the inner if competes with shifting "
-            "else. Bison's default shift resolution attaches it to the nearest unmatched if. A language can "
-            "express that convention through grammar design, parser precedence or other specification rules; the "
-            "ambiguous grammar alone allows both trees."
+            "Did we get these tables right? We asked Bison, a tool that people have trusted for "
+            "decades. <bookmark mark='a'/> It makes the same number of states as we do, plus one, "
+            "which it keeps for the end of the file. That's a good sign, though equal numbers alone "
+            "don't prove that the tables are the same. <bookmark mark='b'/> Then we gave both of "
+            "them the puzzle of the dangling else. Both complain about exactly one thing. "
+            "<bookmark mark='c'/> There are two ifs and a single else. Which if does it belong to? "
+            "The grammar allows both. Bison reads on, and so gives the else to the nearest if. "
+            "That's what C means by it too, and why some people always write the braces."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*t.cells[0])), FadeIn(t.rule))

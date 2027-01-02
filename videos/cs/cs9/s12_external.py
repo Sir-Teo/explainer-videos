@@ -39,14 +39,13 @@ class External(WatchScene):
 
     def model(self):
         with self.voiceover(
-            "The external-memory model counts block transfers between a limited fast memory and a larger slow store. "
-            "It can describe more than a physical spinning disk. <bookmark mark='a'/> Memory holds M items and a "
-            "transfer moves B items. Scanning requires order one plus N over B transfers, with ceilings for short "
-            "inputs. <bookmark mark='b'/> The comparison-based, indivisible-record sorting bound includes a scan "
-            "term and a logarithm with base M over B, under the usual memory-size assumptions. This is not a lower "
-            "bound for every possible integer-sorting model. <bookmark mark='c'/> In this example M is one billion "
-            "items, not one gigabyte. Ten initial runs fit into one merge round: two passes, each reading and "
-            "writing the data, rather than two individual transfers per block."
+            "What if the data won't fit in memory at all? Then the only thing worth counting is "
+            "trips to the slow store. <bookmark mark='a'/> Memory holds M things, and each trip "
+            "carries B of them. Just reading everything takes N over B trips. <bookmark mark='b'/> "
+            "Sorting by comparing takes that many, times a logarithm. But look at its base: M over "
+            "B, which is enormous, so the logarithm is tiny. <bookmark mark='c'/> In this example "
+            "memory holds a billion items. The data makes ten sorted piles, and one merge puts them "
+            "together. So we go through all the data just twice, and it's sorted."
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(D.laptop(2.4), B.arrow(), B.pic("disc", 2.4), buff=0.9), r"when the data live on disk", HEAD),

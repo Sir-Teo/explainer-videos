@@ -195,16 +195,16 @@ class Frontier(WatchScene):
             label(r"64 counters passed this trace; $k=277$ is sufficient for this bounded-window model", font_size=20, color=HEAD),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "What happens with too few counters? <bookmark mark='a'/> We simulated an attacker who hammers twenty "
-            "rows in turn, with ordinary traffic mixed in, for one refresh window, against trackers of different "
-            "sizes. <bookmark mark='b'/> With four or sixteen counters, the twenty rows keep knocking each other "
-            "out of the table, nothing is ever refreshed, and each aggressor reaches sixty thousand activations, "
-            "six times the threshold. <bookmark mark='c'/> This illustrates the many-sided idea investigated by "
-            "TRRespass in 2020, rather than reproducing its proprietary hardware trackers: the manufacturers' "
-            "trackers had only a few counters, and hammering many rows at once broke them. <bookmark mark='d'/> "
-            "Sixty-four counters happened to survive this particular pattern; two hundred and seventy-seven is a "
-            "sufficient choice from our conservative bound for this one-window model. Measured luck is not "
-            "a guarantee; a proof is."
+            "What happens with too few counters? <bookmark mark='a'/> We played the attacker. We "
+            "hammered twenty rows in turn, mixed in some ordinary traffic, and tried trackers of "
+            "different sizes. <bookmark mark='b'/> With four counters, or sixteen, the twenty rows "
+            "keep pushing each other out of the table. Nothing is ever refreshed, and every one of "
+            "them reaches sixty thousand openings, six times the danger line. <bookmark mark='c'/> "
+            "Hammering many rows at once is the idea behind TRRespass, which in 2020 broke the "
+            "trackers in real memory chips. Ours is a toy; the makers keep theirs secret. "
+            "<bookmark mark='d'/> Sixty-four counters survived this attack. But that was luck. Two "
+            "hundred and seventy-seven is the number our bound says is always enough in this model. "
+            "Luck is not a guarantee; a proof is."
         ) as vo:
             self.play(FadeIn(head), FadeIn(sub))
             vo.wait_until("a")

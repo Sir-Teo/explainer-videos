@@ -89,15 +89,15 @@ class Backtrack(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
             (
-            "Many familiar regex engines use backtracking, with optimizations that vary by engine and pattern. "
-            "<bookmark mark='a'/> Our deliberately simple matcher tries ways of partitioning four a's among the "
-            "repeated groups of parenthesized a-plus, followed by b. With no b, each completed partition fails. "
-            "<bookmark mark='b'/> For n positive a's there are two to the n minus one partitions into nonempty "
-            "consecutive groups: choose a cut or no cut at each gap. <bookmark mark='c'/> A naive backtracker can "
-            "revisit these possibilities one by one. This explains an exponential failure mode; it does not say "
-            "every real engine explores every partition for every expression. <bookmark mark='d'/> Thompson's "
-            "simulation instead merges paths that reach the same state at the same input position. Many possible "
-            "histories collapse into a bounded set of active states."
+            "Many of the tools you use don't work like that. They guess, and when a guess fails, "
+            "they back up and try another. <bookmark mark='a'/> Here's the trouble. The pattern "
+            "wants groups of a's, and then a b. We give it four a's and no b. So it tries one group "
+            "of four. No b. Then three and one. No b. Then two and two. <bookmark mark='b'/> Between "
+            "any two a's you can cut, or not cut. So each extra a doubles the number of ways, and "
+            "thirty a's give more than five hundred million. <bookmark mark='c'/> A simple tool "
+            "tries every one of them before it gives up. Good tools avoid some of this, but not "
+            "always all of it. <bookmark mark='d'/> Thompson's machine doesn't care. All those "
+            "histories end in the same few places, and it only remembers the places."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(pat))

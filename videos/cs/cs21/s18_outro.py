@@ -76,7 +76,11 @@ class Outro(WatchScene):
             (r"sync", r"rsync, \ restic and Borg \ (content-defined chunks), \ Dropbox"),
         ])
         with self.voiceover(
-            'In practice, search tools choose among literal matching, automata and vectorized routines. Familiar compressors combine dictionaries, transforms and entropy coders in different ways. DNA aligners use FM-indexes or seeds. Git offers several diff strategies. Rolling checksums and content-defined chunks support synchronization and deduplication, with stronger content verification where required.'
+            "Where do you meet all this? When you press find, a program is skipping through your "
+            "page. When you open a zip file, it's copying from a few pages back. When doctors read "
+            "somebody's DNA, each little piece is looked up in an index like ours, built from that "
+            "strange transform. Every time a programmer saves a change, there's a shortest path "
+            "inside. And when your phone backs itself up, it sends only what's new."
         ):
             self.play(FadeIn(card.head), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.15) for r in card.rows],
                                                      lag_ratio=0.35), run_time=3.0)

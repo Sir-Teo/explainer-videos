@@ -118,7 +118,15 @@ class Hook(WatchScene):
             key.width = 6.4
             key.to_edge(RIGHT, buff=0.5)
         with self.voiceover(
-            "Kettner and colleagues illustrated this problem in 2008. <bookmark mark='a'/> Our grid starts at one half, one half. Each coordinate takes two hundred and fifty-six successive representable values toward positive infinity. Blue means floating-point left, green right, and grey collinear. The exact line is the diagonal. <bookmark mark='b'/> Rounded arithmetic produces a speckled band instead of one clean split. <bookmark mark='c'/> Red marks the answers that disagree with exact rational signs. These are all sixty-five thousand five hundred and thirty-six sampled grid points, not every float in a geometric neighborhood. We will repair the predicate before building geometric structures."
+            "In 2008 Lutz Kettner and his colleagues drew a picture of it. <bookmark mark='a'/> Take "
+            "a tiny square of points around one half, one half. It's so tiny that neighbours are as "
+            "close as the computer can tell apart. For each one we ask: left of the line, or right? "
+            "Blue is left, green is right, and grey is exactly on it. The true line is the diagonal. "
+            "<bookmark mark='b'/> It ought to be one clean edge. Instead you get speckles. "
+            "<bookmark mark='c'/> The red ones are simply wrong; we checked all sixty-five thousand "
+            "of them with exact fractions. So the computer can say that a point is on the left, and "
+            "that the point next to it, further left, is on the right. Build anything on that, and "
+            "it falls over. We have to fix it first."
         ) as vo:
             self.play(FadeIn(head))
             vo.wait_until("a")

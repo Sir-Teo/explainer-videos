@@ -23,13 +23,15 @@ class Outro(WatchScene):
     def recap(self):
         head = label(rf"Part {PART}: \ Distributed Computing Theory", font_size=34).to_edge(UP, buff=0.3)
         with self.voiceover(
-            "What we built in this part. Models of distributed computation, and the faults they allow. Cole and "
-            "Vishkin's colouring of a million-node ring in seven rounds, and Linial's proof that log star is "
-            "unavoidable. The f plus one round bound for crashes, and the hexagon that shows three processes cannot "
-            "survive one liar. Randomized consensus that escapes FLP; the consensus hierarchy of shared objects; the "
-            "topological proof that k-set agreement is impossible; failure detectors; and protocols for "
-            "populations of anonymous agents. One idea runs through it: in a distributed system, what each process "
-            "cannot know limits what all of them can do."
+            "Here's what we built. We began with machines that can only talk to their neighbours. "
+            "Cole and Vishkin coloured a ring of a million of them in seven rounds, and Linial "
+            "showed that you can't do much better. The f plus one rounds are the price of f crashes, "
+            "and the hexagon showed why three can't agree when one of them lies. Randomized "
+            "consensus got past the impossible by tossing coins. We ranked the shared objects by how "
+            "many machines they can bring to agreement. Then came the topological proof, where a "
+            "shape without a hole decides what can be agreed on, and protocols for crowds of tiny "
+            "machines without names. One idea runs through it all: what each one can't know limits "
+            "what all of them can do."
         ) as vo:
             self.play(FadeIn(head), run_time=0.4)
             B.mosaic(self, [

@@ -150,20 +150,17 @@ class Freivalds(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).next_to(tab, RIGHT, buff=0.6)
         with self.voiceover(
             (
-            f'On this shared host, with matrices of size '
-            f"{d['n']}"
-            f". <bookmark mark='a'/> The leading operation counts are sixteen billion floating-point operations for "
-            f'the full product and twenty-four million for the three matrix-vector products. We report the minimum of'
-            f' three runs; validate every result outside the timer; and exclude generation of the reused test vector.'
-            f" <bookmark mark='b'/> The observed speed ratio is "
-            f"{d['ratio']:.0f}"
-            f', with one configured BLAS thread. Operation counts alone do not predict elapsed time, and this '
-            f"experiment does not isolate a hardware cause. <bookmark mark='c'/> We also corrupted one product entry "
-            f'and used four thousand independent trials per row. The displayed fractions fluctuate around their '
-            f"probabilities and may exceed the probability bound through sampling noise. <bookmark mark='d'/> For a "
-            f'single erroneous entry, exactly one coin determines acceptance, so the theoretical bound is tight. '
-            f"<bookmark mark='e'/> The many-error example passed no observed trials; that is a finite observation, "
-            f'not a zero-probability theorem.'
+            f"Does it pay? Here are two matrices, {d['n']} by {d['n']}. <bookmark mark='a'/> "
+            f"Multiplying them takes sixteen billion operations. Checking the answer takes "
+            f"twenty-four million. <bookmark mark='b'/> On our machine, the check came out "
+            f"{d['ratio']:.0f} times faster. Not hundreds of times, because big multiplications use "
+            f"the processor better than small ones do. <bookmark mark='c'/> Next, we changed a single "
+            f"number in the product and ran the check four thousand times. With one round it's fooled "
+            f"about half the time, with two rounds a quarter, and so on down. <bookmark mark='d'/> A "
+            f"single wrong number is the hardest case: everything hangs on one coin. So the bound of "
+            f"a half can't be improved. <bookmark mark='e'/> With many wrong numbers, it was never "
+            f"fooled at all in our four thousand tries. That isn't a promise. But it's very hard to "
+            f"lie a lot."
         )
         ) as vo:
             self.play(FadeIn(head))

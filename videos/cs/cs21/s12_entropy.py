@@ -107,7 +107,18 @@ class Entropy(WatchScene):
         cap = label(r"$M = 4$: \ $f_a = 3$, \ $f_b = 1$; \ start at $x = 4$", font_size=18, color=GREY_A)
         VGroup(tab, cap.next_to(tab, DOWN, buff=0.15)).to_edge(DOWN, buff=0.3).set_x(0)
         with self.voiceover(
-            "Arithmetic coding approaches fractional information costs by encoding a whole message through a numerical interval. <bookmark mark='a'/> Jarek Duda's asymmetric numeral systems keep the message as a single integer x and push each symbol into it. <bookmark mark='b'/> Divide x by the symbol's frequency, multiply by the total, and add the remainder and the symbol's offset. <bookmark mark='c'/> Here f is the symbol's frequency out of M. <bookmark mark='d'/> Each step multiplies x by about one over the symbol's probability, so the bit growth approaches its information content. The small trace shows finite-state increments are not exactly equal. <bookmark mark='e'/> In practice x stays inside a machine word by streaming out its low bytes, and decoding runs the same arithmetic backwards. <bookmark mark='f'/> Duda's work from 2009 to 2014 provides state-based entropy coding. Speed and compression depend on the model, precision and implementation. It is inside zstd, Apple's LZFSE and JPEG XL. Our byte-wise implementation round-trips the measured streams. Its frequency table and decoded length are external metadata, excluded from the displayed payload size."
+            "Here's another way to spend less than a whole bit: put the entire message into one "
+            "number. Jarek Duda found a way to do it that is fast. <bookmark mark='a'/> His method "
+            "keeps a single number, x, and pushes each letter into it. <bookmark mark='b'/> Divide x "
+            "by how common the letter is, multiply by the total, and add what's left over, plus the "
+            "letter's own place in the table. <bookmark mark='c'/> Here f is how often the letter "
+            "occurs, out of M. <bookmark mark='d'/> A common letter makes x grow just a little. A "
+            "rare letter makes it grow a lot. And that is exactly what it ought to cost. "
+            "<bookmark mark='e'/> When x gets too big, its last few digits are written out. To read "
+            "the message, run everything backwards. <bookmark mark='f'/> Duda worked on this from "
+            "2009 to 2014 and gave it away. Today it's in zstd, in Apple's devices and in JPEG XL. "
+            "Ours takes the novels apart and puts them back together without losing a letter. The "
+            "sizes you see leave out the small table it needs to start."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             for mk, ln in zip("abcdef", lines):

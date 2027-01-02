@@ -53,7 +53,16 @@ class Dynamic(WatchScene):
             flush("read-only library pages can be shared; \\\\ updates require compatibility and process lifecycle handling", font_size=21, color=HEAD),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.35).to_edge(RIGHT, buff=0.5).shift(DOWN * 0.2)
         ldd = code(d["ldd"], size=14, color=GREY_B).to_edge(DOWN, buff=0.25)
-        with self.voiceover(f"We compiled the same hello program with static and dynamic glibc linking. <bookmark mark='a'/> The static executable is {st['bytes'] / 1024:.0f} kibibytes; the dynamic executable is {dy['bytes'] / 1024:.0f}. These are file sizes for this toolchain and build. <bookmark mark='b'/> The dynamic file records a dependency on libc and versioned imports, including puts. The library's code is stored separately. <bookmark mark='c'/> Our best batch-average launch measurements include process creation and execution, not just dynamic-linker work. Their difference is not an isolated measurement of relocation overhead. <bookmark mark='d'/> Read-only library pages can be shared among processes using the same library file. Replacing a compatible shared library can benefit subsequently started dynamic programs; static binaries, private copies, incompatible interfaces and already running processes need separate consideration. ldd reports the dependencies resolved in this environment.") as vo:
+        with self.voiceover(
+            f"We built the same hello program in both ways. <bookmark mark='a'/> With everything "
+            f"packed inside, it takes {st['bytes'] / 1024:.0f} kibibytes. With the library left "
+            f"outside, {dy['bytes'] / 1024:.0f}. <bookmark mark='b'/> The small one carries a "
+            f"shopping list instead: it needs the C library, and from it, among other things, puts. "
+            f"<bookmark mark='c'/> The small file also starts a little later, because somebody has to "
+            f"go and fetch what's on the list. Our times cover the whole launch, so not all of the "
+            f"difference is fetching. <bookmark mark='d'/> But look what you gain. A hundred programs "
+            f"can share one copy of the library in memory. Fix a bug in it once, and every program "
+            f"that starts after that is fixed. To see the list for a program of your own, ask ldd.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(ch[0]), FadeIn(ch.names), GrowFromEdge(ch.bars[0], DOWN), FadeIn(ch.vals[0]), FadeIn(side[0]), run_time=0.6)
             vo.wait_until('a')

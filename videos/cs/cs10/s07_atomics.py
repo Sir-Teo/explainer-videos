@@ -125,10 +125,18 @@ class Atomics(WatchScene):
         cmp_ = label(rf"separate relaxed load/store: \ {plain:.1f} ns \ (not an atomic increment)", font_size=20, color=NO).next_to(head, DOWN,
                                                                                                           buff=0.2)
         with self.voiceover(
-            f"Here are four correct counters, timed on this host with their final counts checked. The vertical unit is elapsed nanoseconds per aggregate increment, unlike the previous chapter's per-thread interval. <bookmark mark='a'/> With one thread, the split relaxed load-store counter takes {plain:.0f} nanoseconds per increment. Fetch-and-add, a compare-and-swap retry loop, a mutex and a simple test-and-set spinlock have the costs in the chart. These timings include the surrounding loop and implementation overhead, not just instruction latency. <bookmark mark='b'/> Four threads contend for one counter. Ownership transfers, retries, scheduling and lock behavior all matter. Fetch-and-add performs one atomic update per call; CAS may retry, and a test-and-set spinlock may generate heavy traffic while waiting. The ranking belongs to this benchmark and this run. Reducing shared updates is often a larger improvement than choosing a cheaper primitive."
+            f"Here are four ways to count that never lose one. We checked every total. The bars show "
+            f"nanoseconds for each count, so lower is better. <bookmark mark='a'/> Just loading, "
+            f"adding and storing takes {plain:.0f} nanoseconds, but that one is only safe when you're "
+            f"alone. Then come the atomic add, the loop that tries again, a lock that can sleep, and "
+            f"a lock that spins. <bookmark mark='b'/> Now let four threads fight over one counter. "
+            f"The line can only be in one place at a time, so they wait for each other. The atomic "
+            f"add does its work in one go. The loop may have to start over, and the spinning lock has "
+            f"everybody banging on the door. Another machine might put them in another order. But the "
+            f"best fix is the same everywhere: share less."
         ) as vo:
             self.play(FadeIn(head))
-            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.4), [None, "The vertical unit"], [
+            B.beside(self, vo, (-5.75, 5.75, -2.8, 2.4), [None, "The bars show"], [
                 ("clock + clipboard", r"timed, and the final count checked"), ("clock / calculator", r"nanoseconds for each increment")], until="a")
             self.play(FadeIn(cmp_), FadeIn(yl), FadeIn(c[0]), FadeIn(g1), *[GrowFromEdge(c.bars[k], DOWN) for k in range(4)],
                       *[FadeIn(c.vals[k]) for k in range(4)], *[FadeIn(c.names[k]) for k in range(4)])

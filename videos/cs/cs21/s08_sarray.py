@@ -106,7 +106,14 @@ class SuffixArray(WatchScene):
             label('this maximum concerns exact contiguous bytes; \\ near-duplicate passages are a different query', font_size=20, color=LAM),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.5)
         with self.voiceover(
-            f"With the suffix array and its LCP array, the longest repeated substring is simply the largest common prefix of two neighbours. <bookmark mark='a'/> For the whole corpus we computed it by comparing neighbouring suffixes in numpy, extending every adjacent pair to its first mismatch, including the residual characters after any doubled block. <bookmark mark='b'/> The winner is {r['length']} characters long, and it is not prose: it is a run of chapter headings, Chapter one, Chapter two, Chapter three, reappearing a few hundred characters later. <bookmark mark='c'/> In Moby-Dick alone, the longest repeat is a chapter title printed twice. This is a maximum for exact contiguous bytes, not a claim that prose cannot be reused or paraphrased."
+            f"What's the longest stretch of text that appears twice? If the endings are sorted, twins "
+            f"stand side by side, so we only have to compare neighbours. <bookmark mark='a'/> We did "
+            f"that for all thirty novels, every neighbouring pair, letter by letter, to the first "
+            f"difference. <bookmark mark='b'/> The winner is {r['length']} characters long, and it "
+            f"isn't a beautiful sentence. It's a table of contents: Chapter one, Chapter two, Chapter "
+            f"three, printed twice, a few hundred characters apart. <bookmark mark='c'/> In Moby-Dick "
+            f"alone, it's the title of a chapter, which also appears twice. So nobody copied any "
+            f"prose. But the computer doesn't know what prose is. It only knows what's the same."
         ) as vo:
             self.play(FadeIn(head), FadeIn(lines[0]))
             vo.wait_until("a")
@@ -228,7 +235,12 @@ class SuffixArray(WatchScene):
         ranges.arrange(DOWN,buff=0.8).move_to(UP*0.3)
         equal = label(rf"{length} identical bytes in both intervals; \ the next bytes differ",font_size=24,color=YES).next_to(ranges,DOWN,buff=0.45)
         certificate = label(r"all adjacent suffix pairs checked; \ independent native Kasai scan agrees",font_size=22,color=LAM).to_edge(DOWN,buff=0.5)
-        with self.voiceover("Here is the exact witness. <bookmark mark='a'/> These two half-open intervals contain the same four hundred and twenty-eight bytes. <bookmark mark='b'/> The next byte is different, so this pair cannot extend. <bookmark mark='c'/> A witness alone does not prove a global maximum: we also checked every adjacent pair in the certified suffix order, and an independent native Kasai implementation agrees.") as vo:
+        with self.voiceover(
+            "Here are the two copies, one above the other. <bookmark mark='a'/> Four hundred and "
+            "twenty-eight characters, all the same. <bookmark mark='b'/> Then the very next one "
+            "differs, so the match ends there. <bookmark mark='c'/> But how do we know there isn't a "
+            "longer one somewhere? Seeing two twins doesn't prove that. We compared every pair of "
+            "neighbours, and a second program, written separately, came to the same answer.") as vo:
             self.play(FadeIn(head),FadeIn(ranges[0]))
             vo.wait_until("a")
             self.play(FadeIn(ranges[1]),FadeIn(equal))

@@ -132,14 +132,14 @@ class Dominators(WatchScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.14).to_edge(DOWN, buff=0.35).shift(RIGHT * 1.3)
         with self.voiceover(
             (
-            "For a block reachable from entry, its dominators form a chain under domination. <bookmark mark='a'/> "
-            "Every reachable block except entry therefore has a closest strict dominator, its immediate "
-            "dominator. Drawing an edge from that parent to the block gives the dominator tree, rooted at entry. "
-            "<bookmark mark='b'/> Notice where endif hangs: from body two, rather than then or else, because "
-            "neither branch dominates the join. <bookmark mark='c'/> Now d dominates n exactly when d is n or an "
-            "ancestor of n in this tree. A table of dominator sets has become one parent pointer per non-root "
-            "block. The compiler uses this structure to place phis and to track which definitions are available "
-            "along every incoming path."
+            "If you want to reach a room, which doors must you go through? One of them is the last. "
+            "<bookmark mark='a'/> For any block, that last unavoidable block is called its immediate "
+            "dominator. Draw a line from each block to it, and you get a tree with the entry at the "
+            "top. <bookmark mark='b'/> Look at endif. It hangs from body two, not from then or else. "
+            "You could have come either way, so neither of them was a must. <bookmark mark='c'/> Now "
+            "the question \"must I pass through d to reach n?\" is easy. Look up the tree from n, and "
+            "see whether d is there. A big table of sets has shrunk to one arrow for each block. The "
+            "next chapter uses it to decide where the phis go."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(cfg))

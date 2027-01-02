@@ -53,17 +53,16 @@ class Logic(WatchScene):
             (r"the cost: \ every step waits for the slowest path, \ and the clock tree burns power", NO),
         )]).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Within a simple synchronous clock domain, the design discipline is a few strict rules. <bookmark "
-            "mark='a'/> Every flip-flop shares one clock. Every loop passes through a register. Every path meets "
-            "its setup and hold times, and every crossing from an unrelated clock domain uses an appropriate "
-            "synchronization protocol. <bookmark mark='b'/> Obey them, and a chip of billions of transistors "
-            "behaves exactly like a finite-state machine, taking one clean step per tick, simulated cycle by "
-            "cycle the way this series simulates Pebble. That predictability is worth an enormous amount. "
-            "<bookmark mark='c'/> The price is that every step waits for the slowest path, even when the work "
-            "this cycle was easy, and the clock network that reaches every flip-flop can consume a substantial "
-            "fraction of dynamic power, depending on the chip. Modern chips soften both costs: clock gating "
-            "switches the clock off to idle blocks, and different parts of a chip run on different clocks, joined "
-            "by the synchronizers of chapter five."
+            "Designing with clocks comes down to a few strict rules. <bookmark mark='a'/> Every "
+            "flip-flop listens to the same clock. Every loop passes through a register. Every signal "
+            "arrives in time and holds still long enough. And anything that comes from another clock "
+            "goes through a synchronizer first. <bookmark mark='b'/> Obey them, and a chip with "
+            "billions of transistors behaves like one tidy machine, taking one clean step per tick, "
+            "just as we simulate Pebble. <bookmark mark='c'/> The price is that every step waits for "
+            "the slowest path, even when this step was easy. And the clock itself has to reach every "
+            "flip-flop, which can use a good part of the chip's power. So modern chips switch the "
+            "clock off in the parts that are idle, and let different parts run on different clocks, "
+            "joined by the synchronizers of chapter five."
         ) as vo:
             self.play(FadeIn(head), FadeIn(blk))
             vo.wait_until("a")

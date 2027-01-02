@@ -175,15 +175,16 @@ class Frontier(WatchScene):
         pct = f"{100 * d['exp_frac']:.0f}"
         mx = d["exp_max_ulp"]
         with self.voiceover(
-            "The second question is about chapter fourteen's functions. <bookmark mark='a'/> The IEEE standard requires "
-            "addition, subtraction, multiplication, division and square root to be correctly rounded: the exact answer, "
-            "rounded once. For the exponential, the logarithm and the sines it only recommends it. "
-            "<bookmark mark='b'/> So we tested the single-precision exponential of NumPy, on this machine, on ten "
-            "million random inputs, against a float64 exponential rounded to float32. We rechecked two hundred "
-            "disagreements at two hundred bits; that validates those cases, not every reference value. "
-            f"<bookmark mark='c'/> About {pct} percent disagree with the reference, by one unit in the last "
-            f"place or, rarely, {mx}. <bookmark mark='d'/> Accuracy and speed depend on the library, CPU and "
-            "vector path. These measurements show why a last-bit guarantee needs more than random testing."
+            f"The second question is about chapter fourteen's functions. <bookmark mark='a'/> The "
+            f"standard says that adding, subtracting, multiplying, dividing and taking square roots "
+            f"must give the exact answer, rounded once. For exponentials, logarithms and sines it "
+            f"only recommends it. <bookmark mark='b'/> So how good are they really? We took NumPy's "
+            f"single-precision exponential on this machine and gave it ten million random numbers. "
+            f"Then we compared each answer with one worked out in double precision, and rechecked two "
+            f"hundred of the disagreements with two hundred bits. <bookmark mark='c'/> About {pct} "
+            f"percent were off, by the very last digit or, rarely, by {mx}. <bookmark mark='d'/> "
+            f"Another library or another chip would give a different number. And no amount of random "
+            f"testing can promise that the last bit is always right. For that, you need a proof."
         ) as vo:
             self.play(FadeIn(head), FadeIn(rule[0]))
             vo.wait_until("a")

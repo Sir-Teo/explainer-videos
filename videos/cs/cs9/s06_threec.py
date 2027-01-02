@@ -79,14 +79,14 @@ class ThreeC(WatchScene):
             label("negative delta: \\ target has fewer misses than FA-LRU; \\ not negative miss events", font_size=22, color=CTRL),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "The table compares the same chapter trace, line size and cold initial state. <bookmark mark='a'/> "
-            "Ninety-two distinct lines give ninety-two first-touch events. The capacity column comes from a fully "
-            "associative LRU reference, regardless of the target's number of ways. <bookmark mark='b'/> At eight "
-            "kibibytes, the two-way target has only first touches, while the direct-mapped target suffers many "
-            "additional misses. <bookmark mark='c'/> The displayed conflict entry is target misses minus first "
-            "touches minus reference capacity misses. A negative value means the target had fewer total misses than "
-            "the fully associative LRU reference. Set partitioning can protect some lines from scans; this signed "
-            "difference is useful comparison accounting, not a negative number of physical miss events."
+            "Let's sort the misses of chapter one into three piles. <bookmark mark='a'/> First, the "
+            "ninety-two lines it meets for the first time. No cache can avoid those. Next, the ones "
+            "that even a fully flexible cache of the same size would miss: it is simply too small. "
+            "<bookmark mark='b'/> What's left is bad luck with the shelves. At eight kibibytes the "
+            "two-way cache has none of it, and the direct-mapped one has plenty. "
+            "<bookmark mark='c'/> Sometimes the last pile comes out below zero. That isn't a "
+            "mistake. It means that the fixed shelves happened to do better than the flexible cache, "
+            "because they kept a long scan from sweeping everything away."
         ) as vo:
             self.play(FadeIn(head), FadeIn(t))
             vo.wait_until("a")

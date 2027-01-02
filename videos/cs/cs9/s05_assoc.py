@@ -118,13 +118,14 @@ class Assoc(WatchScene):
                      font_size=24, color=HEAD).to_edge(DOWN, buff=0.35)
         seq = [0, 2, 1]
         with self.voiceover(
-            "A four-way set can represent approximate recency with three tree bits. <bookmark mark='a'/> Each bit "
-            "points toward a subtree to consider for replacement. Touching a way updates its path to point away from "
-            "that way. <bookmark mark='b'/> Follow the shown accesses to ways zero, two and one. Unvisited ways "
-            "still need valid-bit and free-slot handling. <bookmark mark='c'/> Once the set is full, follow the tree "
-            "to its candidate victim. It need not be the exact least recently used way. An arbitrary exact order of "
-            "sixteen ways has sixteen factorial possibilities, requiring at least forty-five bits to encode; a tree "
-            "uses fifteen direction bits. Real implementation state and update costs depend on the chosen encoding."
+            "Remembering the exact order in which things were used is expensive. Three bits can come "
+            "close. <bookmark mark='a'/> Each bit is a signpost, pointing to the side that was used "
+            "less recently. Use a place, and the signposts on its path turn to point the other way. "
+            "<bookmark mark='b'/> Here we use place zero, then two, then one. An empty place is "
+            "always filled first. <bookmark mark='c'/> When all four are full, follow the signposts, "
+            "and throw out whatever you find. It may not be the very oldest, but it's never the one "
+            "you've just used. Is that worth it? To keep the exact order of sixteen places takes at "
+            "least forty-five bits. The signposts take fifteen."
         ) as vo:
             self.play(FadeIn(head), Create(edges), Create(n0), Create(n1), Create(n2), FadeIn(ways), FadeIn(cur))
             vo.wait_until("a")

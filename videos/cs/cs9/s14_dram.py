@@ -90,13 +90,14 @@ class Dram(WatchScene):
         punch = label("row hits avoid a row switch; \\ full timing and scheduling still matter", font_size=24,
                       color=HEAD).to_edge(DOWN, buff=0.4)
         with self.voiceover(
-            "The open row makes access history matter inside DRAM. This toy model has eight banks, fixed "
-            "eight-kibibyte rows and a specified address-to-bank mapping, and leaves the last row open. <bookmark "
-            "mark='a'/> Sequential line addresses give the first hit fraction. <bookmark mark='b'/> A four-kibibyte "
-            "stride gives the second. <bookmark mark='c'/> Seeded random addresses give the third. These are "
-            "simulated row-buffer hits, not measured cache hits on the host. <bookmark mark='d'/> A row hit can "
-            "avoid closing and activating a different row, but real time also depends on bank parallelism, "
-            "controller scheduling, bus transfers, refresh and timing constraints."
+            "DRAM keeps the last row it opened on the desk. Ask for something in that row, and it's "
+            "quick. We built a toy memory with eight banks, and asked it for data in three ways. How "
+            "often was the right row already open? <bookmark mark='a'/> Reading straight through, "
+            "ninety-nine times in a hundred. <bookmark mark='b'/> Jumping four kibibytes at a time, "
+            "one time in two. <bookmark mark='c'/> Picking addresses at random, almost never. "
+            "<bookmark mark='d'/> A row that's already open saves closing one and opening another. "
+            "Real chips play many more tricks, like keeping all the banks busy at once, so this "
+            "doesn't tell you the time. It does tell you that order matters, all the way down."
         ) as vo:
             self.play(FadeIn(head), FadeIn(cap), FadeIn(ch[0]))
             for mk, k in zip("abc", range(3)):
@@ -112,15 +113,14 @@ class Dram(WatchScene):
 
     def beyond(self):
         with self.voiceover(
-            "Memory interfaces and packaging change while the basic charge-storage idea remains. <bookmark "
-            "mark='a'/> A common non-ECC DDR5 DIMM has two thirty-two-bit subchannels; widths, bank organizations "
-            "and error-protection overhead depend on the device and module. <bookmark mark='b'/> High-bandwidth "
-            "memory stacks dies near a processor and uses a wide interface, with details varying by HBM generation "
-            "and package. Many accelerators use HBM; others use different memory systems. <bookmark mark='c'/> "
-            "Systems with virtual memory translate virtual addresses to physical addresses and cache translation "
-            "information in TLBs. Bare-metal and other addressing modes need not perform the same translation. The "
-            "measured staircase motivates a translation investigation, but does not alone prove its causes. Part 32 "
-            "develops those mechanisms."
+            "Everything around the capacitor keeps changing. The capacitor doesn't. "
+            "<bookmark mark='a'/> A DDR5 memory stick splits its wide road into two narrower ones, "
+            "so that two requests can travel at once. <bookmark mark='b'/> High-bandwidth memory "
+            "piles the chips on top of each other, right beside the processor, and joins them with "
+            "thousands of wires. That's what feeds many of the machines that train neural networks. "
+            "<bookmark mark='c'/> And there's one more trip we've ignored. Your program's addresses "
+            "aren't the real ones. Each has to be translated first, and that's a memory of its own. "
+            "It may be part of the staircase we measured at the start. Part 32 opens it up."
         ) as vo:
             B.storyboard(self, vo, "abc", [
                 B.Panel(B.row(D.chip(1.7), B.arrow(1.0), pix.cells([""] * 8, color=DATA, side=0.7), buff=0.6), r"wider, closer, and translated", HEAD),

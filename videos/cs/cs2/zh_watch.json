@@ -36,5 +36,6 @@
  "How big must a party be to guarantee three mutual friends or three mutual strangers?": "一场聚会至少要多少人，才能保证有三个人互相认识，或三个人互相不认识？",
  "Six. Five people can avoid both.": "六个人。五个人可以两样都避开。",
  "Last checkpoint. How do you prove the square root of two is irrational? And why couldn't anyone win Sam Loyd's prize?": "最后一个检查点。怎样证明根号2是无理数？为什么没人能赢得萨姆·劳埃德的奖金？",
- "By contradiction: p and q would both have to be even. And every move keeps the parity sum even, while the swap makes it odd.": "用反证法：p和q都得是偶数。而每一步都保持奇偶和为偶数，那个交换却让它变成奇数。"
+ "By contradiction: p and q would both have to be even. And every move keeps the parity sum even, while the swap makes it odd.": "用反证法：p和q都得是偶数。而每一步都保持奇偶和为偶数，那个交换却让它变成奇数。",
+ "Here's what we built. Logic gave us a grammar for saying things exactly, and five ways to prove them. Invariants, which never change, showed that Loyd's puzzle can't be solved, and that every jug amount is a multiple of one number. Then we learned to count without counting: with choices, with Pascal's triangle and the fractal hiding in it, with pigeonholes, with inclusion and exclusion, and with the Catalan numbers. And remainders, chance and graphs are the raw material of secret codes, algorithms and networks.": "来看看我们造出了什么。逻辑给了我们一套把话说准的语法，和五种证明的办法。不变量永远不变，它说明了劳埃德的拼图无解，也说明了水壶量出的每个数都是同一个数的倍数。然后我们学会了不用一个个数就能计数：用选择，用帕斯卡三角和藏在里面的分形，用鸽笼，用容斥，用卡特兰数。还有余数、概率和图，它们是密码、算法和网络的原料。"
 }

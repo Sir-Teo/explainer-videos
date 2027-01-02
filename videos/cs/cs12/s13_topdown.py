@@ -118,14 +118,14 @@ class TopDown(WatchScene):
             t, DOWN, buff=0.15)
         with self.voiceover(
             (
-            "Here is the predictive parser on this LL one grammar. <bookmark mark='a'/> Its stack records what "
-            "remains to be recognized, beginning with the start nonterminal. A nonterminal expands using the "
-            "table entry for the lookahead token; a terminal must match that token. <bookmark mark='b'/> For this "
-            "fixed, conflict-free grammar, parsing takes linear time in input length. The table removes guessing; "
-            "error handling and semantic checks are separate concerns. <bookmark mark='c'/> Hand-written "
-            "recursive descent is also widely used in production compilers. C and C plus plus front ends such as "
-            "GCC and Clang add semantic disambiguation, richer lookahead and other machinery. Calling them "
-            "recursive descent does not make their full languages or implementations LL one."
+            "Watch it read. <bookmark mark='a'/> The stack is its to-do list, and at first there's "
+            "one thing on it: a whole expression. It looks at the next word, looks up the table, and "
+            "swaps the big job for smaller ones. When the top of the list is a plain word, it has to "
+            "match. <bookmark mark='b'/> It never guesses and never goes back, so twice the input "
+            "takes twice the time. <bookmark mark='c'/> You can also write this by hand, with one "
+            "function for each rule. That's how GCC and Clang read C and C++. Those languages are "
+            "too messy for one word of looking ahead, so their authors add tricks of their own. But "
+            "the idea at the bottom is this one."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*t.cells[0])), FadeIn(t.rule))

@@ -285,10 +285,10 @@ class Correlate(WatchScene):
                       rf"\ mispredictions per thousand instructions \ {job['2-bit']['mpki']:.0f} $\to$ "
                       rf"{job['TAGE']['mpki']:.0f}", font_size=22, color=HEAD).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            "Compare the learning predictors on these traces. <bookmark mark='a'/> Global information helps Fibonacci "
-            "and the correlated benchmark, but the latter uses fixed-seed pseudorandom data, not genuine independent "
-            "coin flips. <bookmark mark='b'/> Our TAGE "
-            "is best on the shown Job trace and reduces misses relative to the two-bit predictor."
+            "Which predictor learns best? <bookmark mark='a'/> Looking at what other branches did "
+            "helps with Fibonacci, and with our test where one branch follows another. "
+            "<bookmark mark='b'/> And on the Job, our TAGE is the best of them all. It makes fewer "
+            "mistakes than the two-bit counters we started with."
         ) as vo:
             self.play(FadeIn(head))
             self.play(FadeIn(tab, lag_ratio=0.02), run_time=2.5)

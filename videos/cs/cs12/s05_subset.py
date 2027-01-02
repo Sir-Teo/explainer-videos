@@ -64,7 +64,15 @@ class Subset(WatchScene):
         order = ["A", "B", "C", "D", "E"]
         note_ = label(r"Rabin and Scott, \ 1959: \ every NFA has an equivalent DFA", font_size=20,
                       color=HEAD).to_corner(DL, buff=0.35)
-        with self.voiceover("The active-set simulation suggests a deterministic construction. <bookmark mark='a'/> Make each reachable NFA state set one DFA state. State A represents the epsilon closure of the NFA start. <bookmark mark='b'/> Reading a or b determines the next set uniquely. Continue exploring until no unseen sets remain. For parenthesized a-or-b, starred, followed by a b b, this construction reaches only five of the fourteen-state NFA's sixteen thousand three hundred and eighty-four possible subsets. <bookmark mark='c'/> A DFA state accepts precisely when its set contains the NFA accept state; here only E does. Rabin and Scott's subset construction establishes that nondeterminism adds no expressive power to finite automata, although it can make them much more compact.") as vo:
+        with self.voiceover(
+            "Being in many places at once is awkward. So let's give each set of places a name of its "
+            "own. <bookmark mark='a'/> The set it starts in, we call A. <bookmark mark='b'/> From A, "
+            "reading an a leads to exactly one set, and reading a b to exactly one. Name those too, "
+            "and go on until nothing new turns up. Fourteen places could make more than sixteen "
+            "thousand sets. How many do we really meet? Five. <bookmark mark='c'/> A set says yes if "
+            "the final place is in it. Here that's only E. Michael Rabin and Dana Scott proved that "
+            "this always works. So being in many places at once never lets you recognize anything "
+            "new. It only makes the machine smaller, sometimes very much smaller.") as vo:
             self.play(FadeIn(head), run_time=0.5)
             self.play(FadeIn(sd.node['A']), FadeIn(names[0]), run_time=0.6)
             vo.wait_until('a')

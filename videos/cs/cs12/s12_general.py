@@ -180,7 +180,15 @@ class General(WatchScene):
             flush(rf"CYK: \ {1000 * last['cyk']:.1f} ms \\ fixed-grammar cubic upper bound", font_size=20, color=CTRL),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(ax, RIGHT, buff=0.6)
         with self.voiceover(
-            "These curves count stored Earley items, separately from elapsed time. <bookmark mark='a'/> On sums of identifiers in our layered expression grammar, the sampled item counts grow approximately linearly with token count. <bookmark mark='b'/> On the ambiguous grammar, the counts grow faster: the sixty-five-token sample stores two thousand three hundred and seventy-seven items. More parse trees need not mean that every tree is explicitly enumerated. <bookmark mark='c'/> The side panel also records a CYK duration from this host. Restricted predictive and LR grammars let the next chapters use simpler, linear-time parsing strategies."
+            "How much does the Earley parser have to write down? We counted its notes. "
+            "<bookmark mark='a'/> On ordinary sums, with our careful grammar, twice as many words "
+            "means about twice as many notes. <bookmark mark='b'/> On the grammar that can't make up "
+            "its mind, they pile up faster: two thousand three hundred and seventy-seven for a "
+            "sentence of sixty-five words. That's still tiny beside the number of possible trees, "
+            "because it never writes the trees out one by one. <bookmark mark='c'/> So this parser "
+            "can read any grammar at all. But most programming languages don't need that much power. "
+            "If we choose the grammar with care, the next two chapters can do it faster and more "
+            "simply."
         ) as vo:
             self.play(FadeIn(head), Create(ax), FadeIn(xl), FadeIn(yl))
             self.play(Create(u), FadeIn(ul), FadeIn(side[0]), FadeIn(side[1]), run_time=.6)

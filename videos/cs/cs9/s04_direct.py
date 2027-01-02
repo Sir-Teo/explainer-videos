@@ -191,14 +191,14 @@ class Direct(WatchScene):
         a = rows[(8, 1)]
         b = rows[(8, 2)]
         with self.voiceover(
-            "The chapter-1 trace also shows mapping conflicts. <bookmark mark='a'/> Its table starts at hexadecimal "
-            "ten thousand and its letter pool at hexadecimal eighty thousand. <bookmark mark='b'/> Those aligned "
-            "bases can select the same sets at the illustrated capacities. Which live lines actually collide depends "
-            "on their offsets and access order; the base addresses alone do not prove continuous eviction. <bookmark "
-            "mark='c'/> Replay the entire chapter trace through the direct-mapped eight-kibibyte cache and count the "
-            "displayed misses. <bookmark mark='d'/> Two ways at the same total capacity reduce the count to "
-            "ninety-two in this experiment. Increasing ways reduces the number of sets, so the complete mapping "
-            "changes too. This is a trace result rather than a universal monotonic rule."
+            "Chapter one shows the trouble, too. <bookmark mark='a'/> Its table of words starts at "
+            "one round address, and its letters at another. <bookmark mark='b'/> Both addresses are "
+            "so round that, in a small cache, they want the very same shelves. Whether two lines "
+            "really fight depends on exactly where they sit and when they're used. "
+            "<bookmark mark='c'/> So we ran the whole chapter through a direct-mapped cache of eight "
+            "kibibytes, and counted. <bookmark mark='d'/> Then we gave every shelf two places and "
+            "kept the total size the same. The misses fell to ninety-two, one for each line, the "
+            "fewest possible. Two places isn't always better. Here, it cured everything."
         ) as vo:
             B.storyboard(self, vo, "abcd", [
                 B.Panel(B.row(D.bookshelf(2.8), pix.math("?", HEAD, 170), buff=1.0), r"does it happen to the Job?", HEAD),

@@ -68,15 +68,14 @@ class Programming(WatchScene):
                   color=YES),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_corner(DL, buff=0.5)
         with self.voiceover(
-            "Loop order changes the address stream even when the intended matrix product is unchanged. <bookmark "
-            "mark='a'/> With row-major doubles, walking a column of B separates successive elements by a row stride. "
-            "In the shown sizes that spreads accesses across lines and can create set conflicts. <bookmark "
-            "mark='b'/> Interchanging the inner loops makes the innermost traversal contiguous in B and C, giving "
-            "several nearby elements per sixty-four-byte line. Floating-point order, vectorization and compiler "
-            "transformations still deserve attention. <bookmark mark='c'/> The miss counts below come from a small "
-            "explicit address-trace simulation with its stated capacity, associativity and line size. They count "
-            "allocation misses, not total physical traffic or a measured cache-only explanation of the C benchmark's "
-            "speedup."
+            "Same sums, same answer, different order. Does it matter? <bookmark mark='a'/> A "
+            "computer stores a matrix row by row. So walking down a column means a big jump at every "
+            "step, and every jump may land on a new line. <bookmark mark='b'/> Swap two of the "
+            "loops, and we walk along the rows instead. Now eight numbers in a row come from one "
+            "line, already fetched. <bookmark mark='c'/> Here are the misses, counted by a small "
+            "simulated cache. Nothing in the arithmetic changed. Only the path through memory did. "
+            "The real program speeds up for other reasons as well, because the compiler likes rows "
+            "too."
         ) as vo:
             self.play(FadeIn(head), FadeIn(bl), FadeIn(bfig))
             self.play(FadeIn(a))

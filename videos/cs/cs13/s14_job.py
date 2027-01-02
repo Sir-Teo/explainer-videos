@@ -71,7 +71,19 @@ class Job(WatchScene):
                     color=GREY_B).next_to(key, DOWN, buff=0.12)
         r = rows
         with self.voiceover(
-            f"This experiment enables transformations cumulatively on both Job versions and counts instructions on the same first-chapter input. <bookmark mark='a'/> The unoptimized array configuration executes {r[0]['array']:,} instructions. <bookmark mark='b'/> Register allocation brings it to {r[1]['array']:,}. <bookmark mark='c'/> The next bars add inversion, SSA and constant propagation. Their changes reflect the actual combination, including copies left after SSA destruction. <bookmark mark='d'/> Value numbering changes the preceding array count by {100 * (r[5]['array'] / r[4]['array'] - 1):+.1f} percent, and the repaired invariant-code pass changes it by {100 * (r[6]['array'] / r[5]['array'] - 1):+.1f} percent. <bookmark mark='e'/> Strength reduction then changes it by {100 * (r[7]['array'] / r[6]['array'] - 1):+.1f} percent. The final array count is {r[-1]['array']:,}, beside the dashed hand-written baseline of {p['hand']:,}. Inlining changes the list version here while leaving the array count unchanged. <bookmark mark='f'/> This order is an experiment, not a universal ranking of passes. Legality, register pressure, code shape and earlier transformations interact. A correct compiler may miss an optimization; an unsafe shortcut does not count as a valid speed improvement."
+            f"Now switch the improvements on, one at a time, and count what chapter one costs. "
+            f"<bookmark mark='a'/> With nothing switched on, the array version runs {r[0]['array']:,} "
+            f"instructions. <bookmark mark='b'/> Just keeping values in registers brings it to "
+            f"{r[1]['array']:,}. That's the biggest step of all. <bookmark mark='c'/> Turning the "
+            f"loops over helps a little. Giving every value its own name doesn't help by itself; it "
+            f"even costs some copies. But it makes the next ones possible. <bookmark mark='d'/> Never "
+            f"working out the same thing twice: {100 * (r[5]['array'] / r[4]['array'] - 1):+.1f} "
+            f"percent. Moving steps out of loops: {100 * (r[6]['array'] / r[5]['array'] - 1):+.1f}. "
+            f"<bookmark mark='e'/> And replacing the multiplication: "
+            f"{100 * (r[7]['array'] / r[6]['array'] - 1):+.1f}. That brings us to {r[-1]['array']:,}, "
+            f"right beside the dashed line, which is our own hand-written code at {p['hand']:,}. "
+            f"<bookmark mark='f'/> In another order the bars would look different, because these "
+            f"steps help each other. And the speed only counts if the answer stays right."
         ) as vo:
             self.play(FadeIn(head), FadeIn(key), FadeIn(cap))
             vo.wait_until("a")
@@ -151,7 +163,14 @@ class Job(WatchScene):
                   color=NO),
         ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.35)
         with self.voiceover(
-            f"The sixth ledger row is a projection from the recorded model. <bookmark mark='a'/> We multiply the earlier hand-written row's corpus estimate by the ratio of total compiled to hand-written cycles across six sampled passages. This gives {led[5]['seconds']:.1f} seconds for compiled code, versus {led[3]['seconds']:.1f} seconds for the hand-written baseline; the unoptimized projection is {led[5]['o0_seconds']:.1f} seconds. These are extrapolated times under the earlier clock and cost assumptions, not a full-corpus hardware timing. <bookmark mark='b'/> The practical achievement is a readable source program that approaches this hand-written implementation on the selected machine model. Later algorithm changes can alter the amount of work much more substantially. New inputs or machines require new measurements."
+            f"So here's row six of the ledger: all thirty novels. <bookmark mark='a'/> Our compiled "
+            f"program would take {led[5]['seconds']:.1f} seconds, against {led[3]['seconds']:.1f} for "
+            f"the one we wrote by hand. Without any of the improvements, it would be "
+            f"{led[5]['o0_seconds']:.1f}. We timed six passages and scaled them up, so these are "
+            f"estimates. <bookmark mark='b'/> Think about what that means. You can write the program "
+            f"in a language people can read, and lose almost nothing. So should we stop here? No. "
+            f"We've been making the same steps cheaper. The big wins will come when we find a way to "
+            f"take fewer of them."
         ) as vo:
             self.play(FadeIn(head), FadeIn(tab.axis), LaggedStart(*[FadeIn(r) for r in tab.rows], lag_ratio=0.1))
             vo.wait_until("a")

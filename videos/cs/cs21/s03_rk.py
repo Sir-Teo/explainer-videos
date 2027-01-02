@@ -120,7 +120,15 @@ class RabinKarp(WatchScene):
                   color=CTRL),
         ).arrange(DOWN, buff=0.22).to_edge(DOWN, buff=0.45)
         with self.voiceover(
-            f"Here is Queequeg in Moby-Dick, {words(d['n'])} bytes. This experiment fixes the base at 256. <bookmark mark='a'/> The windows-over-modulus column is a heuristic reference, not a randomized expectation for this fixed text and base. The small modulus produces many false alarms; every one is rejected by exact byte comparisons. <bookmark mark='b'/> Larger moduli have fewer false alarms in these observations. Randomizing the base would give the polynomial bound from the previous screen, with a prime larger than the byte alphabet. <bookmark mark='c'/> Fingerprints can also screen many equal-length patterns at once, before exact verification, and extend to two-dimensional matching. <bookmark mark='d'/> Rolling updates return in rsync and deduplicating backups."
+            f"Let's look for Queequeg in Moby-Dick, {words(d['n'])} letters. <bookmark mark='a'/> "
+            f"With a small modulus, the fingerprints often match by accident. Each false alarm costs "
+            f"a real comparison, and then it's thrown out. <bookmark mark='b'/> Take a bigger "
+            f"modulus, and the false alarms nearly vanish. We used one fixed base. If you pick the "
+            f"base at random, the promise from the last screen holds, whatever the text. "
+            f"<bookmark mark='c'/> Here's the best part. You can look for a thousand words of the "
+            f"same length at once, just by keeping all their fingerprints in one table. "
+            f"<bookmark mark='d'/> And a fingerprint that rolls along comes back in every backup "
+            f"program that only sends what has changed."
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule))
             vo.wait_until("a")

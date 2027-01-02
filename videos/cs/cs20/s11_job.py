@@ -213,18 +213,16 @@ class JobSketch(WatchScene):
         with self.voiceover(
             (
             (
-            f'The ledger gets its ninth row. The emulator executed all '
-            f"{d['instructions']:,}"
-            f' instructions on the complete corpus, about '
-            f"{d['per_byte']:.0f}"
-            f' per byte. The full output matched both the sketch reference and the exact top-word counts for this '
-            f"fixed seed. <bookmark mark='a'/> The displayed processor time is a projection: full instruction count "
-            f"divided by IPC from three short passages, plus sampled cache stalls, at the ledger's clock frequency. "
-            f"<bookmark mark='b'/> The sampled core includes the sketch's comparison dependencies. It is not a whole-"
-            f"corpus core simulation. <bookmark mark='c'/> Cache costs for both versions also belong to their stated "
-            f"trace and projection models. <bookmark mark='d'/> Read row nine as a modeled time-storage tradeoff, "
-            f"alongside the independently measured complete emulator runtime. The emulator's wall time and the "
-            f'projected processor time are different quantities.'
+            f"The ledger gets its ninth row. We ran the whole thing on Pebble's emulator, all thirty "
+            f"novels: {d['instructions']:,} instructions, about {d['per_byte']:.0f} for every letter. "
+            f"The top twenty came out exactly right. <bookmark mark='a'/> To turn instructions into "
+            f"seconds, we timed three short passages on our model of the processor and scaled them "
+            f"up. So the time is an estimate. <bookmark mark='b'/> The sketch costs something: for "
+            f"each word there are four counters to find and compare. <bookmark mark='c'/> What about "
+            f"waiting for memory? There's hardly any, because everything fits in the cache. "
+            f"<bookmark mark='d'/> So row nine isn't about the fastest way to count. It's about how "
+            f"little you need to remember. We gave up certainty, and in return the memory shrank a "
+            f"hundred times."
         )
         )
         ) as vo:
@@ -267,20 +265,17 @@ class JobSketch(WatchScene):
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.4)
         with self.voiceover(
             (
-            f'Was the exact answer luck? We reran the algorithm in C with twenty fixed polynomial-hash multipliers '
-            f'and several sketch sizes. This is an empirical seed sweep, not a universal-hash proof. <bookmark '
-            f"mark='a'/> At four rows of 1021 counters, five of twenty seeds gave exactly the correct top twenty and "
-            f"counts. The program's seed was one. Average word overlap was 19.1, with eighteen the minimum. <bookmark"
-            f" mark='b'/> One rare intruder was "
-            f'{ex[0]}'
-            f', occurring '
-            f'{occ}'
-            f", but estimated near fifty-nine thousand. Collisions need not respect a word's real frequency. "
-            f"<bookmark mark='c'/> The observed exact shares increased at the wider configurations shown. <bookmark mark='d'/> Storage and per-update work"
-            f" are bounded by the design, while complete top-twenty correctness has no theorem here. A single item's "
-            f"Count-Min bound does not certify the retained candidate set. <bookmark mark='e'/> All true top words "
-            f'survived among the thirty-two candidates in these twenty runs. A second pass counting those candidates '
-            f'would repair these runs. For a new stream, missing a true top word would still defeat that repair.'
+            f"Were we just lucky? We ran it again with twenty different hash functions, and with "
+            f"sketches of several sizes. <bookmark mark='a'/> At the size we used, only five of the "
+            f"twenty got everything right. Ours was one of the five. The others usually missed one "
+            f"word out of twenty, and never more than two. <bookmark mark='b'/> Here's one that got "
+            f"in by mistake: {ex[0]}. It occurs {occ}, and the sketch thought nearly fifty-nine "
+            f"thousand. It had landed on the same counters as some very common words. "
+            f"<bookmark mark='c'/> Give the sketch more room, and it gets everything right more "
+            f"often. <bookmark mark='d'/> So we know how much memory we'll use. We don't know for "
+            f"sure that we'll get the perfect list. <bookmark mark='e'/> There's an easy repair. In "
+            f"all twenty runs, the true words were somewhere among the thirty-two we kept. Read the "
+            f"novels once more, count only those thirty-two exactly, and the list is right."
         )
         ) as vo:
             self.play(FadeIn(head), FadeIn(VGroup(*tab.cells[0])), FadeIn(tab.rule), FadeIn(notes[0]))

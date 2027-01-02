@@ -147,13 +147,14 @@ class Locality(WatchScene):
                                                                                                        buff=0.1)
         note_ = label("a cliff can indicate a working-set fit; \\ other shapes are possible", font_size=26, color=HEAD).to_edge(DOWN, buff=0.3)
         with self.voiceover(
-            "These two curves describe different reference streams. <bookmark mark='a'/> Chapter 1's full data trace "
-            "touches ninety-two distinct lines. With a large enough fully associative LRU cache, only its first "
-            "touches miss. <bookmark mark='b'/> The corpus curve instead models table-only prefix-line visits and "
-            "omits interleaved pool accesses and writes. Its larger abstract table keeps the miss ratio high at "
-            "small capacities. The compared event definitions must stay visible. <bookmark mark='c'/> A sharp drop "
-            "can indicate that a useful working set fits. Other workloads can show several drops, gradual changes or "
-            "no single cliff, and capacity alone does not determine application runtime."
+            "How big does a cache have to be? Here is chapter one of the novel. <bookmark mark='a'/> "
+            "The whole chapter touches only ninety-two different lines of memory. Once the cache can "
+            "hold them all, each line is fetched once, and never again. <bookmark mark='b'/> Now "
+            "thirty novels. The table of words is far bigger, so a small cache keeps throwing out "
+            "what it's about to need, and it misses again and again. This curve follows the table "
+            "only, and leaves out the letters and the writes. <bookmark mark='c'/> See the cliff? "
+            "That is where everything the program is using finally fits. Not every program has one. "
+            "Some have several, and some just slope gently down."
         ) as vo:
             self.play(FadeIn(head))
             self.play(Create(ax), FadeIn(xt), FadeIn(t1), Create(c1, run_time=1.5))
