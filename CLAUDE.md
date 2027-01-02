@@ -75,6 +75,10 @@ Manim videos with local neural narration. See README.md for layout and build com
   A chart comes up with its first curve (or its panel with it), not before.
 - Card pages fill the frame: `point_cards(..., fill=5.5)` (a single row: 5.3) and Economics' `call_card`/`study_card(..., tall=4.4)` grow
   their type to the height given; leave it out where a chart or a second block shares the page.
+- In Computer Science every chapter opens on a way in (`way_in`, right after the chapter card): 35–60 words and three to five storyboard
+  panels, an everyday situation or a true event that makes the chapter's question matter, with no jargon and no list of contents
+  (`cs47` is the model; `tests/test_cs_ways_in.py` checks that none is missing). Paragraphs are spoken English: one idea a sentence, the plain
+  words first and the term after them.
 - Cards carry a picture too: `point_cards` takes a fourth element per card, `history_card(..., pic=)` and
   `flow_chain(..., pics=[...])` a name from `explainer/thumbs.py` or a drawing. Names that draw something else than they
   say: `gate` is a logic gate (`barrier`), `funnel` a funnel plot (`sieve`), `scissors` supply and demand (`snip`),
